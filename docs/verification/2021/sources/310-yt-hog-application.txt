@@ -1,0 +1,84 @@
+Title: Yukon Home Owners Grant application, revision December 2019 (official PDF archived August 3, 2023)
+URL: https://web.archive.org/web/20230803130229id_/https://yukon.ca/sites/yukon.ca/files/cs/cs-forms/cs-home-owners-grant.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 4c70afacce942938df674e8d223b1136139ecefc5ca832ca2f10e89d6a300fe5
+Publication date modified: 2020-01-17
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Page 1 of 2
+PROPERTY TAX REFUND
+APPLICATION FOR YUKON HOME OWNERS GRANT
+YG(3101EQ)F2 Rev.12/2019
+Applicant information
+Applicant’s full name Roll number
+Current mailing address
+Address of property for which grant application is being made (if different from current home address proof of
+residency may be required)
+The following declaration must be filled in and signed
+1. I _____________________________________________________ am a qualified applicant as (check one):
+PRINT NAME
+A registered owner of the property
+A purchaser of the property
+An occupier of the property under a lease from the Crown
+Own and occupy a mobile home on land I do not own
+A “qualified applicant” under s.1(2) of the Home Owners Grant Act (separated spouses)
+Other (specify): ________________________________________________________________________________
+Further proof of qualification may be requested.
+2. The following person(s) is/are also registered owner(s)/purchaser under agreement for sale/occupier under a lease
+from the Crown/or qualified applicant of the property:
+3. I lived at the property as my normal residence from: ______________________ to ______________________.
+At least 184 days of residency in a calendar year is required to qualify for a Home Owners Grant. If you have changed residences during the year,
+you may satisfy the 184 day requirement by adding up the periods of normal residency for each home. Contact the Property Assessment and
+Taxation Office for more information.
+4. Have you applied for a Home Owners Grant on any other property in the Yukon for this calendar year? Yes No
+5. Senior Home Owners Grant
+• I will be 65 years of age, or older, in this calendar year.
+• I am not 65, but qualify under s. 2(4) of the Home Owners Grant Act as a surviving spouse
+to have my grant calculated as though I am 65 years of age.
+Yes No
+Yes No
+Y Y Y Y / M M / D D Y Y Y Y / M M / D D
+Instructions for completing form:
+1) The application must be received by the Yukon government or postmarked no later than February 15 in the year
+following the tax year for which the application is being made.
+2) If your taxes are paid by a mortgage company and you wish your mortgage company to pay your taxes less your
+Home Owners Grant, sign and submit before June 10 . The grant will be deducted at time of tax payment.
+or
+If your taxes are paid by yourself or a mortgage company and you wish to receive your Home Owners Grant as a
+cheque, sign and submit after July 2.
+
+--- PDF page 2 of 2 ---
+
+Page 2 of 2
+Declaration
+Your signature certifies that you have answered the declaration fully and truthfully. It is an offence to make
+a false application under the Home Owners Grant Act.
+Failure to sign, or fill in all required information, will result in delays in processing your Home Owners Grant
+application.
+Your property taxes for the current year must be paid in full.
+Signature of applicant Date
+Y Y Y Y / M M / D D
+Phone
+Return Home Owners Grant applications
+by mail: Government of the Yukon
+Home Owners Grant (C-9), Property Assessment and Taxation
+Box 2703, Whitehorse, Yukon Y1A 2C6
+in person: Drop off your application at 308 Steele Street
+For more information call 867-667-5268, toll free 1-800-661-0408
+Personal information is collected, used, and disclosed under the authority of Section 29(a) and (c) of the Access to Information and Protection of Privacy Act and the Home
+Owners Grant Act. It will be used for the purposes of these acts and their regulations. For further information about the collection of this information, contact the Property
+Assessment and Taxation Branch, Community Services, Government of Yukon, by mail at P.O. Box 2703 (C-9), Whitehorse, YT, Y1A 2C6, by phone at 867-667-5268 or
+1-800-661-0408 ext. 5268, or by email at propertyassessment@gov.yk.ca.
+Multi-use properties
+If a portion of your dwelling (more than one bedroom), or of any other building on your property, is NOT used
+exclusively for personal use, answer questions 6 and 7. (e.g. basement suite, garage used as commercial shop,
+1000 sq. ft. of basement used as daycare, 500 sq. ft. of garage used for business, cabin or suite rented out, etc.).
+6. What area of your dwelling, or of buildings on your property, is used for business purposes? ____________ sq.ft.
+7. What area of your dwelling, or of buildings on your property, is used for rental to a tenant(s)? ____________ sq.ft.
+8. Is this agricultural property?
+If yes, what buildings are used for personal use? _______________________________________
+Yes No
