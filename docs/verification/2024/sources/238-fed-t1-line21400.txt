@@ -1,0 +1,112 @@
+Title: CRA 2024 T1 guide line 21400
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803
+Publication date modified: 2025-02-12
+PDF pages: 20 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 20 of 57 ---
+
+canada.ca/fed-tax-information 20
+withdrawals made from an FHSA to purchase a qualifying
+home are tax-free.
+Complete Schedule 15, FHSA Contributions, Transfers and
+Activities, to calculate your FHSA deduction and any
+unused FHSA contributions available for future years,
+Also complete this schedule to let the CRA know that you
+opened an FHSA or became a successor holder in 2024.
+For more information about FHSAs, go to canada.ca/fhsa.
+Line 20810 – Pooled registered pension plan
+(PRPP) employer contributions
+Enter the total of all amounts shown in the designated
+“employer contributed amount” box of your PRPP receipts.
+Do not report this amount as income nor deduct it on your
+return. The CRA will use this amount to calculate your
+RRSP/PRPP deduction limit and to determine the
+excess-contribution tax (if applicable).
+For more information, go to canada.ca/prpp-information
+-individuals.
+Line 21000 – Deduction for elected
+split-pension amount
+Claim the amount you are transferring to your spouse or
+common-law partner if you both made a joint election to
+split your eligible pension income by completing
+Form T1032, Joint Election to Split Pension Income.
+For more information, see line 11500 on page 12.
+Line 21200 – Annual union, professional
+or like dues
+Claim the total of the following amounts that you paid (or
+that were paid for you and reported as income) in the year
+related to your employment:
+● annual dues for membership in a trade union or an
+association of public servants
+● professional board dues required under provincial or
+territorial law
+● professional or malpractice liability insurance premiums
+or professional membership dues required to keep a
+professional status recognized by law
+● parity or advisory committee (or similar body) dues
+required under provincial or territorial law
+For more information, see archived Interpretation
+Bulletin IT-103R, Dues Paid to a Union or to a Parity or
+Advisory Committee, and Interpretation Bulletin IT-158R2,
+Employees’ Professional Membership Dues.
+Line 21300 – Universal child care benefit
+(UCCB) repayment
+If you reported the universal child care benefit (UCCB)
+income in the previous year, you can claim the related 2024
+repayment amount on line 21300 of your return.
+The UCCB repayment amount is shown in box 12 of your
+RC62 slip.
+Line 21400 – Child care expenses
+You or your spouse or common-law partner may have paid
+someone to look after your child so that one of you could
+earn employment or self-employment income, go to school
+or do research. The expenses are deductible only if the
+child was under 16 years of age or had an impairment in
+physical or mental functions at some time in 2024.
+For more information, see Form T778, Child Care
+Expenses Deduction.
+Line 21500 – Disability supports deduction
+Individuals who have an impairment in physical or mental
+functions and have paid for certain expenses can, under
+certain conditions, claim the disability supports deduction.
+Eligibility criteria
+If you have an impairment in physical or mental functions,
+you may be able to deduct the expenses that you paid in
+the year so that you could:
+● work
+● go to school
+● do research for which you received a grant
+Only the person with the disability can claim expenses for
+this deduction.
+If you lived outside Canada for part or all of the year and
+the CRA considers you to be a factual resident (see Income
+Tax Folio S5-F1-C1, Determining an Individual’s Residence
+Status) or deemed resident of Canada, you can claim the
+expenses that you paid to a non-resident person for
+services provided outside Canada.
+Eligible expenses
+See the list of eligible expenses for the disability supports
+deduction and any certification from a medical practitioner
+that may be needed at canada.ca/line-21500.
+Amounts you cannot claim
+You cannot claim amounts you or someone else claimed as
+medical expenses (lines 33099 or 33199) or amounts for
+which anyone was reimbursed or entitled to be reimbursed
+by a non-taxable payment, such as insurance.
+However, the person with the disability can claim the medical
+expense on either line 21500 or line 33099. They could also
+split the claim between these two lines, as long as the total
+amount claimed is not more than the total expense.
+How to calculate your claim
+Use Form T929, Disability Supports Deduction, to calculate
+your deduction. Do not attach Form T929 or your receipts to
+your tax return. Keep them in case the CRA asks to see
+them at a later date.
+Reporting the amount on your tax return
+Enter the amount from line 12 of your Form T929, Disability
+Supports Deduction, on line 21500 of your tax return
+(Step 3 – Net income).

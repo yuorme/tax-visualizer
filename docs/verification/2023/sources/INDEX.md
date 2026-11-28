@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2023 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf | 2026-11-28 | `7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2023 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-23e.pdf | 2026-11-28 | `5d89cecdce1327474ff9c2507cfbeedc0756ae6f3728c1bd40642bc1644288e8` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2023 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-23e.pdf | 2026-11-28 | `11b807f805053c851b1622bebf9cae9c1ce983a4a51031e53f1375eddd4e765d` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-23e.pdf | 2026-11-28 | `9e697ffcc2cdcae244aff6f7a957e13cb185b689d9a72a9623291bff1b6f4f8c` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (23) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-23e.pdf | 2026-11-28 | `140604e8bc3324b638d220fb9cb72cecca21e711fb1affd3207d969ec0c9d4b4` |

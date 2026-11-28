@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2022 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-22e.pdf | 2026-11-28 | `817a6576817204340e744a867673a2af8ca451b17e8650d196276873c78884e1` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2022 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-22e.pdf | 2026-11-28 | `80479ecc118d9068047e2c0503e8ab71aaac4259aeb11b08b6ee96e547bae3ba` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-22e.pdf | 2026-11-28 | `d628b2ca104fe40a2328967552b936cae3bb215057126f69c0016aee1994d728` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (22) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-22e.pdf | 2026-11-28 | `51d63ff8722764872e5fad654263154f46ebeab584c00302723ece87214dc4a7` |

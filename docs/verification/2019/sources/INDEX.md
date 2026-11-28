@@ -12,6 +12,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [238-fed-quebec-fee-abolition](238-fed-quebec-fee-abolition.txt) | Canada–Quebec childcare agreement: additional contribution abolished January 1 2019 | https://www.canada.ca/en/early-learning-child-care-agreement/agreements-provinces-territories/quebec-canada-wide-2021.html | 2026-11-28 | `985c9345d899da03c135c92b2d8b9afdc811ac0ad8e96d3052ce37d9a1f4bd1f` |
+| [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2019 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf | 2026-11-28 | `dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2019 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-19e.pdf | 2026-11-28 | `537e1b89a660badc6266cbb54ffb3e22a66ccd4dd7c9c15f9586b16746f963fb` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf | 2026-11-28 | `98e96f1d821fd9405dae93eb25ecc362b4260d15b202555ae482e40c5c2952ba` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-19e.pdf | 2026-11-28 | `f0a30ee19d88082d04e4888f9adb29b4e0892bbe0b73c298bacdf2440988b1ff` |
 | [239-fed-cpp-2012-rules](239-fed-cpp-2012-rules.txt) | CRA webinar: CPP working beneficiary rules effective January 2012 | https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/transcript-changes-canada-pension-plan-effective-january-1-2012.html | 2026-11-28 | `e81a0b877b3cd4da1abafced1cda92bcb913e48917cce78f0fe545dbb1077a6c` |

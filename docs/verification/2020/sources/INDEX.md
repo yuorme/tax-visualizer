@@ -51,6 +51,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-2021-budget-act](238-fed-2021-budget-act.txt) | Budget Implementation Act 2021 No. 1, section 10 | https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html | 2026-11-28 | `779c56cc54377e7c4dcbfecd83b816bfff689d962bcf893fbc177ca5581a9976` |
+| [238-fed-covid-explanatory](238-fed-covid-explanatory.txt) | Finance Canada January 19 2021 explanatory notes, ITA 63(3.1) | https://fin.canada.ca/drleg-apl/2021/ita-lir-0121-n-eng.html | 2026-11-28 | `63823bb95214de1362cfb0a28f5a76266d60539fd04da92414758a62f2bf8a92` |
+| [238-fed-ita-section63](238-fed-ita-section63.txt) | Income Tax Act section 63, including enacted 2020–2021 special rules | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html | 2026-11-28 | `dbc4e06590ead65c5148bf4e0ccfb5c9669e646ec7a57c1e98242ea30fdeebe5` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2020 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-20e.pdf | 2026-11-28 | `eeb62d31ed49032e9c9f658c2a711321c05f0b31a49f58f45aac07012488d377` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-20e.pdf | 2026-11-28 | `8777ee006a7a9be409622161631bc95a591a4db2505dbb0b96520a4ff2188087` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-20e.pdf | 2026-11-28 | `60037971c2357cd8c41d8a7635920cb51044d07193ae0d91fcaadd4ac29f3966` |
 | [239-fed-s8](239-fed-s8.txt) | 2020 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-20e.pdf | 2026-11-28 | `8bebfd3e153a4125412387b5fe735b3b6e5d09f9f0fbcada39eb06af34089c5a` |

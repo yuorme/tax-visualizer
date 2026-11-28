@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2021 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf | 2026-11-28 | `b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2021 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-21e.pdf | 2026-11-28 | `b150daa97be794887717d4fb3b74ddbb4619b45d98abcf2f9dd4680e82f7e104` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2021 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-21e.pdf | 2026-11-28 | `2f795e7ac982337ad0c3d3cdbe481fccaa948d9c16e643e67b3c1df4b3e76a89` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-21e.pdf | 2026-11-28 | `3dfa091c861ec634082f02269899c6bd6a749699a1e44634504c72335d385872` |
 | [239-fed-s8](239-fed-s8.txt) | 2021 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf | 2026-11-28 | `ff6fc5528d90cb929d47ba4ee45cb24b84589e961961bc988b55e66f42aec465` |
