@@ -800,9 +800,15 @@ an "Ontario seniors" tooltip and no input: the ages come from the senior editor.
 Toronto property tax" and "Earlier cancelled increases still payable", shown only on the default bill (a typed bill or
 a rate override hides them, since that bill gets no city relief). Quebec adds four: years owned, the potential grant on
 the municipal notice, the previous roll's last-year grant, and what other owners claim. A blank Quebec field leaves the
-line Incomplete, never $0; a blank Toronto field means the first-time basis. Each input has an info tooltip, and each
+line Incomplete, never $0; a blank Toronto field means the first-time basis. A **net bill** also gets Toronto's
+"Cancellation on your bill" (`toronto-property-tax-increase-cancellation` is in `BILL_RELIEF`, so its amount is sent,
+saved and restored like BC's grant): the stated amount is added back to the levy, so $3,700 net plus a $100 cancellation
+reaches the $3,800 gross bill's result (age 70, income 35,000: senior credit 290 + 617 + 380 = 1,287, not 1,277). A
+custom bill still gets no automatic cancellation, and the field is optional because the engine never counts a gated
+municipal line as missing; blank is 0. Each input has an info tooltip, and each
 tooltip is asserted in `tests/e2e/property-relief.mjs` at 375 px, 430 px and desktop width, in light and dark, with no
-sideways scroll. The six figures follow `scenario-url.ts`: defaults are omitted from links, a damaged field falls back
+sideways scroll, as is the gross, net and reload accounting for that field. The six figures follow `scenario-url.ts`:
+defaults are omitted from links, a damaged field falls back
 on its own, an older save loads them blank, and they reset with the home province. The layout stays one column of
 fields in the existing block, ahead of the UI refactor. **History scaling:** the dollar figures (Toronto's two, Quebec's
 three) scale with the bill in `scaleHousehold`, as the Manitoba school tax does, so a history comparison does not mix
@@ -821,18 +827,26 @@ only the new test file reached any, so no existing fixture evaluates them. Targe
 of 9 age shapes x 2 child counts x 4 bills x 3 incomes against an independent in-test OEPTC calculation (one credit
 line, at the right schedule's amount, never both), the overlap's wrong readings ($1,390 by adding, $600 by capping
 the pair at the bill, against $890), Quebec's cap placement and co-owner shares (two claims always sum to the one
-$620), and the history scaling.
+$620), and the history scaling. Review mutation testing found three survivors, each now killed by new cases (80 in
+all). The senior property increment cap: bills 5,810, 5,811 and 10,000 all give 290 + 1,198 = 1,488, where an
+uncapped increment gives 1,907 at 10,000. The CPP enhancement add-back in Toronto's gross income: wages of 62,050
+have net income 61,464.50 but total income 62,050, so no relief, while 62,000 qualifies. Quebec's line 275: wages of
+66,000 give federal net income 65,375, but line 275 is 66,000 - 625 - 1,450 = 63,925, so the grant stands, and the
+limit falls between wages of 66,277 (line 275 = 64,199.23) and 66,278 (64,200.22). Each was checked by
+reintroducing the mutation and watching the new cases fail.
 
 | Rule path | Cases |
 | --- | --- |
 | OSHPTG single and couple thresholds, 50,000 / 60,000 cutoffs, 35,001 edge | `on-single-*`, `on-couple-*` |
 | Senior OEPTC schedule and income thresholds 36,309 / 43,571 | `on-single-35000-tax-4000`, `-40000`, `-46309-*`, `on-couple-50000` |
 | Overlap and the energy component ($600 example, $300 bill) | `on-single-tax-300`, `on-single-tax-600` |
+| Senior property increment cap (581), at and over the 5,810 bill that reaches it | `on-single-tax-5810-*`, `-5811-*`, `-10000-*` |
 | Age 64 / 65, mixed-age spouses, no age | `on-age-*`, `on-couple-one-senior-*`, `on-couple-both-64-*`, `on-no-age-*` |
 | Renter, single senior with a child | `on-renter-senior-rent-1000`, `on-single-senior-with-child-*` |
 | Toronto first-time, $91.53 / $359.53, $10 minimum, prior levy, carryover, cap at the levy | `tor-*` |
-| Toronto income 62,000 / 62,001, gross not net, assessment 975,000 / 975,001, ages, renter | `tor-income-*`, `tor-gross-*`, `tor-assessment-*`, `tor-age-*` |
+| Toronto income 62,000 / 62,001, gross not net (RRSP, enhanced CPP), assessment 975,000 / 975,001, ages, renter | `tor-income-*`, `tor-gross-*`, `tor-assessment-*`, `tor-age-*` |
 | Toronto custom bill or rate override receives nothing | `tor-custom-bill-*`, `tor-rate-override-*` |
 | QC $500 cap, carryover, rounding, co-owner allocation $300/$320, income 64,200 / 64,201, age, 15 years | `qc-*` |
+| QC income is line 275 (worker deduction and enhanced QPP), not federal net income, at the 64,200 limit | `qc-line-275-wages-*` |
 | QC missing facts are incomplete; a net bill states 0; a custom bill receives it | `qc-*-missing`, `qc-net-bill-*`, `qc-custom-bill-*` |
 | Ordinary and senior OEPTC never together; the guard; the credits switch; 2025 declares none | the tests after the cases |

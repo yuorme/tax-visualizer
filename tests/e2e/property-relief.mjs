@@ -212,6 +212,43 @@ export async function checkOntarioQuebecRelief(p) {
   assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "no Toronto inputs on a custom bill");
   await type(p, "#property-tax-bill", "");
   await noSideScroll(p, "Toronto");
+
+  // A net bill that already reflects a cancellation: the amount is added back to the levy, so the net bill reaches the
+  // gross bill's result. Age 70, income 35,000: a 3,800 levy gives the senior credit 290 + 617 + 380 = 1,287; 3,700 gives
+  // 290 + 617 + 370 = 1,277.
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 35000) });
+  await type(p, "#property-tax-bill", "3800");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287", "gross bill of 3,800");
+  const grossTotal = await p.textContent("#cred-sum");
+  const reflected = "#relief-applied-toronto-property-tax-increase-cancellation";
+  assert.equal(await p.locator(reflected).isVisible(), false, "a gross bill states nothing reflected");
+  await p.selectOption("#property-bill-basis", "net");
+  await type(p, "#property-tax-bill", "3700");
+  assert.equal(await p.locator(reflected).isVisible(), true, "a net bill can state the cancellation it reflects");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,277", "blank means none on the bill");
+  await expectTip(p, "#relief-tip-toronto-applied", "net of a cancelled tax increase", "Leave blank");
+  await type(p, reflected, "100");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287", "100 is added back to the levy");
+  assert.equal(await p.textContent("#cred-sum"), grossTotal, "net bill plus the 100 it reflects equals the gross bill");
+  assert.equal(
+    await amountOf(p, "Toronto property tax increase cancellation"),
+    "Default city bill only",
+    "a custom bill is still given no automatic cancellation",
+  );
+  await noSideScroll(p, "Toronto net bill");
+  // It is saved and restored with the bill, not dropped on reload.
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#property-bill-basis"), "net");
+  assert.equal(await p.inputValue(reflected), "100", "the reflected cancellation survives a reload");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287");
+  assert.equal(await p.textContent("#cred-sum"), grossTotal);
+  assert.deepEqual(
+    await p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")).propertyReliefApplied),
+    { "toronto-property-tax-increase-cancellation": 100 },
+    "saved with the bill",
+  );
   // 2025 declares none of these programs: the Ontario tooltip, the Toronto inputs and the credit rows go with the year.
   await p.selectOption("#tax-year", "2025");
   await settle(p);

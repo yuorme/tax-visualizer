@@ -376,6 +376,60 @@
       }
     },
     {
+      "id": "on-single-tax-5810-increment-cap",
+      "province": "ON",
+      "calc": "occupancy 5,810: E=290; P=min(5810,617+min(581,581))=1198 (10% of the cost is exactly the 581 cap); 290+1198=1488, income under 36,309; OSHPTG min(500,5810)=500; overlap max(0,max(0,1488+500-290)-5810)=0",
+      "hh": {
+        "bill": 5810,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 65
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [500, 500],
+        "ontario-energy-property-tax-credit-senior-overlap": [1488, 1488]
+      }
+    },
+    {
+      "id": "on-single-tax-5811-increment-cap",
+      "province": "ON",
+      "calc": "occupancy 5,811: 10% is 581.1, over the 581 cap, so P=617+581=1198 and the credit is 1488, not 1488.10; OSHPTG 500; overlap 0",
+      "hh": {
+        "bill": 5811,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 65
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [500, 500],
+        "ontario-energy-property-tax-credit-senior-overlap": [1488, 1488]
+      }
+    },
+    {
+      "id": "on-single-tax-10000-increment-cap",
+      "province": "ON",
+      "calc": "occupancy 10,000: 10% is 1,000, capped at 581: P=617+581=1198, 290+1198=1488 (an uncapped increment would give 290+617+1000=1907); OSHPTG 500; overlap max(0,max(0,1488+500-290)-10000)=0",
+      "hh": {
+        "bill": 10000,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 65
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [500, 500],
+        "ontario-energy-property-tax-credit-senior-overlap": [1488, 1488]
+      }
+    },
+    {
       "id": "tor-first-time-3800",
       "province": "ON",
       "calc": "default-city levy 500,000 x 0.0076 = 3,800; first-time estimate 3,800 x 0.022/1.022 = 81.8004; at least 10",
@@ -698,6 +752,38 @@
       },
       "expect": {
         "toronto-property-tax-increase-cancellation": [0, 0]
+      }
+    },
+    {
+      "id": "tor-gross-not-net-cpp-enhancement-62050",
+      "province": "ON",
+      "calc": "wages 62,050 with the enhanced CPP deduction 0.01x(62,050-3,500)=585.50: net income 61,464.50 is within 62,000 but total income is 62,050, over the limit: 0 (net income would wrongly qualify)",
+      "hh": {
+        "people": [
+          {
+            "ord": 62050,
+            "age": 65
+          }
+        ]
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [0, 0]
+      }
+    },
+    {
+      "id": "tor-gross-wages-62000-in",
+      "province": "ON",
+      "calc": "wages 62,000 (enhanced CPP deduction 0.01x58,500=585, net income 61,415): total income 62,000 meets the limit; first-time estimate 3,800 x 0.022/1.022 = 81.8004",
+      "hh": {
+        "people": [
+          {
+            "ord": 62000,
+            "age": 65
+          }
+        ]
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
       }
     },
     {
@@ -1316,6 +1402,69 @@
           {
             "oth": 24201,
             "age": 50
+          }
+        ]
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": [0, 0]
+      }
+    },
+    {
+      "id": "qc-line-275-wages-66000-in",
+      "province": "QC",
+      "calc": "wages 66,000: federal net income is 66,000-625 (enhanced QPP 0.01x62,500)=65,375, over 64,200, but line 275 also takes the worker deduction min(1,450, 6% x 66,000): 65,375-1,450=63,925, within the limit: 300 (federal net income would wrongly refuse)",
+      "hh": {
+        "facts": {
+          "qcOwnershipYears": 20,
+          "qcPotentialGrant": 300,
+          "qcPrecedingRollGrant": 0
+        },
+        "people": [
+          {
+            "ord": 66000,
+            "age": 66
+          }
+        ]
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": [300, 300]
+      }
+    },
+    {
+      "id": "qc-line-275-wages-66277-in",
+      "province": "QC",
+      "calc": "wages 66,277: enhanced QPP 0.01x62,777=627.77, worker deduction 1,450: line 275 = 66,277-627.77-1,450 = 64,199.23, at most 64,200: 300",
+      "hh": {
+        "facts": {
+          "qcOwnershipYears": 20,
+          "qcPotentialGrant": 300,
+          "qcPrecedingRollGrant": 0
+        },
+        "people": [
+          {
+            "ord": 66277,
+            "age": 66
+          }
+        ]
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": [300, 300]
+      }
+    },
+    {
+      "id": "qc-line-275-wages-66278-out",
+      "province": "QC",
+      "calc": "wages 66,278: enhanced QPP 0.01x62,778=627.78, worker deduction 1,450: line 275 = 66,278-627.78-1,450 = 64,200.22, over 64,200: 0",
+      "hh": {
+        "facts": {
+          "qcOwnershipYears": 20,
+          "qcPotentialGrant": 300,
+          "qcPrecedingRollGrant": 0
+        },
+        "people": [
+          {
+            "ord": 66278,
+            "age": 66
           }
         ]
       },

@@ -216,16 +216,26 @@ const reliefPrograms = () =>
   (byCode(home)?.d.propertyRelief ?? []).filter(r => r.program !== "property-relief-not-modelled");
 const hasProgram = (id: string) => reliefPrograms().some(r => r.program === id);
 /** Programs whose relief appears on a tax bill, so a net bill states an amount for them. Every other program is 0. */
-const BILL_RELIEF = ["bc-home-owner-grant", "mb-homeowners-school-tax-credit"];
+const BILL_RELIEF = [
+  "bc-home-owner-grant",
+  "mb-homeowners-school-tax-credit",
+  "toronto-property-tax-increase-cancellation",
+];
+/** Bill lines a household may leave blank, which means 0: Toronto's cancellation is municipal, so a typed bill never
+ *  gets it from the model, and a bill that reflects one only needs it added back to the levy (#224). */
+const BILL_RELIEF_BLANK_IS_ZERO = ["toronto-property-tax-increase-cancellation"];
 const netBill = () => hasPropertyBill() && propertyBillBasis === "net" && reliefPrograms().length > 0;
-/** Amount already on a net bill for each program; a bill line left blank is omitted, so its relief is incomplete. */
+/** Amount already on a net bill for each program; a bill line left blank is omitted, so its relief is incomplete,
+ *  except one that may be left blank. */
 const appliedAmounts = () =>
   Object.fromEntries(
     reliefPrograms().flatMap(r =>
       BILL_RELIEF.includes(r.program)
         ? r.program in propertyReliefApplied
           ? [[r.program, propertyReliefApplied[r.program]]]
-          : []
+          : BILL_RELIEF_BLANK_IS_ZERO.includes(r.program)
+            ? [[r.program, 0]]
+            : []
         : [[r.program, 0]],
     ),
   );
