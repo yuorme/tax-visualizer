@@ -1,6 +1,7 @@
 // Browser assertions for #227 (property-tax relief page, BC and Manitoba, 2026), run by smoke.mjs at every
 // viewport/theme pair: the five tooltips, the gross/net bill choice, Manitoba's school-tax input, ledger statuses
-// shown as text (never $0), and saved state across a reload.
+// shown as text (never $0), and saved state across a reload. checkOntarioQuebecRelief adds #224's Ontario seniors, Toronto
+// and Quebec rows: the seven tooltips, the inputs, the senior credit replacing the ordinary one, and saved state.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 
@@ -162,12 +163,16 @@ async function seed(p, state) {
   await settle(p);
   await openHome(p);
 }
-const senior = (age, oth) => ({ ord: 0, oth, birthYear: 2026 - age, birthMonth: 6 }); // age on December 31, 2026
+// One adult with `oth` of income whose age on December 31, 2026 is `age` (the app keeps the birth year in `retirement`).
+const senior = (age, oth) => ({
+  people: [{ ord: 0, oth }],
+  retirement: [{ birthYear: 2026 - age, birthMonth: 6 }],
+});
 
 /** #224: Ontario's grant and senior credit, Toronto's cancellation and Quebec's grant, with each tooltip. */
 export async function checkOntarioQuebecRelief(p) {
   // Ontario: age 65 takes the grant and the senior credit schedule, as one credit line; age 64 keeps the ordinary credit.
-  await seed(p, { home: "ON", homeValue: 500000, people: [senior(65, 35000)] });
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(65, 35000) });
   await type(p, "#property-tax-bill", "4000");
   await expectTip(p, "#relief-tip-ontario", "64 on December 31", "age 65", "replaces the ordinary one");
   const senior65 = await ledger(p);
@@ -182,14 +187,14 @@ export async function checkOntarioQuebecRelief(p) {
   await type(p, "#property-tax-bill", "600");
   assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), "$500");
   assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$390", "overlap with the grant");
-  await seed(p, { home: "ON", homeValue: 500000, people: [senior(64, 35000)] });
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(64, 35000) });
   await type(p, "#property-tax-bill", "4000");
   assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), undefined, "age 64 has no grant");
   assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$644", "age 64 keeps the ordinary credit");
   await noSideScroll(p, "Ontario");
 
   // Toronto: default-city bill only, first-time basis unless last year's tax and carryover are stated.
-  await seed(p, { home: "ON", homeValue: 500000, people: [senior(70, 30000)] });
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 30000) });
   assert.equal(await p.locator("#toronto-prior-levy").isVisible(), true, "Toronto inputs on the default bill");
   assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$82", "3,800 x 0.022/1.022");
   await expectTip(p, "#relief-tip-toronto-prior", "first-time claimant", "2.2%", "$62,000");
@@ -207,9 +212,17 @@ export async function checkOntarioQuebecRelief(p) {
   assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "no Toronto inputs on a custom bill");
   await type(p, "#property-tax-bill", "");
   await noSideScroll(p, "Toronto");
+  // 2025 declares none of these programs: the Ontario tooltip, the Toronto inputs and the credit rows go with the year.
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await p.locator("#relief-tip-ontario").isVisible(), false, "2025: no Ontario seniors tooltip");
+  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "2025: no Toronto inputs");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), undefined, "2025: no Toronto row");
+  await p.selectOption("#tax-year", "2026");
+  await settle(p);
 
   // Quebec: the municipality's potential grant and the previous roll's awards; none of it is guessed.
-  await seed(p, { home: "QC", homeValue: 500000, people: [senior(66, 40000)] });
+  await seed(p, { home: "QC", homeValue: 500000, ...senior(66, 40000) });
   const name = "Grant for seniors to offset a municipal tax increase";
   assert.equal(await amountOf(p, name), "Incomplete", "ownership years not stated");
   await expectTip(p, "#relief-tip-qc-years", "15 consecutive years", "$64,200");

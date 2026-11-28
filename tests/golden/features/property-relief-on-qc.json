@@ -449,7 +449,7 @@
     {
       "id": "tor-at-minimum-465",
       "province": "ON",
-      "calc": "levy 61,200 x 0.0076 = 465.12; estimate 10.0107 reaches the 10 minimum and is the whole amount",
+      "calc": "levy 61,200 x 0.0076 = 465.12; estimate 10.0124 reaches the 10 minimum and is the whole amount",
       "hh": {
         "homeValue": 61200,
         "people": [

@@ -795,6 +795,19 @@ be allocated $300/$320, never $620 each. The **final year of the preceding roll 
 last year's grant by default; the engine takes the stated figure and does not derive a year. The roll-averaging system
 that produces the potential amount is not reproduced.
 
+**Page.** The rows sit in #227's Property-tax relief block and follow the year's data, so 2025 shows none. Ontario adds
+an "Ontario seniors" tooltip and no input: the ages come from the senior editor. Toronto adds two inputs, "Last year's
+Toronto property tax" and "Earlier cancelled increases still payable", shown only on the default bill (a typed bill or
+a rate override hides them, since that bill gets no city relief). Quebec adds four: years owned, the potential grant on
+the municipal notice, the previous roll's last-year grant, and what other owners claim. A blank Quebec field leaves the
+line Incomplete, never $0; a blank Toronto field means the first-time basis. Each input has an info tooltip, and each
+tooltip is asserted in `tests/e2e/property-relief.mjs` at 375 px, 430 px and desktop width, in light and dark, with no
+sideways scroll. The six figures follow `scenario-url.ts`: defaults are omitted from links, a damaged field falls back
+on its own, an older save loads them blank, and they reset with the home province. The layout stays one column of
+fields in the existing block, ahead of the UI refactor. **History scaling:** the dollar figures (Toronto's two, Quebec's
+three) scale with the bill in `scaleHousehold`, as the Manitoba school tax does, so a history comparison does not mix
+a scaled levy with an unscaled prior levy; the ownership years do not scale.
+
 **Goldens.** No existing golden cell moves, in any year or file. The cases the issue expected to move do not exist: no
 scenario in the 2019-2026 main goldens or `other-income-original.json` has a person's age (BC's slice made the same
 observation), so no household there is a senior, over 60 with an Allowance or a Quebec claimant, and Toronto's
@@ -802,7 +815,13 @@ cancellation also needs an age. The older senior fixtures in `tests/golden/featu
 and no tenure (Slice 1), so they evaluate no relief. Every senior path is therefore a **new** hand-calculated case in
 `tests/golden/features/property-relief-on-qc.json`, run by `tests/property-relief-on-qc.test.ts`; each case's `calc`
 shows its arithmetic, and the expected numbers were written with a script that reads no engine code. An ordinary
-Ontario household keeps the ordinary credit in its old place and amount, which is why no cell moved.
+Ontario household keeps the ordinary credit in its old place and amount, which is why no cell moved. To check that
+claim rather than infer it, a temporary trace of every positive amount of these four programs ran the whole suite:
+only the new test file reached any, so no existing fixture evaluates them. Targeted tests in the same file add a sweep
+of 9 age shapes x 2 child counts x 4 bills x 3 incomes against an independent in-test OEPTC calculation (one credit
+line, at the right schedule's amount, never both), the overlap's wrong readings ($1,390 by adding, $600 by capping
+the pair at the bill, against $890), Quebec's cap placement and co-owner shares (two claims always sum to the one
+$620), and the history scaling.
 
 | Rule path | Cases |
 | --- | --- |

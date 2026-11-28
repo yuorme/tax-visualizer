@@ -262,7 +262,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   the ordinary credit for a household with someone 64 at the prior year end; Toronto's cancellation of a low-income
   senior's tax increase, on the default reference-city bill only, from a first-time-claimant estimate unless last
   year's levy and earlier cancelled increases are stated, tested on gross income; and Quebec's grant for seniors to
-  offset a municipal tax increase, from the municipality's stated potential grant and the preceding roll's awards.
+  offset a municipal tax increase, from the municipality's stated potential grant, the preceding roll's awards and
+  what co-owners claim. The page asks for those figures, each with a tooltip; Quebec's stay incomplete until given.
   Prior-year income and tax are proxied by this year's. The Toronto disability route is not modelled.
 
 **Fuel tax on gasoline**

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
+import { scaleHousehold } from "../src/engine/history.ts";
 import {
   blank,
   type Household,
@@ -288,4 +289,108 @@ test("a custom net bill that already includes a Toronto cancellation states it o
   assert.equal(net?.grossLevy, 3800);
   assert.equal(net?.lines.find(l => l.program === TORONTO)?.status, "city-bill-required");
   assert.equal(net?.credited, gross?.credited);
+});
+
+// An independent calculation of the household's one OEPTC amount from the CRA sheets' published 2026 figures: the senior
+// sheet (with step 5's grant overlap) for a couple or a single person with no child and someone 64 at the prior year end
+// (app age 65), the ordinary sheet for everyone else. Written here from the note's formulas; it reads no engine code.
+function expectedOeptc(o: { ages: (number | undefined)[]; kids: number; income: number; tax: number }) {
+  const couple = o.ages.length === 2;
+  const senior = (couple || o.kids === 0) && o.ages.some(a => a !== undefined && a >= 65);
+  const energy = Math.min(o.tax, 290);
+  if (!senior) {
+    const threshold = couple || o.kids > 0 ? 36309 : 29047; // the ordinary family / single thresholds
+    const property = Math.min(o.tax, 73 + Math.min(0.1 * o.tax, 944));
+    return Math.max(0, energy + property - 0.02 * Math.max(0, o.income - threshold));
+  }
+  const property = Math.min(o.tax, 617 + Math.min(0.1 * o.tax, 581));
+  const raw = Math.max(0, energy + property - 0.02 * Math.max(0, o.income - (couple ? 43571 : 36309)));
+  const [start, cutoff] = couple ? [45000, 60000] : [35000, 50000];
+  const grant = o.income >= cutoff ? 0 : Math.min(500, o.tax) - 0.0333 * Math.max(0, o.income - start);
+  return Math.max(0, raw - Math.max(0, Math.max(0, raw + grant - energy) - o.tax));
+}
+
+test("one OEPTC line, at the schedule the household is on, across ages, family shapes, bills and incomes", () => {
+  let seniors = 0;
+  for (const ages of [[undefined], [63], [64], [65], [80], [40, 40], [40, 64], [40, 65], [65, 65]])
+    for (const kids of [0, 1])
+      for (const tax of [300, 600, 1500, 4000])
+        for (const income of [20000, 45000, 70000]) {
+          const people = ages.map(age => ({ oth: income / ages.length, ...(age === undefined ? {} : { age }) }));
+          const r = householdOf(y, province("ON"), householdFor({ province: "ON", hh: { bill: tax, kids, people } }));
+          const lines = r.credits.filter(([n]) => n === OEPTC);
+          const where = `ages ${ages} kids ${kids} tax ${tax} income ${income}`;
+          assert.ok(lines.length <= 1, `${where}: the ordinary and senior credits are never both counted`);
+          near(lines[0]?.[1] ?? 0, expectedOeptc({ ages, kids, income, tax }), where);
+          if (ages.some(a => a !== undefined && a >= 65) && (ages.length === 2 || kids === 0)) seniors++;
+        }
+  // Two single seniors without a child and two senior couples with or without one, each over 12 bill and income pairs.
+  assert.equal(seniors, 2 * 12 + 2 * 2 * 12, "the sweep covers every senior-schedule household shape");
+});
+
+test("the grant and the credit together stay within the energy cost plus the occupancy cost (wrong readings fail)", () => {
+  // Low income, occupancy cost 600: the credit alone is 890 and the grant 500. Independent addition would pay 1,390,
+  // and capping the pair at the 600 bill would pay 600 and lose the energy component. The sheet's step 5 pays 890.
+  const pair = (tax: number) => {
+    const r = householdOf(
+      y,
+      province("ON"),
+      householdFor({ province: "ON", hh: { bill: tax, people: [{ oth: 30000, age: 70 }] } }),
+    ).breakdown.propertyRelief;
+    const entitled = (id: string) => r?.lines.find(l => l.program === id)?.entitled ?? Number.NaN;
+    return entitled(GRANT) + entitled(SENIOR);
+  };
+  assert.equal(pair(600), 890);
+  assert.notEqual(pair(600), 1390);
+  assert.notEqual(pair(600), 600);
+  for (const tax of [300, 600, 700, 790, 800, 4000])
+    assert.ok(pair(tax) <= 290 + tax + 1e-9, `tax ${tax}: the pair stays within energy 290 plus occupancy cost`);
+});
+
+test("Quebec: the 500 cap is on the new roll only, and co-owners' shares add to one whole grant (wrong readings fail)", () => {
+  const claim = (others?: number) =>
+    householdOf(
+      y,
+      province("QC"),
+      householdFor({
+        province: "QC",
+        hh: {
+          people: [{ oth: 40000, age: 66 }],
+          facts: {
+            qcOwnershipYears: 20,
+            qcPotentialGrant: 500,
+            qcPrecedingRollGrant: 120,
+            ...(others === undefined ? {} : { qcOtherClaims: others }),
+          },
+        },
+      }),
+    ).breakdown.propertyRelief?.lines.find(l => l.program === "qc-senior-municipal-tax-increase-grant")?.entitled;
+  // Capping the sum at 500 would give 500; the whole property has 620.
+  assert.equal(claim(), 620);
+  // Two co-owners: whatever the first takes, the second's claim is the rest, so together they claim 620 once.
+  for (const first of [0, 120, 300, 320, 620]) assert.equal(first + (claim(first) ?? Number.NaN), 620);
+  // Claiming the whole 620 each would double it.
+  assert.equal(claim(620), 0);
+});
+
+test("history scaling carries Toronto's and Quebec's dollar figures with the bill, not the years of ownership", () => {
+  const hh = householdFor({ province: "QC", hh: {} });
+  const facts = {
+    torontoPriorYearLevy: 3700,
+    torontoCarryover: 268,
+    qcOwnershipYears: 20,
+    qcPotentialGrant: 500,
+    qcPrecedingRollGrant: 120,
+    qcOtherClaims: 320,
+  };
+  assert.deepEqual(scaleHousehold({ ...hh, propertyReliefFacts: { QC: facts } }, 0.5).propertyReliefFacts, {
+    QC: {
+      torontoPriorYearLevy: 1850,
+      torontoCarryover: 134,
+      qcOwnershipYears: 20,
+      qcPotentialGrant: 250,
+      qcPrecedingRollGrant: 60,
+      qcOtherClaims: 160,
+    },
+  });
 });
