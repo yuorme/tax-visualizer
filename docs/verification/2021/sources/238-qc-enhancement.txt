@@ -1,0 +1,122 @@
+Title: Fall 2021 economic update: childcare enhancement, section E.1.1, table E.3 and chart E.1
+URL: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/mise-a-jour/AUTEN_updateNov2021.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1ae635e0712117061014f30e335b9281553e326d34c864e06077961ff6d40bfa
+Publication date modified: 2021-11-24
+PDF pages: 137-139 of 354
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 137 of 354 ---
+
+1.1 Enhancing the refundable tax credit for childcare
+expenses
+To quickly reduce financial pressure on families facing high costs in non-subsidized
+childcare services, the government is enhancing the refundable tax credit for
+childcare expenses, beginning in the 2021 taxation year.
+A person who is working, studying or actively seeking employment is entitled to a
+refundable tax credit based on their family income and eligible childcare expenses2
+paid for children attending a non-subsidized daycare.
+The enhanced tax credit is intended to ensure that parents pay a net fee that is
+relatively equivalent to that of a subsidized daycare, regardless of their family
+income.
+The eligible expense limit for children under 7 years old is increased to cover a rate
+of $40 per day for a full year, that is, 260 days of care. In addition, the tax credit rates
+have been increased to provide more generous tax assistance.
+— The limit for disabled children is increased, as well.
+Overall, the enhancement of the tax credit will have a financial impact of about
+$215 million per year, or $1.1 billion over five years, and will affect some
+385 000 families.
+Benefiting from the enhanced tax credit more quickly
+Families that claim the refundable tax credit for childcare expenses will benefit from the
+enhancement for the 2021 taxation year after they file their tax returns next spring.
+To benefit more quickly from the enhancement for 2022, families can apply for an
+advance refund using the Tax Credit for Childcare Expenses: Application for Advance
+Payments form (TPZ-1029.8.F-V) or through My Account for individuals on the Revenu
+Québec website.
+Families that have already applied for advance payment for the 2022 taxation year will
+have their advance refund automatically adjusted by Revenu Québec in the first months
+of 2022.
+2 Eligible childcare expenses are those paid, in respect of a child who is under 16 years of age or
+who is dependent because of a mental or physical impairment, to an individual, a daycare centre,
+a boarding school or a summer camp, with the exception of the reduced parental contribution paid
+to a subsidized daycare.
+Update on Québec's Economic
+E.6 and Financial Situation
+
+--- PDF page 138 of 354 ---
+
+ESECTION
+ Limit covering a gross rate of $40 per day
+The limit for qualifying childcare expenses for children under 7 years old is increased
+to $10 400 per year, beginning in 2021, which is equivalent to a daily rate of $40 for
+a child attending daycare full-time, or 260 days.
+— This limit covers the average amount claimed in advance by parents in 2021,
+which is $39.64 per day.
+— For parents whose children do not attend childcare all year, this new limit may
+cover a daily rate higher than $40.
+— For example, the tax credit covers a daily rate of nearly $58 for a child who
+is in childcare for only 180 days a year.
+This limit is also indexed annually and will reach $10 675 in 2022, the equivalent of
+a daily rate of $41.06.
+To provide more support for families with a disabled child, the limit that applies to
+disabled children will be increased to $14 230 in 2021 and indexed to $14 605
+in 2022.
+TABLE E.3
+Increase in the limits applicable to qualified childcare expenses – 2021
+(dollars)
+Under age 7 Disabled School age(1)
+Current limit 9 950 13 615 5 235
+New limit 10 400 14 230 5 235
+ENHANCEMENT +450 +615 —
+(1) These are children aged 7 to 15 without disabilities.
+Supporting Families
+and Helping Communities E.7
+
+--- PDF page 139 of 354 ---
+
+l
+l l
+ Greater proportion of childcare expenses refunded
+The changes made to the tax credit table assure parents that the government will
+refund to them, through the tax credit, at least two thirds of either their qualifying
+childcare expenses or the limit, as applicable.
+The tax assistance is enhanced by:
+— adding a new tier, at a rate of 78%, for households with family incomes up to
+$21 000;
+— increasing the rate to 70% for families with a family income between $43 880
+and $101 490;
+— increasing the minimum rate in the table from 26% to 67%, which is now reached
+at a family income of over $101 490.
+CHART E.1
+Enhancement of the refundable tax credit rates for childcare expenses
+– 2021
+20
+30
+40
+50
+60
+70
+80
+90
+Tax credit rate (%)
+Former rate
+Enhanced rate
+75%
+78%
+70% 67%
+26%
+60% 57%
+$21 000 $101 490 $165 030
+0 25 000 50 000 75 000 100 000 125 000 150 000 175 000 200 000
+Family income ($)
+ Similar net rates, regardless of income
+With the current refundable tax credit for childcare expenses and a gross daily rate
+of $40, parents are generally paying a net daily rate of about $5 more than at a
+subsidized $8.50 daycare, for family incomes up to $150 000.
+— Above this family income, parents may pay a net rate three times as high as the
+subsidized childcare rate.
+The enhancement of this tax credit will allow families to pay a daily rate comparable
+to the subsidized rate, regardless of their family income.
+Update on Québec's Economic
+E.8 and Financial Situation
