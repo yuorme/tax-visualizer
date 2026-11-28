@@ -72,6 +72,12 @@ workersBenefit: # Published 2019 Schedule 6; disability supplement excluded.
     coupleKids: [0.14, 3600, 16584, 18540]
 
 sources:
+  - label: "Gasoline fuel tax: Excise Tax Act Schedule I: version 2012-06-29 to 2026-06-17"
+    url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-sched200398-20120629.html
+  - label: "Gasoline fuel tax: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement"
+    url: https://laws-lois.justice.gc.ca/PDF/tops/eng/E.pdf
+  - label: "Gasoline fuel tax: Finance Canada Budget Plan 1995: gasoline excise, printed pages 174 and 189"
+    url: https://budget.canada.ca/archives/budget95/binb/budget1995-eng.pdf
   - {"label": "Canada child benefit (CCB) - calculation sheet for the", "url": "https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ccb18byclc-e.pdf"}
   - {"label": "Income Tax Act", "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20-20190621.html"}
   - {"label": "Report on Federal Tax Expenditures - Concepts, Estimates and Evaluations 2020: part 5", "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2020/part-5.html"}
@@ -98,3 +104,6 @@ driving:
   efficiencySource: Natural Resources Canada's 2023 on-road average for gasoline cars and light trucks, weighted by how far each type is driven
   distanceSource: 2009 Canadian Vehicle Survey
   estimated: true
+
+fuelTax:
+  gasoline: 0.10

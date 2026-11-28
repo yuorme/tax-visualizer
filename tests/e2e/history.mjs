@@ -39,7 +39,8 @@ export async function checkHistoryCoverageNotes(p) {
         );
       }
       assert.ok(tip.includes("The federal childcare expense deduction is modelled only from 2025"));
-      assert.ok(tip.includes("Gasoline fuel tax (excluding carbon pricing) is modelled only from 2025"));
+      // #236: ordinary gasoline tax now covers every installed year, so it has no partial-coverage warning.
+      assert.doesNotMatch(tip, /Gasoline fuel tax \(excluding carbon pricing\) is modelled only from/);
       assert.ok(!tip.includes("carbon pricing is modelled only from 2025"));
       assert.ok(tip.includes("year-to-year changes can also reflect model coverage"));
       const box = await p.locator("#tip").boundingBox();

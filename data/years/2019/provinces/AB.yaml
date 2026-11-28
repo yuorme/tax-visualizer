@@ -30,6 +30,12 @@ childBenefit:
     workingPhaseOut: 0.04
     minAnnual: 10
 sources:
+  - label: "Gasoline fuel tax: Historical fuel tax rates"
+    url: https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf
+  - label: "Gasoline fuel tax: City of Calgary Financial Task Force, Report and Recommendations (2020)"
+    url: https://www.calgary.ca/content/dam/www/cfod/finance/documents/financial-task-force/Report-and-Recommendations.pdf
+  - label: "Gasoline fuel tax: City of Calgary RouteAhead, council-approved July 2023, section 5.2.3"
+    url: https://www.calgary.ca/content/dam/transit/plans---projects/RouteAhead_Council%20Approved_July%202023.pdf
   - {label: "CRA, AB 428 for 2019", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-c/5009-c-19e.pdf}
   - {label: "CRA, AB 428 worksheet for 2019", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-d/5009-d-19e.pdf}
   - {label: "CRA, T 4114-19: July 2019–June 2020 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2019/arc-cra/Rv1-36-2019-eng.pdf?download=1}
@@ -90,3 +96,5 @@ carbon:
             rate: [0.0267, 0.04]
             minAnnual: 100
             weight: 0.25
+
+fuelTax: {gasoline: 0.13}

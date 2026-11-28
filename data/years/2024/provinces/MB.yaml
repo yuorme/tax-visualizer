@@ -30,6 +30,22 @@ credits:
     params: {schoolTaxShare: 0.5105930650245583, schoolRebateRate: 0.5, educationCreditMax: 350, renterMax: 525}
     estimated: true
 sources:
+  - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 8, 2018 to February 28, 2019"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=F192&dt=2019-02-28
+  - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 3, 2022 to December 6, 2023"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=F192&dt=2023-12-06
+  - label: "Gasoline fuel tax: IEA Energy Prices and Taxes for OECD Countries 2019, Canada energy taxation"
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf
+  - label: "Gasoline fuel tax: IEA Energy Prices April 2024 edition, Canada excise tax municipalities"
+    url: https://iea.blob.core.windows.net/assets/eae8fd6e-371f-4daf-a87f-4d75a72334ac/EnergyPricesDocumentation.pdf
+  - label: "Gasoline fuel tax: Manitoba Finance FUEL 23-01, Fuel Tax Holiday, revised September 2024"
+    url: https://www.gov.mb.ca/finance/taxation/pubs/bulletins/noticefuel2301.pdf
+  - label: "Gasoline fuel tax: The Fuel Tax Amendment Act (Fuel Tax Holiday), S.M. 2023 c. 49"
+    url: https://web2.gov.mb.ca/laws/statutes/2023/pdf/c04923.pdf
+  - label: "Gasoline fuel tax: Fuel Tax Rates Regulation, M.R. 45/2024, registered June 14, 2024"
+    url: https://web2.gov.mb.ca/laws/regs/annual/2024/045.pdf
+  - label: "Gasoline fuel tax: Fuel Tax Rates Regulation amendment, M.R. 92/2024, registered September 27, 2024"
+    url: https://web2.gov.mb.ca/laws/regs/annual/2024/092.pdf
   - {label: "CRA, 2024 MB428-A (family benefit bases and individual net-income taper)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-24e.pdf}
   - {label: "CRA, 2024 Manitoba guide (family benefit child eligibility, exclusions and higher-income spouse)", url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/manitoba/5007-pc.html}
   - {label: "CRA, MB428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-c/5007-c-24e.pdf}
@@ -100,3 +116,5 @@ carbon:
             firstChild: 75
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0}

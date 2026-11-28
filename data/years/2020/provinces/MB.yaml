@@ -31,6 +31,14 @@ credits:
     params: {schoolTaxShare: 0.5327180903244559, schoolRebateRate: 0, educationCreditMax: 700, renterMax: 700, renterShare: 0.2}
     estimated: true
 sources:
+  - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 8, 2018 to February 28, 2019"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=F192&dt=2019-02-28
+  - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 3, 2022 to December 6, 2023"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=F192&dt=2023-12-06
+  - label: "Gasoline fuel tax: IEA Energy Prices and Taxes for OECD Countries 2019, Canada energy taxation"
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf
+  - label: "Gasoline fuel tax: IEA Energy Prices April 2024 edition, Canada excise tax municipalities"
+    url: https://iea.blob.core.windows.net/assets/eae8fd6e-371f-4daf-a87f-4d75a72334ac/EnergyPricesDocumentation.pdf
   - {label: "CRA, 2020 MB428-A (family benefit bases and individual net-income taper)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-a/5007-a-20e.pdf}
   - {label: "CRA, 2020 Manitoba guide (family benefit child eligibility, exclusions and higher-income spouse)", url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/manitoba/5007-pc/information-residents-manitoba.html}
   - {label: "CRA, MB428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-c/5007-c-20e.pdf}
@@ -79,3 +87,5 @@ carbon:
             firstChild: 121
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.14}
