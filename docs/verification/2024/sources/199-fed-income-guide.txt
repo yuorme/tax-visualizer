@@ -1,0 +1,169 @@
+Title: CRA 2024 federal income tax guide: OAS and CPP/QPP income
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803
+Publication date modified: 2025-02-12
+PDF pages: 12,57 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 57 ---
+
+canada.ca/fed-tax-information 12
+contributions you made to the plan if you did not use
+them on a previous year’s return. For more information,
+see archived Interpretation Bulletin IT-428
+● certain goods and services tax/harmonized sales tax
+(GST/HST) and Quebec sales tax (QST) rebates if you
+are an employee who paid and deducted union dues or
+employment expenses in 2023 or earlier, and you
+received a GST/HST or QST rebate in 2024 for those
+dues or expenses. Report the rebate you received on
+line 10400 of your return. A rebate you can claim capital
+cost allowance on is treated differently. For more
+information, see Chapter 10 of Guide T4044,
+Employment Expenses
+● royalties shown in box 17 of a T5 slip received for your
+work or invention if there are no associated expenses
+(Royalties received in the course of a business, or related
+incurred expenses, should be reported as
+self-employment income on line 13500 of your return.
+Other types of royalties should be reported on line 12100
+of your return. For more information, see Income Tax
+Folio S4-F14-C1, Artists and Writers)
+Line 11300 – Old age security (OAS) pension
+Enter the amount of taxable pension benefits from box 18 of
+your T4A(OAS) slip. If you have not received your
+T4A(OAS) slip, go to canada.ca/esdc or call 1-800-277-9914.
+Line 11400 – CPP or QPP benefits
+Enter the amount of taxable Canada Pension Plan (CPP) or
+Quebec Pension Plan (QPP) benefits from box 20 of your
+T4A(P) slip. If you have not received your T4A(P) slip, go
+to canada.ca/esdc or call 1-800-277-9914.
+Box 16 – Disability benefit
+Enter this amount on line 11410 of your return. This amount
+is already included in box 20. Do not add it to your income
+on your return.
+Box 17 – Child benefit
+This amount is already included in box 20.
+Report a child benefit only if you received it because you
+were the child of a deceased or disabled contributor. Any
+benefit paid for your children is considered their income
+even if you received the payment.
+Box 18 – Death benefit
+This amount is already included in box 20.
+Do not report this amount if you are filing a return for a
+deceased person.
+If you received this amount as the beneficiary of the
+deceased person’s estate, include it on line 13000 of your
+return unless a T3 Trust Income Tax and Information
+Return is being filed for the estate.
+For more information, go to canada.ca/taxes-deceased,
+and see Guide T4013, T3 Trust Guide.
+Lump-sum benefits
+If you received a lump-sum CPP or QPP payment in 2024,
+parts of which were for previous years, report the whole
+payment amount on line 11400 of your 2024 return.
+If the total of the parts that relate to previous years is $300
+or more, the CRA will calculate the tax payable on those
+parts as if you received them in those years only if the
+result is better for you. The CRA will tell you the result on
+your notice of assessment or reassessment.
+Attach a letter from Service Canada to your paper return
+showing the amount of the lump-sum benefit payment that
+relates to the previous years unless these amounts are
+shown on your T4A(P) slip.
+Line 11500 – Other pensions and superannuation
+Report any other pensions and superannuation you
+received as shown on the back of your information slips.
+For a summary of where retirement income should be
+reported, see the table on page 57.
+Pension income splitting
+You may be able to make a joint election with your spouse
+or common-law partner to split the payments that you
+reported on line 11500 of your return if you and your
+spouse or common-law partner were:
+● residents of Canada on December 31, 2024 (or on the
+date of death for the individual who died)
+● not living separate and apart from each other, because of
+a breakdown in your marriage or common-law
+relationship, at the end of the year and for a period of
+90 days or more beginning in the year
+To make this election, you and your spouse or common-law
+partner must complete Form T1032, Joint Election to Split
+Pension Income. The transferring spouse or common-law
+partner must report the full amount of income on line 11500
+of their return and claim a deduction for the elected split
+pension amount on line 21000 of their return.
+Pensions from a foreign country
+Report in Canadian dollars your gross foreign pension
+income received in the year (see “Reporting foreign income
+and other foreign amounts” on page 10).
+Attach a note to your paper return identifying the type of
+pension that you received from a foreign country and the
+country that it came from.
+In some cases, amounts that you receive may not be
+considered pension income and may have to be reported
+somewhere else on your return.
+United States individual retirement arrangement (IRA)
+If you received amounts from an IRA or converted an IRA to
+a “Roth” IRA during the year, call the CRA.
+You can claim a deduction on line 25600 of your return for
+the part of your foreign pension income that is tax-free in
+Canada because of a tax treaty. See line 25600 on
+page 29.
+
+--- PDF page 57 of 57 ---
+
+57 canada.ca/fed-tax-information
+Retirement income summary table
+Use the following table to find out where to report your retirement income on your return.
+If you entered an amount on line 11500 of your return, you are eligible for pension income splitting (lines 11600 and 21000)
+and the pension income amount (line 31400).
+Use the chart for line 31400 of the Federal Worksheet to calculate the amount to enter on line 31400 of your return or on
+line 1 of your Form T1032, Joint Election to Split Pension Income, if applicable.
+Slip Box number Conditions Report on
+T3 Box 31 None line 11500
+Boxes 22, 26 None line 13000
+T4 Boxes 66, 67 None line 13000
+T4A Box 016 None line 11500
+Boxes 018(1), 106 None line 13000
+(1) Lump-sum payments from an SPP or money purchase RPP are reported on line 11500 of your return if you are 65 years
+of age or older on December 31, 2024, or you received the amount upon the death of your spouse or common-law
+partner. In all other cases, report the amount on line 13000 of your return.
+Boxes 024, 194 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+All other cases line 13000
+Box 133 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+Variable payment life annuity payments out of a money purchase RPP line 11500
+All other cases line 13000
+T4A(OAS) Box 18 None line 11300
+T4A(P) Box 20 None line 11400
+T4A-RCA Boxes 14, 16, 18, 20 None(2) line 13000
+(2) If there is an amount in box 17 of your T4A-RCA slip, it is already included in box 16 and is eligible for pension
+income splitting.
+T4RIF Boxes 16, 22 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+If the amount in box 22 is negative line 23200
+All other cases line 13000
+Box 18 See Information Sheet RC4178, Death of a RRIF Annuitant, PRPP Member, or ALDA
+Annuitant
+line 13000
+T4RSP Box 16 ● You were 65 or older on December 31, 2024;(3) or
+● You received the amount upon the death of your spouse or common-law partner(3)
+line 12900
+All other cases line 12900
+(3) This amount is eligible for pension income splitting and the pension income amount.
+Boxes 18, 20, 22,
+26, 28
+None line 12900
+If the amount in box 28 is negative line 23200
+Box 34 See Information Sheet RC4177, Death of an RRSP Annuitant line 12900
+T5 Box 19 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+All other cases line 12100

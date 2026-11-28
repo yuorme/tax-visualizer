@@ -1,0 +1,161 @@
+Title: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - April to June 2019
+URL: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-april-june.html
+Fetched: 2026-11-28
+SHA-256 of the original: 6e3052ae2eb56ead2c4877756ff8a00d2cc66acb9b9ea39348edb30d295dd223
+Publication date modified: 2019-04-01
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - April to June 2019
+
+Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - April to June 2019
+[PDF - 112 KB]
+
+## On this page
+
+- Canada Pension Plan and Quebec Pension Plan
+- Disability and survivor amounts
+- Calculation of CPP maximum monthly amounts for new benefits
+- Old Age Security
+- OAS forecasted expenditures, 2018 to 2019 (in millions)
+- Other CPP/QPP figures
+- CPP/QPP forecasted expenditures, 2018 to 2019 (millions)
+- Contact us
+
+Canada Pension Plan (CPP) and Quebec Pension Plan (QPP) - Type of benefit
+| New benefits Maximum amount 2019 | Number of benefits January 2019 | Amounts paid January 2019
+CPP Footnote 1 | QPP Footnote 1 | CPP | QPP | CPP (in millions) | QPP (in millions)
+Retirement (at age 65) | $1,154.58 | $1,154.58 | 5,246,705 | 1,896,440 | $3,098.3 | $996.1
+Post–Retirement Benefit (CPP) (at age 65) Footnote 2 | $28.86 | not applicable | 3,256,813 | not applicable | $44.3 | not applicable
+Retirement Pension Supplement (QPP) | not applicable | $21.83 | not applicable | 644,692 | not applicable | $18.3
+Disability | $1,362.30 | $1,362.27 | 339,958 | 61,554 | $318.7 | $63.3
+Survivor – younger than 65 | $626.63 | (Details QPP) | 215,930 | 62,395 | $92.9 | $44.7
+Survivor – 65 and older | $692.75 | $692.75 | 913,158 | 310,734 | $292.3 | $101.0
+Total - Survivor benefits Footnote 3 | not applicable | not applicable | 1,129,088 | 373,129 | $385.2 | $145.7
+Children of disabled contributor | $250.27 | $79.46 | 78,819 | 6,747 | $19.7 | $0.8
+Children of deceased contributor | $250.27 | $250.27 | 59,088 | 12,411 | $14.8 | $3.2
+Death (maximum one-time payment) | $2,500.00 | $2,500.00 | 9,991 | 5,470 | $22.9 | $13.5
+Total - CPP/QPP benefits Footnote 3 | not applicable | not applicable | 6,863,649 | 2,355,751 | $3,903.9 | $1,240.9
+Combined benefits
+Survivor/retirement (retirement at 65) | $1,154.58 | $1,154.58 | 863,724 | 278,296 | $730.3 | $211.5
+Survivor/disability | $1,362.30 | not applicable | 14,041 | 1,917 | $15.1 | $2.3
+Total - Combined benefits Footnote 3 | not applicable | not applicable | 877,765 | 280,213 | $745.4 | $213.8
+
+Disability and survivor amounts
+| Flat amount | Earnings-related portion | Total
+CPP disability benefit | $496.36 | $865.94 | $1,362.30
+CPP post-retirement disability benefit Footnote 4 | $496.36 | $0.00 | $496.36
+CPP survivor benefit – younger than 65 | $193.66 | $432.97 | $626.63
+QPP disability benefit | $496.33 | $865.94 | $1,362.27
+QPP additional amount for disability Footnote 4 | $496.33 | $0.00 | $496.33
+
+Details of QPP benefits
+QPP survivor benefit – younger than 45
+| Flat amount | Earnings-related portion | Total
+Not disabled, no child | $127.12 | $432.97 | $560.09
+Not disabled, with child | $460.85 | $432.97 | $893.82
+Disabled | $496.33 | $432.97 | $929.30
+QPP survivors - age 45 to 64 | $496.33 | $432.97 | $929.30
+
+## Calculation of CPP maximum monthly amounts for new benefits
+
+Retirement:
+25% of 1/12 of the average year's maximum pensionable earnings (YMPE) for the last five years
+
+Disability:
+(retirement x 0.75) + flat amount ($496.36)
+
+Survivor:
+
+- younger than 65: (retirement x 0.375) + flat amount ($193.66)
+- 65 and older: retirement x 0.60
+
+Post Retirement:
+1/40 of the retirement benefit
+
+Old Age Security (OAS) - Type of benefit
+| April to June 2019 | January 2019
+Maximum amount Footnote 5 | Income level cut-off Footnote 6 | Income level cut-off for top-ups Footnote 6 | Number of benefits | Amount paid (in millions)
+Old Age Security pension (at age 65) Footnote 7, Footnote 8 | $601.45 | not applicable | not applicable | 6,268,753 | $3,556.9
+Guaranteed Income Supplement (GIS)
+Single | $898.32 | $18,240 | $8,720 | 1,208,592 | $710.5
+Spouse/common-law partner of someone who:
+does not receive an OAS pension | $898.32 | $43,728 | $17,440 | 99,386 | $54.1
+receives an OAS pension | $540.77 | $24,096 | $7,840 | 669,637 | $233.0
+is an Allowance recipient | $540.77 | $43,728 | $7,840 | 51,235 | $24.4
+Total - GIS Footnote 3 | not applicable | not applicable | not applicable | 2,028,850 | $1,022.0
+Allowance | $1,142.22 | $33,744 | $7,840 | 51,227 | $25.2
+Allowance for the Survivor | $1,361.56 | $24,552 | $8,720 | 22,387 | $16.3
+Total - Allowance and Allowance for the Survivor Footnote 3 | not applicable | not applicable | not applicable | 73,614 | $41.6
+
+Other CPP/QPP figures
+| CPP | QPP
+Year's maximum pensionable earnings (YMPE) (2019) | $57,400.00 | $57,400.00
+Year's basic exemption (2019) | $3,500.00 | $3,500.00
+Contributions (2017–2018) | $48,452 million | $14,700 million
+Number of contributors (2016) | 14.1 million | (estimated) 4.1 million
+Indexation rate (January 2019) | 2.3% | 2.3%
+| Base | Enhancement | Total | Base | Enhancement | Total
+Contribution rate for employee/employer | 4.95% | 0.15% | 5.1% | 5.4% | 0.15% | 5.55%
+Employee/employer maximum contribution | $2,668.05 | $80.85 | $2,748.90 | $2,910.60 | $80.85 | $2,991.45
+Contribution rate for self-employed | 9.9% | 0.3% | 10.2% | 10.8% | 0.3% | 11.1%
+Self-employed maximum contribution | $5,336.10 | $161.70 | $5,497.80 | $5,821.20 | $161.70 | $5,982.90
+
+OAS and CPP/QPP forecasted expenditures, 2018–2019 (in billions)
+OAS | CPP | QPP
+$53.7 | $47.1 | $14.9
+
+## Contact us
+
+Telephone: 1-800-277-9914
+TTY: 1-800-255-4786
+
+## Footnotes
+
+Footnote 1
+
+These amounts do not include amounts from the CPP/QPP enhancement. While entitlement to enhanced benefits begins in 2019, such benefits will not be paid until 2020 following the receipt of 2019 contribution information.
+
+Return to first footnote 1 referrer
+
+Footnote 2
+
+Each year a valid contribution is made to the CPP while a retirement pension is being received, the person becomes eligible for a post-retirement benefit (PRB) in January of the following year and thus can receive more than one PRB.
+
+Return to footnote 2 referrer
+
+Footnote 3
+
+Total may not add up due to rounding.
+
+Return to first footnote 3 referrer
+
+Footnote 4
+
+This amount is added to the retirement benefit.
+
+Return to first footnote 4 referrer
+
+Footnote 5
+
+The maximum amount includes the top-ups for the GIS and the Allowances.
+
+Return to footnote 5 referrer
+
+Footnote 6
+
+The income level cut-offs do not include the OAS pension and the first $3,500 of employment income.
+
+Return to first footnote 6 referrer
+
+Footnote 7
+
+The OAS pension repayment range in 2019 is from $77,580 to $125,696.
+
+Return to footnote 7 referrer
+
+Footnote 8
+
+Individuals can defer receiving the OAS pension beyond age 65 in exchange for a higher pension. The monthly OAS pension is increased by 0.6% for every month it is delayed up to a maximum of 36% at age 70.
+
+Return to footnote 8 referrer

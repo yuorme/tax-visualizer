@@ -1,0 +1,58 @@
+Title: CRA 2019 federal income tax guide: OAS and CPP/QPP income
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3
+Publication date modified: 2020-05-07
+PDF pages: 18 of 55
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 55 ---
+
+18
+Line 11300 – Old age security (OAS) pension
+If you have not received your T4A(OAS) slip, go to canada.ca/esdc or call 1-800-277-9914.
+You may have to repay OAS benefits. For more information, see line 23500 of the return.
+Line 11400 – CPP or QPP benefits
+If you have not received your T4A(P) slip, go to canada.ca/esdc or call 1-800-277-9914.
+Lump-sum benefits – If you received a lump-sum CPP or QPP payment in 2019, parts of which were for previous years,
+you have to report the whole payment on line 11400 of your return for 2019. However, if the total of the parts that relate to
+previous years is $300 or more, the CRA will calculate the tax payable on those parts as if you received them in those years
+only if the result is better for you. The CRA will tell you the results on your notice of assessment or reassessment.
+CPP or QPP disability benefit (box 16)
+Report on line 11410 of your return, your CPP or QPP disability benefits shown in box 16. This amount is already included
+in your income on line 11400 of your return, so do not add it again when you calculate your total income on line 15000 of
+your return.
+CPP or QPP child benefit (box 17)
+Report a child benefit only if you received it because you were the child of a deceased or disabled contributor. Any benefits
+paid for your children are their income, even if you received the payment.
+CPP or QPP death benefit (box 18)
+Do not report this amount if you are filing a return for a deceased person. If you received this amount and you are a
+beneficiary of the deceased person’s estate, report it on line 13000 of your return unless a T3 Trust Income Tax and
+Information Return is being filed for the estate. For more information, see Guide T4011, Preparing Returns for Deceased
+Persons.
+Line 11500 – Other pensions and superannuation
+See the back of your slips and the summary table for retirement income located after line 10400 of this guide to find out
+where to report the amount.
+Pension income splitting
+You may be able to make a joint election with your spouse or common-law partner to split your pension, annuity, pooled
+registered pension plan, registered retirement income fund (including life income fund), and specified pension plan
+payments you reported on line 11500 of your return if both of the following apply:
+■ you were both residents of Canada on December 31, 2019 (or were residents of Canada on the date of death)
+■ neither of you were, because of a breakdown in your marriage or common-law relationship, living separate and apart
+from each other at the end of the year and for a period of 90 days or more beginning in the year
+To make this election, you and your spouse or common-law partner must complete Form T1032, Joint Election to Split
+Pension Income. The transferring spouse or common-law partner must still report the full amount of income on line 11500
+of their return, but can claim a deduction for the elected split pension amount on line 21000 of their return.
+Pensions from a foreign country
+Report in Canadian dollars your gross foreign pension income received in the year. See “Report foreign income and other
+foreign amounts” at the beginning of Step 2 – Total income of this guide. In some cases, amounts you receive may not be
+considered pension income and you may have to report them elsewhere on your return.
+United States individual retirement arrangement (IRA) – If during the year you received amounts from an IRA or
+converted an IRA to a “Roth” IRA, call the CRA.
+Note
+You can claim a deduction on line 25600 of your return for the part of your foreign pension income that is tax-free in
+Canada because of a tax treaty.
+United States Social Security – Report on line 11500 of your return the full amount, in Canadian dollars, of your U.S. Social
+Security benefits and any U.S. Medicare premiums paid on your behalf. You can claim a deduction for part of this income.
+See Line 25600 of this guide.

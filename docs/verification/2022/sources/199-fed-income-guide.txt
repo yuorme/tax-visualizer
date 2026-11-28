@@ -1,0 +1,175 @@
+Title: CRA 2022 federal income tax guide: OAS and CPP/QPP income
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-22e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 902e17b14d90b8b84fecac6f1e83061c9afe4e77d52178ad9551ac78517db04a
+Publication date modified: 2022-11-25
+PDF pages: 12,32 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 32 ---
+
+12 5000-G(E)
+Member of the clergy
+If you received a housing allowance or an amount for
+eligible utilities as a member of the clergy and the amount is
+shown in box 14 of your T4 slips, subtract the amount in
+box 30 of your T4 slips from the amount in box 14 and
+include the difference on line 10100 of your return.
+Report the amount from box 30 of your T4 slips on
+line 10400 of your return.
+Line 10400 – Other employment income
+Report the total of the following amounts:
+● amounts from your T4, T4A, and T4PS slips as instructed
+on the back of these slips
+● employment income not reported on a T4 slip such as
+tips and occasional earnings. Fees for services shown in
+box 048 of your T4A slips must be reported on the
+applicable self-employment lines (13499 to 14300) of
+your return
+● net research grants – Subtract your expenses from the
+grant you received and report the net amount on
+line 10400 of your return. Your expenses cannot be
+more than the amount of your grant. For more
+information, see Guide P105, Students and Income Tax
+● clergy’s housing allowance or an amount for eligible
+utilities from box 30 of your T4 slips. You may be able to
+claim a deduction on line 23100 of your return. If a
+housing allowance or an amount for eligible utilities is
+shown in box 14 of your T4 slips, subtract the amount in
+box 30 of your T4 slips from the amount in box 14 and
+include the difference on line 10100 of your return
+● foreign employment income – Report your earnings in
+Canadian dollars (see “Report foreign income and other
+foreign amounts” on page 11). If the amount on your
+United States W-2 slip has been reduced by contributions
+to a 401(k), 457, or 403(b) plan, US Medicare and
+Federal Insurance Contributions Act (FICA), you must
+add these contributions to your foreign employment
+income on line 10400 of your Canadian return. These
+contributions may be deductible. See line 20700 on
+page 17
+● income-maintenance insurance plans (wage-loss
+replacement plans) from box 107 of your T4A slips.
+You may not have to report the full amount on your
+return. Report the amount you received minus
+contributions you made to the plan after 1967 if you did
+not use them on a previous year’s return. For more
+information, see archived Interpretation Bulletin IT-428,
+Wage Loss Replacement Plans
+● certain goods and services tax/harmonized sales tax
+(GST/HST) and Quebec sales tax (QST) rebates –
+If you are an employee who paid and deducted union
+dues or employment expenses in 2021 or earlier, and
+you received a GST/HST or QST rebate in 2022 for those
+dues or expenses, report the rebate you received on
+line 10400 of your return. However, a rebate on which
+you can claim capital cost allowance is treated differently.
+For more information, see Chapter 10 in Guide T4044,
+Employment Expenses
+● royalties – Report these amounts on line 10400 of your
+return if you received them for a work or invention of
+yours. Report other royalties (other than those included
+on line 13500 of your return) on line 12100 of your return
+Line 11300 – Old age security (OAS) pension
+Enter the amount of taxable pension benefits from box 18 of
+your T4A(OAS) slip. If you have not received your
+T4A(OAS) slip, go to canada.ca/esdc or call 1-800-277-9914.
+Line 11400 – CPP or QPP benefits
+Enter the amount of taxable Canada Pension Plan (CPP) or
+Quebec Pension Plan (QPP) benefits from box 20 of your
+T4A(P) slip. If you have not received your T4A(P) slip, go
+to canada.ca/esdc or call 1-800-277-9914.
+Box 16 - Disability benefit
+Enter this amount on line 11410 of your return. This amount
+is already included in box 20. Do not add it to your income
+on your return.
+Box 17 - Child benefit
+This amount is already included in box 20.
+Report a child benefit only if you received it because you
+were the child of a deceased or disabled contributor. Any
+benefit paid for your children is considered their income
+even if you received the payment.
+Box 18 - Death benefit
+This amount is already included in box 20.
+Do not report this amount if you are filing a return for a
+deceased person.
+If you received this amount as the beneficiary of the
+deceased person’s estate, include it on line 13000 of your
+return unless a T3 Trust Income Tax and Information
+Return is being filed for the estate.
+For more information, see Guide T4011, Preparing Returns
+for Deceased Persons, and Guide T4013, T3 Trust Guide.
+Lump-sum benefits
+If you received a lump-sum CPP or QPP payment in 2022,
+parts of which were for previous years, report the whole
+payment amount on line 11400 of your 2022 return.
+If the total of the parts that relate to previous years is $300
+or more, the CRA will calculate the tax payable on those
+parts as if you received them in those years only if the
+result is better for you. The CRA will tell you the result on
+your notice of assessment or reassessment.
+Line 11500 – Other pensions and superannuation
+Report any other pensions and superannuation you
+received as shown on the back of your information slips.
+For a summary of where retirement income should be
+reported, see the table on page 32.
+
+--- PDF page 32 of 32 ---
+
+32 5000-G(E)
+Retirement income summary table
+Use the following table to find out where to report your retirement income on your return. If you entered an amount on
+line 11500 of your return, you are eligible for pension income splitting (lines 11600 and 21000) and the pension income
+amount (line 31400). See the chart for line 31400 of the Federal Worksheet to calculate the amount to enter on line 31400 of
+your return or on line 1 of your Form T1032, Joint Election to Split Pension Income, if applicable.
+Slip Box number Conditions Where to report the
+amount on your return
+T3 Box 31 None line 11500
+Boxes 22, 26 None line 13000
+T4 Boxes 66, 67 None line 13000
+T4A Box 016 None line 11500
+Boxes 018, 106 None line 13000
+Boxes 024, 194 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 13000
+Box 133 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+Variable payment life annuity payments out of a money purchase RPP at
+any age
+line 11500
+All other cases line 13000
+T4A(OAS) Box 18 None line 11300
+T4A(P) Box 20 None line 11400
+T4A-RCA Boxes 14, 16, 18, 20 None (1) line 13000
+T4RIF Boxes 16, 22 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+If the amount in box 22 is negative line 23200
+All other cases line 13000
+Box 18 See Information Sheet RC4178, Death of a RRIF Annuitant or a PRPP
+Member
+line 13000
+T4RSP Box 16 ● You were 65 or older on December 31, 2022;(2) or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner (2)
+line 12900
+All other cases line 12900
+Boxes 18, 20, 22,
+26, 28
+None line 12900
+If the amount in box 28 is negative line 23200
+Box 34 See Information Sheet RC4177, Death of an RRSP Annuitant line 12900
+T5 Box 19 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 12100
+(1) If there is an amount in box 17 of your T4A-RCA slip, it is already included in box 16 and is eligible for pension income
+splitting.
+(2) This amount is eligible for pension income splitting and the pension income amount.
