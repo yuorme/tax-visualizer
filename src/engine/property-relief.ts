@@ -375,10 +375,10 @@ const BUILT_IN: BuiltIn = {
       eligible: { reduction, adjustedIncome: adjusted },
     };
   },
-  // OSHPTG (CRA Q&A, "How much is the grant"): the lesser of $500 and the property tax paid, less 3.33% of adjusted
-  // family net income over $35,000 (single) or $45,000 (couple), and nothing at or above $50,000 / $60,000. One spouse
-  // aged 64 at the prior year end is enough, and an owner is needed. The household's bill is its own share. Prior-year
-  // tax and income are proxied by this year's (an estimate).
+  // OSHPTG (Taxation Act s.104.1(3), (7)-(8)): cap paid tax, then subtract the income reduction. Calculated grants
+  // above the small-payment threshold receive at least the statutory minimum; the income cutoff still applies.
+  // One spouse meeting the prior-year age test is enough, and an owner is needed. The bill is the household's own
+  // share. Prior-year tax and income are proxied by this year's (an estimate).
   "ontario-senior-homeowners-property-grant": (rule, ctx) => {
     const q = rule.params;
     if (ctx.reflected > 0) return incomplete(`the grant is paid with the Ontario Trillium Benefit: ${NEVER_ON_BILL}`);
@@ -389,7 +389,11 @@ const BUILT_IN: BuiltIn = {
       income >= q.cutoff[kind]
         ? 0
         : Math.min(q.maximum, ctx.grossLevy) - q.rate * Math.max(0, income - q.threshold[kind]);
-    return { status: "modelled", entitled: grant, eligible: { familyNetIncome: income } };
+    return {
+      status: "modelled",
+      entitled: grant <= q.minimum.payableAbove ? 0 : Math.max(q.minimum.amount, grant),
+      eligible: { familyNetIncome: income },
+    };
   },
   // OEPTC senior calculation sheets, steps 1-5: occupancy cost O = tax + 20% of rent; energy E = min(O, 290); property
   // P = min(O, 617 + min(10% of O, 581)); credit = E + P - 2% of income over the senior threshold. Step 5 takes back

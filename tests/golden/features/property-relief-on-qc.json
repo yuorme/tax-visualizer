@@ -40,7 +40,7 @@
     {
       "id": "on-single-49999-just-below-cutoff",
       "province": "ON",
-      "calc": "OSHPTG 500-0.0333x14,999=500-499.4667=0.5333; the cutoff is at 50,000",
+      "calc": "OSHPTG 500-0.0333x14,999=0.5333; Act s.104.1(7) raises the payable grant to 25; the cutoff is at 50,000",
       "hh": {
         "bill": 4000,
         "people": [
@@ -51,7 +51,7 @@
         ]
       },
       "expect": {
-        "ontario-senior-homeowners-property-grant": [0.5333, 0.5333]
+        "ontario-senior-homeowners-property-grant": [25, 25]
       }
     },
     {
@@ -163,7 +163,7 @@
     {
       "id": "on-couple-59999-just-below-cutoff",
       "province": "ON",
-      "calc": "OSHPTG 500-0.0333x14,999=0.5333",
+      "calc": "OSHPTG 500-0.0333x14,999=0.5333; Act s.104.1(7) raises the payable grant to 25",
       "hh": {
         "bill": 4000,
         "people": [
@@ -178,7 +178,7 @@
         ]
       },
       "expect": {
-        "ontario-senior-homeowners-property-grant": [0.5333, 0.5333]
+        "ontario-senior-homeowners-property-grant": [25, 25]
       }
     },
     {
@@ -1584,6 +1584,219 @@
       },
       "expect": {
         "qc-senior-municipal-tax-increase-grant": "incomplete"
+      }
+    },
+    {
+      "id": "on-317-reported-single-49900",
+      "province": "ON",
+      "calc": "min(500,3000)-0.0333x(49,900-35,000)=3.83; 0.50<3.83<25, so grant=25",
+      "hh": {
+        "bill": 3000,
+        "people": [
+          {
+            "oth": 49900,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25]
+      }
+    },
+    {
+      "id": "on-317-single-just-above-minimum",
+      "province": "ON",
+      "calc": "500-0.0333x14,264=500-474.9912=25.0088; above 25, no floor",
+      "hh": {
+        "bill": 3000,
+        "people": [
+          {
+            "oth": 49264,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25.0088, 25.0088]
+      }
+    },
+    {
+      "id": "on-317-single-just-below-minimum",
+      "province": "ON",
+      "calc": "500-0.0333x14,265=500-475.0245=24.9755; raised to 25",
+      "hh": {
+        "bill": 3000,
+        "people": [
+          {
+            "oth": 49265,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25]
+      }
+    },
+    {
+      "id": "on-317-couple-just-above-minimum",
+      "province": "ON",
+      "calc": "Family income 59,264 minus couple threshold 45,000=14,264; 500-474.9912=25.0088",
+      "hh": {
+        "bill": 3000,
+        "people": [
+          {
+            "oth": 49264,
+            "age": 70
+          },
+          {
+            "oth": 10000,
+            "age": 60
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25.0088, 25.0088]
+      }
+    },
+    {
+      "id": "on-317-couple-just-below-minimum",
+      "province": "ON",
+      "calc": "Family income 59,265 minus couple threshold 45,000=14,265; 500-475.0245=24.9755 becomes 25",
+      "hh": {
+        "bill": 3000,
+        "people": [
+          {
+            "oth": 49265,
+            "age": 70
+          },
+          {
+            "oth": 10000,
+            "age": 60
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25]
+      }
+    },
+    {
+      "id": "on-317-small-amount-below",
+      "province": "ON",
+      "calc": "No income reduction: calculated grant=0.49; s.104.1(8) pays nothing at 0.50 or less",
+      "hh": {
+        "bill": 0.49,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [0, 0]
+      }
+    },
+    {
+      "id": "on-317-small-amount-equal",
+      "province": "ON",
+      "calc": "No income reduction: calculated grant=0.50; s.104.1(8) includes equality, so zero",
+      "hh": {
+        "bill": 0.5,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [0, 0]
+      }
+    },
+    {
+      "id": "on-317-small-amount-above-overlap",
+      "province": "ON",
+      "calc": "Calculated grant=0.51>0.50, so grant=25. OEPTC E=P=0.51, raw=1.02; overlap=max(0,1.02+25-0.51-0.51)=25; credit=max(0,1.02-25)=0",
+      "hh": {
+        "bill": 0.51,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25],
+        "ontario-energy-property-tax-credit-senior-overlap": [0, 0]
+      },
+      "eligible": {
+        "ontario-energy-property-tax-credit-senior-overlap": {
+          "energy": 0.51,
+          "property": 0.51,
+          "beforeOverlap": 1.02,
+          "overlap": 25
+        }
+      }
+    },
+    {
+      "id": "on-317-low-tax-phaseout-zero",
+      "province": "ON",
+      "calc": "300-0.0333x(43,994-35,000)=0.4998; excluded before cent rounding, despite AFNI below 50,000",
+      "hh": {
+        "bill": 300,
+        "people": [
+          {
+            "oth": 43994,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [0, 0]
+      }
+    },
+    {
+      "id": "on-317-low-tax-phaseout-minimum",
+      "province": "ON",
+      "calc": "300-0.0333x(43,993-35,000)=0.5331>0.50, so grant=25",
+      "hh": {
+        "bill": 300,
+        "people": [
+          {
+            "oth": 43993,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25]
+      }
+    },
+    {
+      "id": "on-317-exact-minimum-overlap",
+      "province": "ON",
+      "calc": "Calculated grant=25, unchanged. OEPTC E=P=25, raw=50; overlap=max(0,50+25-25-25)=25, leaving credit=25",
+      "hh": {
+        "bill": 25,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25],
+        "ontario-energy-property-tax-credit-senior-overlap": [25, 25]
+      },
+      "eligible": {
+        "ontario-energy-property-tax-credit-senior-overlap": {
+          "energy": 25,
+          "property": 25,
+          "beforeOverlap": 50,
+          "overlap": 25
+        }
       }
     }
   ]

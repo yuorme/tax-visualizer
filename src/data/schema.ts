@@ -880,6 +880,7 @@ const propertyReliefProgram = z.discriminatedUnion("program", [
     z.object({
       ageAtPriorYearEnd: z.number().int(),
       maximum: amount,
+      minimum: z.object({ amount, payableAbove: amount }), // Act s.104.1(7)-(8): floor only payable calculated grants
       rate,
       threshold: z.object({ single: amount, couple: amount }),
       cutoff: z.object({ single: amount, couple: amount }),
