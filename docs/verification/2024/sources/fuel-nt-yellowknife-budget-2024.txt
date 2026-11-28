@@ -1,0 +1,256 @@
+Title: 2024
+URL: https://www.yellowknife.ca/consolidated-2024-budget?download=
+Fetched: 2026-11-27
+SHA-256 of the original: cf7ecebed5311868fcc57724b7c699900367e6cdba40ca5f5af16924d80d3896
+Publication date modified: 2024-07-09
+PDF pages: 13,16,23-24,29,45 of 133
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 133 ---
+
+BUDGET 2024 7
+READER’S GUIDE
+Introduction
+A Budget is Council’s most important policy document. It reflects
+plans designed to achieve Council’s strategic objectives, while at the
+same time ensuring that the services are delivered in a reliable and
+cost-effective manner.
+The City’s budget process is a year-round cycle, beginning in
+January with Administration’s semi-annual update on Council’s
+Goals and Objectives and the current Year’s Work Plan priorities,
+and culminating in Council’s approval of the final document in mid-
+December. This document is a financial plan that prescribes strategic
+resource allocations for a future period.
+The Cities, Towns, and Villages Act requires the City to adopt a
+balanced budget in advance of the fiscal year, which matches the
+calendar year.
+Budget Concepts
+The City’s financial constructs and practices are consistent with
+municipal government best practices, and follow public sector
+accounting standards. Many of these are specific to the non-profit
+nature of the organization and the associated mandate for
+transparency. In particular, funds, reserves, tangible capital assets,
+and financial statements are important and interrelated components
+of the City’s financial plans and position.
+Funds
+Many of the City’s revenues are collected or obtained for specific
+purposes, and expenditures must be matched to those purposes.
+The City uses groups of accounts called funds to achieve this. These
+funds are currently in use:
+General Fund: The General Fund is used for the provision of day-
+to-day services such as fire, ambulance, parks, recreational facilities,
+transit, roads, and sidewalks. Typically, about 75% of the money
+needed to provide these services comes from property taxes, while
+user charges contribute most of the balance.
+Capital Fund: The Capital Fund pays for major acquisitions that
+support the long-term delivery of programs and services. Most of the
+money in this fund comes from other orders of government.
+Solid Waste Management Fund: The Solid Waste Management
+Fund covers the costs of handling the community’s garbage. About
+one-third of its revenues come from the associated monthly charges
+on water bills, while two-thirds comes from tipping fees charged at
+the Solid Waste Facility.
+Water and Sewer Fund: The Water and Sewer Fund is used to
+maintain and operate the infrastructure related to water distribution
+and sewage disposal. Almost all of its revenues come from monthly
+water bills.
+Land Development Fund: The Land Development Fund supports
+the acquisition and development of land for resale; its revenues
+come from land sales and leases.
+Service Connection Failure Assistance Fund: The Service
+Connection Failure Assistance Fund helps property owners pay for
+repairs to water and sewer lines between customer buildings and
+
+--- PDF page 16 of 133 ---
+
+10 THE CITY OF YELLOWKNIFE
+READER’S GUIDE
+Budget: A financial plan that prescribes planned resource
+allocations for a future period, with a focus on where these resources
+come from and how they will be allocated to provide programs and
+services
+Budget Policy: A clear and sustainable framework for prudent
+financial management of the City’s resources
+Canada Community-Building Fund: A federal program,
+administered through the GNWT, which provides a partial rebate on
+gasoline taxes to communities for environmentally friendly programs
+Capital Expenditure: An investment that acquires or improves a
+major asset that provides a benefit for more than one year, and
+requires an expenditure of $50,000 or more
+Consumer Price Index (CPI): A statistical description of price levels
+provided by Statistics Canada and used as a measure of the
+increase in the cost of living (i.e. economic inflation)
+Debt Service: Money paid to reduce a financial obligation entered
+into by the City
+Deficit: When expenses (money out) are greater than revenue
+(money in) over the budgeted period
+Evergreen Strategy: A practice which aims to replace 25% of the
+City’s information technology infrastructure each year
+Expenditure: Money spent by the City on a particular project,
+program or service
+Fiscal Year: The 12 months which the year’s budget covers. In the
+City’s case, the Cities, Towns and Villages Act stipulates that this is
+the calendar year (January 1 to December 31)
+Formula Funding: Money transferred to the City by the territorial
+government, according to a specific formula
+Full-time Equivalent Position (FTE): A part-time position
+expressed as the equivalent of a full-time position. For example, a
+casual Administrative Assistant who works three weeks full-time
+during a year would be equivalent to 0.06 of a fulltime position
+Generally Accepted Accounting Practices (GAAP): The uniform
+minimum standards for financial accounting and recording
+GNWT: The Government of the Northwest Territories (GNWT), the
+territorial government which governs the City through legislative acts
+and regulations
+GFOA: Government Finance Officers Association of the United
+States and Canada
+Infrastructure: Roads, buildings, water and sewer systems, parks,
+trails, and information technology hardware and software
+Levy: Property tax revenues that support government activities
+Mill Rate: The mechanism for allocating property taxes among
+property owners. Each property is assigned a mill rate which is
+multiplied by the Assessed Value to determine the amount of
+property tax to be paid for that property
+Object: A group of expenditures that is common across all
+organizational units
+User Charges: Fees paid by the user of a specific service provided
+by the City, such as water and sewer services or access to
+recreational facilities
+
+--- PDF page 23 of 133 ---
+
+BUDGET 2024 17
+BUDGET SUMMARY
+Summary - All Funds 2022 2022 2023 2023 2024 2025 2026
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+Taxation 34,067 34,178 35,735 35,760 37,858 40,760 44,888
+Government Grants 32,334 28,801 45,041 42,999 20,899 22,414 21,681
+User Charges 25,943 28,151 27,299 26,973 27,931 29,990 30,832
+Land Sales 3,421 1,091 1,958 2,700 1,500 1,500 1,500
+Investment Income 680 2,378 1,180 5,320 5,182 1,880 1,880
+Total Revenue 96,445 94,599 111,213 113,752 93,370 96,544 100,781
+Expenditures
+General Government 14,591 13,691 15,545 15,405 16,637 17,088 17,631
+Community Services 11,577 10,953 12,210 11,508 13,365 15,735 16,591
+Public Safety 9,659 9,093 10,136 19,639 11,006 11,384 11,921
+Planning & Development 1,825 1,428 2,024 1,787 2,557 2,772 2,877
+Public Works & Engineering 8,524 8,731 9,078 8,845 9,348 9,617 9,920
+Solid Waste Management Fund 3,606 (8,500) 4,437 3,729 3,683 3,886 4,033
+Water & Sewer Fund 8,483 8,317 9,106 8,722 9,447 9,727 10,080
+Service Connection Failure Assistance Fund 938 1,056 927 927 927 927 927
+Land Development Fund 1,900 419 789 1,326 426 401 403
+Capital Expenditures 42,187 25,404 67,885 45,411 23,466 34,141 28,336
+Amortization 15,409 15,068 15,221 15,221 15,993 15,838 17,447
+Carryforward Projects 3,602 - 4,390 - 31,545 - -
+Total Expenditures 122,301 85,660 151,748 132,520 138,400 121,516 120,166
+Net Revenue (Expenditures) (25,856) 8,939 (40,535) (18,768) (45,030) (24,972) (19,385)
+Debenture Proceeds 10,001 10,001 - - - - -
+Debenture Interest (503) (541) (694) (694) (616) (538) (455)
+Debt Principal Repayments (1,976) (1,968) (2,253) (2,253) (2,280) (2,359) (2,442)
+Debenture Total 7,522 7,492 (2,947) (2,947) (2,896) (2,897) (2,897)
+Change in Fund Balance
+Before Reallocation of Expenses Related to Investment in Tangible Capital Ass (18,334) 16,431 (43,482) (21,715) (47,926) (27,869) (22,282)
+Reallocation of Expenses Related to Investment in Tangible Capital Assets 15,409 15,068 15,221 15,221 15,993 15,838 17,447
+Change in Fund Balance (2,925) 31,499 (28,261) (6,494) (31,933) (12,031) (4,835)
+Opening Balance 49,978 64,649 62,780 96,148 89,654 57,721 45,690
+Closing Balance 47,053 96,148 34,519 89,654 57,721 45,690 40,855
+
+--- PDF page 24 of 133 ---
+
+18 THE CITY OF YELLOWKNIFE
+BUDGET SUMMARY
+Summary Budget by Object 2022 2022 2023 2023 2024 2025 2026
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) (000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Expenditures (by Object)
+Operations & Maintenance 26,044 13,461 28,242 38,049 28,547 29,547 30,439
+Capital 42,187 25,404 67,885 45,411 23,466 34,141 28,336
+Carryforward Projects 3,602 - 4,390 - 31,545 - -
+Grants 766 765 896 850 979 1,065 1,104
+Interest on Long-term Debt 503 541 694 694 616 538 455
+Wages & Benefits 32,143 30,408 34,115 31,463 37,269 40,324 42,237
+Land 1,900 419 789 1,326 426 401 403
+Valuation Allowance 250 135 210 200 175 200 200
+Amortization 15,409 15,068 15,221 15,221 15,993 15,838 17,447
+Total Expenditures 122,804 86,201 152,442 133,214 139,016 122,054 120,621
+
+--- PDF page 29 of 133 ---
+
+BUDGET 2024 23
+GENERAL FUND
+General Fund 2022 2022 2023 2023 2024 2025 2026
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+Taxation 34,067 34,178 35,735 35,760 37,858 40,760 44,888
+Taxes Allocated to Capital (1,000) (1,000) (720) (720) (2,937) (2,000) (2,000)
+Government Grants 459 698 572 6,146 664 459 459
+User Charges 8,116 10,010 8,776 8,446 9,099 10,195 10,349
+Investment Income 500 2,256 1,000 5,200 5,002 1,700 1,700
+Total Revenue 42,142 46,142 45,363 54,832 49,686 51,114 55,396
+Expenditures (By Department)
+General Government 14,591 13,691 15,545 15,405 16,637 17,088 17,631
+Community Services 11,577 10,953 12,210 11,508 13,365 15,735 16,591
+Public Safety 9,659 9,093 10,136 19,639 11,006 11,384 11,921
+Planning & Development 1,825 1,428 2,024 1,787 2,557 2,772 2,877
+Public Works & Engineering 8,524 8,731 9,078 8,845 9,348 9,617 9,920
+Amortization 7,856 7,398 7,338 7,338 7,867 7,870 9,439
+Total Expenditures 54,032 51,294 56,331 64,522 60,780 64,466 68,379
+Net Revenue (Expenditures) (11,890) (5,152) (10,968) (9,690) (11,094) (13,352) (12,983)
+Interfund Transfers
+(To) From Water & Sewer Fund 1,174 1,174 1,200 1,200 1,170 1,205 1,242
+(To) From Solid Waste Management Fund 358 358 394 394 461 475 489
+(To) From Land Development Fund 389 389 540 540 818 843 868
+(To) From Reserve 114 8 (2) (32) 31 85 85
+Total Interfund Transfers 2,035 1,929 2,132 2,102 2,480 2,608 2,684
+Change in Fund Balance
+Before Reallocation of Expenses Related to Investment in
+Tangible Capital Assets
+(9,855) (3,223) (8,836) (7,588) (8,614) (10,744) (10,299)
+Reallocation of Expenses Related to Investment in Tangible
+Capital Assets
+7,856 7,398 7,338 7,338 7,867 7,870 9,439
+Change in Fund Balance (1,999) 4,175 (1,498) (250) (747) (2,874) (860)
+Opening Balance 13,357 10,744 9,546 14,919 14,669 13,922 11,048
+Closing Balance 11,358 14,919 8,048 14,669 13,922 11,048 10,188
+
+--- PDF page 45 of 133 ---
+
+BUDGET 2024 39
+GENERAL FUND – Fiscal Services
+Note:
+(1) 2024 property taxes are based on 2023 assessed values which are expected to be 0.90% higher than 2022 assessed values, based on a review of building permits through
+September 2023. The increase in taxation revenue is based on the assumption that the mill rate will increase by 5.00% in 2024, 7.06% in 2025 and 9.64% in 2026.
+(2) Taxes allocated to the Capital Fund are used to pay principal and interest on general capital debts and to fund capital projects.
+(3) Interest earned / expected to be earned.
+(4) Salaries and overhead costs associated with administering other Funds are recovered by charging estimated administration fees.
+Fiscal Services Budget 2022 2022 2023 2023 2024 2025 2026
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) (000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+Taxation 34,067 34,178 35,735 35,760 37,858 40,822 45,037 (1)
+Taxes Allocated to Capital (1,000) (1,000) (720) (720) (2,937) (2,000) (2,000) (2)
+User Charges
+Power Distribution -Franchise Fee 1,079 1,092 1,081 1,146 1,148 1,151 1,153
+Tax Penalties 342 319 342 179 280 280 280
+Others 40 789 40 40 45 45 45
+Investment Income 500 2,614 1,000 5,200 5,002 1,700 1,700 (3)
+Total Revenue 35,028 37,992 37,478 41,605 41,396 41,998 46,215
+Expenditures (By Activity
+Cash Management 249 576 275 256 232 258 259
+Valuation Allowance 250 135 210 200 155 180 180
+Total Expenditures 499 711 485 456 387 438 439
+Net Revenue (Expenditures) 34,529 37,281 36,993 41,149 41,009 41,560 45,776
+Interfund Transfers
+(To) From Water & Sewer Fund 1,174 1,174 1,200 1,200 1,170 1,205 1,242 (4)
+(To) From Solid Waste Management Fund 358 358 394 394 461 475 489 (4)
+(To) From Land Development Fund 389 389 540 540 818 843 868 (4)
+Total Interfund Transfers 1,921 1,921 2,134 2,134 2,449 2,523 2,599
+Change in Fund Balance 36,450 39,202 39,127 43,283 43,458 44,083 48,375
+Expenditure (by Object)
+General Services 249 228 275 256 232 258 259
+Others (Mainly Bad Debt) 250 483 210 200 155 180 180
+Total Expenditures (by Object) 499 711 485 456 387 438 439

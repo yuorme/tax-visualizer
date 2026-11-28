@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nt-revenue-options-2021](fuel-nt-revenue-options-2021.txt) | BUDGET DIALOGUE 2021 | https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf | 2026-11-27 | `2a1e7f411baf1c307e7f7c686eb66510ad53052c819840fa065f70fdc48ab17a` |
+| [fuel-nt-yellowknife-budget-2021](fuel-nt-yellowknife-budget-2021.txt) | 2021 | https://www.yellowknife.ca/consolidated-2021-budget?download= | 2026-11-27 | `ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-start](carbon-regional-2019-yt-start.txt) | Yukoners to receive first carbon rebate in October | https://open.yukon.ca/information/b1cbb21a-1e7d-4bd5-b4ee-01b04901749c/resource/8189483c-ed69-49b2-8842-34def020c30a/download/19-237.html | 2026-11-02 | `c272684cb51035e4acf9d94f2532ddd1a8694bf9d1133f167330ff3fcae2519f` |
