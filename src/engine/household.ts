@@ -140,7 +140,7 @@ export function household(y: YearData, p: Province, hh: Household, peopleIn: Per
     let result = cache.get(key);
     if (!result) {
       result = householdAtPensionElection(y, p, hh, { federal, provincial }, people);
-      // Nested Quebec searches must not retain the Cartesian product of full household ledgers.
+      // Joint Quebec searches must not retain the Cartesian product of full household ledgers.
       if (cache.size >= 512) cache.clear();
       cache.set(key, result);
     }
@@ -178,11 +178,36 @@ export function household(y: YearData, p: Province, hh: Household, peopleIn: Per
       return [
         r.breakdown.seniorCredits.provincialAge - transfer.provincialCapacity,
         r.breakdown.seniorCredits.federalAge + r.breakdown.seniorCredits.federalPension - transfer.federalCapacity,
+        r.breakdown.seniorCredits.eligibleFederal - (y.federal.seniorCredits?.pension.params.maximum ?? 0),
       ];
     });
+    const bases = result.breakdown.incomeBases;
+    creditBoundaries.push(
+      bases.federal[0] - bases.federal[1],
+      bases.provincial[0] - bases.provincial[1],
+      bases.beforeChildcareAndRecovery[0] - bases.beforeChildcareAndRecovery[1],
+    );
+    const reported = result.breakdown.provincialSupplements?.reported;
+    const beforeAssistance =
+      bases.beforeChildcareAndRecovery[0] -
+      bases.beforeChildcareAndRecovery[1] -
+      (reported?.[0] ?? 0) +
+      (reported?.[1] ?? 0);
+    creditBoundaries.push(
+      beforeAssistance,
+      beforeAssistance -
+        (result.list[0].breakdown.netFederalSupplements ?? 0) +
+        (result.list[1].breakdown.netFederalSupplements ?? 0),
+    );
     const qcPool = p.seniorCredits && "program" in p.seniorCredits ? p.seniorCredits.params : undefined;
     if (qcPool)
       incomes.push(...result.list.map(r => r.breakdown.seniorCredits.eligibleQuebec * qcPool.retirementMultiplier));
+    if (qcPool)
+      creditBoundaries.push(
+        ...result.list.map(
+          r => r.breakdown.seniorCredits.eligibleQuebec * qcPool.retirementMultiplier - qcPool.retirementMaximum,
+        ),
+      );
     const benefitBoundaries: { value: number; thresholds: number[] }[] = [];
     const gis = result.breakdown.gisAllowance;
     if (bands && gis) {
@@ -221,6 +246,15 @@ export function household(y: YearData, p: Province, hh: Household, peopleIn: Per
         ...result.list.flatMap(() => [taxThresholds, taxThresholds]),
         ...creditBoundaries.map(() => [0]),
         ...benefitBoundaries.map(b => b.thresholds),
+      ],
+      criticalCoordinates: [
+        0,
+        1,
+        2,
+        ...Array.from(
+          { length: result.list.length * 2 + creditBoundaries.length + benefitBoundaries.length },
+          (_, i) => incomes.length + i,
+        ),
       ],
     };
   };

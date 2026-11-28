@@ -222,6 +222,32 @@ test("joint elections search every direction and refine a different federal/prov
   assert.equal(result.provincial, 2.17);
 });
 
+test("an unavailable Quebec axis still searches the other axis's narrow benefit cliff", () => {
+  for (const federalOnly of [true, false]) {
+    const result = minimizeJointPensionElections(
+      federalOnly ? [1000000, 0] : [0, 0],
+      federalOnly ? [0, 0] : [1000000, 0],
+      [1234.56],
+      (f, q) => {
+        const amount = federalOnly ? f : q;
+        return { value: amount <= 1234.56 ? -amount : 10000 - amount, coordinates: [amount], result: amount };
+      },
+    );
+    assert.equal(federalOnly ? result.federal : result.provincial, 1234.56);
+  }
+});
+
+test("joint critical boundaries find an exact-tie election on an otherwise flat mesh", () => {
+  const chosen = minimizeJointPensionElections([1000000, 0], [1000000, 0], [1234.56], (f, q) => ({
+    value: Math.abs(f - 1234.56) < 1e-8 ? -100 : 0,
+    coordinates: [f, q],
+    criticalCoordinates: [0],
+    result: [f, q],
+  }));
+  assert.equal(chosen.federal, 1234.56);
+  assert.equal(chosen.sample.value, -100);
+});
+
 test("Alberta's actual OAS and split bases respect #147's independently derived bound", () => {
   for (const y of years) {
     const p = province(y, "AB"),

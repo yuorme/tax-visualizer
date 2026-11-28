@@ -79,8 +79,12 @@ The whole objective is not assumed convex. Foreign-tax-credit ratios are evaluat
 
 Quebec uses a joint 50-interval mesh on each axis before refining each connected minimum basin. Conditional
 scalar refinements include the same data breakpoints and repeat until the election stabilizes or a tied
-state repeats. Connected flat minima are refined together; this avoids repeatedly exploring the same flat
-return. Zero remains a candidate throughout. When federal repayments, foreign-credit capacity and federal
+state repeats. An axis without eligible income is fixed at zero and the remaining axis uses the scalar search.
+Connected flat minima are refined together; this avoids repeatedly exploring the same flat
+return. Critical boundaries are also tested on mesh edges even when all sampled costs tie: individual-income
+ties, credit exhaustion, Quebec retirement caps and family benefit thresholds must not disappear in a plateau.
+A boundary that improves on the mesh is refined along both axes. Zero remains a candidate throughout.
+When federal repayments, foreign-credit capacity and federal
 benefit/childcare interactions cannot change provincial results, the two axes are separable and each is
 searched once. An OAS recovery deduction or foreign-credit interaction instead triggers the joint search.
 The full ledgers have a bounded evaluation cache; the Cartesian product is not retained in memory.
@@ -160,3 +164,68 @@ Independent arithmetic uses the already cached annual return/worksheet sources i
   `$3,000 − $3,470 / 1.25 = $224` and `$3,000 − $3,541 / 1.25 = $167.20`: the last dollar retaining both
   Quebec retirement caps while reducing Schedule F income. These cases combine the federal repayment
   deduction with the Quebec pool; copying the federal election would lose retirement credit.
+
+## New golden map and complete-objective example
+
+`tests/golden/features/pension-splitting.json` adds 23 cases; its test runner has no engine capture mode.
+`python3 -B docs/verification/20-pension-splitting/calculate.py` independently reproduces the annual bracket
+totals, the Ontario example and the Alberta bounds. Its constants are transcribed from the annual schedules
+already cached for #138/#206 and the property-relief verification; it imports no production engine or data.
+
+| Rule path or boundary | New golden IDs (both years unless stated) |
+| --- | --- |
+| Zero remains best even with eligible pensions | `AB-zero-tie` |
+| No eligible RRIF/annuity before 65; ordinary withdrawals excluded federally | `AB-no-eligible` |
+| RPP before 65; one transferor; binding 50% cap | `AB-cap-rppLifetime` |
+| RRIF and annuity at 65; binding cap | `AB-cap-rrif`, `AB-cap-rrspAnnuity` |
+| Both spouses have eligible pensions; reverse direction | `AB-both-reverse` |
+| Quebec's own 65-year transferor rule | `QC-younger-RPP` |
+| Quebec ordinary withdrawal and separate election | `QC-ordinary-separate` |
+| Younger recipient's qualifying subset, defeating pro-rata treatment | `younger-recipient-subset` |
+| Survivor income before 65; younger recipient's credit | `younger-survivor` |
+| OAS and CPP excluded from both eligible pension and pension credit | `ON-public-excluded` |
+| Inclusive benefit cliff; full objective differs from tax-only | `2026-ON-property-cliff` |
+
+The last example has a 70-year-old with $58,000 RPP, a 64-year-old spouse with zero income, a $500,000
+Toronto home and its $3,800 estimated levy. Personal credits are off to isolate tax brackets, the existing
+Ontario tax reduction, health premium and property programs; refundable credits are on. Stated prior levy
+is zero, so the otherwise eligible cancellation equals the whole current levy. No OAS/GIS is entered.
+
+An election of $4,000 produces federal taxable incomes $54,000/$4,000 and gross household return income
+`$58,000 + $4,000 = $62,000`, exactly the inclusive cancellation limit. Federal tax is `$58,000 × .14 = $8,120`.
+Ontario donor bracket tax is `$53,891 × .0505 + $109 × .0915 = $2,731.469`; the recipient's $202 bracket
+tax is entirely removed by Ontario's tax reduction. Health premium is $600. Refunds/relief are GEB $311.60,
+Ontario sales credit $0, homeowners grant $67.10, senior OEPTC $998.42 and cancellation $3,800: **$5,177.12**.
+Thus the household objective is **$6,274.349**, $366 below the no-election result. Another cent of election
+loses the $3,800 cancellation. Tax alone instead prefers $5,940.59, the last cent retaining the recipient's
+full Ontario tax reduction; using that election in the full household result is materially worse.
+
+The existing S2 unit test now explicitly evaluates a zero election, preserving its original independently
+calculated capacity assertion. Its separate optimized golden cases test the new automatic behavior.
+The invariant matrix checks 104 year/province/household combinations, including GIS/Allowance and property
+relief, for a result no higher than no split, conserved cash, unchanged foreign withholding and legal caps.
+The selected-election Alberta/OAS example has zero usable supplemental credit in both years; the wider
+independent #147 bound above remains below 0.1 points. No Alberta data value changes.
+
+## Runtime and page validation
+
+Run `fnm exec --using=26 node --import tsx docs/verification/20-pension-splitting/benchmark.ts` on the M1 Pro.
+One measured 2026 run after the final search changes gave:
+
+| Household | All 13 primary household optimizations | Full `computeAll`, including marginal counterfactuals |
+| --- | ---: | ---: |
+| Small eligible pension ($2,000; other income $80,000) | 547 ms | 4,513 ms |
+| Sizing-study incomes/pensions ($100,000/$40,000; pensions $80,000/$20,000) | 379 ms | 3,044 ms |
+| Same study household plus automatic OAS for both | 851 ms | 5,919 ms |
+
+These are wall-clock observations, not performance assertions. The page's full result also re-optimizes each
+marginal/investment counterfactual; those dominate runtime. A connected-plateau optimization reduced the
+OAS example from about 25 seconds to about 6 seconds without changing the chosen objective. No background
+worker or page refactor is introduced. The full built-page smoke suite exercises the added tooltip sequence.
+
+The ledger shows the household's federal transfer, direction and share for the selected province, plus
+Quebec's independent provincial transfer. Both tooltip texts state the complete objective, typed eligible
+receipts, exclusions, recipient-credit check, cap and year coverage. Existing notes no longer say splitting
+is unsupported in these years. Age/cap values in the tooltip come from annual data. Assertions for each
+tooltip and ledger/page overflow run at 375, 430 and desktop width in both themes. A focused run passed all
+six combinations, with both Ontario and Quebec selected and no browser errors.

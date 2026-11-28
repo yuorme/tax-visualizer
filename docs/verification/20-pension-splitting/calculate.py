@@ -32,7 +32,7 @@ def checks():
         out[f'{year}-QC-younger-RPP'] = (bracket_tax(f, 210000) + bracket_tax(f, 10000)) * .835 + bracket_tax(q, 220000) + 1000
         oas = 6*727.67 + 3*734.95 + 3*740.09 if year == 2025 else 3*(742.31+743.05+751.97+762.50)
         out[f'{year}-ON-public-excluded'] = (oas + 10000) * (f[0][1] + .0505)
-    # 2026 Toronto: no personal credits. Both incomes are in the first federal/provincial brackets.
+    # 2026 Toronto: no personal credits. The donor crosses Ontario's first bracket; federal is first-bracket.
     geb = 890 - .05 * (58000 - 46432)
     sales_credit = max(0, 756 - .04 * (58000 - 36309))
     homeowner = 500 - .0333 * (58000 - 45000)
