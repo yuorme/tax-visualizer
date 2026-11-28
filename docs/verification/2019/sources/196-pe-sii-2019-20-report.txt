@@ -1,0 +1,74 @@
+Title: PEI Social Development and Housing annual report 2019-2020, SII inventory
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a
+Publication date modified: 2021-08-25
+PDF pages: 12,15 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 20 ---
+
+Department of Social Development and Housing
+ANNUAL REPORT6
+Services Provided
+Child and Family Services
+The Child and Family Services Division provides a wide range of programs, services and resources to children and
+families across the province. These types of resources include parenting support, Foster Care, Adoption Services and the
+protection of all Island children.
+Social Programs
+The Social Programs Division provides programs in such areas as Social Assistance, AccessAbility Supports, Child
+Care Subsidy and the Seniors Independence Initiative. The Social Programs Division also provides funding grants to
+community organizations that provide residential services for persons with disabilities.
+Housing Services
+The Housing Services Division provides services in the areas of affordable housing for seniors and families and
+emergency and transitional housing supports for Islanders in need. Housing Services also provides home renovation
+programs that support seniors and low-income families to make repairs that make their homes safer.
+Planning, Policy & Innovation
+The Planning, Policy and Innovation Division provides program analysis and evaluation, departmental reporting,
+federal/provincial/territorial relations, legislative coordination and emergency social services.
+Office of Seniors
+The Department of Social Development and Housing also supports Island seniors through a variety of programs and
+services in addition to engagements with the Seniors’ Secretariat - a body created to provide policy and program advice
+to government and other organizations to improve the quality of life for seniors living in Prince Edward Island.
+
+--- PDF page 15 of 20 ---
+
+Department of Social Development and Housing
+ANNUAL REPORT9
+Social Programs
+INDICATOR 2017-2018 2018-2019 2019-2020
+Monthly Average Social Assistance Cases for the Year 3,649 3,872 3,597
+Individuals receiving Social Assistance1 5,412 6,011 5,632
+Children Under 18 receiving Social Assistance1 1,424 1,703 1,791
+Single Parents receiving Social Assistance1 503 619 630
+Single Persons receiving Social Assistance1 2,809 2,916 2,397
+Yearly Average Clients Accessing AccessAbility Supports 1,399 1,495 1,761
+Yearly Average Children Accessing Child Care Subsidy 827 1,059 1,699
+Yearly Average Seniors Accessing the Seniors Independence Initiative N/A 544 742
+1 as at Feb. 28. Note: These figures use a new reporting method from previous annual reports.
+Housing Services*
+INDICATOR 2017-2018 2018-2019 2019-2020
+Seniors Housing Program
+Number of Units 1,117 1,117 1,117
+Placements 153 123 111
+New Applications 455 656 768
+Registry 662 476 438
+Number of Rent Supplements 104 104 187
+Mobile Rental Vouchers 25 370 442
+Family Housing Program
+Number of Units 480 480 482
+Placements 29 45 37
+New Applications 517 897 861
+Registry 587 486 623
+Number of Rent Supplements 25 25 35
+Mobile Rental Vouchers 103 166 285
+Home Renovation Programs
+Clients Served - Seniors Home Repair Program 130 112 364
+Grants Approved - Seniors Home Repair Program $144,600 $101,500 $284,800
+Clients Served - Seniors Safe @ Home 72 70 126
+Grants Approved - Seniors Safe @ Home $248,200 $210,200 $270,300
+Clients Served - PEI Home Renovation Program 289 279 901
+PEI Home Renovation Program Grant Approved $1,316,700 $972,100 $3,029,000
+*Some figures have been revised from previous annual reports
+**In 2019-20, the department introduced year-round program intake for the PEI Home Renovation Program.

@@ -1,0 +1,18 @@
+Title: CRA 2023-0998801I7, December 29, 2023 (reproduced by Tax Interpretations)
+URL: https://taxinterpretations.com/cra/severed-letters/2023-0998801i7
+Fetched: 2026-11-28
+SHA-256 of the original: 08ba3ae6b8f11a2497c8694e8fc84493c9d955095a92c56ff6da241536e6c60e
+Downloaded with `npm run fetch-source`; only two short passages retained below from the publisher reproduction.
+================================================================================
+
+CRA-authored memorandum dated December 29, 2023; third-party host. No official public copy located.
+
+Our comments, first paragraph discussing LISAS versus LISB, describes LISB:
+
+"as a refundable tax credit that is excluded from income"
+
+Facts paragraph about the first LISAS payment:
+
+"January 2024 to 2023-LISB recipients"
+
+The research note paraphrases the remaining findings and identifies their paragraph locations in the linked original.
