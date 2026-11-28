@@ -82,8 +82,14 @@ The guide's line 361 sections and Schedule B page 1 establish all of the followi
   purchases, unused PRPP refunds, line 293 deductions, relevant line 297 deductions and outgoing line 245
   pension income. Its note excludes transferred RCA life annuities from the relevant incoming/outgoing entries.
   The supplied blocks cover the same simple retained domestic receipts as 2025, without these special deductions.
-- Living alone requires the qualifying dwelling arrangement **throughout the year**, not merely no spouse
-  at year-end: alone, with minors, or only with qualifying full-time student descendants aged 18+.
+- Ordinary living-alone eligibility requires the qualifying dwelling arrangement **throughout the year**,
+  not merely no spouse at year-end: alone, with minors, or only with qualifying full-time student descendants aged 18+.
+  An excluded alternative appears in the [2023 guide][G23], p.47: RL-5 box Q1 says “Oui” (yes), there is no
+  December 31 spouse, and the specified Basic Income Program-related benefits included in income exceed line 359.
+  The [2024 guide][G24], pp.45–46, continues this route with RL-5 Q1 codes **O/P** and their respective tests:
+  Basic Income Program benefits for O; the listed program/disability-benefit total for P.
+  This alternative and its benefit/slip facts are outside the modeled inputs; the dwelling requirement above
+  describes the ordinary route only.
   Schedule B line 21's additional single-parent/adult-student amount remains outside the 2025 input contract;
   it existed in all six years and must not be enabled from an ordinary child-count flag.
 - Schedule B line 33 subtracts the other spouse's line 361 claim. Sharing this base was available in all six
@@ -235,9 +241,15 @@ the sum of the spouses' **current-tax-year Quebec line 275** amounts.
   this maximum by the revised 2022-12 form. The retired 2022-10 form URL returns HTTP 410.
 - **From 2023:** the same bulletin, page 4, introduces annual rate revaluation:
   `100 × 4000 / (119350 − coupleThreshold)`, rounded **down** to 0.01 percentage point.
-  The final annual forms directly publish **5.16% for 2023 and 5.31% for 2024**. Store their published
-  decimals, rather than deriving rates or treating a rate as an estimated indexed carry-forward.
-  This is a change in annual parameter-setting policy, not the household entitlement formula.
+  **Unresolved derivation discrepancy for 2024:** substituting its 44,015 couple threshold gives
+  `100 × 4000 / (119350 − 44015) = 5.309617…%`; rounding down yields **5.30%**.
+  However, the later [2024 parameters][P24], Table 3, PDF p.14 (printed p.10), and the
+  [final 2024 form][A24], p.2, both publish **5.31%**; the [2024 guide][G24], p.78, agrees.
+  The cited evidence does not reconcile the earlier rounding instruction with that final rate.
+  **The YAML relies on the final published filing rates: 5.16% for 2023 and 5.31% for 2024.**
+  Keep those published decimals, rather than recalculating them from the earlier bulletin or marking them
+  estimated. The annual rate's derivation remains unresolved; the published household entitlement formula
+  is still expressible through the existing program and annual data.
 - **All six years:** no GIS receipt is required. The forms' page 1 requires both spouses to file returns;
   Revenu Québec calculates automatically even without an explicit claim. A younger eligible spouse may
   share the credit but does not create a second age entitlement. Sharing requires one prescribed form,
@@ -399,7 +411,9 @@ is directly printed in official annual documents, apart from `exemptThrough: 0`,
 explained above. The official original/updated Finance bulletins resolve the form-version and residence wording
 questions. Historical CRA information-guide redirects remain an availability limitation, not a parameter gap.
 
-No open parameter or rule-shape question remains for the same ordinary cases modeled in 2025.
+The final published filing parameters support the same ordinary cases modeled in 2025, but the **2024 rate
+derivation discrepancy remains unresolved** as described above. The historical revaluation formula must not
+be presented as independently reproducing every annual filing rate; use the published annual rates for back-fill.
 Do not present the unmodeled special-return/receipt categories as complete historical coverage.
 The implementing coder still needs separate golden cases and targeted correctness tests, independent expectations
 at age 64/65 and 69/70, retirement cap, family-income taper/zero, one/two eligible seniors, both spouse allocation
@@ -444,6 +458,7 @@ directions and line 431 tax-capacity boundaries. This research supplies inputs a
 [Aorigin]: ../2019/sources/196-qc-assistance-origin.txt
 [Achange21]: ../2021/sources/196-qc-assistance-enhancement.txt
 [Achange22]: ../2022/sources/196-qc-assistance-enhancement.txt
+[P24]: ../2024/sources/provincial-quebec-parameters.txt
 [B25]: ../138-senior-credit-rules/sources/qc-schedule-b-2025.txt
 [R25]: ../138-senior-credit-rules/sources/qc-return-2025.txt
 [A25]: ../21-provincial-supplements/sources/mbqc-qc-assistance-form-2025.txt
