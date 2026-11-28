@@ -266,6 +266,12 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   what co-owners claim. The page asks for those figures, each with a tooltip; Quebec's stay incomplete until given.
   Prior-year income and tax are proxied by this year's. The Toronto disability route is not modelled.
 
+- Atlantic property-tax relief, tax year 2026 only (#225): NS's rebate on preceding-year paid residential tax after
+  municipal relief; Halifax's broader low-income exemption, using distinct 2025/26 and 2026/27 tables; and St. John's
+  25% senior reduction. Municipal awards apply only to default reference-city bills. Halifax low-bill awards remain
+  qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program; repayable
+  deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholder entries.
+
 **Fuel tax on gasoline**
 - Federal excise, provincial or territorial fuel tax and the regional transit tax of each province's reference
   city (the same largest city used for property tax: TransLink in Vancouver, ARTM in Montreal). Regional taxes

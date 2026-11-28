@@ -20,6 +20,46 @@ lowIncomeReduction:
   params: {individual: 300, spouse: 300, child: 165, rate: 0.05, threshold: 15000}
 salesTax: {rate: 0.14, label: "14% HST"}
 propertyTax: {rate: 0.0061, city: Halifax}
+# Benefit-year entitlements; the provincial rebate uses the PRECEDING bill year's municipal exemption.
+propertyRelief:
+  - program: halifax-low-income-property-exemption
+    name: Halifax property tax exemption (2026/27)
+    scope: municipal
+    # Current income/value proxy prior income/taxable assessment; disability exceptions are not modelled.
+    estimated: true
+    params:
+      assessmentLimit: 425000
+      current:
+        # orderFloor: AO10 s.6.1, 1% of band midpoint rounded to $10; conflicts with the published tableFloor.
+        # Where the two awards differ the engine qualifies both and credits neither as an exact entitlement.
+        bands:
+          - {through: 39000, share: 1, tableFloor: 170, orderFloor: 200}
+          - {through: 44000, share: 0.8, tableFloor: 350, orderFloor: 420}
+          - {through: 49000, share: 0.6, tableFloor: 390, orderFloor: 470}
+          - {through: 54000, share: 0.4, tableFloor: 430, orderFloor: 520}
+          - {through: 59000, share: 0.2, tableFloor: 470, orderFloor: 570}
+        taxBands:
+          - {through: 2500, maximum: 1200}
+          - {through: 3500, maximum: 1300}
+          - {through: .inf, maximum: 1400}
+      preceding:
+        # 2025/26 table: the exemption applicable to the 2025 bill refunded by NS in program year 2026.
+        bands:
+          - {through: 33000, share: 1, tableFloor: 170, orderFloor: 170}
+          - {through: 37000, share: 0.8, tableFloor: 350, orderFloor: 350}
+          - {through: 41000, share: 0.6, tableFloor: 390, orderFloor: 390}
+          - {through: 45000, share: 0.4, tableFloor: 430, orderFloor: 430}
+          - {through: 49000, share: 0.2, tableFloor: 470, orderFloor: 470}
+        taxBands:
+          - {through: 2500, maximum: 1200}
+          - {through: 3500, maximum: 1300}
+          - {through: .inf, maximum: 1400}
+  - program: ns-senior-property-rebate
+    name: Nova Scotia seniors' property tax rebate (2026)
+    scope: provincial
+    # Prior paid residential tax is stated or proxied from this bill; federal GIS/Allowance uses #19's proxy.
+    estimated: true
+    params: {seniorAge: 65, allowanceAge: 60, rate: 0.5, maximum: 800}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (3.74¢ a litre on gasoline): an allowance that
 # the Utility and Review Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
@@ -36,6 +76,10 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - {label: "Nova Scotia, Property Tax Rebate for Seniors (2026 benefit / 2025 paid taxes)", url: "https://beta.novascotia.ca/apply-property-tax-rebate-property-tax-rebate-seniors"}
+  - {label: "Halifax, Affordable Access 2026/27 guide, Table T (minimum-payable row conflicts with AO10)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"}
+  - {label: "Halifax, Affordable Access 2025/26 guide, Table T (preceding bill year)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/information-guide_affordable-access-program_2025.pdf"}
+  - {label: "Halifax, Administrative Order 10, assessment cap/GIS exception and minimum tax payable", url: "https://cdn.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/AO-10.pdf"}
   - label: Seniors Provincial Income Tax Refund
     url: https://www.novascotia.ca/seniors-provincial-income-tax-refund
   - label: Tax Refund for Seniors Receiving the Guaranteed Income Supplement Regulations - Income Tax Act (Nova Scotia)

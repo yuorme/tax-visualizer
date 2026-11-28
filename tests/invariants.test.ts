@@ -118,11 +118,29 @@ function creditProgram(p: Province, name: string): string {
   for (const cr of p.credits ?? [])
     if (name === (cr.name ?? cr.program) || ("nameRenter" in cr && name === cr.nameRenter)) return cr.program;
   for (const cr of p.carbon?.rebates ?? []) if (name === (cr.name ?? p.carbon?.name ?? cr.program)) return cr.program;
+  for (const cr of p.propertyRelief ?? []) if (name === (cr.name ?? cr.program)) return cr.program;
   if (name === "Canada Workers Benefit") return "canada-workers-benefit";
   return "groceries-benefit"; // the federal sales tax credit, whose name changes with the year's data
 }
 const lineOf = (lines: Map<string, number>, key: string) => lines.get(key) ?? 0;
 const keysOf = (...maps: Map<string, number>[]) => new Set(maps.flatMap(m => [...m.keys()]));
+/** A qualified Halifax low-bill award credits nothing until both sources agree. Crossing a band can resolve that
+ *  uncertainty at a SMALLER award: the known subtotal rises, but neither source's entitlement rose. Keep this narrow
+ *  and check both preceding alternatives; do not call it an income phase-in or exempt a rising exact award. */
+function resolvesQualifiedAward(a: H, b: H, key: string) {
+  if (key !== "halifax-low-income-property-exemption") return false;
+  const before = a.breakdown.propertyRelief?.lines.find(l => l.program === key);
+  const after = b.breakdown.propertyRelief?.lines.find(l => l.program === key);
+  return (
+    before?.status === "incomplete" &&
+    before.eligible.tableAward != null &&
+    before.eligible.orderAward != null &&
+    before.eligible.tableAward !== before.eligible.orderAward &&
+    after?.status === "modelled" &&
+    after.entitled !== null &&
+    after.entitled <= Math.min(before.eligible.tableAward, before.eligible.orderAward)
+  );
+}
 
 /** Program ids of the benefit lines a year can produce in province p. */
 function programsIn(p: Province): Set<string> {
@@ -130,6 +148,7 @@ function programsIn(p: Province): Set<string> {
   if (p.childBenefit) ids.push(p.childBenefit.program);
   for (const cr of p.credits ?? []) ids.push(cr.program);
   for (const cr of p.carbon?.rebates ?? []) ids.push(cr.program);
+  for (const cr of p.propertyRelief ?? []) ids.push(cr.program);
   return new Set(ids);
 }
 
@@ -219,7 +238,7 @@ function sweepYear(y: YearData): Findings {
           let cliff = "";
           for (const key of keysOf(la, lb)) {
             const d = lineOf(la, key) - lineOf(lb, key);
-            if (d < -EPS && !rising.has(key)) rising.set(key, describe(s));
+            if (d < -EPS && !rising.has(key) && !resolvesQualifiedAward(a, b, key)) rising.set(key, describe(s));
             if (d > EPS && CLIFFS.has(key)) cliff = key; // a step benefit only falls at a step
           }
           // Disposable income (cash less net tax) fell: the extra income cost more than it paid
@@ -258,7 +277,12 @@ const PHASE_IN = new Set([
 ]);
 
 /** Benefits that end in a step rather than a taper, so one more dollar of income can cost a family hundreds. */
-const CLIFFS = new Set(["nova-scotia-child-benefit", "nova-scotia-child-benefit-by-child", "income-band-per-child"]);
+const CLIFFS = new Set([
+  "nova-scotia-child-benefit",
+  "nova-scotia-child-benefit-by-child",
+  "income-band-per-child",
+  "halifax-low-income-property-exemption", // Table T's five income bands reduce the exemption in steps
+]);
 
 /** A known place where a raise lowers disposable income without a cliff, pinned to a province, a household shape
  *  and a range of net income (and to a year, for an exception tied to one year's data). */
@@ -489,7 +513,8 @@ for (const y of YEARS)
             const la = benefitLines(p, a),
               lb = benefitLines(p, b);
             for (const key of keysOf(la, lb))
-              if (lineOf(lb, key) > lineOf(la, key) + EPS && !rose.has(key)) rose.set(key, step);
+              if (lineOf(lb, key) > lineOf(la, key) + EPS && !rose.has(key) && !resolvesQualifiedAward(a, b, key))
+                rose.set(key, step);
           }
           a = b;
         }

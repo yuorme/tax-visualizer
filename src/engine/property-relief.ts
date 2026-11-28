@@ -72,18 +72,28 @@ export interface PropertyReliefInput {
   /** Each person's total income (line 15000: net income before deductions), floored at zero, for programs that test gross
    *  income. Toronto's cancellation does; substituting net income would let a deduction lower it. */
   totalIncomes?: readonly number[];
+  /** Actual positive GIS/Allowance entitlement from the verified federal calculation, never just an opt-in. */
+  federalBenefits?: readonly { gis: number; allowance: number }[];
+  adults?: number; // Halifax counts all adult residents, including those without an income entry
   homeValue: number;
   rent: number; // annual, zero for an owner
   /** Amount of each existing credit program (the province's `credits` entries, by program id) already counted for this
    *  household, so a replacement or overlapping relief can net it out. Zero when the credit is absent. */
   existingCredits: Readonly<Record<string, number>>;
-  facts?: PropertyReliefFacts; // the household's province-specific facts (an MB school tax, a BC region)
+  facts?: AtlanticPropertyReliefFacts; // structurally extends the shared facts; see the regional receipt below
+}
+
+/** Regional facts extend the shared input structurally. A typed value is accepted by Household.propertyReliefFacts;
+ *  the existing history copy preserves this boolean without dollar scaling. This attests receipt, not an election
+ *  into a federal Survivor Allowance calculation (that cash benefit is outside the engine's current coverage). */
+export interface AtlanticPropertyReliefFacts extends PropertyReliefFacts {
+  stjohnsSurvivorAllowance?: boolean; // an owner aged 60-64 receives Allowance for the Survivor; ordinary Allowance is distinct
 }
 
 /** What a handler sees: the household, the bill facts, the gross levy, the existing credits already counted and the
  *  relief lines already evaluated (the rules' data order). */
 export interface ReliefContext extends Omit<PropertyReliefInput, "bill" | "facts"> {
-  facts: PropertyReliefFacts;
+  facts: AtlanticPropertyReliefFacts;
   basis: BillBasis;
   reflected: number; // this program's amount the bill already reflects; zero on a gross bill
   applied: Readonly<Record<string, number>>; // every program's reflected amount the household stated; empty on a gross bill
@@ -159,6 +169,22 @@ const agedAtPriorYearEnd = (x: Person, age: number) => x.age !== undefined && x.
  *  a net bill stating one is a mistake, because it would raise the gross levy for nothing. */
 const NEVER_ON_BILL = "it is never on a property tax bill, so the amount a bill reflects must be 0";
 
+type HalifaxRule = Extract<SchemaRule, { program: "halifax-low-income-property-exemption" }>;
+/** AO10 floors the remaining bill; it does not subtract the minimum from every scheduled maximum. The guide's
+ *  conflicting floor is evaluated separately so an ambiguous low-bill award is never presented as exact. */
+const halifaxAwards = (table: HalifaxRule["params"]["current"], levy: number, income: number) => {
+  const band = table.bands.find(b => income <= b.through);
+  const maximum = table.taxBands.find(b => levy <= b.through)?.maximum;
+  if (!band || maximum === undefined) return { tableAward: 0, orderAward: 0 };
+  const scheduled = maximum * band.share;
+  return {
+    tableAward: money(Math.min(scheduled, Math.max(0, levy - band.tableFloor))),
+    orderAward: money(Math.min(scheduled, Math.max(0, levy - band.orderFloor))),
+  };
+};
+const receivesGis = (ctx: ReliefContext, seniorAge: number) =>
+  ctx.people.some((x, i) => isSenior(x, seniorAge) && (ctx.federalBenefits?.[i]?.gis ?? 0) > 0);
+
 /** The province's relief rule with this program id, typed for its own params; undefined when the year declares none. */
 export function reliefRule<Id extends SchemaRule["program"]>(
   p: Pick<Province, "propertyRelief">,
@@ -178,6 +204,67 @@ export const usesSeniorOeptc = (
 ) => (couple || kids === 0) && people.some(x => agedAtPriorYearEnd(x, q.ageAtPriorYearEnd));
 
 const BUILT_IN: BuiltIn = {
+  "halifax-low-income-property-exemption": (rule, ctx) => {
+    if (!ctx.owner) return noRelief;
+    const income = ctx.totalIncomes?.reduce((sum, n) => sum + Math.max(0, n), 0);
+    if (income === undefined || (ctx.adults ?? ctx.people.length) > ctx.people.length)
+      return incomplete("Halifax needs prior-year income of all adult residents, including other adults");
+    if (!(ctx.homeValue > 0)) return incomplete("Halifax needs the property's taxable assessment");
+    const q = rule.params;
+    // GIS exception is receipt, not merely a checked GIS election. The federal calculation supplies the entitlement.
+    const gis = (ctx.federalBenefits ?? []).some(x => x.gis > 0);
+    const { tableAward, orderAward } =
+      ctx.homeValue > q.assessmentLimit && !gis
+        ? { tableAward: 0, orderAward: 0 }
+        : halifaxAwards(q.current, ctx.grossLevy, income);
+    // The assessment cap begins with the current fiscal year; it must not gate the preceding bill's exemption.
+    const precedingAward = halifaxAwards(q.preceding, ctx.grossLevy, income).orderAward;
+    const eligible = {
+      tableAward,
+      orderAward,
+      precedingAward,
+      householdIncome: income,
+      taxableAssessment: ctx.homeValue,
+    };
+    if (tableAward !== orderAward)
+      return {
+        status: "incomplete",
+        reason: `qualified 2026/27 award: guide $${tableAward.toFixed(2)} versus AO10 $${orderAward.toFixed(2)}; minimum-payable conflict unresolved`,
+        eligible,
+      };
+    return { status: "modelled", entitled: orderAward, eligible };
+  },
+  "ns-senior-property-rebate": (rule, ctx) => {
+    if (ctx.reflected > 0) return incomplete(`the NS rebate is paid separately: ${NEVER_ON_BILL}`);
+    const q = rule.params;
+    const allowance = ctx.people.some(
+      (x, i) =>
+        isSenior(x, q.allowanceAge) && !isSenior(x, q.seniorAge) && (ctx.federalBenefits?.[i]?.allowance ?? 0) > 0,
+    );
+    if (!ctx.owner || (!receivesGis(ctx, q.seniorAge) && !allowance)) return noRelief;
+    const municipal = earlierLine(ctx, "halifax-low-income-property-exemption");
+    // The 2026 provincial benefit refunds 2025 taxes: use the preceding fiscal-year exemption, even if the CURRENT
+    // city's low-bill award is unresolved. A custom net bill instead retains the actual municipal amount it reflects.
+    const priorExemption = ctx.defaultCity
+      ? municipal?.eligible.precedingAward
+      : (ctx.applied["halifax-low-income-property-exemption"] ?? 0);
+    if (priorExemption === undefined || priorExemption === null)
+      return incomplete("the prior paid residential tax after municipal exemptions is unknown");
+    const paidTax = Math.max(0, ctx.grossLevy - priorExemption);
+    return {
+      status: "modelled",
+      entitled: money(Math.min(q.maximum, q.rate * paidTax)),
+      eligible: { priorPaidTax: paidTax, priorMunicipalExemption: priorExemption },
+    };
+  },
+  "stjohns-senior-property-reduction": (rule, ctx) => {
+    const q = rule.params;
+    const survivor =
+      ctx.facts.stjohnsSurvivorAllowance === true &&
+      ctx.people.some(x => isSenior(x, q.survivorAge) && !isSenior(x, q.seniorAge));
+    if (!ctx.owner || (!receivesGis(ctx, q.seniorAge) && !survivor)) return noRelief;
+    return { status: "modelled", entitled: money(ctx.grossLevy * q.rate) };
+  },
   // BC Home Owner Grant Act s.2 and Schedules 1-4: the schedule by property tax first, then $5 per $1,000 of assessed
   // value over the threshold. Any household member aged 65 selects the senior schedule. The entered home value stands
   // in for the assessed value (an estimate); with no home value the reduction is unknown, never assumed to be nil.
@@ -499,6 +586,8 @@ export function propertyReliefOf(rules: readonly ReliefRule[], input: PropertyRe
       famNet: input.famNet,
       provincialFamNet: input.provincialFamNet,
       federalNets: input.federalNets,
+      federalBenefits: input.federalBenefits,
+      adults: input.adults,
       totalIncomes: input.totalIncomes,
       homeValue: input.homeValue,
       rent: input.rent,
