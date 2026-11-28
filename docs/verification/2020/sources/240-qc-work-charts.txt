@@ -1,0 +1,61 @@
+Title: 2020 TP-1 work charts — deductions and QPP
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.GR-V(2020-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1aeabdb632e6dfcd0a9fca43a3e834c1b25392c976e9f0e0100ab4c99eb5e968
+Publication date modified: 2020-12-17
+PDF pages: 4 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 5 ---
+
+Keep this page for your files.Amount from line 24 24
+Non-refundable tax credits (line 399 of your return) 25
+Tax credit for tuition or examination fees transferred by a child
+(line 398.1 of your return) – 26
+Subtract line 26 from line 25. = 27 27
+Subtract line 27 from line 24. = 28
+Amount from line 430 of your return 29
+Amount from line 431 of your return – 30
+Subtract line 30 from line 29. If the result is negative, enter 0. = 31 31
+Subtract line 31 from line 28.
+If the result is negative, you are not subject to alternative minimum tax.
+If the result is positive, complete form TP-776.42-V. = 32
+445 WORK CHART – QPP contribution on income from self-employment
+If you entered an amount on line 96 or line 96.1 of your return, do not complete this work chart. Instead, complete form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP.
+Net business income (line 27 of Schedule L). If this amount is negative, enter 0. 1
+Pensionable earnings of a person responsible for a family-type resource or an intermediate resource (line 40 of Schedule L) + 2
+Employment income on which you want to make an optional contribution (see line 445 in the guide) + 3
+QPP contribution (line 98 of your return). If you did not enter an amount on line 98 of your return,
+enter 0 on line 15 and go to line 16. 4
+× 17.543860
+Multiply line 4 by 17.543860. = 5
+Exemption + 6 3 ,500 00
+Add lines 5 and 6. = 7
+Pensionable salary or wages under the QPP (line 98.1 of your return) 8
+Enter the amount from line 7 or line 8, whichever is less. + 15
+Add lines 1 through 3 and 15 (maximum: $58,700). = 16
+Exemption – 17 3 ,500 00
+Subtract line 17 from line 16. If the result is negative, enter 0. = 18
+× 11.40%
+Multiply line 18 by 11.40% (maximum: $6,292.80). = 19
+Amount from line 4 × 2 20
+Subtract line 20 from line 19. If the result is negative, enter 0.
+Carry the result to line 445 of your return. QPP contribution on income from self-employment = 21
+× 0.473684
+Multiply line 21 by 0.473684.
+If you entered an amount on line 2 above, see line 248 in the guide. = 37
+Amount from line 21 40
+× 0.052632
+Multiply line 40 by 0.052632. = 41 41
+Amount from line 4 42
+× 0.052632
+Multiply line 42 by 0.052632. = 43
+Amount from line 18 44
+× 0.30%
+Multiply line 44 by 0.30%. = 45
+Enter the amount from line 43 or line 45, whichever is less. + 46
+Add lines 37, 41 and 46.
+Carry the result to line 248 of your return. Deduction for the QPP contribution = 50T TP-1.D.GR-V (2020-12)

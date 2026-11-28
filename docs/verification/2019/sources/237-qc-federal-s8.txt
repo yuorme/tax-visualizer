@@ -1,0 +1,233 @@
+Title: 2019 Quebec federal Schedule 8: QPP deduction and credit
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c43e673842cb678b8e4a883105157693ccbd3d8f4a1d6a5bac6e4c6ec3923d5a
+Publication date modified: 2020-02-07
+PDF pages: all 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+T1-2019
+Protected B when completed
+Schedule 8Quebec Pension Plan
+Contributions for 2019
+The Canada Pension Plan (CPP) was amended to provide for the enhancement of pensions. The government of Quebec also
+adopted legislative amendments to enhance the Quebec Pension Plan (QPP) in a similar way to the federal plan. The
+enhancements are funded by additional enhanced contributions beginning in January 2019.
+As an employee, your employer will already have deducted the contributions from your salary and wages. The contributions
+consist of a base and an enhanced amount. As a self-employed individual, you will calculate your required contributions
+(if any) on this schedule, which will include the base and the enhanced amounts.
+Complete this schedule and attach it to your return to calculate your required Quebec Pension Plan (QPP) contributions for
+2019 if you were a resident of Quebec on December 31, 2019, and have earned income in the province of Quebec only.
+Do not use this schedule if any of your T4 slips have Canada Pension Plan (CPP) contributions. Instead get and complete
+Form RC381, Inter-provincial calculation for CPP and QPP contributions and overpayments for 2019.
+Also use this schedule to calculate your optional QPP contributions.
+Part 1 – Complete this part to determine the number of months for the QPP contributions calculation.
+Part 2 – Complete this part if you are reporting employment income.
+Part 3 – Complete this part if you are reporting only self-employment income or other earnings on which you want to make
+optional QPP contributions.
+Part 4 – Complete this part if you are reporting employment income and self-employment income or other earnings on which
+you want to make optional QPP contributions. You must first complete Part 2.
+For more information, see lines 22200, 22215, 30800, and 31000 in the guide.
+Part 1 – Determine the number of months for the QPP contributions calculation
+Enter 12 in box A unless any of the situations below apply:
+• if you turned 18 years of age in 2019, enter the number of months in the year after the month you turned 18
+• if for all of 2019 you were receiving a CPP or QPP disability pension, enter "0". If you started or stopped receiving a CPP
+or QPP disability pension in 2019, enter the number of months during which you were not receiving a disability pension
+• if the individual died in 2019, enter the number of months in the year up to and including the month the individual died
+AEnter the number of months during which the QPP applies in 2019.
+Monthly proration table for 2019
+Applicable
+number of
+months
+Maximum QPP
+pensionable earnings
+Maximum basic
+QPP exemption
+1 $4,783.33 $291.67
+2 $9,566.67 $583.33
+3 $14,350.00 $875.00
+4 $19,133.33 $1,166.67
+5 $23,916.67 $1,458.33
+6 $28,700.00 $1,750.00
+Applicable
+number of
+months
+Maximum QPP
+pensionable earnings
+Maximum basic
+QPP exemption
+7 $33,483.33 $2,041.67
+8 $38,266.67 $2,333.33
+9 $43,050.00 $2,625.00
+10 $47,833.33 $2,916.67
+11 $52,616.67 $3,208.33
+12 $57,400.00 $3,500.00
+5005-S8
+
+--- PDF page 2 of 5 ---
+
+Protected B when completed
+Part 2 – Calculating your QPP contributions on employment income
+1
+Enter your yearly maximum QPP pensionable earnings
+(see the monthly proration table on the previous page to find the amount
+that corresponds to the number of months entered in box A of Part 1). (maximum $57,400)
+50329 2
+Total QPP pensionable earnings:
+Enter the total of box 26 of all your T4 slips (maximum $57,400 per slip).
+If box 26 is blank, enter the amount from box 14.
+3Enter the amount from line 1 or the amount from line 2, whichever is less.
+4
+Enter your maximum basic QPP exemption
+(see the monthly proration table on the previous page to find the amount
+that corresponds to the number of months entered in box A of Part 1). (maximum $3,500) –
+5
+Earnings subject to QPP contributions:
+Line 3 minus line 4 (if negative, enter "0") (maximum $53,900) =
+50330 6
+Actual total contributions on QPP pensionable earnings:
+Enter the total QPP contributions deducted from box 17 of all your T4 slips. •
+7
+Actual base contributions on QPP pensionable earnings:
+Multiply the amount from line 6 by 97.2973%. –
+8
+Actual enhanced contributions on QPP pensionable earnings:
+Line 6 minus line 7 =
+9
+Required base contributions on QPP pensionable earnings:
+Multiply the amount from line 5 by 5.40%. (maximum $2,910.60)
+10
+Required enhanced contributions on QPP pensionable earnings:
+Multiply the amount from line 5 by 0.15%. (maximum $80.85) +
+11
+Total required contributions on QPP pensionable earnings:
+Add lines 9 and 10. –
+12Line 6 minus line 11 (if negative, enter "0") =
+If you are self-employed or you have other earnings on which you want to make optional QPP contributions, continue
+with Part 4. You may be able to make additional QPP contributions if the calculated amount from line 12 is negative.
+See line 445 of the Quebec provincial income tax guide.
+Note: If you are completing Part 4, and you calculate that your self-employment and other earnings subject to contributions
+(line 19 of Part 4) are "0", report your QPP contributions as noted below.
+If your earnings subject to contributions are income from employment, claim the deduction and tax credit as follows:
+• Enter the amount, in dollars and cents, from line 7 or line 9, whichever is less, on line 30800 of your return.
+• Enter the amount, in dollars and cents, from line 8 or line 10, whichever is less, on line 22215 of your return.
+• If the amount on line 12 is positive, see line 452 in your Quebec provincial income tax guide.
+5005-S8
+
+--- PDF page 3 of 5 ---
+
+Protected B when completed
+Part 3 – QPP contributions on self-employment income and
+other earnings ONLY (no employment income)
+50371 1
+Net business income*
+(amount from line 27 of Schedule L of your provincial income tax return for Quebec; if
+negative, enter "0")
+50373 2
+Income on which you want to make optional contributions
+(from line 3 of work chart 445 of your provincial income tax return for Quebec) +
+3QPP pensionable earningsAdd lines 1 and 2. (maximum $57,400)* =
+4Basic exemption (maximum $3,500)* –
+5Line 3 minus line 4 (if negative enter "0") (maximum $53,900) =
+6QPP rate ×
+7Multiply line 5 by line 6. =
+Deduction and tax credit for QPP contributions on self-employment and other earnings
+8
+Required base contributions on QPP pensionable earnings:
+Multiply the amount from line 7 by 97.2973%. –
+9
+Required enhanced contributions on QPP pensionable earnings:
+Line 7 minus line 8 =
+10Multiply line 8 by 50%. Enter this amount, in dollars and cents, on line 31000 of your return. +
+11Add lines 9 and 10. Enter this amount, in dollars and cents, on line 22200 of your return. =
+* Self-employment earnings, QPP pensionable earnings, and the basic exemption should be prorated according to the number of months entered in box A
+of Part 1. See the monthly proration table under Part 1 to find the amount that corresponds to the number of months entered in box A of Part 1. Do not
+prorate the self-employment earnings if the individual died in 2019.
+5005-S8
+11.1%
+
+--- PDF page 4 of 5 ---
+
+Protected B when completed
+Part 4 – QPP contributions on self-employment income and other earnings
+when you have employment income
+50371 1
+Net business income*
+(amount from line 27 of Schedule L of your provincial income tax return for Quebec;
+if negative, enter "0")
+50373 2
+Income on which you want to make optional contributions
+(from line 3 of work chart 445 of your provincial income tax return for Quebec) +
+3Add lines 1 and 2. =
+4Actual total QPP contributionsEnter the amount from line 6 of Part 2.
+If the amount on line 12 of Part 2 is positive, complete lines 5 to 7.
+Otherwise, enter "0" on line 7 and continue on line 8.
+5Enter the amount from line 4.
+6Enter the amount from line 11 of Part 2. –
+7Line 5 minus line 6 (if negative, enter "0") =
+Ż –
+8Line 4 minus line 7 (if negative, enter "0") =
+9Multiply the amount from line 8 by 18.01801. =
+10QPP pensionable earningsEnter the amount from line 1 of Part 2. (maximum $57,400)
+11Basic exemptionEnter the amount from line 4 of Part 2. (maximum $3,500) –
+12Line 10 minus line 11 (if negative, enter "0") (maximum $53,900) =
+13Enter the amount from line 9. –
+14Line 12 minus line 13 (if negative, enter "0") =
+15Enter the amount from line 3 or line 14, whichever is less.
+If the amount on line 2 of Part 2 is less than the amount on line 4 of Part 2, complete lines 16 to 18.
+Otherwise, enter "0" on line 18 and continue on line 19.
+16Line 4 of Part 2 minus line 2 of Part 2
+17Line 3 minus line 12 (if negative, enter "0") –
+18Line 16 minus line 17 (if negative, enter "0") =
+Ż –
+19
+Earnings subject to contributions: Line 15 minus line 18 (If the result is negative, enter "0" and
+follow the instructions at the end of Part 2 to claim the deduction and tax credit for the
+contributions on your employment income. If the result is positive, continue at line 20.) =
+20Multiply the amount from line 19 by 11.1%. =
+21Multiply the amount from line 12 of Part 2 (if positive only) by 2. –
+22
+Line 20 minus line 21 (if negative, enter the amount as a positive amount on line 29 on the next
+page and enter "0" on line 22) =
+* Self-employment earnings should be prorated according to the number of months entered in box A of Part 1. Do not prorate the self-employment
+earnings if the individual died in 2019.
+Continue on the next page.
+5005-S8
+
+--- PDF page 5 of 5 ---
+
+Protected B when completed
+Part 4 – QPP contributions on self-employment income and other earnings
+when you have employment income (continued)
+Deductions and tax credits for QPP contributions
+23Enter the amount from line 7 of Part 2.
+24Enter the amount from line 9 of Part 2. –
+25Line 23 minus line 24 (if negative enter "0") =
+Enter the amount, in dollars and cents, from line 23 or line 24, whichever is less, on line 30800 of your return.
+26Enter the amount from line 8 of Part 2.
+27Enter the amount from line 10 of Part 2. –
+28Line 26 minus line 27 (if negative enter "0") =
+Enter the amount, in dollars and cents, from line 26 or 27, whichever is less, on line 22215 of your return.
+If the calculated amount on line 22 from the previous page is negative, complete lines 29 to 34 below.
+If the calculated amount on line 22 from the previous page is positive, complete lines 35 to 41 below.
+Otherwise, if the calculated amount on line 22 from the previous page is zero, enter the amount, in
+dollars and cents, from line 25 on line 31000 of your return, and enter the amount, in dollars and cents,
+from line 28 on line 22200 of your return.
+29Enter the calculated amount from line 22 from the previous page as a positive amount. =
+30Multiply the amount from line 29 by 50%. =
+31Multiply the amount on line 30 by 97.2973%. –
+32Line 30 minus line 31 =
+33Line 25 minus line 31. Enter this amount, in dollars and cents, on line 31000 of your return. =
+34Line 28 minus line 32. Enter this amount, in dollars and cents, on line 22200 of your return. =
+35Enter the amount from line 22 from the previous page.
+36Multiply the amount on line 35 by 97.2973%. –
+37Line 35 minus line 36 =
+38Multiply the amount on line 36 by 50% +
+39Add lines 37 and 38. =
+40Add lines 25 and 38. Enter this amount, in dollars and cents, on line 31000 of your return. =
+41Add lines 28 and 39. Enter this amount, in dollars and cents, on line 22200 of your return. =
+See the privacy notice on your return.
+5005-S8
