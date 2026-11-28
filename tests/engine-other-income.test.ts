@@ -48,7 +48,8 @@ const hh = (people: Person[], over: Partial<Household> = {}): Household => ({
   ...over,
 });
 const close = (a: number, b: number, what: string) => assert.ok(Math.abs(a - b) < 1e-6, `${what}: ${a} vs ${b}`);
-const creditOf = (credits: [string, number][], name: string) => credits.find(([n]) => n === name)?.[1] ?? 0;
+const creditOf = (credits: readonly (readonly [string, number])[], name: string) =>
+  credits.find(([n]) => n === name)?.[1] ?? 0;
 const CWB = "Canada Workers Benefit";
 
 test("other income pays no CPP/QPP, EI, QPIP or territorial payroll tax, in every province and year", () => {

@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
+import { ElectionBound as Bound, electionChoice } from "../src/engine/election-bounds.ts";
 import { blank, type Household, household, householdAtPensionElection, type Person } from "../src/engine/index.ts";
 import {
   minimizeJointPensionElections,
@@ -69,12 +70,21 @@ for (const c of fixture.searchCases)
     const evaluate = (f: number, q = 0) => ({
       value: f < c.threshold && f >= c.threshold - 0.01 - 1e-9 ? -c.refund : 0,
       coordinates: [f, q],
-      criticalCoordinates: [0],
       result: undefined,
     });
     const bounds = [Math.round(c.maximum * 100), 0];
     if (c.joint) {
-      const best = minimizeJointPensionElections(bounds, bounds, [c.threshold], evaluate);
+      const best = minimizeJointPensionElections(
+        bounds,
+        bounds,
+        f =>
+          electionChoice(
+            f.minus(c.threshold - 0.01 - 1e-9),
+            new Bound(0),
+            electionChoice(f.minus(c.threshold - 1e-9), new Bound(-c.refund), new Bound(0)),
+          ),
+        evaluate,
+      );
       assert.equal(best.federal, c.expectedElection);
       assert.equal(best.sample.value, c.expectedValue);
     } else {

@@ -849,19 +849,22 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   $("school-tax-label").textContent = net ? "School tax after the advance" : "School tax on your bill";
 }
 function render() {
-  void renderPage().catch(error => {
-    document.body.dataset.calculating = "false";
+  const revision = ++renderRevision;
+  void renderPage(revision).catch(error => {
+    if (revision !== renderRevision) return;
+    // Keep using the pending view's visibility rules until a successful render replaces these results.
+    hideTip();
+    document.body.dataset.calculating = "true";
     $("calculation-status").textContent = "Calculation unavailable";
     for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", "false");
-    queueMicrotask(() => {
-      throw error;
-    });
+    console.error(error);
   });
 }
-async function renderPage() {
-  const revision = ++renderRevision;
+async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
+  $("ded-label").textContent = people.length === 2 ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
+  $("ded-total").textContent = money(deductionsOf(me()));
   renderPortfolio();
   retirement.sync();
   senior.sync();
@@ -1075,9 +1078,7 @@ async function renderPage() {
     ? `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`
     : `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} rate on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`;
   $("income-label").textContent = two ? `${active ? "Partner's" : "Your"} employment income` : "Employment income";
-  $("ded-label").textContent = two ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
   const rm = H.r.me.breakdown.rrspRoom;
-  $("ded-total").textContent = money(deductionsOf(x));
   $("max-rrsp").textContent = `Use estimate ${money(rm)}`;
   $("max-rrsp").setAttribute("aria-pressed", String(rm > 0 && x.rrsp === rm));
   $("other-title").textContent = two ? `${active ? "Partner's" : "Your"} other income` : "Other income";

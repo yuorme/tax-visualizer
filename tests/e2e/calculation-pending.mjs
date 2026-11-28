@@ -70,9 +70,21 @@ async function pendingAt(page, selector) {
   assert.equal(state.sideways, false);
 }
 
+async function deductionName(page) {
+  const cdp = await page.context().newCDPSession(page);
+  try {
+    const { root } = await cdp.send("DOM.getDocument");
+    const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#deductions summary" });
+    const { nodes } = await cdp.send("Accessibility.getPartialAXTree", { nodeId, fetchRelatives: false });
+    return nodes[0]?.name?.value;
+  } finally {
+    await cdp.detach();
+  }
+}
+
 export const CALCULATION_PENDING_STEPS = [
   [
-    "layout: pending results stay hidden at every scroll position without moving the page",
+    "layout: pending and failed results stay hidden at every scroll position without moving the page",
     async page => {
       // Keep the real worker response at the message boundary so pending checks cannot race its completion.
       await page.addInitScript(() => {
@@ -81,6 +93,7 @@ export const CALCULATION_PENDING_STEPS = [
         window.Worker = class extends Original {
           constructor(...args) {
             super(...args);
+            window.calculationWorker = this;
             this.addEventListener("message", event => {
               if (!window.holdCalculationReplies) return;
               event.stopImmediatePropagation();
@@ -99,7 +112,7 @@ export const CALCULATION_PENDING_STEPS = [
           { birthYear: 1958, birthMonth: 1 },
         ],
         people: [
-          { ord: 100, oth: 80000, retirementIncome: [{ type: "rppLifetime", amount: 2000 }] },
+          { ord: 100, oth: 80000, rrsp: 1234, retirementIncome: [{ type: "rppLifetime", amount: 2000 }] },
           { ord: 0, oth: 0 },
         ],
       });
@@ -133,6 +146,61 @@ export const CALCULATION_PENDING_STEPS = [
       await pendingAt(page, ".history-table");
       await release(page);
       assert.equal(await page.locator(".history-table").isVisible(), true);
+
+      await page.click("#view-provinces");
+      await settle(page);
+      await holdAndChange(page, 102);
+      await release(page);
+      assert.match(await page.textContent("#cmp-eyebrow"), /82,102/);
+      await page.evaluate(() =>
+        document.querySelector("#detail-body .ledger:last-child tr:last-child").scrollIntoView({ block: "center" }),
+      );
+      const beforeFailure = await geometry(page);
+      assert.match(await deductionName(page), /1,234/);
+      await page.evaluate(() => {
+        window.holdCalculationReplies = true;
+        for (const id of ["income", "rrsp"]) {
+          const input = document.getElementById(id);
+          input.value = "7777";
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+      });
+      assert.match(await deductionName(page), /7,777/);
+      await page.evaluate(() =>
+        window.calculationWorker.dispatchEvent(new ErrorEvent("error", { message: "Forced worker failure" })),
+      );
+      await page.waitForFunction(
+        () => document.querySelector("#calculation-status").textContent === "Calculation unavailable",
+      );
+      const failed = await page.evaluate(() => {
+        const status = document.querySelector("#calculation-status");
+        const box = status.getBoundingClientRect();
+        return {
+          inView: box.top >= 0 && box.bottom <= innerHeight && box.left >= 0 && box.right <= innerWidth,
+          busy: document.querySelector("#detail").getAttribute("aria-busy"),
+          input: JSON.parse(localStorage.getItem("taxcmp")).people[0].ord,
+        };
+      });
+      assert.deepEqual(failed, { inView: true, busy: "false", input: 7777 });
+      assert.deepEqual(await geometry(page), beforeFailure, "failure keeps the ledger's layout and scroll position");
+      for (const selector of [...surfaces, ...summaries]) {
+        assert.equal(await page.locator(selector).isVisible(), false, `${selector} must hide failed results`);
+      }
+      assert.doesNotMatch(await page.locator("body").ariaSnapshot(), /82,102/);
+      const deductionDisclosure = await deductionName(page);
+      assert.match(deductionDisclosure, /7,777/);
+      assert.doesNotMatch(deductionDisclosure, /1,234/);
+      await holdAndChange(page, 7778);
+      // Reject this revision, then start another render before its error handler can run.
+      await page.evaluate(() => {
+        window.calculationWorker.dispatchEvent(new ErrorEvent("error", { message: "Obsolete failure" }));
+        const input = document.querySelector("#income");
+        input.value = "7777";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      await pendingAt(page, "#detail-body .ledger:last-child tr:last-child");
+      await release(page);
+      assert.match(await page.textContent("#cmp-eyebrow"), /89,777/);
       await load(page);
     },
   ],

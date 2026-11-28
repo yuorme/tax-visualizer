@@ -10,6 +10,13 @@ import { creditsOf } from "./credits.ts";
 import { fuelTaxOf } from "./fuel.ts";
 import { gisAllowanceOf, validateGisAllowance } from "./gis-allowance.ts";
 import { householdPremiumOf } from "./health-premiums.ts";
+import {
+  type HouseholdTaxTerms,
+  householdBenefits,
+  householdNetTax,
+  type RefundableCreditTerms,
+  registeredRefunds,
+} from "./household-tax-terms.ts";
 import { netIncomeParts, netIncomeTotal, workerDeductionOf } from "./payroll.ts";
 import {
   describePensionElection,
@@ -26,6 +33,7 @@ import {
 } from "./pension-splitting.ts";
 import { type PersonResult, personTax } from "./personal.ts";
 import { existingCreditsOf, grossLevyOf, propertyBillOf, propertyReliefOf, totalIncomeOf } from "./property-relief.ts";
+import { electionLedgerRoundoff, quebecElectionCostBound } from "./quebec-pension-search.ts";
 import { hasSeniorInputs, quebecSeniorPool, seniorTransfer } from "./senior-credits.ts";
 import { seniorCashSupplementsOf, seniorRefundableCreditsOf } from "./senior-supplements.ts";
 import {
@@ -43,6 +51,8 @@ import {
 } from "./types.ts";
 
 const NOSP = { f: 0, p: 0 };
+const add = (left: number, right: number) => left + right;
+const subtract = (left: number, right: number) => left - right;
 
 /** Provincial spouse/dependant base. Nova Scotia's historical supplement has two independent reductions:
  *  claimant taxable income first, then the dependant's full net income (without the base credit's disregard). */
@@ -135,6 +145,99 @@ export function household(y: YearData, p: Province, hh: Household, peopleIn: Per
 type HouseholdResult = ReturnType<typeof householdAtPensionElection> & {
   breakdown: ReturnType<typeof householdAtPensionElection>["breakdown"] & { pensionSplit?: PensionSplitResult };
 };
+
+/** Check whether the Quebec search can treat the federal election as independent of Schedule Q. */
+export function quebecPensionElectionsAreSeparable(
+  y: YearData,
+  p: Province,
+  hh: Household,
+  people: Person[],
+  federalBounds: number[],
+  baseline: HouseholdResult,
+) {
+  // Keep the joint search when a childcare claimant can change or when federal benefits/FTC affect Quebec.
+  if (hh.childcare || people.some(x => x.gis || x.allowance || (x.fd !== 0 && hh.whRate !== 0))) return false;
+  if (!people.some(x => x.oas)) return true;
+  // Without those interactions, each person's recovery is monotone in the federal transfer.
+  return [federalBounds[0] / 100, -federalBounds[1] / 100].every(federal =>
+    householdAtPensionElection(y, p, hh, { federal }, people).list.every(
+      (r, i) => (r.breakdown.netIncome.oasRecovery ?? 0) === (baseline.list[i].breakdown.netIncome.oasRecovery ?? 0),
+    ),
+  );
+}
+
+function optimizeQuebecPension(
+  y: YearData,
+  p: Province,
+  hh: Household,
+  people: Person[],
+  bounds: ReturnType<typeof pensionElectionBounds>,
+  baseline: HouseholdResult,
+): PensionElection {
+  // Determine the constant grant entitlement with the Quebec income gate open. Its gate is bounded separately.
+  const grant = p.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
+  const grantAmount =
+    grant && hh.useCredits && hh.propertyReliefFacts?.[p.code]
+      ? (householdAtPensionElection(
+          y,
+          { ...p, propertyRelief: [{ ...grant, params: { ...grant.params, familyIncomeLimit: Infinity } }] },
+          hh,
+          { federal: 0 },
+          people,
+        ).breakdown.propertyRelief?.lines[0]?.remaining ?? 0)
+      : 0;
+  const cost = quebecElectionCostBound(y, p, hh, people, baseline, bounds.federal, grantAmount);
+  const evaluate = (federal: number, provincial: number) => {
+    const result =
+      federal || provincial ? householdAtPensionElection(y, p, hh, { federal, provincial }, people) : baseline;
+    return { value: result.netTotal, coordinates: [], result };
+  };
+  // The comparison is an estimate at dollar precision.
+  const tolerance = 1;
+  const regrouping = 4 * electionLedgerRoundoff(baseline, grantAmount, baseline.childcare.eligibleExpenses);
+  if (regrouping < tolerance && quebecPensionElectionsAreSeparable(y, p, hh, people, bounds.federal, baseline)) {
+    const axisTolerance = (tolerance - regrouping) / 2;
+    const federal = minimizeJointPensionElections(bounds.federal, [0, 0], cost, evaluate, axisTolerance).federal;
+    const provincial = minimizeJointPensionElections(
+      [0, 0],
+      bounds.provincial,
+      cost,
+      evaluate,
+      axisTolerance,
+    ).provincial;
+    return { federal, provincial };
+  }
+  const best = minimizeJointPensionElections(bounds.federal, bounds.provincial, cost, evaluate, tolerance);
+  const { federal } = best;
+  let { provincial } = best;
+  let value = best.sample.value;
+  // One interpolation can land directly at a binding Schedule Q foreign-credit limit.
+  // Both adjacent cents are ordinary candidates, regardless of how far the slope stays linear.
+  const [hi, lo] = bounds.provincial;
+  const results = best.sample.result.list;
+  if (hi + lo && value <= baseline.netTotal - tolerance && results.some(r => r.wh > r.fFtc)) {
+    const q = Math.round(provincial * 100);
+    const step = q < hi ? 1 : -1;
+    const adjacent = evaluate(federal, (q + step) / 100).result.list;
+    for (const [i, r] of results.entries()) {
+      const remaining = r.wh - r.fFtc;
+      const capacity = r.breakdown.provincialFtcCapacity;
+      const change = adjacent[i].breakdown.provincialFtcCapacity - capacity;
+      if (remaining <= 0 || change === 0) continue;
+      const crossing = q + (step * (remaining - capacity)) / change;
+      for (const cents of [Math.floor(crossing), Math.ceil(crossing)]) {
+        if (!(cents >= -lo && cents <= hi)) continue;
+        const candidate = evaluate(federal, cents / 100).value;
+        if (candidate < value) {
+          value = candidate;
+          provincial = cents / 100;
+        }
+      }
+    }
+  }
+  return { federal, provincial };
+}
+
 function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Person[][]): HouseholdResult[] {
   const baselines = variants.map(people => householdAtPensionElection(y, p, hh, { federal: 0 }, people));
   const peopleSets = variants.map(people => (people.length === 1 && hh.adults >= 2 ? [people[0], blank(0)] : people));
@@ -142,8 +245,47 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
   if (!y.federal.pensionSplitting || !hh.spouse || people.length !== 2) return baselines;
   const bounds = pensionElectionBounds(y.federal, p, people);
   if (![...bounds.federal, ...bounds.provincial].some(n => n > 0)) return baselines;
+  const elections =
+    p.system === "quebec"
+      ? peopleSets.map((people, i) => optimizeQuebecPension(y, p, hh, people, bounds, baselines[i]))
+      : searchOtherPensions(y, p, hh, peopleSets, baselines, bounds.federal);
+  return peopleSets.map((people, i) => {
+    let { federal, provincial = 0 } = elections[i];
+    const baseline = baselines[i];
+    const selected = householdAtPensionElection(y, p, hh, { federal, provincial }, people);
+    // Keep zero even if a future numerical-search change admits an inferior candidate.
+    const best = selected.netTotal < baseline.netTotal ? selected : baseline;
+    if (best === baseline) federal = provincial = 0;
+    const pensionSplit: PensionSplitResult = {
+      federal: describePensionElection(
+        federal,
+        people.map(x => eligibleSplitIncome(y.federal, x)),
+      ),
+      ...(p.system === "quebec"
+        ? {
+            provincial: describePensionElection(
+              provincial,
+              people.map(x => (x.retirementIncome ?? []).reduce((s, r) => s + r.amount, 0)),
+            ),
+          }
+        : {}),
+      saving: baseline.netTotal - best.netTotal,
+    };
+    return { ...best, breakdown: { ...best.breakdown, pensionSplit } };
+  });
+}
+
+function searchOtherPensions(
+  y: YearData,
+  p: Province,
+  hh: Household,
+  peopleSets: Person[][],
+  baselines: HouseholdResult[],
+  federalBounds: number[],
+): PensionElection[] {
   const thresholds = pensionSearchThresholds(y.federal, p);
-  const bands = people.some(x => x.gis || x.allowance) || hh.childcare ? pensionBenefitBands(y.federal, p) : undefined;
+  const bands =
+    peopleSets[0].some(x => x.gis || x.allowance) || hh.childcare ? pensionBenefitBands(y.federal, p) : undefined;
   const sample = (
     people: Person[],
     federal: number,
@@ -205,15 +347,6 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
         (result.list[0].breakdown.netFederalSupplements ?? 0) +
         (result.list[1].breakdown.netFederalSupplements ?? 0),
     );
-    const qcPool = p.seniorCredits && "program" in p.seniorCredits ? p.seniorCredits.params : undefined;
-    if (qcPool)
-      incomes.push(...result.list.map(r => r.breakdown.seniorCredits.eligibleQuebec * qcPool.retirementMultiplier));
-    if (qcPool)
-      creditBoundaries.push(
-        ...result.list.map(
-          r => r.breakdown.seniorCredits.eligibleQuebec * qcPool.retirementMultiplier - qcPool.retirementMaximum,
-        ),
-      );
     const benefitBoundaries: { value: number; thresholds: number[] }[] = [];
     const gis = result.breakdown.gisAllowance;
     if (bands && gis) {
@@ -253,15 +386,6 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
         ...creditBoundaries.map(() => [0]),
         ...benefitBoundaries.map(b => b.thresholds),
       ],
-      criticalCoordinates: [
-        0,
-        1,
-        2,
-        ...Array.from(
-          { length: result.list.length * 2 + creditBoundaries.length + benefitBoundaries.length },
-          (_, i) => incomes.length + i,
-        ),
-      ],
     };
   };
   const layouts = peopleSets.map((people, i) => sample(people, 0, 0, baselines[i]));
@@ -269,20 +393,13 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
   const coordinateObjectives = coordinateIndices.map(c => c.owner);
   const coordinates = layouts.flatMap(s => s.coordinates);
   const coordinateThresholds = layouts.flatMap(s => s.coordinateThresholds);
-  let offset = 0;
-  const criticalCoordinates = layouts.flatMap(s => {
-    const indices = s.criticalCoordinates.map(i => i + offset);
-    offset += s.coordinates.length;
-    return indices;
-  });
   const cache = new Map<string, ElectionSample<undefined>>();
-  function evaluate(federal: number | number[], provincial = 0): ElectionSample<undefined> {
-    const key = `${federal},${provincial}`;
+  function evaluate(federal: number): ElectionSample<undefined> {
+    const key = String(federal);
     const cached = cache.get(key);
     if (cached) return cached;
     const samples: (ReturnType<typeof sample> | undefined)[] = peopleSets.map(() => undefined);
-    const at = (i: number) =>
-      (samples[i] ??= sample(peopleSets[i], typeof federal === "number" ? federal : federal[i], provincial));
+    const at = (i: number) => (samples[i] ??= sample(peopleSets[i], federal, 0));
     const combined = {
       get value() {
         return at(0).value;
@@ -296,7 +413,6 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
       coordinateObjectives,
       coordinates,
       coordinateThresholds,
-      criticalCoordinates,
       result: undefined,
     };
     // Search caches retain numerical coordinates, never the Cartesian product of full ledgers.
@@ -304,78 +420,7 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
     cache.set(key, combined);
     return combined;
   }
-  let elections: PensionElection[];
-  if (p.system !== "quebec") {
-    elections = minimizePensionElection(bounds.federal, thresholds, amount => evaluate(amount)).choices.map(c => ({
-      federal: c.amount,
-      provincial: 0,
-    }));
-  } else {
-    // Every objective must be separable. In particular an OAS repayment or foreign-credit interaction
-    // in a counterfactual cannot borrow the primary household's independence assumption.
-    const separable = peopleSets.map(
-      (people, i) =>
-        !hh.childcare &&
-        people.every(x => !x.gis && !x.allowance && (x.fd === 0 || hh.whRate === 0)) &&
-        [0, bounds.federal[0] / 100, -bounds.federal[1] / 100].every(federal =>
-          householdAtPensionElection(y, p, hh, { federal }, people).list.every(
-            (r, j) =>
-              (r.breakdown.netIncome.oasRecovery ?? 0) === (baselines[i].list[j].breakdown.netIncome.oasRecovery ?? 0),
-          ),
-        ),
-    );
-    // A foreign-dividend counterfactual must not drag every independent objective through a joint mesh.
-    // These groups have exactly the same objective functions and bounds as their standalone searches.
-    if (separable.some(Boolean) && !separable.every(Boolean)) {
-      const groups = [false, true].map(independent =>
-        pensionHouseholds(
-          y,
-          p,
-          hh,
-          variants.filter((_, i) => separable[i] === independent),
-        ),
-      );
-      const indices = [0, 0];
-      return separable.map(independent => {
-        const group = Number(independent);
-        return groups[group][indices[group]++];
-      });
-    }
-    if (separable.every(Boolean)) {
-      const federal = minimizePensionElection(bounds.federal, thresholds, amount => evaluate(amount)).choices.map(
-        c => c.amount,
-      );
-      elections = minimizePensionElection(bounds.provincial, thresholds, amount =>
-        evaluate(federal, amount),
-      ).choices.map((c, i) => ({ federal: federal[i], provincial: c.amount }));
-    } else {
-      elections = minimizeJointPensionElections(bounds.federal, bounds.provincial, thresholds, evaluate).choices;
-    }
-  }
-  return peopleSets.map((people, i) => {
-    let { federal, provincial = 0 } = elections[i];
-    const baseline = baselines[i];
-    const selected = householdAtPensionElection(y, p, hh, { federal, provincial }, people);
-    // Keep zero even if a future numerical-search change admits an inferior candidate.
-    const best = selected.netTotal < baseline.netTotal ? selected : baseline;
-    if (best === baseline) federal = provincial = 0;
-    const pensionSplit: PensionSplitResult = {
-      federal: describePensionElection(
-        federal,
-        people.map(x => eligibleSplitIncome(y.federal, x)),
-      ),
-      ...(p.system === "quebec"
-        ? {
-            provincial: describePensionElection(
-              provincial,
-              people.map(x => (x.retirementIncome ?? []).reduce((s, r) => s + r.amount, 0)),
-            ),
-          }
-        : {}),
-      saving: baseline.netTotal - best.netTotal,
-    };
-    return { ...best, breakdown: { ...best.breakdown, pensionSplit } };
-  });
+  return minimizePensionElection(federalBounds, thresholds, evaluate).choices.map(c => ({ federal: c.amount }));
 }
 
 /** Explicit legal election, also used as the no-split oracle by correctness tests. */
@@ -749,7 +794,7 @@ function calculateHousehold(
   const levy = reliefRules && reliefBill ? grossLevyOf(reliefRules, reliefBill).grossLevy : null;
   const rentAnnual = hh.homeValue > 0 ? 0 : hh.rent * 12;
   // Refundable credits (counted only when the credits switch is on)
-  const credits: Credit[] = hh.useCredits
+  const incomeTested = hh.useCredits
     ? creditsOf(fed, p, {
         famNet,
         provincialFamNet: benefitFamNet,
@@ -762,22 +807,28 @@ function calculateHousehold(
         rent: rentAnnual,
       })
     : [];
-  if (childcareCredit?.refundable && childcareCredit.applied > 0)
-    credits.push([childcareCredit.name, childcareCredit.applied]);
-  if (hh.useCredits && includeProvincialSupplements)
-    credits.push(
-      ...seniorRefundableCreditsOf(
-        p,
-        { kids, ages: familyAges },
-        ppl,
-        couple,
-        nets,
-        incomeBases.provincialFamily,
-        list.map(r => r.prov),
-        gisAllowance,
-        claim?.kind === "dependant" && claim.pAmt > 0,
-      ),
-    );
+  const creditTerms: RefundableCreditTerms<Credit[]> = {
+    incomeTested,
+    childcare:
+      childcareCredit?.refundable && childcareCredit.applied > 0
+        ? [[childcareCredit.name, childcareCredit.applied]]
+        : [],
+    seniors:
+      hh.useCredits && includeProvincialSupplements
+        ? seniorRefundableCreditsOf(
+            p,
+            { kids, ages: familyAges },
+            ppl,
+            couple,
+            nets,
+            incomeBases.provincialFamily,
+            list.map(r => r.prov),
+            gisAllowance,
+            claim?.kind === "dependant" && claim.pAmt > 0,
+          )
+        : [],
+    property: [],
+  };
   // Each relief line adds only the relief its bill does not already reflect (see property-relief.ts), once.
   const propertyRelief =
     reliefRules && reliefBill
@@ -806,14 +857,22 @@ function calculateHousehold(
           ),
           homeValue: hh.homeValue,
           rent: rentAnnual,
-          existingCredits: existingCreditsOf(p.credits ?? [], credits),
+          existingCredits: existingCreditsOf(p.credits ?? [], Object.values(creditTerms).flat()),
           facts: hh.propertyReliefFacts?.[p.code],
         })
       : undefined;
   for (const line of propertyRelief?.lines ?? [])
-    if (line.remaining !== null && line.remaining > 0) credits.push([line.name, line.remaining]);
-  const refund = credits.reduce((a, [, v]) => a + v, 0);
-  const benefits = childBen + refund + (gisAllowance?.total ?? 0) + (provincialSupplements?.total ?? 0);
+    if (line.remaining !== null && line.remaining > 0) creditTerms.property.push([line.name, line.remaining]);
+  const { credits, refund } = registeredRefunds(creditTerms);
+  const taxTerms: HouseholdTaxTerms<number> = {
+    taxesAndPayroll: totals.total,
+    federalChildBenefit: ccb,
+    provincialChildBenefit: provBen,
+    refundableCredits: refund,
+    gisAllowance: gisAllowance?.total ?? 0,
+    provincialCashSupplements: provincialSupplements?.total ?? 0,
+  };
+  const benefits = householdBenefits(taxTerms, add);
   return {
     list,
     claim,
@@ -826,7 +885,7 @@ function calculateHousehold(
     refund,
     benefits,
     famNet,
-    netTotal: totals.total - benefits, // income tax + payroll − child benefits − refundable credits
+    netTotal: householdNetTax(taxTerms, add, subtract),
     breakdown: {
       pensionSplit: undefined as PensionSplitResult | undefined,
       ...(gisAllowance ? { gisAllowance } : {}),

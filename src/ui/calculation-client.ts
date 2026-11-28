@@ -32,25 +32,34 @@ export class CalculationClient {
     });
     const pending = { key, promise, resolve, reject };
     this.pending = pending;
-    worker.onmessage = (event: MessageEvent<{ answer: CalculationAnswer; error?: string }>) => {
+    const fail = (error: Error) => {
       if (this.pending !== pending) return;
       this.pending = undefined;
-      if (event.data.error) {
-        reject(new Error(event.data.error));
+      worker.terminate();
+      this.worker = undefined;
+      reject(error);
+    };
+    worker.onmessage = (event: MessageEvent<{ answer: CalculationAnswer } | { error: string }>) => {
+      if (this.pending !== pending) return;
+      if ("error" in event.data) {
+        fail(new Error(event.data.error));
         return;
       }
+      this.pending = undefined;
       if (this.cache.size >= 8) this.cache.delete(this.cache.keys().next().value as string);
       this.cache.set(key, event.data.answer);
       resolve(event.data.answer);
     };
     worker.onerror = event => {
-      if (this.pending !== pending) return;
-      this.pending = undefined;
-      this.worker?.terminate();
-      this.worker = undefined;
-      reject(new Error(event.message));
+      event.preventDefault();
+      fail(new Error(event.message));
     };
-    worker.postMessage(job);
+    worker.onmessageerror = () => fail(new Error("Unable to read calculation results"));
+    try {
+      worker.postMessage(job);
+    } catch (error) {
+      fail(error instanceof Error ? error : new Error(String(error)));
+    }
     return promise;
   }
 

@@ -18,6 +18,7 @@ export interface CreditInput {
 }
 
 type QcType = "single" | "couple" | "parent" | "coupleKids";
+export const minimumRefundableCredit = 0.5;
 const qcType = (couple: boolean, kids: number): QcType =>
   couple ? (kids ? "coupleKids" : "couple") : kids ? "parent" : "single";
 
@@ -192,5 +193,5 @@ export function creditsOf(fed: Federal, p: Province, f: CreditInput): Credit[] {
     }
   }
   out.push(...carbonRebatesOf(p, famNet, couple, kids));
-  return out.filter(([, a]) => a >= 0.5);
+  return out.filter(([, a]) => a >= minimumRefundableCredit);
 }
