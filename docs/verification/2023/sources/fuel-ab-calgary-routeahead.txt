@@ -1,0 +1,150 @@
+Title: City of Calgary RouteAhead, council-approved July 2023, section 5.2.3
+URL: https://www.calgary.ca/content/dam/transit/plans---projects/RouteAhead_Council%20Approved_July%202023.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: dfd0b36e1009731af6257519deec1a9c3354a5bdd63de705ab9042d970f0e18f
+Publication date modified: 2023-07-14
+PDF pages: 95 of 135
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 95 of 135 ---
+
+The City of Calgary RouteAhead | 202391
+5.2.3 Alternative funding sources
+The City must consider alternative
+sources of funding to ensure
+predictable and consistent funding to
+implement RouteAhead. Below are
+potential funding tools Calgary may
+explore in the future.
+The City of Calgary is discussing a
+broad range of issues, including
+funding, with the provincial
+and federal governments. The
+Government of Canada’s recently
+announced Permanent Transit Fund
+will include $3 billion per year for
+Canadian communities in permanent,
+predictable federal transit funding,
+which will be available to support
+solutions beginning in 2026-2027.
+Today, transit agencies are faced with
+the challenge of doing more with less
+while offering affordable fares and
+meeting acceptable service levels.
+A solution is to generate new stable
+revenues that will enable the required
+system expansion. No single revenue
+source will be able to support all
+of transit’s future operating and
+capital needs. A mix of tools will offer
+stronger performance and resiliency
+against unexpected changes in The
+City’s financial outlook. A successful
+funding approach involves a layered
+strategy to find efficiencies with
+current operations and maintenance;
+optimize existing fare revenues;
+increase and stabilize capital support
+from other levels of government;
+and identify and implement new
+revenue sources. Additionally, transit
+service must be priced appropriately
+against the costs of transportation
+alternatives, and fare discounts should
+not erode fare revenues and service
+levels. Regardless of the source, it
+is important that Calgary Transit’s
+funding be sufficient, predictable, and
+consistent to sustain current assets
+in a state of good repair and respond
+to Primary Transit Network growth
+and improvements to the customer
+experience.
+Category Description Examples Benefits Drawbacks
+Transportation
+and mobility
+revenue
+sources
+Tolls, fees, or charges for
+using various transportation
+infrastructure or car
+ownership. Generally
+consistent with the user-pay
+principle, people targeted
+by the charges are also those
+responsible for causing
+adverse impacts to the
+community like congestion,
+collisions and air pollution.
+• Road/bridge toll
+• High occupancy toll
+• Fuel tax
+• Vehicle registration
+fee
+• Encouraging efficient
+travel choices
+• Positive effects
+on regional
+competitiveness and
+productivity
+• Sustainable revenues
+to fund operations
+• Vehicle registration
+fees are less intensive
+to implement
+• High implementation costs
+for road tolls, significant
+infrastructure requirements
+and time to plan and test
+• Road tolls, vehicle
+registration fees and
+fuel tax funding require
+changes to provincial
+legislation or coordination
+with the province and
+regional partners
+• Less revenue potential
+• Potential equity challenges
+Land and
+real estate
+development
+tools
+Targets properties and
+developments in the vicinity
+of existing or potential public
+transit facilities to capture a
+portion of benefits realized.
+Generally consistent with the
+user-pay principle as users of
+potential or improved public
+transit facilities carry the
+costs of funding, or land-
+based charges impose costs
+on properties irrespective
+of their proximity to transit
+services.
+• Property tax
+• Development charges
+• Land value capture
+• Parking space levy
+• Some tools can
+be applied at the
+municipal level
+• Encourages
+transit-oriented
+development and
+transit travel choices
+• Some tools require
+provincial legislative
+changes
+• Implementation challenges
+due to need to negotiate
+with developers
+• Not necessarily sustainable
+or steady sources, however,
+due to the cyclical nature,
+some like parking may
+be more suitable to
+operational funding
+Figure 5-F: Best practice examples of potential new transit funding tools
