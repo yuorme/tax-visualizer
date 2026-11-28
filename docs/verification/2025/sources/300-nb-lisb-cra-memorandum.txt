@@ -1,0 +1,15 @@
+Title: CRA 2023-0998801I7, December 29, 2023 (reproduced by Tax Interpretations)
+URL: https://taxinterpretations.com/cra/severed-letters/2023-0998801i7
+Fetched: 2026-11-28
+SHA-256 of the original: 9220e9c2f0e0b56ff2f87b2186ca3d0a2c72624f974ff41b193d585e3dbcfaa9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Only the short passage establishing regular LISB income treatment is retained from the publisher reproduction.
+CRA-authored memorandum, December 29, 2023; third-party host.
+
+Our comments, paragraph distinguishing LISAS from LISB, describes regular LISB:
+
+"as a refundable tax credit that is excluded from income"
+
+See docs/verification/300-nb-lisb-reporting.md for the interpretation and the linked original for full context.
