@@ -1,0 +1,17 @@
+Title: Yukon Seniors Income Supplement Act, RSY 2002 c.202 (read with 2008 amendment)
+URL: https://laws.yukon.ca/cms/images/LEGISLATION/acts/seinsu.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Locations: PDF sheets/printed pp.1-2 of 4, sections 1-2. The original section 3 is repealed: see 196-yt-ysis-amendment.txt.
+Figure/location record:
+- Section 1 defines income supplement and spouse's allowance by the federal Old Age Security Act.
+- Section 2(1)(a)-(c): home and ordinary presence in Yukon; qualifying federal benefit received in Yukon, not elsewhere.
+- Section 2(2), p.1: eligibility starts at expiration of the month immediately following the month requirements are met.
+- Section 2(3), pp.1-2: final payment covers the month of death or cessation of qualifying conditions.
+Short exact excerpt from section 2(2): "begins on the expiration of the month immediately following the month".
+This is the older official Act PDF. The 2008 amendment replaces the section 2(1) calculation authority and repeals section 3; its old $100 formula must not be used.

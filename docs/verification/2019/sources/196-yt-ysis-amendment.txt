@@ -1,0 +1,12 @@
+Title: Act to Amend the Seniors Income Supplement Act, SY 2008 c.21
+URL: https://laws.yukon.ca/cms/images/LEGISLATION/acts/seinsu_amend.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Location: PDF/printed p.1, sections 2-5.
+Section 2 delegates the monthly amount to the Commissioner in Executive Council. Section 3 repeals the old Act section 3. Section 4 adds regulation powers over amounts, indexation and deductions. Section 5 commences the amendment January 1, 2009.
+Exact excerpt, section 3: "Section 3 of the Act is repealed."

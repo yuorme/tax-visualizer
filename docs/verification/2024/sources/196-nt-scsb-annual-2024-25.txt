@@ -1,0 +1,73 @@
+Title: GNWT Income Security Programs 2024-2025 Annual Report, SCSB and separate IA redesign
+URL: https://www.ece.gov.nt.ca/sites/ece/files/resources/income_security_programs_annual_report_2024-2025_0.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 9482e5a714c800424dc63ae8a5e014b7a5e90547e81c2ad9706a76c26c15e720
+Publication date modified: 2026-04-17
+PDF pages: 4,21 of 27
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 27 ---
+
+Income Security Programs 2024-2025 Annual Report
+Page 1 of 24
+Executive Summary
+The 2024-2025 Income Security Programs Annual Report is intended to provide transparency and
+accountability on program operations and client services. It also highlights the progress made during the
+2024-2025 fiscal year.
+Highlights from the 2024-2025 fiscal year include:
+• Implemented a redesigned Income Assistance program that aligns with the social and economic
+needs of Northwest Territories (NWT) residents. In July 2024, the Government of the Northwest
+Territories introduced two distinct Income Assistance programs to assist residents with different
+needs:
+o a month-to-month Income Assistance program, and
+o an annual Income Assistance for Seniors and Persons with Disabilities program.
+• Increased the Income Assistance program’s earned income exemption, allowing applicants to gain
+work experience while retaining a greater portion of their income.
+• Increased the Income Assistance program’s unearned income exemption up to $350 per
+household per month.
+• Enhanced the Senior Home Heating Subsidy rates for the 2024-2025 fiscal year, increasing the
+monthly subsidy between $85 to $175 per month depending on community, to help seniors
+address the rising heating costs.
+In 2024-2025, the Department of Education, Culture and Employment provided the following:
+• Nearly $40 million in Income Assistance benefits to 3,273 recipients. As the Income Assistance
+for Seniors and Persons with Disabilities program was launched in July 2024, this includes those
+recipients.
+• Over $24 million in Student Financial Assistance loans and grants to 1,413 recipients.
+• Over $2 million in Senior Home Heating Subsidy benefits to 436 recipients.
+• Over $3 million in Northwest Territories Senior Citizen Supplementary Benefits to 1,441
+recipients.
+• Over $2 million in Northwest Territories Child Benefits to 1,866 recipients.
+
+--- PDF page 21 of 27 ---
+
+Income Security Programs 2024-2025 Annual Report
+Page 18 of 24
+Other Income Security Programs
+The Income Security Programs Division has additional programs that are administered by the Government
+of Canada. This results in a consistent delivery system and application process for both federal and
+territorial benefits.
+NWT Senior Citizen Supplementary Benefit
+The NWT Senior Citizen Supplementary Benefit helps offset the high cost of living by providing financial
+assistance to NWT seniors. A monthly payment of $196 is paid to low-income seniors who are receiving
+federal Old Age Security benefits and Guaranteed Income Support or Spousal Allowance.
+Table 10 summarizes the number of seniors and total expenditures for the Senior Citizen Supplementary
+Benefit over the past five fiscal years.
+Table 10: Senior Citizen Supplementary Benefit Statistics
+Fiscal Year Number of Distinct Cases Expenditures
+2020-2021 1,309 $3,084,674
+2021-2022 1,330 $3,074,707
+2022-2023 1,328 $3,138,820
+2023-2024 1,373 $3,223,364
+2024-2025 1,441 $3,290,056
+NWT Child Benefit
+The NWT Child Benefit helps low-income families with the costs of raising children. Monthly benefits for
+eligible families are automatically included in the Canada Child Benefits received from the Government of
+Canada.
+Table 11 summarizes the average number of clients and total expenditures for the NWT Child Benefit over
+the past five fiscal years.
+Table 11: NWT Child Benefit
+Fiscal Year Number of Distinct Cases Expenditures
+2020-2021 2,102 $2,414,431
+2021-2022 2,200 $2,256,725
+2022-2023 2,200 $2,172,216

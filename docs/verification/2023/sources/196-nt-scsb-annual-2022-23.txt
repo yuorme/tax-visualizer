@@ -1,0 +1,44 @@
+Title: GNWT Income Security Programs 2022-2023 Annual Report, SCSB
+URL: https://www.ece.gov.nt.ca/sites/ece/files/resources/2024-10_-_report_-_income_security_programs_annual_report_2022-23_-_en.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0e0f2bb83837d68bbe0676c9e43f5ea4c2c5876d9e8740b832a536f40ca9c56c
+Publication date modified: 2024-12-04
+PDF pages: 21 of 26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 21 of 26 ---
+
+Income Security Programs 2022-2023 Annual Report
+Page 21 of 26
+Other Income Security Programs
+The Income Security Programs division has additional programs that are administered by the Federal
+Government. This results in a consistent delivery system and application process for both federal and
+territorial benefits.
+Senior Citizen Supplementary Benefit
+The Senior Citizen Supplementary Benefit helps offset the high cost of living by providing financial
+assistance to Northwest Territories seniors. A monthly payment of $196 is paid to low-income seniors
+who are receiving federal Old Age Security benefits and Guaranteed Income Supplement or Spousal
+Allowance.
+Table 7 summarizes the number of seniors and total expenditures for this benefit over the past five fiscal
+years.
+Table 7: Senior Citizen Supplementary Benefit Statistics
+Fiscal Year Number of Distinct Cases Cases Expenditures
+2018-2019 1,152 $2,754,916
+2019-2020 1,181 $2,787,376
+2020-2021 1,309 $3,084,674
+2021-2022 1,330 $3,074,707
+2022-2023 1,328 $3,138,820
+NWT Child Benefit
+The NWT Child Benefit helps low-income families with the costs of raising children. Monthly benefits for
+eligible families are automatically included in the Canada Child Benefit received from the Federal
+Government.
+Table 8 summarizes the number of clients and total expenditures for the NWT Child Benefit over the
+past five fiscal years.
+Table 8: NWT Child Benefit
+Fiscal Year Number of Distinct Cases Expenditures
+2018-2019 2,173 $2,450,887
+2019-2020 1,181 $2,437,399
+2020-2021 2,102 $2,414,431
+2021-2022 2,200 $2,256,725
+2022-2023 2,200 $2,172,216
