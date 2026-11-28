@@ -1,0 +1,217 @@
+Title: November 2023
+URL: https://www.seniorsadvocatenl.ca/pdfs/OSARecommendationsReportNov2023.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 8b1895f16c93131f097c25afebf61d8dc19570a8df326ae5757fe9a5502135b5
+Publication date modified: 2023-11-07
+PDF pages: 7-11 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 36 ---
+
+4
+What Golden Years?
+necessities of life, occurred after the 10 per cent increase in the NL Seniors’ Benefit. In
+2023, the NL Seniors’ Benefit increased by an additional 5 per cent. However, even for
+a senior receiving the maximum benefit both of these increases only equate to
+approximately $200 a year.
+Currently, some economists are acknowledging recent improvements in inflation,
+however, there are many outstanding factors that have yet to be resolved and are
+influencing future predictions. The Deputy Governor of the Bank of Canada in an
+October 2023 speech noted that current and anticipated increased frequency in price
+changes by businesses are linked to inflation. Further, volatility in supply chains,
+especially for oil, continues to have an impact and perhaps disproportionately in a
+province like NL, because we are reliant on it for heat, transportation and associated
+transport of all goods. The Department of Finance reports on its website an increase in
+several major categories when comparing September 2023 to September 2022. Year
+over year increases included gasoline (up 13.8 per cent), food (up 6.3 per cent), shelter
+(up 7 - 11.3 per cent for rental accommodations specifically) and health and personal
+care (up 9.8 per cent).
+The bottom line is this: the cost of living remains higher than prior to the pandemic and
+the demand for affordable safe housing is at an all-time crisis level. Seniors financial
+resources have not kept pace with these increases and seniors are struggling; many are
+not able to cope. Until we address the financial needs of seniors and ensure they have
+access to safe affordable housing, adequate and nutritious food, and necessary health
+care, they will continue to have poor health outcomes; early admission to government
+subsidized residential options, and reduced quality of life.
+The recommendations outlined in this report are a starting point to reverse this trend
+and give seniors the quality of life and dignity they deserve. To address the impacts of
+the increased cost of living on seniors, this report focuses on the following five areas:
+1) Insufficient Pension Benefits;
+2) Costs for Home Support Services;
+3) Costs to Access Food;
+4) Costs to Access Medical Care; and
+5) Cost to Prevent Illness.
+I wish to extend my sincere thanks to the many seniors who shared their experiences of
+poverty, financial hardship and stress. Newfoundland and Labrador seniors are a proud,
+independent group who have spent a lifetime working, volunteering and supporting
+others. I recognize it was not easy to share that you are now in the position needing the
+help. Your open and honest information has enabled us to have the data required to
+review this systemic issue, inform our analysis and formulate meaningful
+recommendations. You paid your taxes a lifetime to develop and maintain the social
+
+--- PDF page 8 of 36 ---
+
+5
+What Golden Years?
+safety net in Canada and in Newfoundland and Labrador. It is completely outside of
+your control that these programs are not managed to meet the demand of the rising cost
+of living. You should not be in the position of having to ask – What Golden Years!
+This past year has been a wonderful opportunity to strengthen relationships with the
+many community organizations throughout the province that are working hard, with little
+resources, to try to meet the growing demand. I am in awe of your resourcefulness,
+commitment and accomplishments. Your collaboration means a lot to me and my Office.
+Thank you to the officials in numerous departments of the provincial government that
+provided information and clarification on existing policy, standards and data. We
+recognize how busy you are, and appreciate your response to our requests.
+Last, but not least, I frequently say the Office of the Seniors’ Advocate NL has a small
+but mighty team – there are four of us. The truth is the “might” comes from the
+commitment of each of you to create positive change for the seniors of Newfoundland
+and Labrador. Completing systemic reviews, while responding to an average of 86
+advocacy requests a month, maintaining community connection and producing regular
+reports is a remarkable feet for such a small group – it is only possible because of your
+commitment. Thank you!
+Susan Walsh, MSW RSW
+Seniors’ Advocate NL
+
+--- PDF page 9 of 36 ---
+
+6
+What Golden Years?
+Insufficient Pension Benefits
+To determine the number of people living in low-income, poverty or at risk, jurisdictions
+set “income thresholds”. The Newfoundland and Labrador Market Basket Measure
+(NLMBM) is one tool used in this province to indicate low-income and establishes low-
+income thresholds for this province, as shown in the table below. The “basket” is the
+cost of goods and services and there are eight major components in this basket: food;
+shelter; household operations, furnishings and equipment; clothing and footwear;
+transportation; health and personal care; recreation, education; and alcoholic
+beverages, tobacco products and recreational cannabis. When a person’s or a family’s
+income falls below that threshold, it can be assumed that they cannot reasonably afford
+the basket; they cannot afford to pay for the needed goods and services in the
+community where they live.
+* Weighted: Means the low-income
+threshold is a population-weighted
+average of the thresholds for the different
+communities and sizes. Weighted
+averages take into account the quantity of
+data points as well as their relative
+importance thereby giving a more
+accurate picture by taking into account
+these variations in data values.
+Data provided on Government’s Community Accounts reveals that in 2022, the median
+income for persons aged 65 and over was $25,900; half of the aged 65 plus population
+earn less than $25,900 and half earn more. While a low-income threshold designates
+the income level whereby purchasing basic, essential goods and services is essentially
+out-of-reach, it must be stated that there are many people, including seniors, who live
+above the threshold but remain unable to purchase the items and services they need for
+daily living. These seniors are most certainly ill-equipped to afford unforeseen or
+unplanned expenses. To be clear, living with an income above the threshold in no way
+means that a person or family lives without financial hardship.
+The Consumer Price Index (CPI) compares the cost of the “basket” and measures price
+changes over a time period. According to Statistics Canada’s Consumer Price Index
+Portal (2023), over the past 12 month-period, Canada’s CPI rose 4.0 per cent (as of
+August 2023). Perhaps not surprisingly, this increase is largely the result of higher
+prices for gasoline and electricity. In addition, Canadians paid more for rent and interest
+Weighted* NLMBM thresholds for 2020
+Member Family $41,079
+Single Person $20,319
+Single Parent – One Child $28,391
+Single Parent – Two Children $35,243
+
+--- PDF page 10 of 36 ---
+
+7
+What Golden Years?
+on mortgages. Statistics Canada’s Canadian
+Consumer Price Index Reference Paper
+(2023) indicates that rent prices increased in
+eight provinces but the fastest growth was in
+NL (+8.4%), AB (+6.5%), NS (+9.5%) and MB
+(+6.1%). Although year-over-year prices for
+groceries slowed recently, price levels remain
+high. In fact, the Department of Finance’s
+website indicated that food prices peaked at
+11.1 per cent in November 2022 but
+remained elevated in September 2023 at 6.3
+per cent.
+The Office of the Seniors’ Advocate 2023
+What We Heard report revealed a number of key findings about financial hardship for
+seniors, including:
+ 32 per cent of seniors do not have enough income to meet their needs. Of this
+subset:
+o 40 per cent reported being unable to afford food and 60 per cent go
+without food; and
+o 57 per cent cannot purchase needed medical supplies and devices,
+personal items (51 per cent), special dietary requirements (34 per cent)
+nor attend social events (60 per cent).
+ 71 per cent of respondents knew a senior who did not have enough income to
+meet their needs.
+These findings are particularly concerning when considered in the context of the fact
+that only 14 per cent of senior respondents captured in the What We Heard Report
+received the Guaranteed Income Supplement (GIS), which is provided to seniors with
+incomes lower than approximately $21,000 and is an indicator of low income.
+Specifically, 32 per cent of seniors reported not having enough income to meet their
+financial needs but only 14 per cent of respondents were the lowest income seniors; this
+means there is minimally another 18 per cent of seniors with incomes over $21,000 who
+are struggling. Further, it is likely that the full 32 per cent are above the NLMBM
+thresholds.
+The majority of Canadian provinces offer some type of financial benefit designed to
+supplement the Old Age Security Benefit (OAS) and the GIS for seniors. In NL the NL
+Seniors’ Benefit is a provincial refundable tax credit available for eligible NL seniors and
+based on filed tax returns so no application is required. To qualify, a person must be 64
+years of age or over by December 31st of the taxation year and also meet financial
+thresholds. According to the Department of Finance, in 2021-22 the benefit cost $54.4
+million; in 2022-23 the benefit was increased by 10 per cent and cost $60.9 million.
+0 2 4 6
+Canada
+NL
+PEI
+NS
+NB
+QC
+ON
+MB
+SK
+AB
+BC
+CPI Percentage Increase Over 12
+Months (period ending Aug/23)
+
+--- PDF page 11 of 36 ---
+
+8
+What Golden Years?
+Budget 2023-24 added another 5 per cent increase so the cost is estimated to be $67.1
+million. However, after approximately six years without an increase, even for a senior
+receiving the maximum benefit, both of these increases only equates to approximately
+$200 a year.
+To receive the full benefit amount of $1516 per annum, net family income must be
+below $29,402. Seniors with a net family income over $29,402 but less than $42,404
+may still receive some money but this benefit phases out at a rate of 11.66 per cent for
+every dollar over $29,402. The chart below approximates the annual benefit amounts
+based on the phase-out percentage.
+NL Seniors’ Benefit - Annual Amounts
+As evidenced by the chart, when a senior’s net family income exceeds the maximum
+income threshold of $29,402, the benefit is significantly, and quickly, reduced. In fact,
+when incomes increase by just $5,000 (approximately), the benefit is reduced by half.
+According to the Department of Finance, in 2021-22, there were 50,500 seniors who
+received the benefit; 29,500 of whom received the maximum amount. Seventy-eight per
+cent of the fund was paid out as maximums to seniors. This also means that only 22 per
+cent (11,110) of seniors with net family incomes between $29,402 and $42,404 were
+eligible to receive any portion of the benefit. Further, the impact of the benefit is
+certainly limited as the senior’s net family income increases up to $42,000.
+The maximum net family income a senior can have so as to be eligible to receive the full
+NL Seniors’ Benefit has not changed since 2016, however, the cost of living has
+increased since that time. Similarly, the buying power of a net family income above
+$29,402 has significantly decreased. Therefore, it is prudent for the Department of
+Finance to review the phase out rate, as well as the maximum income threshold to
+receive the full benefit.
+$ <29,402 $ 1516 per annum $ 35,000 - $ 863.27 $ 40,000 - $ 280.27
+$ 31,000 - $ 1329.67 $ 36,000 - $ 746.67 $ 41,000 - $ 163.67
+$ 32,000 - $ 1213.07 $ 37,000 - $ 630.07 $ 42,000 - $ 47.07
+$ 33,000 - $ 1096.47 $ 38,000 - $ 513.47 $ 42,404 - $ 0
+$ 34,000 - $ 979.87 $ 39,000 - $ 396.87
+Recommendation 1: The Department of Finance annually index the NL Seniors’
+Benefit so it reflects increases in the cost of living. Further, the benefit amount must
+not decrease in the event the cost of living goes down.

@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-nl-act-amendment-2022](196-nl-act-amendment-2022.txt) | Statutes of Newfoundland and Labrador 2022 Chapter 10 | https://www.assembly.nl.ca/legislation/sr/annualstatutes/2022/2210.chp.htm | 2026-11-28 | `8d1119550cc99e3f36b290140a341808ca1111ea59dd132d9daf82a773037913` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2022-01-01 to 2022-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/290c9e1d-c8b2-4981-b5d7-77a3d03294f2/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `aadede6a2b959f6ca53794208921356cee5e85a163a01864dc783c5285f88709` |
 | [196-on-gains-q2](196-on-gains-q2.txt) | Ontario GAINS 2022-04-01 to 2022-06-30, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f38512f1-6990-438a-be75-6f2d9ee64441/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `e0bc1d0fc3e1440ced312d46a50690a113694d81cf0c4ffc9032363f9a62bb92` |
 | [196-on-gains-q3-75](196-on-gains-q3-75.txt) | Ontario GAINS 2022-07-01 to 2022-09-30, 75+ | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/5acaf2ca-e0a4-47f1-87f3-7141a24c3c8e/download/gains_rate_tables_75july_1_to_sep_30_2022.xlsx | 2026-11-28 | `e49d4653b7ef85d15aafe960702bcf608c7b6facdc7ae3724cb0ed06ae2345ba` |
