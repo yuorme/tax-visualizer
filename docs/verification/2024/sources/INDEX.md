@@ -16,6 +16,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-nt-budget](310-nt-budget.txt) | 2024 | https://www.yellowknife.ca/consolidated-2024-budget?download= | 2026-11-28 | `cf7ecebed5311868fcc57724b7c699900367e6cdba40ca5f5af16924d80d3896` |
+| [310-nt-legislative-history](310-nt-legislative-history.txt) | Statutes of the Northwest Territories - 2024 Tables 1-4 | https://gnwt.ca/sites/default/files/legacy_justice/files/annual-statutes/2024/tables_english.pdf | 2026-11-28 | `e514ed93cd0e0e7e873db67b1a764fef7fdbbfffa06fee93a693df26ed0ce449` |
 | [196-nu-scsb-program](196-nu-scsb-program.txt) | Nunavut Senior Citizen Supplementary Benefit: current administrative rules | https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb | 2026-11-28 | `unavailable (HTTP 403; official browser text)` |
 | [196-pe-sii-july-2024](196-pe-sii-july-2024.txt) | Increased funding to help Island seniors stay independent in their homes | https://web.archive.org/web/20240907041311id_/https://www.princeedwardisland.ca/en/news/increased-funding-to-help-island-seniors-stay-independent-in-their-homes | 2026-11-28 | `405bbce8569dd52fb0f8ba709ac31fb923c688e2c49b244381166ea534c15de6` |
 | [196-nl-indexation-2025](196-nl-indexation-2025.txt) | NEWFOUNDLAND AND LABRADOR REGULATION 36/25 | https://www.assembly.nl.ca/legislation/sr/annualregs/2025/nr250036.htm | 2026-11-28 | `8d2c798a03b9c29fc0e00ad8a2f697211c218f58a931a5f33752aafc8c485906` |

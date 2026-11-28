@@ -36,6 +36,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-nt-budget](310-nt-budget.txt) | 2021 | https://www.yellowknife.ca/consolidated-2021-budget?download= | 2026-11-28 | `ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad` |
 | [196-nu-hansard-march5](196-nu-hansard-march5.txt) | Nunavut Hansard March 5 2021: senior benefit budget increase | https://assembly.nu.ca/sites/default/files/2022-11/20210305_Hansard.pdf | 2026-11-28 | `a536f3a8dbb7788268b28464a0a6d4a42ccce76601792659240d5d097cb5c4cf` |
 | [196-nu-hansard-september16](196-nu-hansard-september16.txt) | Nunavut Hansard September 16 2021: Turaaqtavut report tabled | https://assembly.nu.ca/sites/default/files/2023-01/20210916_Hansard.pdf | 2026-11-28 | `df416986e19a22339588c3a89466c4b29f67ba10b6bac6fada76bd66c8d269b6` |
 | [196-nu-mandate-accomplishments](196-nu-mandate-accomplishments.txt) | Turaaqtavut accomplishments: SCSB increase to $300 | https://assembly.nu.ca/sites/default/files/TD-428-5%282%29-IN-Turaaqtavut-Accomplishments-Report.pdf | 2026-11-28 | `30cf2905c3196ac0fe48b997e2429f4d2a1182870c71853a7b3373824d4551a9` |

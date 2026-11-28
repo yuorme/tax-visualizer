@@ -51,6 +51,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-nt-workers-amendment](310-nt-workers-amendment.txt) | Bill 25 | https://gnwt.ca/sites/default/files/legacy_justice/files/bills/18/2019.3/bill_25.pdf | 2026-11-28 | `167c6ec684b6c3d7e6503b4cea883ab02abd9105a4165fee56d0bfc813342044` |
 | [196-nu-hansard-march4](196-nu-hansard-march4.txt) | Nunavut Hansard March 4 2020: SCSB rate | https://assembly.nu.ca/sites/default/files/20200304_Hansard.pdf | 2026-11-28 | `e88c1ec83fe007fea7fd4b0332fe83076abda1f7edb0b1efd56aa06a9e26e3a9` |
 | [196-nu-legislation-act](196-nu-legislation-act.txt) | Legislation Act 2020: Senior Citizens Benefits Act administrative amendments | https://www.nunavutlegislation.ca/en/file-download/download/public/5092 | 2026-11-28 | `02a32e4a994aeb046920c4cb4801f184261af254c9cb91495de3e0812a2aadb0` |
 | [196-pe-sii-2020-21-report](196-pe-sii-2020-21-report.txt) | PEI Social Development and Housing annual report 2020-2021, SII review and inventory | https://www.princeedwardisland.ca/sites/default/files/publications/20-21_annual_report_compiled_webfile.pdf | 2026-11-28 | `6ecb5be558bbbc69ef02b7577225ee7b41f43f5dd4d937cc63b370c86849f81f` |

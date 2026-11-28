@@ -1,0 +1,40 @@
+Title: 2023
+URL: https://www.yellowknife.ca/consolidated-2023-budget?download=
+Fetched: 2026-11-28
+SHA-256 of the original: 1b9c604e6990d97ffec00ec4a313f692d0853bf5a6c58455c8c2522a514ea394
+Publication date modified: 2023-05-10
+PDF pages: 31 of 192
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 31 of 192 ---
+
+BUDGET 2023 25
+GENERAL FUND – Mayor & Council
+Mayor & Council Budget 2021 2021 2022 2022 2023 2024 2025
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+User Charges - 1 - 1 - - - (1)
+Total Revenue - 1 - 1 - - -
+Expenditures (by Activity)
+Community Assistance 710 627 702 680 750 773 798
+Public Inquiry & Communication 214 189 211 205 227 233 240
+Strategic Planning 141 125 140 136 148 154 160
+Legislation & Governance 351 318 352 340 377 387 397
+Total Expenditures (By Activity) 1,416 1,259 1,405 1,361 1,502 1,547 1,595
+Net Revenue (Expenditures) (1,416) (1,258) (1,405) (1,360) (1,502) (1,547) (1,595)
+Expenditures (By Object)
+Wages & Benefits 470 444 475 475 484 492 500
+General Services 108 46 63 60 124 126 128 (2)
+Materials 87 57 101 70 98 100 102 (3)
+Others 751 712 766 756 796 829 865 (4)
+Total Expenditures (By Object) 1,416 1,259 1,405 1,361 1,502 1,547 1,595
+Note:
+(1) Revenues are from flag sales.
+(2) Public relations, governance strategy work, and Arctic Inspiration Prize.
+(3) Travel, meeting expenses, memberships and subscriptions.
+(4) Community Grants and Tax Relief. City Council may make grants for purposes that, in the opinion of Council, will benefit the residents of the municipality. During budget
+deliberations, Council sets the total dollar amount of grants to be given out during the year; specific allocations are recommended during the grant review process and approved
+by Council early each year. Property tax relief is provided for eligible senior and disabled property owners (to a maximum of $2,000 per year) on an equal cost-sharing basis
+with the GNWT. The total amount of all grants made by the City must not exceed 2% of the previous year’s unrestricted revenues.

@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-nt-budget](310-nt-budget.txt) | 2022 | https://www.yellowknife.ca/consolidated-2022-budget?download= | 2026-11-28 | `9b512045991d33081c76b0e27e30da033328daa22e5198d444d3b516a1aa0886` |
 | [196-nu-poverty-report-2022-23](196-nu-poverty-report-2022-23.txt) | Minister’s 2022-23 Report on Poverty Reduction: SCSB | https://www.assembly.nu.ca/sites/default/files/2023-11/Minister%27s%20Annual%20Report%20on%20Poverty%20Reduction%2022-23%20en.pdf | 2026-11-28 | `49bfdb28260887721a3d3b671ab01a8c725d8e614b535ae69617a4a152c84e9d` |
 | [196-pe-sii-april-2022](196-pe-sii-april-2022.txt) | Supports announced for seniors, families, low-income Islanders and NGOs | https://web.archive.org/web/20220310145041id_/https://www.princeedwardisland.ca/en/news/supports-announced-for-seniors-families-low-income-islanders-and-ngos | 2026-11-28 | `f34de2d93e47a27c5b1c626b3cd6f15fcafe72b160c32715eac39e92487dd803` |
 | [196-pe-sii-december-2022](196-pe-sii-december-2022.txt) | Government invests $7 million into rate increases for social programs and social housing rental rates | https://web.archive.org/web/20221103172009id_/https://www.princeedwardisland.ca/en/news/government-invests-7-million-into-rate-increases-for-social-programs-and-social-housing-rental | 2026-11-28 | `1a1880045ea75962684eb9d29c334debed87a92c73a1d90a01dc6b4cfaf476c1` |
