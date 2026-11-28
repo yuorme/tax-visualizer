@@ -122,10 +122,10 @@ test("pay timing that totals zero is left out rather than sent to the engine, wh
 });
 
 test("coverage comes from the year's data, not a list of years", () => {
-  assert.deepEqual(retirementYears(years), [2025, 2026]);
+  assert.deepEqual(retirementYears(years), [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
   assert.equal(retirementCoverage(null, data(2026)), "inactive");
   assert.equal(retirementCoverage(entry({ birthMonth: null }), data(2019)), "inactive");
-  assert.equal(retirementCoverage(entry(), data(2024)), "no-data");
+  assert.equal(retirementCoverage(entry(), data(2024)), "applied");
   assert.equal(retirementCoverage(entry(), data(2025)), "applied");
   const added = structuredClone(data(2024));
   added.federal.payroll.employeeRetirement = data(2025).federal.payroll.employeeRetirement;
@@ -177,20 +177,33 @@ test("with no retirement inputs, history is exactly the single engine call it re
   }
 });
 
-test("retirement inputs leave out unsupported years before any row is computed", () => {
+test("retirement inputs include every configured historical year", () => {
   const result = history([entry()]);
-  assert.deepEqual(rowYears(result), [2025, 2026]);
-  assert.deepEqual(result.noData, [2019, 2020, 2021, 2022, 2023, 2024]);
+  assert.deepEqual(
+    rowYears(result),
+    years.map(y => y.year),
+  );
+  assert.deepEqual(result.noData, []);
   assert.deepEqual(result.young, []);
-  assert.match(historyRetirementNote(result, [2025, 2026]), /only for 2025 and 2026, so 2019–2024 are left out/);
-  assert.deepEqual(rowYears(history([entry()], "ON", "real")), [2025], "real mode still needs published CPI");
+  assert.equal(historyRetirementNote(result, retirementYears(years)), "");
+  const removed = structuredClone(data(2019));
+  delete removed.federal.payroll.employeeRetirement;
+  const missing = retirementHistory([removed, data(2026)], cpi, [entry()], inputFor([entry()]), "ON", "nominal");
+  assert.deepEqual(rowYears(missing), [2026]);
+  assert.deepEqual(missing.noData, [2019]);
+  assert.match(historyRetirementNote(missing, [2026]), /only for 2026, so 2019 are left out/);
+  assert.deepEqual(
+    rowYears(history([entry()], "ON", "real")),
+    years.filter(y => cpi.values[y.year] != null).map(y => y.year),
+    "real mode still needs published CPI",
+  );
 });
 
 test("a row at or below the contribution start age is left out, not thrown: born 2007 is 18 in 2025", () => {
   const result = history([entry({ birthYear: 2007 })]);
   assert.deepEqual(rowYears(result), [2026]);
-  assert.deepEqual(result.young, [2025]);
-  assert.match(historyRetirementNote(result, [2025, 2026]), /2025 left out/);
+  assert.deepEqual(result.young, [2019, 2020, 2021, 2022, 2023, 2024, 2025]);
+  assert.match(historyRetirementNote(result, [2025, 2026]), /2019–2025 left out/);
   assert.throws(() =>
     historyComparison([data(2025)], cpi, household([{ ...person, age: 18, birthMonth: 6 }]), ["ON"], "nominal"),
   );
@@ -227,11 +240,14 @@ test("each history row uses that year's age: born June 1955 contributes until Ju
     const age = row.year - 1955;
     const expected = compute(y, province, household([{ ...person, age, birthMonth: 6 }]));
     assert.equal(row.provinces[0].tax, expected.total);
-    assert.equal(expected.me.breakdown.retirementPayroll?.contributoryMonths.length, row.year === 2025 ? 6 : 0);
+    assert.equal(
+      expected.me.breakdown.retirementPayroll?.contributoryMonths.length,
+      row.year < 2025 ? 12 : row.year === 2025 ? 6 : 0,
+    );
   }
   // A plausible wrong reading: every row at the selected year's age. 2025 would lose its six contributing months.
   const fixed = compute(data(2025), on, household([{ ...person, age: 71, birthMonth: 6 }]));
-  assert.notEqual(result.rows[0].provinces[0].tax, fixed.total);
+  assert.notEqual(result.rows.find(row => row.year === 2025)?.provinces[0].tax, fixed.total);
 });
 
 test("the selected year says when results don't use what was entered", () => {
@@ -239,8 +255,11 @@ test("the selected year says when results don't use what was entered", () => {
   assert.equal(retirementGate([], data(2023), [2025, 2026], names), "");
   assert.equal(retirementGate([null, entry({ birthMonth: null })], data(2023), [2025, 2026], names), "");
   assert.equal(retirementGate([entry()], data(2026), [2025, 2026], names), "");
+  const removed = structuredClone(data(2023));
+  delete removed.federal.payroll.employeeRetirement;
+  assert.equal(retirementGate([entry()], data(2023), retirementYears(years), names), "");
   assert.match(
-    retirementGate([entry()], data(2023), [2025, 2026], names),
+    retirementGate([entry()], removed, [2025, 2026], names),
     /modelled for 2025 and 2026 only, so these 2023 results use ordinary CPP\/QPP/,
   );
   assert.match(
@@ -257,10 +276,13 @@ test("the section's summary and status follow the selected year", () => {
   assert.equal(retirementSummary(null, data(2026)), "not set");
   assert.equal(retirementSummary(entry({ birthYear: null }), data(2026)), "incomplete");
   assert.equal(retirementSummary(entry(), data(2026)), "age 66 in 2026");
-  assert.equal(retirementSummary(entry(), data(2023)), "not applied in 2023");
+  assert.equal(retirementSummary(entry(), data(2023)), "age 63 in 2023");
   assert.equal(retirementStatus(null, data(2026), undefined, "CPP", money), "");
   assert.match(retirementStatus(entry({ birthMonth: null }), data(2026), undefined, "CPP", money), /both the birth/);
-  assert.match(retirementStatus(entry(), data(2023), undefined, "CPP", money), /2023 has no retirement-age/);
+  assert.equal(retirementStatus(entry(), data(2023), undefined, "CPP", money), "");
+  const removed = structuredClone(data(2023));
+  delete removed.federal.payroll.employeeRetirement;
+  assert.match(retirementStatus(entry(), removed, undefined, "CPP", money), /2023 has no retirement-age/);
   assert.match(retirementStatus(entry({ birthYear: 2008 }), data(2026), undefined, "CPP", money), /isn't modelled/);
 });
 
@@ -344,7 +366,7 @@ test("tooltips quote the data's ages and years", () => {
   const tips = retirementTooltips(years);
   assert.match(tips.retirementAge, /turn 70/);
   assert.match(tips.retirementAge, /year they turn 72/);
-  assert.match(tips.retirementAge, /Modelled for 2025 and 2026 only/);
+  assert.match(tips.retirementAge, /Modelled for 2019, 2020, 2021, 2022, 2023, 2024, 2025 and 2026 only/);
   assert.match(tips.retirementQpp, /December 31 birthday can't use December: enter January/);
   assert.match(tips.retirementCpp, /reached the employer, not the month it takes effect/);
   const changed = structuredClone(years);
@@ -352,5 +374,15 @@ test("tooltips quote the data's ages and years", () => {
   assert.ok(newest);
   newest.cpp.params.mandatoryStopAge = 71;
   assert.match(retirementTooltips(changed).retirementAge, /turn 71/);
-  assert.throws(() => retirementTooltips(years.filter(y => y.year < 2025)), /No year has retirement payroll rules/);
+  assert.throws(
+    () =>
+      retirementTooltips(
+        years.map(y => {
+          const copy = structuredClone(y);
+          delete copy.federal.payroll.employeeRetirement;
+          return copy;
+        }),
+      ),
+    /No year has retirement payroll rules/,
+  );
 });

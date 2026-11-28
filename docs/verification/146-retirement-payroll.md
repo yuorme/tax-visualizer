@@ -1,7 +1,8 @@
 # Retirement-age employee CPP/QPP, issue 146
 
-The engine supports retirement-age employee payroll in the **2025 and 2026 data**. The page inputs are a
-separate stacked branch. This does not implement age/pension credits (#17), retirement pension income,
+The engine supports retirement-age employee payroll in the **2019–2026 data**. The historical back-fill is audited in
+[the #239 verification note](239-history/README.md); the original implementation below audits 2025–2026.
+The page inputs are implemented. This does not implement age/pension credits (#17), retirement pension income,
 OAS/GIS (#18/#19), or self-employment (#14). Existing inputs without the new fields retain their exact
 calculation, including all historical years and their locked fixtures.
 
@@ -72,8 +73,9 @@ No 2026 CCB value is asserted by this audit: the independent benefit examples us
   default until the selected plan's mandatory stop. Merely turning 65 or receiving a pension stops nothing.
 - UI and #17 integration must omit unset retirement fields: `age: null` activates this path and throws
   `RangeError` in supported years; childcare's nullable age drafts must not be copied directly to `Person`.
-  Any supplied `age` activates the path and throws `UnsupportedRetirementPayrollError` in 2019–2024,
-  even at zero employment income.
+  Any supplied `age` activates this path, including at zero employment income. Historical 2019–2024
+  employee inputs are supported by #239. Age-only inputs do not enable unmodelled historical age credits;
+  typed retirement receipts still require their own data coverage.
 - `retirementPensionSince` means continuous receipt of **either** a CPP or QPP retirement pension from
   that calendar month. It is eligibility information, not pension income or an amount. Cancellation and
   disability pensions are outside this contract. Enter pension cash separately under existing income rules.
@@ -122,7 +124,9 @@ calling `historyComparison`; show only supported years and a note explaining the
 coverage. Derive each person's age from their birth year for each row before computation; rows must not use
 a fixed age. The current history caller and helper retain ages, so the UI branch must adapt that flow as well
 as its fixed-age explanatory text. Catching an error from an unfiltered call loses the supported rows too.
-Malformed inputs throw `RangeError`.
+Malformed inputs throw `RangeError`. All installed 2019–2026 years now contain the employee
+retirement object, so age-only payroll history omits none of them for missing payroll coverage.
+The separate age/pension-credit, retirement-income and benefit coverage limits still apply.
 The error and `employeeRetirementPayrollOf` are available from `src/engine/payroll.ts` directly.
 The new types are already re-exported by the existing `export *` in `src/engine/index.ts`.
 
@@ -133,7 +137,8 @@ must have its own income, elections and contribution calculation, never reuse th
 ## Calculation and annual settlement
 
 First construct contributory calendar months by intersecting the mandatory-age window with the
-valid election window. CPP includes the 70th birthday month; QPP includes the entire year turning 72.
+valid election window. CPP includes the 70th birthday month; QPP has no retirement-age stop or employee election in
+2019–2023, and includes the entire year turning 72 from 2024 onward.
 Let `E` be wages paid in those months and `m` their count. EI/QPIP and territorial payroll tax continue
 to use total employment income regardless of retirement age or CPP/QPP election.
 

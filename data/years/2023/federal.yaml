@@ -54,6 +54,30 @@ payroll:
         qpp:
           program: qpp-no-retirement-stop
           params: {contributionStartAge: 18}
+  # Employee timing: reviewed #239 annual Schedule 8 and Quebec employer guide.
+  employeeRetirement:
+    cpp:
+      program: cpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 70
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+    qpp:
+      program: qpp-no-retirement-stop
+      params:
+        contributionStartAge: 18
+        # Future delivery validity only; no election removes this year's compulsory wages.
+        futureElection:
+          program: qpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 72
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+            electionsFromYear: 2024
   cpp: {exempt: 3500, ympe: 66600, yampe: 66600, base: 0.0495, enh1: 0.01, enh2: 0}
   qpp: {exempt: 3500, ympe: 66600, yampe: 66600, base: 0.054, enh1: 0.01, enh2: 0}
   ei: {maxInsurable: 61500, rate: 0.0163, quebecRate: 0.0127}
@@ -95,6 +119,10 @@ workersBenefit: # 2023 Schedule 6; disability supplement excluded; advanced inst
     coupleKids: [0.239, 3600, 18337.991631799166, 20563.57]
 
 sources:
+  - label: "#239: QPP future employee-election validity from 2024: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
+  - label: "#239 2023: QPP employee retirement timing: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2023-01).pdf
   - label: "#237 2023: CPP business contributions and retirement timing: Schedule 8"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-23e.pdf
   - label: "#237 2023: CPP deductions and credit: T1 guide"

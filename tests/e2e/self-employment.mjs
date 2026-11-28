@@ -196,7 +196,7 @@ export const SELF_EMPLOYMENT_STEPS = [
       for (const mode of ["nominal", "real"]) {
         await p.click(`#history-${mode}`);
         await settle(p);
-        const expected = [2025, 2026]
+        const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
           .flatMap(
             year =>
               historyComparison(
@@ -214,7 +214,8 @@ export const SELF_EMPLOYMENT_STEPS = [
             rate(row.provinces[0].rate),
           ]);
         assert.deepEqual(await historyRows(p), expected);
-        assert.match(await tip(p, "#history-info"), /Retirement-age CPP\/QPP is modelled only for 2025 and 2026/);
+        assert.doesNotMatch(await tip(p, "#history-info"), /Retirement-age CPP\/QPP is modelled only/);
+        assert.match(await tip(p, "#history-info"), /earlier years exclude these credits/);
       }
       await load(p, {
         people: [{ ord: 0, selfEmployment: 75000 }],
