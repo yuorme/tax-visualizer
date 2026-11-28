@@ -1,0 +1,44 @@
+Title: St. Johns 2019 tax resolutions, residential rate and seniors reduction
+URL: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 4c9ad9e3246482689757a4c13fd143c2432852f060bcddb77a63f9f3b7dea88e
+Publication date modified: 2018-12-12
+PDF pages: 5-6,9 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 9 ---
+
+2019 PROPERTY TAX RATE RESOLUTION - RESIDENTIAL PROPERTIES
+IT IS HEREBY RESOLVED that pursuant to the provisions of the City of St. John’s
+Municipal Taxation Act and all other powers it enabling, the St. John's Municipal Council
+hereby fixes the real property tax rate for the 2019 fiscal year for residential properties and
+the residential portion of mixed commercial/residential properties, the real property tax rate
+is 0.77 percent per annum of the assessed value of the property in respect of which the tax
+is imposed.
+The said taxes shall be due and payable half-yearly in advance on the 1st. day of January
+and the 1st. day of July, 2019.
+
+--- PDF page 6 of 9 ---
+
+2019 25% PROPERTY TAX REDUCTION FOR SENIOR CITIZENS RESOLUTION
+IT IS HEREBY RESOLVED THAT A REDUCTION OF 25% OF THE PROPERTY TAX
+FOR 2019 BE PROVIDED TO SENIOR CITIZENS SUBJECT TO THE FOLLOWING
+CONDITIONS:-
+(a) That the applicant is the assessed owner of the property as of January 1,
+2019.
+(b) That the applicant occupies the property as his/her principal year-round
+residence.
+(c) That the applicant is in receipt of the guaranteed income supplement under
+the Old Age Security Act.
+
+--- PDF page 9 of 9 ---
+
+2019 WATER TAX RESOLUTION
+IT IS HEREBY RESOLVED that under the provisions of the City of St. John’s Municipal
+Taxation Act, and all other powers it enabling, the Water Tax shall be levied as follows:-
+For residential units and for commercial properties not taxed by water meters, the sum of
+Six Hundred and Five Dollars ($605.00) per annum per commercial unit for commercial
+properties or per residential unit for residential and apartment buildings.
+The said tax shall be due and payable half-yearly on the 1st. day of January and the 1st.
+day of July, 2019.
