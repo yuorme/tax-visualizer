@@ -15,6 +15,12 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [203-fed-calculations](203-fed-calculations.txt) | ESDC CPP and OAS stats book 2023, GIS/Allowance calculation guidance | https://publications.gc.ca/collections/collection_2023/edsc-esdc/Em9-7-2023-eng.pdf | 2026-11-28 | `dfa2029c2a95d0ffd04ee4fdd033aa0818674013122ef7291f9a7b989aac442f` |
+| [203-fed-gis-q1](203-fed-gis-q1.txt) | ESDC GIS and Allowance benefit tables, January–March 2023 | https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-1.pdf | 2026-11-28 | `885c22f29cfa1ff624bb6c9cbe51d613d56b126f598f6c13653f1f1edcb0885e` |
+| [203-fed-gis-q2](203-fed-gis-q2.txt) | ESDC GIS and Allowance benefit tables, April–June 2023 | https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-2.pdf | 2026-11-28 | `c2a3899b265db837b699e0c0f2ae6e012fabc5adfc9108ec0163225c779913c6` |
+| [203-fed-gis-q3](203-fed-gis-q3.txt) | ESDC GIS and Allowance benefit tables, July–September 2023 | https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-3.pdf | 2026-11-28 | `01f06056f64316e0231f0b59d2a7a5232e4b9c52687ab2961e5fe90c245aac0d` |
+| [203-fed-gis-q4](203-fed-gis-q4.txt) | ESDC GIS and Allowance benefit tables, October–December 2023 | https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-4.pdf | 2026-11-28 | `3874afd60784d45ef43abc20407eb8cc4eab05d669cc03c23dc82a421585a783` |
+| [203-fed-monthly-rates](203-fed-monthly-rates.txt) | ESDC CPP and OAS stats book 2023, published quarterly maxima and top-ups | https://publications.gc.ca/collections/collection_2023/edsc-esdc/Em9-7-2023-eng.pdf | 2026-11-28 | `dfa2029c2a95d0ffd04ee4fdd033aa0818674013122ef7291f9a7b989aac442f` |
 | [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2023 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf | 2026-11-28 | `7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2023 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-23e.pdf | 2026-11-28 | `5d89cecdce1327474ff9c2507cfbeedc0756ae6f3728c1bd40642bc1644288e8` |
 | [238-qc-guide](238-qc-guide.txt) | 2023 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf | 2026-11-28 | `1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d` |
