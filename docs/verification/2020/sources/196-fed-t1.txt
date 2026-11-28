@@ -1,0 +1,127 @@
+Title: CRA 2020 T1 Ontario: age eligibility and federal brackets
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 2792e70a910ae1e728b20bfc77bd5b4a5358fdd6479b3a5a0759f137c9083cbe
+Publication date modified: 2020-10-30
+PDF pages: 5 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 8 ---
+
+Protected B when completed
+Step 4 – Taxable income
+23600 51Enter your net income from line 50 on the previous page.
+24400 52Canadian Forces personnel and police deduction (box 43 of all T4 slips)
+24900 53Security options deductions (boxes 39 and 41 of T4 slips or see Form T1212) +
+25000 54
+Other payments deduction (claim the amount from line 27, unless it
+includes an amount at line 26. If so, see line 25000 in the guide) +
+25100 55Limited partnership losses of other years (go to canada.ca/line-25100) +
+25200 56Non-capital losses of other years (go to canada.ca/line-25200) +
+25300 57Net capital losses of other years +
+25400 58Capital gains deduction (complete Form T657) +
+25500 59Northern residents deductions (complete Form T2222) +
+25600 60Additional deductions Specify: +
+25700 61Add lines 52 to 60. =
+Ż –
+26000 62This is your taxable income.Line 51 minus line 61 (if negative, enter "0") =
+Step 5 – Federal tax
+Part A – Federal tax on taxable income
+63Enter your taxable income from line 62.
+Complete the
+appropriate column
+depending on the
+amount on line 63.
+Line 63 is
+$48,535 or less
+Enter the amount
+from line 63.
+–Line 64 minus line 65
+(cannot be negative) =
+×Multiply line 66
+by line 67. =
++Add lines 68 and 69.
+Enter this amount on
+line 108 on page 7 of
+this return. =
+Line 63 is more
+than $48,535 but
+not more than
+$97,069
+–
+=
+×
+=
++
+=
+Line 63 is more
+than $97,069 but
+not more than
+$150,473
+–
+=
+×
+=
++
+=
+Line 63 is more
+than $150,473 but
+not more than
+$214,368
+–
+=
+×
+=
++
+=
+Line 63 is more
+than $214,368
+–
+=
+×
+=
++
+=
+64
+65
+66
+67
+68
+69
+70
+Part B – Federal non-refundable tax credits
+If your net income at line 23600 is $150,473 or less, enter $13,229 on line 30000. If your net income
+is $214,368 or more, enter $12,298. Otherwise, complete the calculation using the Worksheet for the
+return to determine how much to claim on line 30000.
+30000 71Basic personal amount (maximum $13,229)
+30100 72
+Age amount (if you were born in 1955 or earlier)
+(Complete the Worksheet for the return) (maximum $7,637) +
+30300 73Spouse or common-law partner amount (complete Schedule 5) +
+30400 74Amount for an eligible dependant (complete Schedule 5) +
+30425 75
+Canada caregiver amount for spouse or common-law partner, or eligible dependant
+age 18 or older (complete Schedule 5) +
+30450 76Canada caregiver amount for other infirm dependants age 18 or older (complete Schedule 5) +
+Canada caregiver amount for infirm children under 18 years of age (go to canada.ca/lines-30499-30500)
+30499Enter the number of children for whom you are claiming this amount. × $ = 30500 77+
+78Sub-totalAdd lines 71 to 77. =
+Continue on the next page
+5006-R E (20) Page 5 of 8
+0.00
+15%
+0.00
+48,535.00
+20.5%
+7,280.25
+97,069.00
+26%
+17,229.72
+150,473.00
+29%
+31,114.76
+214,368.00
+33%
+49,644.31
+2,273

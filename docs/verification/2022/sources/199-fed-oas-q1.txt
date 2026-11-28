@@ -1,0 +1,142 @@
+Title: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures – January to March 2022
+URL: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2022-quarterly-january-march.html
+Fetched: 2026-11-28
+SHA-256 of the original: 5f245c5da3e7b2dee9d38ff9b30df849dbe49c6bfb84af6aff43265067536ba2
+Publication date modified: 2022-02-01
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures – January to March 2022
+
+Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures – January to March 2022 [PDF - 479 KB]
+
+## On this page
+
+- Canada Pension Plan and Quebec Pension Plan
+- Disability and survivor amounts
+- Old Age Security
+- Other CPP and QPP figures
+- CPP and QPP forecasted expenditures, 2021 to 2022
+- Contact us
+
+Canada Pension Plan (CPP) and Quebec Pension Plan (QPP): Type of benefit
+| New benefits Maximum amount 2022 | Number of benefits October 2021 | Amounts paid October 2021
+CPP Footnote 1 | QPP Footnote 1 | CPP | QPP | CPP (in millions) | QPP (in millions)
+Retirement (at age 65) | $1,253.59 | $1,253.59 | 5,659,294 | 1,997,560 | $3,449.9 | $1,089.6
+Post–Retirement Benefit (CPP) (at age 65) Footnote 2 | $36.26 | not applicable | 5,088,610 | not applicable | $73.6 | not applicable
+Retirement Pension Supplement (QPP) | not applicable | $28.08 | not applicable | 801,111 | not applicable | $27.4
+Disability | $1,464.83 | $1,463.83 | 331,580 | 55,184 | $321.2 | $54.8
+Survivor: younger than 65 | $674.79 | (Details QPP) | 209,216 | 56,227 | $93.1 | $41.5
+Survivor: 65 and older | $752.15 | $746.65 | 963,081 | 323,256 | $305.1 | $104.3
+Total survivor benefits Footnote 3 | not applicable | not applicable | 1,172,297 | 379,483 | $398.2 | $145.8
+Children of disabled contributor | $264.53 | $83.99 | 69,801 | 6,206 | $18.0 | $0.6
+Children of deceased contributor | $264.53 | $264.53 | 54,018 | 12,183 | $14.0 | $3.2
+Death (maximum one-time payment) | $2,500.00 | $2,500.00 | 16,437 | 3,951 | $40.9 | $9.7
+Total CPP and QPP benefits Footnote 3 | not applicable | not applicable | 7,303,427 | 2,454,567 | $4,315.8 | $1,331.2
+Combined benefits
+Survivor and retirement (retirement at 65) | $1,257.13 | $1,258.49 | 928,553 | 295,576 | $806.3 | $231.3
+Survivor and disability | $1,467.04 | not applicable | 13,462 | 1,714 | $14.8 | $2.1
+Total: combined benefits Footnote 3 | not applicable | not applicable | 942,015 | 297,290 | $821.1 | $233.4
+
+Disability and survivor amounts 2022
+| Flat amount | Earnings-related portion | Total
+CPP disability benefit | $524.64 | $940.19 | $1,464.83
+CPP post-retirement disability benefit Footnote 4 | $524.64 | $0.00 | $524.64
+CPP survivor benefit: younger than 65 | $204.69 | $470.10 | $674.79
+QPP disability benefit | $524.61 | $939.22 | $1,463.83
+QPP additional amount for disability Footnote 4 | $524.61 | $0.00 | $524.61
+
+Details of QPP benefits
+QPP survivor benefit: younger than 45
+| Flat amount | Earnings-related portion | Total
+Not disabled, no child | $134.37 | $468.49 | $602.86
+Not disabled, with child | $487.12 | $468.49 | $955.61
+Disabled | $524.61 | $468.49 | $993.10
+QPP survivors: age 45 to 64 | $524.61 | $468.49 | $993.10
+
+Old Age Security (OAS): Type of benefit
+| January to March 2022 | October 2021
+Maximum amount Footnote 5 | Income level cut-off Footnote 6 | Income level cut-off for top-ups Footnote 6 | Number of benefits | Amount paid (in millions)
+Old Age Security pension (at age 65) Footnote 7, Footnote 8 | $642.25 | not applicable | not applicable | 6,830,465 | $4,097.7
+Guaranteed Income Supplement (GIS)
+Single | $959.26 | $19,464 | $9,152 | 1,295,597 | $793.5
+Spouse or common-law partner of someone who:
+does not receive an OAS pension | $959.26 | $46,656 | $18,304 | 126,114 | $64.1
+receives an OAS pension | $577.43 | $25,728 | $8,128 | 722,345 | $265.9
+is an Allowance recipient | $577.43 | $46,656 | $8,128 | 52,212 | $24.8
+Total GIS Footnote 3 | not applicable | not applicable | not applicable | 2,196,268 | $1,148.3
+Allowance | $1,219.68 | $36,048 | $8,128 | 52,207 | $24.6
+Allowance for the Survivor | $1,453.93 | $26,256 | $9,152 | 19,701 | $14.6
+Total Allowance and Allowance for the Survivor Footnote 3 | not applicable | not applicable | not applicable | 71,908 | $39.2
+
+Other CPP and QPP figures
+| CPP | QPP
+Year's maximum pensionable earnings (YMPE) (2022) | $64,900.00 | $64,900.00
+Year's basic exemption (2022) | $3,500.00 | $3,500.00
+Contributions (2020 to 2021) | $55,331 million | $17,161 million
+Number of contributors (2019) | 14.9 million | (estimated) 4.2 million
+Indexation rate (January 2022) | 2.7% | 2.7%
+| Base | Enhancement | Total | Base | Enhancement | Total
+Contribution rate for employee and employer | 4.95% | 0.75% | 5.70% | 5.40% | 0.75% | 6.15%
+Employee and employer maximum contribution | $3,039.30 | $460.50 | $3,499.80 | $3,315.60 | $460.50 | $3,776.10
+Contribution rate for self-employed | 9.90% | 1.50% | 11.40% | 10.80% | 1.50% | 12.30%
+Self-employed maximum contribution | $6,078.60 | $921.00 | $6,999.60 | $6,631.20 | $921.00 | $7,552.20
+
+OAS and CPP and QPP forecasted expenditures, 2021 to 2022 (in billions)
+OAS | CPP | QPP
+$62.4 | $53.7 | $16.6
+
+## Contact us
+
+Telephone: 1-800-277-9914
+TTY: 1-800-255-4786
+
+## Footnotes
+
+Footnote 1
+
+The CPP and QPP enhancement is reflected in maximum benefit amounts.
+
+Return to first footnote 1 referrer
+
+Footnote 2
+
+Each year a valid contribution is made to the CPP while a retirement pension is being received, the person becomes eligible for a post-retirement benefit (PRB) in January of the following year and thus can receive more than one PRB.
+
+Return to footnote 2 referrer
+
+Footnote 3
+
+Total may not add up due to rounding.
+
+Return to first footnote 3 referrer
+
+Footnote 4
+
+This amount is added to the retirement benefit.
+
+Return to first footnote 4 referrer
+
+Footnote 5
+
+The maximum amount includes the top-ups for the GIS and the Allowances.
+
+Return to footnote 5 referrer
+
+Footnote 6
+
+The income level cut-offs do not include the OAS pension, the first $5,000 of employment or self employment income and 50% of employment or self employment income between $5,000 and $15,000.
+
+Return to first footnote 6 referrer
+
+Footnote 7
+
+The OAS pension repayment range in 2022 is from $81,761 to $133,141.
+
+Return to footnote 7 referrer
+
+Footnote 8
+
+Individuals can defer receiving the OAS pension beyond age 65 in exchange for a higher pension. The monthly OAS pension is increased by 0.6% for every month it is delayed up to a maximum of 36% at age 70.
+
+Return to footnote 8 referrer

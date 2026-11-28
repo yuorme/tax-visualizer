@@ -1,0 +1,130 @@
+Title: Saskatchewan SIP factsheet SIP-1 07/23: eligibility, rates and T5007
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/107064/107064-Seniors-Income-Plan-factsheet%252B2023.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1d45c8435e5a62b8c20239da1a64e47f50950896424f556a58f0a50d71e0a541
+Publication date modified: 2023-06-26
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+saskatchewan.ca | 1-800-667-7161
+The Seniors
+Income Plan
+What is the Seniors Income Plan?
+The Seniors Income Plan (SIP) provides seniors with
+financial assistance to help meet their basic needs, in
+addition to income they receive through the Old Age
+Security (OAS) and the Guaranteed Income
+Supplement (GIS).
+Who is eligible?
+Individuals are eligible to receive the Seniors Income
+Plan benefits if they:
+• are 65 years of age or older;
+• are a permanent resident of Saskatchewan;
+• receive full or partial Old Age Security Pension
+and Guaranteed Income Supplement; and
+• have an annual income below a specified level.
+How do I apply for the Seniors
+Income Plan benefits?
+No application is necessary for SIP. To be eligible
+for payments, you must receive the federal
+Guaranteed Income Supplement.
+An initial application for the Guaranteed
+Income Supplement must be completed. Each
+year after that, the income reported on your
+income tax return determines your eligibility and
+the amount of monthly federal and provincial
+supplement to be paid to you. Eligibility is
+reassessed each year in July.
+The SIP amount you receive also depends on your
+marital status.
+If you are entitled to the maximum GIS, you are also
+entitled to the maximum SIP benefit. An increase in
+your income will lower the GIS entitlement and
+your SIP benefit.
+What is considered taxable income?
+All personal income is taxable for income tax
+purposes, excluding the Old Age Security Pension
+and Guaranteed Income Supplement. Examples
+include Canada Pension Plan benefits, bank
+interest, dividend payments, private pensions,
+and wages.
+Assets are not considered in determining eligibility.
+
+--- PDF page 2 of 2 ---
+
+saskatchewan.ca | 1-800-667-7161
+How much is the Seniors Income
+Plan payment?
+Effective July 1, 2023:
+• For single pensioners, the maximum is $360 per
+month to a minimum of $15 per month.
+• For a married couple, where both are
+pensioners, the maximum is $325 each per
+month to a minimum of $15 per month.
+SIP benefits are included with each senior’s monthly
+OAS/GIS benefit, as one combined payment.
+Can seniors receive SIP benefits if
+they reside in special care homes?
+Seniors receiving care in special care homes may be
+eligible to receive a maximum of $50.
+What health benefits are available if
+a senior is receiving the Seniors
+Income Plan?
+SIP Clients with active basic Saskatchewan Health
+coverage are eligible for a variety of additional
+health benefits, including:
+• One free eye examination in each
+12-month period.
+• A reduced semi-annual deductible under
+the Drug Plan and Extended Benefits.
+• Home care subsidy.
+• Loan of some low-cost devices through
+SaskAbilities such as grab bars, raised toilet
+seats, bath seats, and canes.
+Clients receiving SIP who reside in long-term care
+facilities may be eligible to receive Supplementary
+Health benefits. A nomination request must be
+completed by the facility and forwarded to our
+office. For more information about Supplementary
+Health benefits, please contact the Ministry of Health
+at 1-800-266-0695.
+Health coverage for Status Indian SIP clients is
+covered by Health Canada. For more information
+about health coverage for Status Indians, please call
+Health Canada at 1-866-885-3933.
+Will I receive a T5007 slip at the
+end of each year?
+A T5007 slip will be issued to seniors who receive SIP
+benefits greater than $500 in the calendar year.
+SIP benefits are not taxable, but seniors are
+required to report this income when filing for the
+Goods and Services Tax credit.
+What effect will quarterly increases
+for Old Age Security and
+Guaranteed Income Supplement
+have on the SIP benefits?
+Old Age Security and Guaranteed Income
+Supplement are federal benefits that can be revised
+every three months to keep pace with the increase in
+the cost of living.
+Any increases in Old Age Security and Guaranteed
+Income Supplement will not reduce the amount
+you are eligible to receive from the Seniors
+Income Plan.
+Who should I notify if I change
+my address?
+A temporary or permanent change of address
+should be reported to:
+SIP-1 07/23
+The Seniors Income Plan
+2045 Broad Street.
+Regina SK S4P 3V7 Canada,
+Toll free: 1-800-667-7161
+Service Canada
+Public Pensions
+Box 818 Station Main Winnipeg,
+MB R3C 2N4
+Toll free: 1-800-277-9914

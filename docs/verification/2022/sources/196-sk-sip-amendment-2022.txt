@@ -1,0 +1,52 @@
+Title: SR 53/2022: SIP maxima, reduction coefficients and July commencement
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/136027/G2202227.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 09ac72484048c28381819b8faa7dba63a810bd862a756d8e4c6f8fea4976c510
+Publication date modified: 2022-07-07
+PDF pages: 13 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 16 ---
+
+389THE SASKATCHEWAN GAZETTE, 8 juillet 2022
+SASKATCHEWAN REGULATIONS 53/2022
+The Saskatchewan Income Plan Act
+Section 11
+Order in Council 338/2022, dated June 30, 2022
+(Filed June 30, 2022)
+Title
+1 These regulations may be cited as The Seniors Income Plan Amendment
+Regulations, 2022.
+RRS c S-25.1 Reg 3 amended
+2 The Seniors Income Plan Regulations are amended in the manner set forth in
+these regulations.
+Section 4 amended
+3 Subsection 4(1) is amended:
+(a) in clause (a) in the portion preceding subclause (i) by striking
+out “$300” and substituting “$330”; and
+(b) in clause (b) by striking out “$265” and substituting “$295”.
+Section 5 amended
+4 Clause 5(2)(a) is repealed and the following substituted:
+“(a) reduce the maximum benefit payable pursuant to subsection 4(1) to the
+person:
+(i) by $1.74 for every $1 reduction made to the person’s supplement in
+accordance with Table 1 in the case of a single person;
+(ii) by $1.91 for every $1 reduction made to the person’s supplement
+in accordance with Table 2 in the case of a person whose spouse or
+common-lawpartner is a pensioner;
+(iii) by $5.50 for every $1 reduction made to the person’s supplement
+in accordance with Table 3 in the case of a person whose spouse or
+common-law partner is not a pensioner or is not in receipt of an allowance;
+(iv) in the case of a person whose spouse or common‑law partner is in
+receipt of an allowance that is less than the maximum allowance:
+(A) by $1.74 for every $3 reduction made to the allowance of the
+spouse or common-law partner in accordance with Table 4; and
+(B) by $1.74 for every reduction of less than $3 made to the
+allowance of the spouse or common‑law partner in accordance with
+Table 4”.
+Coming into force
+5(1) Subject to subsection (2), these regulations come into force on July 1, 2022.
+(2) If these regulations are filed with the Registrar of Regulations after
+July 1, 2022, these regulations come into force on the day on which they are filed
+with the Registrar of Regulations.

@@ -1,0 +1,219 @@
+Title: Service Canada ISP3008A, Allowance commencement information
+URL: https://catalogue.servicecanada.gc.ca/apps/EForms/pdf/en/ISP-3008A.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 2f87167feb1e0ffda788c8e4a879e351137ae8faf93db52f2858466d6223154c
+Publication date modified: 2025-06-25
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+SC ISP-3008A (2025-06-16) E 1 / 4 Disponible en français
+Service Canada delivers Employment and Social Development Canada programs and services for the Government of Canada
+Information Sheet for the Allowance or Allowance for the Survivor
+Discover the Convenience of My Service Canada Account (MSCA)
+- Apply online at any time for available Canada Pension Plan (CPP) and Old Age Security (OAS)
+benefits and services.
+- Access accurate and up-to-date information about your CPP and/or OAS benefit entitlement.
+- Get instant confirmation that your form or document has been received.
+- Access tools and information to help you make an informed decision.
+- Find help and information on additional benefits you may qualify for.
+Go to www.canada.ca/msca or scan:
+For your safety, visit www.cyber.gc.ca/en for tips on protecting your devices and
+reporting suspected cyber incidents.
+This information sheet will help you complete the application for the Allowance or Allowance for the Survivor. The
+Allowance is a non-taxable monthly benefit paid to the spouse or common-law partner of someone who is receiving the
+Old Age Security pension and who qualifies for the Guaranteed Income Supplement. The Allowance for the Survivor is a
+non-taxable monthly benefit paid to a surviving spouse or common-law partner who has low income. Either benefit may
+be paid until you turn 65 years of age. It will then be replaced with an Old Age Security pension, if you qualify.
+Qualifying for the Allowance or Allowance for the Survivor
+To receive the Allowance or Allowance for the Survivor you must:
+- be 60 to 64 years of age;
+- have a legal status in Canada;
+- meet the residence requirements;
+- submit the necessary documents;
+- complete and sign the application.
+Also,
+If you are applying for the Allowance, you must:
+- be married to or living in a common-law relationship with someone who is receiving the Old Age Security
+pension and who qualifies for the Guaranteed Income Supplement; and
+- not be separated from your spouse or common-law partner*.
+If you are applying for the Allowance for the Survivor, you must:
+- not have remarried or started living in a common-law relationship with a new partner; and
+- not have been living apart from your common-law partner* at the time of death; and
+- not have been divorced from your spouse at the time of death; and
+- provide a statement of income. Please contact Service Canada to obtain the appropriate form.
+*A common-law partner is a person of the opposite or same sex who has been living with you in a conjugal relationship
+for at least one year.
+Social Security Agreements (Refer to question 13 on the application)
+Canada has social security agreements with many countries that could help you meet the residence requirements to
+qualify. If you lived or worked in one or more of these countries, you may also qualify for benefits from these countries. It
+could also be the case if you are a surviving spouse or common-law partner and your deceased spouse or common-law
+partner lived or worked in another country. We will send you an application form if necessary.
+When to Apply
+You can apply no earlier than 11 months before your 60th birthday. If you have already reached age 60, send your
+application as soon as possible so you won't lose any payments.
+Please note that we can pay your benefit back to a maximum of 11 months from the date we receive your application, but
+no earlier than the month after your 60th birthday.
+
+--- PDF page 2 of 4 ---
+
+SC ISP-3008A (2025-06-16) E 2 / 4
+Unable to Apply
+If, due to a medical condition, you were unable to apply earlier or to ask someone to apply on your behalf, please contact
+us to obtain a form called "Declaration of Incapacity". If you meet all of the eligibility requirements, filling out and returning
+this form may allow you to receive your pension with an earlier start date.
+Payment Outside of Canada
+You can receive the Allowance or Allowance for the Survivor while you are outside of Canada, but only for 6 months after
+your departure. After that, your payments will be stopped and you will have to reapply if you return to live in Canada.
+Documents Required
+Unless stated on this application, you do not need to provide proof when applying. However, Service Canada may
+contact you later to ask for more information or documents.
+Proof of Death (Refer to question 9b on the application)
+If you are a surviving spouse or common-law partner, you need to provide proof of death for your deceased spouse or
+common-law partner. A certified photocopy of an official death certificate or other government issued document
+confirming the date of death is preferred. Please contact us to find out what other documents may be accepted.
+Proof of Canadian Legal Status (Refer to question 10 on the application)
+To be eligible for the Allowance, you must have legal status in Canada as well as meeting the residence requirement.
+You are considered to have legal status if you are a Canadian Citizen, a permanent resident (formerly known as Landed
+Immigrant) or you hold a Temporary Resident's permit (formerly known as a Minister's Permit) on the day before your
+application is approved or the day you left Canada, if you left within the last 6 months.
+If you were born in Canada and have lived in Canada all your life, you do not need to prove your legal status.
+If you were born in Canada and became a citizen of another country before February 15, 1977, you may have
+given up your Canadian citizenship. If you are not sure what your status is, please contact a Citizenship and Immigration
+office.
+If you were born outside of Canada, a certified photocopy of one of the following documents is usually sufficient to
+confirm your Canadian citizenship or legal status:
+- Canadian Citizen - Certificate of Canadian citizenship, naturalization certificate, or Canadian passport issued in
+1970 or later;
+- Permanent Resident (formerly known as Landed Immigrant) - Canadian immigration documents (for example
+IMM1000 - Record of Landing or Permanent Resident Card) or Canadian immigration stamp on your passport;
+- Resident under a Temporary Resident's Permit (formerly known as a Minister's Permit) - Temporary Resident's
+Permit.
+Sponsorship (Refer to question 12 on the application)
+Effective October 1, 2025, individuals under a sponsorship agreement are not able to receive the GIS, Allowance
+or Allowance for the Survivor benefits for the entire length of their sponsorship agreement. To determine if you
+can receive these benefits, more information is needed by Service Canada.
+If you were ever admitted into Canada under a sponsorship agreement, all questions in 12 are mandatory. Details
+regarding sponsorship can be found on your immigration documents from Immigration, Refugees and Citizenship
+Canada (IRCC) such as your IMM 5688 Confirmation of Permanent Residence, IMM 5716 Status Verification or IMM
+1000 Record of Landing.
+- indicate your IRCC Unique Client Identifier (UCI). Your UCI can be found on official documents received from IRCC.
+It has either:
+- four numbers, a hyphen and four more numbers (Example: 0000-0000) or
+- two numbers, a hyphen, four numbers, a hyphen and four more numbers (Example: 00-0000-0000)
+- if your sponsorship agreement was undertaken with the government of Quebec, select Yes
+- indicate the category of sponsorship (Spouse, Common-law partner, Conjugal partner, Parent or Grandparent,
+Sponsored Refugee, Other relative)
+If you have not dealt with Immigration, Refugees and Citizenship Canada (IRCC) since 1973, you will not have a UCI
+or a Client ID.
+
+--- PDF page 3 of 4 ---
+
+SC ISP-3008A (2025-06-16) E 3 / 4
+Immigration Documents: Legal Status / Residence History
+If you no longer have your original immigration documents, Service Canada may be able to obtain information from
+Citizenship and Immigration Canada on your behalf. In order for Service Canada to obtain this information, you must
+complete, sign and return the Consent to Exchange Information with Citizenship and Immigration Canada (SC ISP3210)
+with your OAS application. Please visit our internet site at: www.servicecanada.gc.ca or call us to obtain the form.
+Certified Photocopies of Original Documents
+When you send us documents, we suggest you send certified photocopies rather than the original documents, if
+possible. This will ensure the original documents stay with you in case you need them for other purposes. If you must send
+your original documents, we suggest you send them by registered mail. We will return all the original documents to you.
+We can only accept a photocopy of an original document if it is readable and if you have someone certify that it is a true
+copy of the original. If you bring your original documents to any Service Canada Centre, our staff will photocopy the
+documents and certify them for free. If you cannot visit a Service Canada Centre, you can ask a member of one of the
+following professions to certify your photocopy:
+- Accountant
+- Chief of First Nations Band
+- Commissioner for Oaths
+- Employee of a Service Canada Centre acting in an
+official capacity
+- Funeral Director
+- Justice of the Peace
+- Lawyer, Magistrate, Notary
+- Manager of a Financial Institution
+- Medical and Health Practitioner: Chiropractor, Dentist,
+Doctor, Naturopathic Doctor, Nurse Practitioner,
+Ophthalmologist, Optometrist, Pharmacist, Psychologist,
+Registered Nurse
+- Member of Parliament or their staff
+- Member of a Provincial Legislature or their staff
+- Minister of Religion
+- Municipal Clerk
+- Official of a federal or provincial government
+department, or one of its agencies
+- Official of an Embassy, Consulate or High Commission
+- Official of a country with which Canada has a reciprocal
+Social Security Agreement
+- Police Officer
+- Professional Engineer
+- Social Worker
+- Teacher
+- University Professor
+People who certify photocopies must compare the original document to the photocopy, state their official position or title,
+sign and print their name, give their telephone number and indicate the date they certified the document. They also must
+write the following statement on the photocopy:
+This photocopy is a true copy of the original document which has not been altered in any way.
+Note: If your photocopy is missing any of the above elements, it will not be accepted and you will have to submit a new,
+properly certified photocopy, which will result in delays in processing your application.
+Proof of Residence History (Refer to question 13 on the application)
+If you have not lived in Canada all your life, you must send us certified photocopies of documents that prove your history
+of residence in Canada. You can use the following documents to prove when you entered, departed or returned to
+Canada:
+- passports;
+- immigration records (such as visas);
+- customs declarations; or
+- other approved documents that can prove your history of residence in Canada.
+- indicate the day you became a Permanent Resident (PR) of Canada
+- indicate the length of your sponsorship undertaking period in years
+- conditions of a break in a sponsorship agreement include: death of a sponsor, the sponsor’s conviction of an
+offence under the Criminal Code relating to the sponsored individual, bankruptcy of your sponsor, the sentencing of
+the sponsor to a term of imprisonment of more than six months
+You may refer to www.canada.ca/en/immigration-refugees-citizenship.html for more information about immigration
+and citizenship status.
+
+--- PDF page 4 of 4 ---
+
+SC ISP-3008A (2025-06-16) E 4 / 4
+Payment Information
+If your application is approved, your monthly payments will be deposited into your account at your financial institution.
+The account must be in your name. A joint account is also acceptable.
+Direct Deposit in Canada
+In order to enroll for direct deposit banking you must provide the branch,
+financial institution and account numbers that appear at the bottom of a
+cheque. A sample of a void cheque is provided to identify where the
+branch, financial institution and account numbers are located.
+Direct Deposit Outside Canada
+For direct deposit outside Canada, please contact us at 1-800-277-9914 from the United States and at 1-613-957-1954
+from all other countries (collect calls accepted Monday to Friday, 8:30 a.m. to 4:30 p.m. Eastern Time). The form and a
+list of countries where direct deposit service is available can be found at www.directdeposit.gc.ca.
+Signature
+Note: If you make a false or misleading statement, you may be subject to an administrative monetary penalty and
+interest, if any, under the Old Age Security Act, or may be charged with an offence. Any benefits you received or
+obtained to which there was no entitlement would have to be repaid.
+Protection of Personal Information
+The information requested is required under the Old Age Security Act (OAS). We may not be able to give you a benefit if
+you do not give us all the information we need. We will keep this information in the Personal Information Bank ESDC
+PPU 116. Your personal information is governed by the Privacy Act and we may disclose it where we are authorized to
+do so under the OAS Act.
+Under the OAS and the Privacy Act, you have the right to look at the personal information about you in your file. You can
+ask to see your file by contacting a Service Canada Centre. To find out how to get your personal information through the
+Access to Information Coordinator's office, see the Info Source, a directory that lists all the information banks and the
+information they contain. Copies of the Info Source are available in all Service Canada Centres.
+For More Information
+To learn more about Canada Pension Plan, Old Age Security Program and Service Canada online services, please visit
+our Internet site at: www.servicecanada.gc.ca.
+In Canada and the United States, call
+English: 1-800-277-9914
+French: 1-800-277-9915
+TTY: 1-800-255-4786
+From all other countries: 1-613-957-1954 (we accept collect calls)
+(Please have your Social Insurance Number ready when you call.)
+This information sheet contains general information concerning the Old Age Security (OAS) pension and reflects the OAS
+legislation. If there are any differences between what is in this document and the OAS Act, the Act is always right.
+If an original document has information on both sides, both sides must be photocopied and certified.
+You cannot certify photocopies of your own documents and you cannot ask a relative to do it for you.
+Please write the Client Identification Number or Social Insurance Number on any document or
+photocopy that you send us.

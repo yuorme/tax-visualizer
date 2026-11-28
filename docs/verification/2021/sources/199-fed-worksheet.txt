@@ -1,0 +1,507 @@
+Title: Federal Worksheet
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-21e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: fcb4ed321c24c7191c1846bd20a82f0b116a4c5ef02b9f1838e13e762ce3cdd9
+Publication date modified: 2022-11-21
+PDF pages: all 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+T1-2021
+Federal Worksheet
+Use this worksheet to calculate the amounts to enter on your return.
+Keep this worksheet for your records. Do not attach it to your return.
+Lines 12000 and 12010 – Taxable amount of dividends from taxable Canadian corporations
+Special rules apply for income from property (including shares) that one family member lends or transfers to another.
+For more information, see "Loans and transfers of property" in Step 2 of the guide.
+You may be able to claim a dividend tax credit for dividends you received from taxable Canadian corporations. See line 40425
+of this worksheet.
+Taxable amount of dividends (other than eligible):
+1Box 32 of all T3 slips
+2Box 25 of all T4PS slips +
+3Box 11 of all T5 slips +
+4Box 130 of all T5013 slips +
+5Add lines 1 to 4. Enter this amount on line 12010 of your return. =
+Taxable amount of dividends (eligible and other than eligible):
+6Boxes 32 and 50 of all T3 slips
+7Boxes 25 and 31 of all T4PS slips +
+8Boxes 11 and 25 of all T5 slips +
+9Boxes 130 and 133 of all T5013 slips +
+10Add lines 6 to 9. Enter this amount on line 12000 of your return. =
+Taxable amount of dividends if you did not receive an information slip:
+11Actual amount of eligible dividends received
+12Applicable rate × 138%
+13Line 11 multiplied by the percentage from line 12 =
+Ż
+14Actual amount of dividends other than eligible dividends received
+15Applicable rate × 115%
+16
+Line 14 multiplied by the percentage from line 15
+Include this amount on line 12010 of your return. =
+Ż +
+17Line 13 plus line 16. Include this amount on line 12000 of your return. =
+Line 12100 – Interest and other investment income
+For more information, see line 12100 of the guide.
+1Box 25 of all T3 slips
+2Boxes 13, 14, 15, and 30 of all T5 slips +
+3Boxes 128 and 135 of all T5013 slips +
+4Amounts credited to you that you did not receive (such as reinvestments) +
+5Interest on any tax refund you received in 2021 as shown on your notice of assessment or reassessment +
+6Income from foreign sources, including foreign dividends, in Canadian dollars +
+7
+Interest or income earned from bank accounts, term deposits, guaranteed investment certificates (GICs),
+and other similar investments, treasury bills or life insurance policies not reported on any information slip +
+8Royalties not included on line 10400 or line 13500 of your return +
+9Add lines 1 to 8. =
+10Interest and other investment income, included on line 9, received and reported in previous years –
+11Line 9 minus line 10. Enter this amount on line 12100 of your return. =
+5000-D1 E (21) (Ce formulaire est disponible en français.) Page 1 of 9
+
+--- PDF page 2 of 9 ---
+
+Line 22100 – Carrying charges, interest expenses, and other expenses
+For more information, see line 22100 of the guide.
+1Total carrying charges
+2Total interest expenses +
+3Total other expenses +
+4
+Add lines 1 to 3.
+Enter this amount on line 22100 of your return. =
+Line 23500 – Social benefits repayment
+For more information, see line 23500 of the guide.
+Complete the chart below if one or more of the following applies:
+• You have a repayment of Employment insurance (EI) benefits
+• You have an amount on box 202 of your T4A slip and the amount on line 23400 is more than $38,000
+• You entered an amount on line 11300 or line 14600 and the amount on line 23400 is more than $79,845
+1Net income before adjustments from line 23400 of your return
+2Universal child care benefit (UCCB) from line 11700 of your return
+3Registered disability savings plan (RDSP) income from line 12500 of your return +
+4Line 2 plus line 3 =
+Ż –
+5Line 1 minus line 4 =
+6UCCB repayment from line 21300 of your return
+7RDSP income repayment (included in the amount on line 23200 of your return) +
+8Line 6 plus line 7 =
+Ż +
+9Adjusted net incomeLine 5 plus line 8 =
+If you received the Canada Recovery Benefit (CRB) in 2021, complete lines 10 to 18.
+If not, enter "0" on line 18 and continue.
+10Amount from line 9
+11CRB received in the year (box 202 of all T4A slips)
+12
+Amounts you were not entitled to receive that are
+included on your T4A slips –
+13
+CRB you were entitled to receive in the year:
+Line 11 minus line 12 = Ź –
+14Line 10 minus line 13 =
+15CRB base amount –
+16Line 14 minus line 15 (if negative, enter "0") =
+17Amount from line 16 × 50% =
+18CRB repaymentEnter whichever is less: amount from line 13 or line 17.
+19Old Age Security (OAS) pension from line 11300 of your return
+20Net federal supplements paid from line 14600 of your return +
+21Line 19 plus line 20 =
+22Overpayment of OAS benefits recovered (box 20 of your T4A(OAS) slip) –
+23Line 21 minus line 22 (if negative, enter "0") =
+5000-D1 E (21) Page 2 of 9
+38,000.00
+
+--- PDF page 3 of 9 ---
+
+Line 23500 – Social benefits repayment (continued)
+24Amount from line 9
+25
+EI benefits repayment from line 4 of the chart on
+your T4E slip, if any
+26CRB repayment amount from line 18, if any +
+27Line 25 plus line 26 =
+Ż –
+28Line 24 minus line 27 =
+29OAS benefits base amount –
+30Line 28 minus line 29 (if negative, enter "0") =
+31Amount from line 30 × 15% =
+32OAS repaymentEnter whichever is less: amount from line 23 or line 31.
+33EI benefits repayment amount from line 25, if any +
+34CRB repayment amount from line 18, if any +
+35
+Add lines 32 to 34.
+Enter this amount on line 23500 and line 42200 of your return. =
+Line 25000 – Other payments deduction
+Complete the following calculation if you reported net federal supplements on line 14600 of your return.
+1Amount from line 23400 of your return
+2Amount from line 11700 of your return
+3Amount from line 12500 of your return +
+4Line 2 plus line 3 = Ź –
+5Line 1 minus line 4 =
+6Amount from line 21300 of your return
+7RDSP income repayment (included in the amount on line 23200 of your return) +
+8Line 6 plus line 7 = Ź +
+9Line 5 plus line 8 =
+If the amount on line 9 is more than $79,845, contact the CRA to find out how much you can deduct. Otherwise, enter the
+amount from line 14700 of your return on line 25000 of your return.
+5000-D1 E (21) Page 3 of 9
+79,845.00
+
+--- PDF page 4 of 9 ---
+
+Line 30000 – Basic personal amount
+If the amount from line 23600 of your return is:
+• $151,978 or less, enter $13,808 on line 30000 of your return
+• $216,511 or more, enter $12,421 on line 30000 of your return
+Otherwise, complete the calculation below.
+1Base amount
+2Supplement amount
+3Amount from line 23600 of your return
+4Income threshold –
+5Line 3 minus line 4 =
+6÷
+7Line 5 divided by line 6 =
+8×
+9Line 7 multiplied by line 8 =
+Ż –
+10Line 2 minus line 9 (if negative, enter "0") =
+Ż +
+11
+Line 1 plus line 10
+Enter this amount on line 30000 of your return. (maximum $13,808) =
+Line 30100 – Age amount
+If the amount from line 23600 of your return is:
+• $38,893 or less, enter $7,713 on line 30100 of your return
+• $90,313 or more, enter "0" on line 30100 of your return
+Otherwise, complete the calculation below.
+1Maximum amount
+2Amount from line 23600 of your return
+3Income threshold –
+4Line 2 minus line 3 (if negative, enter "0") =
+5Applicable rate × 15%
+6Line 4 multiplied by the percentage from line 5 =
+Ż –
+7
+Line 1 minus line 6 (if negative, enter "0")
+Enter this amount on line 30100 of your return. =
+5000-D1 E (21) Page 4 of 9
+12,421.00
+1,387.00
+151,978.00
+64,533.00
+1,387.00
+7,713.00
+38,893.00
+
+--- PDF page 5 of 9 ---
+
+Line 31285 – Home accessibility expenses
+Complete this chart to calculate your eligible home accessibility expenses. For more information, go to canada.ca/line-31285.
+Date of
+sales slip
+or contract
+Supplier or contractor
+Name GST/HST No.
+(if applicable)
+Description
+Amount paid
+(including all
+applicable taxes)
++
++
++
++
+1Total eligible expenses =
+2Enter whichever is less: amount from line 1 or $10,000.
+3
+Enter the amount claimed by other qualifying individuals and eligible individuals living in the
+same eligible dwelling from line 31285 of their return. –
+4Home accessibility expenses
+Line 2 minus line 3
+Enter this amount on line 31285 of your return. =
+Line 31400 – Pension income amount
+Complete the calculation below if you reported eligible pension, superannuation, or annuity payments on line 11500,
+line 11600, or line 12900 of your return.
+1Amount from line 11500 of your return
+2
+Foreign pension income included in the amount on line 11500 and deducted
+on line 25600 of your return
+3
+Income from a U.S. individual retirement account (IRA) included in the amount
+on line 11500 of your return +
+4
+Amounts from a RRIF or a PRPP included in the amount on line 11500 of your
+return and transferred to an RRSP, a RRIF, a PRPP, or an annuity +
+5Add lines 2 to 4. =
+Ż –
+6Line 1 minus line 5 =
+7
+Annuity payments from line 12900 of your return (box 16 of all your T4RSP slips) only if you were
+65 years of age or older on December 31, 2021, or you received the payments because of the death
+of your spouse or common-law partner +
+8Line 6 plus line 7 =
+Enter on line 31400 of your return whichever amount is less: line 8 or $2,000. However, if you are electing to split your
+eligible pension with your spouse or common-law partner, enter the amount from line 8 on line 1 of your Form T1032, Joint
+Election to Split Pension Income.
+5000-D1 E (21) Page 5 of 9
+
+--- PDF page 6 of 9 ---
+
+Line 31600 – Disability amount for self
+You may be able to claim the disability amount if the CRA approved your Form T2201, Disability Tax Credit Certificate, that was
+certified by a medical practitioner.
+To be eligible, you must have had a severe and prolonged impairment in physical or mental functions during 2021.
+If you were eligible for the disability tax credit for 2020 and you still meet the eligibility requirements in 2021, you can claim this
+amount without sending the CRA a new Form T2201. However, you must send the CRA a new one if the previous period of
+approval ended before 2021 or if the CRA asks you to.
+For more information, see Guide RC4064, Disability-Related Information, or go to canada.ca/disability-credits-deductions.
+If you qualify for the disability amount and, on December 31, 2021, you were:
+• 18 years of age or older, enter $8,662 on line 31600 of your return
+• under 18 years of age, complete the following calculation
+1Base amount
+2Maximum supplement
+3
+Total of child care and attendant care expenses for you
+claimed by you or another person
+4Threshold for child care and attendant care expenses –
+5Line 3 minus line 4 (if negative, enter "0") =
+Ż –
+6Line 2 minus line 5 (if negative, enter "0") =
+Ż +
+7
+Line 1 plus line 6
+Enter this amount on line 31600 of your return. (maximum $13,715) =
+Line 31800 – Disability amount transferred from a dependant
+You may be able to claim all or part of your dependant's (other than your spouse's or common-law partner's) disability amount
+from line 31600 of their return if all of the following apply:
+• A medical practitioner certified, using Form T2201, Disability Tax Credit Certificate, that your dependant had a severe and
+prolonged impairment in physical or mental functions during 2021
+• The CRA approved Form T2201 for your dependant
+• Your dependant was resident in Canada at any time in 2021
+• Your dependant was dependent on you for support on a regular and consistent basis for all or some of the basic necessities
+of life such as food, shelter, and clothing
+• One of the following applies:
+– You claimed an amount on line 30400 of your return for that dependant, or you could have if you did not have a spouse or
+common law partner and if the dependant did not have any income (see line 30400 of Schedule 5 for conditions)
+– The dependant was your (or your spouse's or common law partner's) parent, grandparent, child, grandchild, brother, sister,
+aunt, uncle, niece, or nephew and you claimed an amount on line 30450 of your return for that dependant, or you could
+have if they had no income and had been 18 years of age or older in 2021
+If your dependant was eligible for the disability tax credit for 2020 and still meets the requirements in 2021, you do not need to
+send the CRA a new Form T2201 to claim this amount. However, you must send the CRA a new form T2201 if the previous
+period of approval ended before 2021 or if the CRA asks you to.
+Notes: You cannot claim the unused part of the disability amount if the spouse or common-law partner of the person with a
+disability is already claiming the disability amount or any other non-refundable tax credit (other than medical expenses)
+for the person with a disability.
+If you are splitting the unused part of this amount with another person, the total amount claimed for that dependant
+cannot be more than the maximum amount allowed for that dependant.
+If you or someone else paid for an attendant or for care in an establishment for that dependant, special rules may apply.
+For more information, see Guide RC4065, Medical Expenses.
+For more information about amounts you may be able to claim, see Guide RC4064, Disability-Related Information, or go
+to canada.ca/disability-credits-deductions.
+5000-D1 E (21) Page 6 of 9
+8,662.00
+5,053.00
+2,959.00
+
+--- PDF page 7 of 9 ---
+
+Line 31800 – Disability amount transferred from a dependant (continued)
+Complete the following calculation for each dependant who is eligible for the disability tax credit in 2021. If you have more than
+one dependant, use a separate sheet of paper.
+1Base amount
+If the dependant was under 18 years of age on December 31, 2021, complete lines 2 to 13.
+If the dependant was 18 years of age or older, complete lines 7 to 13.
+2Maximum supplement
+3
+Total of child care and attendant care expenses for
+your dependant claimed by you or another person
+4Threshold for child care and attendant care expenses –
+5Line 3 minus line 4 (if negative, enter "0") =
+Ż –
+6Line 2 minus line 5 (if negative, enter "0") =
+7
+If the dependant was under 18 years of age on December 31, 2021, enter the amount from line 6.
+If the dependant was 18 years of age or older, enter "0". +
+8Line 1 plus line 7 (maximum $13,715) =
+9
+For provinces and territories other than Quebec: amount from line 96 of your dependant's return
+For Quebec: amount from line 100 of your dependant's return +
+10Line 8 plus line 9 =
+11Dependant's taxable income from line 26000 of their return –
+12Line 10 minus line 11 (if negative, enter "0") =
+13Allowable amount for this dependant
+Enter whichever is less:
+amount from line 8 or line 12.
+Enter on line 31800 of your return the total of allowable amounts claimed for all dependants who qualify for the disability
+tax credit.
+Line 33199 – Allowable amount of medical expenses for other dependants
+You can claim the part of the eligible medical expenses that you or your spouse or common-law partner paid for each of the
+following persons who depended on either of you for support:
+• your or your spouse's or common-law partner's children 18 years of age or older in 2021, or grandchildren
+• your or your spouse's or common-law partner's parents, grandparents, brothers, sisters, aunts, uncles, nieces, or nephews
+who were residents of Canada at any time in the year
+For examples of expenses that you can claim, see "Eligible medical expenses" at line 33099 of the guide. The expenses you
+claim on line 33199 of your return must be paid in the same 12-month period used to calculate the eligible medical expenses
+that you claimed on line 33099 of your return.
+For more information, see Guide RC4065, Medical Expenses.
+Complete one column for each dependant. If you have more than three dependants, use a separate sheet of paper.
+Dependant 1
+Medical expenses for other dependant
+For provinces and territories other than Quebec:
+amount from line 107 of the dependant's return
+For Quebec: amount from line 111 of the dependant's return –
+Line 1 minus line 2 (if negative, enter "0") =
+Dependant 2
+–
+=
+Dependant 3
+–
+=
+1
+2
+3
+4
+Add the amounts from line 3 of columns 1, 2, and 3 (and others, if any).
+Enter this amount on line 33199 of your return.
+5000-D1 E (21) Page 7 of 9
+8,662.00
+5,053.00
+2,959.00
+
+--- PDF page 8 of 9 ---
+
+Line 40425 – Federal dividend tax credit
+Complete the following calculation if you reported dividends from taxable Canadian corporations on line 12000 of your return.
+Note: Foreign dividends do not qualify for this credit.
+Federal dividend tax credit for dividends shown on an information slip:
+1Boxes 39 and 51 of all T3 slips
+2Boxes 26 and 32 of all T4PS slips +
+3Boxes 12 and 26 of all T5 slips +
+4Boxes 131 and 134 of all T5013 slips +
+5Add lines 1 to 4. =
+Ż
+If you did not receive an information slip for some dividends you received, continue at line A.
+Otherwise, enter "0" on line 8 and continue at line 9.
+Federal dividend tax credit calculation for dividends you did not receive an information slip for:
+A
+Amount from line 12000 of
+your return (1)
+6B
+Amount from line 12010 of
+your return (1) – × 9.0301% =
+7CAmount A minus amount B = × 15.0198% = +
+8Line 6 plus line 7 =
+Ż +
+9
+Line 5 plus line 8
+Enter this amount on line 40425 of your return. =
+(1) If you received both dividends that are shown on an information slip and dividends for which you did not receive an
+information slip, only enter on lines A and B the amount of dividends that were not shown on an information slip.
+Line 41000 – Federal political contribution tax credit
+You can claim a credit for the amount of contributions that you or your spouse or common-law partner made in the year to a
+registered federal political party, a registered association, or a candidate in a federal election.
+If you received, or expect to receive, any advantage for making a contribution, the eligible amount you can claim is the amount
+of the fair market value of your contribution that is more than any advantage. An advantage generally includes the value of
+certain property, service, compensation, use, or any other benefit.
+If your total federal political contributions from line 40900 of your return were $1,275 or more, enter $650 on line 41000 of your
+return. If not, use the amount from line 40900 of your return to decide which column to complete.
+Line 40900 is
+$400 or less
+Total federal political contributions from line 40900
+of your return
+–
+Line 1 minus line 2 (if negative, enter "0") =
+×
+Line 3 multiplied by the percentage from line 4 =
++
+Line 5 plus line 6
+Enter this amount on line 41000 of your return. =
+Line 40900 is
+more than $400 but
+not more than $750
+–
+=
+×
+=
++
+=
+Line 40900 is
+more than $750
+–
+=
+×
+=
++
+=
+1
+2
+3
+4
+5
+6
+7
+5000-D1 E (21) Page 8 of 9
+0.00
+75%
+0.00
+400.00
+50%
+300.00
+750.00
+33.33%
+475.00
+
+--- PDF page 9 of 9 ---
+
+Line 45200 – Refundable medical expense supplement
+You may be able to claim this supplement if all of the following apply:
+• You entered an amount on line 21500 or line 33200 of your return
+• You were resident in Canada throughout 2021
+• You were 18 years of age or older at the end of 2021
+• Your adjusted family net income is less than $54,146
+In addition, the total of the following two amounts must be $3,751 or more:
+• your employment income from lines 10100 and 10400 of your return (other than amounts received from a wage-loss
+replacement plan) minus the amounts from lines 20700, 21200, 22900, and 23100 of your return (if the result is negative,
+consider it as "0")
+• your net self-employment income (not including losses) from lines 13500, 13700, 13900, 14100, and 14300 of your return
+Note: If you reported income from more than one business on one specific self-employment line (13500, 13700, 13900,
+14100, or 14300) and you are reporting a profit from one business and a loss from another, use only the profit amounts
+to determine if you meet the income requirement (noted above) to be eligible for this credit. If you are reporting a loss
+from only one business on one of these lines, do not include that loss.
+You can claim this supplement for the same medical expenses you claimed on lines 21500 and 33200 of your return.
+If you were separated because of a breakdown in your relationship for a period of 90 days or more that included December 31, 2021,
+you do not have to include your spouse's or common-law partner's income when you calculate this supplement.
+1Amount from line 23600 of your return
+2Your spouse's or common-law partner's net income from page 1 of your return +
+3Line 1 plus line 2 =
+Ż
+4
+Your universal child care benefit (UCCB) from line 11700 of your return or
+the benefit of your spouse or common-law partner from page 1 of your return
+5
+Registered disability savings plan (RDSP) income from line 12500 of your and
+your spouse's or common-law partner's returns +
+6Line 4 plus line 5 =
+Ż –
+7Line 3 minus line 6 =
+8
+Your UCCB repayment from line 21300 of your return plus your spouse's or
+common-law partner's UCCB repayment from page 1 of your return
+9
+RDSP income repayment (included in the amount on line 23200
+of your and your spouse's or common-law partner's returns) +
+10Line 8 plus line 9 =
+Ż +
+11Adjusted family net incomeLine 7 plus line 10 =
+12Income threshold –
+13Line 11 minus line 12 (if negative, enter "0") =
+14Amount from line 21500 of your return
+15Amount from line 33200 of your return +
+16Line 14 plus line 15 =
+17Applicable rate × 25%
+18Line 16 multiplied by the percentage from line 17 =
+19Enter whichever is less: $1,285 or line 18.
+20Amount from line 13 × 5% = –
+21
+Line 19 minus line 20 (if negative, enter "0")
+Enter this amount on line 45200 of your return. =
+5000-D1 E (21) Page 9 of 9
+28,446.00

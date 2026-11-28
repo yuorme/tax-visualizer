@@ -1,0 +1,281 @@
+Title: CRA 2022 federal guide: age, pension and spouse credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-22e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 902e17b14d90b8b84fecac6f1e83061c9afe4e77d52178ad9551ac78517db04a
+Publication date modified: 2022-11-25
+PDF pages: 21-22,32 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 21 of 32 ---
+
+5000-G(E) 21
+partner in 2022 (attach to your paper return an approved
+Form T3012A, Tax Deduction Waiver on the Refund of
+your Unused RRSP, PRPP, or SPP contributions from
+your RRSP, or a completed Form T746, Calculating your
+Deduction for Refund of Unused RRSP, PRPP, and
+SPP Contributions)
+● the excess part of a direct transfer of a lump-sum
+payment from your RPP, PRPP, and SPP to an RRSP or
+a registered retirement income fund (RRIF) that you
+withdrew and are including on line 12900 or line 13000 of
+your 2022 return (complete Form T1043, Deduction for
+Excess Registered Pension Plan Transfers you Withdrew
+from an RRSP, PRPP, SPP or RRIF)
+● designated benefits from a RRIF (box 22 of your
+T4RIF slips), a refund of RRSP premiums (box 28 of your
+T4RSP slips), an RPP or PRPP amount (box 194 of your
+T4A slips), or an SPP amount (box 018 of your
+T4A slips), if you rolled over an amount to an RDSP
+(for more information about RDSPs, go to canada.ca
+/taxes-rdsp or see Guide T4040, RRSPs and Other
+Registered Plans for Retirement, and Guide RC4460,
+Registered Disability Savings Plan)
+Line 23210 – Federal COVID-19 benefits repayment
+If you repaid federal COVID-19 benefits (Canada
+Emergency Response Benefit (CERB), Canada Emergency
+Student Benefit (CESB), Canada Recovery Benefit (CRB),
+Canada Recovery Caregiving Benefit (CRCB), or Canada
+Recovery Sickness Benefit (CRSB)) in 2022 that you
+received in 2020 or 2021, you can:
+● Claim the deduction on line 23210 of your 2022 return
+● Claim the deduction on your return for the year that you
+received the benefits (line 23200 of your 2020 return or
+line 23210 of your 2021 return)
+● Split the deduction between your 2022 return and the
+return for the year that you received the benefits
+Notes
+If you received and repaid federal COVID-19 benefits in
+2022, your T4A slip for 2022 will show the net amount of
+federal COVID-19 benefits received. Enter this amount
+on line 13000 of your 2022 return.
+If you repay a benefit amount after December 31, 2022,
+you can only claim a deduction in the year that you make
+the repayment.
+If you received CERB from the CRA, the amount repaid will
+be reported in box 201 of your T4A slip.
+If you received CERB from Service Canada, the amount
+repaid will be reported on your T4E slip along with other
+EI amounts repaid. Service Canada will send you a letter
+showing the amount of CERB you repaid.
+NEW! Request to deduct federal COVID-19 benefits
+repayment in a prior year
+If you repaid CERB, CESB, CRB, CRCB, or CRSB in 2022
+and want to claim all or part of the amount repaid as a
+deduction on your return for the year that you received the
+benefits or split between your 2022 return and the return for
+the year that you received the benefits, complete Form T1B,
+Request to Deduct Federal COVID-19 Benefits Repayment
+in a Prior Year.
+After you file Form T1B, the CRA will reassess your return(s)
+to apply the deduction so that you do not need to make a
+separate request to change your prior year return(s).
+Note
+The amounts requested to be deducted on your 2020
+and 2021 returns cannot be more than the total federal
+COVID-19 benefits received in 2020 and 2021, respectively.
+For more information, go to canada.ca/taxes-covid-benefits.
+Step 4 – Taxable income
+Line 25300 – Net capital losses of other years
+You can claim, within certain limits, your net capital losses
+from previous years that you have not already claimed.
+Your available losses are shown on your 2021 notice of
+assessment or reassessment. You will probably have to
+adjust any losses you incurred after 1987 and before 2001.
+For more information, see Guide T4037, Capital Gains.
+Line 25600 – Additional deductions
+Specify the deduction you are claiming in the space
+provided on your return.
+Exempt foreign income
+You can claim a deduction if you reported foreign income
+on your return that is tax-free in Canada because of a tax
+treaty such as support payments that you received from a
+resident of another country and reported on line 12800 of
+your return.
+Under the Canada-United States (U.S.) tax treaty, you can
+claim a deduction equal to 15% of the U.S. Social Security
+benefits, including U.S. Medicare premiums, that you
+reported as income on line 11500 of your return.
+If you have been a resident of Canada receiving U.S. Social
+Security benefits continuously during the period starting
+before January 1, 1996, and ending in 2022, you can claim
+a deduction equal to 50% of the U.S. Social Security
+benefits received in 2022. This 50% deduction also applies
+if you are receiving benefits related to a deceased person
+and you meet all of the following conditions:
+● The deceased person was your spouse or common-law
+partner immediately before they died
+● The deceased person had been a resident of Canada
+receiving benefits (to which paragraph 5 of Article XVIII of
+the Canada-United States tax treaty applied)
+continuously during a period starting before January 1,
+1996, and ending immediately before they died
+● You have been a resident of Canada receiving benefits
+continuously during a period starting when the person
+died and ending in 2022
+Vow of perpetual poverty
+If you have taken a vow of perpetual poverty as a member
+of a religious order, you can claim the earned income and
+pension benefits you have given to the order. For more
+
+--- PDF page 22 of 32 ---
+
+22 5000-G(E)
+information, see archived Interpretation Bulletin IT-86R,
+Vow of Perpetual Poverty.
+Employees of prescribed international organizations
+If, in 2022, you were employed by a prescribed international
+organization, such as the United Nations, you can claim a
+deduction for the net employment income you report on
+your return from that organization. (Net employment income
+is your employment income minus the related employment
+expenses you are claiming.)
+If you do not know if your employer is a prescribed
+international organization, contact your employer.
+Step 5 – Federal tax
+Part A – Federal tax on taxable income
+Complete the appropriate column of the chart using the
+amount from line 26000 of your return.
+Part B – Federal non-refundable tax credits
+These credits reduce the federal tax you have to pay. If the
+total of these credits is more than the federal tax you have
+to pay, you will not get a refund for the difference.
+Newcomers to Canada and emigrants
+If you became or ceased to be a resident of Canada for tax
+purposes during 2022, you may have to reduce your claim
+for the amounts on lines 30000, 30100, 30300, 30400,
+30425, 30450, 30500, 31800, 32400, and 32600, and in
+some cases, line 31600 of your return.
+For more information, see Pamphlet T4055, Newcomers to
+Canada, or go to canada.ca/taxes-international.
+Amounts for non-resident dependants
+You may be able to claim an amount for certain dependants
+who live outside Canada if they depended on you for support.
+If the dependants already have enough income or
+assistance for a reasonable standard of living in the country
+where they live, the CRA does not consider them to be
+dependent upon you for support.
+Note
+Gifts are not considered support.
+Line 30800 – Base CPP or QPP contributions
+through employment income
+Canada Pension Plan (CPP) and Quebec Pension Plan
+(QPP) rates for base contributions are different.
+Residents of a province or territory other than
+Quebec on December 31, 2022
+If you contributed to:
+● CPP only, complete Schedule 8 (Form 5000-S8) to
+calculate your CPP contributions
+● QPP (or the QPP and CPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+Residents of Quebec on December 31, 2022
+If you contributed to:
+● QPP only, complete Schedule 8 (Form 5005-S8) to
+calculate your QPP contributions
+● CPP (or the CPP and QPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+CPP working beneficiaries
+If you are 60 to 70 years of age, employed or self-employed,
+and receiving a CPP or QPP retirement pension, you must
+make contributions to the CPP or the QPP. However, if you
+are at least 65 years of age but under 70 years of age, you
+can elect to stop contributing to the CPP or revoke a
+prior-year election.
+For more information, see Form CPT30, Election to Stop
+Contributing to the Canada Pension Plan, or Revocation of
+a Prior Election, and Schedule 8 or Form RC381, whichever
+applies.
+Making additional CPP contributions
+You may not have contributed to the CPP for certain
+income that you earned through employment or you may
+have contributed less than required.
+This can happen if:
+● You had more than one employer in 2022
+● You had income, such as tips, that your employer did not
+have to withhold contributions from
+● You were in a type of employment not covered under
+CPP rules, such as casual employment
+Generally, if the total of your CPP, QPP, or both
+contributions through employment, from boxes 16 and 17 of
+your T4 slips, is less than $3,499.80, you can contribute
+11.4% on any part of the income that you have not already
+made contributions.
+The maximum pensionable earnings under the CPP for 2022
+is $64,900.
+Form CPT20, Election to Pay Canada Pension Plan
+Contributions, lists the eligible employment income that you
+can make additional CPP contributions on. To calculate and
+make additional CPP contributions for 2022, complete
+Form CPT20 and Schedule 8 or Form RC381, whichever
+applies.
+Tax-exempt employment income earned by a person
+registered or entitled to be registered under
+the Indian Act
+If you are registered or entitled to be registered under the
+Indian Act and have tax-exempt employment income, and
+there is no amount in boxes 16 or 17 of your T4 slips, you
+may be able to contribute to the CPP on this income.
+For more information, go to canada.ca/section87-tax
+-exemption and select “Employer source deductions.”
+
+--- PDF page 32 of 32 ---
+
+32 5000-G(E)
+Retirement income summary table
+Use the following table to find out where to report your retirement income on your return. If you entered an amount on
+line 11500 of your return, you are eligible for pension income splitting (lines 11600 and 21000) and the pension income
+amount (line 31400). See the chart for line 31400 of the Federal Worksheet to calculate the amount to enter on line 31400 of
+your return or on line 1 of your Form T1032, Joint Election to Split Pension Income, if applicable.
+Slip Box number Conditions Where to report the
+amount on your return
+T3 Box 31 None line 11500
+Boxes 22, 26 None line 13000
+T4 Boxes 66, 67 None line 13000
+T4A Box 016 None line 11500
+Boxes 018, 106 None line 13000
+Boxes 024, 194 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 13000
+Box 133 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+Variable payment life annuity payments out of a money purchase RPP at
+any age
+line 11500
+All other cases line 13000
+T4A(OAS) Box 18 None line 11300
+T4A(P) Box 20 None line 11400
+T4A-RCA Boxes 14, 16, 18, 20 None (1) line 13000
+T4RIF Boxes 16, 22 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+If the amount in box 22 is negative line 23200
+All other cases line 13000
+Box 18 See Information Sheet RC4178, Death of a RRIF Annuitant or a PRPP
+Member
+line 13000
+T4RSP Box 16 ● You were 65 or older on December 31, 2022;(2) or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner (2)
+line 12900
+All other cases line 12900
+Boxes 18, 20, 22,
+26, 28
+None line 12900
+If the amount in box 28 is negative line 23200
+Box 34 See Information Sheet RC4177, Death of an RRSP Annuitant line 12900
+T5 Box 19 ● You were 65 or older on December 31, 2022; or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 12100
+(1) If there is an amount in box 17 of your T4A-RCA slip, it is already included in box 16 and is eligible for pension income
+splitting.
+(2) This amount is eligible for pension income splitting and the pension income amount.

@@ -1,0 +1,283 @@
+Title: CRA 2021 federal guide: age, pension and spouse credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996
+Publication date modified: 2022-01-14
+PDF pages: 21-22,32 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 21 of 32 ---
+
+5000-G(E) 21
+up to the retiring allowance or pension income you
+received in the year minus any part of these amounts
+transferred to a registered retirement savings plan
+(RRSP) or registered pension plan (RPP). You can carry
+forward the legal fees you cannot claim in the year for up
+to seven years
+● certain fees you incurred to try to make child support
+payments non-taxable
+Notes
+Fees relating to support payments that your current or
+former spouse or common-law partner, or the natural
+parent of your child, paid to you must be claimed on
+line 22100 of your return.
+You cannot claim legal fees that you incurred to
+separate or divorce, or to establish custody of, or
+visitation arrangements for, a child. For more
+information, see Guide P102, Support Payments.
+You can claim legal fees that you paid in the year to
+collect or establish a right to salary or wages owed to
+you. See line 22900 on page 19.
+You must reduce your claim by any award or reimbursement
+you received for these expenses. If you are awarded the cost
+of your deductible legal fees in a future year, report that
+amount as income for that year.
+For more information about other legal fees you may
+deduct, see consolidated and archived Interpretation
+Bulletin IT-99R5, Legal and Accounting Fees.
+Other deductible amounts
+Following are examples of other deductible amounts that
+you can claim:
+● income subject to tax on split income (complete Form T1206)
+● certain unused RRSP, pooled registered pension plan
+(PRPP), or specified pension plan (SPP) contributions
+that were refunded to you or your spouse or common-law
+partner in 2021 (attach to your paper return an approved
+Form T3012A, Tax Deduction Waiver on the Refund of
+your Unused RRSP, PRPP, or SPP contributions from
+your RRSP, or a completed Form T746, Calculating your
+Deduction for Refund of Unused RRSP, PRPP, and
+SPP Contributions)
+● the excess part of a direct transfer of a lump-sum
+payment from your RPP, PRPP, and SPP to an RRSP or
+registered retirement income fund (RRIF) that you
+withdrew and are including on line 12900 or line 13000 of
+your 2021 return (complete Form T1043, Deduction for
+Excess Registered Pension Plan Transfers You
+Withdrew from an RRSP, PRPP, SPP or RRIF)
+● designated benefits from a RRIF (box 22 of your
+T4RIF slips), a refund of RRSP premiums (box 28 of your
+T4RSP slips), an RPP or PRPP amount (box 194 of your
+T4A slips), or an SPP amount (box 018 of your T4A slips),
+if you rolled over an amount to an RDSP. For more
+information about RDSPs, go to canada.ca/taxes-rdsp,
+or see Guide T4040, RRSPs and Other Registered Plans
+for Retirement, and Guide RC4460, Registered Disability
+Savings Plan.
+NEW! Line 23210 – Federal COVID-19 benefits
+repayment
+If you repaid federal COVID-19 benefits (CERB, CRB,
+CRCB, CRSB or CESB) in 2021 that you received in 2020,
+you can claim a deduction for the repayment.
+If you received your CERB from the CRA, the amount
+repaid will be reported in box 201 of your T4A slip. If you
+received your CERB from Service Canada, the amount
+repaid will be reported on your T4E slip along with other
+EI amounts repaid. Service Canada will send you a letter
+showing the amount of CERB you repaid.
+You can claim a deduction for the federal COVID-19
+benefits repayment in any of the following ways:
+● on line 23210 of your 2021 return
+● on line 23200 of your 2020 return
+● on both your 2020 and 2021 returns as long as the total
+amount claimed is not more than the amount reported in
+box 201 of your T4A slip plus the amount of CERB
+shown in the letter from Service Canada
+Notes
+If you received your CERB from Service Canada and
+choose to claim all or part of your deduction on
+line 23200 of your 2020 return, you must subtract the
+portion you are claiming in 2020 from box 30 of your
+T4E slip for 2021.
+If you want to claim a deduction on your 2020 return but
+it has already been assessed, you will have to request
+an adjustment. For more information, see “How to
+change a return” on page 30.
+Line 23500 – Social benefits repayment
+Complete line 23500 of your return if you have an old age
+security benefits repayment, an employment insurance
+benefits repayment, and/or a Canada recovery benefit
+(CRB) repayment.
+CRB repayment
+If you received the CRB in 2021, you may have to repay
+some or all of the CRB you received.
+The CRB you are entitled to receive is the amount you
+actually received in the year (box 202 of all T4A slips)
+minus any amounts you were not entitled to receive
+included in your T4A slips. Amounts you are not entitled to
+receive may be the result of a change in your
+circumstances, an overpayment or some other factor. In
+most cases, you will receive a notification from the CRA
+that you are not entitled to an amount.
+How to calculate your CRB repayment
+Complete the chart for line 23500 using your Federal
+Worksheet.
+Enter the amount of CRB you received in the year on line 25
+of the worksheet. Enter amounts you were not entitled to
+receive (whether repaid or not) on line 26. The result at
+line 27 is the CRB you were entitled to receive in the year.
+
+--- PDF page 22 of 32 ---
+
+22 5000-G(E)
+If the amount on line 28 is more than $38,000, you will have to
+reimburse 50% of every dollar that is over $38,000. You will
+not have to reimburse more than you received in the year.
+Step 4 – Taxable income
+Line 25300 – Net capital losses of other years
+You can claim, within certain limits, your net capital losses
+from previous years that you have not already claimed.
+Your available losses are shown on your 2020 notice of
+assessment or reassessment. You will probably have to
+adjust any losses you incurred after 1987 and before 2001.
+For more information, see Guide T4037, Capital Gains.
+Line 25600 – Additional deductions
+Specify the deduction you are claiming in the space
+provided on your return.
+Exempt foreign income
+You can claim a deduction if you reported foreign income
+on your return that is tax-free in Canada because of a tax
+treaty such as support payments that you received from a
+resident of another country and reported on line 12800 of
+your return.
+Under the Canada–United States tax treaty, you can claim
+a deduction equal to 15% of the U.S. Social Security
+benefits, including U.S. Medicare premiums, that you
+reported as income on line 11500 of your return.
+If you have been a resident of Canada receiving U.S. Social
+Security benefits continuously during the period starting
+before January 1, 1996, and ending in 2021, you can claim
+a deduction equal to 50% of the U.S. Social Security
+benefits received in 2021. This 50% deduction also applies
+if you are receiving benefits related to a deceased person
+and you meet all of the following conditions:
+● The deceased person was your spouse or common-law
+partner immediately before they died
+● The deceased person had been a resident of Canada
+receiving benefits (to which Paragraph 5 of Article XVIII
+of the Canada–United States tax treaty applied)
+continuously during a period starting before January 1,
+1996, and ending immediately before they died
+● You have been a resident of Canada receiving benefits
+continuously during a period starting when the person
+died and ending in 2021
+Vow of perpetual poverty
+If you have taken a vow of perpetual poverty as a member
+of a religious order, you can claim the earned income and
+pension benefits you have given to the order. For more
+information, see archived Interpretation Bulletin IT-86R,
+Vow of Perpetual Poverty.
+Employees of prescribed international organizations
+If, in 2021, you were employed by a prescribed international
+organization, such as the United Nations, you can claim a
+deduction for the net employment income you report on
+your return from that organization. (Net employment income
+is your employment income minus the related employment
+expenses you are claiming.)
+If you do not know if your employer is a prescribed
+international organization, contact your employer.
+Step 5 – Federal tax
+Part A – Federal tax on taxable income
+Complete the appropriate column of the chart using the
+amount from line 26000 of your return.
+Part B – Federal non-refundable tax credits
+These credits reduce the federal tax you have to pay. If the
+total of these credits is more than the federal tax you have
+to pay, you will not get a refund for the difference.
+Newcomers to Canada and emigrants
+If you became or ceased to be a resident of Canada for tax
+purposes during 2021, you may have to reduce your claim
+for the amounts on lines 30000, 30100, 30300, 30400,
+30425, 30450, 30500, 31800, 32400, and 32600, and in
+some cases, line 31600 of your return. For more information,
+see Pamphlet T4055, Newcomers to Canada, or go
+to canada.ca/taxes-international.
+Amounts for non-resident dependants
+You may be able to claim an amount for certain dependants
+who live outside Canada if they depended on you for support.
+If the dependants already have enough income or
+assistance for a reasonable standard of living in the country
+where they live, the CRA does not consider them to be
+dependent upon you for support.
+Note
+Gifts are not considered support.
+Line 30800 – Base CPP or QPP contributions
+through employment income
+Canada Pension Plan (CPP) and Quebec Pension Plan
+(QPP) rates for base contributions are different.
+Residents of a province or territory other than
+Quebec on December 31, 2021
+If you contributed to:
+● CPP only, complete Schedule 8 to calculate your
+CPP contributions
+● QPP (or the QPP and CPP), complete Form RC381,
+Inter-provincial Calculation for CPP and QPP
+Contributions and Overpayments
+Residents of Quebec on December 31, 2021
+If you contributed to:
+● QPP only, complete Schedule 8 to calculate your
+QPP contributions
+● CPP (or the CPP and QPP), complete Form RC381,
+Inter-provincial Calculation for CPP and QPP
+Contributions and Overpayments
+
+--- PDF page 32 of 32 ---
+
+32 5000-G(E)
+Appendix
+Use the following table to find out where to report your retirement income on your return. If you entered an amount on
+line 11500 of your return, you are eligible for pension income splitting (lines 11600 and 21000), and the pension income
+amount (line 31400). See the chart for line 31400 of the Federal Worksheet to calculate the amount to enter on line 31400 of
+your return or on line 1 of your Form T1032, Joint Election to Split Pension Income, if applicable.
+Retirement income summary table
+Slip Box number Conditions Where to report the
+amount on your return
+T3 Box 31 None line 11500
+Boxes 22, 26 None line 13000
+T4 Boxes 66, 67 None line 13000
+T4A Box 016 None line 11500
+Boxes 018, 106 None line 13000
+Boxes 024, 194 ● You were 65 or older on December 31, 2021, or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 13000
+Box 133 ● You were 65 or older on December 31, 2021, or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+Variable payment life annuity payments out of a money purchase RPP at
+any age
+line 11500
+All other cases line 13000
+T4A(OAS) Box 18 None line 11300
+T4A(P) Box 20 None line 11400
+T4A-RCA Boxes 14, 16, 18, 20 None (1) line 13000
+T4RIF Boxes 16, 22 ● You were 65 or older on December 31, 2021, or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+If the amount in box 22 is negative line 23200
+All other cases line 13000
+Box 18 See Information Sheet RC4178, Death of a RRIF Annuitant or a PRPP
+Member
+line 13000
+T4RSP Box 16 ● You were 65 or older on December 31, 2021,(2) or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner (2)
+line 12900
+All other cases line 12900
+Boxes 18, 20, 22,
+26, 28
+None line 12900
+If the amount in box 28 is negative line 23200
+Box 34 See Information Sheet RC4177, Death of an RRSP Annuitant line 12900
+T5 Box 19 ● You were 65 or older on December 31, 2021, or
+● Regardless of your age, you received the amount upon the death of
+your spouse or common-law partner
+line 11500
+All other cases line 12100
+(1) If there is an amount in box 17 of your T4A-RCA slip, it is already included in box 16 and is eligible for pension income splitting.
+(2) This amount is eligible for pension income splitting and the pension income amount.

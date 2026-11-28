@@ -1,0 +1,183 @@
+Title: CRA 2019 federal guide: age, pension and spouse credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3
+Publication date modified: 2020-05-07
+PDF pages: 17,33-34 of 55
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 55 ---
+
+17
+Retirement income – Summary table
+(applicable to lines 11300, 11400, 11500, 11600, 12100, 12900, 13000, 21000, and 31400 of your return)
+Look on the back of your retirement income slips to find out where to report an amount. For more information, use the
+following table. Some of the types of income listed in the following table are eligible for the $2,000 pension income
+amount on line 31400 of the return. Some types of income may also be eligible for pension income splitting (lines 11600
+and 21000 of the return).
+Information slip Conditions Report the
+amount on
+the following
+line of your
+return:
+Eligible for
+the pension
+income
+amount?
+Eligible for
+pension
+income
+splitting?
+T4A(OAS) box 18 None 11300 No No
+T4A(P) box 20 None 11400 No No
+T3 box 31
+T4A box 016
+None 11500 Yes Yes
+T4A boxes 024, 133,
+and 194
+T4RIF boxes 16
+and 20
+T4RIF box 22
+If one of the following applies:
+■ you were 65 or older on December 31, 2019
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+11500 Yes Yes
+All other cases 13000 No No
+T5 box 19 If one of the following applies:
+■ you were 65 or older on December 31, 2019
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+11500 Yes Yes
+All other cases 12100 No No
+T4RSP box 16 If one of the following applies:
+■ you were 65 or older on December 31, 2019
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+12900 Yes Yes
+All other cases 12900 No No
+T4RSP boxes 18, 20,
+22, 26, 28, and 34
+None 12900 No No
+T3 boxes 22 and 26
+T4 boxes 66 and 67
+T4A boxes 018
+and 106
+T4A-RCA boxes 14,
+16, 18, and 20
+13000 No No*
+* If there is an amount in box 17 of your T4A-RCA slip, it is eligible for the pension income splitting. This amount is already
+included in box 16.
+
+--- PDF page 33 of 55 ---
+
+33
+Step 5 – Federal tax
+Part A – Federal non-refundable tax credits
+Claim the non-refundable tax credits that apply to you on lines 30000 to 34900, using your information slips along with the
+instructions provided on your return and on any applicable worksheet, schedule, and form. In this section of the guide, you
+will find information you may need to supplement the instructions on the return.
+This section does not provide supplementary information for lines 30000, 30100, 31215, 31217, 31260, 31400, 31900, 32300,
+32600, and 34900, as the instructions on the return provide the information you need.
+These credits reduce the federal tax you have to pay. However, if the total of these credits is more than the federal tax you
+have to pay, you will not get a refund for the difference.
+Canada caregiver amount – Summary table
+(applicable to lines 30300, 30400, 30425, 30450 and 30500 of your return)
+If you have a spouse or common-law partner, or a dependant with an impairment in physical or mental functions,
+you may be able to claim the Canada caregiver amount when you calculate certain non-refundable tax credits.
+Person with an impairment in physical or mental functions: You may be entitled to claim:
+Spouse or a common-law partner ■ both of these amounts:
+■ $2,230 in calculating line 30300
+■ up to $7,140 on line 30425
+Eligible dependant 18 years of age or older
+(who is a person for whom you are eligible to make a claim
+on line 30400)
+■ both of these amounts:
+■ $2,230 in calculating line 30400
+■ up to $7,140 on line 30425
+Eligible dependant under 18 years of age at the end of the year
+(who is a person for whom you are eligible to make a claim
+on line 30400)
+■ one of these amounts:
+■ $2,230 on line 30500
+■ $2,230 in calculating line 30400
+Each of your or your spouse’s or common-law partner’s children
+under 18 years of age at the end of the year
+■ $2,230 on line 30500
+Each dependant 18 years of age or older who is not your spouse
+or common-law partner or an eligible dependant for whom an
+amount is claimed on line 30300 or on line 30400
+■ up to $7,140 on line 30450
+The CRA may ask for a signed statement from a medical practitioner showing when the impairment began and what the
+duration of the impairment is expected to be. For children under 18 years of age, the statement should also show that the
+child, because of the impairment in physical or mental functions, is, and will likely continue to be, dependent on others for
+an indefinite duration. Because of this impairment, they need much more help for their personal needs and care when
+compared to children of the same age. You do not need a signed statement from a medical practitioner if the CRA already
+has an approved Form T2201, Disability Tax Credit Certificate, for a specified period.
+Newcomers to Canada and emigrants
+If you became or ceased to be a resident of Canada for income tax purposes during 2019, you may have to reduce your
+claim for the amounts on lines 30000, 30100, 30300, 30400, 30425, 30450, 30500, 31800, 32400, and 32600 of your return and, in
+some cases, line 31600 of your return. For more information, see Pamphlet T4055, Newcomers to Canada, or go
+to canada.ca/taxes-international.
+Amounts for non-resident dependants
+You may be able to claim an amount for certain dependants who live outside Canada if they depended on you for support.
+If the dependants already have enough income or assistance for a reasonable standard of living in the country where they
+live, the CRA does not consider them to depend on you for support. Gifts are not support.
+
+--- PDF page 34 of 55 ---
+
+34
+Line 30300 – Spouse or common-law partner amount
+Claim this amount if, at any time in the year, you supported your spouse or common-law partner and their net income
+(defined below) was less than $12,069 ($14,299 if they were dependent on you because of an impairment in physical or
+mental functions).
+If you had to make support payments to your current or former spouse or common-law partner and you were separated for
+only part of 2019 because of a breakdown in your relationship, you have a choice. You can claim either:
+■ the deductible support amounts paid in the year to your spouse or common-law partner on line 22000 of your return
+■ an amount on line 30300 of your return for your spouse or common-law partner
+Claim whichever is better for you.
+If you reconciled with your spouse or common-law partner before the end of 2019, you can claim an amount on line 30300 of
+your return and any allowable amounts on line 32600 of your return.
+Both of you cannot claim the amount on line 30300 for each other for the same year.
+Net income of spouse or common-law partner
+This is the amount on line 23600 of your spouse’s or common-law partner’s return, or the amount it would be if they filed a
+return.
+If you were living with your spouse or common-law partner on December 31, 2019, use their net income for the whole year.
+This applies even if you got married or got back together with your spouse in 2019 or you became a common-law partner or
+started to live with your common-law partner again.
+If you separated in 2019 because of a breakdown in your relationship and were not back together on December 31, 2019,
+reduce your claim only by your spouse’s or common-law partner’s net income before the separation.
+Line 30400 – Amount for an eligible dependant
+Claim this amount if, at any time in the year, you supported an eligible dependant and their net income (that is indicated on
+line 23600 of their return, or the amount it would be if they filed a return) was less than $12,069 ($14,299 if they were
+dependent on you because of an impairment in physical or mental functions).
+If you have not claimed an amount for the year on line 30300 of your return, you may be able to claim this amount for one
+dependant if, at any time in the year, you met all the following conditions at once:
+■ You did not have a spouse or common-law partner or, if you did, you were not living with, supporting, or being
+supported by that person
+■ You supported the dependant in 2019
+■ You lived with the dependant (in most cases in Canada) in a home you maintained. You cannot claim this amount for a
+person who was only visiting you
+In addition, at the time you met the above conditions, the dependant must also have been either:
+■ your parent or grandparent by blood, marriage, common-law partnership, or adoption
+■ your child, grandchild, brother, or sister by blood, marriage, common-law partnership, or adoption and was under 18
+years of age or had an impairment in physical or mental functions
+Notes
+Your dependant may live away from home while attending school. If the dependant ordinarily lived with you when not
+in school, the CRA considers that dependant to live with you for the purposes of this amount.
+For the purposes of this claim, your child is not required to have lived in Canada but still must have lived with you. This
+would be possible, for example, if you were a deemed resident (as defined under “Which income tax package should
+you use?” in this guide) living in another country with your child.
+Even if all the preceding conditions have been met, you cannot claim this amount if any of the following applies:
+■ You or someone else is claiming a spouse or common-law partner amount (line 30300 of return) for this dependant
+■ The person for whom you want to claim this amount is your common-law partner. However, you may be able to claim
+the amount on line 30300 of your return
+■ Someone else is claiming an amount on line 30400 of their return for this dependant. If you and another person can both
+claim this amount for the same dependant (such as shared custody of a child) but cannot agree who will claim the
+amount, neither of you can make the claim
+■ Someone else in your household is making this claim. Each household is allowed only one claim for this amount, even if
+there is more than one dependant in the household

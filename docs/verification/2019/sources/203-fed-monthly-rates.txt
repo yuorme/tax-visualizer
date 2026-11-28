@@ -1,0 +1,78 @@
+Title: ESDC CPP and OAS stats book 2019, published quarterly maxima and top-ups
+URL: https://publications.gc.ca/collections/collection_2019/edsc-esdc/Em9-7-2019-eng.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 251d51d94e99c1bb9593dd28223964b4598b91e75a7f80e7ccd0be8e18cd7912
+Publication date modified: 2019-11-18
+PDF pages: 79 of 172
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 79 of 172 ---
+
+TABLE 26.G OLD AGE SECURITY BENEFITS - MAXIMUM MONTHLY RATES
+TABLEAU 26.G PRESTATIONS DE LA SÉCURITÉ DE LA VIEILLESSE - TAUX MENSUELS MAXIMAUX
+Old Age Security Indexation
+Year Month Pension (OAS) Rate
+Année Mois Supplement Equivalent Extended and
+Pension de la for the Survivor Survivor
+sécurité de la Taux
+vieillesse (SV) Supplément Prolongée et d'indexation
+pour le survivant Survivant
+Maximum Maximum Maximum Maximum
+Basic OAS Top-Up amount1 Top-Up amount1 Top-Up amount1 Top-Up Amount amount1
+Montant de Prestation Montant Prestation Montant Prestation Montant Prestation Montant
+base de la SV complémentaire maximal1 complémentaire maximal1 complémentaire maximal1 complémentaire Montant maximal1
+$ $ $ $ $ $ $ $ $ %
+2018 Jan.\Jan. 586.66 135.71 876.23 38.47 527.48 38.47 1,114.14 135.71 605.71 1,328.08 0.2
+April\Avril 589.59 136.39 880.61 38.66 530.12 38.66 1,119.71 136.39 608.74 1,334.72 0.5
+July\Juil. 596.67 138.03 891.18 39.12 536.48 39.12 1,133.15 138.03 616.04 1,350.74 1.2
+Oct.\Oct. 600.85 139.00 897.42 39.39 540.23 39.39 1,141.08 139.00 620.35 1,360.20 0.7
+2019 Jan.\Jan. 601.45 139.14 898.32 39.43 540.77 39.43 1,142.22 139.14 620.97 1,361.56 0.1
+April\Avril 601.45 139.14 898.32 39.43 540.77 39.43 1,142.22 139.14 620.97 1,361.56 0.0
+July\Juil. 607.46 140.53 907.30 39.82 546.17 39.82 1,153.63 140.53 627.18 1,375.17 1.0
+Oct.\Oct. 613.53 141.94 916.38 40.22 551.63 40.22 1,165.16 141.94 633.45 1,388.92 1.0
+2020 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2021 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2022 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2023 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2024 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+1 The maximum amount includes the new top-ups for 1 Le montant maximal inclut les nouvelles prestations complémentaires
+the GIS and the Allowances effective July 1, 2011. au SRG et aux Allocations entrées en vigueur le 1er juillet 2011.
+Seniors and Pensions Policy Secretariat Secrétariat des politiques sur les aînés et les pensions
+Employment and Social Development Canada Emploi et Développement social Canada
+Fall 2019 Automne 2019
+Guaranteed Income Supplement (GIS) Allowance (ALW) Allowance for the Survivor (ALS)
+Supplément de revenu garanti (SRG) Allocation (ALC) Allocation au Survivant (ALS)
+No Spouse or Common-law
+partner, Spouse or Common-law
+partner of someone who does not
+receive an OAS pension
+Spouse or Common-law partner of
+someone who receives an OAS
+pension or an Allowance
+Spouse or Common-law partner of
+someone who receives the GIS
+Sans époux ou conjoint de fait,
+Époux ou conjoint de fait d'une
+personne qui ne reçoit pas de
+pension de la SV
+Époux ou conjoint de fait d'une
+personne qui reçoit une pension de la
+SV ou une Allocation
+Époux ou conjoint de fait d'une
+personne qui reçoit le SRG

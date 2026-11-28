@@ -1,0 +1,53 @@
+Title: SR 53/2015: SIP parameters in force for 2019–June 2021
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/81976/G2201523.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 6dc3d063fe22005548375d78338b7a272c59388fd45ecbbcb4b0ec45a1738633
+Publication date modified: 2021-04-28
+PDF pages: 23 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 23 of 36 ---
+
+599THE SASKATCHEWAN GAZETTE, JUNE 5, 2015
+SASKATCHEWAN REGULATIONS 53/2015
+The Saskatchewan Income Plan Act
+Section 11
+Order in Council 283/2015, dated May 27, 2015
+(Filed May 28, 2015)
+Title
+1 These regulations may be cited as The Seniors Income Plan Amendment
+Regulations, 2015.
+R.R.S. c.S-25.1 Reg 3 amended
+2 The Seniors Income Plan Regulations are amended in the manner set forth in
+these regulations.
+Section 4 amended
+3 Subsection 4(1) is amended:
+(a) in clause (a) in the portion preceding subclause (i) by striking
+out “$260” and substituting “$270”; and
+(b) in clause (b) by striking out “$225” and substituting “$235”.
+Section 5 amended
+4 Clause 5(2)(a) is repealed and the following substituted:
+“(a) reduce the maximum benefit payable pursuant to subsection 4(1) to the
+person:
+(i) by $1.422 for every $1 reduction made to the person’s supplement in
+accordance with Table 1 in the case of a single person;
+(ii) by $1.518 for every $1 reduction made to the person’s supplement in
+accordance with Table 2 in the case of a person whose spouse or common-
+law partner is a pensioner;
+(iii) by $4.262 for every $1 reduction made to the person’s supplement in
+accordance with Table 3 in the case of a person whose spouse or common-
+law partner is not a pensioner or is not in receipt of an allowance;
+(iv) in the case of a person whose spouse or common-law partner is in
+receipt of an allowance that is less than the maximum allowance:
+(A) by $1.422 for every $3 reduction made to the allowance of the
+spouse or common-law partner in accordance with Table 4; and
+(B) by $1.422 for every reduction of less than $3 made to the
+allowance of the spouse or common-law partner in accordance with
+Table 4”.
+Coming into force
+5(1) Subject to subsection (2), these regulations come into force on July 1, 2015.
+(2) If these regulations are filed with the Registrar of Regulations after
+July 1, 2015, these regulations come into force on the day on which they are filed
+with the Registrar of Regulations but are retroactive and are deemed to have been
+in force on and from July 1, 2015.
