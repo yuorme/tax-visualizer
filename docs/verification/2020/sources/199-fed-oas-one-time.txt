@@ -1,0 +1,131 @@
+Title: Statistics on the Beneficiaries of the One-Time Payment for Seniors
+URL: https://open.canada.ca/data/en/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b
+Fetched: 2026-11-28
+SHA-256 of the original: 1eeb4616bbaebe50cc2dce37cf4b50f054676b80e1e98863867aadebf78668ef
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Open Data
+
+# Statistics on the Beneficiaries of the One-Time Payment for Seniors
+
+Statistics on the Beneficiaries of the One-Time Payment for Seniors In response to the COVID-19 crisis, the Government of Canada provided a One-time payment for seniors that included $300 for seniors eligible for the Old Age Security (OAS) pension, and an additional $200 for seniors entitled to the Guaranteed Income Supplement (GIS), for a total of $500. Individuals aged 60 to 64 who are eligible for the Allowance (ALW) or the Allowance for the Survivor (ALWS) also received a payment of $500. A total of 6.67 million seniors received the One-time payment for seniors; 4.40 million seniors received a payment of $300 and 2.27 million seniors received a payment of $500. All individuals who were eligible for OAS program benefits as of June 2020 received the payment during the week of July 6, 2020. A second wave of payments was made on September 30, 2020 to those found eligible retroactively. The payment was made via direct deposit or cheque. Employment and Social Development Canada (ESDC) has compiled data on various characteristics related to individuals who received the One-time tax-free payment for seniors. These include the payment amount ($300 or $500), province or territory of residence, gender, age, and marital status. Marital status is only available for recipients of a $500 payment. 2024-11-21 Employment and Social Development Canada Society and CultureOne-time paymentseniorsOld Age SecurityOASGuaranteed Income SupplementGISAllowanceALWAllowance for the SurvivorALWSCOVIDCOVID-19. One-time Payment for Seniors - Recipients by Residence Province/Territory and Gender (September 2020)XLSX https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/75397a9e-b226-40f1-87e0-4ca2c8022aed/download/20210105-svprovincepaiementunique-provincetimepayment.xlsx One-time Payment for Seniors - Recipients by Residence Province/Territory and Gender (September 2020)CSV https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/74aa8b87-beb9-4590-8545-79e7e0534485/download/20210105-svprovincepaiementunique-provincetimepayment.csv One-time Payment for Seniors - Recipients by Age Group and Gender (September 2020)XLSX https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/16ec9c61-f713-4cac-a3f4-8b04acc59a43/download/20210105-svagepaiementunique-oasageonetimepayment.xlsx One-time Payment for Seniors - Recipients by Age Group and Gender (September 2020)CSV https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/7f8d7bee-1ccc-44f4-9ac8-c19acc7f1c04/download/20210105-svagepaiementunique-oasageonetimepayment.csv One-time Payment for Seniors - Recipients by Marital Status and Gender (September 2020)XLSX https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/6757ef20-7138-4f75-a0b3-4a8110d39f59/download/20210105-svetatmatripaiementunique-maritalstatusonetimepayment.xlsx One-time Payment for Seniors - Recipients by Marital Status and Gender (September 2020)CSV https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/c1730b98-68a4-432b-8b2c-bd198879ea90/download/20210105-svetatmatripaiementunique-maritalstatusonetimepayment.csv Data DictionaryXLSX https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/31526d60-d397-48c8-b214-72a0f7bb3869/download/20210105-one-time-tax-free-payment-for-seniors-datadictionary.xlsx Data DictionaryXLSX https://open.canada.ca/data/dataset/960c4913-2cf9-4530-bf51-55f4aaff4b7b/resource/9ab7dc4d-b034-477b-8fbc-0483b0ab5c3a/download/20210105-one-time-tax-free-payment-for-seniors-datadictionary-fr.xlsx
+
+In response to the COVID-19 crisis, the Government of Canada provided a One-time payment for seniors that included $300 for seniors eligible for the Old Age Security (OAS) pension, and an additional $200 for seniors entitled to the Guaranteed Income Supplement (GIS), for a total of $500. Individuals aged 60 to 64 who are eligible for the Allowance (ALW) or the Allowance for the Survivor (ALWS) also received a payment of $500. A total of 6.67 million seniors received the One-time payment for seniors; 4.40 million seniors received a payment of $300 and 2.27 million seniors received a payment of $500.
+
+All individuals who were eligible for OAS program benefits as of June 2020 received the payment during the week of July 6, 2020. A second wave of payments was made on September 30, 2020 to those found eligible retroactively. The payment was made via direct deposit or cheque.
+
+Employment and Social Development Canada (ESDC) has compiled data on various characteristics related to individuals who received the One-time tax-free payment for seniors. These include the payment amount ($300 or $500), province or territory of residence, gender, age, and marital status. Marital status is only available for recipients of a $500 payment.
+
+- Publisher - Current Organization Name: Employment and Social Development Canada
+- Licence: Open Government Licence - Canada
+
+## Data and Resources
+
+One-time Payment for Seniors - Recipients by Residence Province/Territory and Gender (September 2020)XLSX
+English French Dataset XLSX
+Explore
+
+- More information
+- Download
+
+One-time Payment for Seniors - Recipients by Residence Province/Territory and Gender (September 2020)CSV
+English French Dataset CSV
+Explore
+
+- More information
+- Download
+
+One-time Payment for Seniors - Recipients by Age Group and Gender (September 2020)XLSX
+English French Dataset XLSX
+Explore
+
+- More information
+- Download
+
+One-time Payment for Seniors - Recipients by Age Group and Gender (September 2020)CSV
+English French Dataset CSV
+Explore
+
+- More information
+- Download
+
+One-time Payment for Seniors - Recipients by Marital Status and Gender (September 2020)XLSX
+English French Dataset XLSX
+Explore
+
+- More information
+- Download
+
+One-time Payment for Seniors - Recipients by Marital Status and Gender (September 2020)CSV
+English French Dataset CSV
+Explore
+
+- More information
+- Download
+
+Data DictionaryXLSX
+English Guide XLSX
+Explore
+
+- More information
+- Download
+
+Data DictionaryXLSX
+French Guide XLSX
+Explore
+
+- More information
+- Download
+
+Similar records
+
+Have your say
+
+- Rate this dataset
+
+Additional Information
+
+- Keywords:
+
+- One-time payment
+- seniors
+- Old Age Security
+- OAS
+- Guaranteed Income Supplement
+- GIS
+- Allowance
+- ALW
+- Allowance for the Survivor
+- ALWS
+- COVID
+- COVID-19.
+
+- Subject:
+
+- Society and Culture
+
+- Audience:
+
+- General public
+- Seniors
+
+- Place of Publication: Canada
+- Maintenance and Update Frequency: As Needed
+- Date Published: 2020-12-15
+- Date Modified: 2023-06-13
+- Temporal Coverage: 2020-07-06 to 2020-09-30
+- Openness Rating: [image: three stars]
+
+About this Record
+
+- Record Released: 2020-12-16
+- Record Modified: 2024-11-21
+- Record ID: 960c4913-2cf9-4530-bf51-55f4aaff4b7b
+- Metadata:
+
+- Link to JSON format
+- DCAT (JSON-LD)
+- DCAT (XML)
+
+- Atom Feed

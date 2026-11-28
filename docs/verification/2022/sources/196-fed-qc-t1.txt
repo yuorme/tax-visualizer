@@ -1,0 +1,69 @@
+Title: CRA 2022 Quebec-resident federal T1: Schedule 2 prior-credit subtotal
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-22e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0ba7f25941598bfaa430331b2ad1f5ef2027d4f883aded807ad86d0abcfd6a8e
+Publication date modified: 2022-11-02
+PDF pages: 6 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 8 ---
+
+Protected B when completed
+Part B – Federal non-refundable tax credits (continued)
+83Enter the amount from line 82 of the previous page.
+Base CPP or QPP contributions (complete Schedule 8 or Form RC381, whichever applies):
+30800 84through employment income (maximum $3,315.60) •
+31000 85on self-employment income and other earnings + •
+Employment insurance premiums:
+31200 86through employment (see line 31200 of the guide) (maximum $723.60) + •
+31217 87on self-employment and other eligible earnings (complete Schedule 13) + •
+31205 88
+Provincial parental insurance plan (PPIP) premiums paid
+(box 55 of all T4 slips) (maximum $434.72) + •
+PPIP premiums payable (complete Schedule 10):
+31210 89on employment income (maximum $434.72) + •
+31215 90on self-employment income (maximum $434.72) + •
+31220 91Volunteer firefighters' amount (VFA) +
+31240 92Search and rescue volunteers' amount (SRVA) +
+31260 93
+Canada employment amount:
+Enter whichever is less: $1,287 or line 1 plus line 2. +
+31270 94Home buyers' amount (maximum $10,000) +
+31285 95Home accessibility expenses (use Federal Worksheet) (maximum $20,000) +
+31300 96Adoption expenses +
+31350 97
+Digital news subscription expenses
+(see line 31350 of the guide) (maximum $500) +
+98Add lines 84 to 97. =
+Ż +
+31400 99Pension income amount (use Federal Worksheet) (maximum $2,000) +
+100Add lines 83, 98, and 99. =
+31600 101
+Disability amount for self
+(if you were under 18 years of age, use Federal Worksheet; if not, claim $8,870) +
+31800 102Disability amount transferred from a dependant (use Federal Worksheet) +
+103Add lines 100 to 102. =
+31900 104Interest paid on your student loans (see Guide P105) +
+32300 105Your tuition, education, and textbook amounts (complete Schedule 11) +
+32400 106Tuition amount transferred from a child or grandchild +
+32600 107Amounts transferred from your spouse or common-law partner (complete Schedule 2) +
+108Add lines 103 to 107. =
+33099 109
+Medical expenses for self, spouse or common-law partner,
+and your dependent children under 18 years of age
+110Amount from line 23600 × 3% =
+111Enter whichever is less: $2,479 or the amount from line 110. –
+112Line 109 minus line 111 (if negative, enter "0") =
+33199 113
+Allowable amount of medical expenses for other dependants
+(use Federal Worksheet) +
+33200 114Line 112 plus line 113 =
+Ż +
+33500 115Line 108 plus line 114 =
+116Federal non-refundable tax credit rate ×
+33800 117Line 115 multiplied by the percentage from line 116 =
+34900 118Donations and gifts (complete Schedule 9) +
+35000 119Total federal non-refundable tax creditsLine 117 plus line 118 =
+5005-R E (22) Page 6 of 8
+15%

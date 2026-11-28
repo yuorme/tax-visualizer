@@ -1,0 +1,119 @@
+Title: CRA 2022 federal worksheet: lines 30100 and 31400
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-22e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 4bc4a964be6b6df28f88b397446947e133eeaa23969016b4ae5ffca030227b37
+Publication date modified: 2022-10-31
+PDF pages: 3-4 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 8 ---
+
+Line 25000 – Other payments deduction
+Complete the following calculation if you reported net federal supplements on line 14600 of your return.
+1Amount from line 23400 of your return
+2Amount from line 11700 of your return
+3Amount from line 12500 of your return +
+4Line 2 plus line 3 = Ź –
+5Line 1 minus line 4 =
+6Amount from line 21300 of your return
+7RDSP income repayment (included in the amount on line 23200 of your return) +
+8Line 6 plus line 7 = Ź +
+9Line 5 plus line 8 =
+If the amount on line 9 is more than $81,761, contact the CRA to find out how much you can deduct. Otherwise, enter the
+amount from line 14700 of your return on line 25000 of your return.
+Line 30000 – Basic personal amount
+If the amount from line 23600 of your return is:
+• $155,625 or less, enter $14,398 on line 30000 of your return
+• $221,708 or more, enter $12,719 on line 30000 of your return
+Otherwise, complete the calculation below.
+1Base amount
+2Supplement amount
+3Amount from line 23600 of your return
+4Income threshold –
+5Line 3 minus line 4 =
+6÷
+7Line 5 divided by line 6 =
+8×
+9Line 7 multiplied by line 8 =
+Ż –
+10Line 2 minus line 9 (if negative, enter "0") =
+Ż +
+11
+Line 1 plus line 10
+Enter this amount on line 30000 of your return. (maximum $14,398) =
+Line 30100 – Age amount
+If the amount from line 23600 of your return is:
+• $39,826 or less, enter $7,898 on line 30100 of your return
+• $92,480 or more, enter "0" on line 30100 of your return
+Otherwise, complete the calculation below.
+1Maximum amount
+2Amount from line 23600 of your return
+3Income threshold –
+4Line 2 minus line 3 (if negative, enter "0") =
+5Applicable rate × 15%
+6Line 4 multiplied by the percentage from line 5 =
+Ż –
+7
+Line 1 minus line 6 (if negative, enter "0")
+Enter this amount on line 30100 of your return. =
+5000-D1 E (22) Page 3 of 8
+12,719.00
+1,679.00
+155,625.00
+66,083.00
+1,679.00
+7,898.00
+39,826.00
+
+--- PDF page 4 of 8 ---
+
+Line 31285 – Home accessibility expenses
+Complete this chart to calculate your eligible home accessibility expenses. For more information, go to canada.ca/line-31285.
+Date of
+sales slip
+or contract
+Supplier or contractor
+Name GST/HST No.
+(if applicable)
+Description
+Amount paid
+(including all
+applicable taxes)
++
++
++
++
+1Total eligible expenses =
+2Enter whichever is less: amount from line 1 or $20,000.
+3
+Enter the amount claimed by other qualifying individuals and eligible individuals living in the
+same eligible dwelling from line 31285 of their return. –
+4Home accessibility expenses
+Line 2 minus line 3
+Enter this amount on line 31285 of your return. =
+Line 31400 – Pension income amount
+Complete the calculation below if you reported eligible pension, superannuation, or annuity payments on line 11500,
+line 11600, or line 12900 of your return.
+1Amount from line 11500 of your return
+2
+Foreign pension income included in the amount on line 11500 of your return
+and deducted on line 25600 of your return
+3
+Income from a U.S. individual retirement account (IRA) included in the amount
+on line 11500 of your return +
+4
+Amounts from a RRIF or a PRPP included in the amount on line 11500 of your
+return and transferred to an RRSP, a RRIF, a PRPP, or an annuity +
+5Add lines 2 to 4. =
+Ż –
+6Line 1 minus line 5 =
+7
+Annuity payments from line 12900 of your return (box 16 of all your T4RSP slips) only if you were
+65 years of age or older on December 31, 2022, or you received the payments because of the death
+of your spouse or common-law partner +
+8Line 6 plus line 7 =
+Enter on line 31400 of your return whichever amount is less: line 8 or $2,000. However, if you are electing to split your
+eligible pension with your spouse or common-law partner, complete Form T1032, Joint Election to Split Pension Income,
+to calculate the amount to enter on line 31400 of your return instead.
+5000-D1 E (22) Page 4 of 8
