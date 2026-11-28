@@ -1,0 +1,70 @@
+Title: ARTM Budget 2021: gasoline tax, printed page 19
+URL: https://www.artm.quebec/wp-content/uploads/2021/02/2082_ARTM_BUDGET_2021_web_150dpi_Final.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 7d5100b889f35d3797d21188aa0d465ee1c08ecd813d863091a6e48a4d9a9d7f
+Publication date modified: 2021-02-11
+PDF pages: 21 of 26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 21 of 26 ---
+
+Contributions des automobilistes
+Pour assurer une partie du financement de
+ses activités, l’Autorité reçoit une contribution
+des automobilistes au transport collectif par
+le biais du droit d’immatriculation et de la taxe
+sur l’essence.
+Droit d’immatriculation
+Pour chaque véhicule de promenade de moins
+de 3 000 kg immatriculé sur son territoire,
+l’Autorité reçoit un droit d’immatriculation
+de 30 $. Ces revenus sont estimés à 63,3 M$ en
+2021, soit une croissance de 0,4 % par rapport au
+budget 2020.
+Taxe sur l’essence
+Pour chaque litre d’essence vendu sur son
+territoire, l’Autorité reçoit 0,03 $ par le biais
+d’une taxe dédiée. Ces revenus sont estimés
+à 83,2 M$ en 2021, soit un recul de 13,3 % par
+rapport à l’exercice précédent. La baisse de la
+consommation de l’essence durant la pandémie
+entraîne cette diminution de revenus.
+Autres revenus
+Les autres revenus de l’Autorité s’élèvent à
+37,3 M$ en 2021. Ils sont composés des revenus
+autonomes et des revenus des services hors
+territoire. La baisse prévue de 15,3 M$ résulte des
+effets de la pandémie.
+Revenus autonomes
+La Politique de financement prévoit que les revenus
+autonomes d’un service sont, jusqu’à concurrence
+d’un montant fixé dans l’entente avec chaque
+OPTC, utilisés pour réduire le déficit dudit service
+et de ses équipements associés. Les OPTC
+conservent les revenus autonomes qui excèdent
+cet objectif.
+Ce modèle de partage des recettes des revenus
+autonomes permet d’atteindre des objectifs
+d’équité à l’échelle régionale, tout en constituant
+un incitatif pour les OPTC à maximiser les revenus.
+Les revenus autonomes de l’Autorité proviennent,
+entre autres, d’activités connexes aux services
+réguliers de transport collectif. Parmi ces activités
+générant des revenus, on compte notamment :
+› les services nolisés;
+› la publicité dans le métro, les trains, les autobus
+et les abribus;
+› la location d’espaces commerciaux associés
+aux services et aux équipements de
+transport collectif;
+› les activités de formation et de consultation.
+Revenus des services hors territoire
+Afin d’assurer la continuité des services de
+transport collectif pour les territoires situés à
+l’extérieur de celui qui est sous la responsabilité
+de l’Autorité, des ententes ont été conclues avec
+ces municipalités qui sont desservies par exo.
+Les revenus de ces ententes généreront près de
+6,4 M$ pour l’année 2021.
+Budget 2021 19

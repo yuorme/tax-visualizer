@@ -1,0 +1,87 @@
+Title: Finances Québec: regular gasoline tax 19.2 cents since April 1, 2013
+URL: https://www.budget.finances.gouv.qc.ca/budget/outils/depenses-fiscales/fiches/fiche-330101.asp
+Fetched: 2026-11-27
+SHA-256 of the original: 38d432b90232cb3b7d8a6f075d573f1f99f0b59aa2742b36bb6ba89054239bab
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Gestion des témoins de navigation
+
+Le site du ministère des Finances collecte des données de manière conforme aux différentes lois. La cueillette de renseignements ne vise aucunement à identifier un visiteur, mais à établir les statistiques de fréquentation. Pour savoir quels renseignements sont recueillis par les témoins de connexion (cookies), consultez notre politique de confidentialité.
+
+[image: Logo du gouvernement du Québec.]
+
+Ministère des Finances
+
+Ministère des Finances
+
+Migration progressive de nos contenus vers Québec.ca
+ANNÉES PRÉCÉDENTES
+
+# Dépenses fiscales2025
+
+- Accueil des dépenses fiscales /
+- Mesures fiscales et coûts /
+- Liste complète des mesures /
+- Taxe sur les carburants /
+- Réduction du taux de la taxe dans certaines régions
+
+# Réduction du taux de la taxe dans certaines régions
+
+Objectif : Cette réduction vise à soutenir la position concurrentielle des détaillants québécois établis près des frontières et à réduire le prix des carburants généralement plus élevé dans les régions éloignées.
+
+Instauration et modification 1982 et 1985
+
+Impôt ou taxe Taxe sur les carburants
+
+Type de mesure Réduction de taux
+
+Bénéficiaires Non disponible
+
+Harmonisation avec le fédéral Non
+
+Référence juridique Loi concernant la taxe sur les carburants, deuxième alinéa de l’article 2 et Règlement d’application de la Loi concernant la taxe sur les carburants, articles 2R1 à 2R8
+
+## Coûts de la mesure
+
+(en millions de dollars)
+
+[image: Les couts présentés dans ce graphique, sont également présentés dans le prochain tableau.]
+
+## Tableau sommaire des coûts de la mesure
+
+(en millions de dollars)
+
+| Estimations | Projections
+| 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026
+Taxe à la consommation | 101,6 | 107,6 | 106,6 | 105,2 | 106,7 | 106,8 | 106,9
+
+Note :
+
+Sauf indication contraire, le coût des dépenses fiscales tient compte des mesures fiscales annoncées en date du 31 décembre 2025 qui ont un coût pour les années de 2020 à 2026. De plus, il est important de préciser que, pour les années antérieures à 2024, les dépenses fiscales représentent une estimation, ce qui implique, de façon générale, que leur coût est calculé à partir de statistiques fiscales réelles provenant de Revenu Québec lorsqu’elles sont disponibles ou, autrement, à partir d’autres sources et au moyen de certaines hypothèses. Pour les années de 2024 à 2026, les dépenses fiscales représentent une projection. De façon générale, la dernière valeur estimée de la dépense fiscale est projetée, à l’aide de différents indicateurs économiques, afin que les coûts pour les années de 2024 à 2026 soient obtenus.
+
+## Description
+
+### Régions frontalières (1982)
+
+Objectif : Cette réduction vise à soutenir la position concurrentielle des détaillants québécois établis près des frontières par rapport à celle de leurs compétiteurs situés dans des juridictions limitrophes du Québec.
+
+Depuis le 15 janvier 1982, une réduction du taux régulier de la taxe sur les carburants applicable à l’essence est accordée à l’égard de l’essence (le taux régulier de la taxe sur les carburants applicable à l’essence est de 19,2 cents le litre depuis le 1 er avril 2013) vendue dans les régions frontalières avec un état américain ou une province canadienne. La réduction accordée, qui est établie en fonction d’une distance maximale de 20 kilomètres avec la frontière, est de 3 à 12 cents le litre dans les régions frontalières avec les États‑Unis et de 2 à 8 cents le litre dans les régions frontalières avec l’Ontario et le Nouveau‑Brunswick.
+
+### Régions éloignées (1985)
+
+Objectif : Cette mesure a été prévue pour réduire le prix des carburants généralement plus élevé dans les régions éloignées des grands centres urbains en raison des coûts reliés au transport.
+
+Depuis le 19 décembre 1985, une réduction du taux régulier de la taxe sur les carburants applicable à l’essence (le taux régulier de la taxe sur les carburants applicable à l’essence est de 19,2 cents le litre depuis le 1 er avril 2013) et au mazout (le taux régulier de la taxe sur les carburants applicable au mazout est de 20,2 cents le litre depuis le 1 er avril 2013) est accordée à l’égard du carburant vendu dans les régions éloignées des grands centres urbains. Cette réduction s’applique essentiellement aux régions périphériques, qui désignent les véritables territoires éloignés, ainsi qu’aux régions spécifiques, qui constituent en fait des zones tampons entre les régions périphériques et les régions ne bénéficiant pas de réduction de la taxe sur les carburants.
+
+La réduction accordée est de 4,65 cents le litre d’essence et de 3,82 cents le litre de mazout dans les régions périphériques et de 2,3 cents le litre d’essence et de 1,9 cent le litre de mazout dans les régions spécifiques.
+
+[image: Retour au haut de la page]
+
+- Accès à l’information
+- Accessibilité
+- Déclaration de services aux citoyens
+- Politique de confidentialité
+
+[image: Logo du Ministère des Finances du gouvernement du Québec]
+© Gouvernement du Québec, 2026
