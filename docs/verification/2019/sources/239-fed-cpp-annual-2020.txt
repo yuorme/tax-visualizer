@@ -1,0 +1,768 @@
+Title: ESDC CPP annual report 2019 to 2020
+URL: https://www.canada.ca/en/employment-social-development/programs/pensions/reports/annual-2020.html
+Fetched: 2026-11-28
+SHA-256 of the original: 56805098197436d4d5fc91dde61086efacfd0dd368af742ff3e95001888d2d2a
+Publication date modified: 2022-10-03
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Annual report of the Canada Pension Plan for fiscal year 2019 to 2020
+
+## On this page
+
+- List of abbreviations
+- List of tables
+- List of figures
+- Fiscal year 2019 to 2020 at a glance
+- Canada Pension Plan in brief
+- Beneficiaries and benefits
+- Benefit protection provisions
+- Other features
+- CPP enhancement
+- International social security agreements
+- Collecting and recording contributions
+- Services to contributors and beneficiaries
+- Appeals process
+- Ensuring program integrity
+- Ensuring financial sustainability
+- Financial accountability
+- Other expenses
+- Looking to the future
+- Canada Pension Plan consolidated financial statements
+
+## Alternate formats
+
+Annual report of the Canada Pension Plan for fiscal year 2019 to 2020 [PDF - 6,17 KB]
+
+Large print, braille, MP3 (audio), e-text and DAISY formats are available on demand by ordering online or calling 1 800 O-Canada (1-800-622-6232). If you use a teletypewriter (TTY), call 1-800-926-9105.
+
+## List of abbreviations
+
+ESDC
+Employment and Social Development Canada
+CPP
+Canada Pension Plan
+QPP
+Quebec Pension Plan
+CRA
+Canada Revenue Agency
+CPPIB
+Canada Pension Plan Investment Board
+YMPE
+Year’s maximum pensionable earnings
+OAS
+Old Age Security
+
+## List of tables
+
+- Table 1: CPP contributions for 2020
+- Table 2: Maximum monthly retirement pension payments between the ages of 60 and 70 for 2020
+- Table 3: Monthly payments by benefit type
+- Table 4: Social security agreements
+- Table 5: Canada Pension Plan service standards
+- Table 6: Appeal service standards
+- Table 7: CPP operating expenses for fiscal years 2019 to 2020 and 2018 to 2019
+
+## List of figures
+
+- Figure 1: CPP beneficiaries and benefit expenditures by fiscal year
+- Figure 2: Percentage of expenditures by CPP benefit type in fiscal year 2019 to 2020
+- Figure 3: Illustration of enhancement replacement rate and year’s maximum pensionable earnings (YMPE)
+- Figure 4: Illustration of phase-in of contributions
+
+Her Excellency
+
+The Governor General of Canada
+
+Excellency:
+
+We have the pleasure of submitting the Annual Report of the Canada Pension Plan for the fiscal year ending March 31, 2020.
+
+Respectfully,
+
+The Honourable Chrystia Freeland
+Deputy Prime Minister and Minister of Finance
+
+The Honourable Kamal Khera
+Minister of Seniors
+
+## Note:
+
+The following is the annual report of the Canada Pension Plan for the 2019 to 2020 fiscal year. This document is written to reflect the state of affairs as at March 31, 2020.
+
+## Fiscal year 2019 to 2020 at a glance
+
+The maximum pensionable earnings of the Canada Pension Plan (CPP) increased from $57,400 in 2019 to $58,700 in 2020. The contribution rate for the base CPP remained unchanged at 9.9%. The CPP enhancement continued its 7‑year phase‑in, which began on January 1, 2019, with a contribution rate of 0.6%, for a combined contribution rate of 10.5% in 2020.
+
+In the fiscal year ending March 31, 2020, CPP contributions Footnote 1 totalled $56.1 billion and an average of 6.1 million CPP beneficiaries per month were paid, representing a total annual benefit value of $48.9 billion of which:
+
+- 5.4 million CPP retirement pensioners were paid $38.3 billion Footnote 2 and 1.5 million post‑retirement beneficiaries were paid $683 million
+- 1.1 million surviving spouses or common‑law partners and 62,000 children of deceased contributors were paid $5.0 billion
+- 336,000 people with disabilities and 83,000 of their children were paid $4.6 billion, and $17 million was paid in post-retirement disability benefits
+- 167,000 death benefits totalling $408 million were paid
+
+Operating expenses amounted to $2.0 billion, or 4.09% of the $48.9 billion in benefits.
+
+As at March 31, 2020, total CPP net assets were valued at $415.6 billion, of which $409.6 billion is managed by CPP Investments (officially the Canada Pension Plan Investment Board). The remaining $6 billion is managed by Employment and Social Development Canada (ESDC), who is responsible for the administration of the CPP program.
+
+### Note:
+
+Figures above have been rounded. A beneficiary may receive more than one type of benefit.
+
+## Canada Pension Plan in brief
+
+Employees and people who are self-employed in Canada over the age of 18 contribute either to the CPP or to its sister plan, the Quebec Pension Plan (QPP).
+
+The CPP is managed jointly by the Government of Canada and Canada’s provincial governments. Quebec manages and administers its own comparable plan, the QPP, and participates in decision‑making for the CPP. Benefits under either plan are based on pension credits accumulated under both plans.
+
+As of January 1, 2019, the Plan consists of 2 components:
+
+- the base (or original) component, which began in 1966
+- the enhanced component, which began in 2019 and serves as a top‑up to the base
+
+### Note:
+
+More details are available in the section CPP enhancement, later in this report.
+
+Find more information on the Quebec Pension Plan.
+
+### Contributions
+
+The CPP is financed through mandatory contributions from employees, employers and people who are self‑employed, and through the revenue earned on CPP investments. Workers start contributing to the Plan at age 18. Footnote 3 As shown in table 1, the first $3,500 of annual earnings is exempt from contributions. Contributions are then made on earnings between $3,500 and $58,700, which is the earnings ceiling for 2020.
+
+As of January 1, 2020, employees contribute at a rate of 5.25% (4.95% to the base CPP and 0.3% to the CPP enhancement), and employers match that with equal contributions. Self‑employed individuals contribute at the combined rate for employees and employers of 10.5% (9.9% to the base and 0.6% to the enhancement) on net business income, after expenses.
+
+While many Canadians associate the CPP with retirement pensions, the CPP also provides disability, death, survivor, children’s and post‑retirement benefits. The CPP administers the largest long‑term disability plan in Canada. It pays monthly benefits to eligible contributors with a disability and to their dependent children.
+
+Most benefit calculations are based on how much and for how long a contributor has paid into the CPP and at what age they begin to receive their pension. Generally, benefits are not paid automatically, everyone must apply. However, there are 2 exceptions:
+
+- as of 2020, eligible seniors who have not yet started to collect their CPP retirement pension are proactively enrolled at age 70
+- post-retirement benefits begin automatically the year after a worker made post-retirement contributions
+
+Table 1: CPP contributions for 2020
+CPP contributions | Amount
+Year’s maximum pensionable earnings (YMPE) | $58,700.00
+Year’s basic exemption (YBE) | $3,500.00
+Year’s maximum contributory earnings | $55,200.00
+Year’s maximum employee and employer contribution (5.25% each) | $2,898.00
+Year’s maximum self-employed person’s contribution (10.5%) | $5,796.00
+
+## Beneficiaries and benefits
+
+Given the aging of our population, the number of people receiving CPP benefits has increased steadily over the past decade. As a result, expenditures on benefits have also increased.
+
+Figure 1: CPP – Beneficiaries and benefit expenditures by fiscal year
+[image: CPP beneficiaries and benefit expenditures by fiscal year]
+
+Figure 1 – Text version
+
+CPP: Beneficiaries and benefit expenditures by fiscal year
+
+Drawing 1: Number of beneficiaries
+
+Fiscal year | Number of beneficiaries (in millions)
+2018 to 2019 | 5.9
+2019 to 2020 | 6.1
+
+Drawing 2: Benefit expenditures
+
+Fiscal year | Benefit expenditures (in billion dollars)
+2018 to 2019 | 46.5
+2019 to 2020 | 48.9
+
+Figure 2: Percentage of expenditures by CPP benefit type in fiscal year 2019 to 2020
+[image: Percentage of expenditures by CPP benefit type in fiscal year 2019 to 2020]
+
+Note: Numbers may not add up to 100% due to rounding.
+
+Figure 2 – Text version
+
+CPP: Percentage of expenditures by benefit type in fiscal year 2019 to 2020
+
+Drawing 1
+Benefit type | Percentage of expenditures
+Retirement (less net overpayments) | 78.2
+Disability | 9.4
+Survivor | 11.0
+Post-retirement benefit | 1.2
+
+Drawing 2
+Benefit type | Percentage of expenditures
+Disability (including post-retirement Disability) | 93.1
+Dependent children of contributors with disabilities | 6.9
+
+Drawing 3
+Benefit type | Percentage of expenditures
+Survivor | 88.4
+Death | 7.6
+Dependent children of deceased contributors | 4.0
+
+Note: Numbers may not add up to 100% due to rounding.
+
+### Retirement benefits
+
+The CPP provides 2 retirement benefits:
+
+- the CPP retirement pension
+- the post‑retirement benefit for individuals who continue to work and contribute while collecting the retirement pension
+
+In the fiscal year ending March 31, 2020, retirement benefits (retirement pensions and post‑retirement benefits Footnote 4) represent 79.6% ($38.9 billion) of the total benefit amount paid out ($48.9 billion) by the CPP.
+
+### Retirement pensions
+
+The monthly retirement pension is the CPP’s primary benefit. To begin receiving a retirement pension, the applicant must have made at least 1 valid contribution to the Plan and must have reached the age of 60. The amount of the contributors’ retirement pensions depends on how much and for how long they have contributed and at what age they begin to receive their pension.
+
+In the fiscal year ending March 31, 2020, the CPP paid a total of $38.2 billion Footnote 5 in retirement pensions to 5.4 million pensioners. In January 2020, the maximum monthly retirement pension at age 65 was $1,175.83. The average monthly payment in fiscal year 2019 to 2020 was $594.99.
+
+### Adjustments for early and late receipt of a retirement pension
+
+Canadians are living longer and healthier lives, and the transition from work to retirement is increasingly diverse. The CPP offers flexibility for older workers who are making the transition to retirement.
+
+CPP contributors can choose when to start receiving their retirement pension based on their individual circumstances and needs. Contributors have the flexibility to take their retirement pension earlier or later than the standard age of 65. To ensure fair treatment of contributors and beneficiaries, people who take their retirement pension after age 65 receive a higher amount. This adjustment reflects the fact that these beneficiaries will, on average, make contributions to the CPP for a longer period of time but receive their benefits for a shorter period of time. Conversely, those who take their retirement pension before age 65 receive a reduced amount, reflecting the fact that they will, on average, make contributions to the CPP for a shorter period of time but receive their benefits for a longer period of time.
+
+### Retirement pension taken before age 65
+
+For individuals who start receiving their retirement pension before age 65, the amount of their pension is permanently reduced by 0.6% per month. This means that a contributor who starts receiving a retirement pension at age 60 receives an annual retirement pension that is 36% less than if it were taken at age 65.
+
+### Retirement pension taken after age 65
+
+For individuals who start receiving their retirement pension after age 65, the amount of their pension is permanently increased by 0.7% per month that they delay. This means that a contributor who delays receiving a retirement pension until age 70 receives an annual retirement pension that is 42% higher than if it were taken at age 65.
+
+Because there is no additional financial advantage to waiting past age 70, as of 2020, individuals who have not yet applied for their retirement pension will be proactively enrolled when they reach that age.
+
+Table 2: Maximum monthly retirement pension payments between the ages of 60 and 70 for 2020
+Maximum monthly retirement pension before age 65 (0.6% adjustment reduction per month) | Maximum monthly retirement pension | Maximum monthly retirement pension after age 65 (0.7% adjustment increase per month)
+60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70
+$753 | $837 | $922 | $1,007 | $1,091 | $1,175.83 | $1,275 | $1,373 | $1,472 | $1,571 | $1,670
+-36% | -28.8% | -21.6% | -14.4% | -7.2% | No adjustment | +8.4% | +16.8% | +25.2% | +33.6% | +42%
+
+Note: Numbers above have been rounded and calculated at the date the beneficiary turns the age referred to in the table (for example, at age 60 and 0 months).
+
+### Post-retirement benefits
+
+The post‑retirement benefit allows CPP retirement pension beneficiaries who keep working to increase their retirement income by continuing to contribute to the CPP, even if they are already receiving the maximum CPP retirement pension.
+
+For Canadians between the ages of 60 and 64 who receive a CPP or QPP retirement pension and work outside Quebec, CPP contributions toward the post‑retirement benefit are mandatory, while people between the ages of 65 and 70 who receive the retirement pension while working can choose whether to continue contributing. No contributions are made after age 70. Contributions toward a post‑retirement benefit determines eligibility toward the post-retirement disability benefit only.
+
+For a working beneficiary, each year of contributions results in a post‑retirement benefit, which is payable the following year. This new post-retirement benefit is added to the individual’s total CPP amount, including any previously earned post‑retirement benefits. The amount of each post-retirement benefit increases annually with the cost of living and is payable until the death of the contributor.
+
+In the fiscal year ending March 31, 2020, 1.5 million CPP retirement pensioners received a total of $683 million in post‑retirement benefits. The maximum monthly amount for a single post-retirement benefit at age 65 for 2020 was $29.40. The average monthly payment for a single post‑retirement benefit in fiscal year 2020 was $13.86. However, many individuals receive multiple post-retirement benefits based on multiple years of contributions, such that the average total post-retirement benefit amount received was $41.19.
+
+### Disability benefits
+
+The CPP provides 3 disability benefits:
+
+- the monthly CPP disability pension provided to working-age contributors with sufficient recent contributions who have a severe and prolonged disability
+- the new post-retirement disability benefit provided to retirement pension recipients under the age of 65 who meet the same disability criteria
+- a flat rate benefit provided to the dependent children of beneficiaries with disabilities
+
+In the fiscal year ending March 31, 2020, a total of $4.6 billion in benefits was paid to 336,000 beneficiaries with disabilities and to 83,000 children of beneficiaries with disabilities. These benefits represented 9.4% of the total benefits paid out by the CPP in that year.
+
+The disability pension includes a monthly flat rate, which was $505.79 in 2020. It also includes an earnings related portion that is equal to 75% of a retirement pension based on the individual’s contributions to the Plan before the onset of their disability. In 2020, the maximum disability pension was $1,387.66 per month. The average monthly payment in fiscal year 2020 was $943.34.
+
+The post‑retirement disability benefit, introduced in 2019, is intended for CPP retirement pension beneficiaries found to have had a disability but not eligible for a disability pension due to being in receipt of a CPP retirement pension. Such individuals may receive the post-retirement disability benefit in addition to their retirement pension. The value of the post-retirement disability benefit amount is equal to the flat-rate component of the disability pension, which was $505.79 per month in 2020. A total of $17 million was paid in post-retirement disability benefits in fiscal year 2020.
+
+The benefit paid to dependent children of beneficiaries with disabilities is a flat rate. In 2020, the amount was $255.03 per month. To be eligible, children must be under 18 years of age or under 25 and in full time attendance at school or university.
+
+### Survivor benefits
+
+The CPP provides 3 survivor benefits:
+
+- the monthly survivor’s pension
+- the flat‑rate children’s benefit provided to the dependent children of deceased beneficiaries, and
+- the one‑time, lump‑sum death benefit
+
+In the fiscal year ending March 31, 2020, a total of $5.4 billion in survivor benefits were paid. These benefits represented 11% of the total benefits paid out by the CPP in that year.
+
+Survivor’s pensions are paid to the surviving spouse or common‑law partner of a contributor who made sufficient contributions to the Plan. In fiscal year 2019 to 2020, 1.1 million survivors received an average monthly pension of $342.40. The benefit amount varies depending on a number of factors, including the contributions the deceased made to the Plan, the age of the surviving spouse or common‑law partner and whether the survivor also receives other CPP benefits. Prior to 2019, the survivor’s pensions paid to childless survivors under the age of 45 who were found not to have had a disability, were reduced based on the survivor’s age at the time of the contributor’s death, but that reduction no longer applies.
+
+There are special rules used to combine the CPP survivor’s pension with either the retirement or disability pension resulting in a single combined benefit. The maximum survivor’s pension for people under age 65 was $638.28 per month in 2020. This included a flat‑rate portion of $197.34 and an earnings‑related portion, which is 37.5% of the deceased contributor’s retirement pension. The maximum monthly amount at age 65 and over was $705.50, consisting of 60% of the deceased contributor’s retirement pension.
+
+The benefit paid to dependent children of deceased contributors is a flat‑rate. In 2020, the amount was $255.03 per month. In fiscal year 2019 to 2020, 62,000 children of deceased contributors received this benefit. To be eligible, children must be under 18 years of age or under 25 and in full‑time attendance at school or university.
+
+The CPP death benefit is a lump‑sum payment provided to the estate of the contributor. Prior to 2019, the death benefit amounted to 6 times the amount of the deceased contributor’s monthly retirement pension, up to a maximum of $2,500. However, as of January 1, 2019, the value of the death benefit is no longer based on earnings but is a flat‑rate of $2,500. In fiscal year 2019 to 2020, the average death benefit payment was $2,483.05 Footnote 6.
+
+### Benefit summary
+
+Find up-to-date information on Canada Pension Plan amounts, refer to the CPP and OAS quarterly reports.
+
+Table 3: Monthly payments by benefit type
+Benefit type | Maximum monthly amount for 2020 | Average monthly amount (in fiscal year 2019 to 2020)
+Retirement pension | $1,175.83* | $594.99
+Post-retirement benefit | $29.40* | $13.86
+Disability pension | $1,387.66 | $943.34
+Survivor’s pension - 65 and over | $705.50 | $320.60
+Survivor’s pension - younger than 65 | $638.28 | $435.77
+Death benefit (one-time payment) | $2,500.00 | $2,483.05
+
+*at age 65
+
+## Benefit protection provisions
+
+The CPP includes provisions that help to compensate for periods when individuals may have relatively low or no earnings. Under the base CPP, dropping periods of low or no earnings from the calculation of average earnings increases the amount of one’s CPP benefit. The enhanced component of the CPP provides similar protection by means of “drop‑in” provisions that credit individuals with earnings in certain circumstances.
+
+### General drop out provision
+
+In the base component of the CPP, the general drop out provision helps to offset periods of low or no earnings due to unemployment, schooling or other reasons. Up to 17% of a person’s contributory period with the lowest earnings, representing a maximum of 8 years, can be dropped from the benefit calculation. This increases the benefit amount for most people.
+
+### Over 65 drop out provision
+
+In the base component of the CPP, the over 65 drop out provision allows periods of relatively low earnings before age 65 to be replaced by higher earnings after age 65. It may help to increase the benefit amounts of individuals who continue to work and make CPP contributions after reaching age 65, but do not yet receive the CPP retirement pension.
+
+The value of the enhanced component of CPP benefits is based on an individual’s best 40 years of earnings. This calculation largely duplicates the effects of the general drop‑out and over 65 drop out provisions. For example, it means that the 7 years with the lowest earnings will be excluded from the calculation of the benefit for an individual who contributed to the enhancement between the ages of 18 and 65. Similarly, an individual who continues to work and contribute after age 65 will be able to use those earnings to determine the value of their benefit, replacing earlier years of lower earnings with higher earnings.
+
+### Child-rearing provisions
+
+In the base component of the CPP, the child-rearing drop out provision excludes from the calculation of benefits the periods during which contributors remained at home, or reduced their participation in the workforce, to care for children under the age of 7. Every month until the child reaches 7 years of age can be excluded from the benefit calculation for a contributor who is eligible for this provision. In addition to increasing the amount of benefits, this provision may also assist people applying for survivor or disability benefits in meeting the contributory requirements for eligibility.
+
+In the enhanced component of the CPP, the child-rearing drop‑in provision will provide credits to the parents of young children who remained at home or reduced their participation in the labour force to care for children under the age of 7. Specifically, a credit is provided (or dropped in) for every year in which the parent provides care for a child under 7 years of age, if this credit is higher than the parent’s actual earnings in that year. The value of the credit is based on the parent’s earnings in the 5 years before the birth or adoption of the child. These dropped in credits will increase the parent’s average earnings, which will increase the value of the enhanced component of their CPP benefits.
+
+### Disability exclusion and disability drop‑in
+
+In the base component of the CPP, periods during which individuals are disabled in accordance with the CPP legislation are not included in their contributory period. This ensures that individuals who are not able to pursue any substantial gainful work are not penalized.
+
+In the enhanced component of the CPP, individuals who develop a disability in 2019 or later will have a credit “dropped in” for the months that they have a disability in accordance with the CPP legislation. The value of the credit is based on the individual’s earnings in the 6 years before they develop a disability. These credits will be used to calculate the individual’s retirement pension or any subsequent survivor’s pension.
+
+## Other features
+
+The CPP also includes many progressive features that recognize family and individual circumstances. These features include pension sharing, credit splitting, portability and indexation.
+
+### Pension sharing
+
+Pension sharing allows spouses or common‑law partners who are together and receiving their CPP retirement pensions to share a portion of each other’s pensions. This feature also allows 1 pension to be shared between them even if only 1 person has contributed to the Plan. The amount that is shared depends on the time the couple has lived together and their joint CPP contributory period. Pension sharing affords a measure of financial protection to the lower‑earning spouse or common‑law partner. Also, while it does not increase or decrease the overall pension amount paid, it may result in tax savings. Each person is responsible for any income tax that may be payable on the pension amount they receive.
+
+### Credit splitting
+
+When a marriage or common‑law relationship ends, the CPP credits accumulated by the couple during the time they lived together can be divided equally between them, if requested by or on behalf of either spouse or common‑law partner. This is called “credit splitting.” Credits can be split even if only 1 partner contributed to the Plan. Credit splitting may increase the amount of CPP benefits payable, or even create eligibility for benefits. It may also reduce the amount of benefits for 1 of the former partners. Credit splitting permanently alters the record of earnings, even after the death of a former spouse or common‑law partner.
+
+### Portability
+
+No matter how many times workers change jobs, and no matter in which province they work, CPP and QPP coverage is uninterrupted.
+
+### Indexation
+
+CPP payments are indexed to the cost of living. Benefit amounts are adjusted in January of each year to reflect increases in the Consumer Price Index published by Statistics Canada. As CPP beneficiaries age, the value of their CPP benefit is protected against inflation.
+
+## CPP enhancement
+
+The Government of Canada worked with the provinces and territories to strengthen the retirement income system by enhancing the CPP. Following a historic agreement in principle, in June 2016, by Canada’s Ministers of Finance, the CPP enhancement took effect on January 1, 2019.
+
+The CPP enhancement was designed to complement the base (or original) CPP. It serves as a top‑up to the original part of the Plan, which first began in 1966. The CPP enhancement was designed to be fully funded, which means that benefits under the enhancement will build up gradually over time as individuals work and make contributions. Each year of contributions to the enhanced CPP will allow workers to accrue partial additional benefits. Fully enhanced benefits will generally become available after about 40 years of making contributions.
+
+As indicated in figure 3, the fully enhanced CPP retirement pension will replace one‑third of a contributor’s eligible average earnings, up from one quarter today. The upper limit of eligible earnings covered by the CPP will also increase by 14%. Together, these changes, once fully implemented, will increase the maximum retirement pension by about 50%.
+
+The enhancement will also increase post‑retirement benefits as well as disability and survivor’s pensions based on an individual’s contributions.
+
+The enhancement will not affect eligibility for CPP benefits or the amount of benefits that individuals are already receiving. Individuals who do not work and do not contribute to the CPP in 2019 or later will not be affected by the enhancement.
+
+Figure 3: Illustration of enhancement replacement rate and year’s maximum pensionable earnings (YMPE)
+[image: Illustration of enhancement replacement rate and year’s maximum pensionable earnings (YMPE)]
+
+Figure 3 – Text version
+
+Figure 3 is a visual illustration of the replacement rate and year’s maximum pensionable earnings (YMPE) for the CPP enhancement. It shows the CPP enhancement is comprised of 2 components and how those components interact with the base CPP. The first component sits above the base CPP and increases the replacement rate from 25% to 33% over the same range of earnings. The second component provides 33% income replacement on earnings above the year’s maximum pensionable earnings (YMPE), up to 1.14% of the YMPE.
+
+### Contributions under the CPP enhancement
+
+The enhancement’s implementation began its 7-year phase-in in 2019. The changes to contributions are indicated in figure 4 and include the following key elements:
+
+- the CPP contribution rate that is applied to the current eligible earnings range (from $3,500 to the upper limit, which is set at $58,700 in 2020) will increase by 2 percentage points compared to the base CPP. This means the contribution rate will gradually increase to 11.9% by 2023 (shared equally by employers and employees, while self‑employed individuals contribute at the full rate)
+- in 2024, workers will begin contributing on an additional range of earnings. This range will start at the current earnings limit, called the year’s maximum pensionable earnings, and will extend to a new limit that is 14% higher by 2025, phased-in over 2 years. The contribution rate on earnings in this new range will be 8% (shared equally by employers and employees, with self‑employed individuals contributing at the full rate)
+
+Figure 4: Illustration of phase-in of contributions
+[image: Illustration of phase-in of contributions]
+
+Figure 4 – Text version
+
+Figure 4 is a visual illustration of the 2-step phase-in of the contributions for the CPP enhancement, and how the increased contributions interacts with the base CPP. The first step will gradually increase the contribution rate by 2% over 5 years, from 2019 to 2023, on the same earnings covered by the base CPP. When fully phased-in, this will result in a combined contribution rate of 11.9% on these earnings. The second step will introduce a new contribution rate of 8% on earnings above the YMPE, up to 114% of the YMPE. This new range will be phased-in over 2 years, in 2024 and 2025.
+
+* Office of the Chief Actuary projection
+
+Find more information on the CPP enhancement.
+
+## International social security agreements
+
+Many individuals have lived or worked in Canada and in other countries. Consequently, Canada has entered into social security agreements with other countries to help people in Canada and abroad to qualify for CPP benefits and pensions from partner countries. Further, social security agreements enable Canadian companies and their employees who are sent to work temporarily outside Canada to continue to contribute to the CPP and eliminate the need to contribute to the social security program of the other country for the same work.
+
+As of March 31, 2020, Canada has concluded social security agreements with 60 countries, of which 59 are in force (consult table 4). Negotiations towards social security agreements are ongoing with many other countries.
+
+Canada has concluded social security agreements with the following countries:
+
+Table 4: Social security agreements
+Country | Date of agreement
+Antigua and Barbuda | January 1, 1994
+Australia | September 1, 1989
+Austria | November 1, 1987
+Barbados | January 1, 1986
+Belgium | January 1, 1987
+Brazil | August 1, 2014
+Bulgaria | March 1, 2014
+Chile | June 1, 1998
+China* | January 1, 2017
+Croatia | May 1, 1999
+Cyprus | May 1, 1991
+Czech Republic | January 1, 2003
+Denmark | January 1, 1986
+Dominica | January 1, 1989
+Estonia | November 1, 2006
+Finland | February 1, 1988
+France | March 1, 1981
+Germany | April 1, 1988
+Greece | May 1, 1983
+Grenada | February 1, 1999
+Hungary | October 1, 2003
+Iceland | October 1, 1989
+India | August 1, 2015
+Ireland | January 1, 1992
+Israel* | September 1, 2003
+Italy | January 1, 1979
+Jamaica | January 1, 1984
+Japan | March 1, 2008
+Jersey and Guernsey | January 1, 1994
+Korea (Republic of) | May 1, 1999
+Latvia | November 1, 2006
+Lithuania | November 1, 2006
+Luxembourg | April 1, 1990
+Malta | March 1, 1992
+Mexico | May 1, 1996
+Morocco | March 1, 2010
+Netherlands | October 1, 1990
+New Zealand | May 1, 1997
+North Macedonia (Republic of) | November 1, 2011
+Norway | January 1, 1987
+Peru | March 1, 2017
+Philippines | March 1, 1997
+Poland | October 1, 2009
+Portugal | May 1, 1981
+Romania | November 1, 2011
+Saint Lucia | January 1, 1988
+Saint Vincent and the Grenadines | November 1, 1998
+Serbia | December 1, 2014
+Slovak Republic | January 1, 2003
+Slovenia | January 1, 2001
+Spain | January 1, 1988
+St. Kitts and Nevis | January 1, 1994
+Sweden | January 1, 1986
+Switzerland | October 1, 1995
+Trinidad and Tobago | July 1, 1999
+Turkey | January 1, 2005
+United Kingdom* | April 1, 1998
+United States of America | August 1, 1984
+Uruguay | January 1, 2002
+
+*The social security agreements with China, Israel and the United Kingdom provide an exemption from the obligation to contribute to the social security system of the other country for employers and their employees temporarily posted abroad. These agreements do not contain provisions concerning eligibility for pension benefits.
+
+In addition, a social security agreement has been signed with Albania. It will enter into force once legal procedures have been completed in both countries.
+
+## Collecting and recording contributions
+
+All CPP contributions are remitted to the Canada Revenue Agency (CRA). The CRA also assesses and verifies earnings and contributions, advises employers and employees of their rights and responsibilities, conducts audits and reconciles reports and T4 slips. To verify that contributory requirements are met, the CRA applies a compliance and enforcement process that can vary from a computerized data match to an on‑site audit.
+
+As of March 31, 2020, the CRA reported that there are 1,920,859 employer accounts. In the fiscal year ending March 31, 2020, the CRA conducted 39,712 examinations to promote compliance with the requirements to withhold, report and remit employer source deductions. In this fiscal year, employers and employees accounted for approximately 95% of contributions, and the remaining 5% came from the self employed. In fiscal year 2019 to 2020, contributions amounted to $56.1 billion.
+
+## Services to contributors and beneficiaries
+
+Within Employment and Social Development Canada, Service Canada is the Government of Canada’s one‑stop service delivery network. In partnership with other departments, it provides Canadians with easy access to a growing range of government programs and services.
+
+In fiscal year 2019 to 2020, Service Canada continued its efforts to ensure that eligible Canadians are receiving public pension benefits to which they are entitled, and to encourage them to actively plan and prepare for their own retirement. Information on the CPP is available on the Internet, by phone, in person at Service Canada Centres and through scheduled and community outreach.
+
+Service Canada promotes the use of online services through:
+
+- targeted mailing of inserts, including seasonal mailing such as at tax‑filing period
+- messaging added to correspondence to Canadians
+- messaging promoted through the Government of Canada website
+- messaging provided by telephone through its pensions call centre network
+- information provided in person by employees at Service Canada Centres
+
+Service Canada continues to advance its e‑service agenda through enhancements to the online My Service Canada Account. CPP clients can easily and securely access their personal information online. My Service Canada Account provides a single point of access for people to apply for a CPP retirement pension. In fiscal year 2019 to 2020, approximately 149,000 people, representing 48% of all applications, applied for their CPP retirement pension online, an increase of 5% from last year.
+
+Using My Service Canada Account, CPP clients can make enquiries, conduct transactions and, if they live in Canada, update their mailing address, telephone numbers and direct deposit information. CPP clients can also view and print copies of their tax slips for the current year and the previous 6 years, view and print an official copy of their statement of contributions, view the last 2 years of their payments, print a benefit attestation letter, apply for a voluntary federal income tax deduction and add, modify or delete their consent to communicate information to an authorized person acting on their behalf. As of January 2020, Canadians can apply for the CPP disability benefit online using their My Service Canada Account.
+
+Find more information about My Service Canada Account.
+
+Service Canada continues to implement a comprehensive CPP service improvement strategy to offer Canadians increasingly user‑friendly electronic services and faster resolution of issues.
+
+### Processing benefits
+
+Service Canada continues to deliver the CPP through a network of 10 processing centres located across the country. In fiscal year 2019 to 2020, Service Canada:
+
+- processed over 7.7 million transactions, including 1.7 million transactions to put clients into pay for the first time and to renew benefits, and another 6 million benefit adjustments or account revisions
+- made over 71 million payments valued at $48.9 billion to 6.1 million beneficiaries, including $4.6 billion to 419,000 CPP disability beneficiaries
+- supported 149,000 Canadians to apply for CPP retirement benefits online and fully automated the adjudication of 980,000 new post‑retirement benefits
+- answered 2.4 million CPP and Old Age Security enquiries through its specialized call centre agents and resolved 2.9 million calls through its interactive voice response system
+
+The timely payment of CPP benefits remains a priority. Overall, Service Canada aims to pay eligible clients their CPP retirement pension within their first month of entitlement with an objective of achieving this 90% of the time. In fiscal year 2019 to 2020, the Department exceeded this objective and put 97% of clients in pay for their first month of entitlement (consult table 5).
+
+The Department continues to be committed to enhancing the delivery of the Canada Pension Plan disability benefits, particularly for people with a terminal illness or grave condition. In January 2020, it launched the CPP Disability online application through My Service Canada Account, which shortens the application process and improves understanding of eligibility. The Department also streamlined the paper application based on a more client-centric design, reducing the application from 40 to 15 pages. In March 2019, an interactive and printable CPP Disability Toolkit was introduced, to assist applicants, as well as third party organizations and medical health professionals who help clients with their application to CPP Disability benefits.
+
+Table 5: Canada Pension Plan service standards
+Service standard | National objective | 2019 to 2020 National result | Average processing time
+CPP retirement benefit application Benefits are paid within the first month of entitlement | 90% | 97% | 23 calendar days
+CPP disability benefit application Decision is made within 120 calendar days of receiving a complete application | 80% | 54% | 125 calendar days
+CPP disability benefit for applicants with a terminal illness Decision is made within 5 business days of receiving a complete application | 95% | 92% | 4 business days
+CPP disability benefit for applicants with a grave medical condition Decision is made within 30 calendar days of receiving a complete application | 80% | 92% | 19 calendar days
+CPP disability benefit reconsiderations Decision is made within 120 calendar days of receiving the reconsideration request | 80% | 62% | 122 calendar days
+
+## Appeals process
+
+Clients who are not satisfied with the Minister’s reconsideration decisions pertaining to CPP benefits may appeal to the Social Security Tribunal of Canada.
+
+The Tribunal is an independent administrative tribunal that makes quasi‑judicial decisions on appeals related to the Canada Pension Plan, the Old Age Security Act and the Employment Insurance Act.
+
+The Tribunal consists of 2 separate divisions:
+
+- the General Division, and
+- the Appeal Division
+
+The General Division is composed of 2 sections:
+
+- Income Security, and
+- Employment Insurance
+
+The General Division Income Security section hears both CPP appeals and Old Age Security (OAS) appeals. The Appeal Division hears appeals from the General Division.
+
+The Social Security Tribunal has service standards to set an expectation of how many days it should take to complete appeals under normal circumstances (consult table 6). It has introduced navigators to guide appellants through the appeal process, and help them be ready sooner and be more prepared for their hearing. It has also been able to schedule hearings sooner by offering videoconference hearings from personal devices.
+
+Table 6: Appeal service standards
+Service standard | Objective | 2019 to 2020 result | Average processing time
+General Division - CPP appeals Complete decisions within 70 days of the parties being ready for a hearing | 80% | 60% | 81 calendar days
+Appeal Division - CPP appeals Make a decision on permission to appeal within 60 days of an appeal being filed | 85% | 92% | 30 calendar days
+Appeal Division - CPP appeals Make a final decision within 210 days of leave to appeal being granted | 85% | 94% | 115 business days
+
+Find more information on the Social Security Tribunal appeal service standards.
+
+### General Division Income Security
+
+In fiscal year 2019 to 2020, the General Division Income Security Section received 1,973 new appeals. Of those appeals, 1,751 were related to CPP benefits. As of March 31, 2020, the General Division Income Security Section concluded 2,590 appeals, 2,212 of which related to CPP benefits.
+
+### Appeal Division
+
+In fiscal year 2019 to 2020, the Appeal Division received 315 appeals of decisions from the General Division Income Security Section. Of these appeals, 258 were related to CPP benefits. As of March 31, 2020, the Appeal Division concluded 335 appeals, of which 271 related to CPP benefits.
+
+## Ensuring program integrity
+
+To ensure the accuracy of benefit payments, the security and privacy of personal information and the overall quality of service, ESDC continues to enhance the efficiency, accuracy and integrity of its operations through various business improvement measures.
+
+Meeting the expectations of Canadians—that government services and benefits are delivered to the right person, for the right amount, for the intended purpose and at the right time while ensuring responsible stewardship of program funds and protecting personal information—is a cornerstone of ESDC’s service commitment. Enhanced and modernized integrity‑related activities within the CPP are essential to meeting these expectations and ensuring the public’s trust and confidence in the effective management of this program.
+
+Integrity‑related activities detect and correct existing incorrect payments, reduce program costs by preventing incorrect payments and identify systemic impediments to clients receiving their correct and full benefit entitlement. These activities consist of risk‑based analysis measures, which ensure that appropriate and effective controls are in place, and that the causes of incorrect payments are identified and mitigated. Integrity‑related activities also make use of modern analytical techniques to improve business intelligence and ensure that errors and fraud are managed throughout the program’s life cycle.
+
+As part of its effort to address overpayment situations, ESDC conducts reviews of benefit entitlements and investigations to address situations in which clients are suspected of receiving benefits to which they are not entitled. These activities resulted in $13.5 million in accounts receivable as overpayments which is included in the total overpayment amount of $122 million detected in fiscal year 2019 to 2020. In addition, integrity related activities prevented an estimated $12.7 million from being incorrectly paid in fiscal year 2019 to 2020. A further estimated $68.2 million has been prevented from being incorrectly paid for future years. The recovered overpayments are credited to the CPP, thereby helping to maintain the long-term sustainability of the Plan.
+
+The mitigation of risks associated with false or inaccurate claims regarding the identity of an individual or an organization is fundamental to the integrity of the CPP program. This is why the Department has a sound identity management policy for the registration, authentication and validation of identity across service delivery channels (in person, phone, mail and online). This means clients know what is expected from them when asked to confirm their identity and through information sharing agreements with provincial jurisdictions, the Department is able to validate identity against source documents. The Department also provides guidance and tools to staff responsible for identifying management practices and monitors outcomes for the ongoing refinement of identity management policy instruments. This approach enhances data integrity and quality, improves security and the protection of personal information, and enhances the service experience for clients by reducing errors and eliminating inefficiencies, which could affect wait times for benefits.
+
+## Ensuring financial sustainability
+
+As joint stewards of the CPP, Canada’s federal and provincial finance ministers review the CPP’s financial state every 3 years and make recommendations as to whether benefits and/or contribution rates should be changed. This process is referred to as the CPP triennial review. As of January 1, 2019, the triennial review applies to both components of the CPP: the base and the enhancement.
+
+The Ministers of Finance make their recommendations based on a number of factors, including the results of an examination of the CPP by the Chief Actuary of Canada. The Chief Actuary is required under the legislation to produce an actuarial report on the CPP every 3 years (in the first year of the legislated ministerial triennial review of the Plan). The CPP legislation also provides that, upon request from the federal Minister of Finance, the Chief Actuary prepare an actuarial report any time a bill is introduced in the House of Commons that has, in the view of the Chief Actuary, a material impact on the estimates in the most recent triennial actuarial report. This reporting ensures that the long‑term financial implications of proposed changes to the Plan are given timely consideration by the Ministers of Finance.
+
+Changes to the CPP legislation governing the level of benefits or the rate of contributions and changes to the Canada Pension Plan Investment Board Act can be made only through an act of Parliament. Any such changes also require the agreement of at least two thirds of the provinces, representing at least two thirds of the population of all the provinces. The changes come into force only after a notice period, unless all of the provinces waive this requirement, and only after provinces have provided formal consent to the changes by way of orders in council. Quebec participates in decision‑making regarding changes to the CPP legislation to ensure a high degree of portability of QPP and CPP benefits across Canada.
+
+### Funding approach
+
+When it was introduced in 1966, the (base) CPP was designed as a pay‑as‑you‑go plan with a small reserve. This meant that the benefits for one generation would be paid largely from the contributions of later generations. This approach made sense under the demographic and economic circumstances of the time, due to the rapid growth in wages and labour force participation as well as the low rates of return on investments. However, demographic and economic developments, as well as changes to benefits and an increase in disability claims in the following 3 decades, resulted in significantly higher costs. Starting in the mid‑1980s, the finances of the CPP came under increasing pressure as assets declined and increases in contribution rates became necessary. In 1993, it was projected that the pay‑as‑you‑go rate would be 14.2% by 2030 and that the reserve fund would be depleted by 2015. Continuing to finance the CPP on a pay‑as‑you‑go basis would have meant imposing a heavy financial burden on the future Canadian workforce. This was deemed unacceptable by the federal and provincial governments.
+
+Amendments were therefore made in 1997 to gradually raise the level of CPP funding. Changes were implemented to: increase the contribution rates over the short term; reduce the growth of benefits over the long term; and invest cash flows not needed to pay benefits in the financial markets through the CPP Investment Board in order to achieve higher rates of return. A further amendment was included to ensure that any increase in benefits or new benefits provided under the CPP would be fully funded.
+
+The reform package agreed to by the federal and provincial governments in 1997 included:
+
+- the introduction of steady‑state funding: this replaced pay‑as‑you‑go financing to build a reserve of assets and stabilize the ratio of assets to expenditures over time. Steady‑state funding is based on a constant contribution rate that finances the base CPP without the full‑funding requirement for increased or new benefits
+- the introduction of full funding: this means that changes to the base CPP that increase or add new benefits are fully funded. In other words, benefit costs are paid as benefits are earned, and any costs associated with benefits that are already earned but not paid for are amortized and paid for over a defined period of time, consistent with common actuarial practice
+
+The sum of the steady‑state and full-funding rates is the minimum contribution rate required to fund the base CPP.
+
+If, at any time, the base CPP minimum contribution rate is higher than the legislated contribution rate, and if the Ministers of Finance do not agree on a course of action, then automatic provisions in the CPP legislation would be triggered to sustain the base CPP. An increase in the legislated rate would be phased in over 3 years, and benefit indexation would be suspended until the following triennial review.
+
+The dual funding objectives for the base CPP of steady state and full funding were introduced to improve fairness across generations. The move to steady‑state funding eases some of the contribution burden on future generations. Under full funding, each generation that receives benefit enrichments is more likely to pay for them in full and not pass on the cost to future generations.
+
+In keeping with the dual funding nature of the Plan, the CPP enhancement is fully funded in order to ensure fairness across generations. The CPP enhancement is designed so that the additional contributions along with projected investment income will be sufficient to fully pay the projected benefits at the legislated first and second additional contribution rates.
+
+Regulations concerning what happens if the CPP enhancement is not sustainable under the legislated additional contribution rates have been formulated in the Additional Canada Pension Plan Sustainability Regulations, which were pre‑published in the Canada Gazette. Footnote 7
+
+These new regulations will apply only in the event that the additional minimum contribution rates deviate to a certain extent and for a certain amount of time from their respective legislated rates and no action is taken by the Ministers of Finance to address the deviation. In such case, adjustments would be made to current and future benefits and possibly to the additional contribution rates.
+
+The Additional Canada Pension Plan Sustainability Regulations have received the formal consent of at least two thirds of the provinces, representing at least two thirds of the population of all provinces. The regulations will come into force once the formal approval process at the federal level is completed.
+
+### Actuarial reporting on the financial state of the CPP
+
+The most recent triennial actuarial report on the CPP, the Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018 Footnote 8, prepared by the Office of the Chief Actuary, was tabled by the federal Minister of Finance in Parliament on December 10, 2019. This report was the first triennial CPP actuarial report to be in respect of both the base and enhanced components of the Plan, in accordance with the CPP legislation.
+
+For both the base and additional components of the CPP, the Chief Actuary determines the minimum contribution rates required in accordance with regulations and states these rates in the actuarial report. The most recent regulations are the Calculation of Contribution Rates Regulations, 2018, which were pre‑published in the Canada Gazette. Footnote 9
+
+These regulations have received the formal consent of at least two thirds of the provinces, representing at least two-thirds of the population of all provinces, and as such, will come into force once the formal approval process at the federal level is completed. The minimum contribution rates stated in the Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018 were determined in accordance with the Calculation of Contribution Rates Regulations, 2018.
+
+For the base component of the CPP, the minimum contribution rate is 9.75% for years 2022 to 2033 and 9.72% for 2034 and thereafter. This rate is the sum of the base CPP steady-state and full-funding contribution rates. The steady-state contribution rate is determined to be 9.71% for 2022 and thereafter. The full-funding rate in respect of base CPP amendments is determined to be 0.04% for years 2022 to 2033 and 0.01% for 2034 and thereafter.
+
+For the additional (enhanced) component of the CPP, the first and second additional minimum contribution rates are determined to be 1.98% for the year 2023 and thereafter, and 7.92% for 2024 and thereafter, respectively. The first additional minimum contribution rate for 2022 is determined to be 1.49%.
+
+According to the financial projections of the Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018, the annual amount of contributions paid by Canadians into the base component of the CPP is expected to exceed the annual amount of benefits paid out until 2021 inclusive, and to be less than the amount of benefits thereafter. For the additional component of the CPP, contributions paid are projected to exceed benefits until the year 2057 inclusive, and to be less than the amount of benefits thereafter. Funds not immediately required to pay benefits are transferred to the Investment Board according to different investment portfolios for the base and additional components of the Plan.
+
+The assets under the base component of the CPP are expected to increase significantly over the next decade and then to continue increasing, but at a slower pace. Under the legislated contribution rate of 9.9%, the ratio of assets to the following year’s expenditures is projected to slowly grow from a level of 7.5 to 9.5 over the long term. The accumulation of base CPP assets will help pay for benefits as the population continues aging and more and more baby boomers begin to collect their retirement pensions.
+
+In 2022 and thereafter, as baby boomers continue to retire and base CPP benefits paid begin to exceed contributions, investment income from the accumulated assets will provide the funds necessary to make up the difference. However, contributions will remain the main source of funding for benefits for the base Plan. The Report concludes that, despite the projected substantial increase in benefits paid as a result of an aging population, the base CPP legislated contribution rate of 9.9% exceeds the minimum contribution rate and the base CPP is expected to meet its obligations over the long term.
+
+Assets under the additional component of the CPP are expected to increase rapidly over the next several decades as contributions are projected to exceed expenditures. The ratio of assets to the following year’s expenditures is projected to increase rapidly until 2025 and then decrease after that, reaching a level of about 26 by 2075 and remaining at that level up to 2095. Due to the financing approach of the additional component of the Plan, investment income will become a major source of revenues for it. Demographic changes affecting the base CPP, particularly the aging of the population and retirement of the baby boomers, will also affect the additional CPP, but to a lesser extent than the base CPP due to the different financing approaches of the 2 plans. The Report confirms that the legislated first additional contribution rate of 2.0% for the year 2023 and thereafter and second additional contribution rate of 8.0% for 2024 and thereafter are sufficient, along with projected investment income, to fully pay the projected expenditures of the additional CPP over the long term. Further, the legislated additional rates are sufficiently close to the minimum rates such that no action is needed to address the differences.
+
+The previous triennial report was the Twenty-Seventh Actuarial Report on the Canada Pension Plan as at 31 December 2015, which was tabled in Parliament on September 27, 2016. The CPP statute was subject to a series of amendments since that report, pursuant to the adoption of several bills:
+
+- Bill C-26: an Act to amend the Canada Pension Plan, the Canada Pension Plan Investment Board Act and the Income Tax Act, which received royal assent on December 15, 2016
+
+- introduction of the CPP enhancement
+
+- Bill C-74: Budget Implementation Act, 2018, Number 1, which received royal assent on June 21, 2018
+
+- benefit improvements to both the base and additional components of the CPP
+
+- Bill C-86: Budget Implementation Act, 2018, Number 2, which received royal assent on December 13, 2018
+
+- technical amendments to CPP legislation
+
+- Bill C-97: Budget Implementation Act, 2019, Number 1, which received royal assent on June 21, 2019
+
+- proactive enrollment for CPP retirement pension at age 70
+
+The Twenty-Eighth Actuarial Report Supplementing the Actuarial Report on the Canada Pension Plan as at 31 December 2015, which was tabled in Parliament on October 28, 2016, was prepared to show the estimates for the Plan in respect of the introduction of the CPP enhancement (Bill C-26). The Twenty-Ninth Actuarial Report supplementing the Twenty-Seventh and Twenty-Eighth Actuarial Reports on the Canada Pension Plan as at 31 December 2015, which was tabled in Parliament on May 1, 2018, was prepared to show the effect of Bill C- 74 on the long-term financial states of the base and additional components of the Plan. There was no supplemental actuarial report in respect of Bill C- 86 since the cost impacts on the CPP were deemed to be small to negligible.
+
+The Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018 takes into account all the above listed amendments. It also takes into account the Calculation of Contribution Rates Regulations, 2018 and the Additional Canada Pension Plan Sustainability Regulations, mentioned above.
+
+A panel of 3 independent actuaries, which was selected based on recommendations of the United Kingdom Government Actuary’s Department, reviewed the Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018. The external panel’s findings confirmed that the work performed by the Office of the Chief Actuary on the Report complied with all professional standards of practice and statutory requirements. The external panel also concluded that the methods and assumptions used for the Report were reasonable, confirming that the legislated contribution rates are sufficient to finance the CPP over the long term.
+
+In addition to these main conclusions, the panel made a number of recommendations regarding the various aspects of the actuarial report, including data, assumptions, uncertainty, reporting, internal training and model documentation. The Government Actuary’s Department affirmed that the reviewers carried out a sufficiently thorough review and that the work was adequate and reasonable. As a result, Canadians can have confidence in the results of the Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018 and the conclusions reached by the Chief Actuary about the long‑term financial sustainability of the CPP.
+
+The next triennial actuarial report on the CPP, which will report on the financial state of the base and additional components of the Plan as of December 31, 2021, is due by December 2022.
+
+Consult the CPP’s actuarial reports, reviews and studies.
+
+## Financial accountability
+
+The CPP uses the accrual basis of accounting for revenues and expenditures. This method gives administrators a detailed financial picture and allows accurate matching of revenue and expenditures in the year in which they occur.
+
+### CPP accounts
+
+Two separate accounts, the CPP Account and the Additional CPP Account, have been established in the accounts of the Government of Canada to record the financial elements of the base CPP and the enhanced CPP respectively (such as contributions, interest, earned pensions and other benefits paid, as well as administrative expenditures). The CPP accounts also record the amounts transferred to, or received from, the Investment Board. Spending authority, as per sections 108(4) and 108.2(4) of the Canada Pension Plan, is limited to the CPP net assets, which includes both accounts. It is important to note, however, that funds cannot be transferred between accounts such that the base CPP will be wholly funded from the CPP Account, while the enhancement will be funded from the Additional CPP Account. The CPP assets are not part of the federal government’s revenues and expenditures.
+
+In keeping with An Act to amend the Canada Pension Plan and the Canada Pension Plan Investment Board Act, which came into force on April 1, 2004, CPP Investments is responsible for investing the remaining funds after the CPP operational needs have been met. The CPP Accounts’ operating balances are managed by the Government of Canada.
+
+### CPP Investments
+
+Created by an act of Parliament in 1997, the Canada Pension Plan Investment Board (CPPIB) is a professional investment management organization with a critical purpose: to help provide a foundation on which Canadians build financial security in retirement. The assets of the CPP not currently needed to pay pension, disability and survivor benefits are managed by the CPPIB, which since 2019 operates as CPP Investments.
+
+The organization is accountable to Parliament and to Canada’s Ministers of Finance, however it is governed independently from the CPP and operates at arm’s length from governments. CPP Investments’ legislated mandate is to maximize investment returns without undue risk of loss. In doing so, it is required to act in the best interest of contributors and beneficiaries, and to take into account factors that may affect the funding of the CPP and its ability to meet its financial obligations.
+
+CPP Investments headquarters is in Toronto with offices around the world.
+
+Find more information on the CPP Investments’ mandate, governance structure and investment policy.
+
+### CPP assets and cash management
+
+Pursuant to section 108.1 of the Canada Pension Plan and an administrative agreement between the CPP and CPP Investments, amounts not required to meet specified obligations of the CPP are transferred weekly to CPP Investments in order to gain a better return. The cash flow forecasts of the CPP determine the amount to be transferred to or from CPP Investments and these forecasts are updated regularly.
+
+Employment and Social Development Canada continues to work closely with CPP Investments, various government departments and banks to coordinate these transfers and manage a tightly controlled process. A control framework is in place to ensure that the transfer process is followed correctly and that all controls are effective. For instance, ESDC obtains confirmation at all critical transfer points and can therefore monitor the cash flow from one point to the next.
+
+### CPP net assets
+
+In fiscal year 2019 to 2020, the CPP Fund grew to $415.6 billion. The Government of Canada held $6.0 billion of these assets to meet CPP pensions, benefits and operating expenses obligations. The remaining $409.6 billion is managed by CPP Investments. In terms of net assets, the CPP Fund ranks as one of the world’s largest retirement funds.
+
+For the 10‑year period ending March 31, 2020, the Fund held by CPP Investments had an annualized net nominal rate of return of 9.9%. Over that 10‑year period, CPP Investments has contributed $235.2 billion in cumulative net income to the Fund, after all CPP Investments’ costs.
+
+### Investing for our future
+
+CPP Investments made the strategic decision in 2006 to move progressively away from largely index‑based investments towards the more active selection of investments in order to capitalize on its comparative advantages. CPP Investments benefits from the CPP Fund’s exceptionally long investment horizon, certainty of assets and scale. It has also developed a world‑class investment team, which is complemented with top‑tier external partners that support its internal capabilities. CPP Investments takes a disciplined, prudent, long‑term approach to managing the total portfolio.
+
+In managing the Fund, CPP Investments pursues a diverse set of investment programs that stabilize performance and contribute to the long‑term sustainability of the Canada Pension Plan. CPP Investments ensures that the Fund has both asset and geographic diversification to make the Fund more resilient to single‑market volatility. In order to build a diversified portfolio of CPP assets, investments are made in public equities, private equities, real estate, infrastructure and fixed income instruments. The investments have become increasingly international, benefitting from positive global growth in the world’s largest investment markets, and fostering greater resiliency during periods of slow growth within specific regions.
+
+### CPP investment reporting
+
+CPP Investments reports its financial performance on a quarterly and annual basis. Legislation requires CPP Investments to hold public meetings every 2 years in each province, excluding Quebec, which operates the separate Quebec Pension Plan.
+
+The purpose of these meetings is for CPP Investments to present its most recent annual report and to provide the public with the opportunity to ask questions about the policies, operations and future plans of CPP Investments.
+
+## Other expenses
+
+CPP expenses consist of pensions and benefits paid, operating expenses and benefit overpayments as detailed in the CPP consolidated statement of operations for the year ended March 31, 2020.
+
+### Operating expenses
+
+CPP operating expenses of $2.0 billion in fiscal year 2019 to 2020 represent 4.09% of the $48.9 billion in benefits paid. Table 7 presents the CPP’s operating expenses for the last 2 years.
+
+Table 7: CPP operating expenses for fiscal years 2019 to 2020 and 2018 to 2019
+Department, Agency, Crown Corporation | 2019 to 2020 in millions of dollars | 2018 to 2019 in millions of dollars
+CPP Investments* | 1,254 | 1,203
+Employment and Social Development Canada | 427 | 378
+Canada Revenue Agency | 237 | 207
+Treasury Board Secretariat | 34 | 32
+Administrative Tribunals Support Service of Canada | 15 | 13
+Public Services and Procurement Canada | 6 | 5
+Office of the Superintendent of Financial Institutions (where the Office of the Chief Actuary is housed)/Finance Canada | 3 | 3
+Total | 1,976 | 1,841
+
+*The operating expenses do not include the transaction costs and investment management fees since these are presented as part of net investment income (loss). For more details, refer to the “Canada Pension Plan consolidated statement of operations” and the financial statements of the CPP Investments annual report.
+
+### Overpayment of benefits
+
+Consistent with its mandate to manage the CPP effectively, ESDC has procedures in place to detect benefit overpayments. During fiscal year 2019 to 2020, overpayments totalling $122 million were detected, $89 million in overpayments were recovered and debts of $28 million were forgiven. The above figures represent a net increase of $5 million in the accounts receivable for the year.
+
+## Looking to the future
+
+The Canada Pension Plan is reviewed by Ministers of Finance every 3 years to ensure that it continues to meet the evolving needs of Canadians. The 2019–2021 Triennial Review began in late 2019, following the tabling of the Thirtieth Actuarial Report on the Canada Pension Plan as at December 31, 2018.
+
+## Canada Pension Plan consolidated financial statements
+
+Consult the Canada Pension Plan consolidated financial statements for the year ended March 31, 2020.
+
+## Footnotes
+
+Footnote 1
+
+For information on contributors, refer to the CPP Contributor’s Report.
+
+Return to footnote 1
+
+Footnote 2
+
+This amount is net of overpayments.
+
+Return to footnote 2
+
+Footnote 3
+
+Workers who were older than age 18 at the inception of the Plan started contributing on January 1, 1966.
+
+Return to footnote 3
+
+Footnote 4
+
+Less all net overpayments.
+
+Return to footnote 4
+
+Footnote 5
+
+This amount is net of all overpayments.
+
+Return to footnote 5
+
+Footnote 6
+
+This average amount is less than $2,500.00 because of deaths that occurred in 2018, but the applications for the death benefits were received after the flat-rate for the lump sum death benefit payment came into effect on January 1, 2019.
+
+Return to footnote 6
+
+Footnote 7
+
+Canada Gazette, Part I, Volume 152, Issue No. 42, October 20, 2018
+
+Return to footnote 7
+
+Footnote 8
+
+The Thirtieth Actuarial Report on the Canada Pension Plan as at 31 December 2018 was prepared before the COVID-19 pandemic occurred and, as such, does not reflect the potential impacts of the pandemic on the financial state of the CPP. The actual and projected impacts of the pandemic will be reflected in future CPP actuarial reports.
+
+Return to footnote 8
+
+Footnote 9
+
+Canada Gazette, Part I, Volume 152, Issue No. 42, October 20, 2018
+
+Return to footnote 9

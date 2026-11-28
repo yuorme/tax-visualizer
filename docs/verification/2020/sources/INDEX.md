@@ -51,6 +51,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [239-fed-s8](239-fed-s8.txt) | 2020 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-20e.pdf | 2026-11-28 | `8bebfd3e153a4125412387b5fe735b3b6e5d09f9f0fbcada39eb06af34089c5a` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2020 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-20e.pdf | 2026-11-28 | `3ed0c87e188cf81103a2bedd034523b6c298249b1212a437230635e8bca3945c` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2020 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-20e.pdf | 2026-11-28 | `68f9158a528a171cc729f0c838ade36090ed11d30def3a85f09d05b96853eacd` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2020 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.R-V(2020-12).pdf | 2026-11-28 | `821617d2f9af6667dca13b675d8daa3bae9e48a8767f7ff456abc996d78ddb1a` |
