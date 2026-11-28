@@ -1,8 +1,10 @@
 import { childcareOf } from "./childcare.ts";
+import { minimumRefundableCredit } from "./credits.ts";
 import { ElectionBound as Bound, electionChoice, electionRange, electionSum } from "./election-bounds.ts";
 import { coupleGisPayments, gisIncomeOf } from "./gis-allowance.ts";
 import { healthServicesIncome } from "./health-services-fund.ts";
 import type { householdAtPensionElection } from "./household.ts";
+import { type HouseholdTaxTerms, householdNetTax, type RefundableCreditTerms } from "./household-tax-terms.ts";
 import { netIncomeParts, netIncomeTotal } from "./payroll.ts";
 import { pensionBenefitBands, pensionElectionPeople } from "./pension-splitting.ts";
 import { publicPensionReceipts } from "./public-pensions.ts";
@@ -20,6 +22,18 @@ const zero = new Bound(0);
 const excess = (income: Bound, threshold: number) => income.minus(threshold).max(0);
 const maximumLess = (max: number, rate: number, income: Bound, threshold: number) =>
   excess(income, threshold).times(-rate).plus(max).max(0);
+
+// The bounds regroup operations from the return, including the order of the two spouses' amounts.
+// Enclose that separate evaluation as well as rounding in the affine operations themselves.
+export function electionLedgerRoundoff(bas: Return, grant: number, childcare: number) {
+  const scale = bas.list.reduce(
+    (sum, { breakdown }) => Object.values(breakdown.netIncome).reduce((total, n) => total + Math.abs(n), sum),
+    Math.max(1, Math.abs(bas.total), bas.benefits, grant, childcare),
+  );
+  // Allow 2,048 full ulps at the measured monetary scale per regrouping stage. Ratio operands
+  // are widened before division, so the absolute budget need not bound a reciprocal's slope.
+  return scale * Number.EPSILON * 2048;
+}
 
 function bracketTax(brackets: Province["brackets"], income: Bound) {
   let tax = income.times(brackets[0][1]);
@@ -99,12 +113,13 @@ export function quebecElectionCostBound(
   const qcSenior = p.seniorCredits && "program" in p.seniorCredits ? p.seniorCredits.params : undefined;
   const qcCare = p.childcareCredit?.program === "quebec-childcare" ? p.childcareCredit.params : undefined;
   const qcCareCosts = bas.breakdown.childcareCredit?.allowedExpenses ?? 0;
+  const error = electionLedgerRoundoff(bas, grantAmount, Math.max(proxyCare.eligibleExpenses, qcCareCosts));
   const grantRule = p.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
   const scheduleF = p.healthServicesFund?.params;
 
   const careDeduction = (pre: Bound[], supplements: Bound[]) => {
     if (!careCaps) return proxyCare.claims.map(v => new Bound(v));
-    const difference = pre[0].plus(supplements[0]).max(0).minus(pre[1].plus(supplements[1]).max(0));
+    const difference = pre[0].plus(supplements[0]).max(0).minus(pre[1].plus(supplements[1]).max(0)).widen(error);
     return [
       electionChoice(difference, new Bound(careCaps[0]), zero),
       electionChoice(difference, zero, new Bound(careCaps[1])),
@@ -144,7 +159,7 @@ export function quebecElectionCostBound(
     });
     const capacity = tax.map((t, i) => t.minus(bp[i].times(fr)).minus(reports[i].fEmpFull).max(0));
     const transfer = seniorTax.map((v, i) => v.minus(capacity[i]).max(0));
-    const proxy = net[1].minus(net[0]);
+    const proxy = net[1].minus(net[0]).widen(error);
     const sp = net.map((_, i) => {
       if (!personal) return zero;
       const amount = bp[i]
@@ -173,8 +188,9 @@ export function quebecElectionCostBound(
       const extra = proxy.beforeDividends.map((v, i) => v.times(-1).plus(reports[i].fDtcFull).max(0));
       tested = tested.minus(electionSum(extra).times(fed.gisAllowance.params.excessDividendCreditMultiplier));
     }
-    const first = lastBand(gisBands, tested.low);
-    const last = lastBand(gisBands, tested.high);
+    const possible = tested.widen(error);
+    const first = lastBand(gisBands, possible.low);
+    const last = lastBand(gisBands, possible.high);
     const lows = [Infinity, Infinity];
     const highs = [0, 0];
     for (let i = first; i <= last; i++) {
@@ -191,15 +207,16 @@ export function quebecElectionCostBound(
     return lows.map((v, i) => electionRange(v, highs[i]));
   }
 
-  function benefits(f: ReturnType<typeof federal>, families: Bound, qcNet: Bound) {
-    let sum = zero;
+  function childBenefits(families: Bound, qcNet: Bound) {
+    let ccb = zero;
+    let allowance = zero;
     if (kids) {
       const c = fed.childBenefit;
       const n = Math.min(kids, c.rate1.length - 1);
       const full = under6 * c.perChildUnder6 + (kids - under6) * c.perChild6to17;
       const first = excess(families, c.threshold1).times(c.rate1[n]);
       const second = excess(families, c.threshold2).times(c.rate2[n]).plus(c.fixed2[n]);
-      sum = sum.plus(electionChoice(families.minus(c.threshold2), first, second).times(-1).plus(full).max(0));
+      ccb = electionChoice(families.minus(c.threshold2), first, second).times(-1).plus(full).max(0);
       const rule = p.childBenefit;
       if (rule?.program === "quebec-family-allowance" || rule?.program === "quebec-family-allowance-by-child") {
         const q = rule.params;
@@ -208,14 +225,23 @@ export function quebecElectionCostBound(
             ? a * kids
             : Array.from({ length: kids }, (_, i) => a[Math.min(i, a.length - 1)]).reduce((v, w) => v + w, 0);
         const max = byChild(q.max);
-        sum = sum
-          .plus(excess(qcNet, q.thresholdCouple).times(-q.rate).plus(max).max(byChild(q.min)))
+        allowance = excess(qcNet, q.thresholdCouple)
+          .times(-q.rate)
+          .plus(max)
+          .max(byChild(q.min))
           .plus(q.schoolSupplies * (kids - under6));
       }
     }
-    if (!hh.useCredits) return sum;
+    return { ccb, allowance };
+  }
+
+  function refunds(f: ReturnType<typeof federal>, families: Bound, qcNet: Bound) {
+    const terms: RefundableCreditTerms<Bound> = { incomeTested: zero, childcare: zero, seniors: zero, property: zero };
+    if (!hh.useCredits) return terms;
+    const posted = (credit: Bound) =>
+      electionChoice(credit.times(-1).plus(minimumRefundableCredit).widen(error), credit, zero);
     const gb = fed.groceriesBenefit;
-    sum = sum.plus(
+    terms.incomeTested = posted(
       maximumLess(gb.adult + gb.spouseOrFirstChild + gb.child * kids, gb.phaseOut.rate, families, gb.phaseOut.from),
     );
     const wb = fed.workersBenefit;
@@ -223,42 +249,51 @@ export function quebecElectionCostBound(
     const exempt = wage[0] === wage[1] ? exemptions[0].max(exemptions[1]) : exemptions[wage[0] < wage[1] ? 0 : 1];
     const type = kids ? "coupleKids" : "couple";
     const [wbRate, wbExclude, wbTop, wbBase] = wb.quebec[type];
-    sum = sum.plus(
-      maximumLess(
-        wbRate * Math.max(0, Math.min(work, wbTop) - wbExclude),
-        wb.quebec.phaseOutRate,
-        families.minus(exempt),
-        wbBase,
+    terms.incomeTested = terms.incomeTested.plus(
+      posted(
+        maximumLess(
+          wbRate * Math.max(0, Math.min(work, wbTop) - wbExclude),
+          wb.quebec.phaseOutRate,
+          families.minus(exempt),
+          wbBase,
+        ),
       ),
     );
     for (const rule of p.credits ?? []) {
       if (rule.program === "quebec-solidarity-tax-credit") {
         const q = rule.params;
-        sum = sum.plus(
-          maximumLess(q.qstAdult + q.qstSpouse + q.housingCouple + q.child * kids, q.rate, qcNet, q.threshold),
+        terms.incomeTested = terms.incomeTested.plus(
+          posted(maximumLess(q.qstAdult + q.qstSpouse + q.housingCouple + q.child * kids, q.rate, qcNet, q.threshold)),
         );
       }
       if (rule.program === "quebec-work-premium") {
         const q = rule.params;
         const [rate, exclude, cap] = q[type];
-        sum = sum.plus(maximumLess(rate * Math.max(0, Math.min(work, cap) - exclude), q.phaseOutRate, qcNet, cap));
+        terms.incomeTested = terms.incomeTested.plus(
+          posted(maximumLess(rate * Math.max(0, Math.min(work, cap) - exclude), q.phaseOutRate, qcNet, cap)),
+        );
       }
     }
     for (const rule of p.seniorSupplements ?? []) {
       if (rule.program !== "qc-senior-assistance") continue;
       const q = rule.params;
       const eligible = people.filter(x => (x.age ?? -1) >= q.minimumAge).length;
-      if (eligible) sum = sum.plus(maximumLess(eligible * q.maximum, q.rate, qcNet, q.coupleThreshold).roundCents());
+      if (eligible)
+        terms.seniors = terms.seniors.plus(
+          maximumLess(eligible * q.maximum, q.rate, qcNet, q.coupleThreshold)
+            .widen(error)
+            .roundCents(),
+        );
     }
     if (qcCare && qcCareCosts) {
       let credit = zero;
       for (const [through, rate] of [...qcCare.rates].reverse())
         credit = electionChoice(qcNet.minus(through), new Bound(qcCareCosts * rate), credit);
-      sum = sum.plus(credit);
+      terms.childcare = credit;
     }
     if (grantRule && grantAmount)
-      sum = sum.plus(electionChoice(qcNet.minus(grantRule.params.familyIncomeLimit), new Bound(grantAmount), zero));
-    return sum;
+      terms.property = electionChoice(qcNet.minus(grantRule.params.familyIncomeLimit), new Bound(grantAmount), zero);
+    return terms;
   }
 
   return (federalElection: Bound, provincialElection: Bound) => {
@@ -307,9 +342,10 @@ export function quebecElectionCostBound(
     const uncredited = people.map((x, i) => {
       const wh = reports[i].wh;
       if (!wh) return zero;
-      const fCap = f.basic[i].times(x.fd).divide(f.taxable[i].max(x.fd / k), x.fd / k);
+      const fCutoff = x.fd / k;
+      const fCap = f.basic[i].widen(error).times(x.fd).divide(f.taxable[i].widen(error).max(fCutoff), fCutoff);
       const qcFtcIncome = qRaw[i].plus(reports[i].workerDed).minus(f.benefitDeduction[i]);
-      const qCap = individual[i].times(x.fd).divide(qcFtcIncome.max(x.fd), x.fd);
+      const qCap = individual[i].widen(error).times(x.fd).divide(qcFtcIncome.widen(error).max(x.fd), x.fd);
       return fCap.plus(qCap).times(-1).plus(wh).max(0);
     });
     const health = !scheduleF
@@ -320,15 +356,31 @@ export function quebecElectionCostBound(
             const income = v.plus(incomeBeforeF[i]);
             const first = excess(income, q.threshold).times(q.rate).min(q.firstCap);
             const second = income.minus(q.upperThreshold).times(q.rate).plus(q.firstCap).min(q.max);
-            return electionChoice(income.minus(q.upperThreshold), first, second);
+            return electionChoice(income.minus(q.upperThreshold).widen(error), first, second);
           }),
         );
-    const baseline = fedOwed
+    const taxesAndPayroll = fedOwed
       .plus(tax)
       .plus(electionSum(f.recovery))
       .plus(health)
       .plus(payroll)
       .plus(electionSum(uncredited));
-    return baseline.minus(benefits(f, electionSum(f.net), qNet)).minus(electionSum(supplements));
+    const families = electionSum(f.net).widen(error);
+    const qcFamily = qNet.widen(error);
+    const { ccb, allowance } = childBenefits(families, qcFamily);
+    const creditTerms = refunds(f, families, qcFamily);
+    const taxTerms: HouseholdTaxTerms<Bound> = {
+      taxesAndPayroll,
+      federalChildBenefit: ccb,
+      provincialChildBenefit: allowance,
+      refundableCredits: electionSum(Object.values(creditTerms)),
+      gisAllowance: electionSum(supplements),
+      provincialCashSupplements: zero, // Quebec assistance is a refundable credit in the supported years.
+    };
+    return householdNetTax(
+      taxTerms,
+      (a, b) => a.plus(b),
+      (a, b) => a.minus(b),
+    ).widen(error);
   };
 }

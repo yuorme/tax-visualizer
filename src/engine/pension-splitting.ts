@@ -312,28 +312,25 @@ export function minimizePensionElection<T>(
   return answer();
 }
 
-/** Search the closed integer-cent box. Only an objective lower bound can discard a box. */
+/** Search the closed integer-cent box, stopping when no region could improve the result beyond tolerance. */
 export function minimizeJointPensionElections<T>(
   federalBounds: number[],
   provincialBounds: number[],
   bound: (federal: ElectionBound, provincial: ElectionBound) => ElectionBound,
   evaluate: (federal: number, provincial: number) => ElectionSample<T>,
-  roundoffScale = 1,
+  tolerance = 0,
 ) {
   type Box = [fLow: number, fHigh: number, qLow: number, qHigh: number];
   type Region = { box: Box; cost: ElectionBound };
   const initial: Box = [0 - federalBounds[1], federalBounds[0], 0 - provincialBounds[1], provincialBounds[0]];
   let best = { federal: 0, provincial: 0, sample: evaluate(0, 0) };
+  const canImprove = (lower: number) => lower < best.sample.value - (tolerance || roundoff(lower, best.sample.value));
   const seen = new Set<string>();
-  const scoreAt = (f: number, q: number, leaf = false) => {
+  const scoreAt = (f: number, q: number) => {
     const key = `${f},${q}`;
     if (seen.has(key)) return;
     const federal = f / 100;
     const provincial = q / 100;
-    if (!leaf) {
-      const prediction = bound(new ElectionBound(federal), new ElectionBound(provincial));
-      if (prediction.low > best.sample.value + roundoff(prediction.low, roundoffScale)) return;
-    }
     seen.add(key);
     const sample = evaluate(federal, provincial);
     if (sample.value < best.sample.value - roundoff(sample.value, best.sample.value))
@@ -344,13 +341,13 @@ export function minimizeJointPensionElections<T>(
     return {
       box,
       cost: bound(
-        new ElectionBound((f0 + f1) / 200, (f1 - f0) / 200),
-        new ElectionBound((q0 + q1) / 200, 0, (q1 - q0) / 200),
+        new ElectionBound(f0 / 200 + f1 / 200, f1 / 200 - f0 / 200).widen(roundoff(f0 / 100, f1 / 100)),
+        new ElectionBound(q0 / 200 + q1 / 200, 0, q1 / 200 - q0 / 200).widen(roundoff(q0 / 100, q1 / 100)),
       ),
     };
   };
-  if ((initial[1] - initial[0] + 1) * (initial[3] - initial[2] + 1) <= 2601) {
-    for (let f = initial[0]; f <= initial[1]; f++) for (let q = initial[2]; q <= initial[3]; q++) scoreAt(f, q, true);
+  if (tolerance === 0 && (initial[1] - initial[0] + 1) * (initial[3] - initial[2] + 1) <= 2601) {
+    for (let f = initial[0]; f <= initial[1]; f++) for (let q = initial[2]; q <= initial[3]; q++) scoreAt(f, q);
     return best;
   }
   // Best-first traversal avoids spending time certifying a mediocre basin with the wrong incumbent.
@@ -387,21 +384,21 @@ export function minimizeJointPensionElections<T>(
     const { box, cost } = pop();
     const [f0, f1, q0, q1] = box;
     if (f0 === f1 && q0 === q1) {
-      scoreAt(f0, q0, true);
+      scoreAt(f0, q0);
       continue;
     }
-    const allowance = roundoff(cost.center, roundoffScale);
-    if (cost.low >= best.sample.value - allowance) continue;
+    if (!canImprove(cost.low)) continue;
     scoreAt(cost.x > 0 ? f0 : f1, cost.y > 0 ? q0 : q1);
-    if (cost.low >= best.sample.value - allowance) continue;
+    if (!canImprove(cost.low)) continue;
     const midF = Math.floor((f0 + f1) / 2);
     const midQ = Math.floor((q0 + q1) / 2);
     scoreAt(midF, midQ);
-    if (cost.low >= best.sample.value - allowance) continue;
+    if (!canImprove(cost.low)) continue;
     const federal = f0 < f1 ? [region([f0, midF, q0, q1]), region([midF + 1, f1, q0, q1])] : [];
     const provincial = q0 < q1 ? [region([f0, f1, q0, midQ]), region([f0, f1, midQ + 1, q1])] : [];
     const quality = (regions: Region[]) => regions.reduce((sum, { cost }) => sum + cost.low - cost.error, 0);
     const advantage = quality(federal) - quality(provincial);
+    const allowance = roundoff(cost.center, cost.radius);
     const children =
       !provincial.length ||
       (federal.length > 0 && (advantage > allowance || (Math.abs(advantage) <= allowance && f1 - f0 >= q1 - q0)))
@@ -409,8 +406,8 @@ export function minimizeJointPensionElections<T>(
         : provincial;
     for (const child of children) {
       const [fa, fb, qa, qb] = child.box;
-      if (fa === fb && qa === qb) scoreAt(fa, qa, true);
-      else if (child.cost.low < best.sample.value + roundoff(child.cost.center, roundoffScale)) push(child);
+      if (fa === fb && qa === qb) scoreAt(fa, qa);
+      else if (canImprove(child.cost.low)) push(child);
     }
   }
   return best;

@@ -849,6 +849,7 @@
       "id": "2026-QC-review-joint-zero-tax",
       "year": 2026,
       "province": "QC",
+      "election": { "federal": 28144.57, "provincial": 19000 },
       "household": {
         "whRate": 0.15,
         "people": [
@@ -864,8 +865,8 @@
       },
       "expected": {
         "netTotal": 1755,
-        "breakdown.pensionSplit.federal.amount": 28144.57,
-        "breakdown.pensionSplit.provincial.amount": 19000,
+        "list.0.x.pensionElection.federal": -28144.57,
+        "list.0.x.pensionElection.provincial": -19000,
         "breakdown.healthServicesFund": 255,
         "wh": 1500
       }

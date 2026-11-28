@@ -581,3 +581,125 @@ includes marginal counterfactuals. Times are in milliseconds.
 | OAS recovery | 5,518 | 3,081 | 799 | 441 |
 | Original audit, Quebec | 3,879 | 24 | 528 | 3 |
 | Review household, Quebec | 15,579 | 132 | 2,039 | 16 |
+
+## Issue #262 review round 2 and the one-dollar tolerance
+
+The [second review](https://github.com/yuorme/tax-visualizer/pull/263#issuecomment-7238242198)
+found that reconstructing the ledger in binary64 could lose a benefit at a discontinuity. These
+changes supersede the round 1 stopping argument. The result must be **within $1** of the lowest
+household net tax among all legal election pairs and at least as good as no split. The comparison
+provides an estimate. Chasing sub-dollar improvements adds work without improving that estimate
+enough to justify the time. Elections still use integer cents and the ledger retains its raw tax
+arithmetic.
+
+### Enclosing the ledger
+
+The affine form continues to retain shared coefficients for the two transfers. Addition and
+scaling move the rounding of each stored coefficient into the residual. Interval endpoints and
+residual arithmetic expand outwards by a relative binary64 ulp plus a subnormal unit. A transfer
+box uses the signed cent endpoints, with outward allowance for their conversion to dollars and
+reconstruction as a center and radius. Each rectangle intersects only intervals that enclose
+the same quantity.
+
+At a clamp, let `d = a − b` range over `[l, h]`. For any represented slope `s ∈ [0, 1]`, the
+residual of `max(d, 0) − s·d` lies in `[0, max(−l·s, h·(1−s))]`. The bound expands this
+residual outwards, including the subtraction used to form `1−s`. A cutoff selects one branch
+only when the full test interval is on that side. A test whose transfer coefficients are zero
+still carries its monetary residual. The senior-assistance bound rounds both endpoints using
+the same cent conversion as the ledger. When they round differently the affine residual covers
+half a cent and the rounding of the conversion operations.
+
+For the foreign-credit ratios, let `n` and `d` be the enclosed numerator and positive
+denominator. The expression `q + (n−q·d)·s + (n−q·d)·(1/d−s)` equals `n/d` for any
+represented `q` and `s`. Bounding the final product with outward reciprocal endpoints covers
+rounding of the chosen slope as well as variation across the rectangle. The foreign-credit
+caps impose a positive denominator wherever a ratio affects the objective. The ledger's
+shares, credit capacities and household expression then account for the same withholding once.
+
+The ledger and bound group some continuous expressions differently. In addition to roundoff
+in the enclosure itself, each regrouping stage widens by `2,048 × ε × S`, where `ε` is
+`Number.EPSILON` and `S` includes absolute income and deduction components, tax, benefits,
+eligible childcare costs and the open-gate grant. This allows 256 full rounding units at eight
+times the household monetary scale per stage. The two returns' 2025–26 net-income, progressive
+bracket, transfer, and family-benefit expressions fit within that allowance. Clamps and
+minima have unit sensitivity to their largest operand error. Nonlinear stages carry the
+allowance into the compared amounts before a branch or cent rounding, and into both ratio
+operands before divide. The supported rule shapes, nonnegative withholding, and finite amounts
+within safe cent arithmetic are the same assumptions as in round 1.
+
+### Certifying a result within one dollar
+
+For each discarded box, `lower >= best − $1`, so its true minimum is at least `best − $1`.
+Every retained box eventually divides into smaller boxes or individual elections. The best
+candidate can only improve after a box is discarded, which preserves its guarantee. Zero is
+the initial candidate and stays available as a final check. The outward enclosure is computed
+independently of the stopping tolerance.
+
+When there is no foreign withholding, childcare, GIS, Allowance or varying OAS recovery, the
+raw objective is a sum of separate federal and Quebec functions. Each scalar search spends
+half of the dollar after reserving four regrouping allowances. The reservation covers the
+rounding difference between the no-split ledger, two scalar ledgers and the combined ledger.
+Where provincial foreign-credit capacity can bind, interpolating two ledger values proposes
+the two cents surrounding its crossover. The search only accepts a cheaper scored candidate.
+
+The balanced profile has 600,001 legal transfers on each axis. For both spouses, incomes
+stay in the first federal and Quebec brackets, Schedule F stays capped at $150, and the FTC
+limits of 11.69¢ federal and 14¢ Quebec cover the 15¢ withheld. Exact combined tax is
+`76,002 × (.1169 + .14) + 300 = $19,824.9138`. The outward root lower bound already lies
+above that total less $1, so the search can resolve all 360,001,200,001 pairs at the root.
+
+### Regressions and structural coverage
+
+- The five grant reproductions have exactly $64,200 of family net income before floating-point
+  regrouping. For the largest case, the spouses' Canadian other income totals $44,000, taxable
+  dividends are `1.38 × $766 + $429`, CPP/QPP is $13,754.20, and the ordinary withdrawal is
+  $4,959.72. The two signed transfers cancel. The bound keeps the $500 award even when the
+  zero-election ledger computes $64,200.00000000001. The exact-cent oracle reaches **$15,513.43**
+  instead of the prior **$16,013.43**. It runs all 247,987 legal Schedule Q amounts.
+- The half-cent senior-assistance household has $46,250 of exact provincial family net income.
+  The unrounded support is `2,000 − .0547 × (46,250 − 46,200) = $1,997.265`. The region
+  keeps the $1,997.27 branch as well as the $1,997.26 branch. The oracle's rounded total is
+  **$7,695.66**.
+- The foreign-credit reproduction's $0.60 election on both axes saves about $2.18 × 10⁻⁹ in
+  raw arithmetic. Zero remains within tolerance at **$20,418.49**. A separate test checks
+  that a $1.01 saving stays searchable and that the search can discard a $0.99 saving.
+
+The household total and Quebec bound use the same signed registry of tax and benefit sources.
+Both evaluators provide every required entry, including the registered refundable sources.
+The structural test guards the ledger return and refund aggregation from bypassing that registry.
+The provincial program inventory and ledger-enclosure comparisons still apply. The second
+review's injected conditional $500 benefit fails the structural test.
+
+The property test exhausts 256,864 legal cent pairs across 48 seeded small households in 2025–26
+and 276,488 pairs across all seven reproductions, for 533,352 evaluations in total. Each chosen
+total must be within $1 of the brute-force minimum and at least as good as zero. The tests also
+check the bound against the unrounded oracle without extra comparison tolerance.
+
+### Audit results and goldens
+
+The first audit still gives **$10,123.5734223** at $23,000 federal and $15,292.90 Schedule Q.
+The cap crossover yields the previously verified $3.4569 saving, and its automatic golden is
+unchanged. The second audit's $1,755 reference now uses the independently verified explicit
+election. Its amounts, tax, withholding and contribution expectations retain their exact
+values. The automatic check uses the one-dollar contract alongside the original 6,171-pair
+oracle. The automatic selection of $28,139.17 federal and $19,004.51 Schedule Q gives zero
+remaining income tax. Its $100.631027 federal credit leaves $1,399.368973, enough to offset
+the full $1,399.3686 Quebec liability. With $1,500 withheld and `150 + .01 × (29,004.51 − 18,500)`
+in Schedule F, the total is **$1,755.0451**. The automatic OAS grid test also checks the dollar
+tolerance, and its explicit $1 election on both axes still matches the raw grid minimum.
+
+### Runtime with a one-dollar tolerance
+
+Median of three runs per revision on the same M1 Pro with Node 26, in milliseconds. The first
+three rows run across all provinces. The last four measure Quebec only. Compute includes the
+marginal counterfactuals.
+
+| Household | Compute at b72e6f0 | Compute after review | Household at b72e6f0 | Household after review |
+| --- | ---: | ---: | ---: | ---: |
+| Small pension | 3,591 | 3,303 | 451 | 402 |
+| Sizing study | 2,334 | 2,051 | 300 | 270 |
+| OAS recovery | 3,363 | 2,732 | 478 | 392 |
+| Original audit | 26 | 26 | 3 | 3 |
+| Second audit | 145 | 139 | 18 | 17 |
+| Balanced plateau, cold first call | 4.27 | 4.34 | 5.37 | 5.20 |
+| $500 municipal grant | 6.19 | 5.24 | 2.19 | 2.82 |
