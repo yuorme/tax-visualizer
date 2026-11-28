@@ -1,0 +1,405 @@
+Title: 2021 Quebec return guide: lines 122, 361 and 463
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: fed6373665113afe1e38beb9ab6094e78fd89cf6969b451ddddf69f71949a4ed
+Publication date modified: 2022-01-07
+PDF pages: 31,55-56,99 of 108
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 31 of 108 ---
+
+312021 – GUIDE-V
+122 Payments from a pension plan, an RRSP,
+a RRIF, a DPSP or a PRPP/VRSP, or annuities
+On line 122, enter the total of the following:
+• payments you received from:
+– a pension plan,
+– a registered retirement savings plan (RRSP),
+– a registered retirement income fund (RRIF), including a life income
+fund (LIF),
+– a pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP),
+– a deferred profit-sharing plan (DPSP);
+• the Retirement Income Security Benefit (RISB) received under
+the federal
+Veterans Well-being Act;
+• the Income Replacement Benefit (IRB) received under the federalVeterans Well-being Act for the months following the month in which
+the veteran turned (or would have turned) 65; and
+• annuities you received
+IMPORTANT
+• The amount on line 122 may entitle you to an amount for retirement
+income See the instructions for line 361
+• If you were born before January 1, 1957, and had a spouse
+on December 31, 2021 (see the definition at line 12), you and
+your spouse (regardless of his or her age) can jointly decide to include
+up to 50% of your eligible retirement income for the year in the
+calculation of your spouse’s income See “Transfer of retirement
+income between spouses” opposite.
+Payments from a pension plan
+If you received payments from a pension plan, enter on line 122 the total
+of the amounts shown in box A of your RL-2 slip and in box D
+of your RL-16 slip
+Pension from a foreign country
+Any pension you received from a foreign country must be included in your
+income However, you can claim a deduction on line 297 of your income tax
+return if all or part of the pension is not taxable pursuant to a tax treaty or
+agreement concluded between the foreign country and Québec or Canada
+You must report these amounts in Canadian dollars To convert them,
+use the exchange rate in effect at the time you received them You can use
+the average exchange rate for the year if the amounts were received over
+the entire year To find out the exchange rate, consult the Bank of Canada
+website at bank-banque-canada.ca
+United States individual retirement account (IRA)
+If, in 2021, you received payments from a United States individual
+retirement account (IRA) or converted an IRA into a Roth IRA, contact us
+Payments from an RRSP, a RRIF, a DPSP or a PRPP/VRSP
+Enter the amount from box B of your RL-2 slip if you received payments
+from a registered retirement savings plan (RRSP), a registered retirement
+income fund (RRIF) (including a life income fund [LIF]), a deferred
+profit-sharing plan (DPSP) or a pooled registered pension plan (PRPP)
+(including a voluntary retirement savings plan [VRSP])
+Amounts received from a RRIF or a PRPP/VRSP
+further to a death
+If you received amounts from a RRIF or a PRPP/VRSP further to the
+death of your spouse or another person, enter the amount from box K
+of your RL-2 slip
+Recovery of a deduction for contributions to a spousal RRSP
+If your spouse contributed to one of your RRSPs after 2018, he or she
+may have to include all or part of any payments you received from
+your registered retirement income fund (RRIF) in his or her income
+Complete form TP-931 1-V,
+Amounts from a Spousal RRSP or RRIF,
+to calculate the amounts you and your spouse must each include
+in your income
+NOTE
+If, on the date the amounts were withdrawn, you and your spouse were
+separated because of the breakdown of your relationship, you must report
+the total of the amounts received
+Annuities
+Annuities that constitute retirement income
+If you received an income-averaging annuity or an ordinary annuity,
+enter the amount from box B of your RL-2 slip In the “Provenance
+des revenus” box of the slip, income-averaging annuities are identified
+by the abbreviation “RE” and ordinary annuities by the abbreviation “RO ”
+Income accrued under certain life insurance policies
+You must report income accrued under certain life insurance policies
+or annuity contracts This income is shown in box J of your RL-3 slip
+Transfer of retirement income between spouses
+If you were born before January 1, 1957, and had a spouse
+on December 31, 2021 (see the definition at line 12), you and your spouse
+(regardless of his or her age) can jointly decide to include up to 50%
+of your eligible retirement income for the year in the calculation of
+your spouse’s income You can deduct the transferred amount on line 245
+of your return, and your spouse must include the amount on line 123
+of his or her return You must also transfer the corresponding Québec
+income tax withheld from that income to your spouse To make the transfer,
+you must complete Schedule Q and enclose it with your return
+If you received a Retirement Income Security Benefit (RISB) under
+the
+Veterans Well-being Act, contact us
+NOTE
+If you ceased to be resident in Canada in 2021, you must have been
+at least 65 years old on the day you ceased to be resident in order to transfer
+part of your retirement income to your spouse
+Eligible retirement income
+Eligible retirement income includes:
+• the income reported on line 122; and
+• the amount entered on line 154 (point 3) as life annuity payments under
+a retirement compensation arrangement, if certain conditions are met
+(contact us for more information)
+Your spouse was resident in Canada, outside Québec
+If you are transferring part of your retirement income to your spouse,
+who was resident in Canada, outside Québec, the amount you deduct
+on line 245 must be the same as the amount you are deducting on line 21000
+of your federal income tax return
+D1 – Version 9 – 10 décembre 2021
+
+--- PDF page 55 of 108 ---
+
+552021 – GUIDE-V
+NON-REFUNDABLE TA X CREDITS
+There are two types of tax credits: refundable and non-refundable. Refundable tax credits are paid to you even if you have no income tax
+payable, whereas non-refundable tax credits reduce or cancel your income tax payable.
+You were not resident in Canada throughout the year
+You must reduce certain amounts used to calculate your non-refundable
+tax credits in proportion to the number of days you were resident in Canada
+in 2021 For more information, see brochure IN-119-V,
+New Residents
+and Income Tax
+350 Basic personal amount
+The basic personal amount for 2021 is $15,728 It takes into account
+contributions to the Québec Pension Plan and the health services fund, and
+premiums under the Québec parental insurance plan and the Employment
+Insurance program
+358 Adjustment for income replacement
+indemnities
+Income replacement indemnities from the Commission
+des normes, de l’équité, de la santé et de la sécurité
+du travail (CNESST) or the Société de l’assurance
+automobile du Québec (SAAQ)
+If you were resident in Québec on December 31, 2021, and you received
+income replacement indemnities or compensation for the loss of financial
+support from the CNESST or the SAAQ, enter the amount from box M
+of your RL-5 slip (maximum $14,155 20)
+This will reduce the basic personal amount for 2021, which was taken into
+account in calculating your indemnities or compensation
+If, in 2021, you received income replacement indemnities or compensation
+for the loss of financial support owed to you for one or more previous years,
+and one or more amounts are shown in box O of your RL-5 slip, we will
+calculate a tax adjustment for you on line 443
+In calculating the tax adjustment for the previous year(s) concerned,
+we can, at your request, include the carry-over of non-capital losses
+or non-refundable tax credits If you want us to do so, check box 405 of
+your return, complete Part 4 of form TP-766 2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support,
+and enclose the form with your return
+Income replacement indemnities received under a law
+of Canada or a province other than Québec
+If, under a law of Canada or a province other than Québec, you received
+income replacement indemnities or compensation for the loss of financial
+support based on your net employment income and relating to a period
+in 2021, complete form TP-752 0 0 6-V,
+Adjustment for Income Replacement
+Indemnities Received from a Public Compensation Plan Outside Québec,
+and enclose it with your return (Income replacement indemnities include
+workers’ compensation and indemnities received further to a precautionary
+cessation of work, a traffic accident or an act of good citizenship, or
+because you were the victim of a crime )
+If you received income replacement indemnities or compensation for the loss
+of financial support that was not based on your net employment income
+(for example, benefits from the Workplace Safety and Insurance Board [WSIB]
+of Ontario received further to an accident that occurred before April 1, 1985),
+you do not have to calculate an adjustment using form TP-752 0 0 6-V
+Contact us if:
+• in 2021, you received income replacement indemnities that were owed
+to you for 2004 to 2020; or
+• in 2021, you received compensation for the loss of financial support
+that was owed to you for 2005 to 2020
+NOTE
+If you are an Indian and you received any of the above-mentioned indemnities,
+do not include the income replacement indemnities situated on a reserve or
+premises in calculating the adjustment to be entered on line 358 An indemnity
+is considered to be situated on a reserve or premises if the income entitling
+you to the indemnity was situated on a reserve or premises
+361 Age amount, amount for a person living
+alone and amount for retirement income
+The age amount, the amount for a person living alone and the amount
+for retirement income may be reduced on the basis of net family income
+Age amount
+You can claim an amount if you were born before January 1, 1957 If your
+spouse on December 31, 2021 (see the definition at line 12), was born
+before January 1, 1957, he or she is also entitled to an amount To calculate
+the amount you can claim, complete parts A and B of Schedule B
+The age amount can be claimed for a deceased person only if he or she
+was 65 or older at the time of death
+Amount for a person living alone
+You can claim the amount for a person living alone if, throughout 2021,
+you maintained and ordinarily resided in a dwelling in which you lived:
+• alone (that is, you did not share your dwelling at any time in 2021 with
+another person, such as a co-tenant, your mother or father, or a sister
+or brother); or
+• only with one or more people under 18, or one or more of your children,
+grandchildren or great-grandchildren 18 or older who were full-time
+students pursuing vocational training at the secondary level or
+post-secondary studies for which they received an RL-8 slip with
+an amount in box A
+Dwelling
+A house, an apartment or a similar place of residence in which
+a person ordinarily eats and sleeps, and that is equipped with kitchen
+and bathroom facilities
+NOTE
+A room in a hotel establishment or a rooming house is not a dwelling
+Your spouse on December 31, 2021, may be able to claim the amount
+for a person living alone if he or she meets the conditions stated
+above For more information, contact us
+To calculate the amount you can claim, complete parts A and B
+of Schedule B
+NOTE
+Keep any documents that support your claim for the amount for a person
+living alone (school and municipal tax bills, lease, home insurance policy,
+phone and utility bills, etc )
+D1 – Version 9 – 10 décembre 2021
+
+--- PDF page 56 of 108 ---
+
+562021 – GUIDE-V
+Additional amount for a person living alone
+(single-parent family) (line 21 of Schedule B)
+The additional amount for a person living alone (single-parent family)
+is $2,225
+You can claim this amount if you are entitled to the amount for a person
+living alone and you meet both of the following conditions:
+• At any time in 2021, you lived with a child 18 or over who can transfer
+to you an amount for a child 18 or over enrolled in post-secondary
+studies (line 367 of your return) or could have transferred such an amount
+to you had he or she not earned income
+• For the month of December, you were not entitled to a family allowance
+payment from Retraite Québec
+Reduction of the additional amount for a person living alone
+(single-parent family)
+The additional amount for a person living alone (single-parent family) must
+be reduced if, at any time in 2021, you were entitled to the family allowance
+from Retraite Québec To calculate the additional amount to which you are
+entitled, use the work chart below
+Number of months for which you were entitled
+to the family allowance from Retraite Québec
+1 185 41
+× 2
+Multiply line 1 by line 2. = 3
+Additional amount for a person living alone
+(single-parent family) 4 2,225 00
+Amount from line 3 – 5
+Subtract line 5 from line 4.
+Additional amount for a person living alone
+(single-parent family).
+Carry the result to line 21 of Schedule B. = 6
+Amount for retirement income
+You can claim the amount for retirement income if you (or your spouse
+on December 31, 2021) are entering an amount on line 122 or line 123
+of the return
+The Old Age Security pension (line 114), pensions paid under the Québec
+Pension Plan or the Canada Pension Plan (line 119) and life annuity
+payments made under a retirement compensation arrangement
+(line 123 or 154, as applicable) do not entitle you to the amount
+for retirement income
+To calculate the amount you can claim, complete parts A and B
+of Schedule B
+You or your spouse did not reside in Canada
+throughout the year
+If, for all or part of the year, you or your spouse on December 31, 2021,
+was not resident in Canada, do not reduce the amount on line 34
+of Schedule B in proportion to the number of days you were resident
+in Canada in 2021 Instead, determine your net family income (Part A
+of Schedule B) by taking into account all of the income that you and
+your spouse earned, including income earned while you or your spouse
+was not resident in Canada
+367 Amount for dependants and amount
+transferred by a child 18 or over enrolled
+in post-secondary studies
+Child under 18 enrolled in post-secondary studies
+(Part A of Schedule A)
+You can enter an amount for post-secondary studies for a child who
+was born after December 31, 2003, if in 2021 the child was your dependant
+and was a full-time student pursuing vocational training at the secondary
+level or post-secondary studies You can claim $3,021 for each completed
+term that the child began in 2021, up to a maximum of two terms
+per child The amount that you can claim is shown on the RL-8 slip issued
+to the child by the educational institution he or she attended in 2021
+To calculate the amount you can claim, complete Part A of Schedule A
+Child under 18 who had a spouse
+You cannot claim an amount for a child under 18 enrolled in post-
+secondary studies if the child had a spouse on December 31, 2021
+(see the definition at line 12), and the spouse is claiming an amount
+for credits transferred from one spouse to the other on line 431 of his
+or her return
+Educational institution located outside Québec
+If the educational institution is located outside Québec, contact us
+to request a blank RL-8 slip; then, have the registrar at the institution
+complete it Keep the slip in case we ask for it
+Child’s income (lines 10 through 18 of Schedule A)
+The child’s net income for the year is calculated without including
+scholarships, bursaries, fellowships or prizes for achievement received
+by the child, or the deduction for residents of designated remote areas
+If, for all or part of the year, the child was not resident in Canada, you must
+take into account all of the child’s income, including income earned
+while he or she was not resident in Canada
+Child under 18 enrolled in post-secondary studies
+A person born after December 31, 2003, who, in 2021, was your
+dependant and was a full-time student pursuing vocational training
+at the secondary level or post-secondary studies
+NOTE
+The person can be:
+• your or your spouse’s child;
+• a person of whom you or your spouse has the custody and supervision
+(legally or in fact);
+• your child’s spouse;
+• the spouse of your spouse’s child
+Splitting the amount for a child under 18 enrolled
+in post-secondary studies (line 21 of Schedule A)
+If someone else also contributed to the support of a child under 18
+who was a full-time student pursuing vocational training at the secondary
+level or post-secondary studies, you and that person may have to split
+the amount claimed regarding the child on line 21 of Schedule A
+If that is the case, multiply the amount on line 21 by the percentage
+that you and the other person agree on The total percentage must
+not be more than 100%
+D1 – Version 9 – 10 décembre 2021
+
+--- PDF page 99 of 108 ---
+
+992021 – GUIDE-V
+463 Senior assistance tax credit
+You may be entitled to the refundable senior assistance tax credit
+if you qualify as an eligible individual and you meet at least one
+of the following conditions:
+• You were 70 or over on December 31, 2021
+• Your spouse on December 31, 2021 (see the definition at line 12), qualifies
+as an eligible individual and was 70 or over on December 31, 2021
+NOTE
+If your spouse died in 2021, he or she had to meet the conditions on the date
+of his or her death rather than on December 31, 2021
+Generally speaking, you are considered an eligible individual if you met
+the following requirements on December 31, 2021:
+• You were resident in Québec
+• You or your spouse on December 31, 2021, was:
+– a Canadian citizen;
+– a permanent resident or a protected person within the meaning
+of the
+Immigration and Refugee Protection Act ; or
+– a temporary resident or the holder of a temporary resident permit,
+within the meaning of the
+Immigration and Refugee Protection Act,
+who had been living in Canada for the last 18 months
+The maximum for the year is:
+• $800 if you had a spouse on December 31 who is also an eligible
+individual and you were both 70 or over on December 31, 2021;
+• $400 if you had a spouse on December 31 but:
+– he or she is not an eligible individual, or
+– only one of you was 70 or over on December 31, 2021;
+• $400 if you did not have a spouse on December 31
+The tax credit is reduced by 5% of the part of your family income that
+is over:
+• $38,340, if you had a spouse on December 31; or
+• $23,575, if you did not have a spouse on December 31
+Your family income is the amount on line 275 of your income tax return,
+plus, if you had a spouse on December 31, 2021, the amount on line 275
+of his or her return
+You are not eligible for the tax credit if your family income is equal to
+or greater than the applicable maximum from the table below
+Situation Maximum
+family income
+Your spouse is an eligible individual and you were
+both 70 or over on December 31, 2021 $54,340
+Your spouse is not an eligible individual or only
+one of you was 70 or over on December 31, 2021 $46,340
+You did not have a spouse on December 31 $31,575
+You do not have to claim the credit in your income tax return We will
+calculate the credit for you, but if you prefer, you can calculate
+it yourself by completing form TP-1029 SA-V,
+Senior Assistance Tax Credit
+Splitting the credit
+If your spouse on December 31, 2021, is also an eligible individual, you
+can split the credit with him or her by completing form TP-1029 SA-V
+Only one of you has to enclose it with your return, but you both
+have to sign it.
+466 Financial compensation for home-support
+services
+If you completed Schedule J and there is an amount in box E of your
+RL-19 slip, complete Work Chart 466 to find out whether you are entitled
+to financial compensation for home-support services
+If you moved or fewer services were included in your rent in 2021 and
+you did not notify us in 2021, take into account only the months
+preceding the date you moved or the date one or more services ceased to
+be included in your rent For example, if you moved into a new dwelling
+in May, take into account only the eligible services included in your rent
+for the months of January through April when completing Work Chart 466
+If there is a date in box F of your RL-19 slip, take into account only
+the months preceding that date
+Special case
+If the cost of services included in your rent changed more than once
+in the year, do the calculation on lines 20 through 27 of Work Chart 466
+for each month the cost of services changed and enter the result
+of your calculations on line 30 of the work chart
+D1 – Version 9 – 10 décembre 2021
