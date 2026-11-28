@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2022 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-22e.pdf | 2026-11-28 | `817a6576817204340e744a867673a2af8ca451b17e8650d196276873c78884e1` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2022 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-22e.pdf | 2026-11-28 | `6459e83dc7e610c67985d8027c94ba1346aaab1b6ad9f30d9b9f5450cf1d4f2a` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2022 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-22e.pdf | 2026-11-28 | `2d4f92c0c54859bf1ae345ec60a8acd772efe34c638dfee466cb0c219983c8da` |
 | [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Newfoundland and Labrador Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2022/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html | 2026-11-28 | `867dabf3205baed90dc1565a75cde0bd264dc08274658edb63a88b4ac08f4089` |

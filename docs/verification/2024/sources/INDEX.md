@@ -16,6 +16,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-folio-history](238-fed-folio-history.txt) | Chapter History S1-F3-C1, Child Care Expense Deduction | https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction/chapter-history-s1-f3-c1-child-care-expenses.html | 2026-11-28 | `410a8e0251cbf4348ec0c681bdce0da949eb13aeae31c6f0b060958403a05264` |
+| [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2024 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf | 2026-11-28 | `bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2024 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-24e.pdf | 2026-11-28 | `6a0e5e2457ec887311da39bdd101af97b6480de31cb8ac7acc1bf0ee842b6a1b` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-24e.pdf | 2026-11-28 | `5396efa2830c04e7a37cc53704297613120144d49d72536284301e85ddd0d276` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2024 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-24e.pdf | 2026-11-28 | `2f7b62e651c69a1f03a657e54afef16a7eae9de4fb27c01f723bec7807c2657f` |
 | [241-nl-guide](241-nl-guide.txt) | Newfoundland and Labrador tax information for 2024 | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/newfoundland-labrador/5001-pc.html | 2026-11-28 | `0e78e1c0d50d7421be78b14a08e76a22030c12f0f18a1f196633df0a2174c33b` |

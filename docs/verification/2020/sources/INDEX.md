@@ -51,6 +51,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-2021-budget-act](238-fed-2021-budget-act.txt) | Budget Implementation Act 2021 No. 1, section 10 | https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html | 2026-11-28 | `779c56cc54377e7c4dcbfecd83b816bfff689d962bcf893fbc177ca5581a9976` |
+| [238-fed-covid-explanatory](238-fed-covid-explanatory.txt) | Finance Canada January 19 2021 explanatory notes, ITA 63(3.1) | https://fin.canada.ca/drleg-apl/2021/ita-lir-0121-n-eng.html | 2026-11-28 | `63823bb95214de1362cfb0a28f5a76266d60539fd04da92414758a62f2bf8a92` |
+| [238-fed-ita-section63](238-fed-ita-section63.txt) | Income Tax Act section 63, including enacted 2020–2021 special rules | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html | 2026-11-28 | `dbc4e06590ead65c5148bf4e0ccfb5c9669e646ec7a57c1e98242ea30fdeebe5` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2020 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-20e.pdf | 2026-11-28 | `eeb62d31ed49032e9c9f658c2a711321c05f0b31a49f58f45aac07012488d377` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf | 2026-11-28 | `5d35ccf269fd76f1b34aef1dcce17d306f39988a9d80b3218550cfe938da9da7` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2020 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-20e.pdf | 2026-11-28 | `6da965aac37e3561252f47fafee38a48f2694a4d979acef5e7a46aed7e120944` |
 | [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Newfoundland and Labrador Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html | 2026-11-28 | `46c788f65b81fac968ecda3426ca76c432cc12268cdacb54b38246c2bb62c72e` |

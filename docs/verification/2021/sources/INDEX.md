@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2021 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf | 2026-11-28 | `b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996` |
+| [238-fed-t778](238-fed-t778.txt) | CRA T778 2021 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-21e.pdf | 2026-11-28 | `b150daa97be794887717d4fb3b74ddbb4619b45d98abcf2f9dd4680e82f7e104` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2021 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-21e.pdf | 2026-11-28 | `78771be83b62bb97e3e5f98a19cfc1f05ac17238084477a5be74ba57ba822780` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2021 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-21e.pdf | 2026-11-28 | `3806a4c2297129742dc20fce9cf89a5dfa377874cf2dcd07cfd031a806cddc8b` |
 | [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Newfoundland and Labrador Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2021/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html | 2026-11-28 | `e14e5a0fe3877597c5c2ec6eb2c7261cf3e127e0db5203c0128d336b514596d3` |
