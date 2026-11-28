@@ -125,6 +125,47 @@ const seniorHousehold = (): Household => ({
   rent: 0,
   monthlySpending: 0,
 });
+for (const code of ["NS", "NL"])
+  for (const seniorFirst of [false, true])
+    test(`${code}: only the age-70 adult receives GIS, ${seniorFirst ? "senior" : "younger adult"} first`, () => {
+      const h = seniorHousehold();
+      const senior = h.people[0];
+      const younger = { ...blank(0), age: 50, birthMonth: 6 };
+      h.people = seniorFirst ? [senior, younger] : [younger, senior];
+      h.adults = 2;
+      const result = household(year, province(code), h);
+      const recipients = result.breakdown.gisAllowance?.adults;
+      assert.ok(recipients);
+      const seniorIndex = seniorFirst ? 0 : 1;
+      assert.ok(recipients[seniorIndex].gis > 0, "only the age-70 owner receives GIS");
+      assert.equal(recipients[1 - seniorIndex].gis, 0);
+      // NS: 300,000 x 0.0061 = 1,830; prior Halifax exemption 1,200; (1,830 - 1,200) / 2 = 315.
+      // NL: 300,000 x 0.0091 = 2,730; 25% x 2,730 = 682.50. Neither depends on adult order.
+      const line = result.breakdown.propertyRelief?.lines.find(l => l.program === (code === "NS" ? N : J));
+      assert.ok(line);
+      assert.equal(line.status, "modelled");
+      assert.equal(line.entitled, code === "NS" ? 315 : 682.5);
+      assert.equal(line.remaining, line.entitled);
+    });
+
+test("Halifax's current assessment cap does not erase the preceding bill year's exemption", () => {
+  const result = household(year, province("NS"), {
+    ...seniorHousehold(),
+    homeValue: 425001,
+    people: [blank(30000)], // no GIS election or receipt
+  });
+  assert.equal(result.breakdown.gisAllowance, undefined);
+  const line = result.breakdown.propertyRelief?.lines.find(l => l.program === H);
+  assert.ok(line);
+  assert.equal(line.status, "modelled");
+  assert.equal(line.entitled, 0, "425,001 exceeds today's 425,000 cap without GIS");
+  assert.equal(line.eligible.householdIncome, 30000);
+  // Prior bill proxy: 425,001 x 0.0061 = 2,592.5061, in the 2,500–3,500 tax band.
+  // 2025/26 income 30,000 selects 100% x 1,300; the 170 remaining-tax floor does not bind.
+  // The assessment cap starts in 2026/27, so it cannot change that preceding 1,300 exemption.
+  assert.equal(line.eligible.precedingAward, 1300);
+});
+
 test("actual federal GIS, its income definition, and ordinary Allowance feed Atlantic household credits once", () => {
   const h = seniorHousehold();
   const ns = household(year, province("NS"), h);

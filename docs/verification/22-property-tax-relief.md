@@ -936,3 +936,17 @@ The invariant sweep now identifies relief lines by program id. Halifax's five in
 crossing $54,000 reduces a full first-tax-band award from $480 to $240. Every new tooltip and the qualified amounts,
 city limits, net fields and saved-state reloads are asserted at 375 px, 430 px and desktop in both themes, including
 no sideways scrolling. No baseline inputs, tolerances or unrelated expectations were weakened.
+
+**PR #234 Astra review follow-up.** Five additional household tests close the two mutation survivors. For each of
+NS and NL, zero-input-income adults aged 50 and 70 are evaluated in both orders, with only the age-70 adult opting
+into OAS/GIS and receiving positive GIS. On a $300,000 home, NS's prior bill is `300,000 × 0.0061 = 1,830`, the
+2025/26 Halifax exemption is $1,200, and `(1,830 − 1,200) × 50% = 315`. St. John's relief is independently
+`300,000 × 0.0091 × 25% = 682.50`. Temporarily restricting `receivesGis` to array index zero fails both younger-first
+tests ($0 instead of $315/$682.50); both reverse-order controls pass.
+
+The fifth test uses $425,001 assessment, $30,000 gross income and no GIS. The current exemption is $0 because the
+assessment exceeds today's $425,000 cap. The prior bill proxy is `425,001 × 0.0061 = 2,592.5061`, in the prior
+$2,500–$3,500 tax band, so the 2025/26 exemption is `1,300 × 100% = 1,300`; its $170 remaining-tax floor does not
+bind. Applying today's assessment/GIS gate to `precedingAward` fails this metadata assertion ($0 instead of $1,300).
+Each mutant was run separately and then removed; all five tests pass with the original engine restored. Production
+code, all 81 feature golden cases and all existing golden files remain unchanged by this follow-up.
