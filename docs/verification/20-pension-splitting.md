@@ -670,6 +670,12 @@ The structural test guards the ledger return and refund aggregation from bypassi
 The provincial program inventory and ledger-enclosure comparisons still apply. The second
 review's injected conditional $500 benefit fails the structural test.
 
+The [third review](https://github.com/yuorme/tax-visualizer/pull/263#issuecomment-7239044385)
+found a second injection path through the flattened credit list. Refunds now sum the registered
+terms in their original order, and the list exposed by the ledger is read-only. The structural
+test also rejects the reviewer's `credits.push` mutation for Quebec pension households with at
+least three children and second-spouse federal net income from $40,000 to under $41,000.
+
 The property test exhausts 256,864 legal cent pairs across 48 seeded small households in 2025–26
 and 276,488 pairs across all seven reproductions, for 533,352 evaluations in total. Each chosen
 total must be within $1 of the brute-force minimum and at least as good as zero. The tests also

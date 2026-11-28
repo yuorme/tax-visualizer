@@ -144,8 +144,10 @@ const provinceWith = (code: string, rules: ReliefRule[]): Province => {
 };
 const bcWith = (rules: ReliefRule[]) => provinceWith("BC", rules);
 const bcPlain = bcWith([]);
-const fixtureCredits = (r: { credits: [string, number][] }) => r.credits.filter(([n]) => n.startsWith("Fixture"));
-const otherCredits = (r: { credits: [string, number][] }) => r.credits.filter(([n]) => !n.startsWith("Fixture"));
+const fixtureCredits = (r: { credits: readonly (readonly [string, number])[] }) =>
+  r.credits.filter(([n]) => n.startsWith("Fixture"));
+const otherCredits = (r: { credits: readonly (readonly [string, number])[] }) =>
+  r.credits.filter(([n]) => !n.startsWith("Fixture"));
 const lineOf = (result: ReturnType<typeof propertyReliefOf>, program: string) => {
   const line = result.lines.find(l => l.program === program);
   assert.ok(line, program);

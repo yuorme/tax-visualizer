@@ -31,8 +31,9 @@ const input = (people: Partial<Person>[], fields: Partial<Household> = {}): Hous
   people: people.map(x => ({ ...blank(0), age: 68, birthMonth: 1, ...x })),
 });
 
-test("the ledger's net tax is assembled from the terms registered in its Quebec bounds", () => {
-  const source = readFileSync(new URL("../src/engine/household.ts", import.meta.url), "utf8");
+const ledgerSource = readFileSync(new URL("../src/engine/household.ts", import.meta.url), "utf8");
+
+function assertRegisteredLedger(source: string) {
   // The types require both evaluators to supply all named terms. Guard the return from adding a term
   // separately, which would bypass those types and could make the optimizer prune a saving.
   assert.deepEqual(
@@ -54,8 +55,25 @@ test("the ledger's net tax is assembled from the terms registered in its Quebec 
       "provincialCashSupplements: provincialSupplements?.total ?? 0,",
     ],
   );
-  assert.match(source, /const credits = Object\.values\(creditTerms\)\.flat\(\);/);
-  assert.match(source, /const refund = credits\.reduce\(\(a, \[, v\]\) => a \+ v, 0\);/);
+  assert.match(
+    source,
+    /const \{ credits, refund \} = registeredRefunds\(creditTerms\);\r?\n {2}const taxTerms:/,
+    "registered refunds must flow directly into the household tax terms",
+  );
+}
+
+test("the ledger's net tax is assembled from the terms registered in its Quebec bounds", () => {
+  assertRegisteredLedger(ledgerSource);
+});
+
+test("the structural guard rejects the reviewer's unregistered Quebec credit", () => {
+  const posted = "  const { credits, refund } = registeredRefunds(creditTerms);";
+  const mutation = `
+  if (qc && kids >= 3 && ppl.some(x => x.retirementIncome?.length) && nets[1] >= 40000 && nets[1] < 41000)
+    credits.push(["Unregistered Quebec pension benefit", 500]);`;
+  const mutated = ledgerSource.replace(posted, posted + mutation);
+  assert.notEqual(mutated, ledgerSource);
+  assert.throws(() => assertRegisteredLedger(mutated), /registered refunds must flow directly/);
 });
 
 for (const year of listYears()) {

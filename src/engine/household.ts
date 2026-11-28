@@ -15,6 +15,7 @@ import {
   householdBenefits,
   householdNetTax,
   type RefundableCreditTerms,
+  registeredRefunds,
 } from "./household-tax-terms.ts";
 import { netIncomeParts, netIncomeTotal, workerDeductionOf } from "./payroll.ts";
 import {
@@ -862,8 +863,7 @@ function calculateHousehold(
       : undefined;
   for (const line of propertyRelief?.lines ?? [])
     if (line.remaining !== null && line.remaining > 0) creditTerms.property.push([line.name, line.remaining]);
-  const credits = Object.values(creditTerms).flat();
-  const refund = credits.reduce((a, [, v]) => a + v, 0);
+  const { credits, refund } = registeredRefunds(creditTerms);
   const taxTerms: HouseholdTaxTerms<number> = {
     taxesAndPayroll: totals.total,
     federalChildBenefit: ccb,

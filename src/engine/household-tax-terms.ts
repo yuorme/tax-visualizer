@@ -1,3 +1,5 @@
+import type { Credit } from "./types.ts";
+
 /** Every source of a household tax total must also have a Quebec pension-election bound. */
 export interface HouseholdTaxTerms<Amount> {
   taxesAndPayroll: Amount;
@@ -13,6 +15,22 @@ export interface RefundableCreditTerms<Amount> {
   childcare: Amount;
   seniors: Amount;
   property: Amount;
+}
+
+export function registeredRefunds(terms: RefundableCreditTerms<readonly Readonly<Credit>[]>): {
+  credits: readonly Readonly<Credit>[];
+  refund: number;
+} {
+  const credits: Readonly<Credit>[] = [];
+  let refund = 0;
+  // Keep the original credit order for the ledger and its floating-point sum.
+  for (const group of Object.values(terms)) {
+    for (const credit of group) {
+      refund += credit[1];
+      credits.push(credit);
+    }
+  }
+  return { credits, refund };
 }
 
 export function householdBenefits<Amount>(
