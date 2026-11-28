@@ -1,0 +1,60 @@
+Title: City of Calgary April 2025 Inflation Review, gasoline tax components January 2023–April 2025
+URL: https://www.calgary.ca/content/dam/www/cfod/finance/documents/corporate-economics/inflation-review/inflation-review-2025-04.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: dc63d0b26472334744bce33b8a7c986383bfef2ff3ab5b0af229b66d77e05a8d
+Publication date modified: 2025-05-20
+PDF pages: 2 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 3 ---
+
+Calgary Census Metropolitan Area (CMA) Inflation ReviewPage 2 of 3
+Inflation Review April 2025
+Calgary Census Metropolitan Area (CMA)
+Table 1: Impact of Carbon Tax Removal on Gasoline Prices
+Price of Gasoline in Calgary CMA
+(April 2025, cents per litre) YoY Inflation Rate for Gasoline in Alberta
+(%)
+With Carbon Tax Removed 130.20 -18.2%
+If Carbon Tax Had Not Been Removed* 152.16 -3.9%**
+Note:
+* Assumes the schduleded increase to 21 cents per litre.
+** Estimated as the average YoY inflation rate of regular and premium gasoline in Calgary and Edmonton, which closely tracks
+Alberta’s gasoline inflation rate in the CPI, with an added 21 cents per litre plus GST to approximate the effect of the carbon tax.
+Chart 1: Nominal Gasoline Prices and Tax Components in Calgary CMA, (cents per litre) January 2023 - April 2025
+Source: Statistics Canada Table 18-10-0001-01, Corporate Economics
+0
+20
+40
+60
+80
+100
+120
+140
+160
+180
+Jan-23 Apr-23 Jul-23 Oct-23 Jan-24 Apr-24 Jul-24 Oct-24 Jan-25 Apr-25
+Source: Statistics Canada Table 18-10-0001-01
+Nominal Gasoline Prices and Tax Components (cents per litre) in Calgary CMA, Jan 2023–Apr 2025
+Excise Tax Carbon Tax Alberta's Fuel Tax Regular unleaded gasoline at self-service filling stations
+Increase in Carbon Tax
+(11 cents to 14 cents)
+Increase in Carbon Tax
+(14 cents to 18 cents)
+Removal of the Carbon Tax
+Originally Scheduled
+Increase in Carbon Tax
+(18 cents to 21 cents)
+Reinstatement of
+Alberta’s Fuel Tax
+(9 cents)
+Increase in
+Alberta’s Fuel Tax
+(9 cents to 13 cents)
+April 2023
+April 2025January 2024 April 2024
+Source: Statistics Canada, Corporate Economics
+__________________________
+1 https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html
+2 https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/fcrates/fuel-charge-rates.html
