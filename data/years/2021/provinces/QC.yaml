@@ -37,6 +37,12 @@ credits:
       parent: [0.3, 2400, 10982]
       coupleKids: [0.25, 3600, 17006]
 sources:
+  - label: "Gasoline fuel tax: Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf
+  - label: "Gasoline fuel tax: Finances Québec: regular gasoline tax 19.2 cents since April 1, 2013"
+    url: https://www.budget.finances.gouv.qc.ca/budget/outils/depenses-fiscales/fiches/fiche-330101.asp
+  - label: "Gasoline fuel tax: ARTM Budget 2021: gasoline tax, printed page 19"
+    url: https://www.artm.quebec/wp-content/uploads/2021/02/2082_ARTM_BUDGET_2021_web_150dpi_Final.pdf
   - {label: "CRA, GST/HST historical rates and provincial sales-tax rates", url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html}
   - {label: "Québec, 2021 parameters", url: https://www.finances.gouv.qc.ca/documents/Autres/fr/AUTFR_RegimeImpot2021.pdf}
   - {label: "Québec, 2021 return", url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D-V%282021-12%29.pdf}
@@ -54,3 +60,7 @@ sources:
 driving:
   distance: 14800
   estimated: true
+
+fuelTax:
+  gasoline: 0.192
+  regional: {name: ARTM, gasoline: 0.03}

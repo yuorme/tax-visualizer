@@ -34,6 +34,18 @@ credits:
     program: bc-renters-tax-credit
     params: {max: 400, rate: 0.02, threshold: 63000}
 sources:
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: gasoline and transportation taxes"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_01
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: point-in-time amendment history"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_pit
+  - label: "Gasoline fuel tax: Transportation Act Regulation: section 2 BCTFA fuel tax"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/13_546_2004
+  - label: "Gasoline fuel tax: TransLink Motor Fuel Tax Bylaw 132-2019"
+    url: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/bylaws/bylaw_132_2019.pdf
+  - label: "Gasoline fuel tax: TransLink bylaws: Motor Fuel Tax current enactments"
+    url: https://www.translink.ca/about-us/about-translink/bylaws
+  - label: "Gasoline fuel tax: TransLink 2022 Investment Plan: Motor Fuel Tax, printed page 48"
+    url: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2022/may/annex-a--investment-plan-20222031-investment-plan.pdf
   - {label: "CRA, BC428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-24e.pdf}
   - {label: "CRA, BC428 worksheet for 2024 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-d/5010-d-24e.pdf}
   - {label: "CRA, T4114: provincial child benefits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-24e.pdf}
@@ -106,3 +118,8 @@ carbon:
             firstChild: 63
             threshold: [41071, 57288]
             rate: 0.005
+
+fuelTax:
+  gasoline: 0.085
+  area: Vancouver area
+  regional: {name: TransLink, gasoline: 0.185}

@@ -27,6 +27,22 @@ childBenefit:
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
 sources:
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Act: rate formula and amendment annotations"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/285
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Regulations: highway definition and prescribed gasoline price"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/4800
+  - label: "Gasoline fuel tax: Legislation Act 2020: section 122 amending petroleum-tax administration"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/5092
+  - label: "Gasoline fuel tax: Nunavut legislation: Petroleum Products Tax Act subsequent amendments and repeal status"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-act-consolidation
+  - label: "Gasoline fuel tax: Nunavut legislation: current Petroleum Products Tax Regulations consolidation listing"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-regulations-consolidation
+  - label: "Gasoline fuel tax: Cities, Towns and Villages Act: municipal bylaw powers, budgets and service charges"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/593
+  - label: "Gasoline fuel tax: NWT Fiscal Review 2021-2022: Nunavut gasoline rate at January 8, 2021 (page 20)"
+    url: https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_2021-fiscal_review.pdf
+  - label: "Gasoline fuel tax: Iqaluit 2021 approved budget: municipal revenue schedules"
+    url: https://iqaluit.ca/sites/default/files/city_of_iqaluit_2021_approved_budget_eng.pdf
   - {label: "CRA, NU428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-21e.pdf}
   - {label: "CRA, NU428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-d/5014-d-21e.pdf}
   - {label: "CRA, T4114-21: July 2021–June 2022 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2021/arc-cra/Rv1-36-2021-eng.pdf?download=1}
@@ -73,3 +89,5 @@ carbon:
     - from: 2021-04-01
       rate: 0.0442
       note: Net household rate after the statutory 50% point-of-sale rebate
+
+fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2021-2022, p. 20; no Iqaluit regional gasoline tax

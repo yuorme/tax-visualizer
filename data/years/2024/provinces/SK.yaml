@@ -21,6 +21,10 @@ credits:
     params: {adult: 398, spouse: 398, child: 157, maxChildren: 2, rate: 0.02750043356539405, threshold: 37584}
     estimated: true
 sources:
+  - label: "Gasoline fuel tax: Fuel Tax and Road Use Charge Act: gasoline rate and amendment annotations"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/700/F23-21.pdf
+  - label: "Gasoline fuel tax: Saskatoon Paying for City Services: fuel-tax authority, sections 1 and 4 (2015)"
+    url: https://www.saskatoon.ca/sites/default/files/documents/city-council/agendas-decisions/revised_agenda_package_-_preliminary_business_plan_and_budget_nov30_2015.pdf
   - {label: "CRA, SK428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-24e.pdf}
   - {label: "CRA, SK428 worksheet for 2024 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-d/5008-d-24e.pdf}
   - {label: "CRA, RC4210: provincial credits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-24e.pdf}
@@ -92,3 +96,5 @@ carbon:
             firstChild: 94
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.15}   # $ per litre; no Saskatoon regional/municipal gasoline tax

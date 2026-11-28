@@ -40,6 +40,12 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - label: "Gasoline fuel tax: Nova Scotia Revenue Act Regulations: gasoline rate and amendment history"
+    url: https://novascotia.ca/just/regulations/regs/revregs.htm
+  - label: "Gasoline fuel tax: Halifax Tax Reform Committee: municipal fuel-tax authority, May 2008, page 10"
+    url: https://legacycontent.halifax.ca/taxreform/documents/ConceptsinTaxReformProposal-May2008.pdf
+  - label: "Gasoline fuel tax: NSUARB gasoline price schedule, January 3, 2020, Zone 1 provincial tax"
+    url: https://nsuarb.novascotia.ca/sites/default/files/gasprice%20effective%20Jan%203%202020.pdf
   - {label: "CRA, NS428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-20e.pdf}
   - {label: "CRA, NS428 worksheet for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-d/5003-d-20e.pdf}
   - {label: "CRA, T4114-20: July 2020–June 2021 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2020/arc-cra/Rv1-36-2020-eng.pdf?download=1}
@@ -54,3 +60,5 @@ sources:
 driving:
   distance: 17400
   estimated: true
+
+fuelTax: {gasoline: 0.155}

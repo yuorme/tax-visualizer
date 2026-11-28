@@ -1,4 +1,5 @@
 import type { Federal, Province } from "../data/schema.ts";
+import { pensionInputMemo } from "./pension-input-memo.ts";
 import { oasRecoveryTax, publicPensionReceipts } from "./public-pensions.ts";
 import { selfEmploymentContributions, validateSelfEmployment } from "./self-employment.ts";
 import { validateSeniorInputs } from "./senior-credits.ts";
@@ -41,10 +42,19 @@ export interface Payroll {
 }
 
 /** Null identifies the untouched legacy path. UI callers can inspect year data before enabling these inputs. */
-export function employeeRetirementPayrollOf(fed: Federal, p: Province | null, x: Person) {
-  return x.age !== undefined || x.birthMonth !== undefined || x.employeePayroll !== undefined
-    ? retirementContributions(fed, x, p?.system === "quebec", Math.max(0, x.ord))
-    : null;
+export function employeeRetirementPayrollOf(
+  fed: Federal,
+  p: Province | null,
+  x: Person,
+): ReturnType<typeof retirementContributions> | null {
+  const memo = pensionInputMemo(fed, x, p);
+  if (memo?.retirement !== undefined) return memo.retirement;
+  const result =
+    x.age !== undefined || x.birthMonth !== undefined || x.employeePayroll !== undefined
+      ? retirementContributions(fed, x, p?.system === "quebec", Math.max(0, x.ord))
+      : null;
+  if (memo) memo.retirement = result;
+  return result;
 }
 
 const monthsInYear = 12;
@@ -175,7 +185,19 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
 
 /** Employee payroll plus self-employment pension/QPIP, with the business credit and deduction split.
  *  Other income pays none of these contributions; territorial payroll tax is employment remuneration only. */
-export function payrollDetailsOf(fed: Federal, p: Province | null, x: Person) {
+export function payrollDetailsOf(
+  fed: Federal,
+  p: Province | null,
+  x: Person,
+): ReturnType<typeof calculatePayrollDetails> {
+  const memo = pensionInputMemo(fed, x, p);
+  if (memo?.payroll) return memo.payroll;
+  const result = calculatePayrollDetails(fed, p, x);
+  if (memo) memo.payroll = result;
+  return result;
+}
+
+function calculatePayrollDetails(fed: Federal, p: Province | null, x: Person) {
   validateSelfEmployment(fed, x);
   const qc = p?.system === "quebec";
   const e = Math.max(0, x.ord),
