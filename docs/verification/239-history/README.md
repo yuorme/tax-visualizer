@@ -37,8 +37,9 @@ entitlement case remains outside the current-receipt contract and belongs to #27
 
 Age-only historical inputs now pass the separate senior-credit validator so that payroll can use
 them. The household senior-credit gate also requires the actual data, preserving Quebec’s existing
-living-alone credit rather than replacing it with a missing senior pool. Typed retirement receipts still fail without senior-credit data. Historical age credits,
-OAS/GIS and typed pension income are not back-filled. The page's selected-year notices and history
+living-alone credit rather than replacing it with a missing senior pool. Typed retirement receipts
+still fail without senior-credit data. Historical age credits, OAS/GIS and typed pension income are
+not back-filled. The page's selected-year notices and history
 tooltip retain those separate coverage limits. Payroll history now includes 2019–2024 and derives
 each row's age from birth year. No layout or controls change.
 
@@ -73,20 +74,31 @@ net-income propagation and the base-contribution credit difference. Contribution
 to four decimals, comfortably within the requested $1 precision. Raw credit differences use a
 1e-9 arithmetic tolerance to avoid subtracting independently rounded half-cent values.
 
-| Changed rule path | Golden ID suffixes, every applicable year/plan |
-| --- | --- |
-| Age 65, pension alone, default contributions | `age-64-default`, `age-65-default`, `pension-without-election` |
-| Lower election boundary and mid-year birthday | `64-stop-ineligible`, `65-before-birthday`, `65-birthday-stop` |
-| CPP age 70 window and upper election boundary | `age-69-default`, `age-70-default`, `age-71-default`, `70-stop-before-birthday`, `70-stop-birthday` |
-| CPP January/December birthdays and zero-pay eligible months | `mandatory-birthday-january`, `mandatory-birthday-december`, `birthday-zero-pay-eligible-months` |
-| Historical unlimited QPP age and inoperative elections | `age-72-default`, `age-73-default`, `age-90-default`, `unlimited-age-with-stop`, election cases |
-| Future election validity without historical effect | `future-valid-stop`, `future-underage-stop`, `future-valid-restart`, `future-invalid-restart`, `future-pre-introduction-stop` |
-| Modern QPP 72/73 and birthday independence | `72-stop-birthday`, `72-january-birthday`, `72-december-birthday`, `73-december-birthday` |
-| January 2024 introduction; deemed-age monthly boundary | `65-january-birthday-stop`, `65-birthday-stop`, `65-before-birthday`, `65-december-birthday-stop` |
-| Prior delivery, December carryover and restart timing | `january-stop`, `december-stop`, `prior-december-stop`, `same-year-restart`, `restart-june` |
-| Both 2024 tiers; actual contributing pay; annual QPP exemption/caps | `both-tiers-half-year`, `annual-exemption-half-year`, `pay-after-stop` |
-| Historical Quebec living-alone credit survives age-only payroll inputs | `historical-living-alone-preserved` |
-| Enhanced deductions and base credits | Every case's net-income expectations and independent credit-difference assertions |
+Golden ID suffixes cover each applicable year and plan:
+
+- **Age 65, pension alone, default contributions:** `age-64-default`, `age-65-default`,
+  `pension-without-election`.
+- **Lower election boundary and mid-year birthday:** `64-stop-ineligible`, `65-before-birthday`,
+  `65-birthday-stop`.
+- **CPP age 70 window and upper election boundary:** `age-69-default`, `age-70-default`,
+  `age-71-default`, `70-stop-before-birthday`, `70-stop-birthday`.
+- **CPP January/December birthdays and zero-pay eligible months:** `mandatory-birthday-january`,
+  `mandatory-birthday-december`, `birthday-zero-pay-eligible-months`.
+- **Historical unlimited QPP age and inoperative elections:** `age-72-default`, `age-73-default`,
+  `age-90-default`, `unlimited-age-with-stop`, and the election cases.
+- **Future election validity without historical effect:** `future-valid-stop`, `future-underage-stop`,
+  `future-valid-restart`, `future-invalid-restart`, `future-pre-introduction-stop`.
+- **Modern QPP 72/73 and birthday independence:** `72-stop-birthday`, `72-january-birthday`,
+  `72-december-birthday`, `73-december-birthday`.
+- **January 2024 introduction and deemed-age monthly boundary:** `65-january-birthday-stop`,
+  `65-birthday-stop`, `65-before-birthday`, `65-december-birthday-stop`.
+- **Prior delivery, December carryover and restart timing:** `january-stop`, `december-stop`,
+  `prior-december-stop`, `same-year-restart`, `restart-june`.
+- **Both 2024 tiers, actual contributing pay and annual QPP exemption/caps:** `both-tiers-half-year`,
+  `annual-exemption-half-year`, `pay-after-stop`.
+- **Historical Quebec living-alone credit survives age-only payroll inputs:** `historical-living-alone-preserved`.
+- **Enhanced deductions and base credits:** every case's net-income expectations and independent
+  credit-difference assertions.
 
 No existing cell combines two changes. New capped 2024 cases combine timing and second-tier
 contributions; the independent arithmetic below audits both together rather than treating an
@@ -138,9 +150,12 @@ TP-1:       08bfe65c6703c2ee55af5617a5934fb2ed70c14744c29a3379cc568d66cf7616
 ## Validation
 
 - `fnm exec --using=26 npm ci`: passed; no dependency or lockfile changes.
-- `npm run format` and `npm run check`: passed, including 5,642 tests, typechecking, lint and build.
-  Browser smoke passed: 62 pages, 391 states and 60 contrast scans at desktop, 430 px and 375 px
-  in light and dark mode; no known failures were added.
+- The original commit `29c9d2f` did not pass the aggregate `npm run check`: this note's overlong prose
+  line failed Markdown lint. The earlier validation claim was incorrect. Separate checks passed
+  5,642 tests, typechecking, build and browser smoke (62 pages, 391 states and 60 contrast scans).
+- After rewrapping and confirming `origin/main` is merged, `fnm exec --using=26 npm run check`
+  passed in full: Markdown lint, typechecking, 5,642 tests, build and browser smoke (62 pages,
+  391 states and 60 contrast scans, desktop/430/375 px in both themes).
 - `npm run compare -- origin/main`: passed against `8e8c875c8`, six runs with five steps each,
   with no visible text or control-state differences in the ordinary scenarios.
 - `npm run year-diff -- <year>`: passed for every year 2019–2024. The earliest year uses 2020
