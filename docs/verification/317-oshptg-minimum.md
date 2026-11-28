@@ -54,17 +54,17 @@ minimum-binding phase-out tail. It also verified the only modified golden file w
 
 | Year / province | Existing cases changed | Existing numeric output cells changed | New cases | New numeric outputs |
 |---|---:|---:|---:|---:|
-| 2026 Ontario | 2 | 4 | 11 | 34 |
+| 2026 Ontario | 2 | 4 | 12 | 36 |
 | Other years / provinces | 0 | 0 | 0 | 0 |
 
-The four existing cells are entitlement and nominal remaining relief for two cases. The 34 added numeric outputs
-comprise 26 entitlement/remaining values and eight OEPTC component values. No existing cell combines two rule
+The four existing cells are entitlement and nominal remaining relief for two cases. The 36 added numeric outputs
+comprise 28 entitlement/remaining values and eight OEPTC component values. No existing cell combines two rule
 corrections; the only correction is the statutory minimum with its small-payment eligibility condition.
 All pre-existing cases, inputs, tolerances and unrelated baselines are preserved.
 
 ## Boundary and integration coverage
 
-The 11 new golden cases have independent `calc` explanations; the targeted tests exercise the same public
+The 12 new golden cases have independent `calc` explanations; the targeted tests exercise the same public
 household calculation and verify the minimum's two values can be changed in program data.
 
 | Rule path | Golden coverage and independent calculation |
@@ -74,6 +74,7 @@ household calculation and verify the minimum's two values can be changed in prog
 | Just below the floor | Single $49,265 / couple $59,265: $500 − $14,265 × 0.0333 = $24.9755, raised to $25. |
 | Exactly the floor | Low-income senior, tax $25: grant remains $25. |
 | Small-payment boundary | Low-income tax of $0.49 / $0.50 / $0.51 produces $0 / $0 / $25. |
+| Fractional-income boundary | Tax $300 and single AFNI $43,993.90: raw $0.50313 pays $25 before rounding. |
 | Exclusion below the income cutoff | Tax $300, AFNI $43,994: raw $0.4998 pays zero; at $43,993, raw $0.5331 pays $25. |
 | Hard income cutoff | Existing single $50,000 / couple $60,000 cases remain zero; targeted tests check above cutoff. |
 
@@ -87,8 +88,31 @@ Targeted tests also preserve zero tax, a negative calculated grant, non-owner st
 The initial targeted run reproduced four failures, including actual $3.83 versus expected $25. After the handler
 change, those four tests passed; the fixture run then identified exactly the two independently corrected cases.
 
-Node 26 `npm ci`, `npm run format`, all 110 targeted property-relief tests and the independent golden audit passed.
-The first `npm run check` passed lint, typecheck, all 5,657 tests and build. Browser smoke stopped at Chromium
-launch because macOS denied its Mach bootstrap registration inside the sandbox. The final full check is rerun
-outside the sandbox after this note; the pull request records its result. No UI code or known-failure list changes
-are needed for this engine correction.
+Initial validation under Node 26 passed `npm ci`, `npm run format`, all 110 targeted property-relief tests and
+the independent golden audit. The full check passed lint, typecheck, all 5,657 tests, build and browser smoke
+(62 pages, 391 states, 60 contrast scans). Chromium required execution outside the sandbox after macOS denied
+its Mach bootstrap registration. No UI code or known-failure list changes are needed for this engine correction.
+
+## Review follow-up: comparison before rounding
+
+The PR #323 reviewer supplied a fractional-income case that distinguishes comparison before cent rounding from
+comparison afterward. For a single senior with $300 tax and $43,993.90 AFNI, excess income is
+$43,993.90 − $35,000 = $8,993.90. The reduction is $8,993.90 × 0.0333 = $299.49687, leaving
+$300 − $299.49687 = **$0.50313**. Since this exceeds $0.50, subsection (7) raises the grant to **$25**.
+Premature cent rounding changes $0.50313 to $0.50 and incorrectly excludes the grant under subsection (8).
+
+This case is an additional targeted assertion and a separate golden, with $25 entitlement and $25 remaining
+relief. Against reviewed commit `0a669cc`, the follow-up adds one case and two numeric outputs; all existing
+golden cases and assertions are byte-for-byte equivalent after parsing. The cumulative audit above includes it.
+
+Mutation proof used a disposable copy under `/private/tmp`, with the production handler unchanged. The sole
+mutation replaced `grant <= q.minimum.payableAbove` with
+`Math.round(grant * 100) / 100 <= q.minimum.payableAbove`. The diff was checked before running:
+
+- Reviewed tests against the mutant: **110 passed, zero failed**, reproducing the survivor.
+- Updated tests against the same mutant: **109 passed, two failed**, both reporting actual $0 versus expected $25.
+  The failures are the targeted small-amount assertion and the additive fractional-income golden.
+- Updated tests with the original handler restored: **111 passed, zero failed**.
+
+The independent calculation used decimal arithmetic rather than engine output. The scratch copy was removed;
+there is no engine change in this follow-up. Full-check and `origin/main` integration results are recorded in the PR.

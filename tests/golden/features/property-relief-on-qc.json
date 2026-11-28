@@ -1774,6 +1774,23 @@
       }
     },
     {
+      "id": "on-317-fractional-income-before-rounding",
+      "province": "ON",
+      "calc": "300-(43,993.90-35,000)x0.0333=300-299.49687=0.50313>0.50, so grant=25; rounding to cents before the comparison would incorrectly pay zero",
+      "hh": {
+        "bill": 300,
+        "people": [
+          {
+            "oth": 43993.9,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": [25, 25]
+      }
+    },
+    {
       "id": "on-317-exact-minimum-overlap",
       "province": "ON",
       "calc": "Calculated grant=25, unchanged. OEPTC E=P=25, raw=50; overlap=max(0,50+25-25-25)=25, leaving credit=25",

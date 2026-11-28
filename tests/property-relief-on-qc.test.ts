@@ -251,6 +251,7 @@ test("OSHPTG's small-amount exclusion uses the calculated grant before rounding 
   assert.equal(grant(0.51), 25);
   assert.equal(grant(300, 43994), 0, "300 - 0.0333 x 8,994 = 0.4998");
   assert.equal(grant(300, 43993), 25, "300 - 0.0333 x 8,993 = 0.5331");
+  assert.equal(grant(300, 43993.9), 25, "300 - 0.0333 x 8,993.90 = 0.50313; do not round to 0.50 first");
   assert.equal(grant(300, 45000), 0, "a negative calculated award remains zero");
   assert.equal(grant(0), 0, "zero tax remains zero");
   assert.equal(grant(3000, 49900, 64), 0, "an ineligible age remains zero");
