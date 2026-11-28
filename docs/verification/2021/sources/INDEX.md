@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nu-guide](241-nu-guide.txt) | CRA Nunavut Information Guide 2021 (5014-PC) | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-21e.pdf | 2026-11-28 | `f918797cc20fd546a926337a624e2e51d702debec5b1b5df45c7a560219fd87b` |
+| [241-nu-s2](241-nu-s2.txt) | Territorial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-21e.pdf | 2026-11-28 | `15b2492ac1a6aef7502901e5f70398e2077985fd27fae2d0e18de979e6706bde` |
 | [239-fed-s8](239-fed-s8.txt) | 2021 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf | 2026-11-28 | `ff6fc5528d90cb929d47ba4ee45cb24b84589e961961bc988b55e66f42aec465` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2021 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-21e.pdf | 2026-11-28 | `e326839bea3c69a5278479ed391d2c074a4361c4f89f76dbdf1d1b4617ce8730` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2021 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-21e.pdf | 2026-11-28 | `ea789c1b62a7c15819553f3a2400441660f8d97bcec32f11a5658737420fd303` |

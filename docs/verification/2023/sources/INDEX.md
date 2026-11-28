@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nu-guide](241-nu-guide.txt) | CRA Nunavut Information Guide 2023 (5014-PC) | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-23e.pdf | 2026-11-28 | `f7629f3b19e830634f817a3423351f249111205e95668a94c5c98a8e7b0ab01f` |
+| [241-nu-s2](241-nu-s2.txt) | Territorial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-23e.pdf | 2026-11-28 | `fae93c599c4a34b275d1aebee607de32d72e43824721deb7bd2a86ee7f8fb5c7` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (23) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-23e.pdf | 2026-11-28 | `140604e8bc3324b638d220fb9cb72cecca21e711fb1affd3207d969ec0c9d4b4` |
 | [239-fed-s8](239-fed-s8.txt) | 2023 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-23e.pdf | 2026-11-28 | `0f7f07613ae78468643567d4bc8369de9fff6e3dbb0cd8a3e68762be459153d2` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2023 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-23e.pdf | 2026-11-28 | `d0c5eb3602b07aba94c9bd4b9ae48e2b9b966e297ed868a11b773cbf2383b6ab` |

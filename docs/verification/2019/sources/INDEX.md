@@ -12,6 +12,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [241-nu-guide](241-nu-guide.txt) | CRA Nunavut Information Guide 2019 (5014-PC) | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-19e.pdf | 2026-11-28 | `9e5c6dca9c4b0f5e93925f4c987b67461377f9663e53ef2c805cf3f7215dc421` |
+| [241-nu-s11](241-nu-s11.txt) | Territorial Tuition, Education, and Textbook Amounts | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s11/5014-s11-19e.pdf | 2026-11-28 | `5ac1ebee70cc37f422c20193dcf29972287d12940b5f1a78d0850c2e0df4598d` |
+| [241-nu-s2](241-nu-s2.txt) | Territorial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-19e.pdf | 2026-11-28 | `8e26b4e9f8afceebd87410a9815f67c7f8f8f6a0e95a5ad863d78270b8ca45af` |
 | [239-fed-cpp-2012-rules](239-fed-cpp-2012-rules.txt) | CRA webinar: CPP working beneficiary rules effective January 2012 | https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/transcript-changes-canada-pension-plan-effective-january-1-2012.html | 2026-11-28 | `e81a0b877b3cd4da1abafced1cda92bcb913e48917cce78f0fe545dbb1077a6c` |
 | [239-fed-cpp-annual-2020](239-fed-cpp-annual-2020.txt) | ESDC CPP annual report 2019 to 2020 | https://www.canada.ca/en/employment-social-development/programs/pensions/reports/annual-2020.html | 2026-11-28 | `56805098197436d4d5fc91dde61086efacfd0dd368af742ff3e95001888d2d2a` |
 | [239-fed-s8](239-fed-s8.txt) | 2019 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-19e.pdf | 2026-11-28 | `ac40d43cf721f261d77b1d1cb9a9e92833668f1837f64cd02b317adedbd9b2c3` |
