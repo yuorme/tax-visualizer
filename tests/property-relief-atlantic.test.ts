@@ -125,6 +125,78 @@ const seniorHousehold = (): Household => ({
   rent: 0,
   monthlySpending: 0,
 });
+
+for (const [paidTax, expected] of [
+  [0, 0],
+  [14.99, 15],
+  [15, 15],
+  [15.01, 15],
+  [20, 15],
+  [29.98, 15],
+  [30, 15],
+  [30.02, 15.01],
+  [1600, 800],
+] as const)
+  test(`NS statutory minimum: a qualifying owner with $${paidTax} paid tax receives $${expected}`, () => {
+    const result = household(year, province("NS"), {
+      ...seniorHousehold(),
+      spouse: false,
+      propertyTaxBills: { NS: paidTax },
+    });
+    assert.ok((result.breakdown.gisAllowance?.adults[0].gis ?? 0) > 0);
+    const line = result.breakdown.propertyRelief?.lines.find(l => l.program === N);
+    assert.equal(line?.eligible.priorPaidTax, paidTax);
+    assert.equal(line?.entitled, expected);
+    assert.equal(line?.remaining, expected);
+  });
+
+for (const [birthday, age, birthMonth, expected] of [
+  ["December 31, 2025", 66, 12, 800],
+  ["January 1, 2026", 65, 1, 0],
+  ["June 2026", 65, 6, 0],
+] as const)
+  test(`NS GIS age year: turning 65 on ${birthday} gives $${expected}`, () => {
+    const result = household(year, province("NS"), {
+      ...seniorHousehold(),
+      spouse: false,
+      people: [{ ...blank(0), age, birthMonth, oas: true, gis: true }],
+      propertyTaxBills: { NS: 1600 },
+    });
+    assert.ok((result.breakdown.gisAllowance?.adults[0].gis ?? 0) > 0, "all three receive GIS during 2026");
+    assert.equal(result.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, expected);
+  });
+
+test("NS minimum cannot create eligibility or borrow another adult's preceding-year age", () => {
+  for (const people of [[{ age: 65 }], [{ age: 65 }, { age: 66 }], [{ age: 66 }, { age: 65 }]]) {
+    const benefits = people.map(x => ({ gis: x.age === 65 ? 1 : 0, allowance: 0 }));
+    const line = evaluate({
+      province: "NS",
+      input: { levy: 20, supplied: true, people, benefits },
+    }).lines.find(l => l.program === N);
+    assert.equal(line?.entitled, 0);
+  }
+  const noBenefit = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, benefits: [{ gis: 0, allowance: 0 }] },
+  });
+  assert.equal(noBenefit.lines.find(l => l.program === N)?.entitled, 0);
+});
+
+test("NS minimum applies after municipal relief and also to a qualifying ordinary Allowance recipient", () => {
+  const netBill = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, basis: "net", applied: { [H]: 1000, [N]: 0 } },
+  });
+  assert.equal(netBill.grossLevy, 1020);
+  assert.equal(netBill.lines.find(l => l.program === N)?.eligible.priorPaidTax, 20);
+  assert.equal(netBill.lines.find(l => l.program === N)?.entitled, 15);
+  const allowance = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, people: [{ age: 60 }], benefits: [{ gis: 0, allowance: 1 }] },
+  });
+  assert.equal(allowance.lines.find(l => l.program === N)?.entitled, 15);
+});
+
 for (const code of ["NS", "NL"])
   for (const seniorFirst of [false, true])
     test(`${code}: only the age-70 adult receives GIS, ${seniorFirst ? "senior" : "younger adult"} first`, () => {

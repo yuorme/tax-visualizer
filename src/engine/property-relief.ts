@@ -291,7 +291,8 @@ const BUILT_IN: BuiltIn = {
       (x, i) =>
         isSenior(x, q.allowanceAge) && !isSenior(x, q.seniorAge) && (ctx.federalBenefits?.[i]?.allowance ?? 0) > 0,
     );
-    if (!ctx.owner || (!receivesGis(ctx, q.seniorAge) && !allowance)) return noRelief;
+    // Age is recorded at program-year end; GIS applicants must already meet the age test in the rebate year.
+    if (!ctx.owner || (!receivesGis(ctx, q.seniorAge + q.gisAgeYearOffset) && !allowance)) return noRelief;
     const municipal = earlierLine(ctx, "halifax-low-income-property-exemption");
     // The 2026 provincial benefit refunds 2025 taxes: use the preceding fiscal-year exemption, even if the CURRENT
     // city's low-bill award is unresolved. A custom net bill instead retains the actual municipal amount it reflects.
@@ -303,7 +304,8 @@ const BUILT_IN: BuiltIn = {
     const paidTax = Math.max(0, ctx.grossLevy - priorExemption);
     return {
       status: "modelled",
-      entitled: money(Math.min(q.maximum, q.rate * paidTax)),
+      // The statutory floor is a payment minimum. A zero paid-tax proxy does not establish a qualifying paid bill.
+      entitled: paidTax > 0 ? money(Math.max(q.minimum, Math.min(q.maximum, q.rate * paidTax))) : 0,
       eligible: { priorPaidTax: paidTax, priorMunicipalExemption: priorExemption },
     };
   },

@@ -2,6 +2,109 @@
   "note": "Atlantic property relief (#225), 2026 only. Hand calculations in calc, not engine captures. Synthetic federalBenefits isolate the municipal/provincial gates; separate household tests exercise real federal GIS/Allowance. Numeric expect values are entitlements, status strings carry null amounts.",
   "cases": [
     {
+      "id": "ns-minimum-after-municipal-exemption",
+      "province": "NS",
+      "calc": "Custom net bill: gross levy 1020 less actual municipal exemption 1000 leaves 20 paid tax; max(15, 10) = 15",
+      "input": {
+        "levy": 20,
+        "supplied": true,
+        "basis": "net",
+        "applied": { "halifax-low-income-property-exemption": 1000, "ns-senior-property-rebate": 0 }
+      },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-spousal-allowance",
+      "province": "NS",
+      "calc": "An actual ordinary Allowance recipient aged 60 qualifies independently of the GIS age-year test; max(15, 0.5 x 20) = 15",
+      "input": { "levy": 20, "supplied": true, "people": [{ "age": 60 }], "benefits": [{ "gis": 0, "allowance": 1 }] },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-paid-14.99",
+      "province": "NS",
+      "calc": "Qualifying paid bill: max(15, min(800, 0.5 x 14.99)) = 15, even when the rebate exceeds paid tax",
+      "input": { "levy": 14.99, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-paid-15",
+      "province": "NS",
+      "calc": "Qualifying paid bill: max(15, min(800, 0.5 x 15)) = 15; the floor applies to the rebate",
+      "input": { "levy": 15, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-paid-15.01",
+      "province": "NS",
+      "calc": "Qualifying paid bill: max(15, min(800, 0.5 x 15.01)) = 15; a bill above 15 still needs the floor",
+      "input": { "levy": 15.01, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-paid-20",
+      "province": "NS",
+      "calc": "Review reproduction: max(15, min(800, 0.5 x 20)) = 15, rather than 10",
+      "input": { "levy": 20, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-rebate-below-15",
+      "province": "NS",
+      "calc": "Half of 29.98 is 14.99, just below the rebate floor: max(15, 14.99) = 15",
+      "input": { "levy": 29.98, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-rebate-at-15",
+      "province": "NS",
+      "calc": "Half of 30 is exactly 15: the minimum and percentage agree",
+      "input": { "levy": 30, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15 }
+    },
+    {
+      "id": "ns-minimum-rebate-above-15",
+      "province": "NS",
+      "calc": "Half of 30.02 is 15.01, just above the rebate floor: max(15, 15.01) = 15.01",
+      "input": { "levy": 30.02, "supplied": true },
+      "expect": { "ns-senior-property-rebate": 15.01 }
+    },
+    {
+      "id": "ns-gis-65-december-31-2025",
+      "province": "NS",
+      "calc": "Turns 65 on December 31, 2025: age 66 at end of 2026, 65 in the rebate year; 1600 / 2 = 800",
+      "input": { "levy": 1600, "supplied": true, "people": [{ "age": 66, "birthMonth": 12 }] },
+      "expect": { "ns-senior-property-rebate": 800 }
+    },
+    {
+      "id": "ns-gis-65-january-1-2026",
+      "province": "NS",
+      "calc": "Turns 65 on January 1, 2026: age 64 throughout 2025, so GIS receipt in 2026 cannot qualify; 0",
+      "input": { "levy": 1600, "supplied": true, "people": [{ "age": 65, "birthMonth": 1 }] },
+      "expect": { "ns-senior-property-rebate": 0 }
+    },
+    {
+      "id": "ns-gis-65-june-2026",
+      "province": "NS",
+      "calc": "Review reproduction: turns 65 in June 2026, only 64 at end of rebate year 2025; no rebate, rather than 800",
+      "input": { "levy": 1600, "supplied": true, "people": [{ "age": 65, "birthMonth": 6 }] },
+      "expect": { "ns-senior-property-rebate": 0 }
+    },
+    {
+      "id": "ns-minimum-with-ineligible-age",
+      "province": "NS",
+      "calc": "Both corrections: a 20 bill would produce max(15, 10) = 15, but a GIS recipient turning 65 in 2026 is ineligible; 0",
+      "input": { "levy": 20, "supplied": true, "people": [{ "age": 65, "birthMonth": 6 }] },
+      "expect": { "ns-senior-property-rebate": 0 }
+    },
+    {
+      "id": "ns-minimum-without-federal-benefit",
+      "province": "NS",
+      "calc": "No actual GIS or Allowance entitlement: the 15 minimum cannot create eligibility from a 20 paid bill; 0",
+      "input": { "levy": 20, "supplied": true, "benefits": [{ "gis": 0, "allowance": 0 }] },
+      "expect": { "ns-senior-property-rebate": 0 }
+    },
+    {
       "id": "ns-paid-0",
       "province": "NS",
       "calc": "min(800, 0.5 x 0) = 0; custom bill: no automatic city relief",
