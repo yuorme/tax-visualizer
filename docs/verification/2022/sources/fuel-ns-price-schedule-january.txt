@@ -1,0 +1,63 @@
+Title: NSUARB gasoline price schedule, January 7, 2022, Zone 1 provincial tax
+URL: https://nsuarb.novascotia.ca/sites/default/files/gasprice_effective_Jan_7_22.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 3f9a8720ec4d9bb2a36385b4fe15fd62df94c735b8f6c4d5ccdb142089cb6a51
+Publication date modified: 2022-01-06
+PDF pages: 1 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Schedule “A”
+Prices Prescribed for Petroleum Products
+under the Petroleum Products Pricing Act and the
+Petroleum Products Pricing Regulations
+effective on and after 12:01 a.m. on January 7, 2022
+Petroleum Prices in Cents/Litre Self-Service
+Pump Prices
+Full-Service
+Pump Prices
+(Pump Prices Includes 15% HST)
+Base
+Wholesale
+Price
+Federal
+Excise
+Tax
+Wholesale
+Selling
+Price
+Prov.
+Tax Min Max Min Max
+NOVA SCOTIA PETROLEUM PRICE SCHEDULE
+Zone 1
+Regular Unleaded 89.99 10.0 15.5 115.49 139.5 141.9 139.5 999.9
+Mid-Grade Unleaded 92.99 10.0 15.5 118.49 142.9 145.3 142.9 999.9
+Premium Unleaded 95.99 10.0 15.5 121.49 146.4 148.8 146.4 999.9
+Ultra-low Sulfur Diesel 99.37 4.0 15.4 118.77 142.8 145.1 142.8 999.9
+Zone 2
+Regular Unleaded 90.49 10.0 15.5 115.99 140.1 142.5 140.1 999.9
+Mid-Grade Unleaded 93.49 10.0 15.5 118.99 143.5 145.9 143.5 999.9
+Premium Unleaded 96.49 10.0 15.5 121.99 147.0 149.4 147.0 999.9
+Ultra-low Sulfur Diesel 99.87 4.0 15.4 119.27 143.4 145.7 143.4 999.9
+Zone 3
+Regular Unleaded 90.89 10.0 15.5 116.39 140.5 142.9 140.5 999.9
+Mid-Grade Unleaded 93.89 10.0 15.5 119.39 144.0 146.4 144.0 999.9
+Premium Unleaded 96.89 10.0 15.5 122.39 147.4 149.8 147.4 999.9
+Ultra-low Sulfur Diesel 100.27 4.0 15.4 119.67 143.8 146.1 143.8 999.9
+Zone 4
+Regular Unleaded 90.99 10.0 15.5 116.49 140.6 143.0 140.6 999.9
+Mid-Grade Unleaded 93.99 10.0 15.5 119.49 144.1 146.5 144.1 999.9
+Premium Unleaded 96.99 10.0 15.5 122.49 147.5 149.9 147.5 999.9
+Ultra-low Sulfur Diesel 100.37 4.0 15.4 119.77 143.9 146.2 143.9 999.9
+Zone 5
+Regular Unleaded 90.99 10.0 15.5 116.49 140.6 143.0 140.6 999.9
+Mid-Grade Unleaded 93.99 10.0 15.5 119.49 144.1 146.5 144.1 999.9
+Premium Unleaded 96.99 10.0 15.5 122.49 147.5 149.9 147.5 999.9
+Ultra-low Sulfur Diesel 100.37 4.0 15.4 119.77 143.9 146.2 143.9 999.9
+Zone 6
+Regular Unleaded 91.69 10.0 15.5 117.19 141.4 143.9 141.4 999.9
+Mid-Grade Unleaded 94.69 10.0 15.5 120.19 144.9 147.3 144.9 999.9
+Premium Unleaded 97.69 10.0 15.5 123.19 148.3 150.8 148.3 999.9
+Ultra-low Sulfur Diesel 101.07 4.0 15.4 120.47 144.8 147.1 144.8 999.9

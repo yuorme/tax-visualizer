@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 6, 2023, Zone 1 provincial tax | https://nserbt.ca/sites/default/files/gasprice_142.pdf | 2026-11-27 | `392ff5ae7b458fb3812d9ffc5fa771fe0e3e8fdfddd47937352cbe8e4b6aed33` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-start](carbon-regional-2019-yt-start.txt) | Yukoners to receive first carbon rebate in October | https://open.yukon.ca/information/b1cbb21a-1e7d-4bd5-b4ee-01b04901749c/resource/8189483c-ed69-49b2-8842-34def020c30a/download/19-237.html | 2026-11-02 | `c272684cb51035e4acf9d94f2532ddd1a8694bf9d1133f167330ff3fcae2519f` |

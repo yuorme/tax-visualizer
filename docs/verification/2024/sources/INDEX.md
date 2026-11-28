@@ -16,6 +16,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-ns-nrcan-local-tax-coverage](fuel-ns-nrcan-local-tax-coverage.txt) | NRCan Fuel Consumption Levies: municipalities levying gasoline tax (current corroboration) | https://prod-natural-resources.azure.cloud.nrcan-rncan.gc.ca/domestic-international-markets/fuel-consumption-levies-canada | 2026-11-27 | `ab41118955730064250504648c0aa808e3b63218dc884ae3ae370822ec5b20c5` |
+| [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 5, 2024, Zone 1 provincial tax | https://nsuarb.novascotia.ca/sites/default/files/gasprice_201.pdf | 2026-11-27 | `94d9966093283cb23760ad9cec013253112e5ff9f16193bf6d698c682fdbb1af` |
 | [fuel-bc-translink-bylaws](fuel-bc-translink-bylaws.txt) | TransLink bylaws: Motor Fuel Tax current enactments | https://www.translink.ca/about-us/about-translink/bylaws | 2026-11-27 | `6d065d43b161b83c1ec7075a46d3cc8f1da6b32517bee7e51c267341361ba3bf` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |
