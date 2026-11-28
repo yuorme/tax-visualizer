@@ -1,0 +1,107 @@
+Title: Community and Health Services
+URL: https://www.york.ca/media/77761/download
+Fetched: 2026-11-28
+SHA-256 of the original: 426b152e2139a58bd1a697a18149660d0d1693b04b8efaf52bdcb580861e2c29
+Publication date modified: 2019-10-04
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Community and Health Services
+Housing Services
+1-877-464-9675
+TTY 1-866-512-6228
+york.ca
+This Program Instruction applies to the following:
+ HSA Part VII Housing Providers (Provincial Reform)
+ Former Federal Program Housing Providers (s. 15.1/27, s. 56.1/95)
+
+Housing York
+ Public Housing
+ HSA Part VII
+GOVERNMENT INCOME SOURCES AVAILABLE TO SENIORS
+2019 FOURTH QUARTER
+NOTE: This document replaces Program Instruction N°2019-04
+Effective Date: October 1, 2019
+Summary
+This program instruction provides an update of guaranteed income levels for seniors receiving
+Guaranteed Annual Income System (GAINS) payments. GAINS rates are set by the Government of
+Ontario on a quarterly basis. The guaranteed monthly income amounts payable to eligible seniors who
+are receiving GAINS for the period of October 1, 2019 to December 31, 2019 are as follows:
+Summary of Maximum Monthly Benefits
+Qualified Couple
+Benefit Programs Single per person per couple
+OAS – Old Age Security $613.53 $613.53 $1,227.06
+GIS – Guaranteed Income Supplement $916.38 $551.63 $1,103.26
+GAINS – Guaranteed Annual Income
+System
+$83.00 $83.00 $166.00
+Total $1,612.91 $1,248.16 $2,496.32
+N° 2019- 05 [HSA]
+
+--- PDF page 2 of 3 ---
+
+2
+The updated GAINS Benefit Rate Table, OAS and GIS Tables are available on the following websites:
+• Government of Ontario - www.fin.gov.on.ca/en/credit/gains/index.html
+• Government of Canada - https://www.canada.ca/en/employment-social-
+development/programs/pensions/pension/statistics/2019-quarterly-january-march.html
+Action Required
+This information is provided to help Housing Providers ensure that the income level of eligible senior
+tenants and members in rent-geared-to-income (RGI) households matches the current GAINS benefits
+rate.
+Housing Providers must identify tenants and members in RGI households who may be eligible for
+income supports for seniors, but who are not currently receiving them. RGI households are required to
+pursue certain types of income, including Old Age Security (OAS) and Guaranteed Income Supplement
+(GIS).
+The guidelines and procedures pertaining to the Reasonable Efforts to Pursue Specific Income policy
+are outlined in Program Instruction N°2012-03.
+Background
+GAINS ensures a guaranteed minimum income for Ontario seniors who are receiving OAS and GIS. No
+application is necessary to receive GAINS payments. Eligibility is determined by the Ontario Ministry of
+Finance based on a person’s annual income tax return and information provided from Employment and
+Social Development Canada, the federal department responsible for administering OAS and GIS.
+Authority: Housing Services Act, 2011, S.O. 2011, c. 6, Sched. 1
+O. Reg. 298/01: Determination of Geared-To-Income Rent Under Section 50 of The Act
+Please contact your Program Coordinator with any questions.
+–ORIGINAL SIGNED-
+Rick Farrell
+General Manager
+Housing Services Branch
+October 2019
+eDOCS#10153425
+This notice will be available in an accessible format or with communication supports upon
+request from 1-877-464-9675 or 905-830-4444 ext. 72119
+
+--- PDF page 3 of 3 ---
+
+3
+Appendix A
+Federal Income Supports for Seniors Over the Age of 65
+Old Age Security (OAS) is a monthly payment available to most people 65 years of age and older who
+meet the Canadian legal status and residence requirements.
+Some seniors are selected for automatic enrollment in the OAS pension based on their income tax
+return. Those seniors will be notified after they turn 64, and the pension will begin when they turn 65.
+Seniors who are not automatically enrolled must apply. An eligible senior who does not apply and does
+not file an income tax return will not receive the benefit. OAS benefits are adjusted quarterly, based on
+the Consumer Price Index.
+Housing Providers should share this information with tenants 65 or older who are not currently receiving
+OAS as they may be eligible, and with tenants age 64 who may be eligible to begin receiving OAS
+when they turn 65.
+More information on the Old Age Security Pension and other OAS benefits, including instructions on
+how to apply, is available at:
+https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security.html
+The Guaranteed Income Supplement (GIS) is a monthly, non-taxable benefit to OAS recipients who
+have low income. Seniors qualify for GIS if they are a legal resident of Canada and they are receiving
+OAS with an annual income below income thresholds based on household size.
+Seniors automatically enrolled in the OAS pension should apply for GIS three months before they turn
+65. Seniors who are required to fill out the OAS application can indicate their wish to apply for GIS, and
+Service Canada will mail them a GIS application.
+The Maximum amount of GIS a senior can receive depends on their marital status and their previous
+year’s income (or in the case of a couple, their combined income).
+More information on the GIS, including maximum annual incomes and instructions on how to apply is
+available at:
+https://www.canada.ca/en/services/benefits/publicpensions/cpp/old-age-security/guaranteed-income-
+supplement.html
