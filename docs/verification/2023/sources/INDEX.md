@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Newfoundland and Labrador tax information for 2023 | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/newfoundland-labrador/5001-pc.html | 2026-11-28 | `39189890b4c4ee9fc814196cd6434b5a2e7025ec3b7fcd7ffcb20b4945aa2fa7` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2023 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-23e.pdf | 2026-11-28 | `11b807f805053c851b1622bebf9cae9c1ce983a4a51031e53f1375eddd4e765d` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-23e.pdf | 2026-11-28 | `9e697ffcc2cdcae244aff6f7a957e13cb185b689d9a72a9623291bff1b6f4f8c` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (23) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-23e.pdf | 2026-11-28 | `140604e8bc3324b638d220fb9cb72cecca21e711fb1affd3207d969ec0c9d4b4` |

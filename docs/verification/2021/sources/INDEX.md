@@ -36,6 +36,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Newfoundland and Labrador Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2021/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html | 2026-11-28 | `e14e5a0fe3877597c5c2ec6eb2c7261cf3e127e0db5203c0128d336b514596d3` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2021 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-21e.pdf | 2026-11-28 | `2f795e7ac982337ad0c3d3cdbe481fccaa948d9c16e643e67b3c1df4b3e76a89` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-21e.pdf | 2026-11-28 | `3dfa091c861ec634082f02269899c6bd6a749699a1e44634504c72335d385872` |
 | [239-fed-s8](239-fed-s8.txt) | 2021 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf | 2026-11-28 | `ff6fc5528d90cb929d47ba4ee45cb24b84589e961961bc988b55e66f42aec465` |

@@ -12,6 +12,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [241-nl-guide](241-nl-guide.txt) | ARCHIVED - Information for residents of Newfoundland and Labrador | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2019/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html | 2026-11-28 | `a7d9ead9d38a40ae61d0b5485b71ebfa8be0f21adab1b91aa3d593b29fdad694` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf | 2026-11-28 | `98e96f1d821fd9405dae93eb25ecc362b4260d15b202555ae482e40c5c2952ba` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-19e.pdf | 2026-11-28 | `f0a30ee19d88082d04e4888f9adb29b4e0892bbe0b73c298bacdf2440988b1ff` |
 | [239-fed-cpp-2012-rules](239-fed-cpp-2012-rules.txt) | CRA webinar: CPP working beneficiary rules effective January 2012 | https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/transcript-changes-canada-pension-plan-effective-january-1-2012.html | 2026-11-28 | `e81a0b877b3cd4da1abafced1cda92bcb913e48917cce78f0fe545dbb1077a6c` |

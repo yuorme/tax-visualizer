@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nl-guide](241-nl-guide.txt) | Newfoundland and Labrador tax information for 2024 | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/newfoundland-labrador/5001-pc.html | 2026-11-28 | `0e78e1c0d50d7421be78b14a08e76a22030c12f0f18a1f196633df0a2174c33b` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-24e.pdf | 2026-11-28 | `e90d288480ba47c17bea4a4aa8c215988b905bb5f8a5b0c1e1b9c28333fc135b` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-24e.pdf | 2026-11-28 | `6991bf4d88b5ce9ab7de7a0200787cb3b2c71ca299317be46e431ab28cea8988` |
 | [239-fed-cpp-annual-2024](239-fed-cpp-annual-2024.txt) | ESDC CPP annual report 2023 to 2024 | https://www.canada.ca/en/employment-social-development/programs/pensions/reports/annual-2024.html | 2026-11-28 | `cc05d21a9c3f6b8f5b1ac1fd02bc7df7aa76dcd1b9725f89778d783299517cca` |
