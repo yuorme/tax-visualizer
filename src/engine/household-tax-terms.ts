@@ -10,12 +10,9 @@ export interface HouseholdTaxTerms<Amount> {
   provincialCashSupplements: Amount;
 }
 
-export interface RefundableCreditTerms<Amount> {
-  incomeTested: Amount;
-  childcare: Amount;
-  seniors: Amount;
-  property: Amount;
-}
+const refundableCreditKeys = ["incomeTested", "childcare", "seniors", "property"] as const;
+
+export type RefundableCreditTerms<Amount> = Record<(typeof refundableCreditKeys)[number], Amount>;
 
 export function registeredRefunds(terms: RefundableCreditTerms<readonly Readonly<Credit>[]>): {
   credits: readonly Readonly<Credit>[];
@@ -24,8 +21,8 @@ export function registeredRefunds(terms: RefundableCreditTerms<readonly Readonly
   const credits: Readonly<Credit>[] = [];
   let refund = 0;
   // Keep the original credit order for the ledger and its floating-point sum.
-  for (const group of Object.values(terms)) {
-    for (const credit of group) {
+  for (const key of refundableCreditKeys) {
+    for (const credit of terms[key]) {
       refund += credit[1];
       credits.push(credit);
     }

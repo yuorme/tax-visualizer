@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { listYears, loadYear } from "../src/data/load.ts";
 import { ElectionBound as Bound, electionChoice } from "../src/engine/election-bounds.ts";
+import { registeredRefunds } from "../src/engine/household-tax-terms.ts";
 import { blank, type Household, household, householdAtPensionElection, type Person } from "../src/engine/index.ts";
 import { minimizeJointPensionElections, pensionElectionBounds } from "../src/engine/pension-splitting.ts";
 import { quebecElectionCostBound } from "../src/engine/quebec-pension-search.ts";
@@ -74,6 +75,20 @@ test("the structural guard rejects the reviewer's unregistered Quebec credit", (
   const mutated = ledgerSource.replace(posted, posted + mutation);
   assert.notEqual(mutated, ledgerSource);
   assert.throws(() => assertRegisteredLedger(mutated), /registered refunds must flow directly/);
+});
+
+test("spreading an unregistered $500 Quebec credit cannot change the refund", () => {
+  const terms = {
+    incomeTested: [["Income-tested credit", 100]],
+    childcare: [["Childcare credit", 200]],
+    seniors: [["Senior credit", 50]],
+    property: [["Property credit", 25]],
+  } as const;
+  // This is the extra group produced when the reviewer's conditional benefit applies.
+  const unregistered = { pensionBenefit: [["Unregistered Quebec pension benefit", 500]] } as const;
+  const posted = registeredRefunds({ ...terms, ...unregistered });
+  assert.equal(posted.refund, 375);
+  assert.deepEqual(posted.credits, [...terms.incomeTested, ...terms.childcare, ...terms.seniors, ...terms.property]);
 });
 
 for (const year of listYears()) {
