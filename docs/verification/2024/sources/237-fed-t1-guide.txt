@@ -1,0 +1,536 @@
+Title: CRA 2024 Federal Income Tax and Benefit Guide: lines 22200 and 31000
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803
+Publication date modified: 2025-02-12
+PDF pages: 1-2,22-23,35 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 57 ---
+
+1 canada.ca/fed-tax-information
+Federal Income Tax and Benefit Information
+Table of contents
+Page Page
+Before you file ............................................................. 3
+Who has to file a return ................................................. 3
+Which tax package is for you ........................................ 4
+Due dates ...................................................................... 5
+Penalties and interest .................................................... 5
+Ways to file your return ................................................. 6
+Get help doing your taxes ............................................. 6
+Gather your documents ................................................. 7
+Completing your return .............................................. 7
+Step 1 – Identification and other information ................. 7
+Step 2 – Total income ................................................... 10
+Line 10100 – Employment income ............................. 10
+Line 10105 – Tax-exempt income for emergency
+services volunteers ................................................. 11
+Line 10120 – Commissions included on line 10100... 11
+Line 10130 – Wage-loss replacement contributions .. 11
+Line 10400 – Other employment income ................... 11
+Line 11300 – Old age security (OAS) pension ........... 12
+Line 11400 – CPP or QPP benefits ........................... 12
+Line 11500 – Other pensions and superannuation .... 12
+Line 11600 – Elected split-pension amount ............... 13
+Line 11700 – Universal child care benefit (UCCB) .... 13
+Line 11701 – UCCB amount designated to
+a dependant ............................................................ 13
+Line 11900 – Employment insurance and
+other benefits .......................................................... 13
+Line 11905 – Employment insurance maternity and
+parental benefits, and provincial parental
+insurance plan benefits ........................................... 13
+Lines 12000 and 12010 – Taxable amount of
+dividends from taxable Canadian corporations ...... 14
+Line 12100 – Interest and other investment income .. 14
+Line 12200 – Net partnership income
+(limited or non-active partners only) ....................... 15
+Line 12500 – Registered disability savings plan
+(RDSP) income ....................................................... 15
+Line 12600 – Rental income ...................................... 15
+Line 12700 – Taxable capital gains ........................... 15
+Line 12900 – Registered retirement savings plan
+(RRSP) income ....................................................... 16
+Line 12905 – Taxable first home savings account
+(FHSA) income ....................................................... 16
+Line 12906 – Taxable FHSA income – other ............. 16
+Line 13000 – Other income ........................................ 16
+Line 13010 – Taxable scholarships, fellowships,
+bursaries and artists’ project grants ........................ 17
+Lines 13499 to 14300 – Self-employment income ..... 17
+Line 14400 – Workers’ compensation benefits .......... 18
+Line 14500 – Social assistance payments................. 18
+Line 14600 – Net federal supplements paid .............. 18
+Step 3 – Net income...................................................... 19
+Line 20600 – Pension adjustment ............................. 19
+Line 20700 – Registered pension plan (RPP)
+deduction ................................................................ 19
+Line 20800 – RRSP deduction .................................. 19
+Line 20805 – FHSA deduction ................................... 19
+Line 20810 – Pooled registered pension plan
+(PRPP) employer contributions .............................. 20
+Line 21000 – Deduction for elected split-pension
+amount ................................................................... 20
+Line 21200 – Annual union, professional
+or like dues ............................................................. 20
+Line 21300 – Universal child care benefit (UCCB)
+repayment .............................................................. 20
+Line 21400 – Child care expenses ............................ 20
+Line 21500 – Disability supports deduction ............... 20
+Line 21700 – Allowable business investment loss..... 21
+Line 21900 – Moving expenses ................................. 21
+Lines 21999 and 22000 – Support payments made .. 21
+Line 22100 – Carrying charges, interest expenses
+and other expenses ................................................ 21
+Line 22200 – Deduction for CPP or QPP
+contributions on self-employment income
+and other earnings ................................................. 22
+Line 22215 – Deduction for CPP or QPP enhanced
+contributions on employment income ..................... 23
+Line 22400 – Exploration and development
+expenses ................................................................ 23
+Line 22900 – Other employment expenses ............... 23
+Line 23100 – Clergy residence deduction ................. 24
+Line 23200 – Other deductions.................................. 24
+Line 23500 – Social benefits repayment.................... 26
+Line 23600 – Net income ........................................... 27
+Step 4 – Taxable income .............................................. 27
+Line 24400 – Canadian Armed Forces personnel
+and police deduction .............................................. 27
+Line 24900 – Security options deductions ................. 27
+Line 24901 – Additional security options deduction... 27
+Line 25000 – Other payments deduction ................... 27
+Line 25100 – Limited partnership losses of other
+years....................................................................... 27
+Line 25200 – Non-capital losses of other years......... 28
+Line 25300 – Net capital losses of other years .......... 28
+Line 25400 – Capital gains deduction........................ 28
+Line 25500 – Northern residents deductions ............. 28
+Line 25600 – Additional deductions ........................... 29
+Line 26000 – Taxable income.................................... 29
+
+--- PDF page 2 of 57 ---
+
+canada.ca/fed-tax-information 2
+Step 5 – Federal tax ...................................................... 29
+Part A – Federal tax on taxable income ..................... 29
+Part B – Federal non-refundable tax credits .............. 29
+Line 30000 – Basic personal amount ......................... 30
+Line 30100 – Age amount .......................................... 30
+Line 30300 – Spouse or common-law partner
+amount .................................................................... 30
+Line 30400 – Amount for an eligible dependant ........ 31
+Line 30425 – Canada caregiver amount for spouse
+or common law partner, or eligible dependant
+age 18 or older ....................................................... 32
+Line 30450 – Canada caregiver amount for other
+infirm dependants age 18 or older .......................... 33
+Line 30500 – Canada caregiver amount for infirm
+children under 18 years of age ............................... 33
+Line 30800 – Base CPP or QPP contributions
+through employment income .................................. 34
+Line 31000 – Base CPP or QPP contributions
+on self-employment income and other earnings ..... 35
+Line 31200 – Employment insurance premiums
+through employment ............................................... 35
+Line 31205 – Provincial parental insurance plan
+(PPIP) premiums paid ............................................ 36
+Line 31210 – PPIP premiums payable on
+employment income ............................................... 36
+Line 31217 – Employment insurance premiums on
+self-employment and other eligible earnings .......... 36
+Line 31220 – Volunteer firefighters’ amount and ....... 36
+Line 31240 – Search and rescue volunteers’
+amount .................................................................... 36
+Line 31260 – Canada employment amount ............... 37
+Line 31270 – Home buyers’ amount .......................... 37
+Line 31285 – Home accessibility expenses ............... 38
+Line 31300 – Adoption expenses ............................... 40
+Line 31350 – Digital news subscription expenses ..... 40
+Line 31400 – Pension income amount ....................... 40
+Line 31600 – Disability amount for self ...................... 41
+Line 31800 – Disability amount transferred from a
+dependant ............................................................... 41
+Line 31900 – Interest paid on your student loans ...... 42
+Line 32300 – Your tuition, education, and textbook
+amounts .................................................................. 43
+Line 32400 – Tuition amount transferred from
+a child or grandchild ............................................... 43
+Line 32600 – Amounts transferred from your
+spouse or common-law partner .............................. 43
+Line 33099 – Medical expenses for self, spouse or
+common-law partner and your dependent
+children under 18 years of age ............................... 44
+Line 33199 – Allowable amount of medical
+expenses for other dependants .............................. 44
+Line 34900 – Donations and gifts .............................. 45
+Line 35000 – Total federal non-refundable
+tax credits ............................................................... 45
+Part C – Net federal tax ............................................. 45
+Line 40424 – Federal tax on split income .................. 45
+Line 40425 – Federal dividend tax credit ................... 45
+Line 40427 – Minimum tax carryover ......................... 45
+Line 40500 – Federal foreign tax credit ..................... 45
+Recapture of investment tax credit ............................ 46
+Federal logging tax credit .......................................... 46
+Line 41000 – Federal political contribution
+tax credit ................................................................. 46
+Line 41200 – Investment tax credit ............................ 46
+Line 41400 – Labour-sponsored funds tax credit ...... 47
+Line 41500 – Advanced Canada workers benefit
+(ACWB) .................................................................. 47
+Line 41700 – Minimum tax......................................... 47
+Line 41800 – Special taxes........................................ 48
+Line 42000 – Net federal tax...................................... 48
+Step 6 – Refund or balance owing ................................ 48
+Line 42100 – CPP contributions payable on
+self-employment income and other earnings ......... 48
+Line 42120 – Employment insurance premiums
+payable on self-employment and other
+eligible earnings ..................................................... 48
+Line 42200 – Social benefits repayment.................... 48
+Line 42800 – Provincial or territorial tax .................... 49
+Line 43500 – Total payable ....................................... 49
+Line 43700 – Total income tax deducted ................... 49
+Line 43800 – Tax transfer for residents of Quebec ... 49
+Line 44000 – Refundable Quebec abatement ........... 49
+Line 44800 – CPP or QPP overpayment ................... 49
+Line 45000 – Employment insurance overpayment... 50
+Line 45200 – Refundable medical expense
+supplement ............................................................. 50
+Line 45300 – Canada workers benefit (CWB) ........... 50
+Line 45350 – Canada training credit (CTC) ............... 51
+Line 45355 – Multigenerational home renovation
+tax credit (MHRTC) ................................................ 51
+Line 45400 – Refund investment tax credit ............... 51
+Line 45600 – Part XII.2 tax credit .............................. 51
+Line 45700 – Employee and partner
+GST/HST rebate ..................................................... 51
+Line 46900 – Eligible educator school supply tax
+credit....................................................................... 52
+Line 47555 – Canadian journalism labour tax credit.. 52
+Line 47556 – Return of fuel charge proceeds
+to farmers tax credit................................................ 53
+Line 47600 – Tax paid by instalments ....................... 53
+Line 47900 – Provincial or territorial credits............... 53
+Line 48400 – Refund ................................................. 53
+Line 48500 – Balance owing...................................... 53
+Supporting documents ............................................... 53
+After you file your return ............................................ 54
+Digital services for individuals .................................. 55
+For more information .................................................. 56
+Retirement income summary table ........................... 57
+
+--- PDF page 22 of 57 ---
+
+canada.ca/fed-tax-information 22
+archived Interpretation Bulletin IT-238R2, Fees paid to
+Investment Counsel
+● legal fees you paid to separate or divorce or to establish
+custody of, or visitation arrangements for, a child
+If you have a tax shelter, see “Other amounts you have to
+report on your return” on page 18.
+Line 22200 – Deduction for CPP or QPP
+contributions on self-employment income
+and other earnings
+CPP and QPP rates for base contributions are different.
+Your CPP or QPP contributions consist of:
+● a base amount
+● a first additional amount, depending on your year’s
+maximum pensionable earnings (YMPE)
+● NEW! a second additional amount if your pensionable
+earnings are more than the YMPE but not more than the
+year’s additional maximum pensionable earnings (YAMPE)
+For 2024, the YMPE is $68,500 and the YAMPE is $73,200.
+Claim the CPP or QPP contributions that you:
+● have to make on self-employment and limited or
+non-active partnership income
+● choose to make on certain employment income
+● choose to make on your Revenu Québec Income Tax
+Return on certain employment income (see the
+Revenu Québec Guide to the Income Tax Return)
+The amount of the contributions that you have to make, or
+choose to make, depends on how much you have already
+contributed to the CPP or QPP as an employee. These
+amounts are shown in boxes 16, 16A, 17, and 17A of your
+T4 slips.
+Note
+Do not calculate CPP contributions on income from box 81
+of any T4 slip that you received from a placement agency.
+Making additional CPP contributions
+You may be able to make CPP contributions on certain
+income when:
+● No contributions were made because, for example:
+○ The tips you earned are not showing on your T4 slip
+○ You have tax-exempt employment or self-employment
+income (as someone registered or entitled to be
+registered under the Indian Act) with no amount showing
+in boxes 16 or 16A of your T4 slips (for more information,
+go to canada.ca/cpp-ei-explained-indigenous)
+● You had more than one employer in the year and the
+total of your CPP contributions from all T4 slips is less
+than the required amount
+For more information, see “Making additional CPP
+contributions” on page 34.
+Calculating your deduction
+Residents of a province or territory other than Quebec
+on December 31, 2024
+If you contributed to:
+● CPP only, complete Schedule 8, Canada Pension Plan
+Contributions and Overpayment (Form 5000-S8)
+● QPP (or QPP and CPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+Residents of Quebec on December 31, 2024
+If you contributed to:
+● QPP only, complete Schedule 8, Quebec Pension Plan
+Contributions (Form 5005-S8)
+● CPP (or CPP and QPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+Partnerships
+If you were a member of a partnership, include on
+Schedule 8 or Form RC381 only your share of the net
+profit. You cannot use self-employment or partnership
+losses to reduce your CPP or QPP contributions paid on
+employment earnings.
+Prorating contributions
+Your CPP or QPP contributions must be prorated if one of
+the following situations applied in 2024:
+● You were a CPP participant who turned 18 or 70 years of
+age or received a CPP disability pension
+● You were a QPP participant who turned 18 years of age
+or received a QPP disability pension
+● You were a CPP working beneficiary (see line 30800 on
+page 34) who elected to stop paying CPP contributions or
+revoked an election made in a previous year
+● You are filing a return for a person who died in 2024
+Notes
+If you started receiving CPP retirement benefits in 2024,
+the CRA may prorate your basic exemption.
+NEW! You stop contributing to the QPP if you are
+73 years of age or older at the end of 2024.
+NEW! If you are a QPP working beneficiary 65 years of
+age or older receiving a retirement pension under the
+QPP or the CPP, you can elect to stop contributing to the
+QPP. For more information, visit the Retraite Québec
+web site at rrq.gouv.qc.ca/en.
+Request for a refund of CPP contributions
+Under the CPP, all requests for a refund of CPP
+over-contributions must be made no later than four years
+from the end of the year the overpayment occurred in.
+
+--- PDF page 23 of 57 ---
+
+23 canada.ca/fed-tax-information
+Line 22215 – Deduction for CPP or QPP
+enhanced contributions on employment income
+CPP and QPP rates for base contributions are different.
+Your CPP or QPP contributions consist of:
+● a base amount
+● a first additional amount, depending on your year’s
+maximum pensionable earnings (YMPE)
+● NEW! a second additional amount if your pensionable
+earnings are more than the YMPE but not more than the
+year’s additional maximum pensionable earnings (YAMPE).
+For 2024, the YMPE is $68,500 and the YAMPE is $73,200.
+You can claim a deduction for the enhanced contributions
+on CPP and QPP pensionable earnings that you made
+through your employment income.
+Calculating your deduction
+Use the total of the amounts from boxes 16, 16A, 17, and
+17A of your T4 slips to complete Schedule 8, Canada
+Pension Plan Contributions and Overpayment, Schedule 8,
+Quebec Pension Plan Contributions, or Form RC381,
+whichever applies, to determine the amount to enter on
+line 22215 of your return.
+Whether you contributed to the CPP or QPP, the maximum
+allowable deduction is $838.00. This amount consists of a
+maximum first additional amount of $650.00 and a second
+additional amount of $188.00, based on your pensionable
+earnings for the year.
+For more information, see Schedule 8 or Form RC381,
+whichever applies.
+Line 22400 – Exploration and development
+expenses
+Claim this amount if you invested in petroleum, natural gas,
+mining or certain clean energy generation and energy
+conservation ventures in 2024. If you have any questions
+about these expenses, contact the CRA’s business
+enquiries line.
+If you have a tax shelter, see “Other amounts you have to
+report on your return” on page 19.
+How to claim this deduction
+Complete Form T1229, Statement of Resource Expenses
+and Depletion Allowance, using the information that the
+principals of the venture gave you, such as a T5, T101 or
+T5013 slip. Read the instructions on the back of these slips.
+Completing your return
+Claim on line 22400 of your return the deduction you are
+claiming for exploration and development expenses
+(including renounced resource expenses). However, if your
+investment constitutes the operating of a business, as
+opposed to a passive investment, claim this amount in the
+calculation of your net self-employment income on
+line 13500 of your return. For more information, see
+lines 13499 to 14300.
+Attach Form T1229, as well as your T5, T101 or T5013
+slips, to your paper return. If you do not have these slips,
+get a statement identifying you as a participant in the
+venture. The statement has to show your allocation (the
+number of units you own, the percentage assigned to you
+or the ratio of your units to those of the whole partnership)
+and give the name and address of the fund.
+Line 22900 – Other employment expenses
+You can claim certain expenses (including goods and
+services tax/harmonized sales tax) that you paid to earn
+employment income if both of the following conditions apply:
+● Your employment contract required you to pay
+the expenses
+● You did not receive an allowance for the expenses or
+the allowance you received is reported as income
+Notes
+If you worked from home in 2024, you may be able to
+claim home office expenses. For more information, go
+to canada.ca/cra-home-workspace-expenses.
+You cannot deduct the cost of travel to and from work,
+or other expenses, such as clothing.
+Repayment of salary or wages
+You can claim salary or wages that you reported as income
+for 2024 or a previous tax year if you repaid them in 2024.
+This includes amounts you repaid for a period when you
+were entitled to receive wage-loss replacement benefits or
+workers’ compensation benefits. However, you cannot
+claim more than the income you received when you did not
+perform the duties of your employment.
+Labour mobility deduction for tradespeople
+The labour mobility deduction provides eligible
+tradespeople and apprentices working in the construction
+industry with a deduction for certain temporary relocation
+expenses.
+Eligible individuals may be able to deduct up to $4,000 in
+eligible expenses per year. If you are eligible to claim this
+deduction, complete Form T777, Statement of Employment
+Expenses. For more information, see Guide T4044,
+Employment Expenses.
+Legal fees
+You can claim legal fees that you paid in the year to collect
+or establish a right to salary or wages owed to you. The
+amounts claimed are not tied to the successful outcome of
+your case. However, the legal expenses must be incurred
+by you to collect or establish a right to collect an amount
+owed to you that, if received by you, would have to be
+included in your employment income.
+You must reduce your claim by any amount awarded to you
+for those fees or any reimbursement you received for your
+legal expenses.
+
+--- PDF page 35 of 57 ---
+
+35 canada.ca/fed-tax-information
+send Form CPT20 to the CRA separately on or before
+June 15, 2025.
+Note
+If you were a resident of Quebec on December 31, 2024,
+contact Revenu Québec to get more information about
+optional contributions to the QPP.
+Overpayment
+Residents of a province or territory other than Quebec
+on December 31, 2024
+If you contributed to the CPP only:
+● Do not claim more than $3,217.50 on line 30800 of your
+return for your base contributions on employment income
+● Do not claim more than $838.00 on line 22215 of your
+return for your enhanced contributions. This amount
+consists of a maximum first additional amount of $650.00
+and a second additional amount of $188.00, if applicable,
+based on your pensionable earnings for the year
+● Claim any overpayment on line 44800 of your return
+which you calculated on Schedule 8 (Form 5000-S8)
+If you made contributions to the QPP (or the QPP and
+CPP), complete Form RC381 to calculate your maximum
+claim for lines 30800 and 22215, and if applicable, any
+overpayment at line 44800.
+Residents of Quebec on December 31, 2024
+If you contributed to the QPP only:
+● Do not claim more than $3,510.00 on line 30800 of your
+return for your base contributions on employment income
+● Do not claim more than $838.00 on line 22215 of your
+return for your enhanced contributions. This amount
+consists of a maximum first additional amount of $650.00
+and a second additional amount of $188.00, if applicable,
+based on your pensionable earnings for the year
+● Any overpayment will be claimed on your
+Revenu Québec Income Tax Return
+If you made contributions to the CPP (or the CPP and
+QPP), complete Form RC381 to calculate your maximum
+claim for lines 30800 and 22215, and if applicable, any
+overpayment will be claimed on your Revenu Québec
+Income Tax Return.
+For more information, see line 452 of the Revenu Québec
+Guide to the Income Tax Return.
+If your CPP or QPP contributions were prorated
+Even if you contributed less than the maximum amounts
+noted in the previous section, you may have an
+overpayment if your claim was prorated in 2024 for any of
+the following reasons:
+● You were a CPP participant who turned 18 or 70 years of
+age or you received a CPP disability pension
+● You were a QPP participant who turned 18 years of age
+or you received a QPP disability pension
+● You were a CPP working beneficiary who elected to stop
+paying CPP contributions or revoked an election made in
+a previous year
+● You are filing a return for a person who died in 2024
+Notes
+If you started receiving CPP retirement benefits in 2024,
+your basic exemption may be prorated by the CRA.
+If you contributed to a foreign employer-sponsored
+pension plan or social security arrangement (other than
+a United States Arrangement), see Form RC269,
+Employee Contributions to a Foreign Pension Plan or
+Social Security Arrangement for Non-United States
+Plans or Arrangements.
+NEW! You stop contributing to the QPP if you were
+73 years of age or older at the end of 2024.
+NEW! If you are a QPP working beneficiary 65 years of
+age or older receiving a retirement pension under the
+QPP or the CPP, you can elect to stop contributing to the
+QPP. For more information, visit the Retraite Québec
+web site at rrq.gouv.qc.ca/en.
+Request for refund of CPP contributions
+Under the Canada Pension Plan, you must ask for a refund
+of your CPP over-contributions no later than four years
+from the end of the year the overpayment occurred in.
+For more information, see line 44800 on page 49.
+Line 31000 – Base CPP or QPP contributions
+on self-employment income and other earnings
+Claim, in dollars and cents, your total Canada Pension Plan
+(CPP) and Quebec Pension Plan (QPP) contributions
+calculated on your self-employment income and other
+earnings using Schedule 8 or Form RC381, whichever
+applies. For more information, see line 22200 on page 22.
+Line 31200 – Employment insurance premiums
+through employment
+Residents of a province or territory other than
+Quebec on December 31, 2024
+Claim the total of the amounts you contributed to
+employment insurance (EI) from box 18, and a provincial
+parental insurance plan (PPIP) from box 55, if applicable,
+of all of your T4 slips.
+Residents of Quebec on December 31, 2024
+If you worked only in Quebec during the year, claim the
+total of the amounts from box 18 of all your T4 slips.
+If you worked outside Quebec and your employment
+income was $2,000 or more, complete Schedule 10,
+Employment Insurance (EI) and Provincial Parental
+Insurance Plan (PPIP) Premiums.
+Insurable earnings
+This is the total of all earnings you pay EI premiums on.
+These amounts are shown in box 24 of your T4 slips
+(or box 14 if box 24 is blank).
+If your total insurable earnings are $2,000 or less, do not
+enter any premiums on line 31200 of your return. Instead,
+enter the total on line 45000 of your return.
