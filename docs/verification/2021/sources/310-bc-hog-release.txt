@@ -1,0 +1,128 @@
+Title: BC Gov News
+URL: https://news.gov.bc.ca/releases/2021FIN0001-000002
+Fetched: 2026-11-28
+SHA-256 of the original: 7f60be2a74100283327943f8d896ec9be822f97a6b219f82ecd7ff5f9464bb36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to main content
+- Skip to footer
+
+Print
+
+### Finance
+
+British Columbia News
+
+## Home Owner Grant threshold set for 2021 tax year
+
+https://news.gov.bc.ca/23519
+Tuesday, January 5, 2021 9:30 AM
+
+### Translations
+
+繁體中文
+
+Français
+
+ਪੰਜਾਬੀ
+
+### Share
+
+### Information Bulletin
+
+###### Victoria
+
+Tuesday, January 5, 2021 9:30 AM
+
+### Translations
+
+繁體中文
+
+Français
+
+ਪੰਜਾਬੀ
+
+### Share
+
+### Information Bulletin
+
+#### Victoria
+
+Tuesday, January 5, 2021 9:30 AM
+
+### Media Contacts
+
+#### Ministry of Finance
+
+Media Relations
+250 387-5710
+
+### More from this Ministry
+
+- Factsheets
+- Ministry Website
+- Ministry Photos
+- Ministry Videos
+
+### Featured Topics
+
+- BC Budget
+- Speculation and Vacancy Tax
+- Home Owner Grant
+- BC Assessment
+- Public Accounts
+
+### Featured Services
+
+- eTaxBC online services
+- Provincial Sales Tax Exemptions
+- Personal tax credits
+
+The 2021 Home Owner Grant threshold is set at $1.625 million, ensuring the same percentage of British Columbia homeowners continue to be eligible.
+
+New in 2021, the Province is taking over full administration of the grant program to ease the burden on municipalities. The Province already administers the grant for rural homeowners. Homeowners in all municipalities will now submit their applications directly to the Province instead of through their municipal office. Similar to previous years, applications will open in May when a majority of property tax notices are received.
+
+As in previous years, homeowners are reminded to keep their property assessment notice from BC Assessment or property tax notice from their municipality. They will need their roll and jurisdiction number from their notice to apply for the Home Owner Grant with the Province.
+
+The grant is reduced by $5 for every $1,000 of assessed value above the threshold. Some low-income seniors, veterans and people with disabilities can also apply for a supplement that replaces any grant amount they lose due to the value of their home being over the threshold.
+
+The grant amounts for 2021 for homeowners in Metro Vancouver, the Fraser Valley Regional District and Capital Regional District are:
+
+- up to $570 for the basic Home Owner Grant; and
+- up to $845 for homeowners who are 65 years or older, or the homeowner is a person with a disability or lives with a relative who has a disability.
+
+The grant amounts for 2021 for homeowners located in a northern or rural area (outside Metro Vancouver, the Fraser Valley Regional District and the Capital Regional District) are:
+
+- up to $770; and
+- up to $1,045 for homes in northern or rural areas where the homeowner is 65 years or older, or the homeowner is a person with a disability.
+
+Homeowners may also be eligible for property tax deferment if they are 55 years or older or are financially supporting a dependent child.
+
+Learn More:
+
+To find out more about Home Owner Grant centralization starting this year, visit:
+https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant
+
+To find out whether you qualify for property tax deferment, visit:
+https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/defer-taxes
+
+People with questions about their assessed property values, including questions about challenging assessments, can contact BC Assessment: https://www.bcassessment.ca/
+
+### Media Contacts
+
+#### Ministry of Finance
+
+Media Relations
+250 387-5710
+
+#### Translations
+
+2021.01.05_HomeOwnerGrantThreshold_Chinese(traditional).pdf
+
+2021.01.05_HomeOwnerGrantThreshold_French.pdf
+
+2021.01.05_HomeOwnerGrantThreshold_Punjabi.pdf
+
+SHOW TRANSLATIONS
+https://news.gov.bc.ca/23519

@@ -1,0 +1,101 @@
+Title: BC Gov News
+URL: https://news.gov.bc.ca/releases/2019FIN0133-002479
+Fetched: 2026-11-28
+SHA-256 of the original: 2476c6c7bced75851ad6ca544fd1208abf5a062ecc69663613a6daaba2419161
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to main content
+- Skip to footer
+
+Print
+
+### Finance
+
+British Columbia News
+
+## B.C. Home Owner Grant confirmed for 2020
+
+https://news.gov.bc.ca/21307
+Friday, January 3, 2020 9:00 AM
+
+### Share
+
+### Information Bulletin
+
+###### Victoria
+
+Friday, January 3, 2020 9:00 AM
+
+### Share
+
+### Information Bulletin
+
+#### Victoria
+
+Friday, January 3, 2020 9:00 AM
+
+### Media Contacts
+
+#### Ministry of Finance
+
+Media Relations
+778 974-3341
+
+### More from this Ministry
+
+- Factsheets
+- Ministry Website
+- Ministry Photos
+- Ministry Videos
+
+### Featured Topics
+
+- BC Budget
+- Speculation and Vacancy Tax
+- Home Owner Grant
+- BC Assessment
+- Public Accounts
+
+### Featured Services
+
+- eTaxBC online services
+- Provincial Sales Tax Exemptions
+- Personal tax credits
+
+The 2020 homeowner grant threshold in British Columbia has been set at $1.525 million, maintaining that 92% of homeowners continue to be eligible for the B.C. Home Owner Grant.
+
+The threshold is down from $1.65 million in 2019 due to moderating housing prices throughout the province. The threshold has again been set to ensure the same percentage of residential property owners are below the threshold and eligible for the full, basic grant amount. In years prior, rapidly rising housing prices led to an increase in the threshold.
+
+The homeowner grant reduces the amount of property tax people pay to a municipality or to the Province for people who live in a rural area.
+
+The grant is reduced by $5 for every $1,000 of assessed value above the threshold, meaning eligible homeowners with properties assessed above the threshold receive a partial grant until it is fully phased out. Some low-income owners, such as seniors or people with disabilities, can also apply for a supplement that replaces any grant amount they lose due to the value of their home being over the threshold.
+
+The homeowner grant amounts are:
+
+- up to $570 for the basic homeowner grant.
+- up to $770 if the home is located in a northern or rural area. A “northern or rural area” means outside the Metro Vancouver, Fraser Valley and Capital Regional districts.
+- up to $845 for homeowners who are 65 years or older, or if the homeowner is a person with a disability or lives with a relative who has a disability.
+- up to $1,045 for homes in northern or rural areas where the homeowner is 65 years or older, or the homeowner is a person with a disability.
+
+The B.C. government reimburses municipalities for the full cost of the grant to ensure local government tax revenues are not affected.
+
+Homeowners may also be eligible for property tax deferment if they are 55 years or older or are financially supporting a dependent child.
+
+Learn More:
+
+To apply for a B.C. Home Owner Grant, visit: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant
+
+To apply for the seniors' low-income grant supplement, visit: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/home-owner-grant/senior/low-income
+
+To find out whether you qualify for property tax deferment, visit: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/defer-taxes
+
+People with questions about their assessed property values, including those about challenging their assessments, can contact BC Assessment: https://www.bcassessment.ca/
+
+### Media Contacts
+
+#### Ministry of Finance
+
+Media Relations
+778 974-3341
+https://news.gov.bc.ca/21307
