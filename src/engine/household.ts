@@ -193,6 +193,12 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
       bases.provincial[0] - bases.provincial[1],
       bases.beforeChildcareAndRecovery[0] - bases.beforeChildcareAndRecovery[1],
     );
+    // Provincial FTC changes slope where its local tax limit meets the withholding left after federal FTC.
+    // The residual is signed, so a zero-tax plateau cannot conceal the crossing from the joint search.
+    if (p.system === "quebec")
+      creditBoundaries.push(
+        ...result.list.filter(r => r.wh > 0).map(r => r.breakdown.provincialFtcCapacity - (r.wh - r.fFtc)),
+      );
     const reported = result.breakdown.provincialSupplements?.reported;
     const beforeAssistance =
       bases.beforeChildcareAndRecovery[0] -

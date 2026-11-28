@@ -229,6 +229,40 @@ test("joint elections search every direction and refine a different federal/prov
   assert.equal(result.provincial, 2.17);
 });
 
+test("joint refinement can improve a mesh point when neither axis move helps on its own", () => {
+  const chosen = minimizeJointPensionElections([10000, 0], [10000, 0], [], (f, q) => ({
+    value: 1000 * (f - q) ** 2 + Math.abs(f - 42.5),
+    coordinates: [],
+    result: undefined,
+  }));
+  assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [42.5, 42.5, 0]);
+});
+
+test("Quebec jointly optimizes the audit household at the provincial FTC limit", () => {
+  const y = years[1],
+    p = province(y, "QC");
+  const hh = input(
+    [
+      { ...senior(46000), fd: 5500 },
+      { age: 68, birthMonth: 1, ed: 500, fd: 10000, rrsp: 23000 },
+    ],
+    { useBpa: false, whRate: 0.15 },
+  );
+  const prior = householdAtPensionElection(y, p, hh, { federal: 22586, provincial: 15638.59 });
+  const witness = householdAtPensionElection(y, p, hh, { federal: 23000, provincial: 15292.9 });
+  const baseline = householdAtPensionElection(y, p, hh, { federal: 0 });
+  assert.ok(Math.abs(prior.netTotal - 10127.0303223) < 1e-8);
+  assert.ok(Math.abs(witness.netTotal - 10123.5734223) < 1e-8);
+  assert.ok(Math.abs(baseline.netTotal - 14880.35) < 1e-8);
+  for (const result of [household(y, p, hh), compute(y, p, hh)]) {
+    const split = result.breakdown.pensionSplit;
+    assert.equal(split?.federal.amount, 23000);
+    assert.equal(split.provincial?.amount, 15292.9);
+    assert.ok(Math.abs(result.netTotal - witness.netTotal) < 1e-8);
+    assert.ok(result.netTotal < baseline.netTotal);
+  }
+});
+
 test("an unavailable Quebec axis still searches the other axis's narrow benefit cliff", () => {
   for (const federalOnly of [true, false]) {
     const result = minimizeJointPensionElections(
