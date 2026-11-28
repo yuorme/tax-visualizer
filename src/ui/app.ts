@@ -849,17 +849,18 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   $("school-tax-label").textContent = net ? "School tax after the advance" : "School tax on your bill";
 }
 function render() {
-  void renderPage().catch(error => {
-    document.body.dataset.calculating = "false";
+  const revision = ++renderRevision;
+  void renderPage(revision).catch(error => {
+    if (revision !== renderRevision) return;
+    // Keep using the pending view's visibility rules until a successful render replaces these results.
+    hideTip();
+    document.body.dataset.calculating = "true";
     $("calculation-status").textContent = "Calculation unavailable";
     for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", "false");
-    queueMicrotask(() => {
-      throw error;
-    });
+    console.error(error);
   });
 }
-async function renderPage() {
-  const revision = ++renderRevision;
+async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
   renderPortfolio();
