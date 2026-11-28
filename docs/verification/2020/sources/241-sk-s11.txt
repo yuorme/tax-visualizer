@@ -1,0 +1,45 @@
+Title: Saskatchewan Tuition and Education Amounts
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s11/5008-s11-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 32a4106423bd45f7fa859372508f5e0940aabe87e2edbc91fe1fe1ea2f55a18a
+Publication date modified: 2020-11-16
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Schedule SK(S11)
+2020
+Protected B when completed
+Saskatchewan
+Tuition and Education Amounts
+Only the student completes this schedule and attaches it to their return.
+Complete this schedule using your 2019 notice of assessment or reassessment.
+For more information, see the Saskatchewan Information Guide and Guide P105, Students and Income Tax.
+Unused Saskatchewan tuition and education amounts claimed for 2020
+Note: If you resided in a province or territory other than Saskatchewan on December 31, 2019, enter your unused federal
+tuition, education, and textbook amounts from your 2016 notice of assessment or reassessment minus the part of those
+amounts that you claimed on line 323 of your 2017 and 2018 Schedule 1 and line 32300 of your 2019 return on line 1.
+1
+Unused tuition and education amounts:
+Enter your unused amounts from your 2019 notice of assessment or reassessment.
+2
+Enter the amount from line 26000 of your return on line 2 if it is $45,225 or less.
+If it is more than $45,225, enter the result of the following calculation:
+amount from line 8 of your Form SK428 ÷ 10.5% =
+3Enter the amount from line 37 of your Form SK428. –
+4Line 2 minus line 3 (if negative, enter "0") =
+5
+Your unused Saskatchewan tuition and
+education amounts claimed for 2020
+Enter whichever is less:
+amount from line 1 or line 4
+Enter the amount from line 5 on line 58560 of your Form SK428.
+Carryforward of unused amounts
+Complete this section to carry forward your unused amounts to a future year.
+6Amount from line 1 above
+7Amount from line 5 above –
+8Unused provincial amount available to carry forward to a future yearLine 6 minus line 7 =
+See the privacy notice on your return.
+5008-S11 E (20) (Ce formulaire est disponible en français.) Page 1 of 1
