@@ -11,7 +11,9 @@ import {
   workingIncomeOf,
 } from "./types.ts";
 
-type RetirementRule = NonNullable<Federal["payroll"]["employeeRetirement"]>["cpp" | "qpp"];
+type RetirementRule = NonNullable<NonNullable<Federal["payroll"]["selfEmployment"]>["params"]["retirement"]>[
+  | "cpp"
+  | "qpp"];
 
 export class UnsupportedRetirementPayrollError extends Error {
   readonly year: number;
@@ -76,6 +78,7 @@ function employeeElection(
   rule: RetirementRule,
 ) {
   if (!election) return { status: "none" as const };
+  if (rule.program === "qpp-no-retirement-stop") return { status: "ineligible-stop" as const };
   const stop = election.stop;
   const ageAtStop = age - (year - stop.year) - (stop.month < birthMonth ? 1 : 0);
   const params = rule.params;
@@ -106,7 +109,10 @@ function employeeElection(
  *  QPP uses Schedule U's full annual exemption and ceilings for optional employee elections. Withholding is
  *  separately estimated from monthly pay-period exemptions and each plan's contribution maximum. */
 function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings: number) {
-  const rules = fed.payroll.employeeRetirement;
+  // #237 supplies timing only for explicit business inputs. Employee-only history remains #239's scope.
+  const rules =
+    fed.payroll.employeeRetirement ??
+    (x.selfEmployment !== undefined ? fed.payroll.selfEmployment?.params.retirement : undefined);
   if (!rules) throw new UnsupportedRetirementPayrollError(fed.year);
   if (!Number.isSafeInteger(x.age) || x.age === undefined || x.age < 0)
     throw new RangeError("Retirement payroll requires a whole, nonnegative year-end age");
@@ -146,7 +152,7 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
     const withinAge =
       rule.program === "cpp-employee-retirement"
         ? age < rule.params.mandatoryStopAge || (age === rule.params.mandatoryStopAge && month <= birthMonth)
-        : age <= rule.params.mandatoryStopAge;
+        : rule.program === "qpp-no-retirement-stop" || age <= rule.params.mandatoryStopAge;
     const date = monthIndex({ year: fed.year, month });
     return withinAge && (election.from === undefined || date < election.from || (election.to ?? Infinity) <= date);
   });
