@@ -1,0 +1,354 @@
+Title: Seniors Financial Assistance Information booklet July 2022
+URL: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/dc2234f1-fd71-496c-9de7-079a1f90fc42/download/sh-seniors-financial-assistance-information-booklet-2022-07.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f658f78c43e39cfea410eef4980c3933fa1f1347d5188fde76787fbb10998d59
+Publication date modified: 2023-05-12
+PDF pages: all 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 12 ---
+
+Seniors Financial
+Assistance Programs
+July 2022
+Information bookletSuperseded
+
+--- PDF page 2 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet2
+Table of Contents
+Seniors Financial Assistance programs 3
+Who is eligible 3
+Benefit year 3
+Proof of income 3
+How to apply 3
+Alberta Seniors Benefit program 4
+Dental and Optical Assistance for Seniors programs 6
+Special Needs Assistance for Seniors program 8
+Seniors Home Adaptation and Repair Program 9
+Seniors Property Tax Deferral Program 10
+Additional information 11
+The information contained in this publication is subject to change. The most recent information is available on the
+Seniors and Housing website at alberta.ca/seniors-financial-assistance.aspx or by calling the Alberta Supports Contact
+Centre at 1-877-644-9992.Superseded
+
+--- PDF page 3 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet 3
+Seniors Financial Assistance programs
+Who is eligible
+This package allows you to apply for the following Seniors Financial Assistance programs:
+• Alberta Seniors Benefit
+• Dental and Optical Assistance for Seniors
+• Special Needs Assistance for Seniors
+You are eligible to apply for the Seniors Financial Assistance programs, if you meet all of the
+following criteria:
+• You are 65 years of age or older
+• You have lived in Alberta for at least three months before applying
+• You are a Canadian citizen, or have been admitted into Canada for permanent residency (landed or
+sponsored immigrant)
+• You and your spouse/partner have not chosen to defer receipt of the Old Age Security pension
+Benefit year
+Your previous year’s income will be used to determine benefits for the benefit year, which runs from
+July 1 of the current year to June 30 of the next year
+Proof of income
+You must provide proof of income to determine if you are eligible for the following Seniors Financial
+Assistance programs: Alberta Seniors Benefit, Dental and Optical Assistance for Seniors and Special
+Needs Assistance for Seniors
+With your consent, your income information will be obtained directly from the Canada Revenue Agency
+Only the income sources that are needed to determine your eligibility will be collected
+The minimum income used to calculate the Alberta Seniors Benefit is zero dollars For a couple,
+individual incomes are combined to determine eligibility If one member of the couple has a negative
+income (e g , from a business loss, etc ) that income is considered to be zero dollars when combined
+with their spouse’s income
+How to apply
+Complete your Seniors Financial Assistance application online at sfa alberta ca It’s quick, easy
+and secure
+Or, you may complete the enclosed application form, attach photocopies of all applicable documents
+and return using the enclosed envelope or one of the options described on page 11
+Once your Seniors Financial Assistance application has been processed, a letter will be sent to you to
+inform you what programs you are eligible forSuperseded
+
+--- PDF page 4 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet4
+Alberta Seniors Benefit
+The Alberta Seniors Benefit program is a monthly benefit paid to seniors with an annual income of
+$29,630 or less, or a senior couple with a combined annual income of $48,120 or less These income
+levels are guidelines only, and are for seniors whose income includes full Old Age Security pension
+The benefit is determined by:
+• the type of accommodation you live in
+• your marital/cohabitation status
+• your income (combined with your spouse/partner’s income if applicable)
+• receiving the federal Old Age Security pension (i e , having lived in Canada for 10 years)
+Maximum benefit available
+Accommodation and Marital/Cohabitation Status Maximum Annual Benefit
+(if eligible for Old Age Security)
+Homeowner, Renter or Lodge Resident
+Single Senior $3,431
+Senior Couple $5,146
+Other Residence Categories
+Single Senior $2,390
+Senior Couple $4,779
+Supplementary Accommodation Benefit
+The Supplementary Accommodation Benefit supports eligible seniors who reside in a designated
+supportive living or long-term care facility with monthly accommodation charges The amount received is
+determined by:
+• your personal income from all sources (line 15000 of the previous year’s income tax return) combined
+with your spouse/partner’s income (regardless of age)
+• the maximum monthly accommodation charge in designated supportive living and long-term care as
+set by Alberta Health
+• the monthly disposable income amount of at least $322 (this amount may be used for personal
+expenses such as personal hygiene, telephone, cable, etc )
+When a couple is required to live apart for health reasons, a review of eligibility is completed to consider
+the couple as two single seniors living in separate dwellings This is done by dividing the couple’s total
+combined income equally (50:50 split) and calculating benefits using the single senior income threshold
+Seniors whose monthly income from all sources is less than the current private room rate plus $322 may
+receive a benefit
+The Supplementary Accommodation Benefit is combined with the Alberta Seniors Benefit You will
+receive one combined payment each month
+Seniors with low income not eligible for the federal Old Age Security pension, who are residents of
+designated supportive living and long-term care facilities, are considered for the Supplementary
+Accommodation BenefitSuperseded
+
+--- PDF page 5 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet 5
+Benefits begin
+You are eligible to begin receiving benefits the month of your 65th birthday If you are a new Alberta
+resident, you are eligible to begin receiving benefits on the later of the following dates:
+• the month of your 65th birthday
+• the month following three months of permanent residency in Alberta (for example if you moved to
+Alberta on July 15, you are eligible to receive benefits on October 1)
+Retroactive benefits
+Benefits are paid retroactive for up to 11 months before the date your application is received, but not
+earlier than your 65th birthday or three months of permanent residency in Alberta
+Benefits end
+• the month after you leave Alberta to live in another province or country
+• the month following a recipient’s death
+Appeal process
+You may appeal a decision regarding your Alberta Seniors Benefit file or benefit amount
+Step1: Write a letter of appeal
+Send information and supporting documentation that will assist with the review of your file to:
+Director, Seniors Financial Assistance
+Seniors and Housing
+PO Box 3100
+Edmonton AB T5J 4W3
+Fax: 780-422-5954
+Or online at: seniors-housing alberta ca/submit-documents
+Step 2: Request a final review
+If your concern is not resolved, request a final review by the program by writing to:
+Assistant Deputy Minister
+Seniors and Strategic Services Division
+Seniors and Housing
+PO Box 3100
+Edmonton AB T5J 4W3
+Fax: 780-422-5954
+Or online at: seniors-housing alberta ca/submit-documents
+Step 3: Complete and return a Notice of Appeal form
+Once Step 2 is complete, a Notice of Appeal form will be mailed to you Follow the instructions provided
+with the formSuperseded
+
+--- PDF page 6 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet6
+Dental and Optical Assistance for Seniors programs
+The Dental Assistance for Seniors Program:
+Provides basic dental coverage to a maximum of $5,000 every five years This includes services such as
+examinations, scaling/root planing, fillings, root canals, extractions and dentures
+The Optical Assistance for Seniors Program:
+Provides funding towards the purchase of prescription eyeglasses to a maximum of $230 every three years
+Eye exams for seniors are funded by the Alberta Health Care Insurance Plan, once per benefit year (July 1
+to June 30)
+Who is eligible
+A senior’s total income as reported to the Canada Revenue Agency determines eligibility for the Dental and
+Optical Assistance for Seniors Programs For the 2022-23 benefit year (July 1, 2022 to June 30, 2023), your
+2021 income will be used to determine your eligibility The table below outlines the total income guidelines
+for this program and benefits available
+Marital status Total household annual
+income
+Dental benefits Optical benefits
+Single senior $0 to $29,630 100%
+(maximum coverage*)
+Up to $230
+$29,631 to $31,675 99 to 10%
+(partial coverage*)
+Up to $115
+Over $31,675 Not eligible Not eligible
+Senior couple
+(includes income of non-
+senior spouse)
+$0 to $59,260 100%
+(maximum coverage*)
+Up to $230
+$59,261 to $63,350 99 to 10%
+(partial coverage*)
+Up to $115
+Over $63,350 Not eligible Not eligible
+*Maximum or partial dental benefit coverage means you will be funded the percentage (%) of the fee
+as listed within the Dental Assistance for Seniors Program Schedule of Procedures and Fees For more
+information about the program’s fee schedule, including eligible dental services and fee rates, please visit:
+open alberta ca/publications/dental-assistance-for-seniors-program-schedule-of-procedures-and-feesSuperseded
+
+--- PDF page 7 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet 7
+Receiving dental services
+Prior to receiving a dental service, ask your dental provider to submit a predetermination (your cost
+estimate) to the Alberta Dental Service Corporation (ADSC) Your dental provider can determine how
+much the dental program will cover for your dental services and how much you will be responsible for
+If your dental provider does not offer direct billing, complete the ADSC reimbursement claim form and
+mail to ADSC You can also submit the dental claim directly to ADSC by creating an online account with
+them at my adsc org/login Your online account will also inform you of your remaining dental funding, if a
+previous claim has been paid, and allow you to update your address or banking information
+Receiving optical services
+Prior to receiving optical services, ask your optical provider to submit a predetermination (your cost
+estimate) to Alberta Blue Cross (ABC) Your optical provider can determine how much the optical
+program will cover for your optical services and how much you will be responsible for
+If your optical provider does not offer direct billing, complete the ABC reimbursement claim form and
+mail to ABC If you create an online account at ab bluecross ca/forms php you will be able to track if
+your claim has been paid
+For more information:
+To learn more about the dental and optical programs, you can visit
+alberta ca/dental-optical-assistance-seniors aspx
+For information about your claim:
+Dental
+Alberta Dental Service Corporation
+Toll-free: 1-800-232-1997
+Edmonton: 780-426-7526
+Alberta Dental Service Corporation
+200 - 17010 103 Ave NW
+Edmonton AB T5S 1K7
+www adsc org
+Optical
+Alberta Blue Cross
+Toll-free: 1-800-661-6995
+Edmonton: 780-498-8000
+Calgary: 403-234-9666
+Alberta Blue Cross
+PO Box 26000 Station Main
+Edmonton AB T5J 2P4
+www ab bluecross caSuperseded
+
+--- PDF page 8 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet8
+Special Needs Assistance for Seniors program
+The Special Needs Assistance for Seniors program provides a lump-sum payment to eligible seniors with
+low income towards the cost of appliances and specific health and personal supports The maximum
+assistance available is $5,105 in a benefit year (July 1 to June 30)
+Who is eligible
+A single senior’s or senior couple’s total annual income and the expense or item requested are used to
+determine the amount funded
+Seniors must complete the Seniors Financial Assistance application form to enroll in the program Once
+you are notified of your eligibility for Seniors Financial Assistance programs, you can make a claim by
+providing an estimate or receipt for an item funded by the program
+Income eligibility
+To be eligible for assistance, your total income (line 15000) of your tax return needs to meet these levels:
+Primary/Secondary Primary Only No Funding
+Single Senior $0 - $25,230 $25,231 - $29,630 Over $29,630
+Senior Couple $0 - $39,920 $39,921 - $48,120 Over $48,120
+What is covered
+For a full list of eligible items and program requirements or to apply online, visit alberta ca/seniors-
+special-needs-assistance aspx
+Or call the Alberta Supports Contact Centre toll-free at 1-877-644-9992 to request a Special Needs
+Assistance for Seniors Information BookletSuperseded
+
+--- PDF page 9 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet 9
+Seniors Home Adaptation and Repair Program
+The Seniors Home Adaptation and Repair Program provides low-interest home equity loans to help
+senior homeowners finance home repairs, adaptations and renovations
+The program provides a maximum loan amount of $40,000 A loan will be repaid upon the sale of the
+property, or earlier if the senior chooses with no penalty Monthly repayments are not required
+Who is eligible
+To qualify for a loan under this program you must meet all of the following criteria:
+• be age 65 years or older
+• be an Alberta resident for at least three months
+• own a residential property in Alberta
+• have an annual household income of $75,000 or less
+• maintain a minimum of 25 per cent equity in your home
+What is covered
+The Seniors Home Adaptation and Repair Program is designed to help cover the cost of home repairs,
+adaptations and renovations that help seniors remain safe and secure in their home Adaptations or
+repairs will be considered if they improve energy efficiency or increase the physical safety, mobility,
+independence or health and well-being for the senior homeowner
+Interest charge
+Simple interest (not compounded) will be charged once a loan is approved The interest rate is variable
+and is reviewed twice a year in April and October and may be adjusted accordingly
+Applying to the program
+You must complete and submit a Seniors Home Adaptation and Repair Program application form to
+apply to the program
+To request an application form or for more information on eligible items and current interest rate, visit
+alberta ca/seniors-home-adaptation-repair-program aspx or call the Alberta Supports Contact Centre
+toll-free at 1-877-644-9992Superseded
+
+--- PDF page 10 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet10
+Seniors Property Tax Deferral Program
+The Seniors Property Tax Deferral Program allows eligible senior homeowners to defer all or part of their
+property taxes through a low-interest home equity loan If you qualify, the Government of Alberta will
+pay your residential property taxes directly to your municipality on your behalf You re-pay the loan, with
+interest, when you sell the home, or sooner if you wish Monthly repayments are not required
+Who is eligible
+To qualify for the Seniors Property Tax Deferral Program, you must meet all of the following criteria:
+• be age 65 years or older
+• be an Alberta resident for at least three months
+• own a residential property in Alberta
+• have a minimum of 25 per cent equity in your home
+Only residential properties are eligible The home must be your primary residence (that is, the place
+where you live most of the time)
+If you owe arrears from previous years’ property taxes, you can still apply to the Seniors Property Tax
+Deferral Program, as long as you have a minimum of 25 per cent equity in your home
+Interest charge
+The Seniors Property Tax Deferral Program charges simple interest (not compounded) Interest charges
+start the day the program pays your residential property taxes to the municipality on your behalf and
+ends when the loan is paid in full The interest rate is variable and is reviewed twice a year in April and
+October and may be adjusted accordingly
+Applying to the program
+Complete and return a Seniors Property Tax Deferral application form to apply to the program
+For an application form or for information on the current interest rate, visit alberta ca/seniors-property-
+tax-deferral-program aspx or call the Alberta Supports Contact Centre toll-free at 1-877-644-9992Superseded
+
+--- PDF page 11 of 12 ---
+
+Seniors Financial Assistance Programs | Information booklet 11
+Additional information
+Collection of personal information
+The personal information provided to Alberta Seniors and Housing, including information provided by
+the Canada Revenue Agency, is collected under the authority of the Seniors Benefit Act (RSA 2000) and
+the Seniors Benefit Act General Regulation and managed in accordance with the Freedom of Information
+and Protection of Privacy Act (RSA 2000) The information will be used for the purpose of administering
+the Seniors Financial Assistance Programs, including the Alberta Seniors Benefit, Special Needs
+Assistance for Seniors, and Dental and Optical Assistance for Seniors programs
+Alberta Seniors and Housing will share your personal information with Alberta Health to enable that
+department to administer other programs for seniors
+Contact information
+Seniors financial assistance online services
+To apply for benefits and access financial and health support programs securely online, visit
+sfa alberta ca and follow the step-by-step instructions
+Upload documents online
+Easily send your applications, documents and updated information to any seniors financial assistance
+programs at seniors-housing alberta ca/submit-documents
+Website
+alberta ca/seniors-financial-assistance aspx
+Phone
+Alberta Supports Contact Centre
+Toll-free: 1-877-644-9992
+TTY users may access information on Government of Alberta programs at:
+Province-wide: 1-800-232-7215
+In Edmonton: 780-427-9999
+Remember to have your Personal Health Number (PHN) ready before calling
+Mail
+Seniors and Housing
+PO Box 3100
+Edmonton AB T5J 4W3
+Fax
+780-422-5954Superseded
+
+--- PDF page 12 of 12 ---
+
+Superseded

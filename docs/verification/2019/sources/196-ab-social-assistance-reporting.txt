@@ -1,0 +1,60 @@
+Title: CRA 2019 Federal Income Tax and Benefit Guide, page 24, line 14500 recipient attribution
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3
+Publication date modified: 2020-05-07
+PDF pages: 24 of 55
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 55 ---
+
+24
+Note
+Income earned on any of the above amounts (such as interest you earn when you invest lottery winnings)
+is taxable.
+■ most amounts received from a tax-free savings account (TFSA)
+Line 13010 – Scholarships, fellowships, bursaries, and artists’ project grants
+Report prizes and awards you received as a benefit from your employment or in connection with a business. This type of
+income is not eligible for the $500 basic scholarship exemption. If you received a research grant, see Line 10400 of this guide.
+Certain scholarships, bursaries, and artists’ project grants are not taxable, such as:
+■ elementary and secondary school scholarships and bursaries
+■ post-secondary school scholarships, fellowships, and bursaries received in 2019 are not taxable if you are considered a
+full-time qualifying student for 2018, 2019, or 2020
+For more information, go to canada.ca/taxes-students or see Guide P105, Students and Income Tax, and Income Tax
+Folio S1-F2-C3, Scholarships, Research Grants and Other Education Assistance.
+Lines 13499 to 14300 – Self-employment income
+Report on the appropriate lines your gross and net income (or loss) from self-employment. If you have a loss, show it in
+brackets.
+You have to file Form T1139, Reconciliation of 2019 Business Income for Tax Purposes, with your return for 2019 to keep a
+year-end that does not finish on December 31, 2019.
+Note
+You may have to make Canada Pension Plan contributions on your self-employment earnings. See Line 22200 of this
+guide.
+Guide T4002, Self-employed Business, Professional, Commission, Farming, and Fishing Income, contains more information
+you may need to help you calculate your self-employment income, including enhanced capital cost allowance calculations
+for certain property (for example, eligible zero-emission vehicles purchased after March 18, 2019).
+If you were a limited or non-active partner, report your net income (or loss) from rental operations on line 12600 of your
+return and your net farming income (or loss) on line 14100 of your return. Report other net income or other losses on
+line 12200 of your return.
+If you were an active partner and you received a T5013 slip, report on your return the amount from boxes 118, 121, 123, 125,
+and 127. Report your share of the partnership’s net income (or loss) shown in boxes 101, 103, 116, 120, 122, 124, and 126 on
+the applicable line of your return. If you did not receive this slip, follow the instructions on the applicable self-employment
+form and report your share of the partnership’s net income (or loss) on the applicable self-employment line of your return.
+For more information, call the CRA business enquiries line.
+If you have a tax shelter, see “Tax shelters” at the end of Step 2 – Total income of this guide.
+Line 14500 – Social assistance payments
+Report the amount shown in box 11 of your T5007 slip or the federal part of your Quebec Relevé 5 slip, unless you lived with
+your spouse or common-law partner when the payments were made. The spouse or common-law partner with the higher net
+income on line 23600 of their return (not including these payments or the deductions on line 21400 or line 23500 of their return)
+must report all the payments, even if that person’s name is not shown on the slip. If this amount is the same for both of you, the
+person named on the T5007 slip (or the prestataire on the federal part of the Relevé 5 slip) must report the payments.
+You do not have to report certain social assistance payments you or your spouse or common-law partner received for being
+a foster parent or for caring for an adult with a disability who lived with you. However, if the payments are for caring for
+your spouse or common-law partner or any person related to either of you, whoever has the higher net income must report
+those payments.
+You do not have to report income you received for social assistance payments under a program of the Government of
+Canada or the government of a province that meet the following conditions:
+■ the payments are made for the temporary care and upbringing of a child in need of protection
+■ the child would be considered your child if you did not receive payments under the program (the child is wholly
+dependent on you)

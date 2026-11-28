@@ -1,0 +1,76 @@
+Title: Alberta Seniors Benefit thresholds rates and percentages
+URL: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/ee17eadb-111f-445e-bb5b-83ae90f03c7b/download/sh-seniors-benefit-thresholds-rates-percentages-2021-07.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 7e658f07b8513b54c85399d4c6cf59364ea5d4921e7e78d21ca5076308e32f72
+Publication date modified: 2022-07-04
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages
+©2021 Government of Alberta | July 1, 2021 | Seniors and Housing
+Classification: Public
+Alberta Seniors Benefit
+Thresholds, rates and percentages
+Alberta Seniors Benefit
+Provides a benefit to eligible seniors with low income to assist with living expenses.
+Period July 1, 2020 July 1, 2021
+Single Couple Single Couple
+Total income thresholds Threshold: $28,785 Threshold: $46,745 Threshold: $29,285 Threshold: $47,545
+Non-Deductible Income Amounts Threshold: $21,515 Threshold: $32,205 Threshold: $21,925 Threshold: $32,820
+Residence Type:
+Homeowner, Renter, Lodge
+Resident, Long-term Care,
+Designated Supportive Living
+Max benefit: $3,431
+Percentage: 15.90
+Max benefit: $5,146
+Percentage: 15.94
+Max benefit: $3,431
+Percentage: 15.60
+Max benefit: $5,146
+Percentage: 15.64
+Residence Type:
+Other
+Max benefit: $2,390
+Percentage: 11.08
+Max benefit: $4,779
+Percentage: 14.81
+Max benefit: $2,390
+Percentage: 10.88
+Max benefit: $4,779
+Percentage: 14.53
+• Maximum benefits are listed in annual amounts. To calculate the monthly Alberta Seniors Benefit: begin with the applicable
+Maximum Benefit subtract [income used to calculate benefits multiplied by applicable percentage] divide by 12.
+• Minimum Benefit: $10 per month | Negative Result: Not eligible for benefit
+Supplementary Accommodation Benefit
+Provides a benefit to eligible seniors with low income who entered long-term care or designated supportive living
+after October 1, 2007.
+Period July 1, 2020 July 1, 2021
+Residence Type:
+Long-Term Care, Designated
+Supportive Living
+Maximum benefit: $8,340
+Private room rate: $2,074
+Monthly disposable income: $322
+Maximum benefit: $8,340
+Private room rate: $2,132
+Monthly disposable income: $322
+• Maximum benefits are listed in annual amounts. To calculate the monthly Supplementary Accommodation Benefit: begin
+with the monthly long-term care private room rate add the monthly disposable income, subtract senior's previous year’s
+monthly total income (less any Supplementary Accommodation Benefit provided to the senior in that previous year). The
+difference is the senior's monthly benefit to a maximum of $695.
+• Minimum Benefit: $10 per month | Maximum Benefit: $695 per month Negative Result: Not eligible for benefit
+Provides a benefit to eligible seniors with low income who resided in long-term care or designated supportive living
+before October 1, 2007.
+Period July 1, 2020 July 1, 2021
+Residence Type:
+Long-Term Care, Designated
+Supportive Living
+Maximum benefit: $14,259
+Percentage: 68.83
+Maximum benefit: $15,025
+Percentage: 69.83
+• Maximum benefits are listed in annual amounts.SupersededView the current version of this publication at https://open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages
