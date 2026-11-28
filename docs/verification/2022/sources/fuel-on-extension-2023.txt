@@ -1,0 +1,33 @@
+Title: Ontario 2022 c.23, Schedule 3 (gasoline tax extension)
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2022/2022-12/b036ra_e.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 61d8d3d17c687bacab149fba1af4880ffc218c10512b834c671978c4400c9c3f
+Publication date modified: 2022-12-08
+PDF pages: 1,12 of 19
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 19 ---
+
+1ST SESSION, 43RD LEGISLATURE, ONTARIO
+1 CHARLES III, 2022
+Bill 36
+(Chapter 23 of the Statutes of Ontario, 2022)
+An Act to implement Budget measures and to enact and amend various statutes
+The Hon. P. Bethlenfalvy
+Minister of Finance
+1st Reading November 14, 2022
+2nd Reading November 17, 2022
+3rd Reading December 6, 2022
+Royal Assent December 8, 2022
+
+--- PDF page 12 of 19 ---
+
+8
+SCHEDULE 3
+GASOLINE TAX ACT
+1 Clause 2 (1.1) (a) of the Gasoline Tax Act is amended by striking out “December 31, 2022” and substituting “December
+31, 2023”.
+Commencement
+2 This Schedule comes into force on the day the Progress on the Plan to Build Act (Budget Measures), 2022 receives Royal
+Assent.

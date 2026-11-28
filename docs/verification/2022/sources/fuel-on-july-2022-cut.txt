@@ -1,0 +1,102 @@
+Title: Ontario Tax Relief at the Pumps Act, 2022, Schedule 2
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2022/2022-04/b111ra_e.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: c927df0a7c1592a3996ff44d304bd38762214f5ec7f8ffb9892d155975a29f5b
+Publication date modified: 2022-04-14
+PDF pages: 1,6-7 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+2ND SESSION, 42ND LEGISLATURE, ONTARIO
+71 ELIZABETH II, 2022
+Bill 111
+(Chapter 13 of the Statutes of Ontario, 2022)
+An Act to amend the Fuel Tax Act and the Gasoline Tax Act with respect to
+a temporary reduction to the tax payable on certain clear fuel and on gasoline
+The Hon. P. Bethlenfalvy
+Minister of Finance
+1st Reading April 4, 2022
+2nd Reading April 7, 2022
+3rd Reading April 12, 2022
+Royal Assent April 14, 2022
+
+--- PDF page 6 of 7 ---
+
+4
+SCHEDULE 2
+GASOLINE TAX ACT
+1 Section 2 of the Gasoline Tax Act is amended by adding the following subsections:
+Temporary reduction to rate
+(1.1) Despite subsection (1) and subject to subsection (1.2), the tax provided for in subsection (1) shall be reduced by 5.7 cents
+per litre of gasoline if,
+(a) the tax is payable during the period beginning on July 1, 2022 and ending on December 31, 2022; or
+(b) the tax is payable after that period, but the gasoline in respect of which the tax is payable was purchased by a retailer
+during that period.
+Non-application of reduction to leaded gasoline
+(1.2) The reduction set out in subsection (1.1) does not apply to tax payable on leaded gasoline.
+2 Section 28 of the Act is amended by adding the following subsections:
+Limitation, overpayments resulting from temporary reduction
+(4.1) Despite subsections (1) and (4), no refund or application of an overpayment of tax shall be made under this section if the
+overpayment resulted from the payment of a greater amount of tax on gasoline than the amount that is actually payable after
+applying the reduction set out in subsection 2 (1.1) unless,
+(a) if the refund or application of an overpayment of tax is being sought by a collector or importer, the collector or importer
+makes an application in respect of the overpayment to the Minister on or before October 31, 2022 or any applicable later
+deadline prescribed by the Minister for the purposes of this clause, subject to subsection (4.3); or
+(b) if the refund or application of an overpayment of tax is being sought by a retailer or wholesaler who is not a collector or
+an importer, the retailer or wholesaler,
+(i) has made reasonable efforts to obtain the refund under section 28.1.1 from the person to whom the payment that
+resulted in the overpayment was made or has been required by the Minister under subsection 28.1.1 (7) to apply
+for the refund under this section, and
+(ii) makes an application in respect of the overpayment to the Minister on or before December 15, 2022 or any
+applicable later deadline prescribed by the Minister for the purposes of this clause, subject to subsection (4.3).
+Interest
+(4.2) Despite subsection (2), interest shall not be paid on a refund or applied on other liability in respect of an overpayment of
+tax described in subsection (4.1).
+Extension
+(4.3) The Minister may permit an application to be made at a later date than the applicable deadline under clause (4.1) (a) or
+subclause (4.1) (b) (ii) if, in the Minister’s opinion, there are mitigating circumstances explaining why the application could
+not be made before the applicable deadline.
+3 The Act is amended by adding the following section:
+Refunds for retailers and wholesalers, overpayment resulting from temporary reduction
+28.1.1 (1) A retailer or a wholesaler who is not a collector or an importer and who made a payment that resulted in an
+overpayment of tax described in subsection 28 (4.1) may apply to the Minister for a refund through the person from whom the
+retailer or wholesaler purchased the gasoline.
+Evidence on application
+(2) In making any application under subsection (1), the retailer or wholesaler shall provide to the person from whom the
+gasoline was purchased such information and documents respecting the overpayment as the Minister may require and shall do
+so in the form and manner specified by the Minister.
+Deadline
+(3) Subject to subsection (4), an application for a refund under this section must be made to the person from whom the gasoline
+was purchased on or before,
+(a) October 31, 2022; or
+(b) any applicable later deadline prescribed by the Minister for the purposes of this subsection.
+
+--- PDF page 7 of 7 ---
+
+5
+Extension
+(4) The Minister may permit an application to be made at a later date than the applicable deadline under subsection (3) if, in
+the Minister’s opinion, there are mitigating circumstances explaining why the application could not be made before the
+applicable deadline.
+Refund of overpayment or application to other liability
+(5) Upon receipt of an application under subsection (1), the person from whom the gasoline was purchased shall determine
+whether the amount claimed as an overpayment, or any portion of it, constitutes an overpayment and refund the amount, if any,
+determined to be an overpayment or apply it to other amounts owed to the person by the applicant in respect of a purchase of
+gasoline.
+Refusal of refund, notice
+(6) If the person from whom the gasoline was purchased determines that the amount claimed as an overpayment, or any portion
+of it, does not constitute an overpayment, the person shall provide notice to the applicant of the determination and the reasons
+for the determination.
+Exception
+(7) Where the Minister considers it appropriate to do so, the Minister may require a retailer or wholesaler referred to in
+subsection (1) to apply for refunds under section 28.
+Deemed refund by Minister
+(8) A refund made under this section shall be deemed to have been made by the Minister.
+4 Subsection 33 (2) of the Act is amended by adding the following clause:
+(m) providing for anything which, in the Minister’s opinion, is necessary or advisable to address any matters arising from
+the temporary reduction to the tax on gasoline provided for in subsection 2 (1.1), including any matters respecting refunds
+provided for in section 28.1.1.
+Commencement
+5 This Schedule comes into force on the day the Tax Relief at the Pumps Act, 2022 receives Royal Assent.
