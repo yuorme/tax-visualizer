@@ -1,0 +1,452 @@
+Title: CRA 2020 Federal Income Tax and Benefit Guide: lines 22200 and 31000
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0ab8cf03f7dd85f7acb58cd3c91711e322f3e0fefa0504a082737ffdd1e5a8de
+Publication date modified: 2021-07-15
+PDF pages: 1,20-21,26 of 35
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 35 ---
+
+15000-G(E)
+Table of contents – Federal Income Tax and Benefit Guide
+Page Page
+Is this income tax package for you? .................................. 3
+What’s new for 2020? ........................................................... 3
+Do you have to file a return? ............................................. 5
+Deceased persons.................................................................. 5
+Due dates, penalties, and interest ..................................... 5
+Due dates ............................................................................... 5
+Exceptions .......................................................................... 5
+Penalties ................................................................................. 6
+Interest.................................................................................... 6
+Interest you must pay to the CRA .................................. 6
+Interest paid to you by the CRA ..................................... 6
+Cancel or waive penalties or interest ................................. 6
+Gather all your documents................................................. 6
+What if you are missing information? ............................... 6
+Need help doing your taxes? ............................................. 6
+How to file your return ....................................................... 7
+Which income tax package should you use? .................. 7
+Forms and publications ....................................................... 7
+Exceptions .............................................................................. 7
+Definitions ............................................................................. 7
+Residential ties .................................................................. 7
+Deemed resident ............................................................... 8
+Non-resident ...................................................................... 8
+Other publications you may need ...................................... 8
+Step 1 – Identification and other information ................ 8
+Email address ........................................................................ 8
+Information about your residence ...................................... 9
+Information about you ......................................................... 9
+Marital status......................................................................... 9
+Did you know... .................................................................... 9
+Information about your spouse or common-law
+partner ................................................................................ 9
+Residency information for tax administration
+agreements (page 1 of your return) ................................ 9
+Elections Canada (page 2 of your return) .......................... 9
+Foreign property (page 2 of your return) .......................... 10
+Step 2 – Total income .......................................................... 11
+Report foreign income and other foreign amounts .......... 11
+Line 10100 – Employment income...................................... 11
+Security options benefits .................................................. 11
+Wage-loss replacement plan income .............................. 11
+Line 10400 – Other employment income ........................... 12
+Retirement income – Summary table ................................. 13
+Line 11300 – Old age security (OAS) pension ................... 14
+Line 11400 – CPP or QPP benefits ...................................... 14
+Line 11500 – Other pensions and superannuation ........... 14
+Line 11600 – Elected split-pension amount ....................... 14
+Line 11900 – Employment insurance and other
+benefits ............................................................................... 14
+Line 11905 – Employment insurance maternity and
+parental benefits and provincial parental insurance
+plan benefits ...................................................................... 15
+Line 12000 – Taxable amount of dividends (eligible and
+other than eligible) from taxable Canadian
+corporations ....................................................................... 15
+Amount of dividends (eligible and other than
+eligible) ........................................................................... 15
+Amount of dividends (other than eligible) ................... 15
+If you did not receive an information slip..................... 15
+Line 12100 – Interest and other investment income ........ 15
+Line 12200 – Net partnership income: limited or
+non-active partners only .................................................. 16
+Line 12700 – Taxable capital gains ..................................... 16
+Line 12900 – RRSP income .................................................. 16
+Line 13000 – Other income .................................................. 17
+Line 13010 – Scholarships, fellowships, bursaries, and
+artists’ project grants ........................................................ 18
+Lines 13499 to 14300 – Self-employment income ............. 18
+Line 14500 – Social assistance payments ........................... 18
+Other amounts you need to report throughout the
+return .............................................................................. 19
+Step 3 – Net income ............................................................ 19
+Line 20600 – Pension adjustment ....................................... 19
+Line 20700 – Registered pension plan (RPP)
+deduction ........................................................................... 19
+Line 21000 – Deduction for elected split-pension
+amount ............................................................................... 19
+Line 21200 – Annual union, professional, or like dues ... 19
+Line 21400 – Child care expenses ....................................... 20
+Line 22100 – Carrying charges and interest expenses ..... 20
+Line 22200 – Deduction for CPP or QPP contributions
+on self-employment and other earnings ....................... 20
+Request for refund of CPP contributions ...................... 21
+Line 22215 – Deduction for CPP or QPP enhanced
+contributions on employment income ........................... 21
+Line 22900 – Other employment expenses ....................... 21
+Line 23200 – Other deductions ........................................... 21
+Line 23600 – Net income ..................................................... 22
+Step 4 – Taxable income ..................................................... 23
+Line 25000 – Other payments deduction .......................... 23
+Line 25300 – Net capital losses of other years .................. 23
+Line 25600 – Additional deductions .................................. 23
+Step 5 – Federal tax.............................................................. 23
+Part A – Federal tax on taxable income ............................. 23
+Part B – Federal non-refundable tax credits ..................... 23
+Canada caregiver amount (information applies to
+lines 30300, 30400, 30425, 30450 and 30500 of your
+return) ............................................................................ 24
+Newcomers to Canada and emigrants .......................... 24
+Amounts for non-resident dependants ......................... 24
+Line 30300 – Spouse or common-law partner
+amount ........................................................................... 24
+Line 30400 – Amount for an eligible dependant .......... 25
+Line 30800 – Base CPP or QPP contributions through
+employment income ..................................................... 26
+Line 31000 – Base CPP or QPP contributions on
+self-employment and other earnings ......................... 26
+Line 31200 – Employment insurance premiums
+through employment ................................................... 27
+Line 31205 – Provincial parental insurance plan
+(PPIP) premiums paid .................................................. 27
+Line 31210 – PPIP premiums payable on
+employment income ..................................................... 27
+
+--- PDF page 20 of 35 ---
+
+20 5000-G(E)
+■ parity or advisory committee (or similar body) dues
+required under provincial or territorial law
+For more information, see interpretation bulletins IT-103,
+Dues paid to a union or to a parity or advisory committee,
+and IT-158, Employees’ professional membership dues.
+Line 21400 – Child care expenses
+You or your spouse or common-law partner may have paid
+someone to look after your child so one of you could earn
+employment or self-employment income, go to school, or
+do research. The expenses are deductible only if at some
+time in 2020 the child was under 16 years of age or had an
+impairment in physical or mental functions.
+Line 22100 – Carrying charges and
+interest expenses
+Claim the following carrying charges and interest you paid
+to earn income from investments:
+■ fees to manage or take care of your investments (other
+than any fees you paid for services in connection with
+your pooled registered pension plan, registered retirement
+income fund, registered retirement savings plan, specified
+pension plan, and your tax-free savings account)
+■ fees for certain investment advice (see Interpretation
+Bulletin IT-238, Fees Paid to Investment Counsel) or for
+recording investment income
+■ fees to have someone complete your return, but only if
+you have income from a business or property, if
+accounting is a usual part of the operations of your
+business or property, and if you did not use the amounts
+claimed to reduce the business or property income you
+reported. See Interpretation Bulletin IT-99, Legal and
+Accounting Fees
+■ most interest you pay on money you borrow for
+investment purposes, but generally only if you use it to
+try to earn investment income, including interest and
+dividends. However, if the only earnings your investment
+can produce are capital gains, you cannot claim the
+interest you paid
+■ legal fees you incurred relating to support payments that
+your current or former spouse or common-law partner, or
+the natural parent of your child, will have to pay to you
+Note
+Legal fees you incurred to try to make child support
+payments non-taxable must be deducted on line 23200 of
+your return. For more information, see Guide P102,
+Support Payments.
+Policy loan interest – To claim interest paid during the year
+on a policy loan made to earn income, ask your insurer to
+complete Form T2210, Verification of Policy Loan Interest
+by the Insurer.
+Refund interest – If the CRA paid you interest on an
+income tax refund, report the interest in the year you
+receive it on line 12100 of your return. If the CRA then
+reassessed your return and you repaid any of the refund
+interest in 2020, you can claim on line 22100 of your return,
+the amount you repaid, up to the amount you had reported
+as income.
+You cannot claim on line 22100 of your return any of the
+following amounts:
+■ the interest you paid on money you borrowed to
+contribute to a registered retirement savings plan, a
+pooled registered pension plan, a specified pension plan, a
+registered education savings plan, a registered disability
+savings plan, or a tax-free savings account (TFSA)
+■ safety deposit box charges.
+■ the interest part of your student loan repayments
+(although you may be able to claim a credit on line 31900
+of your return for this amount)
+■ subscription fees paid for financial newspapers,
+magazines, or newsletters
+■ brokerage fees or commissions you paid when you
+bought or sold securities. Instead, use these costs when
+you calculate your capital gain or capital loss. For more
+information, see Guide T4037, Capital Gains, and
+Interpretation Bulletin IT-238, Fees Paid to
+Investment Counsel
+■ legal fees you paid to get a separation or divorce or to
+establish custody of, or visitation arrangements for a child
+If you have a tax shelter, see “Tax shelters” at the end of
+Step 2 – Total income.
+Line 22200 – Deduction for CPP or
+QPP contributions on self-employment
+and other earnings
+Claim contributions you:
+■ have to make on self-employment and limited or
+non-active partnership income
+■ choose to make on certain employment income (see
+“Making additional CPP contributions” under line 30800
+of this guide)
+■ choose to make on your provincial income tax return for
+Quebec on certain employment income (see your Quebec
+provincial guide)
+The CPP or QPP contributions you have to make, or choose
+to make, will depend on how much you have already
+contributed to the CPP or QPP as an employee, as shown in
+boxes 16 and 17 of your T4 slips.
+Note
+Do not calculate CPP contributions for the income
+shown in box 81 on the T4 slips you received from a
+placement agency.
+Making additional CPP contributions
+You may be able to make CPP contributions on certain
+income when:
+■ No contribution was made (for example, tips not shown
+on a T4 slip)
+
+--- PDF page 21 of 35 ---
+
+215000-G(E)
+■ You had more than one employer in the year and the
+total CPP contributions on all T4 slips are less than the
+required amount
+For more information, see “Making additional CPP
+contributions” under line 30800 of this guide.
+How to calculate your contributions
+Contributions include a base and an enhanced amount.
+CPP and QPP rates for base contributions are different.
+Residents of a province other than Quebec on
+December 31, 2020
+■ If you contributed only to CPP, complete Schedule 8.
+■ If you contributed to QPP (even if also contributed to CPP)
+complete Form RC381, Inter-Provincial Calculation for
+CPP and QPP Contributions and Overpayments for 2020.
+Residents of Quebec on December 31, 2020
+■ If you contributed only to QPP, complete Schedule 8.
+■ If you contributed to CPP (even if also contributed to QPP)
+complete Form RC381, Inter-Provincial Calculation for
+CPP and QPP Contributions and Overpayments for 2020.
+If you were a member of a partnership, include on
+Schedule 8 or Form RC381 only your share of the net profit.
+You cannot use self-employment or partnership losses to
+reduce the CPP or QPP contributions you paid on your
+employment earnings.
+Your CPP or QPP contributions must be prorated, if in 2020
+one of the following situations applies:
+■ You were a CPP participant and turned 18 or 70 years of
+age or received a CPP disability pension
+■ You were a QPP participant and turned 18 years of age
+or received a QPP disability pension
+■ You were a CPP working beneficiary (see line 30800 of
+this guide) and elected to stop paying CPP contributions
+or revoked an election you made in a previous year
+■ You are filing a return for a person who died in 2020
+Note
+If you started receiving CPP retirement benefits in 2020,
+the CRA may prorate your basic exemption.
+Request for refund of CPP contributions
+Under the CPP, all requests for a refund of CPP
+over-contributions must be made within four years after the
+end of the year for which the request is being made.
+Line 22215 – Deduction for CPP or
+QPP enhanced contributions on
+employment income
+You can claim a deduction for the enhanced contributions
+on CPP and QPP pensionable earnings you contributed
+through your employment income.
+Whether you contributed to the CPP or QPP, the maximum
+allowable claim is $165.60.
+For more information, see Schedule 8 or Form RC381,
+whichever applies.
+Line 22900 – Other employment
+expenses
+You can claim certain expenses (including any GST/HST)
+you paid to earn employment income if the following two
+conditions apply:
+■ Your employment contract required you to pay them
+■ You did not receive an allowance for the expenses or the
+allowance you received is reported as income
+Note
+If you worked from home in 2020 due to Covid-19, you
+may be able to claim work-space in the home expenses
+and supplies. For more information, go to canada.ca/cra
+-home-workspace-expenses. You cannot deduct the cost
+of travel to and from work or other expenses, such as
+clothing.
+Repayment of salary or wages – You can claim salary or
+wages you reported as income for 2020 or a previous year if
+you repaid them in 2020. This includes amounts you repaid
+for a period when you were entitled to receive wage-loss
+replacement benefits or workers’ compensation benefits.
+However, you cannot claim more than the income you
+received when you did not perform the duties of your
+employment.
+Legal fees – You can claim the legal fees you paid in the year
+to collect or establish a right to salary or wages owed to you.
+The amounts claimed are not tied to the successful outcome
+of your case. However, the legal expenses must be incurred
+by you to collect or establish a right to collect an amount
+owed to you that, if received by you, would have to be
+included in your employment income. You must reduce
+your claim by any amount awarded to you for those fees or
+any reimbursement you received for your legal expenses.
+Employees profit-sharing plan (EPSP) – You may be
+eligible to claim as a deduction the excess EPSP amount
+contributed on your behalf to an EPSP. To calculate your
+deduction, get and complete Form RC359, Tax on Excess
+Employees Profit Sharing Plan Amounts.
+Complete Form T777, Statement of Employment Expenses,
+to provide the details of your deductions and calculations
+for your expenses (except those related to an EPSP).
+Guide T4044, Employment Expenses, contains Form T777
+and other forms you will need. The guide also explains the
+conditions that apply when you claim these expenses.
+Line 23200 – Other deductions
+Claim the allowable amounts not deducted elsewhere on
+your return. Specify the deduction you are claiming in the
+space provided on the return.
+If you have a tax shelter, see “Tax shelters” at the end of
+Step 2 – Total income of this guide.
+Income amounts repaid
+If in 2020 you repaid amounts you received and reported as
+income (other than salary or wages) for 2020 or a previous
+
+--- PDF page 26 of 35 ---
+
+26 5000-G(E)
+Line 30800 – Base CPP or QPP contributions
+through employment income
+CPP and QPP rates for base contributions are different.
+If you were a resident of a province other than Quebec on
+December 31, 2020, and you contributed only to the CPP,
+complete Schedule 8 to calculate your CPP contributions.
+However, if you contributed to the QPP (even if also
+contributed to the CPP) complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments for 2020.
+If you were a resident of Quebec on December 31, 2020,
+and you contributed only to the QPP, complete Schedule 8
+to calculate your QPP contributions. However, if you
+contributed to the CPP (even if also contributed to the QPP)
+complete Form RC381, Inter-Provincial Calculation for CPP
+and QPP Contributions and Overpayments for 2020.
+CPP working beneficiaries
+If you are 60 to 70 years of age, employed or self-employed,
+and you are receiving a CPP or QPP retirement pension,
+you must make contributions to the CPP or the QPP.
+However, if you are at least 65 years of age but under 70,
+you can elect to stop contributing to the CPP or revoke a
+prior-year election. For more information, see Form CPT30,
+Election to Stop Contributing to the Canada Pension Plan
+or Revocation of a Prior Election, and Schedule 8 or
+Form RC381, whichever applies.
+Making additional CPP contributions
+You may not have contributed to the CPP for certain
+income you earned through employment or you may have
+contributed less than required. This can happen if any of
+the following apply:
+■ You had more than one employer in 2020
+■ You had income, such as tips, from which your employer
+did not have to withhold contributions
+■ You were in a type of employment not covered under
+CPP rules, such as casual employment
+Generally, if the total of your CPP, QPP, or both contributions
+through employment, as shown in boxes 16 and 17 of
+your T4 slips, is less than $2,898 you can contribute 10.5%
+on any part of the income on which you have not already
+made contributions. The maximum income for 2020 on
+which you can contribute to the CPP is $58,700.
+To calculate and make additional CPP contributions
+for 2020, complete Form CPT20, Election to Pay Canada
+Pension Plan Contributions, and Schedule 8 or
+Form RC381, whichever applies. Form CPT20 lists the
+eligible employment income on which you can make
+additional CPP contributions.
+Tax-exempt employment income earned by a registered
+Indian or a person entitled to be registered as an Indian
+under the Indian Act – If you are a registered Indian, or a
+person entitled to be registered as an Indian under the
+Indian Act, with tax-exempt employment income and there
+is no amount shown in box 16 or 17 of your T4 slips, you
+may be able to contribute to the CPP on this income.
+For more benefit and tax information for aboriginal
+peoples, go to canada.ca/taxes-aboriginal-peoples.
+Overpayment
+If you were a resident of a province other than Quebec on
+December 31, 2020, and you contributed only to the CPP,
+do not claim more than $2,732.40 on line 30800 of your
+return for your base contributions on employment income.
+Do not claim more than $165.60 on line 22215 of your return
+for your enhanced contributions. Claim any overpayment
+on line 44800 of your return. If you made contributions to
+the QPP, complete Form RC381 to calculate your
+overpayment, if any.
+If you were a resident of Quebec on December 31, 2020,
+and you contributed only to the QPP, do not claim more
+than $2,980.80 on line 30800 of your return for your base
+contributions on employment income. Do not claim more
+than $165.60 on line 22215 of your return for your enhanced
+contributions. Claim any overpayment on your provincial
+income tax return for Quebec. If you made contributions to
+the CPP, complete Form RC381 to calculate your
+overpayment, if any.
+Even if you contributed less than the maximums noted
+above, you may have an overpayment because your claim
+must be prorated in certain situations in 2020, such as one
+of the following:
+■ You were a CPP participant and turned 18 or 70 years of
+age, or received a CPP disability pension
+■ You were a QPP participant and turned 18 years of age,
+or received a QPP disability pension
+■ You were a CPP working beneficiary and elected to stop
+paying CPP contributions or revoked an election made in
+a previous year
+■ You are filing a return for a person who died in 2020
+Notes
+If you started receiving CPP retirement benefits in 2020,
+your basic exemption may be prorated by the CRA.
+If you contributed to a foreign employer-sponsored
+pension plan or to a social security arrangement (other
+than a United States Arrangement), see Form RC269,
+Employee Contributions to a Foreign Pension Plan or
+Social Security Arrangement – Non-United States Plans
+or Arrangements.
+Request for refund of CPP contributions
+Under the Canada Pension Plan, you must ask for a refund
+of CPP over-contributions within four years after the end of
+the year for which the request is being made.
+Line 31000 – Base CPP or QPP contributions
+on self-employment and other earnings
+Claim, in dollars and cents, the total base CPP and QPP
+contributions calculated on your self-employment income
+and other earnings. For more information, see line 22200.
