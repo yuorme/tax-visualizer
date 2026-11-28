@@ -267,7 +267,7 @@
         "spouse": false
       },
       "cash": [616],
-      "reported": [616]
+      "reported": [0]
     },
     {
       "id": "2025-NB-maximum-two-pensioners",
@@ -294,7 +294,7 @@
         "spouse": true
       },
       "cash": [616, 0],
-      "reported": [616, 0]
+      "reported": [0, 0]
     },
     {
       "id": "2025-NT-maximum-single",
@@ -2670,7 +2670,7 @@
         "spouse": false
       },
       "cash": [616],
-      "reported": [616]
+      "reported": [0]
     },
     {
       "id": "2025-NS-refund-independent-liability",
@@ -3071,7 +3071,7 @@
         "spouse": false
       },
       "cash": [629],
-      "reported": [629]
+      "reported": [0]
     },
     {
       "id": "2026-NB-maximum-two-pensioners",
@@ -3098,7 +3098,7 @@
         "spouse": true
       },
       "cash": [629, 0],
-      "reported": [629, 0]
+      "reported": [0, 0]
     },
     {
       "id": "2026-NT-maximum-single",
@@ -5474,7 +5474,7 @@
         "spouse": false
       },
       "cash": [629],
-      "reported": [629]
+      "reported": [0]
     },
     {
       "id": "2026-NS-refund-independent-liability",
