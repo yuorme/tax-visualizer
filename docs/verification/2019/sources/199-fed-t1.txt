@@ -1,0 +1,119 @@
+Title: Income Tax and Benefit Return
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f8d64f264a5949865c60e10e52a4bae3751a9b0bdc8410d7d86d9293b1322081
+Publication date modified: 2019-11-27
+PDF pages: 3-4 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 8 ---
+
+Protected B when completed
+Attach only the documents (schedules, information slips, forms, or receipts) requested to support
+any claim or deduction. Keep all other supporting documents.
+Step 2 – Total income
+As a resident of Canada, you have to report your income from all sources both inside and outside Canada.
+The Income Tax and Benefit Guide may have additional information for certain lines.
+10100Employment income (box 14 of all T4 slips)
+10105
+Tax-exempt income for emergency services volunteers
+(See line 10100 in the guide.)
+10120Commissions included on line 10100 (box 42 of all T4 slips)
+10130Wage-loss replacement contributions (See line 10100 in the guide.)
+10400Other employment income +
+11300Old age security pension (box 18 of the T4A(OAS) slip) +
+11400CPP or QPP benefits (box 20 of the T4A(P) slip) +
+11410Disability benefits included on line 11400 (box 16 of the T4A(P) slip)
+11500
+Other pensions and superannuation (See line 11500 in the guide and complete line 31400 in the
+Worksheet for the return.) +
+11600Elected split-pension amount (Get and complete Form T1032.) +
+11700Universal child care benefit (UCCB) (See the RC62 slip.) +
+11701UCCB amount designated to a dependant
+11900Employment insurance and other benefits (box 14 of the T4E slip) +
+11905
+Employment insurance maternity and parental benefits and provincial
+parental insurance plan benefits
+12000
+Taxable amount of dividends (eligible and other than eligible) from taxable Canadian corporations
+(Complete the Worksheet for the return.) +
+12010
+Taxable amount of dividends other than eligible dividends, included on
+line 12000, from taxable Canadian corporations
+12100Interest and other investment income (Complete the Worksheet for the return.) +
+12200Net partnership income: limited or non-active partners only +
+12500Registered disability savings plan income (box 131 of the T4A slip) +
+Rental income 12599Gross 12600Net +
+12700Taxable capital gains (Complete Schedule 3.) +
+Support payments received 12799Total 12800Taxable amount +
+12900RRSP income (from all T4RSP slips) +
+13000Other income Specify: +
+13010Taxable scholarship, fellowships, bursaries, and artists' project grants +
+Self-employment income
+Business income 13499Gross 13500Net +
+Professional income 13699Gross 13700Net +
+Commission income 13899Gross 13900Net +
+Farming income 14099Gross 14100Net +
+Fishing income 14299Gross 14300Net +
+14400Workers' compensation benefits (box 10 of the T5007 slip)
+14500Social assistance payments +
+14600Net federal supplements (box 21 of the T4A(OAS) slip) +
+14700Add lines 14400, 14500, and 14600. (See line 25000 in Step 4.) =
+Ż +
+15000This is your total income.
+Add lines 10100, 10400 to 11400, 11500 to 11700, 11900, 12000,
+12100 to 12500, 12600, 12700, 12800, 12900 to 13010, 13500, 13700,
+13900, 14100, 14300, and 14700. =
+5006-R Page 3
+
+--- PDF page 4 of 8 ---
+
+Protected B when completed
+Step 3 – Net income
+15000Enter your total income from line 15000 from the previous page.
+20600
+Pension adjustment (box 52 of all T4 slips and
+box 034 of all T4A slips)
+20700
+Registered pension plan deduction
+(box 20 of all T4 slips and box 032 of all T4A slips)
+20800RRSP deduction (See Schedule 7 and attach receipts.) +
+20810
+Pooled registered pension plan (PRPP)
+employer contributions (amount from your
+PRPP contribution receipts)
+21000Deduction for elected split-pension amount (Get and complete Form T1032.) +
+21200Annual union, professional, or like dues (receipts and box 44 of all T4 slips) +
+21300Universal child care benefit repayment (box 12 of all RC62 slips) +
+21400Child care expenses (Get and complete Form T778.) +
+21500Disability supports deduction (Get and complete Form T929.) +
+Business investment loss 21699Gross 21700Allowable deduction +
+21900Moving expenses (Get and complete Form T1-M.) +
+Support payments made 21999Total 22000Allowable deduction +
+22100
+Carrying charges and interest expenses
+(Complete the Worksheet for the return.) +
+22200
+Deduction for CPP or QPP contributions on self-employment and other
+earnings (Complete Schedule 8 or get and complete Form RC381,
+whichever applies.) + •
+22215
+Deduction for CPP or QPP enhanced contributions on employment income
+(Complete Schedule 8 or get and complete Form RC381, whichever applies.) + •
+22400Exploration and development expenses (Get and complete Form T1229.) +
+22900Other employment expenses +
+23100Clergy residence deduction (Get and complete Form T1223.) +
+23200Other deductions Specify: +
+23300
+Add lines 20700, 20800, 21000 to 21500, 21700, 21900, 22000, and
+22100 to 23200. =
+Ż –
+23400This is your net income before adjustments.Line 15000 minus line 23300 (if negative, enter "0") =
+23500
+Social benefits repayment (If you reported income at line 11900 and the amount at line 23400 is
+greater than $66,375, see the repayment chart on the back of your T4E slip. If you reported income
+on lines 11300 or 14600, and the amount at line 23400 is greater than $77,580, complete the chart
+for line 23500 on the Worksheet for the return. Otherwise, enter "0".) – •
+23600This is your net income.Line 23400 minus line 23500 (if negative, enter "0") =
+5006-R Page 4
