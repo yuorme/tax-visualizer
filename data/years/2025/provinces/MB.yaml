@@ -29,7 +29,29 @@ credits:
     estimated: true   # renters credit taken at its maximum
 fuelTax: {gasoline: 0.125}   # $ per litre, from January 1, 2025
 
+propertyRelief:
+  - name: Homeowners affordability tax credit
+    program: mb-homeowners-school-tax-credit
+    scope: provincial
+    estimated: true   # a default-city bill's school tax is estimated from the reference division's mills and the home value
+    params:
+      max: 1500   # 2025 HATC; replaces the retired EPTC and percentage school-tax rebate
+      # Winnipeg School Division No. 1: school tax = assessed value x portion x mills / 1,000. Residential provincial ESL is 0.
+      reference: {assessmentPortion: 0.45, schoolMills: 14.630}
+  - name: Seniors school tax rebate
+    program: mb-senior-school-tax-rebate
+    scope: provincial
+    estimated: true   # on a default-city bill it reads the estimated school tax
+    params: {seniorAge: 65, max: 235, rate: 0.01, threshold: 40000}   # MB479 lines 38-44; nil at family income 63,500
+  - name: Renters affordability tax credit
+    program: mb-renters-affordability-senior
+    scope: provincial
+    params: {seniorAge: 65, ordinary: 575, seniorMax: 903.57, topUpMax: 328.57, rate: 0.008214}   # Income Tax Act s.5.6.1; annual formula, no monthly intermediate rounding
+
 sources:
+  - {label: "Winnipeg historical combined mill rates, 2026 and 2025", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/HistoricalCombinedMillRates.pdf"}
+  - {label: "CurrentAndHistoricalPortionPercentageRates.xlsx", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/CurrentAndHistoricalPortionPercentageRates.pdf"}
+  - {label: "The Income Tax Act, C.C.S.M. c. I10", url: "https://web2.gov.mb.ca/laws/statutes/archive/i010(2025-12-31).php?df=2025-11-06"}
   - {label: "Manitoba M.R. 64/90, quarterly junior benefits and application-quarter commencement", url: "https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
