@@ -1,0 +1,70 @@
+Title: CGS grants and contributions results 2023-2024: Iqaluit senior tax relief
+URL: https://www.assembly.nu.ca/sites/default/files/2025-06/TD-410-6%282%29-EN-Grants%20and%20Contributions%20Report%202023-24.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 80e3cf8f0301f4bcc2a3ffff318d21ffd07969310df67662cfea422d8a8fcca8
+Publication date modified: 2025-05-28
+PDF pages: 16-17 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 40 ---
+
+Grants and Contributions
+Results Reporting 2023-2024 16 | 40
+Senior Citizens and Disabled Persons Tax Credit
+The City of Iqaluit, the sole tax-based municipality in the territory, submits a comprehensive application
+supported by property tax notices for eligible recipients. Funding is disbursed upon receipt and
+acceptance of the application.
+Figure 7: Senior Citizen and Disabled Persons Tax Relief Expenditures 2021/22-2023/24
+Municipal Funding and Water and Sewage Subsidy Programs
+The Municipal Funding Program (MFP) allocates basic operational funding to each municipality in
+Nunavut based on the scale and scope of their operations and includes the following programs and
+services:
+• General Works
+• General Government Services
+• Protective Services
+• Transportation
+• Building Maintenance
+• Utilities
+• Planning and Lands Administration
+$311,000
+$292,000
+$261,000
+$230,000 $240,000 $250,000 $260,000 $270,000 $280,000 $290,000 $300,000 $310,000 $320,000
+2021/22
+2022/23
+2023/24
+
+--- PDF page 17 of 40 ---
+
+Grants and Contributions
+Results Reporting 2023-2024 17 | 40
+The Water and Sewage Subsidy Program (WSSP) supports municipal corporations to assist with the
+provision of water and sewage services and to subsidize costs and reduce user fees for these services.
+Figure 8: MFP and WSSP Expenditures 2021/22-2023-24
+Table 4: 2023-2024 MFP Funding Community Allocations
+Community MFP Amounts % Allocation WSSP Amounts % Allocation
+Arctic Bay 1,978,656.00 3.57% 184,828.00 2.28%
+Clyde River 1,657,875.00 2.99% 158,182.00 1.95%
+Grise Fiord 1,213,412.00 2.19% 126,611.00 1.56%
+Igloolik 2,438,896.00 4.40% 402,480.00 4.96%
+Iqaluit 2,189,307.00 3.95% 1,257,913.00 15.49%
+Kimmirut 1,800,330.00 3.24% 216,274.00 2.66%
+Kinngait 2,722,230.00 4.91% 331,590.00 4.08%
+Pangnirtung 2,100,840.00 3.79% 1,356,039.00 16.70%
+Pond Inlet 2,469,520.00 4.45% 221,653.00 2.73%
+$0
+$10,000,000
+$20,000,000
+$30,000,000
+$40,000,000
+$50,000,000
+$60,000,000
+$70,000,000
+2021/22 2022/23 2023/24
+Water and Sewage Subsidy Program $8,018,000 $8,018,000 $8,121,000
+Municipal Funding Program $48,429,000 $52,018,000 $55,491,000
+$48,429,000 $52,018,000 $55,491,000
+$8,018,000
+$8,018,000
+$8,121,000

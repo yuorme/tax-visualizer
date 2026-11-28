@@ -1,0 +1,40 @@
+Title: 2024
+URL: https://www.yellowknife.ca/consolidated-2024-budget?download=
+Fetched: 2026-11-28
+SHA-256 of the original: cf7ecebed5311868fcc57724b7c699900367e6cdba40ca5f5af16924d80d3896
+Publication date modified: 2024-07-09
+PDF pages: 33 of 133
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 33 of 133 ---
+
+BUDGET 2024 27
+GENERAL FUND – Mayor & Council
+Mayor and Council Budget 2022 2022 2023 2023 2024 2025 2026
+Budget Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+User Charges - 2 - 2 - - - (1)
+Total Revenue - 2 - 2 - - -
+Expenditures (by Activity)
+Community Assistance 702 655 750 738 783 811 844
+Public Inquiry & Communication 211 197 227 220 237 245 254
+Strategic Planning 140 132 148 150 156 162 169
+Legislation & Governance 352 330 377 368 398 405 417
+Total Expenditures (By Activity) 1,405 1,314 1,502 1,476 1,574 1,623 1,684
+Net Revenue (Expenditures) (1,405) (1,312) (1,502) (1,474) (1,574) (1,623) (1,684)
+Expenditures (By Object)
+Wages & Benefits 475 436 484 475 498 515 533
+General Services 63 43 124 113 135 128 131 (2)
+Materials 101 70 98 63 112 115 116 (3)
+Others 766 765 796 825 829 865 904 (4)
+Total Expenditures (By Object) 1,405 1,314 1,502 1,476 1,574 1,623 1,684
+Note:
+(1) Revenues are from flag sales.
+(2) Public relations and governance strategy work. 2024 Budget increased by $10,000 for the Arctic Inspiration Prize Award.
+(3) Travel, meeting expenses, memberships and subscriptions.
+(4) Community Grants and Tax Relief. City Council may make grants for purposes that, in the opinion of Council, will benefit the residents of the municipality. During budget
+deliberations Council sets the total dollar amount of grants to be given out during the year; specific allocations are recommended during the grant review process and approved
+by Council early each year. Property tax relief is provided for eligible senior and disabled property owners (to a maximum of $2,000 per year) on equal cost-sharing basis with
+the GNWT. The total amount of all grants make by the City must not exceed 2% of the previous year's unrestricted revenues.

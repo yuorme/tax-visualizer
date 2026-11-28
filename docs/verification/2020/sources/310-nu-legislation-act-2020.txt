@@ -1,0 +1,17 @@
+Title: Legislation Act s.142(69): regulation powers (official web-reader evidence)
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/5092
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+S.Nu. 2020,c.15, PDF page 73 of 86, printed page 73, subsection 142(69).
+Replaces section 5 of the property relief Act: the minister responsible for municipal
+and community affairs may regulate section 3 payments; the Finance Minister may
+regulate section 4 exemptions. Each minister may regulate other matters in their
+jurisdiction needed to implement the Act.
+This changes who may make regulations. It does not set a senior relief rate,
+cap, income threshold, residence period or claimant election.
+The specific commencement instrument for subsection 142(69) was not retrieved;
+do not treat the 2020 statute's year as an award-rule effective date.

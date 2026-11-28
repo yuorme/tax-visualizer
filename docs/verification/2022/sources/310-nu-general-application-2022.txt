@@ -1,0 +1,23 @@
+Title: NU relief application: current-year levy and residence (official web-reader evidence)
+URL: https://www.gov.nu.ca/sites/default/files/documents/2022-11/application_form_-_senior_citizens_people_with_disabilities_property_tax_relief_2.pdf
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Opening explanatory paragraph: relief is "equivalent to their current-year levy".
+Owners or part-owners must live in the home for at least 184 days each year.
+Annual applications are required; pre-eligibility arrears and interest remain payable.
+Part I, declaration of residence: residential/mobile unit, owner or part-owner,
+at least 184 days per year, and a specified tax year.
+Part II, 2a(i): senior must reach age 65 by December 31 of the current year;
+2a(ii) requires government ID showing birth date. Part II states that failure to
+provide the application and required evidence makes the owner ineligible.
+Part III: owner/residence attestation; approval by the GN is required.
+No income test, dollar cap, co-owner percentage allocation or graduated award
+schedule is printed in the retrieved text.
+The web reader returned named sections without PDF page numbers or a revision date.
+The official media landing page https://www.gov.nu.ca/en/media/1680 is labelled
+last updated November 3, 2022; that date is publication evidence, not a rule's
+legal commencement date. This cache is not an archived 2022 byte snapshot.
