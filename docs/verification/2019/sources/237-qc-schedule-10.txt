@@ -1,0 +1,96 @@
+Title: 2019 Schedule 10: QPIP deduction and credit
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f62022c6dba44dc8da4c72568183765d23a54770e31e327714013d15c1167653
+Publication date modified: 2019-11-13
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Protected B when completed
+T1-2019 Schedule 10Employment Insurance (EI) and Provincial
+Parental Insurance Plan (PPIP) Premiums
+Complete this schedule and attach it to your return to calculate EI and PPIP premium amounts if any of the following situations
+apply:
+• you reported only net self-employment income of $2,000 or more on lines 13500, 13700, 13900, 14100, and 14300 of
+your return
+• you reported net self-employment and employment income (including employment income from outside Canada) and the
+total of those incomes is $2,000 or more
+• box 10 of any of your T4 slips has a province or a territory of employment other than Quebec and you reported
+employment income (including employment income from outside Canada) of $2,000 or more
+For more information, see lines 31200 and 45000 in the guide.
+Part A – PPIP premiums payable on self-employment income
+54375 1
+Net business income
+(amount from line 27 of Schedule L of your provincial income tax return for Quebec)
+2Maximum insurable income
+3
+Employment income (box 14 of all your T4 slips(a), including employment
+income from outside Canada), or if there is an amount in box 56,
+enter that amount. –
+4Line 2 minus line 3 (if negative, enter "0") =
+5Enter the amount from line 1 or line 4, whichever is less.
+6PPIP rate on self-employment income ×
+7Multiply the amount on line 5 by line 6. (maximum $714.51) =
+Ż =
+Deduction for PPIP premiums on self-employment income:
+8Amount from line 7 × 43.683%
+Ż 9=
+Enter the amount from line 9 on line 22300 of your federal return.
+Tax credit for PPIP premiums on self-employment income:
+10Amount from line 7
+11Amount from line 9 –
+12
+Line 10 minus line 11. Enter this amount on
+line 31215 of your federal return. (maximum $402.39) =
+Ż =
+Do not complete Part B and Part C if the province of employment on all your T4 slips is Quebec.
+Part B – PPIP premiums payable on employment income
+54377 13
+Employment income from box 14 of all your T4 slips(a) for which the province or territory of
+employment is other than Quebec, including employment income from outside Canada and any
+exempt income earned outside Quebec
+14Maximum insurable income
+54388 15
+Total of PPIP insurable earnings from box 56 of all your T4 slips for which
+Quebec is the province of employment (if box 56 is blank, enter the amount
+from box 14 of the T4 slip(a)) –
+16Line 14 minus line 15 (if negative, enter "0") =
+Ż =
+17Enter the amount from line 13 or line 16, whichever is less.
+18PPIP rate on employment income ×
+19
+Multiply the amount on line 17 by line 18. Enter this
+amount on line 31210 of your federal return. (maximum $402.39) =
+Ż =
+(a) If you have employment income you did not get a T4 slip for, include that amount.
+Continue on the next page.
+5005-S10
+76,500.00
+0.934%
+76,500.00
+0.526%
+
+--- PDF page 2 of 2 ---
+
+Protected B when completed
+Part C – Employment insurance overpayment calculation
+Total EI insurable earnings (Total amount from box 24 of all your T4 slips(a). If box 24 is blank,
+use the amount from box 14 unless box 28 shows that the T4 earnings are EI-exempt.)
+20If the total amount is $2,000 or less, enter "0". (maximum $53,100)
+21EI rate on self-employment and other earnings ×
+22Multiply the amount on line 20 by line 21. (maximum $663.75) =
+23Total EI premiums (box 18 of all your T4 slips(b))
+24Amount from line 22 –
+25
+Line 23 minus line 24 (if negative, enter "0")
+Enter this amount on line 45000 of your federal return. =
+Ż =
+Enter on line 31200 of your federal return the amount on line 22 or line 23, whichever is less.
+(a) If you have employment income you did not get a T4 slip for, include that amount.
+(b) If you have employment income you did not get a T4 slip for, include the EI premiums shown on your pay stubs.
+See the privacy notice on your return.
+5005-S10
+1.25%
