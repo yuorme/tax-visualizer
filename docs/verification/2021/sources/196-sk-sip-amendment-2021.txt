@@ -1,0 +1,76 @@
+Title: SR 74/2021: SIP maxima, reductions, minimum and July commencement
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/127577/G2202125.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 08bf70783fbf674ab036c18d07b32c9ff1a3a3c08cb4ab7e996ad975f62c3dad
+Publication date modified: 2021-07-06
+PDF pages: 27-28 of 28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 27 of 28 ---
+
+455THE SASKATCHEWAN GAZETTE, 25 juin 2021
+SASKATCHEWAN REGULATIONS 74/2021
+The Saskatchewan Income Plan Act
+Section 11
+Order in Council 345/2021, dated June 16, 2021
+(Filed June 17, 2021)
+Title
+1 These regulations may be cited as The Seniors Income Plan Amendment
+Regulations, 2021.
+RRS c S‑25.1 Reg 3 amended
+2 The Seniors Income Plan Regulations are amended in the manner set forth in
+these regulations.
+Section 4 amended
+3 Subsection 4(1) is amended:
+(a) in clause (a) in the portion preceding subclause (i) by striking
+out “$270” and substituting “$300”; and
+(b) in clause (b) by striking out “$235” and substituting “$265”.
+Section 5 amended
+4 Clause 5(2)(a) is repealed and the following substituted:
+“(a) reduce the maximum benefit payable pursuant to subsection 4(1) to the
+person:
+(i) by $1.58 for every $1 reduction made to the person’s supplement in
+accordance with Table 1 in the case of a single person;
+(ii) by $1.715 for every $1 reduction made to the person’s supplement
+in accordance with Table 2 in the case of a person whose spouse or
+common‑law partner is a pensioner;
+(iii) by $4.688 for every $1 reduction made to the person’s supplement
+in accordance with Table 3 in the case of a person whose spouse or
+common‑law partner is not a pensioner or is not in receipt of an allowance;
+(iv) in the case of a person whose spouse or common‑law partner is in
+receipt of an allowance that is less than the maximum allowance:
+(A) by $1.58 for every $3 reduction made to the allowance of the
+spouse or common‑law partner in accordance with Table 4; and
+(B) by $1.58 for every reduction of less than $3 made to the
+allowance of the spouse or common‑law partner in accordance with
+Table 4”.
+New section 6
+5 Section 6 is repealed and the following substituted:
+“Minimum payment
+6(1) If a beneficiary is a resident of a facility and the amount of the benefit to which
+the beneficiary would be entitled for a month, as determined in accordance with
+these regulations, is greater than zero but less than $5 per month, the minimum
+payment to that beneficiary is $5 per month.
+
+--- PDF page 28 of 28 ---
+
+456THE SASKATCHEWAN GAZETTE, JUNE 25, 2021
+(2) If a beneficiary is not a resident of a facility and the amount of the benefit to
+which the beneficiary would be entitled for a month, as determined in accordance
+with these regulations, is greater than zero but less than $15 per month, the
+minimum payment to that beneficiary is $15 per month”.
+Coming into force
+6(1) Subject to subsection (2), these regulations come into force on July 1, 2021.
+(2) If these regulations are filed with the Registrar of Regulations after July 1, 2021,
+these regulations come into force on the day on which they are filed with the Registrar
+of Regulations, but are retroactive and are deemed to have been in force on and
+from July 1, 2021.
+REGINA, SASKATCHEWAN
+Printed by the authority of
+THE QUEEN’S PRINTER
+Copyright©2021
+Imprimé par l’Imprimeur
+de la Reine pour la Saskatchewan
+REGINA, (SASKATCHEWAN)
+©2021
