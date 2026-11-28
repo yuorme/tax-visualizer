@@ -158,6 +158,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [rule-t4114](rule-t4114.txt) | untitled | https://publications.gc.ca/collections/collection_2019/arc-cra/Rv1-36-2019-eng.pdf?download=1 | 2026-11-02 | `71823ca91df934f391fce8bbe1e1701a7681ccaa028ce2b50c1b64403720b856` |
 | [qc-guide-line-431](qc-guide-line-431.txt) | 2019 TP-1 guide: spouse credit transfer (line 431) | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-05 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
 | [qc-solidarity-guide](qc-solidarity-guide.txt) | Guide - Income Tax Return 2019 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-04 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
+| [fuel-nb-iea-2019-municipal-taxes](fuel-nb-iea-2019-municipal-taxes.txt) | IEA Energy Prices and Taxes for OECD Countries 2019: Canada municipal fuel taxes | https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf | 2026-11-27 | `c0003989318e410176aec0850c85b648542ce09131a08e77b5bdad5d79ccbdbb` |
 
 ## Provincial collection audit
 
