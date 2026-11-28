@@ -36,6 +36,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-on-bankruptcy-law](238-on-bankruptcy-law.txt) | 2ND SESSION, 42ND LEGISLATURE, ONTARIO | https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2021/2021-12/b043ra_e_corr.pdf | 2026-11-28 | `198cf92e72736ea9eab80a27ca76e80c0cddd88991810ea2e4d67494dc11f735` |
+| [238-on-enhancement-law](238-on-enhancement-law.txt) | 1ST SESSION, 42ND LEGISLATURE, ONTARIO | https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2021/2021-04/b269ra_e.pdf | 2026-11-28 | `34a8f0fbe678d1e4abdb76fa8dd6d4c441c16073022b44d6de550db00a69fd25` |
+| [238-on-guide](238-on-guide.txt) | ARCHIVED - Ontario Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2021/ontario/5006-pc/information-residents-ontario.html | 2026-11-28 | `e21cf74a234a2b7066ac0a1a6ef0af873ee46b5f4b53609a989229e73bafbcd8` |
+| [238-on-on479](238-on-on479.txt) | Ontario Credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-21e.pdf | 2026-11-28 | `8e1a37de52ecc2b9dcdd0b33fbbcdbfa83641f14a8a667f9e57d58396a22d76f` |
+| [238-on-on479-a](238-on-on479-a.txt) | Ontario Childcare Access and Relief from Expenses (CARE) Tax Credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-21e.pdf | 2026-11-28 | `7e2eab8ffcba7bbfb3e84e265128dd1b4c87ad2fb82493f9f812360c01e09ff6` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2021 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-21e.pdf | 2026-11-28 | `2f795e7ac982337ad0c3d3cdbe481fccaa948d9c16e643e67b3c1df4b3e76a89` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-21e.pdf | 2026-11-28 | `3dfa091c861ec634082f02269899c6bd6a749699a1e44634504c72335d385872` |
 | [239-fed-s8](239-fed-s8.txt) | 2021 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf | 2026-11-28 | `ff6fc5528d90cb929d47ba4ee45cb24b84589e961961bc988b55e66f42aec465` |

@@ -12,6 +12,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [238-on-guide](238-on-guide.txt) | ARCHIVED - Information for residents of Ontario | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2019/ontario/5006-pc/information-residents-ontario.html | 2026-11-28 | `c4f7a4d43acad9035e04ba575c3a618c6f129d076375f7c5a55c6b8acb84bf90` |
+| [238-on-on479](238-on-on479.txt) | Ontario Credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-19e.pdf | 2026-11-28 | `26f9389cf0b7e58a0c80b319f7ae41f3939cd8a1980e90c7ffbfa11d153938c9` |
+| [238-on-on479-a](238-on-on479-a.txt) | Childcare Access and Relief from Expenses tax credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-19e.pdf | 2026-11-28 | `db6b8b0f6250e8e26a36827c585184396aca5600920f835bfa468f5f37237e0d` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf | 2026-11-28 | `98e96f1d821fd9405dae93eb25ecc362b4260d15b202555ae482e40c5c2952ba` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-19e.pdf | 2026-11-28 | `f0a30ee19d88082d04e4888f9adb29b4e0892bbe0b73c298bacdf2440988b1ff` |
 | [239-fed-cpp-2012-rules](239-fed-cpp-2012-rules.txt) | CRA webinar: CPP working beneficiary rules effective January 2012 | https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/transcript-changes-canada-pension-plan-effective-january-1-2012.html | 2026-11-28 | `e81a0b877b3cd4da1abafced1cda92bcb913e48917cce78f0fe545dbb1077a6c` |
