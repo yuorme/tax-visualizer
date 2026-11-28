@@ -7,3 +7,5 @@ self.onmessage = (event: MessageEvent<CalculationJob>) => {
     self.postMessage({ error: error instanceof Error ? error.message : String(error) });
   }
 };
+
+self.onmessageerror = () => self.postMessage({ error: "Unable to read calculation input" });

@@ -721,6 +721,131 @@
       }
     },
     {
+      "id": "2026-QC-odd-cent-caps",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 100000,
+            "retirementIncome": [{ "type": "rppLifetime", "amount": 10000.01 }]
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 33870.74288675,
+        "breakdown.pensionSplit.federal.amount": 5000,
+        "breakdown.pensionSplit.provincial.amount": 5000
+      }
+    },
+    {
+      "id": "2026-QC-foreign-credit-joint",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "whRate": 0.15,
+        "people": [
+          { "age": 68, "birthMonth": 1, "fd": 5500, "retirementIncome": [{ "type": "rppLifetime", "amount": 46000 }] },
+          { "age": 68, "birthMonth": 1, "ed": 500, "fd": 10000, "rrsp": 23000 }
+        ]
+      },
+      "expected": {
+        "netTotal": 10123.5734223,
+        "breakdown.pensionSplit.federal.amount": 23000,
+        "breakdown.pensionSplit.provincial.amount": 15292.9,
+        "list.1.fFtc": 1163.1244223,
+        "list.1.pFtc": 336.8755777
+      }
+    },
+    {
+      "id": "2026-QC-foreign-credit-guard",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "whRate": 0.15,
+        "people": [
+          { "age": 68, "birthMonth": 1, "retirementIncome": [{ "type": "rppLifetime", "amount": 40000 }] },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "fd": 10000,
+            "rrsp": 14000,
+            "retirementIncome": [{ "type": "rrspWithdrawal", "amount": 10000 }]
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 11967.4,
+        "breakdown.pensionSplit.saving": 15,
+        "list.1.breakdown.ftc": 1500,
+        "breakdown.healthServicesFund": 150
+      }
+    },
+    {
+      "id": "2026-QC-childcare-claimant-switch",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "useCredits": true,
+        "childcare": {
+          "mode": "automatic",
+          "children": [{ "age": 5, "expenses": 6000, "qcEligibleExpenses": 6000 }],
+          "earnedIncome": [12000, 0]
+        },
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 30000,
+            "retirementIncome": [{ "type": "rppLifetime", "amount": 10000 }]
+          },
+          { "oth": 35000 }
+        ]
+      },
+      "expected": {
+        "netTotal": 6178.59,
+        "childcare.claims.0": 6000,
+        "childcare.claims.1": 0,
+        "breakdown.childcareCredit.income": 75000,
+        "breakdown.childcareCredit.applied": 4200,
+        "breakdown.pensionSplit.saving": 1121.4
+      }
+    },
+    {
+      "id": "2026-QC-recovery-coupling",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "useBpa": true,
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 100000,
+            "oas": true,
+            "retirementIncome": [{ "type": "rppLifetime", "amount": 1000 }]
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 280000,
+            "retirementIncome": [{ "type": "rrspWithdrawal", "amount": 20000 }]
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 155278.080358715,
+        "breakdown.pensionSplit.federal.amount": 0,
+        "breakdown.pensionSplit.provincial.amount": 10000,
+        "breakdown.pensionSplit.provincial.from": 1,
+        "list.0.breakdown.publicPensions.recoveryTax": 2201.4735,
+        "list.0.tiP": 117798.0165
+      }
+    },
+    {
       "id": "2026-ON-property-cliff",
       "year": 2026,
       "province": "ON",

@@ -135,6 +135,27 @@ export function household(y: YearData, p: Province, hh: Household, peopleIn: Per
 type HouseholdResult = ReturnType<typeof householdAtPensionElection> & {
   breakdown: ReturnType<typeof householdAtPensionElection>["breakdown"] & { pensionSplit?: PensionSplitResult };
 };
+
+/** Check whether the Quebec search can treat the federal election as independent of Schedule Q. */
+export function quebecPensionElectionsAreSeparable(
+  y: YearData,
+  p: Province,
+  hh: Household,
+  people: Person[],
+  federalBounds: number[],
+  baseline: HouseholdResult,
+) {
+  // Keep the joint search when a childcare claimant can change or when federal benefits/FTC affect Quebec.
+  if (hh.childcare || people.some(x => x.gis || x.allowance || (x.fd !== 0 && hh.whRate !== 0))) return false;
+  if (!people.some(x => x.oas)) return true;
+  // Without those interactions, each person's recovery is monotone in the federal transfer.
+  return [federalBounds[0] / 100, -federalBounds[1] / 100].every(federal =>
+    householdAtPensionElection(y, p, hh, { federal }, people).list.every(
+      (r, i) => (r.breakdown.netIncome.oasRecovery ?? 0) === (baseline.list[i].breakdown.netIncome.oasRecovery ?? 0),
+    ),
+  );
+}
+
 function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Person[][]): HouseholdResult[] {
   const baselines = variants.map(people => householdAtPensionElection(y, p, hh, { federal: 0 }, people));
   const peopleSets = variants.map(people => (people.length === 1 && hh.adults >= 2 ? [people[0], blank(0)] : people));
@@ -319,16 +340,8 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
   } else {
     // Every objective must be separable. In particular an OAS repayment or foreign-credit interaction
     // in a counterfactual cannot borrow the primary household's independence assumption.
-    const separable = peopleSets.map(
-      (people, i) =>
-        !hh.childcare &&
-        people.every(x => !x.gis && !x.allowance && (x.fd === 0 || hh.whRate === 0)) &&
-        [0, bounds.federal[0] / 100, -bounds.federal[1] / 100].every(federal =>
-          householdAtPensionElection(y, p, hh, { federal }, people).list.every(
-            (r, j) =>
-              (r.breakdown.netIncome.oasRecovery ?? 0) === (baselines[i].list[j].breakdown.netIncome.oasRecovery ?? 0),
-          ),
-        ),
+    const separable = peopleSets.map((people, i) =>
+      quebecPensionElectionsAreSeparable(y, p, hh, people, bounds.federal, baselines[i]),
     );
     // A foreign-dividend counterfactual must not drag every independent objective through a joint mesh.
     // These groups have exactly the same objective functions and bounds as their standalone searches.

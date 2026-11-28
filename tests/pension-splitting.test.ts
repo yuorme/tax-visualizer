@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
+import { quebecPensionElectionsAreSeparable } from "../src/engine/household.ts";
 import {
   blank,
   compute,
@@ -15,6 +16,7 @@ import {
   minimizeJointPensionElections,
   minimizePensionElection,
   type PensionElection,
+  pensionElectionBounds,
   pensionElectionPeople,
 } from "../src/engine/pension-splitting.ts";
 
@@ -238,16 +240,57 @@ test("joint refinement can improve a mesh point when neither axis move helps on 
   assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [42.5, 42.5, 0]);
 });
 
+test("a small Quebec joint search exhausts the cent lattice, including isolated interior points", () => {
+  const chosen = minimizeJointPensionElections([60, 40], [7, 3], [], (f, q) => ({
+    value: f === 0.59 && q === 0.05 ? -100 : 0,
+    coordinates: [],
+    result: undefined,
+  }));
+  assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [0.59, 0.05, -100]);
+});
+
+test("both Quebec half-caps floor odd cents, including explicit elections", () => {
+  const y = years[1],
+    p = province(y, "QC");
+  const hh = input([senior(10000.01), {}]);
+  assert.doesNotThrow(() => householdAtPensionElection(y, p, hh, { federal: 5000, provincial: 5000 }));
+  for (const election of [{ federal: 5000.01 }, { federal: 0, provincial: 5000.01 }])
+    assert.throws(() => householdAtPensionElection(y, p, hh, election), /exceeds eligible income or its cap/);
+});
+
+test("an automatic childcare claimant switch keeps Quebec on the joint search path", () => {
+  const y = years[1],
+    p = province(y, "QC");
+  const c = fixture.cases.find(c => c.id === "2026-QC-childcare-claimant-switch");
+  assert.ok(c);
+  const hh = input(c.household.people, { ...fixture.defaults, ...c.household } as Partial<Household>);
+  const bounds = pensionElectionBounds(y.federal, p, hh.people);
+  const zero = householdAtPensionElection(y, p, hh, { federal: 0 });
+  assert.equal(quebecPensionElectionsAreSeparable(y, p, hh, hh.people, bounds.federal, zero), false);
+  const before = householdAtPensionElection(y, p, hh, { federal: 2499.99 });
+  const at = householdAtPensionElection(y, p, hh, { federal: 2500 });
+  assert.deepEqual(before.childcare.claims, [0, 0]);
+  assert.deepEqual(at.childcare.claims, [6000, 0]);
+  assert.ok(Math.abs(before.netTotal - at.netTotal - 1121.4) < 1e-8);
+});
+
+test("Manitoba junior benefit includes the exact lower edge of the couple's next band", () => {
+  const y = years[1],
+    p = province(y, "MB");
+  const hh = input([senior(10925.96, 60), { age: 50, birthMonth: 1, oth: 3553.25 }]);
+  // The signed transfers cancel before the floor: $10,925.96 + $3,553.25 = $14,479.21 at either election.
+  for (const federal of [0, 5458.1]) {
+    const result = householdAtPensionElection(y, p, hh, { federal });
+    assert.deepEqual(result.breakdown.provincialSupplements?.payments[0].recipients, [678.4, 0]);
+  }
+});
+
 test("Quebec jointly optimizes the audit household at the provincial FTC limit", () => {
   const y = years[1],
     p = province(y, "QC");
-  const hh = input(
-    [
-      { ...senior(46000), fd: 5500 },
-      { age: 68, birthMonth: 1, ed: 500, fd: 10000, rrsp: 23000 },
-    ],
-    { useBpa: false, whRate: 0.15 },
-  );
+  const c = fixture.cases.find(c => c.id === "2026-QC-foreign-credit-joint");
+  assert.ok(c);
+  const hh = input(c.household.people, { ...fixture.defaults, ...c.household } as Partial<Household>);
   const prior = householdAtPensionElection(y, p, hh, { federal: 22586, provincial: 15638.59 });
   const witness = householdAtPensionElection(y, p, hh, { federal: 23000, provincial: 15292.9 });
   const baseline = householdAtPensionElection(y, p, hh, { federal: 0 });
