@@ -287,6 +287,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [196-yt-ysis-amendment](196-yt-ysis-amendment.txt) | Act to Amend the Seniors Income Supplement Act, SY 2008 c.21 | https://laws.yukon.ca/cms/images/LEGISLATION/acts/seinsu_amend.pdf | 2026-11-28 | `unavailable (fetch-source HTTP 403; manual browser evidence record)` |
 | [196-yt-ysis-regulation](196-yt-ysis-regulation.txt) | Yukon Seniors Benefit Regulation, O.I.C. 2017/121 | https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2017/2017-0121/2017-0121.pdf | 2026-11-28 | `unavailable (fetch-source HTTP 403; manual browser evidence record)` |
 | [196-yt-ysis-regulation-index](196-yt-ysis-regulation-index.txt) | Yukon Index of Regulations-S: Seniors Income Supplement Act | https://laws.yukon.ca/cms/index-of-regulations.html?catid=93&id=206%3Aindex-of-regulations-s&view=article | 2026-11-28 | `unavailable (fetch-source HTTP 403; manual browser evidence record)` |
+| [310-qc-grant-definitions](310-qc-grant-definitions.txt) | 2017 chapter 1 section 44: municipal grant enactment and family-income definition | https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2017A/102873.pdf | 2026-11-28 | `cb6869aee573a6475d64856bb12f3c1784c0e3998e6a6091f322742d6caab8c8` |
+| [310-qc-grant-form-fr](310-qc-grant-form-fr.txt) | TP-1029.TM (2018-10): French 2019 grant form and carryover maximum | https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1029.TM(2018-10).pdf | 2026-11-28 | `e1ff7d1b202374b915171618d82025146896331282ba6878dc53f20cfb736dc3` |
+| [310-qc-grant-form](310-qc-grant-form.txt) | TP-1029.TM-V (2018-10): 2019 municipal grant on 2018 return | https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2018-10).pdf | 2026-11-28 | `fde453009a11f9c4429615edf0cbe0183679731d137139bf9b0f3e2bcbcbf9e4` |
 
 ## Provincial collection audit
 

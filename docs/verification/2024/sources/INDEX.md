@@ -278,6 +278,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [196-yt-s2](196-yt-s2.txt) | Territorial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-s2/5011-s2-24e.pdf | 2026-11-28 | `f8bc8b60233d2e77633e0146c38093720e87b4e4088232947c765206b79abd22` |
 | [196-yt-ysis-briefing](196-yt-ysis-briefing.txt) | HSS Spring 2024: TAB 62 Income Supports | https://open.yukon.ca/information/de20b25e-b7d5-45ed-aacd-5ce4e968bec4/resource/de952db6-89b5-3efa-9f24-dd34b5f7df3b/download/hss_spring_2024.pdf | 2026-11-28 | `unavailable (fetch-source HTTP 403; manual browser evidence record)` |
 | [196-yt-ysis-current](196-yt-ysis-current.txt) | Apply for a low-income senior income supplement (current page; not historical rate evidence) | https://yukon.ca/en/ysis | 2026-11-28 | `unavailable (fetch-source HTTP 403; manual browser evidence record)` |
+| [310-qc-grant-form](310-qc-grant-form.txt) | TP-1029.TM-V (2023-11): 2024 municipal grant on 2023 return | https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2023-11).pdf | 2026-11-28 | `fd2ed10e2061a4aae3332d1eda9cd6967cfe4b5d00809723ff32131f2166cb73` |
 
 Regional carbon notes marked "manual" paraphrase official sources whose direct downloads were blocked or incomplete.
 Their headers disclose retrieval limits; a navigation-shell hash is not a hash of the underlying publication.
