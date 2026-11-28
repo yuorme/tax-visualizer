@@ -50,7 +50,7 @@ propertyRelief:
 
 sources:
   - {label: "Winnipeg historical combined mill rates, 2026 and 2025", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/HistoricalCombinedMillRates.pdf"}
-  - {label: "CurrentAndHistoricalPortionPercentageRates.xlsx", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/CurrentAndHistoricalPortionPercentageRates.pdf"}
+  - {label: "Winnipeg residential assessment portions (45%)", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/CurrentAndHistoricalPortionPercentageRates.pdf"}
   - {label: "The Income Tax Act, C.C.S.M. c. I10", url: "https://web2.gov.mb.ca/laws/statutes/archive/i010(2025-12-31).php?df=2025-11-06"}
   - {label: "Manitoba M.R. 64/90, quarterly junior benefits and application-quarter commencement", url: "https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}

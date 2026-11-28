@@ -246,6 +246,7 @@ export const SENIOR_STEPS = [
         const y = loadYear(2025);
         for (const province of y.provinces) {
           await p.selectOption("#home", province.code);
+          await settle(p);
           const credit = compute(y, province, household(people, active)).me.breakdown.seniorCredits;
           const ledgers = p.locator("#detail-body .ledger");
           for (const [index, label, value] of [
@@ -261,7 +262,12 @@ export const SENIOR_STEPS = [
             [1, "Less provincial age tax credit", credit.ageTaxApplied],
           ]) {
             const row = ledgers.nth(index).locator("tr").filter({ hasText: label });
-            if (value > 0.5) assert.equal(await row.locator("td").last().textContent(), `−${money(value)}`);
+            if (value > 0.5)
+              assert.equal(
+                await row.locator("td").last().textContent(),
+                `−${money(value)}`,
+                `${province.code}: ${label}`,
+              );
             else assert.equal(await row.count(), 0);
           }
         }

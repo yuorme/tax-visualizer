@@ -14,7 +14,7 @@ export async function checkTerritorialRelief(p) {
   const nu = "Nunavut senior property tax relief (Iqaluit and general area)";
   await seed(p, { home: "YT", homeValue: 300000, ...senior(65, 30000) });
   assert.equal(await amountOf(p, yt), "$500");
-  await expectTip(p, "#relief-tip-years", "2026 only", "Nunavut", "not modelled");
+  await expectTip(p, "#relief-tip-years", "2025 and 2026 only", "Nunavut", "not modelled");
   await expectTip(p, "#relief-tip-yukon", "50%", "75%", "$75", "OAS receipt", "territory-wide");
   await expectTip(p, "#relief-tip-yukon-residence", "January 1", "184 days", "183 days", "Successive-home", "Unknown");
   await expectTip(p, "#relief-tip-yukon-payment", "not in default", "$2,500", "Incomplete");
@@ -135,11 +135,12 @@ export async function checkTerritorialRelief(p) {
   assert.equal(await amountOf(p, nu), "Not modelled", "general-area custom bill has the same unresolved status");
   assert.equal(await p.locator("#property-bill-basis").isVisible(), false, "no invented Nunavut grant field");
   for (const home of ["YT", "NT", "NU"]) {
-    await p.selectOption("#home", home);
-    await p.selectOption("#tax-year", "2025");
-    await settle(p);
-    await expectTip(p, "#relief-tip-years", "2026 only");
-    for (const name of [yt, nt, nu]) assert.equal(await amountOf(p, name), undefined);
+    await seed(p, { year: 2025, home, homeValue: 300000, ...senior(70, 30000) });
+    await expectTip(p, "#relief-tip-years", "2025 and 2026 only");
+    assert.equal(
+      await amountOf(p, home === "NU" ? nu : home === "NT" ? nt : yt),
+      home === "NU" ? "Not modelled" : home === "NT" ? "$2,000" : "$500",
+    );
     await noSideScroll(p, `${home} 2025 coverage`);
   }
   await p.selectOption("#tax-year", "2026");
@@ -194,14 +195,18 @@ export async function checkPropertyRelief(p) {
   await expectTip(p, "#relief-tip-benefit", "benefit year", "previous year's income");
   await expectTip(p, "#relief-tip-deferral", "deferral and loan programs are excluded");
   await expectTip(p, "#relief-tip-allowance", "SAFER", "not modelled");
-  // 2025 has no programs: the year tooltip says why and the other controls go away.
+  // Both supported years expose relief; earlier years explain their exclusion in the tooltip.
   await p.selectOption("#tax-year", "2025");
   await settle(p);
-  await expectTip(p, "#relief-tip-years", "2026 only");
-  assert.equal(await p.locator("#relief-tips").isVisible(), false, "2025: no relief tooltips beyond the year notice");
+  await expectTip(p, "#relief-tip-years", "2025 and 2026 only");
+  assert.equal(await p.locator("#relief-tips").isVisible(), true, "2025: relief tooltips are available");
+  await p.selectOption("#tax-year", "2024");
+  await settle(p);
+  await expectTip(p, "#relief-tip-years", "2025 and 2026 only", "2024 results do not include");
+  assert.equal(await p.locator("#relief-tips").isVisible(), false);
   await p.selectOption("#tax-year", "2026");
   await settle(p);
-  await expectTip(p, "#relief-tip-years", "2026 only");
+  await expectTip(p, "#relief-tip-years", "2025 and 2026 only");
 
   // B.C.: gross is the default; the ordinary grant is min(570, 4,000 - 350) = 570 on a $4,000 bill.
   await type(p, "#property-tax-bill", "4000");
@@ -391,12 +396,12 @@ export async function checkOntarioQuebecRelief(p) {
     { "toronto-property-tax-increase-cancellation": 100 },
     "saved with the bill",
   );
-  // 2025 declares none of these programs: the Ontario tooltip, the Toronto inputs and the credit rows go with the year.
-  await p.selectOption("#tax-year", "2025");
+  // 2024 declares none of these programs: the Ontario tooltip, Toronto inputs and credit rows follow coverage.
+  await p.selectOption("#tax-year", "2024");
   await settle(p);
-  assert.equal(await p.locator("#relief-tip-ontario").isVisible(), false, "2025: no Ontario seniors tooltip");
-  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "2025: no Toronto inputs");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), undefined, "2025: no Toronto row");
+  assert.equal(await p.locator("#relief-tip-ontario").isVisible(), false, "2024: no Ontario seniors tooltip");
+  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "2024: no Toronto inputs");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), undefined, "2024: no Toronto row");
   await p.selectOption("#tax-year", "2026");
   await settle(p);
 
@@ -438,6 +443,18 @@ export async function checkOntarioQuebecRelief(p) {
   await openHome(p);
   assert.equal(await p.inputValue("#qc-potential-grant"), "", "old saves have no Quebec grant inputs");
   assert.equal(await amountOf(p, name), "Incomplete");
+  // #232: both amounts and explanatory thresholds follow the selected year.
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 35000) });
+  await p.selectOption("#tax-year", "2025");
+  await type(p, "#property-tax-bill", "4000");
+  assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), "$500");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,291");
+  await type(p, "#property-tax-bill", "");
+  await expectTip(p, "#relief-tip-toronto-prior", "6.9%", "$60,000");
+  await p.selectOption("#home", "QC");
+  await settle(p);
+  await expectTip(p, "#relief-tip-qc-years", "$62,900");
+  await p.selectOption("#tax-year", "2026");
   // Leave the page as other steps expect.
   await p.selectOption("#home", "ON");
   await settle(p);
@@ -531,9 +548,9 @@ export async function checkAtlanticRelief(p) {
   await noSideScroll(p, "St. John's net reload");
   await p.selectOption("#tax-year", "2025");
   await settle(p);
-  assert.equal(await p.locator("#relief-tip-stjohns").isVisible(), false);
+  assert.equal(await p.locator("#relief-tip-stjohns").isVisible(), true);
   assert.equal(await p.locator("#stjohns-survivor-allowance").isVisible(), false);
-  assert.equal(await amountOf(p, stjohns), undefined);
+  assert.equal(await amountOf(p, stjohns), "Default city bill only");
   await p.selectOption("#tax-year", "2026");
   await seed(p, { home: "NL", homeValue: 300000, ...senior(60, 0) });
   assert.equal(await amountOf(p, stjohns), undefined, "age 60 without confirmed Survivor Allowance has no reduction");

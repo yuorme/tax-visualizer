@@ -274,34 +274,35 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 - Sales tax (GST/HST/PST/QST/RST) on monthly taxable spending, estimated from household size and adjustable.
 - Property tax for owners: home value × the typical rate in each province's largest city, or, in the home
   province only, the household's own annual bill if entered. The bill also feeds property-based credits there.
-- Property-tax relief, tax year 2026 only (#223): BC's ordinary and senior Home Owner Grant (home value stands in for
-  the assessed value) and the low-income grant supplement (current income stands in for the previous year's, as in
+- Property-tax relief, tax years 2025–2026 (#223, #232): BC's ordinary and senior Home Owner Grant (home value
+  stands in for the assessed value) and the low-income grant supplement (current income proxies the prior year's, as in
   #21); Manitoba's homeowners credit on school tax, the seniors' school tax rebate and the renters credit's senior
   formula, which replace the old whole credit. Manitoba needs the bill's school tax, which is estimated for the
   default-city bill only. Earlier years keep their old results. See
   [rules, sources and limits](verification/22-property-tax-relief.md).
-- Property-tax relief for Ontario, Toronto and Quebec, tax year 2026 only (#224): Ontario's senior homeowners' property
-  tax grant and the senior schedule of the energy and property tax credit (net of the grant overlap), which replaces
-  the ordinary credit for a household with someone 64 at the prior year end; Toronto's cancellation of a low-income
-  senior's tax increase, on the default reference-city bill only, from a first-time-claimant estimate unless last
+- Property-tax relief for Ontario, Toronto and Quebec, tax years 2025–2026 (#224, #232): Ontario's senior homeowners'
+  property tax grant and the senior schedule of the energy and property tax credit (net of the grant overlap),
+  which replaces the ordinary credit for a household with someone 64 at the prior year end; Toronto's cancellation
+  of a low-income senior's tax increase, on the default reference-city bill only, from a first-time estimate unless last
   year's levy and earlier cancelled increases are stated, tested on gross income; and Quebec's grant for seniors to
   offset a municipal tax increase, from the municipality's stated potential grant, the preceding roll's awards and
   what co-owners claim. The page asks for those figures, each with a tooltip; Quebec's stay incomplete until given.
   Prior-year income and tax are proxied by this year's. The Toronto disability route is not modelled.
 
-- Atlantic property-tax relief, tax year 2026 only (#225): NS's rebate on preceding-year paid residential tax after
+- Atlantic property-tax relief (#225): NS's 2026 rebate on preceding-year paid residential tax after
   municipal relief; Halifax's broader low-income exemption, using distinct 2025/26 and 2026/27 tables; and St. John's
-  25% senior reduction. Municipal awards apply only to default reference-city bills. Halifax low-bill awards remain
-  qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program; repayable
-  deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholder entries.
+  25% senior reduction (2025–2026, #232). Municipal awards apply only to default reference-city bills. Halifax low-bill
+  awards remain qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program;
+  repayable deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholders.
+  NS's 2025 rebate and Halifax exemption await an uncapped municipal program: the assessment cap begins in 2026/27.
 
-- Territorial property-tax relief, tax year 2026 only (#226, completing #22): Yukon's ordinary and senior home owners'
+- Territorial property-tax relief, tax years 2025–2026 (#226, #232): Yukon's ordinary and senior home owners'
   grant, including the senior low-bill override and confirmed survivor route; Yellowknife's combined municipal and
   territorial senior relief on the default reference-city bill only. Regular residence, paid eligible taxes and sole
   ownership are stated estimates, with controls for exceptions and unknown conditions. Missing special facts leave
   relief incomplete. Gross and net Yukon bills reconcile under one grant id. Nunavut's separate Iqaluit and general-area
   awards remain explicitly not modelled, without an inferred dollar award. Repayable deferrals forgive no tax.
-  All property-relief coverage remains 2026 only; 2025 back-fill is tracked in #232.
+  Earlier-year relief back-fill is tracked in #310. The 2025 Halifax/NS prerequisite remains open under #232.
 
 **Fuel tax on gasoline**
 - Federal excise, provincial or territorial fuel tax and the regional transit tax of each province's reference
@@ -382,9 +383,10 @@ built.
   and PEI; historical back-fill remains separate.
 - Seniors' property tax grants and rebates (e.g. Ontario Senior Homeowners' Property Tax Grant). BC's Home Owner
   Grant with its senior schedule and low-income supplement, and Manitoba's seniors' school tax rebate, are
-  implemented for 2026 only (#223, below), as are Ontario's grant and senior credit schedule, Toronto's cancellation
-  and Quebec's municipal-increase grant (#224). Alberta and Saskatchewan have no in-scope program. The other
-  provinces follow in later slices of #22. Deferral programs are out: they delay tax, not reduce it.
+  implemented for 2025–2026 (#223, #232), as are Ontario's grant and senior credit schedule, Toronto's cancellation
+  and Quebec's municipal-increase grant (#224). The Atlantic and territorial programs are listed above, including
+  the pending 2025 Halifax/NS prerequisite. Alberta and Saskatchewan have no in-scope program.
+  Deferral programs are out: they delay tax, not reduce it.
 - RRIF/RRSP withdrawals and workplace pensions are entered as amounts. Not modelled: minimum RRIF withdrawals,
   deferring OAS or CPP, partial OAS from residency rules (full OAS is assumed).
 

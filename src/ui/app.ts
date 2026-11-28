@@ -830,10 +830,22 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   show("relief-toronto-carryover-field", torontoInputs());
   for (const f of ["years", "potential", "preceding", "others"])
     show(`relief-qc-${f}-field`, hasProgram("qc-senior-municipal-tax-increase-grant"));
+  const toronto = byCode(home)?.d.propertyRelief?.find(r => r.program === "toronto-property-tax-increase-cancellation");
+  if (toronto) {
+    const q = toronto.params;
+    $("relief-tip-toronto-prior").dataset.tip =
+      `Toronto cancels a low-income senior's property tax increase on the default reference-city bill only. Leave blank to estimate a first-time claimant's increase from the City's ${rateFmt(q.firstTimeIncreaseRate)} rate increase. Enter last year's bill to use the real increase. The City tests combined gross income of ${money(q.incomeLimit)} or less and an assessment of ${money(q.assessmentLimit)} or less; home value stands in for the assessment.`;
+  }
+  const quebec = byCode(home)?.d.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
+  if (quebec) {
+    const q = quebec.params;
+    $("relief-tip-qc-years").dataset.tip =
+      `Quebec's grant to offset a municipal tax increase needs ${q.ageAtPriorYearEnd} or over and ${q.ownershipYears} consecutive years of ownership at December 31 of the year before the bill (a spouse's earlier ownership counts), and family income of ${money(q.familyIncomeLimit)} or less (line 275, both spouses). This year's income and age stand in for the previous year's, so the grant is an estimate. Without the years it shows as incomplete.`;
+  }
   for (const id of BILL_RELIEF) show(`relief-applied-${id}-field`, net && hasProgram(id));
   $("relief-tip-years").dataset.tip = byCode(home)?.d.propertyRelief?.length
-    ? "Property-tax relief is modelled for 2026 only across the covered provinces and territories. Nunavut's separate Iqaluit and general-area awards remain not modelled. Other tax years show none, so their results exclude it."
-    : `Property-tax relief is modelled for 2026 only. ${YEAR} results do not include these programs, and switching to 2026 adds them where available.`;
+    ? "Property-tax relief is modelled for 2025 and 2026 only across the covered provinces and territories. Nunavut's separate Iqaluit and general-area awards remain not modelled. Other tax years show none, so their results exclude it."
+    : `Property-tax relief is modelled for 2025 and 2026 only. ${YEAR} results do not include these programs; they apply in 2025 and 2026 where available.`;
   const set = (id: string, value: string) => {
     const el = $<HTMLInputElement>(id);
     if (document.activeElement !== el) el.value = value;

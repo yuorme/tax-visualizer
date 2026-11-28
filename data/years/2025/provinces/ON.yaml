@@ -85,11 +85,12 @@ propertyRelief:
       firstTimeIncreaseRate: 0.069   # City's 2025 residential increase; levy x 0.069/1.069 for a first-time claimant
 
 sources:
+  - {label: "Ontario Taxation Act, 2007, s.104.1(7)-(8): $25 minimum above $0.50; nothing at $0.50 or less", url: "https://www.ontario.ca/laws/statute/07t11#BK205"}
   - {label: "Application for the 2025 Ontario Trillium Benefit and Ontario Senior Homeowners' Property Tax Grant", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-24e.pdf"}
   - {label: "2025 Ontario energy and property tax credit (OEPTC) - Calculation sheet for single seniors who have no children", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheet-single-senior-no-children.html"}
   - {label: "2025 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or common law seniors who have or do not have children", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-energy-property-tax-credit-oeptc-calculation-sheets/2025-ontario-energy-property-tax-credit-calculation-sheets/2025-ontario-energy-property-tax-credit-married-common-law-seniors-no-children.html"}
   - {label: "Ontario Senior Homeowners' Property Tax Grant (OSHPTG) Questions and Answers", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/ontario-senior-homeowners-property-tax-grant-oshptg-questions-answers.html"}
-  - {label: "Chapter 767", url: "https://www.toronto.ca/legdocs/municode/1184_767.pdf"}
+  - {label: "Toronto Municipal Code chapter 767, article 5.4 (tax increase cancellation)", url: "https://www.toronto.ca/legdocs/municode/1184_767.pdf"}
   - {label: "2025 City of Toronto Budget Summary", url: "https://www.toronto.ca/wp-content/uploads/2025/05/96a6-2025-City-of-Toronto-Budget-Summary.pdf"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
