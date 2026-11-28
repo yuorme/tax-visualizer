@@ -12,6 +12,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [196-fed-guide](196-fed-guide.txt) | CRA 2019 federal guide: age, pension and spouse credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf | 2026-11-28 | `dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3` |
+| [196-fed-qc-s2](196-fed-qc-s2.txt) | CRA 2019 federal qc-s2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-19e.pdf | 2026-11-28 | `093d15c431186574b10d8a574473185c74379a576d68530d52637581e0bf9fc3` |
+| [196-fed-qc-t1](196-fed-qc-t1.txt) | CRA 2019 Quebec-resident federal T1: Schedule 2 prior-credit subtotal | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-19e.pdf | 2026-11-28 | `c147a64ee1af10e33f58a3a9f82c026bcfc9b69d6875dceb6d78076879d85f14` |
+| [196-fed-s2](196-fed-s2.txt) | CRA 2019 federal Schedule 2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-19e.pdf | 2026-11-28 | `7ae556d93b06ed7a4e831b41d48d977bd23cd14ddcec8052218dcdc95166b7f9` |
+| [196-fed-worksheet](196-fed-worksheet.txt) | CRA 2019 federal worksheet: lines 30100 and 31400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-19e.pdf | 2026-11-28 | `a0bd59a6a39e9f1b889767e3943a0d1c9f28726341b5e0d5f637a94c322c622f` |
 | [238-fed-quebec-fee-abolition](238-fed-quebec-fee-abolition.txt) | Canada–Quebec childcare agreement: additional contribution abolished January 1 2019 | https://www.canada.ca/en/early-learning-child-care-agreement/agreements-provinces-territories/quebec-canada-wide-2021.html | 2026-11-28 | `985c9345d899da03c135c92b2d8b9afdc811ac0ad8e96d3052ce37d9a1f4bd1f` |
 | [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2019 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf | 2026-11-28 | `dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2019 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-19e.pdf | 2026-11-28 | `537e1b89a660badc6266cbb54ffb3e22a66ccd4dd7c9c15f9586b16746f963fb` |

@@ -15,6 +15,12 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-fed-guide](196-fed-guide.txt) | CRA 2023 federal guide: age, pension and spouse credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf | 2026-11-28 | `7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa` |
+| [196-fed-qc-s2](196-fed-qc-s2.txt) | CRA 2023 federal qc-s2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-23e.pdf | 2026-11-28 | `6cc5c1d038eade9db598e169afd9ee712daac4be3ce4e4f548081be42edd6cc8` |
+| [196-fed-qc-t1](196-fed-qc-t1.txt) | CRA 2023 Quebec-resident federal T1: Schedule 2 prior-credit subtotal | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-23e.pdf | 2026-11-28 | `ed7aede72fe792f1e764a6f37ae60465271c4f5facf4767def6c9cc28cf3e578` |
+| [196-fed-s2](196-fed-s2.txt) | CRA 2023 federal Schedule 2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-23e.pdf | 2026-11-28 | `13b3536543a2f3c1c0627197bab5249ac133cce61cef53d1bde9463a332c29b9` |
+| [196-fed-t1](196-fed-t1.txt) | CRA 2023 T1 Ontario: age eligibility and federal brackets | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-23e.pdf | 2026-11-28 | `4aedc003691a87b9d8acaedd3763b2e847d435804a9a865b7d7e5117081d7f61` |
+| [196-fed-worksheet](196-fed-worksheet.txt) | CRA 2023 federal worksheet: lines 30100 and 31400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-23e.pdf | 2026-11-28 | `0559b468e7faf7332a86bbe681e597b6047203b216a9db58db0b07fbb4f5b507` |
 | [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2023 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf | 2026-11-28 | `7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2023 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-23e.pdf | 2026-11-28 | `5d89cecdce1327474ff9c2507cfbeedc0756ae6f3728c1bd40642bc1644288e8` |
 | [238-qc-guide](238-qc-guide.txt) | 2023 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf | 2026-11-28 | `1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d` |

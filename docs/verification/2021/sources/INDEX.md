@@ -36,6 +36,12 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-fed-guide](196-fed-guide.txt) | CRA 2021 federal guide: age, pension and spouse credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf | 2026-11-28 | `b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996` |
+| [196-fed-qc-s2](196-fed-qc-s2.txt) | CRA 2021 federal qc-s2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-21e.pdf | 2026-11-28 | `da7eb702431d3c076f958fbc5db52027880911adf85026156ff265a1eacb3fdb` |
+| [196-fed-qc-t1](196-fed-qc-t1.txt) | CRA 2021 Quebec-resident federal T1: Schedule 2 prior-credit subtotal | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-21e.pdf | 2026-11-28 | `a5ea5380349ed18f1649eed7917a816806b509052832a78329df723aec20245b` |
+| [196-fed-s2](196-fed-s2.txt) | CRA 2021 federal Schedule 2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-21e.pdf | 2026-11-28 | `5117559b82f02ac91fc0caffbc7b752d34ea400bd148b56c044ec173927cf165` |
+| [196-fed-t1](196-fed-t1.txt) | CRA 2021 T1 Ontario: age eligibility and federal brackets | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-21e.pdf | 2026-11-28 | `8742e706d4b433b5649d67bc6559872af499f2ed293c32fe65ed8f8e34ebd436` |
+| [196-fed-worksheet](196-fed-worksheet.txt) | CRA 2021 federal worksheet: lines 30100 and 31400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-21e.pdf | 2026-11-28 | `fcb4ed321c24c7191c1846bd20a82f0b116a4c5ef02b9f1838e13e762ce3cdd9` |
 | [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2021 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf | 2026-11-28 | `b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2021 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-21e.pdf | 2026-11-28 | `b150daa97be794887717d4fb3b74ddbb4619b45d98abcf2f9dd4680e82f7e104` |
 | [238-qc-enhancement](238-qc-enhancement.txt) | Fall 2021 economic update: childcare enhancement, section E.1.1, table E.3 and chart E.1 | https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/mise-a-jour/AUTEN_updateNov2021.pdf | 2026-11-28 | `1ae635e0712117061014f30e335b9281553e326d34c864e06077961ff6d40bfa` |

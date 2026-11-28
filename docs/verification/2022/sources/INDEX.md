@@ -21,6 +21,12 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-fed-guide](196-fed-guide.txt) | CRA 2022 federal guide: age, pension and spouse credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-22e.pdf | 2026-11-28 | `902e17b14d90b8b84fecac6f1e83061c9afe4e77d52178ad9551ac78517db04a` |
+| [196-fed-qc-s2](196-fed-qc-s2.txt) | CRA 2022 federal qc-s2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-22e.pdf | 2026-11-28 | `883b0e4c2fb5acdb3d983eb8bd879f6f4e705ccf9775683fead78a3e5d3f157b` |
+| [196-fed-qc-t1](196-fed-qc-t1.txt) | CRA 2022 Quebec-resident federal T1: Schedule 2 prior-credit subtotal | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-22e.pdf | 2026-11-28 | `0ba7f25941598bfaa430331b2ad1f5ef2027d4f883aded807ad86d0abcfd6a8e` |
+| [196-fed-s2](196-fed-s2.txt) | CRA 2022 federal Schedule 2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-22e.pdf | 2026-11-28 | `67fb116a727acba11bc928c70ba6d4b038a0b02fab9db3575acf8eb2c55107fd` |
+| [196-fed-t1](196-fed-t1.txt) | CRA 2022 T1 Ontario: age eligibility and federal brackets | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-22e.pdf | 2026-11-28 | `ef81725f0c10371b4d5a6b8de5244bb84aa0161011e316e22a10a653596dcde2` |
+| [196-fed-worksheet](196-fed-worksheet.txt) | CRA 2022 federal worksheet: lines 30100 and 31400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-22e.pdf | 2026-11-28 | `4bc4a964be6b6df28f88b397446947e133eeaa23969016b4ae5ffca030227b37` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2022 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-22e.pdf | 2026-11-28 | `817a6576817204340e744a867673a2af8ca451b17e8650d196276873c78884e1` |
 | [238-qc-guide](238-qc-guide.txt) | 2022 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.G-V(2022-12).pdf | 2026-11-28 | `f172808325935bc1a873292076c84e6b291318483f99144bd1fe5e5757dd638c` |
 | [238-qc-schedule-c](238-qc-schedule-c.txt) | Schedule C – Tax Credit for Childcare Expenses | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D.C-V(2022-12).pdf | 2026-11-28 | `a50579471374cc4efafe67771c061786dad4f11fef7caabe30eab4425a58ebc5` |

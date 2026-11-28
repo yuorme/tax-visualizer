@@ -51,6 +51,12 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-fed-guide](196-fed-guide.txt) | CRA 2020 federal guide: age, pension and spouse credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-20e.pdf | 2026-11-28 | `0ab8cf03f7dd85f7acb58cd3c91711e322f3e0fefa0504a082737ffdd1e5a8de` |
+| [196-fed-qc-s2](196-fed-qc-s2.txt) | CRA 2020 federal qc-s2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-20e.pdf | 2026-11-28 | `75c0e746e2eca62d4508461e79477b12cc3dbfb1e5a9aecf970e2eed986c568c` |
+| [196-fed-qc-t1](196-fed-qc-t1.txt) | CRA 2020 Quebec-resident federal T1: Schedule 2 prior-credit subtotal | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-20e.pdf | 2026-11-28 | `f2dc9537f809f5bdd02fbcd7abe71bfa07987f240edd960f421a44839e2a053a` |
+| [196-fed-s2](196-fed-s2.txt) | CRA 2020 federal Schedule 2 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-20e.pdf | 2026-11-28 | `def6af383989c4684bfbd92a19e64f1fae5e155f6e2f5a1a23aeae25d04f2749` |
+| [196-fed-t1](196-fed-t1.txt) | CRA 2020 T1 Ontario: age eligibility and federal brackets | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-20e.pdf | 2026-11-28 | `2792e70a910ae1e728b20bfc77bd5b4a5358fdd6479b3a5a0759f137c9083cbe` |
+| [196-fed-worksheet](196-fed-worksheet.txt) | CRA 2020 federal worksheet: lines 30100 and 31400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-20e.pdf | 2026-11-28 | `5ec6440091598941bc17f86315f18e989f415b42df8d61d1d8939897d2a91952` |
 | [238-fed-2021-budget-act](238-fed-2021-budget-act.txt) | Budget Implementation Act 2021 No. 1, section 10 | https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html | 2026-11-28 | `779c56cc54377e7c4dcbfecd83b816bfff689d962bcf893fbc177ca5581a9976` |
 | [238-fed-covid-explanatory](238-fed-covid-explanatory.txt) | Finance Canada January 19 2021 explanatory notes, ITA 63(3.1) | https://fin.canada.ca/drleg-apl/2021/ita-lir-0121-n-eng.html | 2026-11-28 | `63823bb95214de1362cfb0a28f5a76266d60539fd04da92414758a62f2bf8a92` |
 | [238-fed-ita-section63](238-fed-ita-section63.txt) | Income Tax Act section 63, including enacted 2020–2021 special rules | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html | 2026-11-28 | `dbc4e06590ead65c5148bf4e0ccfb5c9669e646ec7a57c1e98242ea30fdeebe5` |
