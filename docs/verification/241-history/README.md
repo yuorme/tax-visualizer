@@ -201,6 +201,8 @@ boundaries test child capacity zero, partial, one dollar below full use, full us
 Existing `tests/notes.test.ts` now requires program-specific claimant wording for 2019–2024, retaining the
 unrelated Manitoba assertions. Existing `tests/pei-young-children.test.ts` replaces only the obsolete historical
 omission assertion with the exact reviewed lower-net-income/non-transfer mapping. Its other assertions remain.
+`tests/e2e/ledger-order.mjs` changes only the 2024 NB expectation to FTC before reduction and corrects its
+obsolete no-claimant-data comment. The orchestrator authorized this additional browser-test scope explicitly.
 
 The general claimant wording switches automatically from the data. The separate PE footer still contains its
 pre-existing sentence describing a 2025 coverage step; `src/` is outside this implementation's authorized scope.
@@ -326,11 +328,13 @@ existing annual verification work; this data-only back-fill does not change or r
 | 2023 | 2022–2023 | 375 | 124 | 113 | 15 | 3 | 5 |
 | 2024 | 2023–2024 | 442 | 122 | 143 | 15 | 3 | 2 |
 
-Validation on the branch containing completed main performance work: `npm ci`, `npm run format`, lint,
-typecheck, **4,966 tests** (zero failures/skips) and build pass. The 201 new targeted tests pass independently.
+Validation on the branch containing completed main performance work: `npm ci`, `npm run format` and
+`npm run check` pass, including lint, typecheck, **4,966 tests** (zero failures/skips), build and browser smoke.
+The 201 new targeted tests pass independently. Browser coverage is **62 pages, 391 states, 60 contrast scans**,
+including desktop, 430 px and 375 px in light and dark mode.
 The initial sandboxed run reached the build but macOS denied Chromium's Mach-port bootstrap registration.
 The full check repeated with browser-launch permission then found an obsolete 2024 NB ledger-order expectation
-in `tests/e2e/ledger-order.mjs`; the UI already renders the correct FTC-first order from data. Updating that
-additional test file awaits scope confirmation before the final full check. All six year-diff commands and
+in `tests/e2e/ledger-order.mjs`; the UI already renders the correct FTC-first order from data. After the approved
+expectation/comment correction, the final full check passed. All six year-diff commands and
 the report-isolation comparisons pass. `git diff --check` passes; the diff against main contains no `src/`
 changes, and all unrelated golden inputs, values and tolerances are preserved.
