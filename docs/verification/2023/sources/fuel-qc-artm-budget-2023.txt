@@ -1,0 +1,57 @@
+Title: ARTM Budget 2023: gasoline tax, printed page 16
+URL: https://www.artm.quebec/wp-content/uploads/2023/08/2415_ARTM_Budget_2023_WEB_HD_correction_aout_2023.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 777e5b79fab9c8956bb4a2ac3fffa4b0537421b8b35d91ce34ed732decb9a6ed
+Publication date modified: 2023-08-01
+PDF pages: 18 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 24 ---
+
+Contributions des automobilistes
+Pour assurer une partie du financement de
+ses activités, l’ARTM reçoit une contribution
+des automobilistes au transport collectif par
+le biais du droit d’immatriculation et de la taxe
+sur l’essence.
+Droit d’immatriculation
+Pour chaque véhicule de promenade de moins
+de 3 000 kg immatriculé sur son territoire, l’ARTM
+reçoit un droit d’immatriculation de 30 $. Ces
+revenus sont estimés à 62,9 M$ en 2023, soit une
+baisse de 2,8 % par rapport au budget 2022.
+Taxe sur l’essence
+Pour chaque litre d’essence vendu sur son
+territoire, l’ARTM reçoit 0,03 $ par le biais d’une
+taxe dédiée. Ces revenus sont estimés à 87,1 M$
+en 2023, soit une croissance de 2,8 % par rapport
+à l’exercice précédent.
+Autres revenus
+Les autres revenus de l’ARTM s’élèvent à
+44,5 M$ en 2023. Ils sont composés des revenus
+autonomes et des revenus des services hors
+territoire. La hausse prévue de 2,4 M$ est liée
+en grande partie à l’augmentation des revenus
+de publicité.
+Revenus autonomes
+Les revenus autonomes de l’ARTM proviennent,
+entre autres, d’activités connexes aux services
+réguliers de transport collectif. Parmi ces activités
+générant des revenus, on compte notamment :
+› Les services nolisés;
+› La publicité dans le métro, les trains,
+les autobus et les abribus;
+› La location d’espaces commerciaux
+associés aux services et aux équipements
+de transport collectif;
+› Les activités de formation et de consultation.
+Revenus des services hors territoire
+Afin d’assurer la continuité des services
+de transport collectif pour les territoires situés
+à l’extérieur de celui qui est sous la responsabilité
+de l’ARTM, des ententes ont été conclues avec
+ces municipalités qui sont desservies par exo.
+Les revenus de ces ententes généreront près
+de 4,5 M$ en 2023.
+16 › Budget 2023
