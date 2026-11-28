@@ -17,6 +17,12 @@ childAmount: {perChild: 1200, ages: under6}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
 propertyTax: {rate: 0.0100, city: "Iqaluit (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+propertyRelief:
+  - program: property-relief-not-modelled
+    name: Nunavut senior property tax relief (Iqaluit and general area)
+    scope: provincial
+    params:
+      reason: "Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit are not modelled: neither current award percentage nor cap is established."
 fuelTax: {gasoline: 0.064}   # $ per litre
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 26.3 million
 # vehicle-km ÷ 3,858 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
@@ -27,6 +33,9 @@ childBenefit:
   params: {perChild: 696, threshold: 22065, rateOneChild: 0.03, rateMoreChildren: 0.05}
   rateSource: its 2026 Bill 4   # T4114 gives the amounts and threshold, not the reduction rates
 sources:
+  - {label: "Nunavut Property Tax (general taxation area, excluding Iqaluit)", url: "https://www.gov.nu.ca/en/taxation-and-insurance/property-tax"}
+  - {label: "Iqaluit senior citizen application, Schedule A to By-law 656 (award unresolved)", url: "https://iqaluit.ca/sites/default/files/seniorcitizenapplicationtaxes.pdf"}
+  - {label: "Nunavut senior property tax relief policy (municipal authority, no award schedule)", url: "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-04/Senior_Citizens_and_People_with_Disabilities_Property_Tax_Relief_Policy.pdf"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
   - {label: "Statement of Benefits T5007", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/statement-benefits-t5007.html"}

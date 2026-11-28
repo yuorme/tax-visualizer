@@ -272,6 +272,14 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program; repayable
   deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholder entries.
 
+- Territorial property-tax relief, tax year 2026 only (#226, completing #22): Yukon's ordinary and senior home owners'
+  grant, including the senior low-bill override and confirmed survivor route; Yellowknife's combined municipal and
+  territorial senior relief on the default reference-city bill only. Regular residence, paid eligible taxes and sole
+  ownership are stated estimates, with controls for exceptions and unknown conditions. Missing special facts leave
+  relief incomplete. Gross and net Yukon bills reconcile under one grant id. Nunavut's separate Iqaluit and general-area
+  awards remain explicitly not modelled, without an inferred dollar award. Repayable deferrals forgive no tax.
+  All property-relief coverage remains 2026 only; 2025 back-fill is tracked in #232.
+
 **Fuel tax on gasoline**
 - Federal excise, provincial or territorial fuel tax and the regional transit tax of each province's reference
   city (the same largest city used for property tax: TransLink in Vancouver, ARTM in Montreal). Regional taxes

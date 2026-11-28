@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
 import { blank } from "../src/engine/types.ts";
@@ -353,4 +354,39 @@ test("St. John's Survivor receipt round-trips, old links default false, and inva
   assert.equal(readScenario("#s=1&year=2026", context)?.stjohnsSurvivorAllowance, false);
   assert.equal(readScenario('#s=1&stjohnsSurvivorAllowance="yes"', context)?.stjohnsSurvivorAllowance, false);
   assert.equal(scenarioHash(scenarioDefaults(context), context).includes("stjohnsSurvivorAllowance"), false);
+});
+
+test("territorial choices, days and net amounts round-trip and damaged fields fall back individually", () => {
+  const state = {
+    ...scenarioDefaults(context, 2026),
+    home: "ON", // the codec context intentionally contains a small province subset
+    territorialRelief: {
+      yukonResidence: "days",
+      yukonTaxStatus: "deferred",
+      yukonSurvivor: "confirmed",
+      nwtOwnership: "eligible",
+    },
+    yukonResidenceDays: 184,
+    propertyTaxBill: 2550,
+    propertyBillBasis: "net",
+    propertyReliefApplied: { "yukon-home-owners-grant": 450 },
+  };
+  assert.deepEqual(readScenario(scenarioHash(state, context), context), state);
+  const defaults = { yukonResidence: "jan1", yukonTaxStatus: "paid", yukonSurvivor: "none", nwtOwnership: "sole" };
+  const old = readScenario("#s=1&year=2026&home=%22YT%22", context);
+  assert.deepEqual(old?.territorialRelief, defaults);
+  assert.equal(old?.yukonResidenceDays, null);
+  const damaged = readScenario(
+    `#s=1&territorialRelief=${encodeURIComponent(
+      JSON.stringify({
+        yukonResidence: "days",
+        yukonTaxStatus: false,
+        yukonSurvivor: "widowed",
+        nwtOwnership: "unknown",
+      }),
+    )}&yukonResidenceDays=-1`,
+    context,
+  );
+  assert.deepEqual(damaged?.territorialRelief, { ...defaults, yukonResidence: "days", nwtOwnership: "unknown" });
+  assert.equal(damaged?.yukonResidenceDays, null);
 });

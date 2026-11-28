@@ -14,6 +14,17 @@ spouseAmount: federal
 employmentAmountCredit: true      # Yukon has its own Canada employment amount credit
 salesTax: {rate: 0.05, label: "5% GST"}
 propertyTax: {rate: 0.0100, city: "Whitehorse (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+propertyRelief:
+  - program: yukon-home-owners-grant
+    name: Yukon home owners' grant
+    scope: provincial
+    # Regular owner-occupier assumes Jan-1-to-application residence and paid eligible taxes; controls override these.
+    estimated: true
+    params:
+      seniorAge: 65
+      residenceDays: 184
+      ordinary: {rate: 0.5, maximum: 450, lowBillBelow: 200, minimumRemaining: 100}
+      senior: {rate: 0.75, maximum: 500}
 fuelTax: {gasoline: 0.062}   # $ per litre
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 353.8 million
 # vehicle-km ÷ 26,713 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
@@ -23,6 +34,7 @@ childBenefit:
   program: per-child-reduced
   params: {perChild: 966, threshold: 35000, rateOneChild: 0.025, rateMoreChildren: 0.05}
 sources:
+  - {label: "Yukon Home Owners Grant Act, ss.1, 2 and 9 (ordinary, senior, survivor and residence rules)", url: "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0110/2002-0110.pdf"}
   - {"label": "Yukon Tax", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.pdf"}
   - {"label": "Territorial Amounts Transferred from your Spouse or Common-Law Partner", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-s2/5011-s2-25e.pdf"}
   - {"label": "2026 Yukon Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1yt/td1yt-26e.pdf"}
