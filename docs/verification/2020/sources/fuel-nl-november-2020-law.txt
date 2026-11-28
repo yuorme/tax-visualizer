@@ -1,0 +1,28 @@
+Title: NL 2020 c22, gasoline tax reduction and commencement
+URL: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2020/2022.chp.htm
+Fetched: 2026-11-27
+SHA-256 of the original: 4a057d9f10e93b6cef490cdaf649ee5be19d5c6af11d5cfebab92bf4f1ed7d20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+CHAPTER 22
+
+AN ACT TO AMEND THE REVENUE ADMINISTRATION ACT NO. 2
+
+(Assented to November 5, 2020)
+
+Analysis
+
+1. S.51 Amdt.
+Tax levied on gasoline
+
+Be it enacted by the Lieutenant-Governor and House of Assembly in Legislative Session convened, as follows:
+
+SNL2009 cR-15.01
+as amended
+
+1. Paragraph 51(e) of the Revenue Administration Act is repealed and the following substituted:
+
+(e) on all other grades of gasoline, a tax of $0.145 per litre.
+
+©Queen's Printer
