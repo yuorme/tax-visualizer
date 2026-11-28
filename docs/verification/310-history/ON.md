@@ -161,11 +161,11 @@ do not substitute taxable income or remove GIS merely because it is non-taxable.
 calculated grant is greater than $0.50 but less than $25; $0.50 or less pays nothing. The current handler's
 continuous taper plus the endpoint cutoff does not implement that rule. At tax of at least $500 and single
 AFNI $49,900, the calculation is $3.83 and the statutory award is **$25**, not $3.83. At $50,000 it is zero.
-No existing parameter can express this floor. Following the repository's rule-shape convention, an exact-award
-handler needs a new id such as `ontario-senior-homeowners-property-grant-minimum-award`, coordinated with the
-same correction for 2025–2026 and independently verified tests. This is a shared implementation correction,
-not a historical formula change. Do not invent a 2019-specific formula or change the taper rate to approximate
-the minimum.
+No existing parameter can express this floor. The correction is now tracked separately in
+[#317](https://github.com/yuorme/tax-visualizer/issues/317), including its data parameter and independently
+verified tests; this research PR records the evidence and leaves that implementation to #317. This is a shared
+implementation correction, not a historical formula change. Do not invent a 2019-specific formula or change
+the taper rate to approximate the minimum.
 
 ## Senior OEPTC: annual parameters and figure locations
 
@@ -210,8 +210,9 @@ OEPTC = max(0, raw − overlap)
 
 The senior schedule **replaces** the ordinary OEPTC; it is not an additive senior bonus. The same-benefit-year
 grant belongs in the overlap, even though both use prior-year costs. At low income and $600 eligible tax,
-each year's property component is $600, grant $500, raw credit `$600 + E`, and final OEPTC `$100 + E`.
-Thus grant plus credit is `$600 + E`, not `$1,100 + E` or a total capped at $600.
+the property component `P` is $563, $572, $577 and $589 in 2019–2022, respectively, and $600 in 2023–2024.
+The grant is $500 and raw credit is `P + E`; overlap is `P + $500 − $600`, leaving final OEPTC `$100 + E`
+in every year. Thus grant plus credit is `$600 + E`, preserving the energy component above the property tax.
 
 **Existing-handler gap, not a historical change:** s.103.10(3) gives the family threshold to a senior with
 a qualified dependent; subsection (4) has a distinct shared-custody calculation. The official
@@ -277,7 +278,19 @@ or ownership-duration dates. If those cases are modelled, use a separate ownersh
 (for example `toronto-property-tax-increase-cancellation-pre2020-ownership`) and corresponding inputs;
 income/assessment amounts alone cannot encode them. No new id is needed for the common eligible household
 whose only changes are the annual limits and rate. Bylaw 107-2025 changes the ownership reference date from
-August 31 to October 31; do not backdate that administrative relaxation into these earlier years.
+August 31 to October 31 **for deferral only**: s.1C amends **767-5.3A**, not cancellation's **767-5.4A**.
+It does not establish an ownership-date change for cancellation.
+
+**Unresolved cancellation eligibility discrepancy:**
+[bylaw 170-2023](../2023/sources/310-on-toronto-bylaw-170.txt), s.1(2), PDF p.1, replaces cancellation's
+ELIGIBLE PROPERTY definition with residential classification and assessment limits only. The cached
+2023 Code's **767-5.4A**, PDF p.17, has the same wording; it does not repeat deferral's ownership-duration
+or principal-residence conditions. Yet the indexed **2024 application**, PDF p.2, cited above requires the
+principal residence to have been owned and occupied for at least one year. The statutory and administrative
+sources are not reconciled here. Retain the form's requirement as administrative evidence, while flagging
+its cancellation-specific legal basis and ownership reference date as unresolved. Do not import deferral's
+August 31/October 31 dates into cancellation or infer that cancellation's ownership requirements were abolished.
+Cancellation-specific authority or municipal clarification is needed before asserting an exact duration/date rule.
 
 **Amount and estimates:** supply the actual eligible prior levy and approved carryover when known.
 The existing fallback is `currentLevy × r / (1 + r)` with no carryover. The published `r` describes the City's
