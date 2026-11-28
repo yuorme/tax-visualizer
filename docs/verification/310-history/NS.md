@@ -9,8 +9,9 @@ available to qualifying owners of any age. Halifax's separate deferral/payment p
 not reduce the tax burden. There is no absent-program year to represent by omitting either program.
 
 **Implementation blockers:** 2019–2020 provincial eligibility differs from 2025; every requested Halifax
-year is uncapped by assessment, unlike the implemented 2026 handler. Also, the legislation exposes two
-existing provincial-model omissions: a $15 minimum and GIS age tested in the preceding rebate year.
+year is uncapped by assessment, unlike the implemented 2026 handler. The three shipped 2026 gaps—the
+$15 minimum, preceding-rebate-year GIS age test and Survivor Allowance route—are tracked separately in
+[issue #321](https://github.com/yuorme/tax-visualizer/issues/321); their implementation is outside this research PR.
 Do not copy the 2026 entry unchanged or conceal these differences with a very large assessment limit.
 
 ## Sources and exact locations
@@ -32,13 +33,13 @@ separately. Source headers contain retrieval dates, original URLs and SHA-256 ha
 | N22 | [2022 program release](../2022/sources/310-ns-program-2022.txt) | [June 27, 2022](https://news.novascotia.ca/en/2022/06/27/2022-property-tax-rebate-seniors) | Opening and eligibility bullets: half, $800, 2021 taxes |
 | N23 | [2023 program release](../2023/sources/310-ns-program-2023.txt) | [June 30, 2023](https://news.novascotia.ca/en/2023/06/30/applications-2023-property-tax-rebate-seniors-open-july-1) | Opening and eligibility bullets: half, $800, 2022 taxes |
 | N24 | [2024 program release](../2024/sources/310-ns-program-2024.txt) | [July 3, 2024](https://news.novascotia.ca/en/2024/07/03/applications-open-2024-property-tax-rebate-seniors) | Opening and eligibility bullets: half, $800, 2023 taxes |
-| F25 | [2025 application, existing cache](../22-property-tax-relief/sources/atlantic-ns-rebate-form-2025.txt) | [2025 form at the cached URL](https://beta.novascotia.ca/sites/default/files/documents/2-1781/property-tax-rebate-seniors-application-form-en.pdf) | PDF p.1: ages, 2024 paid taxes, municipal exemptions; URL is replaceable |
+| F26 | [2026 application, existing cache with misleading 2025 filename/title](../22-property-tax-relief/sources/atlantic-ns-rebate-form-2025.txt) | [2026 form at the cached URL](https://beta.novascotia.ca/sites/default/files/documents/2-1781/property-tax-rebate-seniors-application-form-en.pdf) | PDF p.1: GIS/Allowance in 2026, 2025 paid taxes, municipal exemptions; URL is replaceable |
 | H18 | [2018/19 Halifax form](../2019/sources/310-ns-halifax-preceding-2018.txt) | [2018 application](https://cdn.halifax.ca/sites/default/files/documents/home-property/property-taxes/TaxExemp_Form_Fillable_2018.pdf) | PDF pp.2–3, Table T on p.3; required for 2019's preceding bill |
 | H19 | [2019/20 Halifax guide](../2019/sources/310-ns-halifax-guide-2019.txt) | [2019/20 guide](https://www.halifax.ca/sites/default/files/documents/about-halifax/Affordable%20Access%20Information%20Guide_0.pdf) | PDF p.5 Table T; p.3 household/ownership rules |
 | H20 | [2020/21 Halifax guide](../2020/sources/310-ns-halifax-guide-2020.txt) | [2020/21 guide](https://www.halifax.ca/sites/default/files/documents/about-halifax/Affordable%20Access%20Information%20Guide.pdf) | PDF p.5 Table T explicitly dated 2020–2021; p.3 eligibility |
 | H21 | [Guide with explicit 2021/22 table](../2023/sources/310-ns-halifax-guide-2023.txt) | [Underscore-2023 guide](https://cdn.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide_2023.pdf) | PDF p.5 Table T says 2021–2022; NOT evidence for 2023/24 |
 | H22 | [2022/23 Halifax guide](../2022/sources/310-ns-halifax-guide-2022.txt) | [May 2022 guide](https://www.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide-may-2022-final_0.pdf) | PDF p.5 Table T explicitly dated 2022–2023 |
-| C22 | [2022 council report/old and new order](../2022/sources/310-ns-halifax-amendment-2022.txt) | [May 3, 2022 report](https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/220503rc1512.pdf) | PDF pp.5–7 discussion/tables; pp.9–13 redline AO10; p.14 amending text |
+| C22 | [2022 council report/old and new order](../2022/sources/310-ns-halifax-amendment-2022.txt) | [May 3, 2022 report](https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/220503rc1512.pdf) | PDF pp.5–7 discussion/tables; pp.9–14 redline AO10; p.15 amending text |
 | H23 | [Revised 2023/24 Halifax guide](../2023/sources/310-ns-halifax-guide-2023-revised.txt) | [Hyphen-2023 guide](https://cdn.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide-2023.pdf) | PDF p.5 Table T explicitly dated 2023–2024 |
 | H24 | [2024/25 guide, existing cache](../22-property-tax-relief/sources/atlantic-ns-halifax-guide-2024.txt) | [2024 guide](https://cdn.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide2024.pdf) | PDF p.4 Table T; p.2 ownership/income documents |
 | H25 | [2025/26 guide, existing cache](../22-property-tax-relief/sources/atlantic-ns-halifax-guide-2025.txt) | [2025 guide](https://cdn.halifax.ca/sites/default/files/documents/about-halifax/information-guide_affordable-access-program_2025.pdf) | PDF p.4 Table T; continuity endpoint |
@@ -69,10 +70,10 @@ liability is entitled. For a qualifying positive $20 paid bill, the statutory pa
 | `rate` | `0.5` | `0.5` | Replacement rules operative June 4, 2019; R19 s.7(b), PDF p.10; unchanged by R21 |
 | `maximum` | `800` | `800` | Same provision; N19/N20/N21/N22/N23/N24 independently confirm annual operation |
 | `seniorAge` numeric age | `65` in **rebate year**, applying to every applicant | `65` in **rebate year**, applying to GIS applicants | R19 s.3(a), PDF p.8; R21 s.1(1),(3), PDF p.13; RC s.3(ba) |
-| `allowanceAge`/route | No independent 60–64 route under the original age clause | Federal spouse's **or survivor's** Allowance, normally ages 60–64 | Effective June 10, 2021; R21 s.1(1)–(3); F25 p.1 confirms administrative 60–64 range |
+| `allowanceAge`/route | No independent 60–64 route under the original age clause | Federal spouse's **or survivor's** Allowance, normally ages 60–64 | Effective June 10, 2021; R21 s.1(1)–(3); F26 p.1 later confirms the administrative 60–64 range |
 | Federal benefit timing | Receive **or be eligible in January** of program year | Receive **or be eligible at any point** during program year | R19 s.3(b), PDF pp.8–9; R21 s.1(2)(a), PDF p.13 |
 | Own income threshold | None; named federal benefit eligibility | None; named federal benefit eligibility | R19/RC s.3(b); do not invent a provincial gross-income cutoff |
-| Paid-tax basis | Program year minus one | Program year minus one | R19/RC ss.2, 3(c)–(d); F25 p.1 municipal-exemption instruction |
+| Paid-tax basis | Program year minus one | Program year minus one | R19/RC ss.2, 3(c)–(d); F26 p.1 later confirms the municipal-exemption instruction |
 | Claim frequency | One rebate in relation to a property per program year | Same | R19/RC s.8; no per-spouse multiplication |
 
 The original age clause and Allowance wording are awkward together: R19 expressly names Allowance but
@@ -94,7 +95,7 @@ between award formulas. Direct deposit in 2020 likewise changes payment administ
 | 2022 | 2021 | Same R21 rules; N22 |
 | 2023 | 2022 | Same R21 rules; N23 |
 | 2024 | 2023 | Same R21 rules; N24 |
-| 2025 continuity | 2024 | Same R21 rules; F25 prints 50%, $800 and GIS/Allowance routes |
+| 2025 continuity | 2024 | RC ss.2, 3 and 7; legislative history lists no amendments after R21 (June 10, 2021) |
 
 Ownership/residence is required during **at least part of the rebate year**, not necessarily the program
 year (A s.9; R19/RC s.3(c)). Current owner-only input cannot fully describe moved-out applicants, already
@@ -113,7 +114,8 @@ Do not add year checks inside the 2025 handler.
 the parameters the current implementation reads. They are **not complete legal implementations** until
 the shared omissions are corrected: `minimum` is not currently read, GIS age is currently tested in the
 program year, and Survivor Allowance is not the ordinary federal `allowance` amount. Those are corrections
-to the existing 2025/26 rule as well, not evidence that 2021–2024 need four new year-specific ids.
+to the shipped 2026 handler, tracked in #321 and relevant prospectively to 2025; they are not evidence
+that 2021–2024 need four new year-specific ids.
 The any-point test also includes Allowance eligibility earlier in a year in which the applicant turns 65;
 do not reject that route solely because year-end age is 65. Eligibility timing needs benefit-period facts.
 
@@ -151,7 +153,7 @@ do not reject that route solely because year-end age is 65. Eligibility timing n
   params: {seniorAge: 65, allowanceAge: 60, rate: 0.5, maximum: 800}
 ```
 
-An implementing correction can retain the existing id for the post-2021 legal rule while adding the
+The separate #321 implementing correction can retain the existing id for the post-2021 legal rule while adding the
 missing minimum and eligibility support across all affected years. If it instead introduces a corrected
 rule version, give that version its own semantic id and migrate 2025/26 too; do not call the omissions a
 historical rule change. This note does not authorize editing the live handler or its goldens.
@@ -406,17 +408,21 @@ senior benefit or an automatic second credit from those provisions.
 
 ## Continuity, independent calculations and remaining questions
 
-2024 to 2025 **provincial** continuity is exact for rate, cap, prior-year tax basis and post-2021 legal
-eligibility. F25's simplified age-in-2025 wording does not repeal RC s.3(ba)'s age-in-2024 test. The $15
-floor and survivor route also continue legally. The implementation must resolve the law/form discrepancy
-explicitly instead of treating the form's abbreviated conditions as a legislative amendment.
+2024 to 2025 **provincial** continuity follows from RC ss.2, 3 and 7: the prior-year tax basis, post-2021
+eligibility, 50% rate, $800 cap and $15 floor are unchanged. RC's legislative history lists only the 2019
+regulations and June 10, 2021 amendment, with no later amendments. Thus the 2025 program concerns paid
+2024 taxes and requires GIS applicants to have been 65 during 2024; the survivor route continues too.
+
+F26 is a **2026** application covering **2025** taxes, despite its cached filename/title. Its simplified
+age-in-2026 wording differs from RC s.3(ba)'s age-in-2025 test. It supplies no evidence of a 2025 form's
+wording. The shipped 2026 implementation gaps are assigned to #321, not this research PR.
 
 2024 to 2025 **Halifax** changes are data only: income endpoints rise from 32/36/40/44/48 thousand to
 33/37/41/45/49 thousand; tax cutoffs rise from $2,300/$3,300 to $2,500/$3,500; first-column maxima rise
 from $1,100/$1,200/$1,300 to $1,200/$1,300/$1,400; floors rise by $10 each. The five shares stay unchanged.
 **2025's preceding table must be 2024/25**, while the existing 2026 YAML's preceding table is 2025/26.
 No 2025 NS production `propertyRelief` entry existed in this checkout at research time; the comparison
-uses F25/H25 and the documented #232 target, not an invented already-merged 2025 implementation.
+uses RC/H25 and the documented #232 target, not an invented already-merged 2025 implementation.
 
 Independent worked checks for a qualifying owner, low enough income for the first band and a stated
 $1,830 gross bill used for both current/prior proxies (not observed recipient averages):
@@ -444,7 +450,7 @@ The broad current-input/prior-input model proxies remain explicitly estimated as
 annual amount was filled by interpolation, and no secondary source was needed.
 
 Remaining questions are administrative resolution of the original Allowance/age contradiction, the
-post-2021 GIS age discrepancy between abbreviated forms and law, and the 2019/20 floor discrepancy/tie
+GIS age discrepancy between the 2026 form and law, and the 2019/20 floor discrepancy/tie
 rounding. Survivor Allowance, moved-out owners, estates, co-owner allocations, student income exclusions
 and paid-bill facts require inputs or explicit limitations; none can be recovered just by changing rates.
 
@@ -458,7 +464,8 @@ repository's successful direct-download extractor, not by substituting secondary
 
 ## Validation
 
-Integrated `origin/main` (already current), then reran `npm ci` under Node 26. `node scripts/check-docs.mjs`
+Initial research validation: integrated `origin/main` (then current), then reran `npm ci` under Node 26.
+`node scripts/check-docs.mjs`
 passes with 149 tracked Markdown files; `npm run format` made no fixes. The full `npm run check` passed:
 lint, typecheck, **5,315 tests**, build, and browser smoke checks covering **62 pages, 391 states and
 60 contrast scans** at desktop/430/375 in light/dark. The first sandboxed check passed tests/build but
@@ -470,3 +477,8 @@ H23/H24 originals match their cache hashes. The final staged diff passes whitesp
 one research note, 17 new extracts and six source-index files with all pre-existing rows preserved.
 `check-scope.mjs origin/main HEAD` reports `docs_only=false` because extracts are `.txt`, hence full checks.
 No year-diff or golden capture applies to this research-only change.
+
+Review revision: relabelled the cached form as F26, based 2025 continuity on the unchanged regulations,
+corrected C22's amending-text locator to PDF p.15, and linked the separate implementation work in #321.
+Merged the updated `origin/main` without conflicts or source-index changes; reran the Markdown and
+whitespace checks for this documentation correction.
