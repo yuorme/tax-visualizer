@@ -1,0 +1,93 @@
+Title: Finance Quebec 2022-7: senior assistance enhancement and 2023 reduction-rate mechanism
+URL: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2022-7-a-b.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c0c015bfd53d3ad7f9dd082e78244d8e0436575148072ed265fa8e191672d917
+Publication date modified: 2022-12-08
+PDF pages: 3-4 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 9 ---
+
+3
+June 3, 2019 2019-xDecember 8, 2022 2022-7
+1. ENHANCEMENT OF THE REFUNDABLE SENIOR ASSISTANCE
+TAX CREDIT
+The refundable senior assistance tax credit was introduced in 2018 when the Update on Québec’s
+Economic and Financial Situation1 was presented. It was intended to provide financial assistance
+to eligible individuals aged 70 or older (hereinafter referred to as “eligible seniors”2) who must
+cope with modest incomes.
+This tax credit could reach, for the 2018 taxation year, a maximum amount of $200 in the case of
+an eligible senior living alone and $400 in the case of a couple of eligible seniors. The calculation
+of the tax credit included a mechanism to reduce tax assistance by 5% for each dollar of family
+income that exceeded the threshold applicable to the eligible senior for the year based on the
+eligible senior’s marital status.
+In the fall of 2021, in order to improve the support available to financially vulnerable seniors, the
+government announced that the refundable senior assistance tax credit would be enhanced as of
+the 2021 taxation year.3 This enhancement increased the maximum amount to $400 for an eligible
+senior living alone and to $800 for a couple of eligible seniors.
+However, the year 2022 was marked by a persistent increase in the level of consumer prices,
+making the financial situation of many seniors more fragile. In these circumstances, the
+government is announcing that the refundable senior assistance tax credit will be further
+enhanced to significantly improve the financial assistance provided to seniors aged 70 and older.
+❑ Increase in the maximum amount available to a senior
+As of the 2022 taxation year, the maximum amount for an eligible senior considered in the
+calculation of the refundable senior assistance tax credit is increased to $2 000.
+Therefore, an eligible senior, for the purposes of the refundable senior assistance tax credit, will
+be able to receive, subject to the reduction calculated on the basis of family income, a maximum
+amount of $2 000 for the 2022 taxation year, when the eligible senior does not have an eligible
+spouse for the year.
+Where an eligible senior has an eligible spouse who also qualifies as an eligible senior for the
+purposes of this refundable tax credit, the maximum amount that may be paid for this couple,
+under the refundable senior assistance tax credit for the 2022 taxation year, will be $4 000, subject
+to the reduction based on family income.
+In addition, if only one of the spouses qualifies as an eligible senior on December 31, 2022, the
+maximum amount of the refundable senior assistance tax credit will be $2 000 for the couple, for
+the 2022 taxation year, subject to the reduction calculated on the basis of family income.
+1 MINISTÈRE DES FINANCES DU QUÉBEC, Information Bulletin 2018-9, December 3, 2018, pp. 5-8.
+2 The Taxation Act does not define the term “eligible senior”. The term “eligible senior” is used in this information
+bulletin solely for the purpose of lightening the text.
+3 MINISTÈRE DES FINANCES DU QUÉBEC, Information Bulletin 2021-8, November 25, 2021, p. 8.
+
+--- PDF page 4 of 9 ---
+
+4
+June 3, 2019 2019-xDecember 8, 2022 2022-7
+The family income used to calculate the reduction of the refundable senior assistance tax credit
+depends on the individual’s marital status. As such:
+⎯ an eligible senior living alone will be able to benefit from a refundable tax credit of up to $2 000
+as long as his or her family income, for the 2022 taxation year, does not reach $64 195, with
+the 5% reduction rate applying from a family income of $24 195;
+⎯ an eligible senior and his or her eligible spouse, to the extent that the latter qualifies as an
+eligible senior, will benefit from a refundable tax credit of up to $4 000 where their family
+income, for the 2022 taxation year, does not reach $119 350, with the 5% reduction rate
+applying from a family income of $39 350;
+⎯ an eligible senior and his or her eligible spouse who does not qualify as an eligible senior will
+be able to benefit from a refundable tax credit of up to $2 000 when their family income, for
+the 2022 taxation year, does not reach $79 350, with the 5% reduction rate applying from a
+family income of $39 350.
+Considering the significant enhancement of this financial support, the tax legislation will provide
+that the maximum amount of the refundable tax credit paid to eligible seniors will no longer be
+subject to annual indexation as of the 2022 taxation year.
+In addition, the tax legislation will introduce, as of the 2023 taxation year, a mechanism for
+revaluing the current 5% reduction rate applied in calculating the amount of the refundable senior
+assistance tax credit.
+❑ New mechanism for revaluing the reduction rate
+In order to maintain a certain consistency in the level of tax assistance provided by the refundable
+senior assistance tax credit, a mechanism for revaluing the applicable reduction rate of 5% will be
+introduced in the tax legislation for taxation years after 2022.
+The following formula will be used to annually revalue the applicable reduction rate:
+Reduction rate for the applicable taxation year = $4 000
+($119 350 − A)
+For the application of this formula, the letter A corresponds to the family income of a couple at
+which the reduction rate begins to apply for the taxation year in question.4
+For example, this family income is $39 350 for the 2022 taxation year and will be $41 885 for
+the 2023 taxation year, since this family income is indexed annually.5
+It should be noted that, regardless of the marital status of an eligible senior claiming the refundable
+senior assistance tax credit, the result obtained with the above formula will be used to determine
+the reduction rate applicable to the eligible senior for a given taxation year. Furthermore, the rate
+thus obtained must be rounded down to the nearest 1/1006.
+4 The reduction thresholds for the refundable senior assistance tax credit will continue to be indexed annually.
+5 For the 2023 taxation year, the indexation rate has been set at 6.44%.
+6 For the 2023 taxation year, the result of the formula will be 5.163622%, so the applicable reduction rate will
+be 5.16%.

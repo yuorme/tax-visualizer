@@ -1,0 +1,78 @@
+Title: ARCHIVED - Quebec tax information for 2024 - Personal income tax
+URL: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/quebec/5005-pc.html
+Fetched: 2026-11-28
+SHA-256 of the original: 9ac8678dad8ffafdf92ac3d9328f4fc81be667238fc88267036ed1172da0755d
+Publication date modified: 2026-01-20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# ARCHIVED - Quebec tax information for 2024 - Personal income tax
+
+Use the information on this page to help you complete your provincial tax and credits form.
+
+## On this page
+
+- Completing your forms
+- Family Allowance
+- For more information
+- Download a copy of Quebec tax information for 2024
+- Prior years
+
+## Completing your forms
+
+All the forms you need to calculate your federal tax are included in the Quebec – Income tax package. Complete the schedules that apply to you and attach a copy to your return.
+
+If you had income from a business (including income received as a limited or non-active partner), and the business has a permanent establishment in a province outside Quebec, complete Form T2203, Provincial and Territorial Taxes for Multiple Jurisdictions.
+
+The Government of Quebec develops and administers its own tax laws and policies. If you live in the province of Quebec, you may need to file a separate provincial income tax return.
+
+For more information about your tax liability, visit Revenu Québec.
+
+## Family allowance
+
+Family allowance is financial assistance paid to all eligible Quebec families with one or more dependent children under 18 years of age.
+
+The payment is calculated based on your family income from the previous year, your conjugal status (with or without a spouse), the number of dependent children under the age of 18 living with you, and the number of children in shared custody.
+
+You must file your application for family allowance directly with Retraite Québec. You must also inform them of any change in your family situation.
+
+If your child was born in Quebec, you do not need to file an application because registration is carried out automatically. When you send your newborn's birth certificate to the "Directeur de l'état civil," you are automatically signed up to receive Family Allowance.
+
+If you need to file an application, you can apply at Retraite Québec or contact Retraite Québec to get Form LPF-800, Application for Family Allowance Payments.
+
+## For more information
+
+For more information on your file at Retraite Québec, visit the online My Account service.
+
+For more information on family allowance payments, visit Retraite Québec or call one of the following telephone numbers:
+
+Quebec region: 418-643-3381
+Montreal region: 514-864-3873
+Toll-free: 1-800-667-9625
+
+## Download a copy of Quebec tax information for 2024
+
+The Quebec tax information for 2024 is available in PDF.
+
+This PDF is not available to order.
+
+For people with visual impairments, the following alternate formats are also available:
+
+- E-text
+- Large print pdf
+
+While all Canada Revenue Agency web content is accessible, we also provide our forms and publications in alternate formats (digital audio, electronic text, Braille, and large print) to allow persons with disabilities to access the information they need.
+
+## Forms and publications
+
+- Quebec - 2024 Income tax package
+
+## Prior years
+
+Previous-year information is also available.
+
+## Contributors
+
+### From:
+
+- Canada Revenue Agency

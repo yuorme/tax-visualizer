@@ -1,0 +1,176 @@
+Title: Finance Quebec 2018-9: introduction and eligibility of senior assistance
+URL: https://www.finances.gouv.qc.ca/documents/bulletins/en/BULEN_2018-9-a-b.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f8660a87c7424469481b4175421abe604b925406554fbcdaa8fb7928632448a5
+Publication date modified: 2018-12-03
+PDF pages: 5-8 of 19
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 19 ---
+
+5
+December 3, 2018 2018-9
+ Payment of the portion of the family allowance for January to March 2019 that
+is attributable to the enhancement of maximum amount for second and
+third children
+Exceptionally, the part of the family allowance amount for January to March 2019 attributable to
+the $500 enhancement of the maximum amount for each of an eligible individual’s second and
+third eligible dependent children will be paid by Retraite Québec in the first 15 days of
+April 2019.
+Accordingly, the payment that will be made in April 2019 by Retraite Québec to an individual will
+include the family allowance amount for the month of April—when the individual has requested
+the tax credit to be paid on a monthly basis, or the family allowance amount for the quarter
+including the months of April, May, and June, in other cases, as well as the adjustment, which
+takes into account the additional amount that, as applicable, would otherwise have been paid to
+the individual as family allowance for the months of January to March 2019 under this
+enhancement.
+1.2 Introduction of a refundable tax credit for senior
+assistance
+Many seniors must cope with modest incomes and as such may find themselves in a precarious
+financial state. In order to further assist low-income seniors, an income support measure, the
+refundable tax credit for senior assistance, will be introduced as of taxation year 2018. For the
+lowest-income seniors, this refundable tax credit may be up to $200 for a single senior and $400
+for a senior couple, for a taxation year.
+ Determination of the refundable tax credit for senior assistance
+An eligible individual for a taxation year may obtain, for this taxation year, a refundable tax credit
+of a maximum amount corresponding to the aggregate of $200, if the individual is at least
+70 years of age at the end of the year—or, if the individual died in the year, at the date of his or
+her death—and $200, if, as the case may be, the individual’s eligible spouse for the year is both
+at least 70 years of age at the end of the year—or, if the spouse died in the year, at the date of
+his or her death—and an eligible individual for the year.
+The refundable tax credit for senior assistance will be reducible at a rate of 5% for each dollar of
+family income that exceeds the threshold applicable to the individual for the taxation year based
+on his or her conjugal status. This threshold will be $22 500, when the individual has no eligible
+spouse for the year, and $36 600 when he or she has such a spouse.
+ Eligible individual
+An eligible individual, for a taxation year, will mean an individual who, at the end of
+December 31 of the taxation year—or, if the individual died in the year, on the date of his or her
+death—meets the following conditions:
+ the individual is resident in Québec, or, if the individual is the eligible spouse for the year of
+a person who is deemed resident in Québec throughout the year, the individual was
+resident in Québec during a prior year;
+
+--- PDF page 6 of 19 ---
+
+6
+December 3, 2018 2018-9
+ the individual has or the individual’s eligible spouse for the year has, the status of one of the
+following:
+— a Canadian citizen,
+— a permanent resident within the meaning of subsection 1 of section 2 of the Immigration
+and Refugee Protection Act6,
+— a temporary resident or a holder of a temporary resident permit, within the meaning of
+the Immigration and Refugee Protection Act, who was resident in Canada during the
+18-month period preceding that time,
+— a protected person within the meaning of the Immigration and Refugee Protection Act;
+ the individual is not an excluded individual.
+An excluded individual at any time in a taxation year designates one of the following persons:
+ a person who is confined to a prison or similar institution and was so confined during the
+taxation year7 for one or more periods totalling more than six months;
+ a person who is exempt from tax under section 982 or 983 of the Taxation Act or under any
+of subparagraphs a to d and f of the first paragraph of section 96 of the Tax Administration
+Act for the taxation year, or the eligible spouse for the year of such a person.
+For greater clarity, a person who enjoys a temporary leave of absence from a prison or similar
+institution to which he or she is confined will be—for the purposes of applying the provisions
+relative to the refundable tax credit for senior assistance—deemed to be confined to that prison
+or institution for each day of the year during which the person enjoys such leave.
+ Eligible spouse
+For the application of the refundable tax credit for senior assistance, the eligible spouse of an
+individual for a particular taxation year is the person who is the individual’s eligible spouse for
+the year for the purposes of the transfer to the spouse of the unused portion of certain
+non-refundable tax credits.
+In general, for the purposes of the transfer, the eligible spouse of an individual for a particular
+year is the person who is the individual’s spouse at the end of the year and who, at that time, is
+not living separate and apart from the individual or, where the individual does not have a spouse
+at the end of the year, the last person who was the individual’s spouse during the year, if that
+person died during the year and, at the time of death, was the individual’s spouse and was not
+living separate and apart from the individual.
+6 S.C. 2001, c. 27.
+7 For greater certainty, section 779 of the Taxation Act will not apply where the individual goes bankrupt during a
+calendar year.
+
+--- PDF page 7 of 19 ---
+
+7
+December 3, 2018 2018-9
+For greater clarity, a person is not considered to be living separate and apart from an individual
+at a particular time unless he or she was living separate and apart from the individual at that
+time, because of a breakdown of their conjugal relationship, for a period of at least 90 days that
+includes that time.
+ Family income
+The family income of an individual for a particular taxation year is the income of the individual for
+the year and, as applicable, that of the individual’s eligible spouse for the year.
+However, if an individual or the individual’s eligible spouse for a taxation year goes bankrupt
+during a calendar year, the rule under which the bankrupt’s taxation year is deemed to begin on
+the date of the bankruptcy and the current taxation year is deemed to end the day before that
+date will not apply for the purposes of determining the individual’s family income for the taxation
+year.
+In addition, where an individual is not resident in Canada throughout a particular year, the
+individual’s income for that year will be deemed to be equal to the income that would have been
+determined in his or her regard had he or she been resident in Québec and Canada throughout
+the year or, if the individual died during the year, throughout the period of the year preceding his
+or her death.
+ Sharing of the refundable tax credit between the spouses
+The refundable tax credit for senior assistance will be shared between the spouses based on
+the proportion they have agreed to in a prescribed form. When an individual and the individual’s
+eligible spouse for the year are both eligible individuals for the year, the amount of the tax credit
+to which the individual would otherwise have been entitled will be reduced by the amount of the
+tax credit that they will have agreed to attribute to the eligible spouse.
+If there is no agreement among the individuals, the Minister of Revenue will determine the
+amount of the refundable tax credit for senior assistance that each of them may claim.
+ Annual adjustment of parameters used to calculate the refundable tax
+credit for senior assistance
+The parameters for calculating the refundable tax credit for senior assistance, which are the
+amounts included in the aggregate constituting the maximum amount of the tax credit and the
+applicable reduction thresholds based on the individual’s conjugal status, will be automatically
+adjusted each year as of 2019.
+As with the adjustment of the main parameters of the personal income tax system, the index to
+be used with respect to the supplement will correspond to the percentage change in the overall
+average Québec consumer price index without alcoholic beverages and tobacco products
+(QCPI-WAT) for the 12-month period ending on September 30 of the year preceding the one for
+which the amount is to be adjusted, compared to the average QCPI-WAT for the 12-month
+period ended on September 30 of the year prior to the year preceding the one for which the
+amount is to be adjusted.
+
+--- PDF page 8 of 19 ---
+
+8
+December 3, 2018 2018-9
+This index will be applied, for a particular year, to the previous year’s value of the amount
+subject to adjustment. For greater clarity, when the result obtained by applying the index to each
+of the amounts included in the aggregate constituting the maximum amount of the tax credit is
+not a multiple of 1, it will be adjusted to the nearest multiple of 1 or, if it is equidistant from
+two multiples of 1, to the nearest higher multiple of 1. When the result obtained by applying the
+index to the amount of each of the reduction thresholds applicable based on an individual’s
+conjugal status does not correspond to a multiple of 5, it will be adjusted to the nearest multiple
+of 5 or, if it is equidistant from two multiples of $5, rounded to the nearest higher multiple of 5.
+ Automatic payment of the refundable tax credit for senior assistance
+When neither the eligible individual, nor the individual’s spouse for the year, as the case may
+be, claim the refundable tax credit for senior assistance, the Minister of Revenue may pay the
+tax credit to which the individual is entitled to such individual or to the individual’s eligible
+spouse, or share the tax credit between them based on a proportion that the Minister
+determines, insofar as the Minister has the information necessary to determine their eligibility for
+the refundable tax credit for senior assistance.
+For greater clarity, to claim this new refundable tax credit for a taxation year, the individual and,
+as the case may be, the individual’s eligible spouse for the year, will have to have filed their tax
+return for the taxation year.
+2. MEASURES CONCERNING BUSINESSES ANNOUNCED IN THE
+UPDATE ON QUÉBEC’S ECONOMIC AND FINANCIAL SITUATION
+2.1 Harmonization with certain measures announced in the
+Fall Economic Statement 2018 of the Department of
+Finance Canada
+On November 21, 2018, Department of Finance Canada presented the Fall Economic
+Statement 2018.8 A number of changes to the federal tax legislation and regulations were
+proposed at that time.
+Accordingly, in the Notice of Ways and Means Motion to amend the Income Tax Act and the
+Income Tax Regulations, accompanying the Fall Economic Statement 2018, the Department of
+Finance Canada proposes changes to the federal tax system as regards the capital cost
+allowance. The aim of these changes is to:
+ allow taxpayers to write off the full cost of machinery or equipment used in manufacturing or
+processing for the taxation year in which the property becomes available for use, where
+such property becomes available for use before 2024, with a gradual reduction afterwards;
+ allow taxpayers to write off the full cost of clean energy generation equipment, for the
+taxation year in which the property becomes available for use, where such property
+becomes available for use before 2024, with a gradual reduction afterwards;
+8 Department of Finance Canada, Fall Economic Statement 2018: Investing in Middle Class Jobs.

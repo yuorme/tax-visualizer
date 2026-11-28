@@ -1,0 +1,193 @@
+Title: NS Income Tax Act, September 3 2026 consolidation, historical age amount and GIS refund authority
+URL: https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf?download=1
+Fetched: 2026-11-28
+SHA-256 of the original: 0264112ce483a3054e061a75968d6f6616c5d2619addddcb5e114460f84814d4
+Publication date modified: 2026-09-23
+PDF pages: 22-24,44 of 118
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 22 of 118 ---
+
+20 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+where
+A is the appropriate percentage for the year;
+B is $8,481; and
+C is the greater of the dependant’s income for the year and $5,683. 2017,
+c. 6, s. 9; 2025, c. 6, s. 26.
+Age amount
+10G (1) For the purpose of computing the tax payable under this Part
+by an individual for a taxation year after December 31, 2024, where an individual
+has attained the age of sixty-five years before the end of the year, there may be
+deducted an age amount determined by the formula
+A × (B - C)
+where
+A is the appropriate percentage for the year;
+B is $5,734; and
+C is 15% of the amount, if any, by which the individual’s income for the
+year would exceed $30,828 if no amount were included in respect of a gain
+from a disposition of property to which section 79 of the Federal Act applies
+in computing that income and, for a taxation year after December 31, 2017,
+no amount were deductible under paragraph 20(1)(ww) of the Federal Act.
+(1A) For the purpose of computing the tax payable under this Part
+by an individual for a taxation year after December 31, 2017 and before 2025,
+where an individual has attained the age of sixty-five years before the end of the
+year, there may be deducted an age amount determined by the formula
+A × (B - C)
+where
+A is the appropriate percentage for the year;
+B is $4,141; and
+C is 15% of the amount, if any, by which the individual’s income for the
+year would exceed $30,828 if no amount were included in respect of a gain
+from a disposition of property to which section 79 of the Federal Act applies
+in computing that income and no amount were deductible under paragraph
+20(1)(ww) of the Federal Act.
+(2) For the purpose of computing the tax payable under this Part
+by an individual for a taxation year after December 31, 2017 and before 2025,
+where the individual is eligible to make a deduction under subsection (1), there may
+be deducted an additional age amount determined by the formula
+A × D
+where
+A is the appropriate percentage for the year; and
+D is
+(a) for an individual with a taxable income of $25,000 or
+less for the year, $1,465; and
+
+--- PDF page 23 of 118 ---
+
+R.S., c. 217 income tax 21
+SEPTEMBER 3, 2026
+(b) for an individual with a taxable income of greater than
+$25,000 for the year, $1,465 less 2.93% of the amount by which the
+individual’s taxable income exceeds $25,000 for the year. 2017, c. 6,
+s. 9; 2025, c. 6, s. 27.
+Pension amount
+10H For the purpose of computing the tax payable under this Part by an
+individual for a taxation year after December 31, 2017, where the individual was
+resident in the Province on the last day of the year, there may be deducted a pension
+amount determined by the formula
+A × B
+where
+A is the appropriate percentage for the year; and
+B is the lesser of
+(a) $1,173; and
+(b) the amount that is determined under paragraph (b) of
+the description of B in subsection 118(3) of the Federal Act and used
+in computing the individual’s deduction under that subsection for the
+taxation year. 2017, c. 6, s. 9; 2025, c. 6, s. 28.
+Amount for young children
+10I (1) In this Section,
+(a) “eligible individual” means an individual who, on the
+last day of the taxation year, is resident in the Province and who, at
+that time,
+(i) does not have a cohabiting spouse or common-
+law partner as defined in section 122.6 of the Federal Act,
+(ii) has a cohabiting spouse or common-law part-
+ner, as defined in section 122.6 of the Federal Act, whose
+income for the taxation year is greater than the individual’s
+income for the taxation year, or
+(iii) has a cohabiting spouse or common-law part-
+ner, as defined in section 122.6 of the Federal Act, whose
+income for the taxation year is equal to the individual’s
+income for the taxation year and renounces his or her entitle-
+ment to deduct an amount determined by the formula under
+subsection (2);
+(b) “qualified dependant” means an individual who, on the
+first day of the month,
+(i) has not attained the age of six years,
+(ii) resides with the eligible individual,
+(iii) is not a person in respect of whom a special
+allowance under the Children’s Special Allowances Act (Can-
+ada) is payable for the month, and
+
+--- PDF page 24 of 118 ---
+
+22 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+(iv) is not a person in respect of whom an amount
+has been deducted for that taxation year under Section 10D.
+(2) For the purpose of computing the tax payable under this Part
+by an eligible individual for a taxation year after December 31, 2017, there may be
+deducted by the eligible individual in respect of each qualified dependant an amount
+for young children determined by the formula
+A × B
+where
+A is the appropriate percentage for the year; and
+B is the product obtained when $100 is multiplied by the number of
+months in the taxation year that the individual is the eligible individual in
+respect of the qualified dependant on the first day of the month.
+(3) Only one eligible individual may claim the amount deter-
+mined by the formula in subsection (2) in respect of the same qualified dependant
+for any given month. 2017, c. 6, s. 9.
+Application of certain Federal Act provisions
+10J (1) Subsections 118(4), (5) and (6) of the Federal Act apply to
+Sections 10C and 10D.
+(2) Subsections 118(4), (5) and (6) of the Federal Act apply to
+Sections 10E and 10F except that paragraphs 118(4)(c) and (d) are to be replaced
+with paragraphs 118(4)(c), (d) and (e) as those paragraphs read for the 2016 taxation
+year.
+(3) Subsections 118(7) and (8) of the Federal Act apply to Sec-
+tion 10H.
+(4) This Section applies to taxation years commencing after
+December 31, 2016. 2025, c. 6, s. 29.
+Charitable gifts deductions
+11 For the purpose of computing the tax payable under this Part by an
+individual for a taxation year, if the individual is entitled to a deduction under sub-
+section 118.1(3) of the Federal Act for the year, there may be deducted such amount
+as determined by the formula
+(A × B) + [C × (D - B)]
+where
+A is the appropriate percentage for the year;
+B is the lesser of $200 and the amount determined for D;
+C is the highest percentage; and
+D is the amount of the individual’s total gifts used to determine the
+deduction amount under section 118.1 of the Federal Act by the individual
+for the year. 2000, c. 4, s. 61; 2008, c. 2, s. 10.
+
+--- PDF page 44 of 118 ---
+
+42 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+(3) Notwithstanding subsection (1), a person is deemed not to be
+an eligible individual for a taxation year or a qualified relation or qualified depend-
+ant of an individual for a taxation year where the person
+(a) is, at the end of the year, a person described in para-
+graph 149(1)(a) or (b) of the Federal Act; or
+(b) is, at the end of the year, confined to a prison or similar
+institution and has been so confined for a period of, or periods the
+total of which in the year was more than, six months.
+(4) Subject to subsection (5), where an eligible individual for a
+taxation year files with the individual’s return of income, other than a return filed
+under paragraph 128(2)(e) of the Federal Act, under this Act for the year a pre-
+scribed form, containing prescribed information, the amount, if any, by which the
+total of
+(a) $300;
+(b) $300 for a person who is the qualified relation of the
+individual for the year;
+(c) $300, if the individual has no qualified relation for the
+year and is entitled to deduct an amount for the year under subsection
+118(1) of the Federal Act by reason of paragraph (b) thereof in
+respect of a qualified dependant of the individual for the year; and
+(d) the product obtained when $165 is multiplied by the
+number of qualified dependants of the individual for the year, other
+than a qualified dependant in respect of whom an amount is included
+by reason of clause (c) in computing an amount deemed to be paid
+pursuant to this subsection for the year,
+exceeds
+(e) 5% of the amount, if any, by which
+(i) the individual’s adjusted income for the year,
+exceeds
+(ii) $15,000,
+may be deducted from tax otherwise payable under Sections 7 to 34 for a taxation
+year.
+(5) Notwithstanding subsection (4), where an individual is a qual-
+ified relation of another individual for a taxation year, only one of those individuals
+may apply under subsection (4) for the year.
+(6) The Governor in Council may make regulations adjusting
+annually the dollar amounts set out in subsection (4). 2005, c. 6, s. 15; 2006, c. 2, s. 23;
+2007, c. 9, s. 18; 2008, c. 2, s. 19; 2011, c. 8, s. 8; 2017, c. 6, s. 21; 2025, c. 6, s. 33.
+Regulations
+35A The Governor in Council may make regulations
+(a) defining a credit for recipients of the Guaranteed Income
+Supplement;
