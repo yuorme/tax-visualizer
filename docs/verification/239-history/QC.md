@@ -8,10 +8,9 @@ Research only; no data, engine, tests or goldens changed. Class: Data. Collector
 contributions at every adult age and no retirement-pension stop election. 2024 has the 2025 contribution
 formula, age cessation and election timing for the restricted
 [#146 input contract](../146-retirement-payroll.md#input-contract-for-the-stacked-ui-branch).
-Its YAML fragment is below. A separate statutory eligibility discrepancy, affecting **both 2024 and
-2025**, must be reviewed before describing that contract as covering every legally valid election:
-the legislation permits advance submission in the month before age/pension eligibility, whereas the
-guides, RR-50 instructions and existing contract require eligibility at submission.
+Its YAML fragment is below. R-9 section 9's deemed-age rule confirms the existing monthly age boundary:
+a June birthday permits June delivery with July effect. A separate statutory pension-entitlement
+allowance falls outside #146's current-receipt contract and is recorded below as a follow-up.
 
 ## Scope and source map
 
@@ -32,8 +31,10 @@ All numeric values and rules below come from official publications. Existing #23
 TP-1 guides, Work Chart 248 and Schedule U caches are reused. In particular, the
 [no-upper-age finding in #237](../237-history/QC.md#common-self-employment-fields-and-retirement)
 is not re-derived here; contemporary employer instructions supply its explicit employee counterpart.
-The only new caches are the six TP-1015.G-V extracts and the enacted election provision. Every cache
-header and yearly source index records the original URL, retrieval date and original-file SHA-256.
+The new caches are the six TP-1015.G-V extracts, the enacted election provision, section 9 and the
+government's explanatory notes. Their headers and yearly source indexes record the original URLs,
+retrieval dates and original-file SHA-256 where available. Section 9 is a manual official-PDF extract:
+the direct `fetch-source` download returned HTTP 403, while the official web reader exposed the text.
 
 Retraite Québec's already cached
 [contributor rules](../138-senior-credit-rules/sources/qpp-retirement-contributions.txt), introduction,
@@ -44,6 +45,9 @@ and next-month employee stop/restart. The dated annual employer guides establish
 Page numbers below count from the first PDF sheet; the cited employer-guide pages have the same
 printed page numbers. Some 2021–2024 employer PDF fonts extract decimal punctuation imperfectly;
 the already cached CRA Schedule 8 rates and maxima independently provide legible numerical checks.
+The [Bill 49 explanatory notes](../2024/sources/239-qc-election-explanatory-notes.txt), printed
+pp. 278–279, are PDF pages 279–280. They expressly apply
+[R-9 section 9](../2024/sources/239-qc-deemed-age.txt), PDF p. 9, to employee elections.
 
 | Year | TP-1015.G-V edition and new cache | Rates/exemption | Monthly exemption and withholding | Contribution-entry age | Older employee / pension recipient |
 | --- | --- | --- | --- | --- | --- |
@@ -72,7 +76,7 @@ to insert into the current positive-integer schema.
 | --- | --- | --- | --- |
 | `program` | New historical variant required; suggested name `qpp-employee-retirement-compulsory` | `qpp-employee-retirement`, for the #146 contract | Each employer guide's older-employee section in the map above versus 2024 §§4.5.3–4.5.4. Naming the historical id remains the implementer's decision. |
 | `params.contributionStartAge` | `18` | `18` | Each guide's contribution-entry section in the map: first deduction month follows the eighteenth birthday month. Each year's CRA S8 Part 1 confirms the same entry rule. The #146 contract rejects this partial entry year. |
-| `params.electionFromAge` | Not applicable: there is no employee stop election | `65`, subject to the statutory advance-submission finding below | 2024 guide §4.5.3, p. 50, eligibility bullets and sentence immediately after them; [2024 TP-1 guide](../2024/sources/237-qc-tp1-guide.txt), p. 5. |
+| `params.electionFromAge` | Not applicable: there is no employee stop election | `65`: delivery in the actual birthday month can take effect the next month, when age 65 is deemed reached | 2024 guide §4.5.3, p. 50; [2024 TP-1 guide](../2024/sources/237-qc-tp1-guide.txt), p. 5; [R-9 §9](../2024/sources/239-qc-deemed-age.txt), p. 9, read with §50.0.2(a); [explanatory notes](../2024/sources/239-qc-election-explanatory-notes.txt), printed pp. 278–279. |
 | `params.mandatoryStopAge` | No upper age; no finite value is correct | `72`: contribute throughout the year turning 72; zero from January 1 of the year turning 73 | Each 2019–2023 guide's older-employee section explicitly includes age 70 and older. 2024 guide §4.5.4, p. 51; [2024 S8](../2024/sources/237-qc-federal-s8.txt), p. 2, Part 1(c), assigns zero months at year-end age 73+. |
 | `params.electionEffectiveMonthOffset` | Not applicable | `1`, for both a stop and a revocation | 2024 guide §4.5.3, p. 50, stop and revocation paragraphs: first pay in the month after employer receipt. [Enacted R-9 §§50.0.2–50.0.3](../2024/sources/239-qc-election-law.txt), p. 132, specifies the first day of that month. |
 | `params.restartAfterCalendarYears` | Not applicable | `1`: a later calendar year, not twelve elapsed months | 2024 guide §4.5.3, p. 50, revocation conditions; enacted R-9 §50.0.3, p. 132. A December stop delivery can be revoked in January of the following year, effective February. |
@@ -170,7 +174,7 @@ of the annual 3500 input. Keep withholding estimates distinct from annual settle
 | 2021 | Same compulsory/no-upper-age shape; first enhancement 0.50%; no second band | Same historical program; annual amounts are data. |
 | 2022 | Same compulsory/no-upper-age shape; first enhancement 0.75%; no second band | Same historical program; annual amounts are data. |
 | 2023 | Same compulsory/no-upper-age shape; first enhancement reaches 1%; no second band; 2023 wages cannot be stopped by election | Same historical program; annual amounts are data. Review December delivery affecting 2024 separately below. |
-| 2024 | Election and year-turning-73 cessation now exist; second band begins at 4%; lower annual ceilings than 2025 | Existing 2025 program and annual data for the #146 contract. Advance-submission discrepancy is shared with 2025, not a 2024-only formula. |
+| 2024 | Election and year-turning-73 cessation now exist; second band begins at 4%; lower annual ceilings than 2025 | Existing 2025 program and annual data for the #146 contract. R-9 §9 confirms its monthly age boundary; the separate pension-entitlement follow-up is outside that contract. |
 
 The historical program must explicitly have **no upper age** and no operative retirement election.
 Setting only `electionsFromYear: 2024` still leaves the current program's mandatory-stop-at-72
@@ -190,8 +194,8 @@ to support that changed claimant path. It does not call for another program with
 
 ## 2024 YAML fragment and 2025 continuity
 
-This is ready to paste **for the existing #146 contract**, with the advance-submission limitation
-below retained explicitly. Merge it into `payroll`; it is a subtree fragment, not a complete federal
+This is ready to paste **for the existing #146 contract**, retaining its current-pension-receipt
+condition. Merge it into `payroll`; it is a subtree fragment, not a complete federal
 file. The schema also requires the CPP sibling under `employeeRetirement`, which the separate CPP
 research must supply. `qpp` repeats the already correct 2024 values. No `estimated: true` is needed
 for any of these published values or the published annual settlement.
@@ -248,30 +252,36 @@ engine output:
   has no contributing months even with a December birthday. A valid December 2024 stop delivery
   takes effect in January 2025 and removes no 2024 wages. Pension receipt alone removes no wages.
 
-## Statutory eligibility discrepancy and open implementation questions
+## Deemed age, pension-entitlement follow-up and open questions
 
-[2024 chapter 11, §162](../2024/sources/239-qc-election-law.txt), pp. 131–132, enacted R-9
-§50.0.2(a)–(b): an employee may qualify if age 65 is reached **in the month following submission**,
-and a retirement pension may likewise become payable in that following month. The third paragraph
-allows a delivery date from the first day of the month before the birthday/pension-payable month;
-the stop takes effect on the first day of the following month. §162(2) makes this effective
-January 1, 2024. This is enacted text, not an estimated extrapolation from a later year.
+[R-9 section 9](../2024/sources/239-qc-deemed-age.txt), p. 9, deems a specified age to be reached
+on the first day of the month following the actual birthday month; that day is also the deemed
+birthday. Read [enacted section 50.0.2(a)](../2024/sources/239-qc-election-law.txt), p. 131,
+and its third paragraph, p. 132, together with this rule. The government's
+[explanatory notes](../2024/sources/239-qc-election-explanatory-notes.txt), printed pp. 278–279,
+expressly require that reading and illustrate December and January birthdays. They show December
+delivery with January effect, and January delivery with February effect, respectively.
 
-This conflicts with 2024 employer §4.5.3's day-after-birthday/current-recipient instructions and
-the cached 2025 RR-50 instructions. The #146 contract deliberately attests delivery after the
-birthday and pension receipt by delivery; its engine rejects advance submissions. For example,
-someone turning 65 in June 2024 could satisfy the statutory advance-submission conditions in May,
-effective June 1, while the present contract accepts June delivery, effective July 1, at earliest.
-The law is also framed in terms of a pension **payable**, while the contract uses continuous receipt.
-Do not label all such excluded statutory cases legally ineligible merely because the engine does.
+For a June 2024 birthday, age 65 is therefore deemed reached July 1. June delivery can produce
+July 1 effect; May delivery cannot produce June 1 effect on the basis of that birthday. The earlier
+May/June example in this note omitted section 9 and was incorrect. The existing 2024–2025 program's
+monthly age boundary and one-month offset are correct for this example. Neither those values nor
+the program id needs changing for age timing. The administrative day-after-birthday instructions
+and #146's day-level attestation remain distinct from this monthly calculation.
 
-No scalar substitution for `electionFromAge`, `electionsFromYear` or the month offset fixes these
-predicates: setting 64 would wrongly admit the rest of that age year, and setting offset zero would
-wrongly stop wages in the delivery month. **Implementation decision:** preserve the explicitly
-restricted #146 contract and document these exclusions, or implement the broader statutory predicate
-under a new program contract/id for 2024 onward. There is no evidence of a 2024-to-2025 change in
-this provision and no reason for a 2024-only id. Updating the age and pension eligibility logic is
-code/schema work, not an estimated data value; it is outside this research pass.
+**Separate follow-up outside #146:** enacted section 50.0.2(b), p. 131, also allows a retirement
+pension to become payable in the month following submission. Section 9 does not remove this
+pension-entitlement allowance. Retraite Québec's guidance, RR-50 and #146's expressly restricted
+contract instead require current receipt. This is a statutory-coverage gap to assess separately,
+not a defect in the 2019–2024 research or a reason to alter its ready-to-paste parameters.
+
+The reviewer's independent 2025 example uses an employee already aged 66, 60000 evenly paid wages,
+pension payable from June and May delivery. A statutory June stop leaves 25000 contributory wages:
+`(25000 - 3500) × 6.4% = 1376`. The existing current-receipt contract reports `ineligible-stop`
+and annual QPP of `(60000 - 3500) × 6.4% = 3616`. Age is not the issue in this example. A follow-up
+should assess pension-payable versus receipt timing and how to describe excluded statutory cases;
+the contract's status must not be presented as a universal legal conclusion. This research pass
+retains #146's contract and makes no engine or schema change.
 
 The statute's January 1, 2024 floor governs the **effective date**, while the existing
 `electionsFromYear` tests the **delivery year**. The source text therefore raises December 2023
@@ -284,6 +294,7 @@ Requests for RR-50-V editions 2023-10, 2023-12 and 2024-01 returned HTTP 410; th
 
 No contribution input requires `estimated: true`; none was taken from a secondary source. All
 requested annual values were sourced. Remaining questions are the documented program representation
-for 2019–2023 and review of statutory advance/transitional elections, not missing rates or ceilings.
+for 2019–2023 and transitional employee elections, with the pension-entitlement allowance recorded
+as a separate follow-up outside #146. There is no unresolved one-month age error or missing annual value.
 This note is ready for independent review and does not itself assert approval or authorize golden
 changes. No implementation, baseline capture or reference-test change belongs in this research PR.
