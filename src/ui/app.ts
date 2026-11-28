@@ -1442,6 +1442,7 @@ function ledgerView({ p, r }: Row) {
   if (x.selfEmployment) tiParts.push(`${money(n.selfEmployment ?? 0)} self-employment profit`);
   if (x.oth) tiParts.push(`${money(n.oth ?? 0)} other income`);
   if (x.retirementIncome?.length) tiParts.push(`${money(n.retirementIncome ?? 0)} retirement receipts`);
+  if (n.splitPension) tiParts.push(`${money(n.splitPension)} elected pension income`);
   if (n.oas) tiParts.push(`${money(n.oas)} OAS`);
   if (n.cppQpp) tiParts.push(`${money(n.cppQpp)} CPP/QPP retirement income`);
   if (m.breakdown.netFederalSupplements) tiParts.push(`${money(m.breakdown.netFederalSupplements)} GIS and Allowance`);
@@ -1539,6 +1540,23 @@ function ledgerView({ p, r }: Row) {
   const pensionIncome = pension
     ? `<table class="public-pension-ledger"><caption>Public pension income${comparisonInfo("OAS recovery", retirementTooltips(Object.values(years)).oasRecovery)}</caption><tbody>${pensionRows.map(([label, amount]) => `<tr><td>${label}</td><td class="r">${amount < 0 ? "−" : ""}${money(Math.abs(amount))}</td></tr>`).join("")}</tbody></table>`
     : "";
+  const split = r.breakdown.pensionSplit;
+  const splitLedger = (election: NonNullable<typeof split>["federal"], provincial = false) => {
+    const amount = `${money(election.amount)}${election.from === null ? "" : ` · ${NAMES[election.from]} → ${NAMES[1 - election.from]} (${pct(election.share, 1)})`}`;
+    const age = F.seniorCredits?.pension.params.minimumRrifAge;
+    const qc = Y.provinces.find(province => province.system === "quebec")?.pensionSplitting;
+    const coverage = Object.values(years)
+      .filter(y => y.federal.pensionSplitting)
+      .map(y => y.year)
+      .sort()
+      .join("–");
+    const cap = pct(F.pensionSplitting?.params.maximumShare ?? 0, 0);
+    const quebec = qc
+      ? `Quebec elects separately: its transferor must be ${qc.params.minimumTransferorAge} or older, and its eligible retirement income includes ordinary RRSP withdrawals. `
+      : "";
+    const text = `Chosen automatically for ${p.n} to minimise the household's total tax after every modelled benefit, clawback, supplement and property relief. Coverage: ${coverage}. Federal eligible income is RPP lifetime pension at any age, and RRIF/LIF or RRSP annuity income from age ${age} (or eligible survivor receipts before ${age}). OAS, CPP/QPP and ordinary RRSP withdrawals are excluded federally. The recipient's pension credit has its own age and income rules. ${quebec}At most ${cap} of eligible income can be transferred in either election. The pension cash stays with its original recipient.`;
+    return `<table class="public-pension-ledger pension-split-ledger"><caption>${provincial ? "Quebec" : "Federal"} pension split${comparisonInfo(`${provincial ? "Quebec" : "Federal"} automatic pension split`, text)}</caption><tbody><tr><td>Chosen household transfer</td><td class="r">${amount}</td></tr></tbody></table>`;
+  };
   const fRows = present([
     useBpa && [
       `Less personal amount ${money(m.fAmt)} × ${rateFmt(F.brackets[0][1])}${m.fCred < m.fBpaFull - 0.5 ? " (capped)" : ""}`,
@@ -1609,8 +1627,8 @@ function ledgerView({ p, r }: Row) {
       : "";
   return `
     <div class="ledgers">
-      ${ledger(`Federal${suffix}`, "var(--fed)", { lines: m.f.lines, gross: m.f.tax, rows: fRows, net: m.fed }, m.ti, taxableInfo, pensionIncome + benefitLedger + supplementLedger)}
-      ${ledger(p.n + suffix, "var(--prov)", { lines: m.pr.lines, gross: m.pr.tax, rows: pRows, net: m.prov }, m.tiP)}
+      ${ledger(`Federal${suffix}`, "var(--fed)", { lines: m.f.lines, gross: m.f.tax, rows: fRows, net: m.fed }, m.ti, taxableInfo, (split ? splitLedger(split.federal) : "") + pensionIncome + benefitLedger + supplementLedger)}
+      ${ledger(p.n + suffix, "var(--prov)", { lines: m.pr.lines, gross: m.pr.tax, rows: pRows, net: m.prov }, m.tiP, "", split?.provincial ? splitLedger(split.provincial, true) : "")}
       <div class="ledger">
         <h4><i class="sw" style="background:var(--pay)"></i>Payroll${suffix}${businessInfo ? comparisonInfo("self-employment contributions", businessInfo) : ""}${m.breakdown.retirementPayroll ? comparisonInfo("retirement-age payroll", retirementResult(m.breakdown.retirementPayroll, p.qc ? "QPP" : "CPP", money)) : ""}</h4>
         <table class="margs"><thead><tr><th>Contribution</th><th class="r">Amount</th></tr></thead><tbody>

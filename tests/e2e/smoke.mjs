@@ -21,6 +21,7 @@ import { HISTORY_STEPS } from "./history.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
+import { PENSION_SPLIT_RESPONSIVE_STEPS } from "./pension-splitting.mjs";
 import { PORTFOLIO_RESPONSIVE_STEPS, PORTFOLIO_STEPS } from "./portfolio.mjs";
 import {
   checkAtlanticRelief,
@@ -1254,6 +1255,7 @@ const responsive = [
   ...PUBLIC_PENSION_RESPONSIVE_STEPS,
   ...GIS_ALLOWANCE_RESPONSIVE_STEPS,
   ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS,
+  ...PENSION_SPLIT_RESPONSIVE_STEPS,
   [
     "layout: driving units show equivalent values without clipping",
     async p => {

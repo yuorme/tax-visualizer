@@ -38,8 +38,9 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   person to subject non-employment income, including taxable gains and actual dividends. Other income is assumed
   subject: OAS, taxable support receipts and other Schedule F exclusions entered there cannot be identified.
   RRSP, FHSA and federal childcare deductions do not reduce this base. Unclassified other deductions are not
-  subtracted; eligible carrying charges, deductible support and retirement-income transfers need separate
-  classification and remain unsupported. Business payroll deductions are classified separately:
+  subtracted; eligible carrying charges and deductible support need separate classification and remain
+  unsupported. The 2025–2026 provincial pension election adjusts this base separately from the federal one.
+  Business payroll deductions are classified separately:
   Schedule R line 26 and Schedule U lines 101, 103 and 115 reduce the business-inclusive base.
   Ignoring an eligible claim can overstate this contribution; leaving
   RRSP/FHSA out is correct. Employee enhanced QPP/QPIP does not qualify for Schedule F lines 43/43.1.
@@ -152,6 +153,19 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   GIS (#19), splitting (#20) and seniors' supplements (#21) are covered elsewhere.
   See [verification and rule coverage](verification/18-oas-cpp.md).
 
+- Automatic pension income splitting, **2025–2026, all thirteen jurisdictions** (#20): couples with typed
+  eligible pension receipts get a separate election for each province, with zero and both transfer directions
+  considered. The objective includes every modelled benefit, OAS recovery, supplement and property relief;
+  results never exceed the no-election result. Federal RPP lifetime pensions qualify at any age; RRIF/LIF
+  and RRSP annuities require age 65 or eligible survivor status. OAS, CPP/QPP and ordinary RRSP withdrawals
+  are excluded federally. The recipient's pension credit is checked separately. Quebec elects independently,
+  requires a transferor 65+, and includes ordinary RRSP withdrawals. Each election is capped at 50%.
+  Income and credits move for filing purposes; pension cash stays with its original payee. Pension withholding
+  is outside the annual-liability model. The ledger identifies the household transfer, direction and share,
+  including Quebec's separate election, with eligibility and coverage in tooltips. No new input or saved-state
+  field is needed. Alberta's supplemental-credit re-sizing remains below the scope threshold.
+  See [sources, search design, calculations and runtime](verification/20-pension-splitting.md).
+
 - GIS and the spouse's Allowance, **2025–2026, all thirteen jurisdictions** (#19): explicit
   per-adult `gis` and `allowance` opt-ins preserve all existing scenarios when omitted. GIS requires actual
   modelled OAS receipts; OAS off means zero GIS. Single (including separated/divorced/widowed) and married or
@@ -180,7 +194,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   outside the chart’s income denominator and apply even with the credit switches off. No benefit is computed in UI.
   Selected older years exclude both fields, including explicit false, with a coverage notice. Both history modes
   omit unsupported years and state 2025–2026 coverage, including when only a false opt-in is stored without age.
-  Pension splitting (#20) and historical back-fill remain separate.
+  Automatic pension splitting (#20) is included below; historical back-fill remains separate.
   See [income definitions, sources, calculations and coverage](verification/19-gis-allowance.md).
 
 - Provincial and territorial seniors' supplements, **2025–2026** (#21): BC Senior's Supplement, Alberta Seniors
@@ -351,8 +365,7 @@ built.
 - OAS with recovery tax and the 10% increase at 75, plus CPP/QPP retirement income: implemented for
   2025–2026 above, including page controls. GIS and the Allowance are also implemented for 2025–2026 above,
   including page controls; historical back-fill remains separate.
-- Pension income splitting, optimised automatically per province (the engine tries 0–50% and keeps the lowest
-  household tax; no input).
+- Pension income splitting: implemented for 2025–2026 below; historical back-fill remains separate.
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
   Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2025–2026 above, except Yukon
   and PEI; historical back-fill remains separate.
