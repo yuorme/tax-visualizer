@@ -173,3 +173,38 @@ test("2021 historical NS, MB and NWT benefits match published formulas", () => {
   near(nt(30_000, 3, 2), 2119, "separate age groups");
   near(nt(55_000, 3, 2), 1059.5, "published midpoint taper");
 });
+
+// Published rates and exact source locations: docs/verification/236-fuel-history/<code>.md.
+// QC: RQ CA-1-V (2017-06) s. 1.2 and ARTM Budget 2021 p. 19: 19.2 + 3 cents/L.
+// Federal Schedule I s. 9(a) retains 10 cents/L; all provincial/regional rates are full-year scalars.
+test("2021 published gasoline rates in all 13 reference cities, excluding carbon and sales tax", () => {
+  const rates: Record<string, [number, number]> = {
+    BC: [0.085, 0.185],
+    AB: [0.13, 0],
+    SK: [0.15, 0],
+    MB: [0.14, 0],
+    ON: [0.147, 0],
+    QC: [0.192, 0.03],
+    NB: [0.1087, 0],
+    NS: [0.155, 0],
+    PE: [0.0847, 0],
+    NL: [0.145, 0],
+    YT: [0.062, 0],
+    NT: [0.107, 0],
+    NU: [0.064, 0],
+  };
+  assert.equal(y.federal.fuelTax?.gasoline, 0.1, "Excise Tax Act Schedule I, 9(a): 10 cents/L");
+
+  for (const [code, [provincial, regional]] of Object.entries(rates)) {
+    const result = compute(y, prov(code), single(60_000, { driving: { km: 10_000, lPer100km: 10 } }));
+    assert.ok(result.fuel, code);
+    assert.equal(result.fuel.litres, 1000, code);
+    assert.equal(result.fuel.federal, 100, code);
+    assert.ok(Math.abs(result.fuel.perLitre.provincial - provincial) < 1e-12, code);
+    assert.ok(Math.abs(result.fuel.perLitre.regional - regional) < 1e-12, code);
+    near(result.fuel.provincial, 1000 * provincial, code);
+    near(result.fuel.regional, 1000 * regional, code);
+    near(result.fuel.total, 1000 * (0.1 + provincial + regional), code);
+    assert.equal(result.fuel.regionalName, code === "BC" ? "TransLink" : code === "QC" ? "ARTM" : null);
+  }
+});

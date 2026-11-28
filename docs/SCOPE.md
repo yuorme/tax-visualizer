@@ -307,8 +307,10 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   household size); one national efficiency default. Users can override both.
 - Inputs can be shown in km and L/100 km, or miles and **US** mpg (what Canadian-market cars display when set to
   miles; the tooltip notes NRCan ratings use imperial mpg, about 20% higher). The engine stays metric.
-- Fuel tax data covers 2025 and 2026. Earlier years have no fuel tax; their driving inputs feed carbon pricing
-  only.
+- Fuel tax data covers **2019–2026**, including federal excise, all thirteen jurisdictions and the reference
+  cities' applicable regional taxes. Historical rate changes use their effective dates; driving inputs feed
+  ordinary fuel taxes and carbon pricing separately. See
+  [the historical verification](verification/236-fuel-history/README.md).
 
 **Carbon pricing in historical years.** The federal fuel charge on gasoline from the driving inputs, a typical
 household heating carbon cost held in data (`estimated: true`, no input), and the Climate Action Incentive /

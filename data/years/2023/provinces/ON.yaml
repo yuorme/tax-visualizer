@@ -43,6 +43,14 @@ credits:
     program: ontario-energy-property-tax-credit
     params: {rentShare: 0.2, energyMax: 265, propertyBase: 66, propertyRate: 0.1, propertyMax: 863, rate: 0.02, thresholdSingle: 26535, thresholdFamily: 33169}
 sources:
+  - label: "Gasoline fuel tax: Ontario Ministry of Finance, historical gasoline tax rates (regular and premium unleaded)"
+    url: https://data.ontario.ca/dataset/48de187d-84bb-4634-9f66-f998f3dce4d2/resource/65f060c7-f6fb-4078-b0f0-03877ba99548/download/gasoline-tax-rates.csv
+  - label: "Gasoline fuel tax: City of Toronto, City of Toronto Act (gas tax prohibited)"
+    url: https://www.toronto.ca/city-government/accountability-operations-customer-service/city-administration/city-managers-office/intergovernmental-affairs/city-of-toronto-act/
+  - label: "Gasoline fuel tax: Ontario FAO, public transit subsidies, printed page 27 (Ontario Gas Tax Program)"
+    url: https://fao-on.org/wp-content/uploads/report/transit-subsidies-2024/Transit-Subsidies-EN.pdf
+  - label: "Gasoline fuel tax: Ontario 2022 c.23, Schedule 3 (gasoline tax extension)"
+    url: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2022/2022-12/b036ra_e.pdf
   - {label: "CRA, ON428 for 2023 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-c/5006-c-23e.pdf}
   - {label: "CRA, ON428 worksheet for 2023 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-d/5006-d-23e.pdf}
   - {label: "CRA, T4114: provincial child benefits July 2023 to June 2024", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-23e.pdf}
@@ -117,3 +125,5 @@ carbon:
             firstChild: 61
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.09}

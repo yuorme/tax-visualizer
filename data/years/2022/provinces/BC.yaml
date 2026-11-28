@@ -41,6 +41,18 @@ childBenefit:
         threshold: 25806
         minThreshold: 82578
 sources:
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: gasoline and transportation taxes"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_01
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: point-in-time amendment history"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_pit
+  - label: "Gasoline fuel tax: Transportation Act Regulation: section 2 BCTFA fuel tax"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/13_546_2004
+  - label: "Gasoline fuel tax: TransLink Motor Fuel Tax Bylaw 132-2019"
+    url: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/bylaws/bylaw_132_2019.pdf
+  - label: "Gasoline fuel tax: TransLink bylaws: Motor Fuel Tax current enactments"
+    url: https://www.translink.ca/about-us/about-translink/bylaws
+  - label: "Gasoline fuel tax: TransLink 2022 Investment Plan: Motor Fuel Tax, printed page 48"
+    url: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2022/may/annex-a--investment-plan-20222031-investment-plan.pdf
   - {label: "CRA, BC428 for 2022", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-22e.pdf}
   - {label: "CRA, BC428 worksheet for 2022", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-d/5010-d-22e.pdf}
   - {label: "CRA, T4114-22: July 2022–June 2023 child benefits (official publications archive)", url: https://publications.gc.ca/collections/collection_2022/arc-cra/Rv1-36-2022-eng.pdf?download=1}
@@ -113,3 +125,8 @@ carbon:
             firstChild: 212.375
             threshold: [36901, 43051]
             rate: 0.005
+
+fuelTax:
+  gasoline: 0.085
+  area: Vancouver area
+  regional: {name: TransLink, gasoline: 0.185}

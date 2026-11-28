@@ -22,6 +22,10 @@ credits:
     params: {adult: 349, spouse: 349, child: 137, maxChildren: 2, rate: 0.0275, threshold: 32986}
     estimated: true
 sources:
+  - label: "Gasoline fuel tax: Fuel Tax and Road Use Charge Act: gasoline rate and amendment annotations"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/700/F23-21.pdf
+  - label: "Gasoline fuel tax: Saskatoon Paying for City Services: fuel-tax authority, sections 1 and 4 (2015)"
+    url: https://www.saskatoon.ca/sites/default/files/documents/city-council/agendas-decisions/revised_agenda_package_-_preliminary_business_plan_and_budget_nov30_2015.pdf
   - {label: "CRA, SK428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-21e.pdf}
   - {label: "CRA, SK428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-d/5008-d-21e.pdf}
   - {label: "CRA, GST/HST historical rates and provincial sales-tax rates", url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html}
@@ -69,3 +73,5 @@ carbon:
             firstChild: 250
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.15}   # $ per litre; no Saskatoon regional/municipal gasoline tax

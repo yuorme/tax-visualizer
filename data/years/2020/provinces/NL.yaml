@@ -32,6 +32,16 @@ credits:
     program: nl-income-supplement
     params: {base: 220, extraMax: 230, extraRate: 0.046, extraFrom: 15000, couple: 60, child: 200, rate: 0.09, threshold: 40000}
 sources:
+  - label: "Gasoline fuel tax: NL Finance, provincial motive fuel tax rate history (2019 onward)"
+    url: https://www.gov.nl.ca/fin/tax-programs-incentives/business/gasolinetax/
+  - label: "Gasoline fuel tax: NL Assembly, St. Johns Municipal Taxation Act, May 31, 2017 to April 3, 2023"
+    url: https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pitc17-1.20230403.htm
+  - label: "Gasoline fuel tax: NL Assembly, St. Johns Municipal Taxation Act, April 4, 2023 to December 3, 2024"
+    url: https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pitc17-1.20241203.htm
+  - label: "Gasoline fuel tax: NL 2024 c30, St. Johns municipal taxation amendments (sections 12-31)"
+    url: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2024/2430.chp.htm
+  - label: "Gasoline fuel tax: NL 2020 c22, gasoline tax reduction and commencement"
+    url: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2020/2022.chp.htm
   - {label: "CRA, NL428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-20e.pdf}
   - {label: "CRA, NL428 worksheet for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-d/5001-d-20e.pdf}
   - {label: "CRA, T4114-20: July 2020–June 2021 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2020/arc-cra/Rv1-36-2020-eng.pdf?download=1}
@@ -74,3 +84,8 @@ carbon:
     estimated: true
     method: 2021 Statistics Canada household natural gas and heating oil use averaged across all households; 0.0000 GJ gas and 14.2665 GJ oil, held constant across years; calendar-day rates and applicable heating exemptions. See carbon heating verification.
   rebates: []
+
+fuelTax:
+  gasoline:
+    - {from: "2020-01-01", rate: 0.165}
+    - {from: "2020-11-07", rate: 0.145}

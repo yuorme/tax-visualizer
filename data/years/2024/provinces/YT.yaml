@@ -21,6 +21,12 @@ childBenefit:
   program: per-child-reduced
   params: {perChild: 918, threshold: 35000, rateOneChild: 0.025, rateMoreChildren: 0.05}
 sources:
+  - label: "Gasoline fuel tax: Yukon historical tax rates (official PDF archived October 9, 2024): gasoline effective July 1993"
+    url: https://web.archive.org/web/20241009043614id_/https://yukon.ca/sites/yukon.ca/files/fin/fin-historical-tax-rates.pdf
+  - label: "Gasoline fuel tax: Yukon Fuel Oil Tax Act (official consolidation archived July 6, 2024): gasoline tax and exemptions"
+    url: https://web.archive.org/web/20240706094646id_/https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0097/2002-0097_3.pdf
+  - label: "Gasoline fuel tax: Yukon Municipal Act, December 2024 copy hosted by the Village of Carmacks: municipal taxation powers"
+    url: https://carmacks.ca/vertical/sites/%7B31AAE0B8-AEF0-45C8-BD3F-AB4B6306DD21%7D/uploads/Yukon_Municipal_Act_December_2024.pdf
   - {label: "CRA, YT428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-24e.pdf}
   - {label: "CRA, YT428 worksheet for 2024 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-d/5011-d-24e.pdf}
   - {label: "CRA, T4114: provincial child benefits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-24e.pdf}
@@ -93,3 +99,5 @@ carbon:
       rate: 0.1431
     - from: 2024-04-01
       rate: 0.1761
+
+fuelTax: {gasoline: 0.062}   # $ per litre; no Whitehorse regional/municipal gasoline tax

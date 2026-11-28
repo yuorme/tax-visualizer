@@ -26,6 +26,22 @@ childBenefit:
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
 sources:
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Act: rate formula and amendment annotations"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/285
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Regulations: highway definition and prescribed gasoline price"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/4800
+  - label: "Gasoline fuel tax: Legislation Act 2020: section 122 amending petroleum-tax administration"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/5092
+  - label: "Gasoline fuel tax: Nunavut legislation: Petroleum Products Tax Act subsequent amendments and repeal status"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-act-consolidation
+  - label: "Gasoline fuel tax: Nunavut legislation: current Petroleum Products Tax Regulations consolidation listing"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-regulations-consolidation
+  - label: "Gasoline fuel tax: Cities, Towns and Villages Act: municipal bylaw powers, budgets and service charges"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/593
+  - label: "Gasoline fuel tax: NWT Fiscal Review 2023-2024: Nunavut gasoline rate at January 16, 2023 (B23)"
+    url: https://www.fin.gov.nt.ca/sites/fin/files/fiscal_review_2023-2024.pdf
+  - label: "Gasoline fuel tax: Iqaluit 2024 operating budget: municipal revenues for 2022-2024"
+    url: https://iqaluit.ca/sites/default/files/2024_operating_budget_eng.pdf
   - {label: "CRA, NU428 for 2023 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-23e.pdf}
   - {label: "CRA, NU428 worksheet for 2023 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-d/5014-d-23e.pdf}
   - {label: "CRA, T4114: provincial child benefits July 2023 to June 2024", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-23e.pdf}
@@ -91,3 +107,5 @@ carbon:
       note: Net household rate after the statutory 50% point-of-sale rebate
     - from: 2023-04-01
       rate: 0.1431
+
+fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2023-2024, B23; no Iqaluit regional gasoline tax
