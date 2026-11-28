@@ -107,6 +107,13 @@ for year, values in ROWS.items():
         extra=dict(age=66, birthMonth=1, employeePayroll=payroll))
     for code in ('NT', 'NU', 'YT'):
         add(year, code, 'business-is-not-wages', 45000, 30000)
+    # Explicit zero still activates historical retirement timing; omission does not.
+    # Uniform wages through June: 15000 - (3500 * 6/12) is the CPP first-band base.
+    add(year, 'ON', 'zero-profit-turns-70-june', 0, 30000, months=6, employee=15000,
+        extra=dict(age=70, birthMonth=6))
+    # Historical QPP has no age cap. The modern 2024 configuration stops both pension shares at this age.
+    add(year, 'QC', 'zero-profit-age-90', 0, 30000, months=0 if year == 2024 else 12,
+        employee=0 if year == 2024 else 30000, extra=dict(age=90, birthMonth=6))
 
 fixture = dict(defaults=DEFAULTS, cases=CASES)
 if '--write' in sys.argv:

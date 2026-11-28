@@ -42,15 +42,16 @@ counted differences by field and province. `tests/golden.test.ts` independently 
 
 | Year | Existing cells changed | Existing cases changed | Changed fields/provinces | New feature cases |
 | --- | ---: | ---: | --- | ---: |
-| 2019 | 0 | 0 | None | 55 |
-| 2020 | 0 | 0 | None | 55 |
-| 2021 | 0 | 0 | None | 55 |
-| 2022 | 0 | 0 | None | 55 |
-| 2023 | 0 | 0 | None | 55 |
-| 2024 | 0 | 0 | None | 55 |
+| 2019 | 0 | 0 | None | 57 |
+| 2020 | 0 | 0 | None | 57 |
+| 2021 | 0 | 0 | None | 57 |
+| 2022 | 0 | 0 | None | 57 |
+| 2023 | 0 | 0 | None | 57 |
+| 2024 | 0 | 0 | None | 57 |
 
 Every year checks 1,924 existing household/province results. There are no existing cells combining changes.
-New cases per year: Ontario 22, Quebec 30, and NT, NU, YT one each. Other provinces retain zero changed
+The feature fixture contains 342 cases: Ontario 23, Quebec 31, and NT, NU, YT one each per year.
+Other provinces retain zero changed
 baseline cells; omitted and explicit-zero business inputs are also compared across all thirteen provinces.
 No old inputs, expectations, assertions or tolerances were removed or weakened. Unsupported-data tests
 now remove the activation block explicitly, since all installed years support ordinary business profit.
@@ -74,6 +75,7 @@ this keeps the existing feature-test precision and comfortably meets the $1 goal
 | QPIP annual cap and unused cap after wages | QC `qpip-below-ceiling`, `at-ceiling`, `above-ceiling`, `shared-ceiling`, `employee-at-ceiling` |
 | CPP birthday month, annual profit and threshold proration | ON `age-69-*`, `age-70-*` (January, June, December), `age-71-*` |
 | QPP unlimited historical age versus 2024 cessation | QC `age-72`, `age-73`, `age-90` |
+| Explicit-zero business profit retains historical timing; omitted profit rejects | ON `zero-profit-turns-70-june`, QC `zero-profit-age-90` |
 | Mixed CPT30 and historical/modern RR-50 behavior | ON `mixed-cpt30`, QC `mixed-rr50` |
 | Wage-only territorial payroll and employment credits | NT/NU/YT `business-is-not-wages` |
 
@@ -120,3 +122,27 @@ contribution. In 2024 add `(73200 - 68500) × 8% = 376`. These annual CPP maxima
 
 Before this change explicit historical profit, including zero, raised `UnsupportedSelfEmploymentError`;
 the examples now calculate those contributions and deductions. Existing wage-only results remain unchanged.
+
+## PR 308 review fix: explicit-zero retirement fallback
+
+Added twelve independent goldens, two for every year, combining 30,000 wages, explicit zero profit and
+June birth with either Ontario age 70 or Quebec age 90. These cover historical CPP, unlimited QPP in
+2019–2023 and modern QPP cessation in 2024. Each new golden also removes `selfEmployment` and verifies
+`UnsupportedRetirementPayrollError`, preserving the distinction between zero and omission. A scripted
+comparison confirms that the original 330 cases and fixture defaults are unchanged.
+
+The expectations use the same independent Decimal calculation and reviewed statutory rates:
+
+- 2019 Quebec at age 90: no age cessation, so first-band wages are `30000 - 3500 = 26500`.
+  Base QPP is `26500 × 5.4% = 1431`; enhancement is `26500 × 0.15% = 39.75`;
+  total QPP is `1470.75`. Business contributions and deductions are zero. In 2024, age 90 stops QPP,
+  while employee QPIP still applies to the wages.
+- 2024 Ontario turning 70 in June: uniform wages yield `30000 × 6/12 = 15000` pensionable earnings,
+  with exemption `3500 × 6/12 = 1750`. Base CPP is `13250 × 4.95% = 655.875`;
+  enhancement is `13250 × 1% = 132.50`; total CPP is `788.375`. Profit and business contributions are zero.
+
+Mutation proof: running `tests/self-employment-history.test.ts` with `--test-name-pattern=zero-profit`
+passes all twelve new goldens. Replacing the historical fallback's `x.selfEmployment !== undefined`
+with `(x.selfEmployment ?? 0) > 0` fails all twelve with `UnsupportedRetirementPayrollError`, including
+both reviewer samples. Restoring the production source byte-for-byte passes all twelve again.
+The complete historical feature test file passes 347 tests. No production code or old expectations changed.

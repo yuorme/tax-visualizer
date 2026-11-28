@@ -1,0 +1,74 @@
+Title: PEI 2023 Budget Address, published senior credit changes and SII proposal
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: efafd78dfb65db06f12396eb58fa3171ccc05fd1dd9cc43008ad3c6771da4c33
+Publication date modified: 2023-05-25
+PDF pages: 11,21 of 22
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 22 ---
+
+B u d g e t A d d r e s s | 9
+Starting this year, the basic personal amount will increase by $750 to
+$12,750 and by a further $750 to reach $13,500 in 2024. In addition, the
+income threshold for the low-income tax reduction program will rise by
+$750 in both 2023 and 2024.
+Also beginning this year, the tax credit for Island seniors aged 65 and
+older will increase to $4,679 and the income threshold will be raised to
+$30,879. For 2024, the amount will rise to $5,595 and the income
+threshold be further raised to $33,740.
+In addition, we will implement income tax reform measures. Beginning
+in 2024, the current three brackets and rates, plus the surtax that acts like
+a fourth bracket, will be replaced with a five-bracket system.
+I am pleased to say that almost all tax-paying Islanders will benefit from
+savings due to the proposed higher bracket thresholds and lower tax
+rates in each of the first four brackets. These changes will mark the first
+time since 2000 that provincial personal income tax rates were reduced,
+and tax brackets indexed since 2008. We are committed to reviewing
+this on an annual basis.
+In 2022, adjustments were made to the Home Heating Assistance
+program to support more Island households. Our government will
+continue with this support by investing an additional $4.5 million in this
+program in 2023-24.
+Every year since 2020, our government has offset property tax increases
+for homeowners to support Islanders during challenging economic times.
+Our government will introduce legislation to reset assessment rates to
+levels equivalent to 2020, to prevent a sharp rise in property taxes in
+2024. These measures will result in $6 million in savings for Islanders
+for the 2023 tax year.
+Our government will increase the Fitness and Activity Tax Credit to
+$1,000 for registrations or membership fees to artistic, cultural,
+recreational, or physical activity programming starting in 2024.
+
+--- PDF page 21 of 22 ---
+
+B u d g e t A d d r e s s | 19
+creating a Music City program by investing $100,000 to develop a plan
+with stakeholders and venues.
+Supporting our Seniors
+With the rising cost of living, we know those on a fixed income are
+feeling it the most. I’ve already spoken to many initiatives our
+government is launching to make life more affordable, but our
+government is taking additional steps to assist seniors, especially those
+who want to continue to live in their own homes.
+Our government is investing over $2.2 million in expanding existing
+seniors’ programs. The Seniors Safe at Home program will increase
+from $10,000 to $15,000 and the Seniors Home Repair Program will
+increase from $4,000 to $8,000 in grants available under these programs.
+We will also expand the Seniors Independence Initiative to provide up to
+$2,500 in assistance for those with a household income of up to $40,000
+for a single individual or up to $50,000 for a couple. Our government
+will also deliver on our commitment to double the Seniors Hearing Aid
+Rebate program from a maximum of $3,000 to $6,000 per individual.
+We will also begin the work to launch the Primary Caregiver Grant of up
+to $1,500 a month to support families who choose to keep their loved
+ones at home by investing $5.2 million this fiscal year. Eligibility will
+start with those currently on community care or long-term care waitlists.
+We will also invest $300,000 to provide rebates up to $500 per year for
+Home-Based Medical Alert systems.
+Our government will also invest $2.8 Million into Community Care and
+$2.7 million into private long-term care facilities after successfully
+negotiating a deal with operators in February 2023.
+In total, our government is investing over $12.9 Million in our seniors
+who have given so much to our province.

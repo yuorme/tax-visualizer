@@ -1,0 +1,659 @@
+Title: 2023 Quebec return guide: lines 122, 361 and 463
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d
+Publication date modified: 2023-12-13
+PDF pages: 21-22,46-47,79-80 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 21 of 86 ---
+
+21
+2023 – GUIDE-V
+107 Other employment income
+On line 107, enter the total of your other employment income (not including
+income from self-employment) and, in box 106, enter the number from the
+list below that corresponds to the source of that income. If your other
+employment income comes from more than one source, enter the total
+on line 107 and “09” in box 106.
+01 Tips not included on the RL-1 slip
+02 Wage loss replacement benefits (box O of the RL-1 slip)
+03 Amounts allocated or paid under a profit-sharing plan
+04 GST and QST rebates
+05 Other employment income
+01 Tips not included on the RL-1 slip
+Enter any tips you received that are not included in box S or T of
+your RL-1 slip.
+02 Wage loss replacement benefits (box O of the RL-1 slip)
+Enter the total wage loss replacement benefits that you received and
+that are included in the amount in box O of your RL-1 slip.
+From the benefits you received under a wage loss replacement plan
+(health insurance plan, accident insurance plan, disability insurance plan
+or income insurance plan), you can subtract the premiums that you paid
+to that plan after 1967 and have not already subtracted from benefits
+received in a previous year. Enter them on line 165. Keep the document
+certifying that you paid the premiums in question in case we ask for it.
+03 Amounts allocated or paid under a profit-sharing plan
+Enter the total of the amounts allocated or paid to you under a profit-sharing
+plan, which are shown in box D-2 of your RL-25 slip.
+04 GST and QST rebates
+Enter the GST and QST rebates you received in 2023 if the GST and QST
+are included in the expenses you are deducting as an employee or in the
+deduction for the purchase of tools to which you are entitled as a salaried
+tradesperson, an apprentice mechanic, an apprentice automotive painter
+or an apprentice auto body repairer. Do not include, on line 107, the portion
+of the GST and QST rebates related to capital cost allowance for an
+automobile or a musical instrument; instead, subtract that portion from
+the undepreciated capital cost at the beginning of 2023.
+You are not required to enter on line 107 the GST and QST rebates pertaining
+to the professional dues you paid as an employee because they
+are tax-exempt.
+05 Other employment income
+On line 107, enter the employment income for which no other line is
+provided in the return. Make sure that the income does not have to be
+entered elsewhere on the return. Enclose a note specifying the type of
+income you are reporting.
+Optional contribution to the Québec Pension Plan (QPP)
+If, in 2023, your total QPP contributions as an employee were less
+than $4,038.40 (total of lines 96 and 98), and you want to increase
+your QPP benefits, you can (under certain conditions) make an additional
+contribution on all or part of the income that you are reporting on line 107.
+See the instructions for line 445.
+110 Parental insurance benefits
+If you received benefits under the Québec parental insurance plan (QPIP),
+enter the amount shown in box A of your RL-6 slip on line 110.
+111 Employment Insurance benefits
+If you received Employment Insurance benefits, enter the amount shown
+in that respect on your T4E slip on line 111.
+114 Old Age Security pension
+If you received the Old Age Security pension, enter the amount from
+your T4A(OAS) slip on line 114.
+Enter the net federal supplements from your T4A(OAS) slip on line 148,
+not on line 114.
+119 Québec Pension Plan (QPP) or Canada Pension
+Plan (CPP) benefits
+If you received, from Retraite Québec or under the CPP, a retirement,
+disability, surviving spouse’s or orphan’s pension, or a pension for a disabled
+person’s child, enter on line 119 the amount shown in this respect in box C
+of your RL-2 slip (or on your T4A(P) slip, if you did not receive an RL-2 slip).
+Orphan’s pension or pension for a disabled
+person’s child
+A pension paid for an orphan or for the child of a disabled person is part
+of the child’s income, even if you received it.
+Death benefit
+Do not include a death benefit in the income of the deceased. The amount
+of the benefit must be reported in the succession’s income tax return
+(filed using the
+Trust Income Tax Return [form TP-646-V]), regardless
+of whom the cheque was made payable to. However, if the death benefit
+is the only income to be reported in the trust return, the return does not
+need to be filed; instead, each beneficiary of the succession must include
+his or her share of the death benefit in his or her income. If you are
+a beneficiary, enter your share of the benefit on line 154 of your income tax
+return and enter “08” in box 153.
+122 Payments from a pension plan, an RRSP, a RRIF,
+a DPSP or a PRPP/VRSP, or annuities
+On line 122, enter the total of the following:
+•• payments you received from:
+– a pension plan,
+– a registered retirement savings plan (RRSP),
+– a registered retirement income fund (RRIF), including a life income
+fund (LIF),
+– a pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP),
+– a deferred profit-sharing plan (DPSP);
+•• the Income Replacement Benefit (IRB) received under the federal
+Veterans Well-being Act for the months following the month in which
+the veteran turned (or would have turned) 65; and
+•• annuities you received, including an advanced life deferred annuity
+(ALDA).
+
+--- PDF page 22 of 86 ---
+
+22
+2023 – GUIDE-V
+IMPORTANT
+• The amount on line 122 may entitle you to an amount for retirement
+income. See the instructions for line 361.
+• If you were born before January 1, 1959, and had a spouse
+on December 31, 2023 (see the definition at line 12), you and
+your spouse (regardless of his or her age) can jointly decide to include
+up to 50% of your eligible retirement income for the year in the
+calculation of your spouse’s income. See “Transfer of retirement
+income between spouses” opposite.
+Payments from a pension plan
+If you received payments from a pension plan, enter on line 122 the total
+of the amounts shown in box A of your RL-2 slip and in box D
+of your RL-16 slip
+Pension from a foreign country
+Any pension you received from a foreign country must be included in your
+income. However, you can claim a deduction on line 297 of your income
+tax return if all or part of the pension is not taxable pursuant to a tax treaty
+or agreement concluded between the foreign country and Québec
+or Canada. You must report these amounts in Canadian dollars. To convert
+them, use the exchange rate in effect at the time you received them. You
+can use the average exchange rate for the year if the amounts were received
+over the entire year. To find out the exchange rate, consult the Bank
+of Canada website at bank-banque-canada.ca
+United States individual retirement account (IRA)
+If, in 2023, you received payments from a United States individual retirement
+account (IRA) or converted an IRA into a Roth IRA, contact us.
+Payments from an RRSP, a RRIF, a DPSP or a PRPP/VRSP
+Enter the amount from box B of your RL-2 slip if you received payments
+from a registered retirement savings plan (RRSP), a registered retirement
+income fund (RRIF) (including a life income fund [LIF]), a deferred
+profit-sharing plan (DPSP) or a pooled registered pension plan (PRPP)
+(including a voluntary retirement savings plan [VRSP]).
+Amounts received from a RRIF or a PRPP/VRSP
+further to a death
+If you received amounts from a RRIF or a PRPP/VRSP further to the death
+of your spouse or another person, enter the amount from box K
+of your RL-2 slip
+Recovery of a deduction for contributions to a spousal RRSP
+If your spouse contributed to one of your RRSPs after 2020, he or she may
+have to include all or part of any payments you received from your registered
+retirement income fund (RRIF) in his or her income. Complete form TP-931.1-V,Amounts from a Spousal RRSP or RRIF, to calculate the amounts you
+and your spouse must each include in your income.
+NOTE
+If, on the date the amounts were withdrawn, you and your spouse were
+separated because of the breakdown of your relationship, you must
+report the total of the amounts received.
+Annuities
+Annuities that constitute retirement income
+If you received an income-averaging annuity or an ordinary annuity, enter
+the amount from box B of your RL-2 slip. In the “Provenance des revenus”
+box of the slip, income-averaging annuities are identified by the abbreviation
+“RE” and ordinary annuities by the abbreviation “RO.”
+Income accrued under certain life insurance policies
+You must report income accrued under certain life insurance policies
+or annuity contracts. This income is shown in box J of your RL-3 slip
+Advanced life deferred annuity (ALDA)
+If you received payments under an advanced life deferred annuity,
+enter the amount from box B of your RL-2 slip.
+Transfer of retirement income between spouses
+If you were born before January 1, 1959, and had a spouse
+on December 31, 2023 (see the definition at line 12), you and your spouse
+(regardless of age) can jointly decide to include up to 50% of your eligible
+retirement income for the year in the calculation of your spouse’s income.
+You can deduct the transferred amount on line 245 of your return, and
+your spouse must include the amount on line 123 of his or her return.
+You must also transfer the corresponding Québec income tax withheld
+from that income to your spouse. To make the transfer, you must
+complete Schedule Q and file it with your return.
+NOTE
+If you ceased to be resident in Canada in 2023, you must have been
+at least 65 years old on the day you ceased to be resident in order
+to transfer part of your retirement income to your spouse.
+Eligible retirement income
+Eligible retirement income includes:
+•• the income reported on line 122; and
+•• the amount entered on line 154 (point 3) as life annuity payments under
+a retirement compensation arrangement, if certain conditions are met
+(contact us for more information).
+Your spouse was resident in Canada, outside Québec
+If you are transferring part of your retirement income to your spouse, who
+was resident in Canada, outside Québec, the amount you deduct on line 245
+must be the same as the amount you are deducting on line 21000
+of your federal income tax return.
+123 Retirement income transferred by your spouse
+If your spouse on December 31, 2023 (see the definition at line 12),
+was 65 or older at the end of the year (or on the day he or she ceased
+to be resident in Canada in 2023) and received eligible retirement income
+(see the instructions for line 122), you and your spouse can jointly decide
+to include up to 50% of the eligible retirement income your spouse received
+during the year in the calculation of your income. You must include the
+transferred amount on line 123 of your return, and your spouse can deduct
+the amount on line 245 of his or her return. To make the transfer, your spouse
+must complete Schedule Q and enclose it with his or her return. He or she
+must also transfer the corresponding Québec income tax withheld
+from that income to you.
+Your spouse was resident in Canada, outside Québec
+If your spouse was resident in Canada, outside Québec, and was 65 or older
+at the end of the year, the amount deducted on line 21000 of his or her
+federal return must be included on line 123 of your return.
+IMPORTANT
+The amount on line 123 may entitle you to an amount for retirement
+income. For more information, see the instructions for line 361.
+
+--- PDF page 46 of 86 ---
+
+46
+2023 – GUIDE-V
+24 Deduction for a repayment of the Universal
+Child Care Benefit
+You can deduct the amounts repaid in 2023 with regard to a Universal Child
+Care Benefit that you were required to include on line 278 of your return
+for the year or a previous year.
+25 Deduction for a repayment of income
+from a registered disability savings plan (RDSP)
+You can deduct the amounts repaid in 2023 under the
+Canada Disability
+Savings Act that you had to enter on line 278 of your income tax return
+for the year or a previous year.
+NON-REFUNDABLE TA X CREDI TS
+There are two types of tax credits: refundable and non-refundable. Refundable tax credits are paid to you even if you have no income tax payable,
+whereas non-refundable tax credits reduce or cancel your income tax payable.
+You were not resident in Canada throughout the year
+You must reduce certain amounts used to calculate your non-refundable
+tax credits in proportion to the number of days you were resident in Canada
+in 2023. For more information, see brochure IN-119-V,
+New Residents
+and Income Tax
+350 Basic personal amount
+The basic personal amount for 2023 is $17,183. It takes into account
+contributions to the Québec Pension Plan and the health services fund, and
+premiums under the Québec parental insurance plan and the Employment
+Insurance program.
+358 Adjustment for income replacement indemnities
+Income replacement indemnities from the Commission
+des normes, de l’équité, de la santé et de la sécurité
+du travail (CNESST) or the Société de l’assurance
+automobile du Québec (SAAQ)
+If you were resident in Québec on December 31, 2023, and you received
+income replacement indemnities or compensation for the loss of financial
+support from the CNESST or the SAAQ, enter the amount from box M
+of your RL-5 slip (maximum $15,464.70).
+This will reduce the basic personal amount for 2023, which was taken into
+account in calculating your indemnities or compensation.
+If, in 2023, you received income replacement indemnities or compensation
+for the loss of financial support owed to you for one or more previous years,
+and one or more amounts are shown in box O of your RL-5 slip, we will
+calculate a tax adjustment for you on line 443.
+In calculating the tax adjustment for the previous year(s) concerned,
+we can, at your request, include the carry-over of non-capital losses
+or non-refundable tax credits. If you want us to do so, check box 405 of
+your return, complete Part 4 of form TP-766.2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support,
+and enclose the form with your return
+Income replacement indemnities received under a law
+of Canada or a province other than Québec
+If, under a law of Canada or a province other than Québec, you received
+income replacement indemnities or compensation for the loss of financial
+support based on your net employment income and relating to a period
+in 2023, complete form TP-752.0.0.6-V,
+Adjustment for Income Replacement
+Indemnities Received from a Public Compensation Plan Outside Québec,
+and enclose it with your return. (Income replacement indemnities include
+workers’ compensation and indemnities received further to a precautionary
+cessation of work, a traffic accident or an act of good citizenship,
+or because you were the victim of a crime.)
+If you received income replacement indemnities or compensation for the loss
+of financial support that was not based on your net employment income
+(for example, benefits from the Workplace Safety and Insurance Board [WSIB]
+of Ontario received further to an accident that occurred before April 1, 1985),
+you do not have to calculate an adjustment using form TP-752.0.0.6-V.
+Contact us if:
+•• in 2023, you received income replacement indemnities that were owed
+to you for 2004 to 2022; or
+•• in 2023, you received compensation for the loss of financial support
+that was owed to you for 2005 to 2022.
+NOTE
+If you are an Indian and you received any of the previously-mentioned
+indemnities, do not include the income replacement indemnities
+situated on a reserve or premises in calculating the adjustment to be
+entered on line 358. An indemnity is considered to be situated on a
+reserve or premises if the income entitling you to the indemnity was
+situated on a reserve or premises.
+361 Age amount, amount for a person living alone
+and amount for retirement income
+The age amount, the amount for a person living alone and the amount
+for retirement income may be reduced on the basis of net family income.
+Age amount
+You can claim an amount if you were born before January 1, 1959. If your
+spouse on December 31, 2023 (see the definition at line 12), was born
+before January 1, 1959, he or she can also claim an amount. To calculate
+the amount you can claim, complete parts A and B of Schedule B
+The age amount can be claimed for a deceased person only if he or she
+was 65 or older at the time of death.
+Amount for a person living alone
+You can claim the amount for a person living alone if, throughout 2023,
+you maintained and ordinarily resided in a
+dwelling in which you lived:
+•• alone (that is, you did not share your dwelling at any time in 2023 with
+another person, such as a co-tenant, your mother or father, or a sister
+or brother); or
+•• only with one or more people under 18, or one or more of your children,
+grandchildren or great-grandchildren 18 or older who were full-time
+students pursuing vocational training at the secondary level or
+post-secondary studies for which they received an RL-8 slip with
+an amount in box A.
+
+--- PDF page 47 of 86 ---
+
+47
+2023 – GUIDE-V
+NOTE
+You can also enter an amount for a person living alone if box Q1 of your
+RL-5 slip contains the word “Oui” (yes) and the following conditions
+are met:
+• You did not have a spouse on December 31, 2023 .
+• The Basic Income Program benefits included in your income exceed
+the amount on line 359 of your return. Note that, for 2023, the amounts
+can include:
+– benefits under the Basic Income Program or the Social Solidarity
+Program (box A of the RL-5 slip);
+– a disability pension or an additional amount for disability for a
+recipient of a retirement pension under the Québec Pension Plan
+(box C-4c of the RL-2 slip);
+– a disability pension or a Canada Pension Plan Post-Retirement
+Disability Benefit (T4AP slip).
+If you meet the conditions and do not claim the amount for a person
+living alone in your income tax return, we will grant it to you automatically
+Dwelling
+A house, an apartment or a similar place of residence in which a person
+ordinarily eats and sleeps, and that is equipped with kitchen and bathroom
+facilities
+NOTE
+A room in a hotel establishment or a rooming house is not a dwelling.
+Your spouse on December 31, 2023, may be able to claim the amount
+for a person living alone if he or she meets the conditions stated
+above. For more information, contact us.
+To calculate the amount you can claim, complete parts A and B
+of Schedule B
+NOTE
+Keep any documents that support your claim for the amount for a person
+living alone (school and municipal tax bills, lease, home insurance policy,
+phone and utility bills, etc.).
+Additional amount for a person living alone
+(single-parent family) (line 21 of Schedule B)
+The additional amount for a person living alone (single-parent family)
+is $2,431.
+You can claim this amount if you are entitled to the amount for a person
+living alone and you meet both of the following conditions:
+•• At any time in 2023, you lived with a child 18 or over who can transfer
+to you an amount for a child 18 or over enrolled in post-secondary studies
+(line 367 of your return) or could have transferred such an amount
+to you had he or she not earned income.
+•• For the month of December, you were not entitled to the family allowance
+payment from Retraite Québec.
+Reduction of the additional amount for a person living alone
+(single-parent family)
+The additional amount for a person living alone (single-parent family) must
+be reduced if, at any time in 2023, you were entitled to the family allowance
+from Retraite Québec. To calculate the additional amount to which you are
+entitled, use the work chart opposite.
+NOTE
+If you are entitled to the amount for a person living alone only because
+of the Basic Income Program benefits included in your income,
+you are not eligible for the additional amount for a person living alone.
+Work chart – Additional amount for a person living alone
+(single parent family)
+Number of months for which you
+were entitled to the family allowance
+from Retraite Québec
+1 202 58
+× 2
+Multiply line 1 by line 2. = 3
+Additional amount for a person living alone
+(single-parent family) 4 2,431 00
+Amount from line 3 – 5
+Subtract line 5 from line 4.
+Additional amount for a person living alone
+(single-parent family).
+Carry the result to line 21 of Schedule B. = 6
+Amount for retirement income
+You can claim the amount for retirement income if you (or your spouse
+on December 31, 2023) are entering an amount on line 122 or line 123
+of the return.
+The Old Age Security pension (line 114), pensions paid by Retraite Québec
+under the Québec Pension Plan, pensions paid under the Canada Pension
+Plan (line 119) and life annuity payments made under a retirement
+compensation arrangement (line 123 or 154, as applicable) do not entitle
+you to the amount for retirement income.
+To calculate the amount you can claim, complete parts A and B
+of Schedule B
+You or your spouse did not reside in Canada
+throughout the year
+If, for all or part of the year, you or your spouse on December 31, 2023,
+was not resident in Canada, do not reduce the amount on line 34
+of Schedule B in proportion to the number of days you were resident
+in Canada in 2023. Instead, determine your net family income (Part A
+of Schedule B) by taking into account all of the income that you and
+your spouse earned, including income earned while you or your spouse was
+not resident in Canada.
+367 Amount for dependants and amount transferred
+by a child 18 or over enrolled in post-secondary
+studies
+Child under 18 enrolled in post-secondary studies
+(Part A of Schedule A)
+You can enter an amount for post-secondary studies for a child who
+was born after December 31, 2005, if in 2023 the child was your dependant
+and was a full-time student pursuing vocational training at the secondary
+level or post-secondary studies. You can claim $3,537 for each completed
+term that the child began in 2023, up to a maximum of two terms per child
+The amount that you can claim is shown on the RL-8 slip issued to the child
+by the educational institution he or she attended in 2023.
+To calculate the amount you can claim, complete Part A of Schedule A
+Child under 18 who had a spouse
+You cannot claim an amount for a
+child under 18 enrolled in post-secondary
+studies if the child had a spouse on December 31, 2023 (see the definition
+at line 12), and the spouse is claiming an amount for credits transferred
+from one spouse to the other on line 431 of his or her return.
+
+--- PDF page 79 of 86 ---
+
+79
+2023 – GUIDE-V
+Splitting the tax credit
+If another person is also entitled to this tax credit for the same eligible
+child, you can split the credit. While you can choose how you split it,
+the total amount claimed by both of you cannot exceed the amount to
+which you would have been entitled if only one of you were claiming
+the credit.
+Fees that are not eligible
+You cannot claim the tax credit for any of the following:
+•• fees paid for a program of activities offered by a person who, at the time
+of payment, was either your spouse or under 18 years of age;
+•• fees for which anyone (you, your spouse or another person) received,
+or is entitled to receive, a reimbursement, unless the reimbursement was
+included in that person’s income and the reimbursement cannot
+be deducted elsewhere in that person’s income tax return;
+•• fees that were used to calculate another deduction or refundable
+or non-refundable tax credit claimed by you, your spouse or
+another person;
+•• fees paid for a sports-study (
+Sport-Études) program or an arts-study
+(
+Art-Études) program.
+29 Grant for seniors to offset a municipal tax increase
+You may be entitled to a grant to help offset an increase in the municipal
+taxes payable on your residence if you meet the following conditions:
+•• On December 31, 2023, you:
+– were resident in Québec;
+– were 65 or over; and
+– had owned your residence for at least 15 consecutive years (including
+any time your spouse owned the residence before transferring
+ownership to you).
+•• Your residence is an entirely residential assessment unit consisting
+of only one dwelling and it serves as your principal residence.
+•• You received (or were entitled to receive) a municipal tax bill in your name
+for the residence for 2024. (If you co-owned the residence, the bill may
+have been issued in another co-owner’s name.)
+•• Your family income for 2023 does not exceed the eligibility cap.
+You must also meet at least one of the following two conditions:
+•• The potential grant (determined using the current assessment roll)
+is shown on either your 2024 municipal tax bill or the document entitledAmount of the Potential Grant to Offset a Municipal Tax Increase that
+was issued by your municipality.
+•• You or a co-owner of the residence received a grant in the last year
+covered by the previous assessment roll
+For the complete list of conditions, including the maximum eligible family
+income, or to calculate the amount of the grant, complete form TP-1029.TM-V,Grant for Seniors to Offset a Municipal Tax Increase Enclose the form
+with your return.
+30 Tax credit for interest on a loan granted
+by a seller-lender and guaranteed
+by La Financière agricole du Québec
+You may be entitled to a refundable tax credit if you (or a partnership
+of which you are a member) paid interest on a loan granted by a seller-
+lender after December 2, 2014, but before January 1, 2025, and guaranteed
+by La Financière agricole du Québec.
+The credit is equal to either 40% of the interest attributable to 2023 that
+you paid or 40% of your share of such interest paid by the partnership
+of which you are a member.
+Form to enclose
+Tax Credit for Interest on a Loan Granted by a Seller-Lender and Guaranteed
+by La Financière agricole du Québec (TP-1029.8.36.VP-V)
+33 Tax credit for the upgrading
+of residential waste water treatment systems
+You may be entitled to this tax credit if all of the following conditions
+are met:
+•• You were resident in Québec on December 31, 2023 (or on the day
+you ceased to reside in Canada in 2023).
+•• You or your spouse had work done to upgrade the residential waste water
+treatment system of an eligible dwelling under a contract entered into
+with a qualified contractor after March 31, 2017, but before April 1, 2027
+(generally speaking, an eligible dwelling is a dwelling you own in Québec
+that is your principal residence or, subject to certain conditions,
+a cottage).
+•• The expenditures incurred for the work were paid in 2023
+This tax credit applies to 2017 through 2027. The maximum tax credit
+for the entire period is $5,500 per eligible dwelling.
+Form to enclose
+Tax Credit for the Upgrading of Residential Waste Water Treatment Systems
+(TP-1029.AE-V)
+463 Senior assistance tax credit
+You may be entitled to the refundable senior assistance tax credit if you
+qualify as an eligible individual and you meet at least one of the following
+conditions:
+•• You were 70 or over on December 31, 2023.
+•• Your spouse on December 31, 2023 (see the definition at line 12), qualifies
+as an eligible individual and was 70 or over on December 31, 2023.
+NOTE
+If your spouse died in 2023, he or she had to meet the conditions on
+the date of his or her death rather than on December 31, 2023.
+You are considered an eligible individual if you met the following
+requirements on December 31, 2023:
+•• You were resident in Québec.
+•• You or your spouse on December 31, 2023, was:
+– a Canadian citizen;
+– a permanent resident or a protected person within the meaning of the
+Immigration and Refugee Protection Act ; or
+– a temporary resident or the holder of a temporary resident permit,
+within the meaning of the
+Immigration and Refugee Protection Act,
+who had been living in Canada for the last 18 months.
+However, you are not eligible if you were confined to a prison or similar
+institution on December 31, 2023, and you were confined for one or more
+periods totalling more than 183 days in 2023.
+Note that the tax credit is reduced by 5.16% of the part of your family
+income that exceeds:
+•• $41,885, if you had a spouse on December 31;
+•• $25,755, if you did not have a spouse on December 31.
+Your family income is the amount on line 275 of your return. If you had
+a spouse on December 31, 2023, your family income is the amount on
+line 275 of your return plus the amount on line 275 of your spouse’s return.
+
+--- PDF page 80 of 86 ---
+
+80
+2023 – GUIDE-V
+If your family income is equal to or greater than the maximum family
+income for your situation, you are not entitled to the tax credit. See
+the table below.
+Maximum family income and maximum tax credit
+based on your situation
+Situation Maximum family
+income
+Maximum
+tax credit
+Your spouse is an eligible
+individual and both of you
+were 70 or over
+on December 31, 2023.
+$119,405 $4,000
+Your spouse is not an eligible
+individual or only one
+of you was 70 or over
+on December 31, 2023.
+$80,645 $2,000
+You did not have a spouse
+on December 31. $64,515 $2,000
+You do not have to claim the credit in your income tax return. We will
+calculate the credit for you, but if you prefer, you can calculate it yourself
+by completing form TP-1029.SA-V,
+Senior Assistance Tax Credit
+Splitting the credit
+If your spouse on December 31, 2023, is also an eligible individual, you can
+split the credit with him or her by completing form TP-1029.SA-V.
+Only one of you has to enclose it with your return, but you both have
+to sign it.
+466 Financial compensation for home-support
+services
+If you completed Schedule J and there is an amount in box E of your
+RL-19 slip, complete Work Chart 466 to find out whether you are entitled
+to financial compensation for home-support services.
+If you moved or fewer services were included in your rent in 2023 and
+you did not notify us in 2023, take into account only the months preceding
+the date you moved or the date one or more services ceased to be included
+in your rent. For example, if you moved into a new dwelling in May, take
+into account only the eligible services included in your rent for the months
+of January through April when completing Work Chart 466.
+If there is a date in box F of your RL-19 slip, take into account only
+the months preceding that date.
+Special case
+If the cost of services included in your rent changed more than once
+in the year, do the calculation on lines 20 through 27 of Work Chart 466 for
+each month the cost of services changed and enter the result
+of your calculations on line 30 of the work chart.
+Refund
+474
+If you enter an amount on line 474, you are entitled to a refund. However,
+we may, without your consent, use all or part of your refund to pay
+any debt you owe the government under a law that we administer or any
+of the following laws:
+••
+Act respecting the Société d’habitation du Québec
+••
+Individual and Family Assistance Act
+••
+Act respecting financial assistance for education expenses
+••
+Act respecting family benefits
+••
+Act respecting parental insurance
+••
+Health Insurance Act
+••
+Environment Quality Act
+••
+Sustainable Forest Development Act
+••
+Act respecting the conservation and development of wildlife
+••
+Mining Act
+We are not required to pay a refund of less than $2.
+476 Refund transferred to your spouse
+If you enter an amount on line 474 and you have a spouse, you can transfer
+all or part of your refund to your spouse.
+NOTE
+• If the amount of the refund on line 474 of your return is less than $2,
+it cannot be transferred to your spouse
+• If your spouse died in 2023, you cannot transfer your refund to cover
+any balance due for 2023 on line 475 of the return completed for
+him or her. Nor can any refund entered on line 474 of the return
+completed for your deceased spouse be transferred to you.
+If you transfer an amount to your spouse, please note the following:
+•• The amount you transfer cannot exceed the amount your spouse enters
+on line 475 of his or her return.
+•• You will not be able to cancel the transfer or reduce the amount
+transferred to your spouse
+•• Before transferring any portion of your refund to your spouse, we may,
+without your consent, use all or part of your refund to pay any debt you
+owe the government under the laws referred to in the instructions for
+line 474. Also, if we correct the amount of your refund (line 474),
+the amount transferred to your spouse will be reduced only if
+the corrected amount is less than the amount you chose to transfer.
+If you want to transfer an amount to your spouse, enter the amount
+on line 476. We will use the amount to pay your spouse’s balance due
+(line 475 of his or her return).
+478 Refund
+Since we only start processing returns at the beginning of March, wait until
+the beginning of April before contacting us about your refund. If you file
+your return after March 31, 2024, wait four weeks before contacting us.
+Our standard processing times for returns filed by mail and online are
+available at revenuquebec.ca
+If you are registered for My Account for individuals, you can use it to view
+your income tax return information for the current year and the status
+of your return. If you are not registered, you can use the Refund Info-Line

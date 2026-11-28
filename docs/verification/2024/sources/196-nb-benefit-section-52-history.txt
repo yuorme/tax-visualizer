@@ -1,0 +1,161 @@
+Title: NB Income Tax Act section 52, historical versions
+URL: https://laws.gnb.ca/en/version/cs/N-6.001?code=se:52&history=20240607&langCont=en
+Fetched: 2026-11-28
+SHA-256 of the original: 993ac8a540506681b1f448027d7338247d12720e7e43bb194a899b83a742e120
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- FranÃ§ais
+
+Acts and Regulations
+
+### N-6.001 - New Brunswick Income Tax Act
+
+#### Section 52
+Disposition versions
+
+Full text
+In force date
+
+#### 2025-01-01 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of the prescribed amount on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance and Treasury Board of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(1.1)Repealed: 2024, c.8, s.4
+52(2)The Minister of Finance and Treasury Board of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition.
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+2007, c.65, s.5; 2009, c.16, s.7; 2019, c.29, s.101; 2024, c.8, s.4
+
+#### 2019-12-20 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of $300 on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance and Treasury Board of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(1.1)Effective January 1, 2010, the reference to â€œ$300â€ in subsection (1) shall be read as a reference to â€œ$400â€.
+52(2)The Minister of Finance and Treasury Board of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition.
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+2007, c.65, s.5; 2009, c.16, s.7; 2019, c.29, s.101
+
+#### 2015-02-01 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of $300 on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(1.1)Effective January 1, 2010, the reference to â€œ$300â€ in subsection (1) shall be read as a reference to â€œ$400â€.
+52(2)The Minister of Finance of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition.
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+2007, c.65, s.5; 2009, c.16, s.7
+
+#### 2009-06-19 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of $300 on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(1.1)Effective January 1, 2010, the reference to â€œ$300â€ in subsection (1) shall be read as a reference to â€œ$400â€.
+52(2)The Minister of Finance of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition. (conjoint)
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+2007, c.65, s.5; 2009, c.16, s.7
+
+#### 2007-07-06 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of $200 on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(2)The Minister of Finance of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition. (conjoint)
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+2007, c.65, s.5
+
+#### 2006-12-31 Show full text at this date
+
+<?xml version="1.0" encoding="UTF-8"?> <!DOCTYPE div PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+Seniorsâ€™ tax benefit
+52(1)An overpayment of $100 on account of an individualâ€™s liability under this Act for a taxation year is deemed to have arisen in the taxation year if the individual
+(a) resided in New Brunswick on the last day of the preceding taxation year,
+(b) was in receipt of a spouseâ€™s allowance or an allowance, as the case may be, or a guaranteed income supplement under the Old Age Security Act (Canada) in the preceding taxation year, and
+(c) has, either on his or her own behalf or through a representative, filed an application on the form provided by the Minister of Finance of New Brunswick for a refund of such amount and provided all of the information required by the form before the date required by that Minister.
+52(2)The Minister of Finance of New Brunswick may, in his or her discretion, refund to an individual the amount deemed to be an overpayment under this section.
+52(3)A refund of the amount deemed to be an overpayment under this section
+(a) cannot be charged or given as security,
+(b) cannot be assigned except under a prescribed Act,
+(c) cannot be garnished or attached,
+(d) is exempt from execution or seizure, and
+(e) cannot be retained by way of deduction or set-off under the Financial Administration Act.
+52(4)Notwithstanding subsectionÂ (1), where both an individual and his or her spouse or common-law partner are eligible to apply for a refund under that subsection for a taxation year, only one of them may apply under that subsection for that year, except where otherwise provided by regulation.
+52(5)For the purpose of applying this section to the 2000 taxation year, in this section
+â€œspouseâ€ means spouse as defined in the Federal Act, but, for the purposes of a void or voidable marriage, does not include a reference to any provision of that Act contained in that definition. (conjoint)
+52(6)In applying this section to the 2000 taxation year, subsectionÂ (4) shall be read without reference to â€œor common-law partnerâ€.
+Advanced search (includes point-in-time)
+
+Consolidated Acts and Regulations Acts by title by chapter by Minister Regulations by regulation number Annual Acts and Regulations Acts by year Regulations by year Access Rules of Court by rule number Repealed Legislation (2011 onward) Acts by title
+
+Drafted, consolidated and published with Â© Irosoft LIMS, 2026
+
+- Feedback
+- Disclaimer
+- Privacy Statement
+
+#### Cyberlex
+
+Version 2.2.6.0

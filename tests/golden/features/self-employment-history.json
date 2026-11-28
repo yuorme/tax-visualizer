@@ -1916,6 +1916,68 @@
       }
     },
     {
+      "id": "2019-on-zero-profit-turns-70-june",
+      "year": 2019,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 19.875,
+        "pay.ei": 486.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2019-qc-zero-profit-age-90",
+      "year": 2019,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 1431.0,
+        "pay.enh": 39.75,
+        "pay.ei": 375.0,
+        "pay.qpip": 157.8,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "personal": {}
+    },
+    {
       "id": "2020-on-profit-75000",
       "year": 2020,
       "province": "ON",
@@ -3816,6 +3878,68 @@
         "cash": 75000.0,
         "fEmpFull": 667.71
       }
+    },
+    {
+      "id": "2020-on-zero-profit-turns-70-june",
+      "year": 2020,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 39.75,
+        "pay.ei": 474.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2020-qc-zero-profit-age-90",
+      "year": 2020,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 1431.0,
+        "pay.enh": 79.5,
+        "pay.ei": 360.0,
+        "pay.qpip": 148.2,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "personal": {}
     },
     {
       "id": "2021-on-profit-75000",
@@ -5720,6 +5844,68 @@
       }
     },
     {
+      "id": "2021-on-zero-profit-turns-70-june",
+      "year": 2021,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 66.25,
+        "pay.ei": 474.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2021-qc-zero-profit-age-90",
+      "year": 2021,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 1431.0,
+        "pay.enh": 132.5,
+        "pay.ei": 354.0,
+        "pay.qpip": 148.2,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "personal": {}
+    },
+    {
       "id": "2022-on-profit-75000",
       "year": 2022,
       "province": "ON",
@@ -7620,6 +7806,68 @@
         "cash": 75000.0,
         "fEmpFull": 720.045
       }
+    },
+    {
+      "id": "2022-on-zero-profit-turns-70-june",
+      "year": 2022,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 99.375,
+        "pay.ei": 474.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2022-qc-zero-profit-age-90",
+      "year": 2022,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 1431.0,
+        "pay.enh": 198.75,
+        "pay.ei": 360.0,
+        "pay.qpip": 148.2,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "personal": {}
     },
     {
       "id": "2023-on-profit-75000",
@@ -9524,6 +9772,68 @@
       }
     },
     {
+      "id": "2023-on-zero-profit-turns-70-june",
+      "year": 2023,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 132.5,
+        "pay.ei": 489.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2023-qc-zero-profit-age-90",
+      "year": 2023,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 1431.0,
+        "pay.enh": 265.0,
+        "pay.ei": 381.0,
+        "pay.qpip": 148.2,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      "personal": {}
+    },
+    {
       "id": "2024-on-profit-75000",
       "year": 2024,
       "province": "ON",
@@ -11424,6 +11734,68 @@
         "cash": 75000.0,
         "fEmpFull": 772.275
       }
+    },
+    {
+      "id": "2024-on-zero-profit-turns-70-june",
+      "year": 2024,
+      "province": "ON",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 70,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 655.875,
+        "pay.enh": 132.5,
+        "pay.ei": 498.0,
+        "pay.qpip": 0.0,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": [1, 2, 3, 4, 5, 6]
+      },
+      "personal": {}
+    },
+    {
+      "id": "2024-qc-zero-profit-age-90",
+      "year": 2024,
+      "province": "QC",
+      "person": {
+        "ord": 30000,
+        "selfEmployment": 0,
+        "age": 90,
+        "birthMonth": 6
+      },
+      "expected": {
+        "pay.base": 0.0,
+        "pay.enh": 0.0,
+        "pay.ei": 396.0,
+        "pay.qpip": 148.2,
+        "pay.terr": 0.0,
+        "selfEmployment.base": 0.0,
+        "selfEmployment.enhanced": 0.0,
+        "selfEmployment.baseCredit": 0.0,
+        "selfEmployment.employerBaseDeduction": 0.0,
+        "selfEmployment.qpip": 0.0,
+        "selfEmployment.qpipDeduction": 0.0,
+        "selfEmployment.qpipCredit": 0.0,
+        "selfEmployment.employeeQpipRefund": 0.0,
+        "selfEmployment.pensionDeduction": 0.0,
+        "selfEmployment.healthServicesDeduction": 0.0,
+        "selfEmployment.pensionableEarnings": 0.0,
+        "selfEmployment.contributoryMonths": []
+      },
+      "personal": {}
     }
   ]
 }

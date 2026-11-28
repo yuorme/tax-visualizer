@@ -37,6 +37,19 @@ test("historical feature goldens cover all six years with unique IDs", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   assert.deepEqual(new Set(fixture.cases.map(c => c.year)), new Set(years.keys()));
 });
+test("explicit-zero retirement goldens cover historical CPP, unlimited QPP and modern QPP", () => {
+  const zeroCases = fixture.cases.filter(c => c.person.selfEmployment === 0);
+  assert.equal(zeroCases.length, 12);
+  for (const year of years.keys()) {
+    const cases = zeroCases.filter(c => c.year === year);
+    assert.deepEqual(new Set(cases.map(c => c.province)), new Set(["ON", "QC"]));
+    for (const c of cases) {
+      assert.equal(c.person.ord, 30000);
+      assert.equal(c.person.birthMonth, 6);
+      assert.equal(c.person.age, c.province === "ON" ? 70 : 90);
+    }
+  }
+});
 for (const c of fixture.cases) {
   test(`historical self-employment independent golden: ${c.id}`, () => {
     const y = years.get(c.year);
@@ -45,6 +58,10 @@ for (const c of fixture.cases) {
     assert.ok(p);
     const person = { ...blank(0), ...c.person };
     check(payrollDetailsOf(y.federal, p, person), c.expected, c.id);
+    if (person.selfEmployment === 0) {
+      const { selfEmployment: _profit, ...employee } = person;
+      assert.throws(() => payrollDetailsOf(y.federal, p, employee), UnsupportedRetirementPayrollError);
+    }
     if (Object.keys(c.personal).length)
       check(compute(y, p, { ...fixture.defaults, people: [person] }).list[0], c.personal, c.id);
   });
