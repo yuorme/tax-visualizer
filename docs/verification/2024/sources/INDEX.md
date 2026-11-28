@@ -16,6 +16,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-qc-guide](238-qc-guide.txt) | 2024 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf | 2026-11-28 | `0137d78cc617c37871caf6efc8978654e9d0c11e639e7ea9f6d6bfc973b10e7f` |
+| [238-qc-schedule-c](238-qc-schedule-c.txt) | Schedule C – Tax Credit for Childcare Expenses | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.C-V(2024-12).pdf | 2026-11-28 | `648399cab68e2959284971edf842347693ad6b569544c8eb6452d47275525cc1` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-24e.pdf | 2026-11-28 | `5396efa2830c04e7a37cc53704297613120144d49d72536284301e85ddd0d276` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2024 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-24e.pdf | 2026-11-28 | `2f7b62e651c69a1f03a657e54afef16a7eae9de4fb27c01f723bec7807c2657f` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-24e.pdf | 2026-11-28 | `e90d288480ba47c17bea4a4aa8c215988b905bb5f8a5b0c1e1b9c28333fc135b` |

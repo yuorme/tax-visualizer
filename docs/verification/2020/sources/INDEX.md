@@ -51,6 +51,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-qc-covid-bulletin](238-qc-covid-bulletin.txt) | Information bulletin 2021-1: temporary childcare purpose-test relief, 2020 and 2021 | https://www.finances.gouv.qc.ca/documents/Bulletins/en/BULEN_2021-1-a-b.pdf | 2026-11-28 | `c1c0fb0c6515311fd13e21363541143e9d923434209c5625f7364cc4836f903b` |
+| [238-qc-guide](238-qc-guide.txt) | 2020 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf | 2026-11-28 | `aee53081a4f737ffea0eab70fa53fe97963be3f1c9cf652bfdad4ad55d4b6082` |
+| [238-qc-schedule-c](238-qc-schedule-c.txt) | Schedule C – Tax Credit for Childcare Expenses | https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.C-V(2020-12).pdf | 2026-11-28 | `effa0fd80f484b3668f400f54545fd80baa7808739ec65caa3b60a147cdad407` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf | 2026-11-28 | `5d35ccf269fd76f1b34aef1dcce17d306f39988a9d80b3218550cfe938da9da7` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2020 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-20e.pdf | 2026-11-28 | `6da965aac37e3561252f47fafee38a48f2694a4d979acef5e7a46aed7e120944` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-20e.pdf | 2026-11-28 | `8777ee006a7a9be409622161631bc95a591a4db2505dbb0b96520a4ff2188087` |
