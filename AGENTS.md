@@ -183,9 +183,9 @@ request stalls when another merges first; `gh pr update-branch N` brings it curr
 check leaves it open. Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).
 
-The user may merge while an agent is still working. Gate every push on the pull request being open, as a condition
-rather than a printed value: `[ "$(gh pr view N --json state --jq .state)" = OPEN ] && git push`. Pass the same gate
-to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed number of polls.
+The user may merge while an agent is still working. Before every push, check that
+`gh pr view N --json state --jq .state` prints `OPEN`, then run `git push` as a separate command; pass the same
+steps to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed number of polls.
 
 ## Tool notes
 **Claude Code:** see `CLAUDE.md`. **Codex:** `.claude/` files don't configure Codex (tools, isolation,

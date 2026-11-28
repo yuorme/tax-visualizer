@@ -19,12 +19,13 @@ As orchestrator, follow `docs/agents/orchestrator.md`. Create and lock the workt
 (`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to `<scratchpad>/<name>.md`,
 and start Codex with a Bash call that uses `run_in_background`, so you're notified on exit and never poll:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
--c sandbox_workspace_write.network_access=true -C <worktree> -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md
-> <scratchpad>/<name>.log 2>&1`, resolving Sol/Astra via AGENTS.md's mapping and taking effort from its table.
-With network on, Codex runs
+-c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
+-o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`,
+resolving Sol/Astra via AGENTS.md's mapping and taking effort from its table. With network on, Codex runs
 `npm ci`, `gh`, `git push` and `fetch-source` itself, and gets `git commit` and browser commands through escalation
 (tested November 2026). So its brief says to do its own git, pull request and verdict steps; don't do them for it.
-Read only `<name>.out`; `grep -m1 'session id' <name>.log` and `grep -A1 'tokens used' <name>.log` give the rest.
+Read only `<name>.out`; `grep -m1 'session id' <name>.log` and `grep -A1 'tokens used' <name>.log` give the rest;
+on a resumed session that is a running total, so record each round's difference.
 Send review fixes to the same session, from inside the worktree, so it keeps its context: `codex exec resume <id>`
 with the same `-m`, `-c` and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'`
 (`resume` takes neither `--approve-for-me` nor `-C`). Codex reviews start a fresh session with
