@@ -15,6 +15,8 @@ and gets no relief YAML. These findings concern the three Ontario paths retained
 The provincial formulas for the supported no-child single and married/common-law senior households have
 the same shape throughout 2019–2024 and in the documented 2025 design. Annual OEPTC amounts change as data.
 Toronto's ordinary cancellation formula also continues, but **2019 ownership eligibility differs from 2020+**.
+Provincial legislation also expressly extends the mobile-home site-tax method to land-lease homes from
+**January 1, 2020**, through a retroactive 2025 amendment; that date splits the 2019 OEPTC benefit period.
 There is also a **separate $50 Toronto co-operative housing grant effective January 1, 2024**, enacted in 2025.
 It has no entry for 2019–2023 and cannot use the cancellation formula.
 
@@ -46,7 +48,8 @@ line numbers; later forms use five-digit numbers. That administrative change nee
 Existing caches were reused for the 2019, 2020 and 2021 provincial tax-provision pages, #22's 2025 sheets,
 the 2019 Toronto form and Code 767. New PDF/HTML caches were made with `npm run fetch-source`.
 The public e-Laws pages now return a JavaScript shell, which the fetch command could not extract.
-The `310-on-taxation-act` and `310-on-general-regulation` caches therefore use the same script's exported
+The `310-on-taxation-act`, `310-on-general-regulation` and `310-on-2025-retroactive-amendments` caches
+therefore use the same script's exported
 HTML extraction, provenance and index helpers on the government's official document API. Their headers
 explicitly identify this fallback; each SHA-256 covers the **entire original API JSON**, before extracting
 the named sections. The full statutes are not silently represented as fully cached documents.
@@ -68,14 +71,53 @@ The extracted text of s.103.4, ss.103.10–103.11 and s.104.1 is identical acros
 Section 23 indexes the applicable OEPTC dollar amounts; it does not index OSHPTG's $500 or income thresholds.
 The annual official publications below establish the year's indexed values, rather than an inferred CPI series.
 The consolidations carry warnings about later retroactive amendments. Those warnings are preserved in the
-caches; the year-specific CRA forms and annual Finance publications independently confirm the rule paths here.
-No mid-year provincial change to these paths was found.
+caches; the year-specific CRA forms and annual Finance publications independently confirm the ordinary
+owner/renter amounts here. The consequential retroactive site-tax change is documented below; the unamended
+historical consolidations alone are insufficient for that path.
 
 O. Reg. 37/09, General, **s.3(1)–(2)** requires the designated principal-residence address(es) on the return.
 Read the applicable [v6 extract](../2019/sources/310-on-general-regulation.txt), effective May 15, 2017–
 February 11, 2021; [v7 extract](../2021/sources/310-on-general-regulation.txt), February 12, 2021–August 23,
 2023; and [current extract](../2024/sources/310-on-general-regulation.txt), from August 24, 2023.
 The s.3 rule is unchanged. Section 4 was already revoked in 2017; it is not a missing historical benefit.
+
+### Retroactive provincial site-tax extension: January 1, 2020
+
+[S.O. 2025, c.15, Schedule 17](../2024/sources/310-on-2025-retroactive-amendments.txt), **ss.1, 8, 9(1),
+12–13 and 18(6)**, expressly extends the mobile-home treatment to **land lease homes and prescribed
+specified homes**, deemed effective January 1, 2020. Section 8 changes the s.98 residence/occupancy-cost
+rules; s.9(1) changes the monthly OEPTC residence definition; s.12 changes co-owner cost allocation;
+s.13 changes OSHPTG's tax and ownership rules. The relevant cost is home tax plus the amount paid to the
+site owner reasonably attributable to tax on the site. It is not the whole site rent or an assumed 20%
+of every site payment. A new prescribed-home category cannot be inferred without the prescription.
+
+This is an **eligible-cost/claimant distinction**, not a change to the dollar thresholds or taper formulas:
+
+| Entitlement | Consequence of the enacted date |
+|---|---|
+| 2019 OSHPTG | The new express site-tax extension is not yet in force. Existing mobile-home, beneficial-ownership and qualifying paid-up-lease rules still apply; do not describe every land-lease owner as having no program. |
+| 2020–2024 OSHPTG | The express extension is in force for these annual grants. Their preceding-year costs are still the grant's cost reference; the commencement date does not convert them to current-year costs. |
+| July–December 2019 OEPTC months | Before the extension's effective date. Apply the older eligible-cost rules to the 2018 reference-year costs. |
+| January–June 2020 OEPTC months, within **2019** benefit year | After the effective date, with the same 2018 reference-year costs. A land-lease/site-tax case may need a different eligible occupancy amount for these six months. |
+| July 2020 onward: 2020–2024 OEPTC benefit years | Entire periods follow the extended rule; their own preceding-year costs/income still apply. |
+
+The split-period conclusion is a **legal-timing inference** from the explicit commencement and the monthly
+credit, not a retrieved CRA split-year example. No administrative example for this transition was found.
+Do not simply halve a whole family's credit: only the affected eligible-cost path changes, and income,
+occupancy caps and the grant overlap must be computed for each applicable month. Ordinary owners/renters
+in the supplied YAML have no change from this extension.
+
+The current scalar parameters cannot select residence types, isolate the tax component of a site payment,
+or select different rules for six months. Exact support needs those inputs and a new rule-shape id, for
+example `ontario-energy-property-tax-credit-senior-site-tax-overlap`, with data-driven eligible periods;
+OSHPTG likewise needs an eligibility-aware revision if site-tax allocation is introduced. Preserve one
+award per program rather than adding a second grant on top of the same tax. No year checks or invented
+flat deductions can encode this distinction. Keep the published annual values below for ordinary cases.
+
+The same Schedule's **ss.3(5), 9(2), 10–11 and 18(3)** makes monthly indexing/senior-threshold wording
+retroactive to July 1, 2011. Those amendments reinforce the benefit-month convention; the official annual
+Finance/CRA amounts below remain the direct source for the indexed amounts, rather than recalculating them
+from an unamended historical consolidation.
 
 ## OSHPTG: every existing parameter, all six years
 
@@ -294,7 +336,7 @@ and bylaw 107-2025, s.1A and Article 13, for the enacted $60,000 limits and co-o
 
 ## Estimates, source limits and implementation handoff
 
-Only **2020 `propertyMax: 483`** is a separately derived scalar parameter: the official annual Finance page
+The derived provincial amount is **2020 `propertyMax: 483`**: the official annual Finance page
 gives full property cap $995 and base $512; subtraction gives the exact equivalent incremental cap $483.
 Mark its program `estimated: true` and retain the derivation comment. For 2021 the official CRA worksheet's
 indexed text explicitly states $487, so that value is **not** marked as a derived estimate. Its bounded
@@ -303,18 +345,24 @@ CRA single/couple HTML paths and single/sole-care PDFs tried returned 404; no or
 those years. Other listed scalar parameters have official figure locations; no secondary-source values or
 CPI interpolation are used.
 
+Toronto's 2021, 2022 and 2023 fallback rates are the exact sums of the separately published budgetary and
+City Building Fund components: 0.7% + 1.5% = 2.2%, 2.9% + 1.5% = 4.4%, and 5.5% + 1.5% = 7.0%.
+Their derivations are retained in the table and YAML comments, under the program's `estimated: true` flag.
+
 The blocks also retain the established `estimated: true` program flags for current-income/current-bill
 proxies for prior-year provincial bases and for Toronto's assessment/first-time-increase approximation.
 Those flags describe modelled inputs, not uncertainty about a published $500 maximum or age 65 rule.
 If a future implementation accepts the actual historical inputs, those proxy reasons can be removed.
 
-Before claiming full coverage, resolve the minimum-grant and single-parent/custody handler gaps, add the
+Before claiming full coverage, resolve the minimum-grant and single-parent/custody handler gaps, handle the
+retroactive site-tax extension and its January 2020 OEPTC transition, add the
 co-operative grant as a separate program or state its exclusion, and decide whether to support the older
 Toronto ownership/NOA-year cases. The missing 2020/2022 municipal income-document-year instructions and
 the proposed co-ownership extension are explicit gaps, not assumptions silently filled with 2025 rules.
 Independent reference checks should include the $0.50/$25 grant boundaries, both OEPTC occupancy caps,
 mixed-age couples, the single-parent/custody paths, the overlap, Toronto's inclusive limits and $10 minimum,
-carryover, 2019 non-resident ownership, the June 2020 amendment, and the 2024 co-operative introduction.
+carryover, 2019 non-resident ownership, the June 2020 amendment, the January 2020 provincial site-tax
+transition and the 2024 co-operative introduction.
 No application change or golden recapture belongs in this research PR.
 
 ## Ready-to-paste blocks for the existing supported paths
@@ -444,7 +492,7 @@ propertyRelief:
       incomeLimit: 45000
       assessmentLimit: 975000
       minimum: 10
-      firstTimeIncreaseRate: 0.022
+      firstTimeIncreaseRate: 0.022   # derived: published 0.7% + 1.5% components
 ```
 
 ### 2022
@@ -485,7 +533,7 @@ propertyRelief:
       incomeLimit: 46305
       assessmentLimit: 975000
       minimum: 10
-      firstTimeIncreaseRate: 0.044
+      firstTimeIncreaseRate: 0.044   # derived: published 2.9% + 1.5% components
 ```
 
 ### 2023
@@ -526,7 +574,7 @@ propertyRelief:
       incomeLimit: 55000
       assessmentLimit: 975000
       minimum: 10
-      firstTimeIncreaseRate: 0.070
+      firstTimeIncreaseRate: 0.070   # derived: published 5.5% + 1.5% components
 ```
 
 ### 2024
