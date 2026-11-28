@@ -1,0 +1,45 @@
+Title: BULLETIN NO
+URL: https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2023budget.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 27734b336c97534de76de91f011c206d47c30c153c8a488d998308c7933be25c
+Publication date modified: 2023-03-07
+PDF pages: 1 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+INFORMATION BULLETIN 123
+TAXATION CHANGES – BUDGET 2023
+Issued: March 2023
+The following taxation changes were announced by Manitoba Finance Minister, the
+Honourable Cliff Cullen, in his Budget Address on March 7, 2023.
+SECTION 1 - SCHOOL TAX
+School Tax Rebate
+Property owners will continue receiving the School Tax Rebate in 2023 as part of the
+phasing out of school taxes. The 2023 rebate amount, as originally confirmed in Budget
+2022, will be as follows:
+• Residential and farm property owners will receive a 50% rebate of the school division
+special levy and community revitalization levy payable, and
+• Other property owners (such as commercial, industrial, railways, pipelines,
+institutional and designated recreational) will receive a 10% rebate of the applicable
+school division special levy and the education support levy payable.
+Property owners will continue to pay education property taxes but will receive the School
+Tax Rebate in the same month that their municipal property tax payments are due. The
+School Tax Rebate will automatically be issued to property owners, no application form
+will be necessary. Farm property owners will still be required to apply for the Farmland
+School Tax Rebate.
+In conjunction with the School Tax Rebate, existing education property tax offsets will be
+proportionally adjusted, as follows for 2023:
+• Education property tax credit and advance will be up to $350.
+• Seniors School Tax Rebate will be up to $235 minus 1.0% on family net income
+over $40,000.
+• Seniors Education Property Tax Credit will be up to $200 minus 0.5% of family net
+income.
+• Farmland School Tax Rebate will be up to 40% of school tax to a maximum of
+$2,500.
+Further information on the School Tax Rebate may be obtained from Manitoba
+Government Inquiry
+Telephone 204-945-3744
+Toll-free 1-866-626-4862
+E-mail mgi@gov.mb.ca

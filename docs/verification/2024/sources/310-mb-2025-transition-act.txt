@@ -1,0 +1,625 @@
+Title: The Budget Implementation and Tax Statutes Amendment Act, 2024
+URL: https://web2.gov.mb.ca/laws/statutes/2024/pdf/c03524.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0419682eb7945827259a93ef7a61040b16352a44208e39eacce710622a62825c
+Publication date modified: 2024-11-15
+PDF pages: 16-22,36,56-58 of 102
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+(b) by repealing clause (a.1); and
+(c) by replacing clause (a.3) with the following:
+(a.3) the individual's renters affordability tax
+credit, if any, determined under section 5.6.1;
+b) par abrogation de l'alinéa a.1);
+c) par substitution, à l'alinéa a.3), de ce qui suit :
+a.3) l'éventuel crédit d'impôt pour l'abordabilité
+visant les locataires du particulier, calculé en
+vertu de l'article 5.6.1;
+16 The centred heading before section 5.3 is
+replaced with "Homeowners and Renters Tax Credits".
+16 L'intertitre qui précède l'article 5.3 est
+remplacé par « Crédits d'impôt visant les propriétaires
+de leur habitation et les locataires ».
+17(1) Subsection 5.3(1) is amended
+(a) by repealing the definition "applicable
+percentage";
+(b) by adding the following definition:
+"mobile home" means a residential dwelling
+unit that is designed to be made mobile but does
+not include a travel trailer, tent trailer or other
+similar trailer; (« maison mobile »)
+(c) in the definition "school taxes", in the part
+before clause (a), by striking out "means the
+total of" and substituting "means, subject to
+subsection (1.3), the total of".
+17(1) Le paragraphe 5.3(1) est modifié :
+a) par adjonction de la définition suivante :
+« maison mobile » Unité résidentielle conçue
+pour être mobile. Sont exclues les caravanes, les
+tentes-roulottes et toute autre caravane
+semblable. ("mobile home")
+b) par suppression de la définition de
+« pourcentage applicable »;
+c) dans le passage introductif de la définition
+de « taxes scolaires », par adjonction, après
+« s 'e nt e nd », de « , sous réserve du
+paragraphe (1.3), ».
+17(2) Subsection 5.3(1.2) is amended by striking
+out "subsections 5.4(1), 5.5(1) and 5.6.1(2)" and
+substituting "subsections 5.4(1) and 5.6.1(2)".
+17(2) Le paragraphe 5.3(1.2) est modifié par
+suppression de « , 5.5(1) ».
+17(3) The following is added after
+subsection 5.3(1.2):
+17(3) Il est ajouté, après le paragraphe 5.3(1.2), ce
+qui suit :
+School taxes — mobile homes
+5.3(1.3) If the property is a mobile home that is owned
+by an individual or their spouse or common-law partner
+and the land on which the mobile home is situated is not
+owned by the individual or their spouse or common-law
+partner, the school taxes in relation to the property for
+a calendar year are the amount determined by the
+following formula:
+Taxes scolaires — maisons mobiles
+5.3(1.3) Si la propriété est une maison mobile dont un
+particulier ou son conjoint ou conjoint de fait est
+propriétaire sans que le particulier ou son conjoint ou
+conjoint de fait soit propriétaire du bien-fonds où se
+situe la maison mobile, les taxes scolaires relativement
+à la propriété pour une année civile correspondent au
+montant calculé selon la formule suivante :
+6
+
+--- PDF page 17 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+A + B
+In this formula,
+A is
+(a) in the case of a mobile home that is
+assessable property as defined in
+The Municipal Assessment Act, the amount
+that, but for this subsection, would be the
+school taxes in relation to the mobile home
+for that year; or
+(b) in any other case, 50% of the licence fee
+payable in relation to the mobile home under
+a by-law of a municipality relating to the
+licensing of mobile homes;
+B is 10% of the land rental fee payable in relation
+to the mobile home.
+A + B
+Dans la présente formule :
+A correspond :
+a) dans le cas d'une maison mobile qui est un
+bien imposable au sens de la Loi sur
+l'évaluation municipale, au montant qui, n'eût
+été le présent paragraphe, correspondrait aux
+taxes scolaires relativement à la maison
+mobile pour l'année en question;
+b) dans tout autre cas, à 50 % des droits de
+licence exigibles relativement à la maison
+mobile au titre d'un règlement municipal
+portant sur les licences pour maison mobile;
+B correspond à 10 % des frais de location du
+bien-fonds exigibles relativement à la maison
+mobile.
+17(4) Clause 5.3(2)(a) is replaced with the
+following:
+(a) on the form on which the homeowners
+affordability tax credit, the seniors school tax rebate
+or the renters affordability tax credit is claimed by
+the individual;
+17(4) L'alinéa 5.3(2)a) est remplacé par ce qui
+suit :
+a) soit sur la formule au moyen de laquelle le
+particulier demande le crédit d'impôt pour
+l'abordabilité visant les propriétaires de leur
+habitation, le remboursement de l'impôt sur le
+revenu aux personnes âgées au titre de la taxe
+scolaire ou le crédit d'impôt pour l'abordabilité
+visant les locataires;
+18 Section 5.4 is replaced with the following: 18 L'article 5.4 est remplacé par ce qui suit :
+Eligibility for homeowners affordability tax credit
+5.4(1) An individual whose principal residence is
+owned by them or their spouse or common-law partner
+is eligible for a homeowners affordability tax credit for
+a taxation year, subject to the following conditions:
+Admissibilité au crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation
+5.4(1) Le particulier dont la résidence principale lui
+appartient ou appartient à son conjoint ou conjoint de
+fait est admissible à un crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation pour une
+année d'imposition, sous réserve des conditions
+suivantes :
+7
+
+--- PDF page 18 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+1. An individual is not eligible for the credit for the
+year if, on the last day of the taxation year, they
+are not resident in Manitoba or are less than 16
+years old.
+1. Il n'y est pas admissible si, le dernier jour de
+l'année, il ne réside pas au Manitoba ou il est âgé
+de moins 16 ans.
+2. An individual is not eligible for the credit for the
+taxation year if at any time in the year
+(a) they are exempt from tax under
+paragraph 149(1)(a) or (b) of the federal Act
+(employee of a country other than Canada);
+or
+(b) they are not a Canadian citizen and are on
+active military service as a member of the
+armed forces of a country other than Canada,
+or are a member of the family of such an
+individual.
+2. Il n'y est pas admissible s'il répond, à tout moment
+au cours de l'année d'imposition, à un des critères
+suivants :
+a) il est exempté de l'impôt en vertu de
+l'alinéa 149(1)a) ou b) de la loi fédérale;
+b) il n'est pas citoyen canadien et est en
+service militaire actif à titre de membre des
+forces armées d'un autre pays que le Canada,
+ou est membre de la famille d'un tel
+particulier.
+3. An individual is not eligible for the credit for the
+year if they were, throughout the taxation year,
+the cohabiting spouse or common-law partner of
+another individual who claimed the credit for the
+year or any part of the year.
+3. Il n'y est pas admissible pour l'année d'imposition
+s'il était, pendant toute l'année, le conjoint ou
+conjoint de fait visé d'un autre particulier qui a
+demandé le crédit à l'égard de la totalité ou d'une
+partie de l'année.
+4. An individual is not eligible for the credit for a
+residential dwelling unit for any period for which
+any other individual claims a homeowners
+affordability tax credit for that dwelling unit.
+4. Il n'y est pas admissible à l'égard d'une unité
+résidentielle pour toute période visée par la
+demande de crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation d'un
+autre particulier concernant la même unité.
+5. An individual is not eligible for the credit for any
+period during which neither the individual nor
+their spouse or common-law partner owns the
+individual's principal residence.
+5. Il n'y est pas admissible pour toute période
+pendant laquelle sa résidence principale
+n'appartient ni à lui ni à son conjoint ou conjoint
+de fait.
+Homeowners affordability tax credit
+5.4(2) An individual's homeowners affordability tax
+credit for a taxation year is the amount, if any, by which
+(a) the lesser of the individual's eligible school taxes
+for the taxation year and the amount determined by
+the following formula:
+$1,500 × De/Dy
+Crédit d'impôt pour l'abordabilité visant les
+propriétaires de leur habitation
+5.4(2) Le crédit d'impôt pour l'abordabilité visant les
+propriétaires de leur habitation d'un particulier pour une
+année d'imposition représente l'excédent éventuel :
+a) des taxes scolaires admissibles du particulier pour
+l'année d'imposition ou, si elle est inférieure, de la
+somme calculée au moyen de la formule suivante :
+1 500 $ × De/Dy
+8
+
+--- PDF page 19 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+In this formula,
+De is the number of days in the taxation year
+during which the individual is eligible for the
+credit,
+Dy is the number of days in the taxation year;
+exceeds
+(b) the total of all amounts each of which is the
+school tax reduction given in respect of a principal
+residence of the individual for the taxation year or a
+part of the taxation year.
+Dans la présente formule :
+De représente le nombre de jours dans l'année
+d'imposition pendant lesquels le particulier est
+admissible au crédit,
+Dy représente le nombre de jours dans l'année
+d'imposition;
+b) sur le total des sommes correspondant à la
+réduction des taxes scolaires à l'égard de la
+résidence principale du particulier pour l'année
+d'imposition ou toute partie de l'année d'imposition.
+19 Section 5.5 is repealed. 19 L'article 5.5 est abrogé.
+20(1) Subsection 5.5.1(3) is amended, in clause (b)
+of item 4 and in item 6, by striking out "an education
+property tax credit" and substituting "a homeowners
+affordability tax credit".
+20(1) Le paragraphe 5.5.1(3) est modifié dans
+l'alinéa b) du point 4 et dans le point 6, par
+substitution, à « crédit d'impôt foncier pour
+l'éducation », de « crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation ».
+20(2) Subsection 5.5.1(5) is amended
+(a) in the formula, by striking out ".02B" and
+substituting ".01B";
+(b) in the description of A in the formula,
+(i) by replacing clause (a) with the following:
+(a) $235, and
+(ii) in subclause (b)(i), by striking out
+"the applicable percentage of", and
+(iii) in subclause (b)(ii), by striking out
+"education property tax credit" and substituting
+"homeowners affordability tax credit"; and
+(c) in the description of B in the formula, by striking
+out "the applicable percentage of".
+20(2) Le paragraphe 5.5.1(5) est modifié :
+a) dans la formule, par substitution, à « 0,02B », de
+« 0,01B »;
+b) dans la description de l'élément A de la formule :
+(i) par substitution, à l'alinéa a), de ce qui suit :
+a) 235 $;
+(ii) dans le sous-alinéa b)(i), par suppression de
+« du pourcentage applicable »,
+(iii) dans le sous-alinéa b)(ii), par substitution,
+à « crédits d'impôt foncier pour l'éducation », de
+« crédits d'impôt pour l'abordabilité visant les
+propriétaires de leur habitation »;
+c) dans la description de l'élément B de la formule,
+par suppression de « le pourcentage applicable de ».
+9
+
+--- PDF page 20 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+21(1) Subsection 5.6(1) is amended
+(a) in the part before clause (a), by striking out
+"the applicable percentage of"; and
+(b) in clause (a), by striking out "$700" and
+substituting "$1,500".
+21(1) Le paragraphe 5.6(1) est modifié :
+a) dans le passage introductif, par suppression
+de « du pourcentage applicable »;
+b) dans l'alinéa a), par substitution, à « 700 $ »,
+de « 1 500 $ ».
+21(2) Subsection 5.6(8) is amended by striking out
+"the education property tax credit" and substituting
+"the homeowners affordability tax credit".
+21(2) Le paragraphe 5.6(8) est modifié par
+substitution, à « crédit d'impôt foncier pour
+l'éducation », de « crédit d'impôt pour l'abordabilité
+visant les propriétaires de leur habitation ».
+22 The centred heading before section 5.6.1 is
+struck out.
+22 L'intertitre qui précède l'article 5.6.1 est
+supprimé.
+23(1) Subsection 5.6.1(2) is amended by striking
+out "renters tax credit" and substituting "renters
+affordability tax credit" in the following:
+(a) the section heading;
+(b) the part before item 1;
+(c) clause (a) of item 3.
+23(1) Le paragraphe 5.6.1(2) est modifié par
+substitution, à « crédit d'impôt pour locataire », de
+« crédit d'impôt pour l'abordabilité visant les
+locataires » :
+a) dans le titre;
+b) dans le passage introductif;
+c) dans l'alinéa a) du point 3.
+23(2) Subsection 5.6.1(3) is replaced with the
+following:
+23(2) Le paragraphe 5.6.1(3) est remplacé par ce
+qui suit :
+Renters affordability tax credit
+5.6.1(3) Subject to subsection (4), an individual's
+renters affordability tax credit for a taxation year is the
+lesser of
+(a) the individual's eligible rental cost for the year;
+and
+(b) the amount determined by the following
+formula:
+$575 × M/12
+Crédit d'impôt pour l'abordabilité visant les
+locataires
+5.6.1(3) Sous réserve du paragraphe (4), le crédit
+d'impôt pour l'abordabilité visant les locataires d'un
+particulier à l'égard d'une année d'imposition correspond
+à la moins élevée des sommes suivantes :
+a) ses frais de loyer admissibles pour l'année;
+b) la somme calculée au moyen de la formule
+suivante :
+575 $ × M/12
+10
+
+--- PDF page 21 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+In this formula, M is the number of months in the
+year that the individual is eligible for the credit.
+Dans la présente formule, M représente le nombre
+de mois dans l'année pendant lesquels le particulier
+est admissible au crédit.
+23(3) Subsection 5.6.1(4) is amended
+(a) by replacing the section heading with "Renters
+affordability tax credit for seniors";
+(b) in the part before the formula, by striking out
+"renters tax credit" and substituting "renters
+affordability tax credit";
+(c) in the formula, by striking out "$825" and
+substituting "$903.57"; and
+(d) in the description of A, by striking out "$300
+and 0.75%" and substituting "$328.57
+and 0.8214%".
+23(3) Le paragraphe 5.6.1(4) est modifié :
+a) par substitution, au titre, de « Crédit d'impôt
+pour l'abordabilité visant les locataires à l'intention
+des personnes âgées »;
+b) dans le passage introductif, par substitution,
+à « crédit d'impôt pour locataire », de « crédit
+d'impôt pour l'abordabilité visant les locataires »;
+c) dans la formule, par substitution, à « 825 $ »,
+de « 903,57 $ »;
+d) dans la description de l'élément A de la formule,
+par substitution :
+(i) à « 300 $ », de « 328,57 $ »,
+(ii) à « 0,75 % », de « 0,8214 % ».
+23(4) Subsection 5.6.1(5) is amended by striking
+out "renters tax credit" and substituting "renters
+affordability tax credit".
+23(4) Le paragraphe 5.6.1(5) est modifié par
+substitution, à « crédit d'impôt pour locataire », de
+« crédit d'impôt pour l'abordabilité visant les
+locataires ».
+24(1) Subsection 5.7(1) is amended
+(a) in clause (b), by striking out
+"or subclause 4.10(2)(b)(ii)"; and
+(b) in clause (d), by striking out "an education
+property tax credit" and substituting "a homeowners
+affordability tax credit".
+24(1) Le paragraphe 5.7(1) est modifié :
+a) dans l'alinéa b), par suppression de « ou du
+sous-alinéa 4.10(2)b)(ii) »;
+b) dans l'alinéa d), par substitution, à « crédit
+d'impôt foncier pour l'éducation », de « crédit
+d'impôt pour l'abordabilité visant les propriétaires de
+leur habitation ».
+11
+
+--- PDF page 22 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+24(2) Subsection 5.7(2) is amended
+(a) in the part before the formula, by striking out
+"subsections (2.1) and (5)" and substituting
+"subsection (5)"; and
+(b) in the description of A in the formula,
+(i) in clause (a) and in the part of clause (b)
+before subclause (i), by striking out "$190." and
+substituting "$195",
+(ii) in clause (c), by striking out "$60." and
+substituting "$62",
+(iii) in clause (d), by striking out "$25." and
+substituting "$26", and
+(iv) in the part of clause (e) before subclause (i),
+by striking out "$110." and substituting "$113".
+24(2) Le paragraphe 5.7(2) est modifié :
+a) dans le passage introductif, par substitution,
+à « des paragraphes (2.1) et », de « du
+paragraphe »;
+b) dans la description de l'élément A de la formule,
+par substitution :
+(i) dans l'alinéa a) et dans le passage introductif
+de l'alinéa b), à « 190 $ », de « 195 $ »,
+(ii) dans l'alinéa c), à « 60 $ », de « 62 $ »,
+(iii) dans l'alinéa d), à « 25 $ », de « 26 $ »,
+(iv) dans le passage introductif de l'alinéa e),
+à « 110 $ », de « 113 $ ».
+24(3) Subsection 5.7(2.1) is repealed. 24(3) Le paragraphe 5.7(2.1) est abrogé.
+24(4) Subsection 5.7(5) is amended, in the part
+before the formula, by striking out "an education
+property tax credit" and substituting "a homeowners
+affordability tax credit".
+24(4) Le passage introductif du paragraphe 5.7(5)
+est modifié par substitution, à « crédit d'impôt foncier
+pour l'éducation », de « crédit d'impôt pour
+l'abordabilité visant les propriétaires de leur
+habitation ».
+25(1) Clause 5.11(2)(d) is amended by striking out
+"the filing-due date for" and substituting "April 30 of
+the year following".
+25(1) L'alinéa 5.11(2)d) est modifié par
+substitution, à « à la date d'échéance de production
+prévue à l'égard de », de « le 30 avril de l'année qui
+suit ».
+25(2) Subsection 5.11(4) is repealed. 25(2) Le paragraphe 5.11(4) est abrogé.
+26 Section 5.13 is amended
+(a) in the part before clause (a), by striking out
+"after 2009" and substituting "after 2023";
+26 L'article 5.13 est modifié :
+a) dans le passage introductif, par substitution,
+à « 2009 », de « 2023 »;
+12
+
+--- PDF page 36 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+Consequential repeal of regulations
+35 The following regulations are repealed:
+(a) the Applicable Percentage (Education Property
+and School Tax Credits) Regulation, Manitoba
+Regulation 45/2022;
+(b) the Education Property Tax Credit Regulation,
+Manitoba Regulation 166/2001.
+Abrogation corrélative de règlements
+35 Les règlements qui suivent sont abrogés :
+a) le Règlement sur le pourcentage applicable
+(crédits d'impôt foncier pour l'éducation et crédits
+d'impôt pour taxes scolaires), R.M. 45/2022;
+b) le Règlement sur le crédit d'impôt foncier pour
+études, R.M. 166/2001.
+26
+
+--- PDF page 56 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+PART 10
+COMING INTO FORCE
+PARTIE 10
+ENTRÉE EN VIGUEUR
+Coming into force
+78(1) Except as otherwise provided in this section,
+this Act comes into force on the day it receives royal
+assent.
+Entrée en vigueur
+78(1) Sauf disposition contraire du présent article,
+la présente loi entre en vigueur le jour de sa sanction.
+Part 1 — Fuel Tax
+78(2) Part 1 comes into force on January 1, 2025.
+Partie 1 — Loi de la taxe sur les carburants
+78(2) La partie 1 entre en vigueur
+le 1er janvier 2025.
+Part 2 — Income Tax
+78(3) Sections 11 and 12 are deemed to have come
+into force on January 1, 2024.
+Partie 2 — Loi de l'impôt sur le revenu
+78(3) Les articles 11 et 12 sont réputés être entrés
+en vigueur le 1er janvier 2024.
+78(4) Section 13 comes into force on
+January 1, 2025, and applies to taxation years ending
+on or after that day.
+78(4) L'article 13 entre en vigueur
+le 1er janvier 2025 et s'applique aux années d'imposition
+se terminant à compter de cette date.
+78(5) The following provisions come into force on
+January 1, 2025:
+(a) sections 15 and 16;
+(b) clause 17(1)(a).
+78(5) Les dispositions qui suivent entrent en
+vigueur le 1er janvier 2025 :
+a) les articles 15 et 16;
+b) l'alinéa 17(1)b).
+78(6) Clauses 17(1)(b) and (c) are deemed to have
+come into force on January 1, 2024.
+78(6) Les alinéas 17(1)a) et c) sont réputés être
+entrés en vigueur le 1er janvier 2024.
+78(7) Subsection 17(2) comes into force on
+January 1, 2025.
+78(7) Le paragraphe 17(2) entre en vigueur
+le 1er janvier 2025.
+78(8) Subsection 17(3) is deemed to have come into
+force on January 1, 2024.
+78(8) Le paragraphe 17(3) est réputé être entré en
+vigueur le 1er janvier 2024.
+46
+
+--- PDF page 57 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+78(9) The following provisions come into force on
+January 1, 2025:
+(a) subsection 17(4);
+(b) sections 18 to 23;
+(c) clause 24(1)(b);
+(d) subsection 24(4).
+78(9) Les dispositions qui suivent entrent en
+vigueur le 1er janvier 2025 :
+a) le paragraphe 17(4);
+b) les articles 18 à 23;
+c) l'alinéa 24(1)b);
+d) le paragraphe 24(4).
+78(10) Section 25 comes into force on the day
+this Act receives royal assent and applies to taxation
+years after 2023.
+78(10) L'article 25 entre en vigueur le jour de sa
+sanction et s'applique aux années d'imposition
+après 2023.
+78(11) Section 28 comes into force on
+January 1, 2025, and applies to taxation years ending
+on or after that day.
+78(11) L'article 28 entre en vigueur
+le 1er janvier 2025 et s'applique aux années d'imposition
+se terminant à compter de cette date.
+78(12) Subsections 31(1) to (3) come into force on
+January 1, 2025, and apply to taxation years ending on
+or after that day.
+78(12) Les paragraphes 31(1) à (3) entrent en
+vigueur le 1er janvier 2025 et s'appliquent aux années
+d'imposition se terminant à compter de cette date.
+78(13) Subsection 31(4) is deemed to have come into
+force on January 1, 2024, and applies to taxation years
+ending on or after that day.
+78(13) Le paragraphe 31(4) est réputé être entré en
+vigueur le 1er janvier 2024 et s'applique aux années
+d'imposition se terminant à compter de cette date.
+78(14) Clause 31(5)(a) comes into force on a day to
+be fixed by proclamation.
+78(14) L'alinéa 31(5)b) entre en vigueur à la date
+fixée par proclamation.
+78(15) Clause 31(5)(b) and subsection 31(6) are
+deemed to have come into force on April 1, 2023.
+78(15) L'alinéa 31(5)a) et le paragraphe 31(6) sont
+réputés être entrés en vigueur le 1er avril 2023.
+78(16) Subclause 31(9)(b)(i) comes into force on a
+day to be fixed by proclamation.
+78(16) Le sous-alinéa 31(9)b)(i) entre en vigueur à
+la date fixée par proclamation.
+47
+
+--- PDF page 58 of 102 ---
+
+Budget Implementation, S.M. 2024, c. 35 Exécution du budget, L.M. 2024, c. 35
+78(17) Subclause 31(9)(e)(i) comes into force on
+January 1, 2025, and applies to taxation years ending
+on or after that day.
+78(17) Le sous-alinéa 31(9)e)(i) entre en vigueur
+le 1er janvier 2025 et s'applique aux années d'imposition
+se terminant à compter de cette date.
+78(18) Subsection 31(10) comes into force on a day
+to be fixed by proclamation.
+78(18) Le paragraphe 31(10) entre en vigueur à la
+date fixée par proclamation.
+78(19) Sections 32 and 33 are deemed to have come
+into force on January 1, 2024.
+78(19) Les articles 32 et 33 sont réputés être entrés
+en vigueur le 1er janvier 2024.
+78(20) Clause 35(a) is deemed to have come into
+force on January 1, 2022.
+78(20) L'alinéa 35a) est réputé être entré en vigueur
+le 1er janvier 2022.
+78(21) Clause 35(b) comes into force on
+January 1, 2025.
+78(21) L'alinéa 35b) entre en vigueur
+le 1er janvier 2025.
+Part 4 — Property Tax and Insulation Assistance
+78(22) Section 38 is deemed to have come into force
+on January 1, 2024.
+Partie 4 — Loi sur l'aide en matière de taxes foncières
+et d'isolation thermique des résidences
+78(22) L'article 38 est réputé être entré en vigueur
+le 1er janvier 2024.
+78(23) The following provisions come into force on
+January 1, 2025:
+(a) sections 39 and 40;
+(b) clause 41(a).
+78(23) Les dispositions qui suivent entrent en
+vigueur le 1er janvier 2025 :
+a) les articles 39 et 40;
+b) l'alinéa 41a).
+78(24) Clauses 41(b) and (c) are deemed to have
+come into force on January 1, 2024.
+78(24) Les alinéas 41b) et c) sont réputés être entrés
+en vigueur le 1er janvier 2024.
+78(25) Sections 42 to 49 come into force on
+January 1, 2025.
+78(25) Les articles 42 à 49 entrent en vigueur
+le 1er janvier 2025.
+48
