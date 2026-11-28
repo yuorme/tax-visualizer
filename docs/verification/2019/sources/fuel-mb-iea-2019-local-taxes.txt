@@ -1,0 +1,112 @@
+Title: IEA Energy Prices and Taxes for OECD Countries 2019, Canada energy taxation
+URL: https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: c0003989318e410176aec0850c85b648542ce09131a08e77b5bdad5d79ccbdbb
+Publication date modified: 2025-05-16
+PDF pages: 1,107 of 439
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 439 ---
+
+2019
+Energy prices
+and taxes
+for OECD countries
+
+--- PDF page 107 of 439 ---
+
+78 - ENERGY PRICES AND TAXES FOR OECD COUNTRIES (2019 edition) CANADA
+INTERNATIONAL ENERGY AGENCY
+Total taxes are then calculated by subtracting the average
+ex-tax prices from the average end-use prices for each
+sector. The disaggregation of total taxes into GST and
+excise taxes is currently not available.
+Energy price indices
+Annual and quarterly indices are 12-month and 3-month
+averages, respectively, of the monthly data published by
+Statistics Canada.
+Wholesale indices for oil products refer to Table 329-
+0075, series v79309138, energy and petroleum products.
+Retail indices refer to Table 326-0020, series v41691066
+and v41691136, weighted average of gasoline and fuel
+oil and other fuels.
+Wholesale indices for electricity refer to Table 329-0079,
+series v107792869, electric power (non-residential).
+Retail indices refer to Table 326-0020, series
+v41691063, electricity.
+Wholesale indices for natural gas refer to Table 330-0008,
+series v79310649, natural gas. Retail indices refer to
+Table 326-0020, series v41691065, natural gas.
+Wholesale indices for coal refer to Table 330-0007,
+series v53434849, coal (thermal).
+Energy taxation
+VAT
+The Goods and Services Tax/Taxe sur les Produits et les
+Services (GST/TPS), a federal level, VAT-equivalent ad
+valorem tax, is levied on all transactions involving
+commercial energy products.
+In addition to this federal level tax, Canadian provinces
+can levy an additional Provincial Sales Tax (PST). The
+revenue from this VAT-equivalent ad valorem tax is
+administered by the provincial authorities.
+On 1 April 1997, Newfoundland and Labrador, Nova
+Scotia and New Brunswick introduced a Harmonized
+Sales Tax/Taxe de Vente Harmonisée (HST/TVH), effec-
+tively merging their provincial sales taxes with the
+GST/TPS. The system was introduced in Ontario and Brit-
+ish Columbia on 1 July 2010, and on 1 April 2013, in
+Prince Edward Island. On 1 April 2013, British Columbia
+reverted to the previous system following a provincial
+referendum. HST/TVH revenues are collected by the
+Canada Revenue Agency, which then transfers the pro-
+vincial component back to the provinces.
+In Canada’s four Atlantic Provinces (Nova Scotia,
+Newfoundland and Labrador, New Brunswick and
+Prince Edward Island), natural gas and light fuel oil for
+heating are exempt from the provincial component of
+HST/TVH. For these products, only the GST/TPS rate
+applies.
+Nunavut, Yukon and the Northwest Territories cannot
+levy PST on account of their non-provincial status. In
+these regions, only the GST/TPS applies.
+Alberta is the only province where PST is effectively not
+levied.
+In Quebec, both GST/TPS and the Quebec Sales Tax/
+Taxe de vente du Québec (QST/TVQ) are collected by
+Revenu Québec, which then transfers GST revenue to
+the federal government.
+The table at the end of this section shows the effective
+total VAT-equivalent tax levied in each province and
+territory.
+Excise tax
+Excise taxes in Canada are levied on oil products at na-
+tional and provincial levels. Three municipalities in
+Canada (Vancouver, Victoria and Montréal) levy addi-
+tional taxes on fuel consumption sold within municipal
+boundaries. In general, provincial fuel taxes are set at a
+higher rate than federal taxes.
+There are no national-level excise taxes on natural gas,
+coal and electricity.
+Tax applicability table (not exhaustive)
+HSFO/LSFO
+LFO
+Diesel
+Gasoline
+LPG
+Natural gas
+Steam coal
+Coking coal
+Electricity
+Federal excise taxes × ×
+Federal excise taxes
+Federal excise duties are levied on automotive diesel and
+gasoline. Fuel oil, compressed natural gas (CNG) and
+automotive LPG are exempt from federal excise taxes,
+but can be taxed at sub-national levels.
+Federal excise taxes on automotive diesel were intro-
+duced in 1987. Since its introduction, the tax rate has
+been kept constant at 0.04 CAD/l.
+Federal excise taxes on gasoline were introduced in
+1995. Since its introduction, the tax rate has been kept
+constant at 0.1 CAD/l for all unleaded gasoline grades.IEA. All rights reserved.
