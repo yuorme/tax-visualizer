@@ -1,0 +1,19 @@
+Title: Yukon Seniors Benefit Regulation, O.I.C. 2017/121
+URL: https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2017/2017-0121/2017-0121.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Locations: PDF sheets 2-5 of 5; printed pp. ii, 1-3; order s.2 and regulation ss.1-3.
+Figure record, checked against the official PDF through the browser:
+- Order s.2, sheet 2: regulation commences July 1, 2017. Cover date June 23 is the order date.
+- Section 1(1), sheet 3: federal confirmation of GIS or spouse's allowance receipt in Yukon proves Act paragraph 2(1)(c).
+- Section 2(1), sheets 3-4: monthly GIS branch is A - [(B - C)/2]. A = $249.51, indexed by section 3.
+- B is the maximum GIS payable to any person that month; C is the beneficiary's GIS. Both exclude OAS Act section 12.1 additions.
+- Section 2(2), sheet 4: Allowance branch is A - [(B - C)/3]. A has the same indexed base. B is maximum spouse's allowance payable to any person that month; C is actual spouse's allowance. Both exclude section 22.1 additions.
+- Section 2(3), sheet 4: positive calculated benefit below $10 is raised to $10.
+- Section 3, sheet 5: increase on October 1 only for positive growth in average monthly Whitehorse All-Items CPI, twelve months ending August 31 versus the preceding equivalent period.
+No cent-rounding rule is specified.

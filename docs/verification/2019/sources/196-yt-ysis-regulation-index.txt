@@ -1,0 +1,12 @@
+Title: Yukon Index of Regulations-S: Seniors Income Supplement Act
+URL: https://laws.yukon.ca/cms/index-of-regulations.html?catid=93&id=206%3Aindex-of-regulations-s&view=article
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Location: table headed Seniors Income Supplement Act, TAB NO.166.
+Row: Seniors Benefit Regulation | O.I.C. 2017/121 | 01 Jul 2017 | Jun 30/17.
+The index describes itself as current to September 30, 2026. This entry lists no amending order. The effective-date field agrees with order section 2, rather than the June 23 cover date.

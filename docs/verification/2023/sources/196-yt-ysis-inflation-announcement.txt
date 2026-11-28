@@ -1,0 +1,14 @@
+Title: The Government of Yukon provides $808,000 in inflation relief to recipients of the Yukon Seniors Income Supplement
+URL: https://yukon.ca/en/news/government-yukon-provides-808000-inflation-relief-recipients-yukon-seniors-income-supplement
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Published: April 11, 2023; release 23-106.
+Locations: opening two paragraphs and Quick facts.
+Figure record: monthly inflation relief April 2023-March 2024, described in this release as 39% of YSIS. October 2022 CPI adjustment 5.7%; resulting maximum $288.61/month. Home/ordinary presence in Yukon and federal income supplement or spouse's allowance qualify; federal information exchange makes YSIS automatic.
+Exact figure excerpt: "the maximum monthly payment for YSIS recipients is $288.61."
+Use the more precise 38.75% from the 2024/2025 departmental briefings; 39% is the release's rounded description.
