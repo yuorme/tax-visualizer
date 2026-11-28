@@ -1,0 +1,81 @@
+Title: City of Calgary Financial Task Force, Report and Recommendations (2020)
+URL: https://www.calgary.ca/content/dam/www/cfod/finance/documents/financial-task-force/Report-and-Recommendations.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: e20c0ae9665ac845075a95d6ee841eff247aa31777d397d504352eb1fa4119fe
+Publication date modified: 2020-06-26
+PDF pages: 1,55 of 62
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 62 ---
+
+TAX
+TAX
+TAX
+TAX
+TAX
+Financial Task Force
+Report and Recommendations
+C2020-0742
+ATTACHMENT 3
+C2020-0742 Attach 3
+ISC: Unrestricted
+
+--- PDF page 55 of 62 ---
+
+55Financial Task Force | Report and Recommendations
+Annex 2: Overview of Municipal Revenue Tools in Other Jurisdictions
+Table 6: Overview of Some Alternate Revenue Sources considered or applied in North American jurisdictions (continued)
+Revenue
+source Description Sample jurisdictions using the fiscal tools
+9 Fuel Tax Fuel tax is a sales tax imposed on the
+sale of fuel. Frequently, the funds are
+dedicated to transportation or roads,
+so many people consider the fuel tax a
+user fee.
+Many U.S. municipalities levy fuel taxes, while Canadian municipalities do not levy
+municipal fuel taxes. A few Canadian municipalities and regions share with their
+provinces in the provincial fuel tax revenues. In these tax-sharing programs, the provincial
+government sets the tax rate, collects the revenue, and remits it to municipalities or
+regions. For example, Calgary and Edmonton currently receive provincial grants from the
+provincial fuel tax revenue collected in the two cities. While the revenue sharing program
+is an excellent first step toward municipal self-reliance, a further benefit would be for the
+province to provide municipalities with the legislative authority to levy such a tax while still
+piggybacking on provincial fuel tax systems.
+10 Gaming
+Revenue
+Gaming revenue can be considered
+a tax on gaming activities. Similar to
+alcohol and tobacco taxes, it is fair if
+such revenues are used to fund the
+increased demand for police and social
+services related to gaming activities.
+In BC, the Province shares gambling revenue with local governments that host casinos and
+community gambling centres in B.C. In 2016/2017, the Province distributed $96.8 million to
+host local governments.
+11 Insurance
+Premium Taxes
+Insurance premium taxes are collected
+by the provincial governments in
+Canada. They were originally levied
+to fund the costs related to the
+regulation of the insurance industry
+and public safety programs. Most of
+the public safety programs are now
+the responsibility of the municipalities,
+returning the portion of these taxes
+that were originally levied to fund
+safety programs could be considered
+a realignment of responsibilities and
+funding.
+Currently, there are no municipal insurance premium taxes in Canada. In the U.S., some
+municipalities may impose a premium tax, which would be added to the state tax.
+12 Resource
+revenues
+The Province of Alberta derives a
+significant proportion of its revenues
+from resource royalties. The royalties
+are based on the total value of the
+resources extracted during the year.
+Currently, the Ontario Government has agreements to share mining and forestry revenues
+with Indigenous communities.
