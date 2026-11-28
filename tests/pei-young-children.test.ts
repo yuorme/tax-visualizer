@@ -118,7 +118,7 @@ test("PE size and claimant checks reject omission, higher-income claims and unus
   }
 });
 
-test("PE notes explain annual approximation, provisional amounts and the historical coverage gap", () => {
+test("PE notes explain annual approximation, provisional amounts and claimant coverage", () => {
   for (const year of [2025, 2026]) {
     const y = loadYear(year);
     const page = { defaultIncome: DEFAULT_INCOME, spendEst };
@@ -126,7 +126,8 @@ test("PE notes explain annual approximation, provisional amounts and the histori
     assert.match(notes, /worth up to \$114 in tax savings per child/);
     assert.match(notes, /Unused amounts do not transfer/);
     assert.match(notes, /does not prorate for births, birthdays or residence changes/);
-    assert.match(notes, /claimant-coverage step at 2025/);
+    assert.match(notes, /Claimant coverage spans 2019–2026; 2019–2025 is verified and 2026 remains provisional\./);
+    assert.doesNotMatch(notes, /legacy claimant calculation|claimant-coverage step at 2025/);
     assert.equal(notes.includes("amount and rules provisionally continue"), year === 2026);
     const p = y.provinces.find(p => p.code === "PE");
     assert.ok(p?.childAmount);
@@ -134,6 +135,9 @@ test("PE notes explain annual approximation, provisional amounts and the histori
     assert.match(footerNotes(y, page), /worth up to \$228 in tax savings per child/);
   }
   for (let year = 2019; year <= 2024; year++) {
+    const notes = footerNotes(loadYear(year), { defaultIncome: DEFAULT_INCOME, spendEst });
+    assert.match(notes, /Claimant coverage spans 2019–2026; 2019–2025 is verified and 2026 remains provisional\./);
+    assert.doesNotMatch(notes, /legacy claimant calculation|claimant-coverage step at 2025/);
     const p = loadYear(year).provinces.find(p => p.code === "PE");
     assert.deepEqual(p?.childAmount, { perChild: 1200, ages: "under6" }, `${year}: existing amount retained`);
     assert.deepEqual(
