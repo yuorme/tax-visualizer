@@ -1,0 +1,40 @@
+Title: Nunavut legislation: Petroleum Products Tax Act subsequent amendments and repeal status
+URL: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-act-consolidation
+Fetched: 2026-11-27
+SHA-256 of the original: d0ddd44b51517121593b9d146035c263ea4753125adacac0189c97128642939a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+Language
+
+- English
+- ᐃᓄᒃᑎᑐᑦ
+- Français
+- Inuinnaqtun
+
+[image: Home]
+Legislation
+
+# PETROLEUM PRODUCTS TAX ACT, Consolidation of
+
+Download
+Note: This consolidation is not up to date. See subsequent amendments: S.Nu. 2020,c.15,s.122. This Act and its regulations will be repealed on the coming into force of the Fuel Tax Act, S.Nu. 2025,c.5 (see s.56 for CIF provisions).
+
+- Français
+
+## For more information contact:
+
+Nunavut Official Editor/Territorial Printer
+Email: Territorial.Printer@gov.nu.ca
+Tel: 867-975-6305
+Fax: 867-975-6189
+
+Legislation Division
+Department of Justice
+Government of Nunavut
+P.O. Box 1000, Station 550
+Iqaluit, Nunavut X0A 0H0
+
+Legislation Division cannot provide legal advice, interpret the law or conduct research. For assistance in these areas we recommend contacting a lawyer.

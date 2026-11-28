@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nu-iqaluit-budget-2021](fuel-nu-iqaluit-budget-2021.txt) | Iqaluit 2021 approved budget: municipal revenue schedules | https://iqaluit.ca/sites/default/files/city_of_iqaluit_2021_approved_budget_eng.pdf | 2026-11-27 | `bc324da64573dbe66da80912f6ab183958e49aefffd2abc5eeb914775ee5e7ee` |
+| [fuel-nu-nwt-fiscal-review-2021](fuel-nu-nwt-fiscal-review-2021.txt) | NWT Fiscal Review 2021-2022: Nunavut gasoline rate at January 8, 2021 (page 20) | https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_2021-fiscal_review.pdf | 2026-11-27 | `f01aaaa45db8e4c333066836866c302cc168bc4d5434fcefcea631f94177a0c8` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-start](carbon-regional-2019-yt-start.txt) | Yukoners to receive first carbon rebate in October | https://open.yukon.ca/information/b1cbb21a-1e7d-4bd5-b4ee-01b04901749c/resource/8189483c-ed69-49b2-8842-34def020c30a/download/19-237.html | 2026-11-02 | `c272684cb51035e4acf9d94f2532ddd1a8694bf9d1133f167330ff3fcae2519f` |
