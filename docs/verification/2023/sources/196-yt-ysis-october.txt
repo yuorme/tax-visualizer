@@ -1,0 +1,14 @@
+Title: Recipients of the Yukon Seniors Income Supplement to receive payment in two instalments this month
+URL: https://yukon.ca/en/news/recipients-yukon-seniors-income-supplement-receive-payment-two-installments-month
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Published: October 17, 2023; release 23-436.
+Locations: opening paragraph and Quick facts.
+Figure record: October 10 payment includes regular YSIS and 6.4% CPI increase; October 18 is additional monthly inflation relief. Quick facts distinguishes seniors 65+ receiving OAS/GIS from 60-64 spouse/survivor Allowance recipients. It does not require both GIS and Allowance for the same person.
+Exact excerpt: "As of this month, YSIS payments have increased by a further 6.4 per cent".
+The two instalments together are October's entitlement; do not count the adjustment as a second full monthly YSIS payment.

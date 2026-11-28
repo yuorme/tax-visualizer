@@ -1,0 +1,14 @@
+Title: New measures to support Yukoners most affected by inflation
+URL: https://yukon.ca/en/news/new-measures-support-yukoners-most-affected-inflation
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Published: September 27, 2022; release 22-314.
+Locations: measure list and paragraph immediately following it; Quick facts final bullet.
+Figure record: one-time $150 for YSIS recipients, separate from annual CPI adjustments; planned with November benefit payments. The Whitehorse September 2021-August 2022 CPI increase is 5.7%.
+Exact excerpt: "Top-ups for Yukon social assistance and Yukon Seniors Income Supplement recipients will be provided with November benefit payments."
+The distinct 10% Pioneer Utility Grant top-up is not a YSIS payment.

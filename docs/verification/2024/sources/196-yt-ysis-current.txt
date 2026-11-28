@@ -1,0 +1,14 @@
+Title: Apply for a low-income senior income supplement (current page; not historical rate evidence)
+URL: https://yukon.ca/en/ysis
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Page last updated May 20, 2026.
+Locations: introduction; Eligibility; After you receive your Yukon Seniors Income Supplement.
+Figure record: current maximum $323.26/month, based on federal GIS information. The page supplies no commencement date for this maximum. Do not use it as a 2019-2024 or dated 2025 parameter.
+Reporting: T5007 where annual receipt exceeds $500; page instructs reporting on the tax return. The record establishes the current statement, not historical year-specific reporting thresholds.
+The eligibility bullet list mixes GIS/OAS and 60-64 Allowance paths; read it with the law and the dated October 2023 release, not as a conjunction.
