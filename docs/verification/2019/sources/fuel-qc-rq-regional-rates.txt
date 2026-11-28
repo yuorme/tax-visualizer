@@ -1,0 +1,76 @@
+Title: Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015
+URL: https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 930ee78ba97bdb9fdd078129082010454a5962e847672f40ba2a5669c26b4824
+Publication date modified: 2017-05-31
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+1. For a list of the municipalities and reserves included in these regions, see our website or contact us.
+2. An increased tax rate applies to gasoline delivered in the area of jurisdiction of the Autorité régionale de transport métropolitain (ARTM) and in the Gaspésie–Îles-de-la-Madeleine administrative
+region (RAGIM). Note that, effective June 1, 2017, the ARTM replaces the Agence métropolitaine de transport. This increased tax rate also applies to gasoline that a person brings, or causes to
+be brought, into one of these regions for consumption by that person. In addition, the increased rate applies to gasoline that a person stores or produces in one of these regions and to which
+the tax increase was not applied at the time of acquisition or production. The increased rate does not, however, apply to gasoline that is to be used to supply an aircraft engine, nor does it apply
+to gasoline brought into one of these regions in a fuel tank installed as standard equipment to supply the engine of a motor vehicle or a vessel.
+3. The RAGIM is included in a peripheral region; therefore, a reduced tax rate applies therein. If the establishment is located in a border region, see section 1.3.
+CA-1-V
+2017-06
+1 of 2
+Table of Fuel Tax Rates in Québec, by Region
+in force as of April 1, 2015
+Fuel Tax Act
+The fuel tax rates in this document are valid as of April 1, 2015. For the rates in effect for other periods, see the corresponding version of this document on
+our website at www.revenuquebec.ca.
+Note:
+Distances in parentheses correspond to the number of kilometres (based on the shortest route that can be travelled by a motor vehicle) between the
+fuel distribution establishment and, as applicable;
+• the boundary of a peripheral region or a specified region; or
+• the border with a Canadian province or with the United States.
+1 Gasoline and non-coloured fuel oil
+1.1 Regions in which the regular rate applies
+Tax per litre
+(regular rate)
+Gasoline $0.1920
+Non-coloured fuel oil $0.2020
+1.2 Regions1 in which an increased rate2 applies
+Tax per litre
+(regular rate) Reduction Net tax
+per litre Increase Net tax
+per litre
+Gasoline Area of jurisdiction of the Autorité régionale de transport métropolitain (ARTM) $0.1920 N/A N/A $0.0300 $0.2220
+Gaspésie–Îles-de-la-Madeleine administrative region (RAGIM)3 $0.1920 $0.0465 $0.1455 $0.0100 $0.1555
+Regions bordering on a peripheral region
+(less than 5 km)
+Tax per litre
+(regular rate) Reduction
+Net tax
+per litre
+Gasoline $0.1920 $0.0465 $0.1455
+Non-coloured fuel oil $0.2020 $0.0382 $0.1638
+(5 to less than 10 km)
+Gasoline $0.1920 $0.0310 $0.1610
+Non-coloured fuel oil $0.2020 $0.0260 $0.1760
+(10 to less than 15 km)
+Gasoline $0.1920 $0.0170 $0.1750
+Non-coloured fuel oil $0.2020 $0.0140 $0.1880
+(15 to less than 20 km)
+Gasoline $0.1920 $0.0020 $0.1900
+Non-coloured fuel oil $0.2020 $0.0010 $0.2010
+Peripheral regions
+Tax per litre
+(regular rate) Reduction
+Net tax
+per litre
+Gasoline $0.1920 $0.0465 $0.1455
+Non-coloured fuel oil $0.2020 $0.0382 $0.1638
+Specified regions
+Gasoline $0.1920 $0.0230 $0.1690
+Non-coloured fuel oil $0.2020 $0.0190 $0.1830
+Regions bordering on a specified region
+(less than 10 km)
+Gasoline $0.1920 $0.0120 $0.1800
+Non-coloured fuel oil $0.2020 $0.0100 $0.1920
+1.3 Regions in which a reduced rate applies

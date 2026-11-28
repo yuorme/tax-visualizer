@@ -1,0 +1,91 @@
+Title: FT-1 Fuel Tax General Information: July 2025 gasoline rate
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/11619/FT.001%252BFuel%252BTax%252B-%252BGeneral%252BInformation.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 4f82ad587ea56c7619b7a407399d067419ef72924c97db2f1dfd9306a961bab7
+Publication date modified: 2025-07-15
+PDF pages: 1-2 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+saskatchewan.ca
+FT-1 Issued: March 2001 Revised: July 2025
+THE FUEL TAX AND ROAD USE CHARGE ACT
+FUEL TAX – GENERAL INFORMATION
+This bulletin outlines the fuel tax rates, exemptions and rebates under The Fuel Tax and Road
+Use Charge Act and describes the general requirements for reporting and accounting for fuel
+taxes on the purchase, importation, exportation and sale of taxable fuel in Saskatchewan. It is a
+general guide and not a substitute for the legislation.
+Changes to this bulletin are indicated by a (|) in the left margin.
+The contents of this bulletin are presented under the following sections:
+A. Fuels and Fuel Tax Rates
+B. Exempt and Tax Reduced Fuel
+C. Dispensing Marked Diesel Fuel
+D. Fuel Tax Rebates
+E. Gasoline Competition Assistance Program
+F. Licensed Remitter, Importer and Marker Allowances
+G. Importing Taxable Fuel
+H. Exporting Taxable Fuel
+I. Diesel Fuel Colouring
+J. Reporting Tax Exempt and Tax Reduced Sales
+K. Enforcement Provisions
+L. Buying and Selling a Business
+M. Corresponding with the Ministry of Finance
+N. Tax Client Service Commitments and Standards Code
+O. Tax Tips Line
+P. Saskatchewan eTax Services (SETS)
+A. FUELS AND FUEL TAX RATES
+The Fuel Tax and Road Use Charge Act, defines a “fuel” as any combustible gas or
+combustible liquid that may be used to generate power by means of an internal combustion
+or turbine engine.
+Alternative fuels such as ethanol and biodiesel are included in this definition and must be
+reported monthly, as with all taxable and exempt fuels. Fuel Tax Returns must be submitted
+electronically through Saskatchewan eTax Services (SETS). For further information on reporting
+requirements see Information Bulletin FT-6, Fuel Tax Remitters Importers Exporters Dealers.
+Information Bulletin
+
+--- PDF page 2 of 9 ---
+
+- 2 -
+saskatchewan.ca
+The tax rates by type of fuel are as follows:
+Type of Fuel Tax Rate
+Per Litre*
+Gasoline & Gasohol 15¢
+Diesel Fuel 15¢
+Railway Diesel Locomotive Fuel 15¢
+Aviation Gas 1.5¢
+Turbo/Jet Fuel 1.5¢
+Propane 9¢
+Tax Reduced Marked Diesel Fuel 3¢
+*A litre means a litre that has been volume adjusted to a temperature of 15 degrees Celsius.
+B. EXEMPT AND TAX REDUCED FUEL
+1. Marked Diesel Fuel
+A farmer or primary producer with a valid Fuel Tax Exemption Permit may purchase
+tax reduced marked diesel fuel for an allowable use or purpose.
+• A farmer may use marked diesel fuel in his or her own farming operations, in
+unlicensed farm machinery and vehicles registered as "Class F" vehicles. (Farmers
+must use clear diesel fuel where the machinery or vehicles are being used for
+purposes other than their own farming activities).
+• A custom farm operator, with a valid Restricted Use (Temporary) Fuel Tax
+Exemption Permit, may purchase marked diesel fuel when the fuel is purchased
+and used in unlicensed farm machinery for:
+ο The cultivation or tilling of land for crops, animal forage or grazing;
+ο The seeding, spraying, irrigating, fertilizing or harvesting of crops and other
+primary farm products;
+ο The loading and unloading of crops for on-farm storage;
+ο The raising, breeding, feeding, watering, hauling or segregating of farm
+animals, poultry, bees and fur bearing animals;
+ο Corral cleaning;
+ο The collecting and primary processing of eggs, poultry, milk and honey; and,
+ο Mobile seed cleaning and mobile grain drying.
+• A primary producer of renewable resources (i.e. a commercial logger, fisher or
+trapper), with a valid Fuel Tax Exemption Permit, may purchase tax reduced
+marked diesel fuel for use in his or her unlicensed equipment, in eligible primary
+production activities.
+• Additional information regarding Fuel Tax Exemption Permits is contained in
+Information Bulletin FT-4, Holders of Fuel Tax Exemption Permits.
+2. Marked Heating Fuel
+Diesel fuel sold for heating or fuel oil is tax exempt. It must be marked and identified as
+heating fuel or fuel oil at the time of sale to be sold exempt from tax.
