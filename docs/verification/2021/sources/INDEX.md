@@ -36,6 +36,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [240-qc-guide-446](240-qc-guide-446.txt) | 2021 TP-1 guide — line 446 and special cases | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf | 2026-11-28 | `fed6373665113afe1e38beb9ab6094e78fd89cf6969b451ddddf69f71949a4ed` |
+| [240-qc-schedule-f](240-qc-schedule-f.txt) | 2021 Schedule F — Contribution to the Health Services Fund | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.F-V(2021-12).pdf | 2026-11-28 | `18dbef476ee6e584f0797a8a7dad8803e3da34d21fc57a9c506871c844aae07d` |
+| [240-qc-schedule-r](240-qc-schedule-r.txt) | 2021 Schedule R — QPIP premium and deductible share | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.R-V(2021-12).pdf | 2026-11-28 | `20883bc8cff08568f4fde6219fd94e5f7ce4f6ce71623f35f7348801aefda272` |
+| [240-qc-work-charts](240-qc-work-charts.txt) | 2021 TP-1 work charts — deductions and QPP | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.GR-V(2021-12).pdf | 2026-11-28 | `32f4417553c051a2b9b8584c7bb23e9b7ac3bb894e53f04d943f29c24a0724c9` |
 | [fuel-nt-revenue-options-2021](fuel-nt-revenue-options-2021.txt) | BUDGET DIALOGUE 2021 | https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf | 2026-11-27 | `2a1e7f411baf1c307e7f7c686eb66510ad53052c819840fa065f70fdc48ab17a` |
 | [fuel-nt-yellowknife-budget-2021](fuel-nt-yellowknife-budget-2021.txt) | 2021 | https://www.yellowknife.ca/consolidated-2021-budget?download= | 2026-11-27 | `ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad` |
 | [fuel-nu-iqaluit-budget-2021](fuel-nu-iqaluit-budget-2021.txt) | Iqaluit 2021 approved budget: municipal revenue schedules | https://iqaluit.ca/sites/default/files/city_of_iqaluit_2021_approved_budget_eng.pdf | 2026-11-27 | `bc324da64573dbe66da80912f6ab183958e49aefffd2abc5eeb914775ee5e7ee` |

@@ -1,0 +1,324 @@
+Title: 2019 TP-1 guide — Health Services Fund and relevant deductions
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742
+Publication date modified: 2019-12-18
+PDF pages: 46-47,79 of 116
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 46 of 116 ---
+
+462019 – G UIDE-V
+Repayment of social assistance payments
+You can deduct social assistance payments that you had to repay
+in 2019 if you, or your spouse at the time the payments were received,
+included them in your income for 2019 or a previous year The amount
+of the repayment is shown in box H of your RL-5 slip
+Repayment of QPP, CPP, QPIP or Employment Insurance benefits
+If, in 2019, you repaid amounts that you received in a previous year under
+the Québec Pension Plan (QPP), the Canada Pension Plan (CPP), the Québec
+parental insurance plan (QPIP), the
+Unemployment Insurance Act or
+the
+Employment Insurance Act, see point 8 in the instructions for line 462
+Repayment of a salary, wages or wage loss replacement benefits
+If you repaid a salary, wages or wage loss replacement benefits in 2019,
+see point 12 in the instructions for line 207
+Repayment of income after receiving a retroactive payment
+of an income replacement indemnity
+If, after receiving a retroactive payment of an income replacement
+indemnity, you repaid an amount included in the calculation of your
+income for a previous year and the result is a non-capital loss,
+you can carry the loss back three years or carry it forward twenty years
+to reduce your taxable income To carry your loss back to previous years,
+complete form TP-1012 A-V,
+Carry-Back of a Loss, and file it separately
+from your return
+You can carry the loss back more than three years if you use it to reduce
+your taxable income for the year for which the amount repaid was included
+in the calculation of your income However, you cannot carry the loss
+back to a year before 2004
+248 Deduction for Québec Pension Plan (QPP)
+and Canada Pension Plan (CPP)
+contributions and Québec parental
+insurance plan (QPIP) premiums
+Enter the total deductions you are entitled to for QPP and CPP contributions
+and for QPIP premiums on line 248 In box 248.1, enter the corresponding
+number from the list below If you earned both employment income
+and income from self-employment, enter “14” in box 248.1
+01 Deduction for QPP and CPP contributions
+on employment income
+02 Deduction for QPP and CPP contributions and QPIP
+premiums on income from self-employment
+01 Deduction for QPP and CPP contributions
+on employment income
+If you earned only employment income in Québec (line 98 or line 98 1
+of your return), use Work Chart 248 to calculate your deduction
+However, if you earned income from self-employment (line 27 of
+Schedule L), see the instructions for point 2 opposite
+If you entered an amount on line 96 or line 96 1, use form LE-35-V,Contribution and Deduction Related to the QPP or the CPP, to calculate your
+deduction Do not enclose the form with your return, but keep it in your files
+in case we ask for it
+Personal exemption
+Enter $3,500 on line 4 of Work Chart 248, unless any of the situations in the
+table below apply to you In that case, multiply $3,500 by the applicable
+number of months and divide the result by 12
+Situation in 2019 Applicable number of months
+You turned 18 Number of months between your
+birthday and the end of the year
+You started receiving a disability
+pension under the QPP or the CPP
+Number of months between
+the beginning of the year and
+the month you were declared
+disabled (including that month)
+You stopped receiving a disability
+pension under the QPP or the CPP
+Number of months between
+the last month for which
+you were entitled to the pension
+and the end of the year
+You are completing the income tax
+return of a deceased person
+Number of months between
+the beginning of the year
+and the month the person died
+(including that month)
+02 Deduction for QPP and CPP contributions and QPIP
+premiums on income from self-employment
+Deduction for QPP and CPP contributions
+Income from self-employment
+If you meet the following conditions, complete Work Chart 445 to determine
+the amount you can deduct:
+• You earned income from self-employment (line 27 of Schedule L)
+• You did not enter any amounts on lines 96 and 96 1
+• The amount you entered on line 98 is less than $2,991 45
+If you entered an amount on line 96 or 96 1, complete form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP, to calculate the
+amount you can deduct Do not enclose the form with your return, but
+keep it in your files in case we ask for it
+Optional contribution on certain employment income
+If the total CPP and QPP contributions (lines 96 and 98, respectively)
+you made as an employee in 2019 were less than $2,991 45, and you wish
+to increase your QPP benefits, you can make an additional contribution
+on all or part of the income reported on line 107 and on certain income
+included on line 101 (see “Optional contribution to the Québec Pension
+Plan (QPP)” in the instructions for line 101)
+If you decide to make an additional contribution, check box 444
+on your return and complete:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96 1, or
+• form LE-35-V,
+Contribution and Deduction Related to the QPP
+or the CPP, if you entered an amount on line 96 or line 96 1 Do not
+enclose form LE-35-V with your return, but keep it in your files in case
+we ask for it
+Reduction of the maximum contribution
+If, in 2019, you turned 18 or were entitled to a disability pension under
+the QPP or the CPP, contact us
+D1 – Version 6 – 11 novembre 2019
+
+--- PDF page 47 of 116 ---
+
+472019 – G UIDE-V
+Indian
+If you are an Indian and you earned income from employment entitling
+you to a deduction on line 293, see the instructions for line 445
+and complete Work Chart 445 or form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, as applicable
+However, if all of the employment or business income on which
+you choose to make an optional contribution entitles you to a deduction
+on line 293, you cannot claim a deduction for the optional contribution
+Special cases
+• If you are self-employed and all of the income you earned from
+carrying on a business entitles you to a deduction on line 297
+(point 7, 9 or 12), you cannot claim a deduction for the QPP contribution
+you are required to make in relation to the business If necessary,
+we will correct the amount you enter on line 248
+• If you are a person responsible for a family-type resource
+or an intermediate resource and you received an RL-29 slip,
+you cannot claim a deduction for the QPP contribution you are required
+to make on the pensionable earnings you enter on line 40 of Schedule L If
+you entered an amount on lines 1 and 3 of Work Chart 445 or on lines 94
+and 96 of form LE-35-V,
+Contribution and Deduction Related to the QPP
+or the CPP, contact us
+Deduction for the QPIP premium
+Income from self-employment
+If you earned income from self-employment (line 27 of Schedule L)
+and the amount on line 97 is less than $402 39, complete Schedule R
+to determine the amount that you can enter on line 248
+Special cases
+• If you are self-employed and all of the income you earned from
+carrying on a business entitles you to a deduction on line 293 or line 297
+(point 7, 9 or 12), you cannot claim a deduction for the premium
+you are required to pay in relation to the business If necessary,
+we will correct the amount you enter on line 248
+• If you are a person responsible for a family-type resource or
+an intermediate resource and you received an RL-29 slip,
+you cannot claim a deduction for the premium you are required
+to pay on the insurable earnings you enter on line 40 of Schedule L
+If necessary, we will correct the amount you enter on line 248
+250 Other deductions
+On line 250, enter the amount of the deduction to which you are entitled
+and, in box 249, enter the corresponding number from the list below
+If you are claiming more than one deduction, enter the total deduction
+on line 250 and “77” in box 249
+03 Deduction for a social benefits repayment
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+07 Disability supports deduction
+08 Deduction for legal fees
+09 Deduction for Québec exploration expenses that give
+entitlement to an additional deduction
+11 Deduction for the purchase of an income-averaging annuity
+for artists
+12 Deduction for a repayment of support
+14 Deduction for a loss in the value of investments in an RRSP,
+a RRIF or a PRPP/VRSP
+15 Deduction for the repayment of a QESI amount
+16 Deduction for amounts transferred to a registered disability
+savings plan (RDSP)
+17 Other deductions
+03 Deduction for a social benefits repayment
+You can deduct the Employment Insurance benefits, Old Age Security
+pension and net federal supplements you are required to repay for 2019
+Enter the amount from line 23500 of your federal income tax return
+for 2019.
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+You can deduct the amounts that you transferred in 2019 or the first
+60 days of 2020 to a registered pension plan (RPP), a registered retirement
+savings plan (RRSP), a registered retirement income fund (RRIF) or
+a pooled registered pension plan (PRPP), including a voluntary retirement
+savings plan (VRSP), or that you used to purchase an annuity Enter
+the total amount deducted in this respect on line 20700, 20800 or 23200
+of your 2019 federal income tax return
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+In your 2019 income tax return, you can deduct the amount shown in box I
+of your RL-2 slip, which corresponds to the deduction to which you are
+entitled in respect of the amount you included in your income for the year
+in which the trust governing your RRSP or your RRIF acquired
+a non-qualifying investment or used the property of your RRSP or RRIF
+as a loan guarantee (or permitted the property to be used as such)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+Registered retirement savings plan (RRSP)
+You can deduct the amounts that were refunded to you or your
+spouse for unused contributions that you made after 1990 to an RRSP
+Enter the amount deducted in that respect on line 23200 of your federal
+income tax return for 2019
+Pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP)
+You can deduct the amounts that you were refunded for unused
+contributions that you made after 2012 to your PRPP/VRSP Enter the
+amount deducted in that respect on line 23200 of your federal income tax
+return for 2019
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs
+D1 – Version 6 – 11 novembre 2019
+
+--- PDF page 79 of 116 ---
+
+792019 – G UIDE-V
+446 Contribution to the health services fund
+The purpose of this contribution is to ensure that everyone helps
+finance Québec’s health services Consequently, you may have to pay
+a contribution to the health services fund if you were resident in Québec
+on December 31, 2019 (or on the day you ceased to be resident in Canada
+in 2019), and the result of the following calculation is over $14,915:
+the amount on line 199 (total income) plus any amount included on line 276
+as an income-averaging deduction for forest producers, minus the total
+of lines 101 and 105 To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F
+Special cases
+• If you were resident in Québec on December 31, 2019, and you carried
+on a business in Canada, outside Québec, in 2019, calculate the amount
+of your contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,Outside Québec
+• If you are claiming a deduction on line 297 under point 9, 12 or 14,
+do not include on line 62 of Schedule F any portion of the deduction
+that pertains to employment income or support payments received
+For the other points on line 297, do not include any deductions
+that pertain to line 101 (employment income) or line 142 (support
+payments received)
+• If you received a retroactive payment that must be reported on line 107,
+110, 111, 119, 122 or 154, or interest on a retroactive payment (line 130),
+we can, at your request, calculate whether it is to your advantage
+to deduct the portion of the payment that relates to previous years
+from your income subject to the contribution for 2019, provided it is
+$300 or more If it is to your advantage, we will adjust your contribution
+Similarly, if you received a repayment of support that must be reported
+on line 142, we can calculate whether it is to your advantage to have
+the portion of the payment that applies to previous years deducted
+from your income subject to the contribution for 2019 If it is, we will
+adjust your contribution If you want us to do these calculations,
+check box 404 on your return and complete form TP-766 2-V,
+Averaging
+of a Retroactive Payment, Support-Payment Arrears or a Repayment
+of Support Enclose the form with your return
+447 Premium payable under the Québec
+prescription drug insurance plan
+If, in 2019, you had a health insurance card issued by the Régie
+de l’assurance maladie du Québec (RAMQ), you were required to be
+covered by one of the following plans:
+• a group insurance plan that provides basic prescription drug
+insurance, if you were eligible for such a plan; or
+• Québec’s public prescription drug insurance plan, if you were not
+eligible for a group insurance plan
+Group insurance plan
+As a rule, group insurance or an uninsured employee benefit plan,
+of which a person is a member because of his or her current or former
+employment, or because of a profession or any other occupation
+NOTE
+“Group insurance plan,” the term used in this guide, has the same
+meaning as “private plan,” the term used by the RAMQ, and “private
+health services plan,” the term used in the
+Taxation Act
+If you were eligible for a group insurance plan offering basic prescription
+drug insurance (that is, coverage at least equivalent to that provided
+by the RAMQ), you were required to become a member of that plan
+If you did not, you must pay a premium under the Québec prescription drug
+insurance plan However, even if you pay a premium, you are not entitled
+to benefits under the plan, because you were required to become
+a member of the group insurance plan that was available to you
+If you had basic prescription drug insurance provided by a group insurance
+plan, you were required to have your spouse covered by the plan,
+unless your spouse already had such insurance
+As a rule, if you did not have basic prescription drug insurance provided
+by a group insurance plan, you must help finance Québec’s public
+prescription drug insurance plan by paying a premium when you file
+your income tax return
+The maximum premium for 2019 is $626 (per spouse, in the case
+of a couple)
+To calculate your premium, complete Schedule K.
+Completing and sending us Schedule K does not mean you are
+registering for the Québec prescription drug insurance plan
+If you want to register for the plan or would like more information,
+consult the RAMQ website at ramq.gouv.qc.ca
+You do not have to complete Schedule K or pay a premium if any
+of the situations listed below and on the next page applied to you
+in 2019. However, you must enter the number corresponding to
+your situation in box 449 of your return.
+If you choose to pay your spouse’s premium, complete Schedule K
+and leave box 449 blank Your spouse must enter “20” in box 449
+of his or her return
+14 You were covered throughout the year by basic prescription
+drug insurance provided by a group insurance plan (see the
+definition above) of which you were a member.
+16 You were covered throughout the year by basic prescription
+drug insurance provided by a group insurance plan of which
+your spouse, your father or your mother was a member.
+D1 – Version 6 – 11 novembre 2019

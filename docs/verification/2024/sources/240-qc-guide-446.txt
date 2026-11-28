@@ -1,0 +1,121 @@
+Title: 2024 TP-1 guide — line 446 and special cases
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0137d78cc617c37871caf6efc8978654e9d0c11e639e7ea9f6d6bfc973b10e7f
+Publication date modified: 2025-02-24
+PDF pages: 60 of 82
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 60 of 82 ---
+
+60
+2024 – GUIDE-V
+NOTE
+We cannot average your retroactive payments in the following cases:
+• You received a payment of a compensation adjustment under
+the
+Pay Equity Act
+• During the year, you received a retroactive payment that you are
+deducting in the calculation of your taxable income (for example,
+a retroactive payment of income replacement indemnities or
+compensation for the loss of financial support).
+• You are transferring a portion of a retroactive payment of eligible
+retirement income to your spouse (your spouse on December 31, 2024).
+Neither you nor your spouse can have the transferred portion
+of the retroactive payment averaged.
+Retroactive payments of income replacement indemnities
+If you received a retroactive payment of income replacement indemnities
+that you must report on line 148 and a portion of the payment applies
+to previous years, one or more amounts will be shown in box O
+of your RL-5 slip. We will calculate the income tax that you would have had
+to pay if you had received the indemnities in those previous years and
+make a tax adjustment on line 443 of your 2024 income tax return.
+Repayment of support
+If you received a repayment of support that you must report on line 142
+and a portion of the repayment applies to previous years, we can,
+at your request, determine whether it is to your advantage to average that
+portion of the repayment. If it is, we will calculate the income tax payable
+on that portion of the repayment as if you had received it in the previous
+years in question and deduct it from your taxable income for 2024.
+We will then make a tax adjustment on line 443.
+If you want us to do the calculation, check box 404 on your return, complete
+form TP-766.2-V,
+Averaging of a Retroactive Payment, Support-Payment
+Arrears or a Repayment of Support, and enclose the form with your return.
+If you complete Part 4 of the form, check box 405 on your return.
+445 QuébecPensionPlan(QPP)contribution
+on incomefromself-employment
+If you meet all the following conditions, complete Part C of Schedule U
+to calculate your QPP contribution on your income from self-employment.
+•• You earned one of the following:
+– income from self-employment (line 27 of Schedule L),
+– income as a person responsible for a family-type resource or an
+intermediate resource (line 40 of Schedule L if you received an RL-29
+slip; line 27 of Schedule L if you did not),
+– employment income on which you want to make an optional
+contribution
+•• You did not enter an amount on line 96, 96.1 or 96.2.
+•• The amounts you entered on lines 98 and 98.2 total less than $4,348.
+•• You did not elect, in a previous year, to stop making QPP contributions
+on your income from self-employment or your income as a person
+responsible for a family-type resource or an intermediate resource
+If you entered an amount on line 96, 96.1 or line 96.2, complete
+form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP,
+instead of Schedule U to calculate the QPP contribution on your income
+from self-employment. Do not enclose the form with your return but
+keep it for your files.
+Election to stop making QPP contributions
+You can elect to stop making QPP contributions if you meet all the following
+conditions at the end of the year:
+•• you are 65 or over;
+•• you are under 73;
+•• you are self-employed or a person responsible for a family-type
+resource or an intermediate resource; and
+•• you receive a retirement pension from the QPP or the Canada Pension
+Plan (CPP).
+To make the election, complete section 2 of Part A of Schedule U
+446 Contributiontothehealthservicesfund
+The purpose of this contribution is to ensure that everyone helps finance
+Québec’s health services. Consequently, you may have to pay a contribution
+to the health services fund if you were resident in Québec
+on December 31, 2024 (or on the day you ceased to be resident
+in Canada in 2024). To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F
+Special cases
+•• If you were resident in Québec on December 31, 2024, and you carried
+on a business in Canada, outside Québec, in 2024, calculate your
+contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,
+Outside Québec
+•• If you are claiming a deduction on line 297 under point 9, 12, 14 or 21,
+do not include on line 62 of Schedule F any portion of the deduction
+that pertains to employment income (line 101) or support payments
+received (line 142).
+•• If you received a retroactive payment that must be reported on line 107,
+110, 111, 119, 122 or 154, or interest on a retroactive payment
+(line 130), we can, at your request, calculate whether it is to your
+advantage to deduct the portion of the payment that relates to previous
+years from your income subject to the contribution for 2024, provided
+that portion is $300 or more. If it is to your advantage, we will adjust
+your contribution. Similarly, if you received a repayment of support that
+must be reported on line 142, we can calculate whether it is to your
+advantage to have the portion of the payment that applies to previous
+years deducted from your income subject to the contribution for 2024.
+If it is, we will adjust your contribution. If you want us to do these
+calculations, check box 404 on your return and complete form TP-766.2-V,
+Averaging of a Retroactive Payment, Support-Payment Arrears or
+a Repayment of Support. Enclose the form with your return.
+447 Premiumpayableunderthe Québecprescription
+drug insurance plan
+If, in 2024, you had a health insurance card issued by the Régie
+de l’assurance maladie du Québec (RAMQ), you were required to be
+covered by one of the following plans:
+•• a
+group insurance plan that provides basic prescription drug insurance,
+if you were eligible for such a plan; or
+•• Québec’s public prescription drug insurance plan, if you were not eligible
+for a group insurance plan
