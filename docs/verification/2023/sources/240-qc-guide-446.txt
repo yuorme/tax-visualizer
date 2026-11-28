@@ -1,0 +1,339 @@
+Title: 2023 TP-1 guide — Health Services Fund and relevant deductions
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d
+Publication date modified: 2023-12-13
+PDF pages: 38-39,62 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 38 of 86 ---
+
+38
+2023 – GUIDE-V
+However, if all of the employment or business income on which
+you choose to make an optional contribution entitles you to a deduction
+on line 293, you cannot claim a deduction for the optional contribution.
+Special cases
+•• If you are self-employed and all of the income you earned from carrying
+on a business entitles you to a deduction on line 297 (point 7, 9 or 12), you
+cannot claim a deduction for the QPP contribution you are required to
+make in relation to the business. If necessary, we will correct the amount
+you enter on line 248.
+•• If you are a person responsible for a family-type resource or an
+intermediate resource and you received an RL-29 slip, you cannot claim
+a deduction for the QPP contribution you are required to make on the
+pensionable earnings you enter on line 40 of Schedule L. If you entered
+an amount on lines 1 and 3 of Work Chart 445 or on lines 94 and 96
+of form LE-35-V,
+Contribution and Deduction Related to the QPP or
+the CPP, contact us.
+Deduction for the QPIP premium
+Income from self-employment
+If you earned income from self-employment (line 27 of Schedule L) and the
+amount on line 97 is less than $449.54, complete Schedule R to determine
+the amount that you can enter on line 248.
+Special cases
+•• If you are self-employed and all of the income you earned from carrying
+on a business entitles you to a deduction on line 293 or line 297 (point 7, 9
+or 12), you cannot claim a deduction for the premium you are required
+to pay in relation to the business. If necessary, we will correct the amount
+you enter on line 248.
+•• If you are a person responsible for a family-type resource or an
+intermediate resource and you received an RL-29 slip, you cannot claim
+a deduction for the premium you are required to pay on the insurable
+earnings you enter on line 40 of Schedule L. If necessary, we will correct
+the amount you enter on line 248.
+250 Other deductions
+On line 250, enter the amount of the deduction to which you are entitled
+and, in box 249, enter the corresponding number from the list below.
+If you are claiming more than one deduction, enter the total deduction
+on line 250 and “77” in box 249
+03 Deduction for a social benefits repayment
+04 Deduction for amounts transferred to an RPP, an RRSP, a RRIF,
+a PRPP/VRSP or an annuity
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+07 Disability supports deduction
+08 Deduction for legal fees
+09 Deduction for Québec exploration expenses that give entitlement
+to an additional deduction
+11 Deduction for the purchase of an income-averaging annuity
+for artists
+12 Deduction for a repayment of support
+13 Deduction for an amount already included in income (FHSA)
+14 Deduction for a loss in the value of investments in an RRSP,
+a RRIF or a PRPP/VRSP
+15 Deduction for the repayment of a QESI amount
+16 Deduction for amounts transferred to a registered disability
+savings plan (RDSP)
+17 Other deductions
+03 Deduction for a social benefits repayment
+You can deduct Employment Insurance benefits, Old Age Security pension
+and net federal supplements you are required to repay for 2023
+Enter the amount from line 23500 of your federal income tax return
+for 2023.
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+You can deduct the amounts that you transferred in 2023 or the first
+60 days of 2024 to a registered pension plan (RPP), a registered retirement
+savings plan (RRSP), a registered retirement income fund (RRIF) or
+a pooled registered pension plan (PRPP), including a voluntary retirement
+savings plan (VRSP), or that you used to purchase an annuity. Enter
+the total amount deducted in this respect on line 20700, 20800 or 23200
+of your 2023 federal income tax return.
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs.
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+In your 2023 income tax return, you can deduct the amount shown in box I
+of your RL-2 slip, which corresponds to the deduction to which you are
+entitled in respect of the amount you included in your income for the year
+in which the trust governing your RRSP or your RRIF acquired a non-qualifying
+investment or used the property of your RRSP or RRIF as a loan guarantee
+(or permitted the property to be used as such).
+06 Deduction for a refund of unused RRSP
+or PRPP/VRSP contributions
+Registered retirement savings plan (RRSP)
+You can deduct the amounts that were refunded to you or your spouse
+for unused contributions that you made to an RRSP. Enter the amount
+deducted in that respect on line 23200 of your federal income tax return
+for 2023.
+Pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP)
+You can deduct the amounts that you were refunded for unused
+contributions that you made after 2012 to your PRPP/VRSP. Enter the
+amount deducted in that respect on line 23200 of your federal income tax
+return for 2023.
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs.
+
+--- PDF page 39 of 86 ---
+
+39
+2023 – GUIDE-V
+07 Disability supports deduction
+If you have a disability, you can, under certain conditions, deduct the
+expenses you paid in 2023 for goods and services that allowed you to carry
+out employment duties, actively carry on a business, do research for which
+you received a grant, take a course offered by a designated educational
+institution or attend a secondary school.
+Full details on the eligibility requirements are provided in form TP-358.0.1-V,Disability Supports Deduction, which you must complete to calculate the
+amount of the deduction. Enclose the form with your return.
+Under certain conditions, you may also be entitled to the refundable
+tax credit for medical expenses. For more information, see point 1
+in the instructions for line 462.
+08 Deduction for legal fees
+You can deduct the legal or extrajudicial fees you paid for:
+•• the establishment of your initial right to receive support payments, the
+collection of those support payments or the review of your right to receive
+support payments; or
+•• the establishment of your initial obligation to make support payments
+or the review of your obligation to make support payments.
+However, in order to deduct the above fees, all of the conditions below
+must be met.
+•• The support payments in respect of which you paid the fees are either:
+– support payments that you are required to include in your income
+on line 142 or that you are entitled to deduct on line 225; or
+– support payments that are non-taxable for the recipient and
+non-deductible for the payer.
+•• You were not reimbursed for the fees.
+•• You are not entitled to a reimbursement of the fees.
+•• You did not deduct the fees in your income tax return for a previous year.
+Fees paid to obtain a divorce decree or separation order are not deductible
+You can also deduct:
+•• certain legal fees you paid after 2015 to recover a retiring allowance
+or a pension benefit or to establish your entitlement to the allowance
+or benefit, provided they were not deducted in a previous year. As a rule,
+the deduction cannot exceed the total retiring allowances or pension
+benefits recovered for which you paid legal fees. Moreover, the
+recovered amounts must have been included in your income for 2023
+or a previous year and must not have been transferred to a registered
+pension plan (RPP), a registered retirement savings plan (RRSP) or a
+pooled registered pension plan (PRPP), including a voluntary retirement
+savings plan (VRSP). The portion of the legal fees paid in a given year
+that you do not deduct for that year can be carried forward seven years;
+•• professional fees or expenses you paid in 2023 to prepare, file or pursue
+an objection or a contestation respecting (among other things) a notice
+of assessment of income tax, interest or a penalty assessed under
+the
+Taxation Act or under a similar law of Canada or a province other
+than Québec.
+09 Deduction for Québec exploration expenses that give
+entitlement to an additional deduction
+You can deduct your exploration expenses (mining, oil and gas) incurred
+in Québec if they entitle you to the additional deduction for Québec
+resources (line 287). The amount you can deduct is shown in box D
+of your RL-11 slip or boxes 32 and 62 of your RL-15 slip. Also see
+your RL-11 slip and refer to document RL-15.EX,
+Instructions pour les
+membres de la société de personnes (for instructions in English,
+see documents RL-11-T and RL-15.EX-T on our website).
+11 Deduction for the purchase of an income-averaging
+annuity for artists
+You can deduct (up to a set limit) the amount that you paid in 2023 or in
+the first 60 days of 2024 to purchase an income-averaging annuity. To be
+entitled to this deduction, you must be an artist within the meaning
+of the
+Act respecting the professional status of artists in the visual arts,
+film, the recording arts, literature, arts and crafts and the performing arts
+12 Deduction for a repayment of support
+You can deduct the support that you repaid if:
+•• the amount was repaid during the year or in one of the previous two years;
+•• the amount was repaid under a court order;
+•• the amount was not deducted in a previous year; and
+•• you included an equivalent amount as support in your income for
+the year or for a previous year.
+If the portion of the repayment related to previous years is $300 or more,
+enter it on line 276 as well and check box 404 of your return. Complete
+form TP-766.2-V,
+Averaging of a Retroactive Payment, Support-Payment
+Arrears or a Repayment of Support, and enclose it with your return. We will
+calculate a tax adjustment that may reduce your income tax for the year.
+13 Deduction for an amount already included in income
+(FHSA)
+For 2023, you can deduct the amount shown in box E of the RL-32 slip. This
+is the deduction you can claim for the amount included in your income
+for the year in which the trust governing your FHSA used its property
+(or permitted its property to be used) as security for a loan.
+14 Deduction for a loss in the value of investments
+in an RRSP, a RRIF or a PRPP/VRSP
+Under certain conditions, you can deduct, in the principal return filed
+for the year a person died, the loss in value of investments in an unmatured
+RRSP, in a RRIF or in a PRPP/VRSP sustained between the date of death and
+the date of payment to the heirs. Enclose a photocopy of the form entitled
+Post-Death Decline in the Value of a RRIF, an Unmatured RRSP
+and Post-Death Increase or Decline in the Value of a PRPP (form RC249)
+that the RRSP issuer, RRIF carrier or PRPP/VRSP administrator gave you.
+15 Deduction for the repayment of a QESI amount
+You can deduct the Québec education savings incentive (QESI) amount
+that you included in your income for 2023 or a previous year and that
+you must repay in 2023 as a special tax. See the instructions for line 443.
+16 Deduction for amounts transferred to a registered
+disability savings plan (RDSP)
+You can deduct the amounts you received from an RRSP, a RRIF, an RPP
+or a PRPP/VRSP of which one of your parents or grandparents was an
+annuitant and that you transferred in 2023 or in the first 60 days of 2024
+to an RDSP of which you are the beneficiary. Enter the total amount deducted
+in this respect on line 23200 of your 2023 federal income tax return.
+17 Other deductions
+You can deduct the following:
+•• an advance on a life insurance policy that you repaid in 2023, up to
+the total amount of the advance that you included in your income
+for 2023 or a previous year;
+•• the amount included in the calculation of your income for 2023 as an
+indemnity for participating in clinical trials, up to a maximum of $1,500;
+
+--- PDF page 62 of 86 ---
+
+62
+2023 – GUIDE-V
+Indian
+If you are an Indian, follow the instructions below when completing either
+Work Chart 445 or form LE-35-V.
+•• On line 1 of Work Chart 445 or line 53 of form LE-35-V, include the net
+business income entitling you to a deduction on line 293, if you want
+to make a QPP contribution on that income.
+•• On line 2 of Work Chart 445 or line 54 of form LE-35-V, include your
+pensionable earnings as a person responsible for a family-type resource
+or an intermediate resource that constitute income situated on a reserve
+or premises, if you want to make a QPP contribution on those earnings.
+•• On line 3 of Work Chart 445 or line 55 of form LE-35-V, include
+the employment income entitling you to a deduction on line 293
+of your return if no QPP contribution was withheld from that income and
+you want to make an optional QPP contribution on that income.
+446 Contribution to the health services fund
+The purpose of this contribution is to ensure that everyone helps finance
+Québec’s health services. Consequently, you may have to pay a contribution
+to the health services fund if you were resident in Québec
+on December 31, 2023 (or on the day you ceased to be resident in Canada
+in 2023), and the result of the following calculation is over $16,780:
+the amount on line 199 (total income) plus any amount included on line 276
+as an income-averaging deduction for forest producers, minus the total
+of lines 101 and 105. To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F
+Special cases
+•• If you were resident in Québec on December 31, 2023, and you carried
+on a business in Canada, outside Québec, in 2023, calculate the amount
+of your contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,Outside Québec
+•• If you are claiming a deduction on line 297 under point 9, 12, 14 or 21,
+do not include on line 62 of Schedule F any portion of the deduction that
+pertains to employment income (line 101) or support payments received
+(line 142).
+•• If you received a retroactive payment that must be reported on line 107,
+110, 111, 119, 122 or 154, or interest on a retroactive payment (line 130),
+we can, at your request, calculate whether it is to your advantage
+to deduct the portion of the payment that relates to previous years from
+your income subject to the contribution for 2023, provided that portion is
+$300 or more. If it is to your advantage, we will adjust your contribution.
+Similarly, if you received a repayment of support that must be reported
+on line 142, we can calculate whether it is to your advantage to have the
+portion of the payment that applies to previous years deducted from
+your income subject to the contribution for 2023. If it is, we will adjust
+your contribution. If you want us to do these calculations, check box 404
+on your return and complete form TP-766.2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support
+Enclose the form with your return.
+447 Premium payable under the Québec prescription
+drug insurance plan
+If, in 2023, you had a health insurance card issued by the Régie de l’assurance
+maladie du Québec (RAMQ), you were required to be covered by one
+of the following plans:
+•• a
+group insurance plan that provides basic prescription drug insurance,
+if you were eligible for such a plan; or
+•• Québec’s public prescription drug insurance plan, if you were not eligible
+for a group insurance plan.
+Group insurance plan
+As a rule, group insurance or an uninsured employee benefit plan,
+of which a person is a member because of his or her current or former
+employment, or because of a profession or any other occupation.
+NOTE
+“Group insurance plan,” the term used in this guide, has the same
+meaning as “private plan,” the term used by the RAMQ, and “private
+health services plan,” the term used in the
+Taxation Act
+If you were eligible for a group insurance plan offering basic prescription
+drug insurance at least equivalent to that provided by the RAMQ, you were
+required to become a member of that plan. If you did not, you must pay a
+premium under the Québec prescription drug insurance plan. However, even
+if you pay a premium, you are not entitled to benefits under the plan,
+because you were required to become a member of the group insurance
+plan that was available to you
+If you had basic prescription drug insurance provided by a group insurance
+plan, you were required to have your spouse covered by the plan, unless your
+spouse already had such insurance.
+As a rule, if you did not have basic prescription drug insurance provided
+by a group insurance plan, you must help finance Québec’s public
+prescription drug insurance plan by paying a premium when you file
+your income tax return.
+The maximum premium for 2023 is $720.50 (per spouse, in the case
+of a couple).
+To calculate your premium, complete Schedule K.
+Completing and sending us Schedule K does not mean you are registering
+for the Québec prescription drug insurance plan. If you want to register
+for the plan or would like more information, consult the RAMQ website
+at ramq.gouv.qc.ca
+You do not have to complete Schedule K or pay a premium if any of the
+situations in the following list applied to you in 2023. However,
+you must enter the number corresponding to your situation in box 449
+of your return.
+If you choose to pay your spouse’s premium, complete Schedule K and leave
+box 449 blank. Your spouse must enter “20” in box 449 of his or her return.
+14 You were covered throughout the year by basic prescription drug
+insurance provided by a group insurance plan (see the definition
+above) of which you were a member.
+16 You were covered throughout the year by basic prescription drug
+insurance provided by a group insurance plan of which your
+spouse, your father or your mother was a member.
+18 You received last-resort financial assistance or benefits under
+the Aim for Employment Program or the Basic Income Program
+throughout the year.

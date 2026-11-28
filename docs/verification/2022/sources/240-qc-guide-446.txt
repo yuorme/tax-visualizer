@@ -1,0 +1,122 @@
+Title: 2022 TP-1 guide — line 446 and special cases
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.G-V(2022-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f172808325935bc1a873292076c84e6b291318483f99144bd1fe5e5757dd638c
+Publication date modified: 2022-12-19
+PDF pages: 61 of 92
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 61 of 92 ---
+
+612022 – G UIDE-V
+payable on that portion of the repayment as if you had received it in the
+previous years in question and deduct it from your taxable income for 2022.
+We will then make a tax adjustment on line 443.
+If you want us to do the calculation, check box 404 on your return,
+complete form TP-766.2-V,
+Averaging of a Retroactive Payment,
+Support-Payment Arrears or a Repayment of Support, and enclose
+the form with your return. If you complete Part 4 of the form, check box 405
+on your return.
+445 Québec Pension Plan (QPP) contribution
+on income from self-employment
+Self-employed persons and persons responsible
+for a family-type resource or an intermediate resource
+You must pay a QPP contribution on any income you earned from
+self-employment (line 27 of Schedule L) or as a person responsible for
+a family-type resource or an intermediate resource (line 40 of Schedule L
+if you received an RL-29 slip; otherwise, line 27 of Schedule L).
+To calculate the QPP contribution, complete:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96.1
+and the amount entered on line 98 is less than $3,776.10, or
+• form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP,
+if you entered an amount on line 96 or line 96.1. Do not enclose
+the form with your return but keep it for your files.
+Optional contribution on certain employment income
+If lines 96 and 98 of your return total less than $3,776.10 and you want
+to increase your QPP benefits, you can, under certain conditions, make an
+additional contribution on all or part of the income reported on line 107
+and on certain income included on line 101 (see “Optional contribution
+to the Québec Pension Plan (QPP)” in the instructions for line 101).
+If you want to make an additional contribution, check box 444 on your
+return and complete either:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96.1; or
+• form LE-35-V, if you entered an amount on line 96 or line 96.1. Do not
+enclose the form with your return but keep it for your files.
+Note, however, that the deadline for making an optional QPP
+contribution is June 15 of the second year following the year to which
+the contribution applies.
+Reduction of the maximum contribution
+If, in 2022, you turned 18 or were entitled to a disability pension under
+the QPP or CPP, contact us.
+Indian
+If you are an Indian, follow the instructions below when completing either
+Work Chart 445 or form LE-35-V.
+• On line 1 of Work Chart 445 or line 53 of form LE-35-V, include the net
+business income entitling you to a deduction on line 293, if you want
+to make a QPP contribution on that income.
+• On line 2 of Work Chart 445 or line 54 of form LE-35-V, include your
+pensionable earnings as a person responsible for a family-type resource
+or an intermediate resource that constitute income situated on a reserve
+or premises, if you want to make a QPP contribution on those earnings.
+• On line 3 of Work Chart 445 or line 55 of form LE-35-V, include
+the employment income entitling you to a deduction on line 293
+of your return if no QPP contribution was withheld from that income
+and you want to make an optional QPP contribution on that income.
+446 Contribution to the health services fund
+The purpose of this contribution is to ensure that everyone helps
+finance Québec’s health services. Consequently, you may have to pay
+a contribution to the health services fund if you were resident in Québec
+on December 31, 2022 (or on the day you ceased to be resident in Canada
+in 2022), and the result of the following calculation is over $15,765:
+the amount on line 199 (total income) plus any amount included on line 276
+as an income-averaging deduction for forest producers, minus the total
+of lines 101 and 105. To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F.
+Special cases
+• If you were resident in Québec on December 31, 2022, and you carried
+on a business in Canada, outside Québec, in 2022, calculate the amount
+of your contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,
+Outside Québec.
+• If you are claiming a deduction on line 297 under point 9, 12, 14 or 21,
+do not include on line 62 of Schedule F any portion of the deduction
+that pertains to employment income (line 101) or support payments
+received (line 142).
+• If you received a retroactive payment that must be reported on line 107,
+110, 111, 119, 122 or 154, or interest on a retroactive payment (line 130),
+we can, at your request, calculate whether it is to your advantage
+to deduct the portion of the payment that relates to previous years from
+your income subject to the contribution for 2022, provided that portion is
+$300 or more. If it is to your advantage, we will adjust your contribution.
+Similarly, if you received a repayment of support that must be reported
+on line 142, we can calculate whether it is to your advantage to have
+the portion of the payment that applies to previous years deducted
+from your income subject to the contribution for 2022. If it is, we will
+adjust your contribution. If you want us to do these calculations,
+check box 404 on your return and complete form TP-766.2-V,
+Averaging
+of a Retroactive Payment, Support-Payment Arrears or a Repayment
+of Support. Enclose the form with your return.
+447 Premium payable under the Québec
+prescription drug insurance plan
+If, in 2022, you had a health insurance card issued by the Régie
+de l’assurance maladie du Québec (RAMQ), you were required to be
+covered by one of the following plans:
+• a group insurance plan that provides basic prescription drug
+insurance, if you were eligible for such a plan; or
+• Québec’s public prescription drug insurance plan, if you were not
+eligible for a group insurance plan.
+Group insurance plan
+As a rule, group insurance or an uninsured employee benefit plan,
+of which a person is a member because of his or her current or former
+employment, or because of a profession or any other occupation.
+NOTE
+“Group insurance plan,” the term used in this guide, has the same
+meaning as “private plan,” the term used by the RAMQ, and “private
+health services plan,” the term used in the
+Taxation Act.
