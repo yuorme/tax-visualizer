@@ -16,6 +16,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-mb-2025-transition-act](310-mb-2025-transition-act.txt) | The Budget Implementation and Tax Statutes Amendment Act, 2024 | https://web2.gov.mb.ca/laws/statutes/2024/pdf/c03524.pdf | 2026-11-28 | `0419682eb7945827259a93ef7a61040b16352a44208e39eacce710622a62825c` |
+| [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2024-12-31 | 2026-11-28 | `55861ab8d609ad2a3c4b4b7daa3de536b2fdcd28091734139328f43d1ce9cd05` |
 | [196-nu-scsb-program](196-nu-scsb-program.txt) | Nunavut Senior Citizen Supplementary Benefit: current administrative rules | https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb | 2026-11-28 | `unavailable (HTTP 403; official browser text)` |
 | [196-pe-sii-july-2024](196-pe-sii-july-2024.txt) | Increased funding to help Island seniors stay independent in their homes | https://web.archive.org/web/20240907041311id_/https://www.princeedwardisland.ca/en/news/increased-funding-to-help-island-seniors-stay-independent-in-their-homes | 2026-11-28 | `405bbce8569dd52fb0f8ba709ac31fb923c688e2c49b244381166ea534c15de6` |
 | [196-nl-indexation-2025](196-nl-indexation-2025.txt) | NEWFOUNDLAND AND LABRADOR REGULATION 36/25 | https://www.assembly.nl.ca/legislation/sr/annualregs/2025/nr250036.htm | 2026-11-28 | `8d2c798a03b9c29fc0e00ad8a2f697211c218f58a931a5f33752aafc8c485906` |

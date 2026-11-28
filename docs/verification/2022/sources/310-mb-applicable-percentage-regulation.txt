@@ -1,0 +1,48 @@
+Title: Applicable Percentage (Education Property and School Tax Credits) Re
+URL: https://web2.gov.mb.ca/laws/regs/annual/2022/045.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 336410fdc9a6c2cd92bef72ff97b17469f7615f488f4da61bc3369e0d9c1fff0
+Publication date modified: 2022-04-12
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+THE INCOME TAX ACT
+(C.C.S.M. c. I10)
+LOI DE L'IMPÔT SUR LE REVENU
+(c. I10 de la C.P.L.M.)
+Applicable Percentage (Education Property
+and School Tax Credits) Regulation
+Règlement sur le pourcentage applicable
+(crédits d'impôt foncier pour l'éducation et
+crédits d'impôt pour taxes scolaires)
+Regulation 45/2022
+Registered April 12, 2022
+Règlement 45/2022
+Date d'enregistrement : le 12 avril 2022
+Definition
+1 In this regulation, "Act" means
+The Income Tax Act.
+Définition
+1 Dans le présent règlement, « Loi »
+s'entend de la Loi de l'impôt sur le revenu.
+Applicable percentage
+2 For the purpose of clause (c) of the
+d e f i n i t i o n " a p p l i c a b l e p e r c e n t a g e " i n
+subsection 5.3(1) of the Act, the applicable
+percentage is,
+(a) for the 2022 taxation year, 62.5%; and
+(b) for the 2023 and subsequent taxation
+years, 50%.
+Pourcentage applicable
+2 Pour l'application de l'alinéa c) de la
+définition de « pourcentage applicable » figurant au
+paragraphe 5.3(1) de la Loi, le pourcentage
+applicable correspond :
+a) relativement à l'année d'imposition 2022,
+à 62,5 %;
+b) à compter de l'année d'imposition 2023,
+à 50 %.
+1

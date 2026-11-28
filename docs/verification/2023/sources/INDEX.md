@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-mb-budget](310-mb-budget.txt) | BULLETIN NO | https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2023budget.pdf | 2026-11-28 | `27734b336c97534de76de91f011c206d47c30c153c8a488d998308c7933be25c` |
 | [196-pe-sii-budget-2023](196-pe-sii-budget-2023.txt) | PEI 2023 Budget Address, published senior credit changes and SII proposal | https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf | 2026-11-28 | `efafd78dfb65db06f12396eb58fa3171ccc05fd1dd9cc43008ad3c6771da4c33` |
 | [196-nl-seniors-advocate](196-nl-seniors-advocate.txt) | November 2023 | https://www.seniorsadvocatenl.ca/pdfs/OSARecommendationsReportNov2023.pdf | 2026-11-28 | `8b1895f16c93131f097c25afebf61d8dc19570a8df326ae5757fe9a5502135b5` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 36, Progress on the Plan to Build Act (Budget Measures), 2022 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-36 | 2026-11-28 | `7ca4e18aabbb0608063c8c6d2fa5d75b2ff0657bcc1f426d990257a310e5ef90` |

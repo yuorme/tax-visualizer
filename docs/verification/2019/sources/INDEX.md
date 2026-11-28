@@ -12,6 +12,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [310-mb-eptc-regulation](310-mb-eptc-regulation.txt) | Education Property Tax Credit Regulation, M.R. 166/2001 | https://web2.gov.mb.ca/laws/regs/repealed/166-2001.php?lang=en | 2026-11-28 | `8383193a6ec2baf02a0187403d8fa70d2ce6cece58ae47d71c2364814bf5a205` |
+| [310-mb-guide-table](310-mb-guide-table.txt) | Manitoba cover sheet | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-19e.pdf | 2026-11-28 | `1acfb101a3773e4418433725357ebf17792262e79c5366de456d0915eca28038` |
+| [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2020-11-05 | 2026-11-28 | `6a0d06679c7d3d720f16e22db064bf00b9192f846b502a33de87ea74857d883d` |
+| [310-mb-stat55-regulation](310-mb-stat55-regulation.txt) | Pensioner Tenants' School Tax Assistance Regulation, M.R. 380/88 R | https://web2.gov.mb.ca/laws/regs/current/380-88r.php?lang=en | 2026-11-28 | `21c4619984e2617e126569df80c8e3a1cb5416b1811d68d2d4b4ea6f85a8bc69` |
 | [196-nu-rate-increase-2015](196-nu-rate-increase-2015.txt) | Nunavut SCSB increase effective April 1 2015 | https://www.gov.nu.ca/en/newsroom/changes-senior-citizen-supplementary-benefit-2015-04-08 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
 | [196-nu-t5007](196-nu-t5007.txt) | Nunavut T5007 Tax Slips: reporting even when no slip is issued | https://www.gov.nu.ca/en/newsroom/t5007-tax-slips-2019-02-11-0 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
 | [196-pe-sii-2019-20-report](196-pe-sii-2019-20-report.txt) | PEI Social Development and Housing annual report 2019-2020, SII inventory | https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf | 2026-11-28 | `68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a` |

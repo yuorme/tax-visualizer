@@ -36,6 +36,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2022-03-31 | 2026-11-28 | `0d21f00828e755fb1fc74ececd5d37d52e194f4a889a7e7b2298f9f4b4180cd6` |
+| [310-mb-school-rebate-amendment](310-mb-school-rebate-amendment.txt) | S.M. 2021, c. 55 | https://web2.gov.mb.ca/laws/statutes/2021/c05521e.php | 2026-11-28 | `66343c66a0bb3a46e911935ff2c34ebbdf30d38f55d87c1ee139dfca891d24e3` |
+| [310-mb-school-reduction-regulation](310-mb-school-reduction-regulation.txt) | School Tax Reduction (2021) Regulation, M.R. 27/2021 | https://web2.gov.mb.ca/laws/regs/annual/2021/027.pdf | 2026-11-28 | `501392d3d44ad9693ed612588bd017d875a0c6779d25cce12f131784ec764ec1` |
 | [196-nu-hansard-march5](196-nu-hansard-march5.txt) | Nunavut Hansard March 5 2021: senior benefit budget increase | https://assembly.nu.ca/sites/default/files/2022-11/20210305_Hansard.pdf | 2026-11-28 | `a536f3a8dbb7788268b28464a0a6d4a42ccce76601792659240d5d097cb5c4cf` |
 | [196-nu-hansard-september16](196-nu-hansard-september16.txt) | Nunavut Hansard September 16 2021: Turaaqtavut report tabled | https://assembly.nu.ca/sites/default/files/2023-01/20210916_Hansard.pdf | 2026-11-28 | `df416986e19a22339588c3a89466c4b29f67ba10b6bac6fada76bd66c8d269b6` |
 | [196-nu-mandate-accomplishments](196-nu-mandate-accomplishments.txt) | Turaaqtavut accomplishments: SCSB increase to $300 | https://assembly.nu.ca/sites/default/files/TD-428-5%282%29-IN-Turaaqtavut-Accomplishments-Report.pdf | 2026-11-28 | `30cf2905c3196ac0fe48b997e2429f4d2a1182870c71853a7b3373824d4551a9` |
