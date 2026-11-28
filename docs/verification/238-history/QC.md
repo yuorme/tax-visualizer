@@ -450,6 +450,9 @@ Do not copy the 2026 lower age cutoff into these years: C24/C25 both retain the 
 
 These are hand calculations from the published schedules, not engine snapshots or changed golden cells.
 They identify useful future targeted tests without modifying any tests in this research pass.
+Research validation checked all 18 annual-limit values and all 96 rate/upper-bound pairs against the cached
+Schedule C extracts, parsed all six YAML blocks with the current province schema, and checked the 2019–2020
+four-column rate tables visually against the original PDFs. All note source links resolve.
 
 - With family income $100,000 and $10,000 qualifying expenses for one young child, 2019 gives
   `min(10000, 9660) × 0.57 = $5,506.20`; 2020 gives `min(10000, 9825) × 0.60 = $5,895.00`.
