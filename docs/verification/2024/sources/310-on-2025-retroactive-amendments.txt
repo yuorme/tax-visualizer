@@ -1,0 +1,597 @@
+Title: Plan to Protect Ontario Act (Budget Measures), 2025 (No. 2), S.O. 2025, c.15: Schedule 17
+URL: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/s25015
+Fetched: 2026-11-28
+SHA-256 of the original: f070747cc24e360f99a6a5171d8ea8d14c57c36ab2fbcd53c00de65b9cb1250a
+Text extracted from official e-Laws API JSON with fetch-source htmlToText/formatExtract helpers.
+The public application shell yielded no text to npm run fetch-source; SHA-256 covers the full original JSON.
+================================================================================
+
+Official public page: https://www.ontario.ca/laws/statute/s25015
+Kept: Schedule 17 only, including commencement section 18.
+
+SCHEDULE 17
+TAXATION ACT, 2007
+
+1 Subsection 1 (1) of the Taxation Act, 2007 is amended by adding the following definition:
+
+“specified home” means a premise that satisfies such conditions as may be prescribed by the Minister; (“maison determinée”)
+
+2 Clause 19.2 (5) (a) of the Act is amended by adding “or (3.1)” after “subsection (3)”.
+
+3 (1) Paragraph 7.2 of subsection 23 (1) of the Act is repealed.
+
+(2) Paragraph 7.3 of subsection 23 (1) of the Act is repealed.
+
+(3) Subsection 23 (3.1) of the Act is amended by striking out “7.2” in the portion before the formula.
+
+(4) Subsection 23 (3.1) of the Act is amended by striking out “7.3” in the portion before the formula.
+
+(5) Section 23 of the Act is amended by adding the following subsections:
+
+Annual adjustment, Ontario Trillium Benefit
+
+(3.3) Subject to the regulations, each amount expressed in dollars in subsections 103.8 (3), 103.9 (3) and (4), 103.10 (3) and (4) and 103.12 (3) shall be adjusted so that, where the base taxation year in relation to a month ends after December 31, 2009, the amount to be used under the relevant subsection for the month is the amount calculated using the formula,
+
+G + [G × (H/I – 1)]
+
+in which,
+
+“G” is,
+
+(i) in respect of a particular month in the 12-month period that begins on July 1, 2011, the amount expressed in dollars in the relevant subsection to be adjusted,
+
+(ii) in respect of a particular month after the period described in subclause (i), the amount that would, but for subsection (4), be the amount used under the relevant subsection for the month that is one year before the particular month,
+
+“H” is the Consumer Price Index for the 12-month period that ended on September 30 of the base taxation year in relation to the particular month, and
+
+“I” is the Consumer Price Index for the 12-month period preceding the 12-month period mentioned in the definition of “H”.
+
+Same
+
+(3.4) For the purposes of subsection (3.3), the amount of “(H/I – 1)” shall be adjusted each year in such manner as may be prescribed and rounded to the nearest thousandth or, if the result obtained is equidistant between two consecutive thousandths, to the higher thousandth.
+
+(6) Section 23 of the Act is amended by adding the following subsections:
+
+Annual adjustment, Ontario child benefit
+
+(3.5) Subject to the regulations, each amount expressed in dollars in clause (d) of the definition of “A” in subsection 104 (5) and in the definition of “C” in that subsection shall be adjusted so that, where the base taxation year in relation to a month ends after December 31, 2013, the amount to be used under that subsection for the month is the amount calculated using the formula,
+
+J + [J × (K/L – 1)]
+
+in which,
+
+“J” is the amount that would, but for subsection (4), be the amount used under subsection 104 (5) for the month that is one year before the particular month,
+
+“K” is the Consumer Price Index for the 12-month period that ended on September 30 of the base taxation year in relation to the particular month, and
+
+“L” is the Consumer Price Index for the 12-month period preceding the 12-month period mentioned in the definition of “K”.
+
+Same
+
+(3.6) For the purposes of subsection (3.5), the amount of “(K/L – 1)” shall be adjusted each year in such manner as may be prescribed and rounded to the nearest thousandth or, if the result obtained is equidistant between two consecutive thousandths, to the higher thousandth.
+
+4 The Act is amended by adding the following section:
+
+Subdivision g — Expanded Ontario Made Manufacturing Investment Tax Credit
+
+Entitlement to tax credit
+
+53.3 (1) A corporation that is a qualifying corporation may, in computing its tax payable under this Division for a taxation year, deduct an amount not exceeding the corporation’s expanded Ontario made manufacturing investment tax credit.
+
+Amount of tax credit
+
+(2) The amount of a qualifying corporation’s expanded Ontario made manufacturing investment tax credit for a taxation year is equal to the sum of,
+
+(a) the amount determined for the year under subsection (3); and
+
+(b) the carry forward balance determined for the year under subsection (4).
+
+Same
+
+(3) A qualifying corporation’s amount for a taxation year is equal to the amount calculated using the formula,
+
+A/365 × B × 0.15
+
+in which,
+
+“A” is the number of days in the taxation year, and
+
+“B” is the lesser of,
+
+(a) the sum of the qualifying corporation’s eligible expenditures for the taxation year, and
+
+(b) $20,000,000, if the corporation is not associated with any qualifying corporation in the taxation year or the amount determined under subsections (9) and (14), if the corporation is associated with any other qualifying corporation in the taxation year.
+
+Carry forward balance
+
+(4) A qualifying corporation’s carry forward balance for the year is the amount calculated using the formula,
+
+C – D
+
+in which,
+
+“C” is, subject to subsection (5), the sum of all amounts determined under subsection (3) in the 10 preceding taxation years of the corporation, and
+
+“D” is the sum of all amounts deducted by the qualifying corporation under subsection (1) in respect of an amount referred to in the definition of “C”.
+
+Same
+
+(5) If subsections (4) and (20) both apply in respect of the same particular eligible property, the amount included in the definition of “C” in subsection (4) in respect of the particular property is nil.
+
+Qualifying corporation
+
+(6) A corporation is a qualifying corporation for a taxation year for the purposes of this section if,
+
+(a) it is not a Canadian-controlled private corporation throughout the year;
+
+(b) it is not exempt from tax for the year under Part III; and
+
+(c) the corporation carries on business in Ontario in the year through a permanent establishment in Ontario.
+
+Eligible expenditure
+
+(7) An expenditure is an eligible expenditure of the qualifying corporation for a taxation year for the purposes of this section if,
+
+(a) the expenditure is incurred by the qualifying corporation in respect of the acquisition of eligible property;
+
+(b) the expenditure is incurred on or after May 15, 2025 and before January 1, 2030;
+
+(c) the expenditure is incurred,
+
+(i) in the taxation year or a previous taxation year, if the expenditure is in respect of eligible property that satisfies the criteria set out in subparagraph 1 i of the definition of “eligible property” in subsection (22), or
+
+(ii) in the taxation year or the immediately preceding taxation year and, if the expenditure is in respect of eligible property that satisfies any of the criteria set out in subparagraphs 1 ii to v of the definition of “eligible property” in subsection (22);
+
+(d) the expenditure is part of the capital cost of the property to the qualifying corporation at the end of the taxation year;
+
+(e) the expenditure is not in respect of eligible property for which a credit under this section has been claimed by the qualifying corporation in a previous year or by a corporation associated with the qualifying corporation in any year.
+
+Expenditure under a contract
+
+(8) If a corporation incurs an expenditure in respect of eligible property under a contract with a person or partnership with which the corporation does not deal at arm’s length at the time the expenditure was incurred or at the time the contract was entered into, the expenditure shall not be included in the corporation’s eligible expenditures in respect of the eligible property.
+
+Associated corporations
+
+(9) Subject to subsection (14), if a qualifying corporation is associated in the taxation year with one or more other qualifying corporations, the corporation’s amount for the purposes of clause (b) of the definition of “B” in subsection (3) is the amount designated to the corporation under subsection (10).
+
+Same, agreement re designation
+
+(10) For a calendar year, a qualifying corporation that is associated with one or more other qualifying corporations in a taxation year ending in that calendar year may enter into an agreement with all those corporations designating the amount for the purposes of subsection (9) for each taxation year ending in that calendar year.
+
+Same, total amount designated
+
+(11) For the purposes of subsection (10), the maximum amount that may be designated by a group of associated corporations is $20,000,000.
+
+Same, more than one taxation year
+
+(12) For the purposes of subsection (10), if a qualifying corporation (the “first corporation”) has more than one taxation year ending in the same calendar year and it is associated in two or more of those taxation years with another qualifying corporation that has a taxation year ending in the same calendar year, the following rules apply:
+
+1. Except as may be provided otherwise by the regulations made by the Minister of Finance, the amount, if any, designated to the first corporation for the first taxation year ending in the calendar year shall be the same as the amount designated to the first corporation for any other taxation year ending in the calendar year.
+
+2. Except as may be provided otherwise by the regulations made by the Minister of Finance, for the purposes of determining the maximum amount that may be designated to a group of associated corporations under subsection (10), only the amount designated to the first corporation in the first taxation year ending in the calendar year shall be included.
+
+3. Such other rules as may be prescribed by the Minister of Finance.
+
+Same, agreement must be filed with Ontario Minister
+
+(13) The agreement referred to in subsection (10) must be filed with the Ontario Minister.
+
+Same, failure to enter agreement, etc.
+
+(14) The amount for the purposes of clause (b) of the definition of “B” in subsection (3) for a qualifying corporation that is associated with any other qualifying corporations in a taxation year is nil if,
+
+(a) the corporation fails to enter into an agreement referred to in subsection (10);
+
+(b) the corporation fails to file the agreement with the Ontario Minister under subsection (13); or
+
+(c) the agreement does not comply with subsection (11) or (12).
+
+Corporations deemed to be associated
+
+(15) If the Ontario Minister reasonably believes that one of the reasons for the separate existence of two or more corporations in a taxation year is to entitle a corporation to the expanded Ontario made manufacturing investment tax credit or to increase the tax credit for a taxation year of any of the corporations, the corporations are deemed to be associated with each other in the taxation year for the purposes of this section.
+
+Amalgamation
+
+(16) Despite any other provision of this section, a qualifying corporation formed as a result of the amalgamation of two or more predecessor corporations shall not claim a credit under this section for any expenditure incurred in respect of eligible property by a predecessor corporation that was not a qualifying corporation at the time the expenditure was incurred.
+
+Available for use
+
+(17) For the purposes of this section, a property is considered to have become available for use at the time the property is considered to have become available for use under subsection 13 (26) of the Federal Act.
+
+Interpretation, capital cost
+
+(18) For the purposes of this section, capital cost is determined under the Federal Act, except that a credit claimed under this section that would otherwise be government assistance for the purposes of determining capital cost under the Federal Act shall be deemed not to be government assistance and shall not reduce the capital cost.
+
+Repayment
+
+(19) A corporation that claims a credit under this section in respect of a particular eligible property shall repay to the Ontario Minister in respect of that claim the amount determined under subsection (20) if, in a taxation year, the following circumstances exist:
+
+1. The corporation acquired the particular eligible property in the taxation year or in any of the preceding five taxation years.
+
+2. The corporation claimed the credit under this section for a taxation year ending on or after May 15, 2025 in respect of the acquisition of that particular eligible property.
+
+3. The corporation in the taxation year,
+
+i. disposed of the particular eligible property,
+
+ii. converted or changed the use of the particular eligible property in any manner whatever so that the property is not an eligible property under this section, or
+
+iii. removed the particular eligible property from Ontario.
+
+Same, amount
+
+(20) The amount of the repayment required under subsection (19), in respect of a particular eligible property, is the lesser of,
+
+(a) the amount of the credit claimed under this section in respect of the property; and
+
+(b) the amount determined by the formula,
+
+E × (F/G)
+
+in which,
+
+“E” is the amount of the tax credit under this section claimed by the corporation in respect of the property,
+
+“F” is,
+
+(i) in the case where the property is disposed of to a person who deals at arm’s length with the corporation, the proceeds of disposition of the property,
+
+(ii) in any other case, the fair market value of the property, and
+
+“G” is the capital cost of the property to the qualifying corporation at the end of the taxation year in which the property is considered to have become available for use under this section.
+
+Same, inclusion in tax payable
+
+(21) The repayment shall be included in the corporation’s tax otherwise payable under this Division for the taxation year.
+
+Definitions
+
+(22) In this section,
+
+“eligible property” means property that satisfies all of the following criteria:
+
+1. The property is capital property of the qualifying corporation for the taxation year and is,
+
+i. a building, or part of a building, included in Class 1 of Schedule II to the Federal regulations to which paragraph 1100 (1) (a.1) of the Federal regulations applies as a result of an election made under subsection 1101 (5b.1) of those regulations,
+
+ii. property acquired on or after May 15, 2025 and before January 1, 2026 that is included in Class 53 of Schedule II to the Federal regulations,
+
+iii. property acquired after December 31, 2025 that is included in paragraph (a) of Class 43 of Schedule II of the Federal regulations,
+
+iv. property that is prescribed by the Minister of Finance for the purposes of this paragraph, or
+
+v. property that meets the conditions prescribed by the Minister of Finance.
+
+2. The property is considered to have become available for use by the qualifying corporation in the taxation year and on or after May 15, 2025.
+
+3. The property is,
+
+i. a building, or part of a building, located in Ontario, or
+
+ii. property, other than a building or part of a building, that is,
+
+A. to be used by the qualifying corporation in Ontario primarily in the manufacturing or processing of goods for sale or lease, or
+
+B. to be leased, in the ordinary course of carrying on a business in Ontario of the qualifying corporation, to a lessee who can reasonably be expected to use the property in Ontario primarily in the manufacturing or processing by the lessee of goods for sale or lease.
+
+4. The property is not excluded property; (“bien admissible”)
+
+“excluded property” means,
+
+(a) property that was owned, at any time, by a person or partnership with which the qualifying corporation did not deal at arm’s length at the time the property was acquired,
+
+(b) property that the qualifying corporation or a corporation associated with the qualifying corporation held a leasehold interest in at any time before the acquisition of the property,
+
+(c) property that was acquired from a person or partnership that has a right or option to acquire or lease all or part of the property at any time,
+
+(d) property in respect of which, at the time it was acquired, the qualifying corporation granted any other person or partnership a right or option to acquire,
+
+(e) property included in Class 1 of Schedule II of the Federal regulations as a result of an election made under subsection 1103 (1) of those regulations,
+
+(f) property that is leased to a lessee that is exempt from tax under section 149 of the Federal Act,
+
+(g) property that is prescribed by the Minister of Finance for the purposes of this definition, or
+
+(h) property that meets the conditions prescribed by the Minister of Finance; (“bien exclu”)
+
+“permanent establishment” has the meaning assigned by subsection 400 (2) of the Federal regulations as if,
+
+(a) the reference to “an office, a branch, a mine, an oil well, a farm, a timberland, a factory, a workshop or a warehouse” in the portion before paragraph (a) of the definition were read as “an office, a factory or a workshop”, and
+
+(b) the definition were read without reference to paragraphs (a), (b), (c), (d) and (e.1). (“établissement stable”)
+
+5 Subsection 84 (1) of the Act is amended by adding the following paragraph:
+
+11.3 An Ontario shortline railway investment tax credit under section 97.3.
+
+6 (1) Subsection 97.2 (2) of the Act is repealed and the following substituted:
+
+Amount of tax credit
+
+(2) The amount of a qualifying corporation’s Ontario made manufacturing investment tax credit for a taxation year is the amount calculated using the formula:
+
+A/365 × [(B × 0.1) + (C × 0.05)]
+
+in which,
+
+“A” is the number of days in the taxation year,
+
+“B” is the lesser of,
+
+(a) the sum of the qualifying corporation’s eligible expenditures in the taxation year, and
+
+(b) $20,000,000, if the corporation is not associated with any qualifying corporation in the taxation year or the amount determined under subsections (6) and (11), if the corporation is associated with any other qualifying corporation in the taxation year, and
+
+“C” is the amount determined under the definition of “B” in respect of eligible property that becomes available for use on or after May 15, 2025 and before January 1, 2030.
+
+(2) Subsection 97.2 (4) of the Act is amended by adding the following clause:
+
+(a.1) the expenditure is incurred before January 1, 2030;
+
+(3) Clause 97.2 (4) (b) (ii) of the Act is amended by adding “or the preceding taxation year” after “in the taxation year”.
+
+(4) The French version of subsection 97.2 (8) of the Act is amended by striking out “sociétés admissibles” and substituting “sociétés associées”.
+
+7 The Act is amended by adding the following section:
+
+Ontario shortline railway investment tax credit
+
+97.3 (1) A corporation that is a qualifying corporation and that complies with the requirements of this section may claim an amount for a taxation year in respect of and not exceeding the corporation’s Ontario shortline railway investment tax credit for the year.
+
+Amount of credit
+
+(2) The amount of a qualifying corporation’s Ontario shortline railway investment tax credit for a taxation year is the amount calculated using the formula,
+
+A/365 × B
+
+in which,
+
+“A” is the number of the days in the taxation year, and
+
+“B” is the lesser of,
+
+(a) $8,500 multiplied by the number of railway track miles in Ontario owned or leased by the qualifying corporation at the beginning of the year, and
+
+(b) 50 per cent of the qualifying corporation’s eligible expenditures in the year.
+
+Qualifying corporation
+
+(3) A corporation is a qualifying corporation for a taxation year for the purposes of this section if,
+
+(a) it is, throughout the taxation year,
+
+(i) a shortline railway company licensed under the Shortline Railways Act, 1995,
+
+(ii) a class II or class III rail carrier as defined under section 8 of the Transportation Information Regulations (Canada) made under the Canada Transportation Act which has been issued a Railway Operating Certificate in accordance with the Railway Safety Act (Canada), or
+
+(iii) a corporation that is prescribed by the Minister of Finance;
+
+(b) it is not exempt from tax for the taxation year under Part III; and
+
+(c) it carries on business in Ontario in the taxation year through a permanent establishment in Ontario.
+
+Eligible expenditures
+
+(4) The amount of a corporation’s eligible expenditures for a taxation year is the sum of the corporation’s eligible capital expenditures and eligible labour expenditures incurred in the taxation year.
+
+Eligible capital expenditures
+
+(5) An expenditure is an eligible capital expenditure of a qualifying corporation for a taxation year if the expenditure is,
+
+(a) incurred by the qualifying corporation in respect of eligible property on or after May 15, 2025 and before January 1, 2030;
+
+(b) attributable to the maintenance, repair or improvement of railway track in Ontario, which is owned or leased by the qualifying corporation; and
+
+(c) not in respect of eligible property for which a credit under this section has been claimed by the qualifying corporation.
+
+Eligible labour expenditures
+
+(6) An expenditure is an eligible labour expenditure of a qualifying corporation for the taxation year if it satisfies either of the following criteria:
+
+1. The expenditure,
+
+i. is directly attributable to the maintenance, repair or improvement of railway track in Ontario which is owned or leased by the qualifying corporation,
+
+ii. is incurred by the corporation on or after May 15, 2025 and before January 1, 2030,
+
+A. for salary or wages of employees who were Ontario-based individuals at the time the expenditure was incurred,
+
+B. for services personally rendered by an Ontario-based individual who is not an employee of the qualifying corporation, to the extent that the amount paid is attributable to the services personally rendered by the individual, or
+
+C. for services rendered by employees of another corporation, who were Ontario-based individuals at the time the expenditure was incurred, and
+
+iii. is not in respect of eligible property for which a credit under this section has been claimed by the qualifying corporation.
+
+2. The expenditure is prescribed by the Minister of Finance.
+
+Corporations deemed to be the same
+
+(7) If the Ontario Minister reasonably believes that one of the reasons for the separate existence of two or more corporations in a taxation year is to entitle a corporation to the Ontario shortline railway investment tax credit or to increase the tax credit for a taxation year of any of the corporations, the corporations shall be treated as one entity in the taxation year for the purposes of this section.
+
+Amalgamation
+
+(8) Despite any other provision of this section, a qualifying corporation formed as a result of the amalgamation of two or more predecessor corporations shall not claim an Ontario shortline railway investment tax credit for any eligible expenditure incurred by a predecessor corporation that was not a qualifying corporation at the time the expenditure was incurred.
+
+Application for certificate
+
+(9) In order to be eligible to claim an amount in respect of an Ontario shortline railway investment tax credit, a qualifying corporation shall apply to the Minister of Transportation, or such other person as designated by the Minister of Transportation, for a certificate for the purposes of this section.
+
+Same
+
+(10) A qualifying corporation that applies for a certificate shall provide the information specified by the Minister of Transportation for the purposes of this section.
+
+Certificate
+
+(11) If a qualifying corporation provides the information in accordance with subsection (10), the Minister of Transportation shall issue a certificate, and any amended certificate the Minister of Transportation considers appropriate, to the qualifying corporation, certifying,
+
+(a) that the corporation satisfies the criteria set out in clause (3) (a);
+
+(b) the number of railway track miles in Ontario owned or leased by the corporation at the beginning of the taxation year; and
+
+(c) such other information as the Minister of Finance may prescribe.
+
+Certificate to be delivered with return
+
+(12) In order to claim an amount under this section for a taxation year, a qualifying corporation shall deliver to the Ontario Minister with its return for the year the certificate most recently issued for the year, or a certified copy of it.
+
+Revocation of certificate
+
+(13) A certificate or amended certificate issued under subsection (11) may be revoked if an omission or incorrect statement was made for the purpose of obtaining the certificate.
+
+Same
+
+(14) A certificate that is revoked is deemed never to have been issued.
+
+Definitions
+
+(15) In this section,
+
+“eligible property” means the capital property of the qualifying corporation for the taxation year that satisfies the following criteria:
+
+1. The property,
+
+i. is included in paragraph (h) or (i) of Class 1 in Schedule II of the Federal regulations,
+
+ii. is included in paragraph (a), (c) or (j) of Class 1 in Schedule II of the Federal regulations and that is ancillary to railway track and grading,
+
+iii. is included in paragraph (d) of Class 3 in Schedule II of the Federal regulations and that is ancillary to railway track and grading,
+
+iv. is included in Class 13 of Schedule II of the Federal regulations that would, if owned, otherwise be described in subparagraph i, ii or iii,
+
+v. is prescribed by the Minister of Finance for the purposes of this definition, or
+
+vi. meets the conditions prescribed by the Minister of Finance.
+
+2. The property is used by the qualifying corporation primarily for railway track maintenance, repair or improvement in Ontario.
+
+3. The property is not excluded property; (“bien admissible”)
+
+“excluded property” means,
+
+(a) railway track acquired or leased by the corporation during the taxation year that is unrelated to the maintenance, repair or improvement of railway track,
+
+(b) locomotives and rolling stock,
+
+(c) a building,
+
+(d) property that is not ancillary to or used as part of the maintenance, repair or improvement of railway track,
+
+(e) property that is prescribed by the Minister of Finance, or
+
+(f) property that meets the conditions prescribed by the Minister of Finance; (“bien exclu”)
+
+“Ontario-based individual” means, in relation to an eligible labour expenditure, an individual who was resident in Ontario at the time that the maintenance, repair or improvement of railway track is performed. (“particulier domicilié en Ontario”)
+
+8 (1) The definition of “principal residence” in subsection 98 (1) of the Act is amended by striking out “including a mobile home” and substituting “including a mobile home, land lease home or specified home”.
+
+(2) Subsection 98 (2.1) of the Act is amended,
+
+(a) by striking out “is a mobile home owned by the individual, the individual’s occupancy cost for the year in respect of the mobile home is determined as follows” in the portion before paragraph 1 and substituting “is a mobile home, land lease home or specified home owned by the individual, the individual’s occupancy cost for the year in respect of the mobile home, land lease home or specified home is determined as follows”;
+
+(b) by striking out “the mobile home is located” in paragraph 1 and substituting “the mobile home, land lease home or specified home is located”; and
+
+(c) by striking out “the mobile home” at the end of paragraph 2 and substituting “the mobile home, land lease home or specified home”.
+
+(3) Subsection 98 (3.1) of the Act is amended,
+
+(a) by striking out “is a mobile home owned by the individual or his or her qualifying spouse or qualifying common-law partner, or by both of them, the individual’s occupancy cost in respect of the mobile home for the year is the amount determined as follows” in the portion before paragraph 1 and substituting “is a mobile home, land lease home or specified home owned by the individual or their qualifying spouse or qualifying common-law partner, or by both of them, the individual’s occupancy cost for the year in respect of the mobile home, land lease home or specified home is the amount determined as follows”;
+
+(b) by striking out “the mobile home is located” in paragraph 1 and substituting “the mobile home, land lease home or specified home is located”; and
+
+(c) by striking out “the mobile home” at the end of paragraph 2 and substituting “the mobile home, land lease home or specified home”.
+
+9 (1) The definition of “principal residence” in subsection 103.4 (1) of the Act is repealed and the following substituted:
+
+“principal residence” means, in respect of an individual for a month, premises, including a mobile home, land lease home or specified home, that are occupied by the individual, the individual’s qualifying relation, or both of them, as their primary place of residence in the base taxation year that relates to the particular month; (“résidence principale”)
+
+(2) The definition of “seniors’ income threshold” in subsection 103.4 (1) of the Act is repealed and the following substituted:
+
+“seniors’ income threshold” means, for a base taxation year, the sum of,
+
+(a) the maximum amount of a pension payable in the year under the Old Age Security Act (Canada) to a person and their spouse or common-law partner, within the meaning of that Act, where each of them is a pensioner,
+
+(b) the maximum amount of a guaranteed income supplement payable in the year under Part II of the Old Age Security Act (Canada) to a person and their spouse or common-law partner, within the meaning of that Act, where each of them is a pensioner, and
+
+(c) the maximum amount of a guaranteed annual income increment payable in the year under the Ontario Guaranteed Annual Income Act to a person and their spouse or common-law partner, within the meaning of that Act, where each of them is a beneficiary; (“seuil de revenu des personnes âgées”)
+
+10 Subsection 103.8 (5) of the Act is repealed and the following substituted:
+
+Seniors’ income threshold
+
+(5) Despite subsection (3), in calculating the amount of an eligible individual’s Ontario sales tax credit for a month, if the individual is a senior at the end of the base taxation year in relation to that month and the individual has a qualified relation, qualified dependant or both for the month, and if the amount referred to in clause (b) of the definition of “B” and the amount of clause (b) of the definition of “C” in subsection (3) for that month, as adjusted under section 23, is less than the seniors’ income threshold for the base taxation year in relation to that month, those clauses shall be read for that month as if they referred to the amount of the senior’s income threshold for that base taxation year in relation to that month.
+
+11 Subsection 103.10 (5) of the Act is repealed and the following substituted:
+
+Seniors’ income threshold
+
+(5) Despite subsection (3), in calculating the amount of an eligible individual’s Ontario energy and property tax credit for a month, if the amount referred to in clause (b) of the definition of “N” in subsection (3) for that month, as adjusted under section 23, is less than the seniors’ income threshold for the base taxation year in relation to that month,
+
+(a) the amount referred to in clause (b) of the definition of “N” in subsection (3), the amount of clause (b) of the definition of “P” in subsection (3) and the amount referred to in the definition of “R” in subsection (4) shall be read for that month as if they referred to the amount of the seniors’ income threshold for the base taxation year in relation to that month; and
+
+(b) the amount of the definition of “P” in subsection (4) shall be read for that month as the average of,
+
+(i) the amount referred to in the definition of “Q” in subsection (4) for that month, as adjusted under section 23, and
+
+(ii) the amount of the seniors’ income threshold for the base taxation year in relation to that month.
+
+12 Paragraphs 1 and 3 of subsection 103.11 (3) of the Act are repealed and the following substituted:
+
+1. The beneficial ownership of each of them in the principal residence, if the principal residence is not a mobile home, land lease home or specified home is not a residence occupied pursuant to a life lease or a lease having a term of 10 years or more.
+
+. . . . .
+
+3. In the case of a principal residence that is a mobile home, land lease home or specified home owned and occupied by one or both of them, the amount paid for the year by or on behalf of each of them to the owner of the land on which the mobile home, land lease home or specified home is located that can reasonably be considered to have been paid to compensate the owner for municipal tax assessed against the land for the year and the amount of municipal tax that was paid by or on behalf of each of them for the year in respect of the mobile home, land lease home or specified home.
+
+13 (1) Paragraph 2 of subsection 104.1 (1.1) of the Act is repealed and the following substituted:
+
+2. If the designated principal residence is a mobile home, land lease home or specified home owned and occupied by one or both of them,
+
+i. municipal tax paid for the year in respect of the mobile home, land lease home or specified home, and
+
+ii. any amount that can reasonably be considered to have been paid to the owner of the land on which the mobile home, land lease home or specified home is located to compensate the owner for municipal tax assessed against the land for the year.
+
+(2) Subparagraph 5 ii of subsection 104.1 (2) of the Act is repealed and the following substituted:
+
+ii. owned and occupied a designated principal residence that was a mobile home, land lease home or specified home, or
+
+14 (1) The French version of clause 104.16 (2) (b) of the Act is amended by striking out “que la société admissible a vendue” in the portion before subclause (i) and substituting “de la société admissible qui a été vendue”.
+
+(2) The French version of clause 104.16 (3) of the Act is amended by striking out “que la société admissible a vendue” wherever it appears and substituting in each case “de la société admissible qui a été vendue”.
+
+(3) The French version of clause 104.16 (3.1) of the Act is amended by striking out “que la société admissible a vendue” wherever it appears and substituting in each case “de la société admissible qui a été vendue”.
+
+(4) The French version of clause 104.16 (3.2) of the Act is amended by striking out “que la société admissible a vendue” wherever it appears and substituting in each case “de la société admissible qui a été vendue”.
+
+(5) The definition of “Q” in subsection 104.16 (3.2) of the Act is amended by striking out “$0.6987” and substituting “$0.6986”.
+
+(6) Subsection 104.16 (3.3) of the Act is amended by striking out ““0.6987”” and substituting ““0.6986””.
+
+15 Subsection 117 (1) of the Act is amended by striking out “paragraphs 104 (23) (d) and (e)” and substituting “paragraph 104 (23) (d)”.
+
+16 Section 156.1 of the Act is amended by striking out “Subsection 244 (14.1) of the Federal Act applies” at the beginning and substituting “Subsections 244 (14.1) and (14.2) of the Federal Act apply”.
+
+17 Paragraph 1 of section 176 of the Act is amended by adding the following subparagraph:
+
+xii.iii The Ontario shortline railway investment tax credit under section 97.3.
+
+Commencement
+
+18 (1) Except as otherwise provided in this section, this Schedule comes into force the day the Plan to Protect Ontario Act (Budget Measures), 2025 (No. 2) receives Royal Assent.
+
+(2) Subsections 14 (1) and (2) are deemed to have come into force on July 1, 2010.
+
+(3) Subsections 3 (1), (3) and (5) and 9 (2) and sections 10 and 11 are deemed to have come into force on July 1, 2011.
+
+(4) Subsections 3 (2), (4) and (6) are deemed to have come into force on July 1, 2015.
+
+(5) Subsection 14 (3) is deemed to have come into force on May 8, 2018.
+
+(6) Sections 1 and 8, subsection 9 (1) and sections 12 and 13 are deemed to have come into force on January 1, 2020.
+
+(7) Subsection 6 (3) is deemed to have come into force on March 23, 2023.
+
+(8) Subsection 6 (4) is deemed to have come into force on May 18, 2023.
+
+(9) Section 2 is deemed to have come into force on January 1, 2024.
+
+(10) Subsections 14 (4), (5) and (6) are deemed to have come into force on June 5, 2025.

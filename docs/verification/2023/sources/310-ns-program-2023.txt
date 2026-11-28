@@ -1,0 +1,46 @@
+Title: Applications for the 2023 Property Tax Rebate for Seniors Open July 1
+URL: https://news.novascotia.ca/en/2023/06/30/applications-2023-property-tax-rebate-seniors-open-july-1
+Fetched: 2026-11-28
+SHA-256 of the original: 23d81062c2bf727c04e3a07d234371dc01f8e559cdfadd37a1972289a7e1f537
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+News release
+
+# Applications for the 2023 Property Tax Rebate for Seniors Open July 1
+
+30 June 2023 | 12:19 PM
+Service Nova Scotia
+
+Applications for the Property Tax Rebate for Seniors, which helps seniors on a low-income with their municipal residential property taxes, open Saturday, July 1.
+
+The program offers eligible seniors a rebate of half of their property taxes, up to $800.
+
+“The Property Tax Rebate for Seniors is another step we are taking to help Nova Scotians offset the increasing costs of living,” said Colton LeBlanc, Minister of Service Nova Scotia. “I encourage everyone who is eligible to apply.”
+
+The eligibility criteria include:
+
+- 2022 municipal residential property taxes paid in full
+- applicant’s name is included on the property taxes
+- the applicant receives or is eligible to receive the Guaranteed Income Supplement (GIS) or Guaranteed Income Supplement – Allowance from Service Canada.
+
+Applications are open until December 31. People who received the rebate last year will receive an application by mail starting next week.
+
+The application also includes the option to apply for the upcoming Heating Assistance Rebate Program.
+
+The Province reminds Nova Scotians that the names of rebate programs can be used as part of phishing or other schemes to collect people’s personal information such as social insurance numbers and banking information. The provincial government would never call, email or text asking for this type of information or send payments through electronic funds transfers.
+
+## Quick Facts:
+
+- the budget for the 2022 Property Tax Rebate for Seniors program was $9 million
+- more than 18,000 senior households received the rebate in 2022
+
+## Additional Resources:
+
+More information on the 2023 Property Tax Rebate for Seniors program will be available July 1 at: https://beta.novascotia.ca/apply-property-tax-rebate-property-tax-rebate-seniors
+
+Heating Assistance Rebate Program: https://beta.novascotia.ca/apply-heating-assistance-rebate-heating-assistance-rebate-program
+
+### Follow Us
+
+X (formerly Twitter) Facebook YouTube All government social media accounts

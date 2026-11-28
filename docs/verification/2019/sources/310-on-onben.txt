@@ -1,0 +1,110 @@
+Title: 5006-tg-18e.pdf
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-18e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 83a64ef13f8793531d76f387620338a37b1d2c706cb6cfb60b70700e8caf5c45
+Publication date modified: 2019-02-08
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Application for the 2019 Ontario Trillium
+Benefit and Ontario Senior
+Homeowners' Property Tax Grant
+Form ON-BEN
+2018
+Protected B when completed
+• To find out if you are eligible for the Ontario trillium benefit and the Ontario senior homeowners' property tax grant, see the "Information
+for residents of Ontario" section of your 2018 Income tax package.
+• Complete the application areas that apply to you and attach this form to your return.
+• To estimate the amount of Ontario trillium benefit and Ontario senior homeowners' property tax grant you may be entitled to, use the
+calculator at canada.ca/child-family-benefits-calculator.
+• The payments for these benefits will be issued separately from your tax refund.
+• If you were married or living in a common-law relationship on December 31, 2018, the same spouse or common-law partner has to apply
+for the Ontario energy and property tax credit, the Northern Ontario energy credit, and the Ontario senior homeowners’ property tax grant
+for both of you. If only one spouse or common-law partner is 64 years of age or older on December 31, 2018, that spouse or
+common-law partner has to apply for these credits and the grant for both of you.
+• For a description of principal residence for the purposes of the Ontario energy and property tax credit and the Northern Ontario energy
+credit, or the Ontario senior homeowners' property tax grant, see the "Information for residents of Ontario" section of your tax package.
+Ontario trillium benefit (OTB)
+Ontario sales tax credit (OSTC)
+You do not need to apply for the OSTC when you file your tax return. The Canada Revenue Agency will determine your eligibility and
+tell you if you are entitled to receive the credit. In cases of families, the OSTC is paid to the person whose return is assessed first.
+Application for the Ontario energy and property tax credit (OEPTC)
+You may qualify for the OEPTC if, on December 31, 2018, you resided in Ontario, and any of the following applies:
+• rent or property tax for your principal residence was paid by or for you for 2018
+• you lived in a student residence
+• you lived in a long-term care home and an amount for accommodation was paid by or for you in 2018
+• you lived on a reserve and home energy costs were paid by or for you for your principal residence on the reserve for 2018
+6118If you meet any of these conditions and are applying for the 2019 OEPTC, tick this box.
+Complete Parts A and B on the back of this form.
+Application for the Northern Ontario energy credit (NOEC)
+You may qualify for the NOEC if, on December 31, 2018, you resided in Northern Ontario (see the definition in the "Information for
+residents of Ontario" section of your tax package), and any of the following applies:
+• rent or property tax for your principal residence in Northern Ontario was paid by or for you for 2018
+• you lived in a long-term care home in Northern Ontario and an amount for accommodation was paid by or for you in 2018
+• you lived on a reserve in Northern Ontario and home energy costs were paid by or for you for your principal residence on
+the reserve for 2018
+6119If you meet any of these conditions and are applying for the 2019 NOEC, tick this box.
+Complete Parts A and B on the back of this form.
+Choice for delayed single OTB payment
+6109
+By ticking box 6109, I am choosing to wait until June 2020 to get my 2019 OTB entitlement.
+This means I will get my OTB in one payment at the end of the benefit year (June 2020)
+instead of receiving it monthly from July 2019 to June 2020.
+Continue on the next page.
+5006-TG
+
+--- PDF page 2 of 2 ---
+
+Protected B when completed
+Application for the Ontario senior homeowners' property tax grant (OSHPTG)
+You may qualify for the OSHPTG if, on December 31, 2018, both of the following conditions apply:
+• you were 64 years of age or older
+• you owned and occupied a principal residence in Ontario for which you, or someone on your behalf, paid property tax for 2018
+6113If you meet these conditions and are applying for the 2019 OSHPTG, tick this box.
+Enter the total amount of property tax paid beside box 6112 in Part A and complete Part B below.
+Part A – Amount paid for a principal residence for 2018
+6108
+If, on December 31, 2018, you and your spouse or common-law partner occupied separate principal
+residences for medical reasons and you are choosing to apply individually for the OEPTC, the NOEC,
+or the OSHPTG, tick box 6108 and enter your spouse's or common-law partner's address in Part C below.
+6110
+Enter the total amount of rent paid for your principal residence (including a private long-term care home) in
+Ontario for 2018. (Do not enter rent paid for a principal residence that was not subject to property tax.
+If you lived in a subsidized housing unit, you should check with your landlord to find out if property tax was
+paid for the unit before entering an amount.)
+6112
+Enter the total amount of property tax paid for your principal residence in Ontario for 2018.
+(If your municipality let you defer all or some of your 2018 property tax, you should enter
+only the amount of property tax actually paid to the municipality for the year.)
+6114Did you reside in a designated student residence in Ontario in 2018? If yes, tick this box.
+6121Enter the total amount of home energy costs paid for your principal residence on a reserve in Ontario for 2018.
+6123
+Enter the total amount paid for your accommodation in a public long-term care home or non-profit
+long-term care home in Ontario for 2018.
+Complete Part B if you are applying for the OEPTC, the NOEC, or the OSHPTG.
+Part B – Declaration
+In the column "Amount paid for 2018", enter the amount(s) paid for rent, property tax, home energy costs on a reserve, and/or
+accommodation in a public long-term care home or a non-profit long-term care home.
+I declare the following information about my principal residence(s) in Ontario during 2018:
+(If you need more space, attach a separate sheet of paper.)
+Address Postal
+code Number of months
+resident in 2018 Amount
+paid for 2018
+Check this box
+if this is a
+"long-term care home"
+Name of landlord,
+municipality, or supplier
+to whom payment was
+made, as applicable
+Part C – Involuntary separation
+If, on December 31, 2018, you and your spouse or common-law partner occupied separate principal residences in Ontario for medical
+reasons and you are choosing to apply individually for the OEPTC, the NOEC, or the OSHPTG, enter your spouse's or common-law
+partner's address below.
+Address of your spouse or common-law partner:
+See the privacy notice on your return.
+5006-TG

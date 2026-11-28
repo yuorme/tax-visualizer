@@ -1,0 +1,490 @@
+Title: NL Guide to Programs and Services for Individuals and Families, 2024, financial and housing sections
+URL: https://www.gov.nl.ca/sswb/files/Guide-to-Programs-Services-2024.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 2b4353bc5f1169470438f81732bb6bb9ce12d6ce15f42e5bcec6d92f12d735db
+Publication date modified: 2024-02-23
+PDF pages: 1,3-6,12-25 of 78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 78 ---
+
+Guide to Programs and Services
+for Individuals and Families
+2024
+
+--- PDF page 3 of 78 ---
+
+i
+Foreword
+The Government of Newfoundland and Labrador is committed to enhancing well-
+being by preventing, reducing and alleviating poverty.
+This guide can help people find out what Provincial Government programs and
+services are available.
+Programs are listed within seven major groups:
+• Financial Help
+• Housing, Shelter and Home Supports
+• Education and Learning Help
+• Employment (Job) Supports
+• Medical, Health and Wellness
+• Justice and Legal Services
+• Other Services
+Where applicable, programs are also broken down by eligibility: General, Families,
+Persons with Disabilities, Youth, and Adults 65+. Some programs are designed for
+people with incomes below a certain level or for particular situations.
+
+--- PDF page 4 of 78 ---
+
+ii
+Important
+Filing an Income Tax Return
+Did you know that even if you have no income or do not earn enough to pay taxes,
+filing an income tax return can help you? You can receive some benefits simply by
+filing a return.
+Did you know filing your income tax every year gives you access to many provincial
+and federal benefits?
+Did you know that you have up to 10 years to file for past income tax and credits?
+If you need help filing, call the Canada Revenue Agency at 1.800.959.8281, TTY
+1.800.665.0354.
+www.canada.ca/en/services/taxes/income-tax/personal-income-tax/doing-your-
+taxes.html
+Notice of Assessment
+Some programs require a copy of your Notice of Assessment before you can receive
+benefits. A Notice of Assessment is the form from the Canada Revenue Agency
+stating how much tax is to be paid or refunded.
+Note: For some programs and services, you may have to give personal information
+and/or apply. For other programs, eligibility is based on information from filing
+yearly income tax returns.
+www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-
+tax-return/a-copy-your-notice-assessment-reassessment.html
+
+--- PDF page 5 of 78 ---
+
+iii
+Table of Contents
+Financial Help ����������������������������������������������������������������������� 1
+Income Support Benefits .................................................................................2
+Appealing an Income or Employment Support Decision ...........................2
+Collection Services Division .............................................................................3
+Newfoundland and Labrador Income Supplement ....................................3
+Prenatal Early Childhood Nutrition Supplement..........................................3
+Financial Help for Families............................................................................... 4
+Newfoundland and Labrador Child Benefit .................................................4
+Child Care Subsidy Program (EDU) .................................................................5
+Private Child Care ..............................................................................................5
+High School Incentive Allowance ...................................................................5
+Financial Help for Persons with Disabilities ................................................ 6
+Funding for Community Access ......................................................................6
+Personal Allowance ...........................................................................................6
+Registered Disabilities Savings Plans Exemption .........................................6
+Special Child Welfare Allowance Program ...................................................6
+Support Trusts .....................................................................................................6
+Financial Help for Seniors ................................................................................ 7
+Newfoundland and Labrador Seniors’ Benefit ............................................7
+Housing, Shelter and Home Supports ���������������������������� 8
+Housing Supports .............................................................................................. 9
+Board and Lodging, Rent or Mortgage Benefit ...........................................9
+Transition Houses ...............................................................................................9
+Home Energy Savings Program (HESP) .........................................................11
+Rental Housing Program...................................................................................11
+Provincial Home Repair Program....................................................................12
+Residential Tenancies Act .................................................................................12
+Emergency Supports for Victims of Violence ..............................................12
+Victims of Violence - Assistance Allowance ................................................12
+Victims of Violence - Housing .........................................................................12
+Home Modification Program ...........................................................................13
+
+--- PDF page 6 of 78 ---
+
+iv
+Home Heating Supplement Program.............................................................13
+Housing Supports for Persons with Disabilities ........................................13
+Board and Lodging, Rent or Mortgage Benefit............................................13
+Education and Learning Help������������������������������������������� 14
+Generation Education and Learning .............................................................15
+Support Services for Students .......................................................................15
+Education Incentive Program .........................................................................16
+Scholarship Program ........................................................................................16
+Adult Basic Education (ABE) ...........................................................................16
+One-to-One Literacy Tutoring ........................................................................17
+General Educational Development (GED) ...................................................17
+Newfoundland and Labrador Public Libraries ............................................17
+Early Childhood Education (ECE) Bursary Programs .................................18
+Apprenticeship Training Supports ..................................................................18
+Apprenticeship Completion Grant (ACG) .....................................................18
+Students Training for Careers in Health .......................................................19
+Student Financial Services ..............................................................................19
+Newfoundland and Labrador Grants ............................................................20
+Newfoundland and Labrador Full-time Grant ............................................20
+Newfoundland and Labrador Part-time Incentive Grant .........................20
+Newfoundland and Labrador Debt Reduction Grant ................................20
+Newfoundland and Labrador Early Childhood Education Grant ............20
+Newfoundland and Labrador Early Childhood
+Education Tuition Grant ....................................................................................20
+Memorial University Tuition Relief Grant (TRG)..........................................21
+Canada Student Grants ...................................................................................21
+Canada Student Grant for Full-time Students ............................................21
+Grant for Full/Part-time Students with Dependents ................................21
+Canada Student Grant for Part-time Students ...........................................21
+National Student Loan Service Centre .........................................................22
+Repayment Assistance Plan (RAP) ................................................................22
+Education and Learning Help for Persons with Permanent Disabilities ....22
+Grant for Students with Permanent Disabilities ........................................22
+Canada Student Grant for Services and Equipment for Students
+with Disabilities .................................................................................................23
+
+--- PDF page 12 of 78 ---
+
+
+
+--- PDF page 13 of 78 ---
+
+1
+Financial Help
+
+--- PDF page 14 of 78 ---
+
+2
+Income Support Benefits
+Income Support Benefits (also known as social assistance) help with basic needs
+such as food, clothing and shelter. Other benefits may also be available depending
+on the person’s needs. Eligibility is based on income and assets. Examples of
+these benefits include:
+• Supplement for individuals who are blind
+• Burials
+• Comforts Allowance (for people in hospitals and shelters)
+• Cost of Living Allowance for Coastal Labrador
+• Prescription Drug Coverage Foundation Plan delivered by HCS, see page 34
+• Fuel Supplement
+• High School Incentive Allowance
+• Housekeeper’s Allowance
+• Job Start Benefit
+• Medical Transportation delivered by Labrador Affairs, see page 39
+• Municipal Taxes Assistance
+• Private child care
+• Special Diet Allowance
+• Special Needs Assistance
+• Victims of Violence-Assistance
+• Vision Care
+• Referrals to other services, departments or agencies
+For more information, contact your regional CSSD Income Support office.
+Information listed on page 62.
+Appealing an Income or Employment Support Decision
+An appeal process is in place to ensure that anyone who receives or requests
+select benefits can have a decision reviewed. The benefits eligible for an appeal
+include:
+• Income Support
+• Employment and training supports that are not linked to Employment Insurance
+eligibility
+
+--- PDF page 15 of 78 ---
+
+3
+For more information:
+Tel: 709.729.2479
+Toll free: 1.877.729.7888
+Collections Services Division
+The Collections Services Division of Digital Government and Service NL is
+mandated to facilitate repayment of outstanding amounts owed to the province
+including provincially administered taxes payable, defaulted provincial student
+loans, income and employment support overpayments, and various fees and
+other receivables of government departments.
+For more information:
+Tel: 709.729.6465
+Toll-free: 877.520.8800
+Fax: 709.729.2091
+collections@gov.nl.ca
+Newfoundland and Labrador Income Supplement
+This provincial benefit will be paid quarterly with the federal GST/HST credit. The
+amount is based on the income from the year before. A person must file a yearly
+tax return to receive this credit.
+For more information, contact the Canada Revenue Agency
+Toll free: 1.800.387.1193
+www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-
+territorial-programs/province-newfoundland-labrador.html
+Prenatal Early Childhood Nutrition Supplement
+This is a monthly financial benefit for individuals and families with children
+four years old and under, and who are in low income. People eligible for the
+Newfoundland and Labrador Child Benefit (NLCB) are often eligible for the
+Prenatal Early Childhood Nutrition Supplement. The Supplement helps with
+the extra cost of healthy eating during pregnancy, and for children in their
+early years. The prenatal potion of the supplement is administered by Children,
+Seniors, and Social Development and is issued to the individual. The postnatal
+component is added to the child’s NLCB entitlement, until the child is five years
+old.
+Toll free: 1.800.508.4788
+www.gov.nl.ca/cssd/income-support/nutritionsupplement
+
+--- PDF page 16 of 78 ---
+
+4
+Financial Help for Families
+Newfoundland and Labrador Child Benefit
+This benefit is non-taxable and paid monthly to help low-income families with
+the cost of raising children under 18 years of age. To be eligible for this benefit,
+parents or guardians must file an income tax return every year and apply for the
+Canada Child Benefit.
+For more information, contact the Canada Revenue Agency (CRA) toll free:
+1.800.387.1193 (CRA Benefit Inquiries)
+www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-
+territorial-programs/province-newfoundland-labrador.html
+www.gov.nl.ca/cssd/income-support
+
+--- PDF page 17 of 78 ---
+
+5
+Child Care Subsidy Program (EDU)
+The Child Care Subsidy Program is an income tested program designed to help
+families with the cost of child care fees for regulated child care. The Child Care
+Subsidy Program enables eligible families to access regulated child care services
+by eliminating or minimizing cost within available resources.
+For help, contact the regional child care services office in your region using the
+information listed below and on page 62.
+Regional Child Care Service Offices
+Metro 709.729.4331
+Central East (West of Clarenville) 709.292.6283
+Central East (Clarenville and East) 709.945.6557
+Western 709.637.2763
+Labrador 709.896.3591
+www.childcare.gov.nl.ca/public/ccr/search
+The Early Learning and Child Care Directory is a searchable map and database
+of all licensed child care centres, regulated family child care homes, and Family
+Resource Centres in Newfoundland and Labrador.
+For more information visit: www.childcare.gov.nl.ca
+Private Child Care
+Parents or guardians receiving Income Support benefits while working or
+attending training, may receive help with the cost of child care in a regulated
+centre or program. Assistance with the cost of private or unregulated child care
+will only be considered when regulated child care is not available.
+High School Incentive Allowance
+This initiative encourages youth/children of families in receipt of Income Support
+to obtain a high school diploma by reducing the financial burden that may occur
+with loss of child benefits. Loss of the Canada Child Benefit and Newfoundland
+and Labrador Child Benefit when a child reaches age 18 results in a significant
+reduction in monthly income for families in receipt of Income Support. To
+encourage youth to remain at home to finish high school, Income Support can
+provide additional monthly amount when child benefits are discontinued, as long
+as the child remains in high school.
+
+--- PDF page 18 of 78 ---
+
+6
+Financial Help for Persons with Disabilities
+Full-time high school students aged 18-21 in a family receiving Income Support or
+receiving Income Support themselves may be able to receive this allowance.
+For more information on private child care or the high school incentive allowance,
+contact your regional CSSD Income Support office.
+Funding for Community Access
+Adults with disabilities may be funded to take part in community activities.
+Personal Allowance
+Adults with disabilities who qualify for the Provincial Home Support Program may
+also be eligible for a personal allowance, up to a monthly amount
+of $150.
+Registered Disabilities Savings Plans Exemption
+Funds in a Registered Disability Savings Plan (up to $200,000) are exempt from
+income and asset assessment for Income Support clients who require supportive
+services (i.e. living with a disability). These accumulated funds will not affect
+eligibility for Income Support benefits.
+Special Child Welfare Allowance Program
+This program provides financial help to families with a child under 18 years of age
+with a disability. It helps cover the costs of disability-related items and services.
+Needs are determined through a clinical and financial assessment.
+Support Trusts
+A Support Trust is a trust fund where the full amount and interest, regardless of
+the amount, is exempt when determining eligibility for Income Support provided
+by Children, Seniors, and Social Development and disability supports provided
+by Health and Community Services. A Support Trust may be set up on behalf of a
+person with a disability over the age of 18 years who requires supportive services.
+To support residents of the province to set up a Registered Disability Savings
+Plan (RDSP), the province provides funding to Newfoundland and Labrador
+Association of Community Living (NLACL) for an incentive program to increase
+the value of the RDSP for all those who apply.
+
+--- PDF page 19 of 78 ---
+
+7
+Financial Help for Seniors
+For information, contact NLACL at 709.722.0790 or www.nlacl.ca
+For more information on these programs designed for Persons with Disabilities,
+contact NL Health Services listed on pages 62 and 63.
+Newfoundland and Labrador Seniors’ Benefit
+This is a provincial benefit for seniors who have a low income paid along with
+quarterly federal GST/HST credit. The benefit is based on family net income
+from the previous year. To qualify, a person must be 64 years of age or older by
+December 31 of the taxation year. No application is required, but seniors must
+file an income tax return.
+For more information, contact the Canada Revenue Agency toll free:
+1.800.387.1193
+www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-
+territorial-programs/province-newfoundland-labrador.html
+www.gov.nl.ca/fin/tax-programs-incentives/personal/income-supplement
+
+--- PDF page 20 of 78 ---
+
+8
+Housing, Shelter and Supports
+
+--- PDF page 21 of 78 ---
+
+9
+Housing Supports
+Board and Lodging, Rent or Mortgage Benefit
+Income Support clients receive an amount for board and lodging, rent, or
+mortgage based on an eligibility assessment.
+Income Support Services contact information on page 63.
+Transition Houses
+Transition houses provide accommodation and assistance to women and children
+who are experiencing, or are at risk of, violence. They provide protection and
+services to help women and children recover from violence and take steps to
+rebuild self-esteem and regain an independent life. Services include:
+• Help navigating the legal system and working with police
+• Help accessing health, social, financial and other services
+• Counselling
+• Education and job readiness
+• Children’s programming
+• Advocacy and community education
+There are currently 12 transition houses in the province.
+For more information about transition houses visit www.thanl.org
+The provincial Domestic Violence Help Line is available 24/7 and is text enabled
+1.888.709.7090
+Gander and area
+Cara Transition House
+Crisis Line: 709.256.7707
+Toll Free Crisis Line: 1.877.800.2272
+http://carahouse.com
+
+--- PDF page 22 of 78 ---
+
+10
+Corner Brook and area
+Willow House
+Crisis Line: 709.634.4198
+Toll Free Crisis Line: 1.866.634.4198
+www.transitionhouse.ca
+Marystown and area
+Grace Sparkes House
+Crisis Line: 709.279.3562
+Toll Free Crisis Line: 1.877.774.4957
+www.gracesparkeshouse.com
+St. John’s and area
+Iris Kirby House
+Crisis Line: 709.753.1492
+Toll Free Crisis Line: 1.877.753.1492
+www.iriskirbyhouse.ca
+Carbonear and CBN area
+O’Shaughnessy House
+Crisis Line: 709.596.8709
+Toll Free Crisis Line: 1.888.596.8709
+Labrador City-Wabush
+Hope Haven
+Crisis Line: 709.944.2200
+Toll Free Crisis Line: 1.888.332.0000
+www.hopehaven.ca
+Happy Valley-Goose Bay
+Libra House
+Crisis Line: 709.896.3014
+(voice/tdd)
+Toll Free Crisis Line: 1.877.896.3014
+www.librahouse.ca
+Nain
+Nain Transition House
+Crisis Line: 709.922.1229
+Toll Free Crisis Line: 1.866.922.1230
+
+--- PDF page 23 of 78 ---
+
+11
+Rigolet
+Kirkina House
+Crisis line: 709.947.3333
+Business line: 709.947.3334
+Hopedale
+Selma Onalik Safe House
+Crisis Line: 709.933.3420
+Sheshatshiu
+Nukum Munik Shelter
+Crisis Line: 709.497.8869
+Natuashish
+Natuashish Safe House
+Crisis Line: 709.478.2390
+Home Energy Savings Program (HESP)
+HESP is designed to help homeowners with income of $52,500 or less in making
+energy efficient retrofits to their homes. The program provides a non-repayable
+grant. The program helps clients with retrofits that will make their homes more
+affordable and reduce greenhouse gas emissions that contribute to climate
+change.
+www.nlhc.nl.ca/housing-programs/home-energy-savings-program-hesp
+Rental Housing Program
+The Rental Housing Program helps people with low income who cannot obtain
+suitable and affordable rental housing on the private market. You may be able to
+access low-income rental housing if:
+• Your total household income falls within certain income levels
+• Your present housing is adequate but, you pay more than 30 per cent of your
+total household income towards rent and heat
+• Your present housing is unsuitable, you pay less than 30 per cent of your total
+household income for rent; however, suitable housing in your area would cost
+30 per cent or more of your total household income
+www.nlhc.nl.ca/housing-programs/rental-housing-program
+
+--- PDF page 24 of 78 ---
+
+12
+Provincial Home Repair Program
+This program provides money to help homeowners with low income who require
+repairs to their homes. The repairs bring houses up to minimum fire and life safety
+standards, with improvements in basic heating, electrical and plumbing services.
+For more information, contact your regional NLHC office. Information listed on
+page 64.
+www.nlhc.nl.ca/housing-programs/provincial-home-repair-program-phrp
+Residential Tenancies Act
+Digital Government and Service NL mediates and adjudicates disputes between
+residential landlords and tenants. The Act allows for the delivery of consumer
+protection to tenants, while also ensuring the needs of landlords are taken into
+account.
+Tel: 709.729.2608
+Toll free: 1.877.829.2608
+landlordtenant@gov.nl.ca
+www.gov.nl.ca/dgsnl/landlord
+Emergency Supports for Victims of Violence
+Emergency supports are available for any victim of violence and include
+transportation to a safe location and accommodations. This support is not limited
+to people receiving Income Support. A person or family in need of these services
+should contact the nearest shelter. For emergencies, please contact 911. For more
+information, contact your regional CSSD Income Support office. Information listed
+on page 63.
+Victims of Violence - Assistance Allowance
+This allowance is available to individuals leaving a violent relationship who are eligible
+for Income Support. The allowance helps with the costs of setting up a new home
+where the person is unable to get the necessary items from their own home. For more
+information, contact your regional CSSD Income Support office. Information listed on
+page 63.
+Victims of Violence - Housing
+Priority is given to people living in abusive situations who are seeking safe and
+affordable housing.
+For more information, contact your regional NLHC during regular business hours.
+Information listed on page 64.
+
+--- PDF page 25 of 78 ---
+
+13
+Housing Supports for Persons with Disabilities
+More information for victims of violence seeking justice and legal help can be
+found under Victims Services on page 50.
+Home Modification Program
+The Home Modification Program (HMP) is designed to provide funding to low-
+to-moderate income homeowners who require accessibility changes to their
+residences, to enable them to remain in their own homes.
+www.nlhc.nl.ca/housing-programs/home-modification-program-hmp
+Home Heating Supplement Program (extended to March 31, 2024)
+The Home Heating Supplement is available to residents of the province whose
+adjusted family income for 2022 was $150,000 or less and have directly incurred
+costs for the purchase of furnace or stove oil to heat their principal residence in
+Newfoundland and Labrador.
+Board and Lodging, Rent or Mortgage Benefit
+This supplement provides financial help to adults with disabilities who need more
+than basic Income Support benefits to live in rental accommodations, in their
+own home or with relatives or non-relatives. It is available to adults with eligible
+psychiatric, physical and/or intellectual disabilities (aged 18-64) who are eligible
+for, or in receipt of, Income Support benefits from CSSD. For more information
+on the Basic Board and Lodging Supplement, contact NL Health Services listed
+on pages 62 and 63.

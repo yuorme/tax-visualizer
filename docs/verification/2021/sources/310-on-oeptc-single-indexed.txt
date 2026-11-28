@@ -1,0 +1,17 @@
+Title: 2021 OEPTC calculation sheet for single seniors with no children, indexed official evidence
+URL: https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc21_clc_ss-eng.pdf
+Fetched: 2026-11-28
+Evidence: Official CRA PDF text returned by web search; the PDF URL and historical HTML path returned HTTP 404 to raw download.
+SHA-256 of the original: unavailable; no original PDF obtained. This is a bounded indexed-text record, not a full publication extract.
+================================================================================
+
+The indexed official CRA document identifies itself as the 2021 Ontario energy and property tax credit calculation sheet for single seniors who have no children.
+Its opening eligibility paragraph uses age 64 or older and single on December 31, 2020.
+The occupancy-cost row uses 20% of 2020 rent and adds 2020 property tax.
+The energy-component row, line 11, limits the amount to $243.00.
+The property-component row, line 12, applies 10% of occupancy cost.
+Line 13 explicitly limits that increment to $487.00. Indexed excerpt: "Enter the amount from line 12 or $487.00".
+Line 14 adds $517.00, and line 16 limits the resulting property component to occupancy cost.
+
+Only these indexed locations were verified here. No original page count, original-file hash, unseen income-threshold row or complete overlap calculation is asserted from this download failure.
+The annual Ontario Finance publication cached as provincial-ontario-benefits.txt independently supplies the income thresholds, total property maximum and reduction rate.

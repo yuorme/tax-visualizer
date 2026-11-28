@@ -1,0 +1,82 @@
+Title: 2023 Ontario energy and property tax credit (OEPTC) -
+URL: https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc23_clc_ss-eng.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 4edef8c19322193b36f5a831ccf3dfecc393c64334f5724c29ca7e0d478cb5ef
+Publication date modified: 2023-01-06
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+2023 Ontario energy and property tax credit (OEPTC) -
+Calculation sheet for single seniors who have no children
+Use this calculation if you were 64 years of age or older and single on December 31, 2022, and you do not
+have the care of a child under the age of 18 on the first day of the payment month.
+You may have to use a different calculation sheet for a particular month if you become a parent of a child under
+the age of 18.
+Occupancy cost
+Rent paid in Ontario for 2022 × 20% = 1 $
+Property tax paid in Ontario for 2022 2 $
+If you lived in a student residence, enter $25.00 3 $
+Add lines 1, 2 and 3 4 $
+Energy component
+Amount paid for a public or non-profit
+long-term care home in Ontario for 2022 × 20% = 5 $
+Amount paid for home energy costs on a
+reserve in Ontario for 2022 6 $
+Amount from line 4 above 7 $
+Add lines 5, 6 and 7 8 $
+Enter amount from line 3 above 9 $
+Line 8 minus line 9 10 $
+Enter the amount from line 10 or $265.00, whichever is less 11 $
+Property tax component
+Enter amount from line 4 above × 10% = 12 $
+Enter the amount from line 12 or $531.00,
+whichever is less 13 $
+Add amount 14 $ + 564.00
+Add lines 13 and 14 15 $
+Enter amount from line 4 above or line 15, whichever is less 16 $
+
+--- PDF page 2 of 3 ---
+
+Energy and property tax credit
+Add lines 11 and 16 17 $
+Enter your adjusted family net income
+for 2022 18 $
+Subtract amount 19 $ − 33,169.00
+Line 18 minus line 19 (if negative,
+enter "0") 20 $
+Multiply line 20 by 2% 21 $
+Line 17 minus line 21 (if negative, enter "0") 22 $
+Annual Ontario energy and property tax credit
+If you will receive or have received a 2023 Ontario senior homeowners' property tax
+grant (OSHPTG), complete lines 23 to 29. Otherwise enter "0" at line 29 and continue on line 30
+below.
+Enter the amount from line 22 above 23 $
+Enter the amount of your 2023
+OSHPTG 24 $
+Add lines 23 and 24 25 $
+Enter your energy component
+from line 11 above 26 $
+Line 25 minus line 26 (if negative,
+enter "0") 27 $
+Enter your occupancy cost from line 4
+above 28 $
+Line 27 minus line 28 (if negative,
+enter "0") 29 $
+Annual Ontario energy and property tax credit
+Line 22 minus line 29 (if negative, enter "0") 30 $
+Monthly OEPTC (line 30 divided by 12) 31 $
+If your annual OEPTC amount plus, if applicable, your annual Ontario sales tax credit and Northern Ontario
+energy credit is:
+• $2.00 or less, no payment will be issued.
+• from $2.01 to $10.00, you will receive one payment of $10.00.
+• $360.00 or less, you will receive it in one payment instead of monthly.
+
+--- PDF page 3 of 3 ---
+
+The first monthly 2023 Ontario trillium benefit payment, which includes any OEPTC entitlement, will be issued
+on July 10, 2023.
+However, if you made a choice on your 2022 return to wait to receive your 2023 OTB entitlement, it will be
+issued on June 10, 2024.

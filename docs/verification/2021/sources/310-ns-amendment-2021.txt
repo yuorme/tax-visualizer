@@ -1,0 +1,128 @@
+Title: NS Royal Gazette Part II - Volume 45, No. 14, July 2, 2021
+URL: https://novascotia.ca/just/Regulations/rg2/2021/RG2-2021-07-02.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0b8e50f87f7aecbc392688a0441eff60131c17ea2e59fa419e6afe6929850afd
+Publication date modified: 2021-06-29
+PDF pages: 12-14 of 23
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 23 ---
+
+N.S. Reg. 97/2021 - 98/2021 Royal Gazette Part II - Regulations Vol. 45, No. 14
+forth in the attached Schedule “A”, is the out-of-court settlement amount listed in the out-of-court
+settlement column set out opposite the description for the offence, and includes the charge provided for in,
+and in accordance with, Sections 8 and 9 of the Act.
+Dated and made June 8, 2021, at Antigonish, Province of Nova Scotia.
+sgd. Randy Delorey
+Honourable Randy Delorey
+Attorney General and Minister of Justice
+Schedule “A”
+Amendment to the Summary Offence Tickets Regulations
+made by the Attorney General and Minister of Justice pursuant to Sections 8 and 8A
+of Chapter 450 of the Revised Statutes of Nova Scotia, 1989,
+the Summary Proceedings Act
+1 Schedule PT to the Summary Offence Tickets Regulations, N.S. Reg. 281/2011, made by order of the
+Attorney General and Minister of Justice dated October 4, 2011, is amended under the heading “Halifax
+Regional Municipality By-law P-500 - Parking Meters” by striking out “$61.60” in the out-of-court
+settlement column in items 1 to 8 and substituting “$71.60”.
+2 Schedule M-2 to the regulations is amended under the heading “C&D Materials Recycling and Disposal
+License By-law - L-200” by striking out “$679.50” in the out-of-court settlement column in item 2 and
+substituting “$697.50”.
+N.S. Reg. 98/2021
+Made: June 10, 2021
+Filed: June 10, 2021
+Senior Citizens’ Property Tax Rebate Regulations–amendment
+Order in Council 2021-167 dated June 10, 2021
+Amendment to regulations made by the Governor in Council
+pursuant to Section 16 of the Senior Citizens’ Property Tax Rebate Act
+The Governor in Council on the report and recommendation of the Minister of Service Nova Scotia and Internal
+Services dated April 7, 2021, and pursuant to Section 16 of Chapter 27 of the Acts of 2018, the Senior Citizens’
+Property Tax Rebate Act, is pleased to amend the Senior Citizens’ Property Tax Rebate Regulations, N.S. Reg.
+34/2019, made by the Governor in Council by Order in Council 2019-39 dated February 20, 2019, to change the
+eligibility and application requirements for the property tax rebate, in the manner set forth in Schedule “A”
+attached to and forming part of the report and recommendation, effective on and after June 10, 2021.© NS Office of the Registrar of Regulations. Web version.
+250
+
+--- PDF page 13 of 23 ---
+
+N.S. Reg. 98/2021 Royal Gazette Part II - Regulations Vol. 45, No. 14
+Schedule “A”
+Amendment to the Senior Citizens’ Property Tax Rebate Regulations
+made by the Governor in Council under Section 16
+of Chapter 27 of the Acts of 2018,
+the Senior Citizens’ Property Tax Rebate Act
+1 (1) Section 3 of the Senior Citizens’ Property Tax Rebate Regulations, N.S. Reg. 34/2019, made by the
+Governor in Council by Order in Council 2019-39 dated February 20, 2019, is amended by repealing
+clause (a).
+(2) Clause 3(b) of the regulations is amended by
+(a) striking out “in January of” and substituting “at any point during”; [and]
+(b) striking out “allowance” in subclause (ii) and substituting “spouse’s allowance or survivor’s
+allowance”.
+(3) Section 3 of the regulations is further amended by adding the following clause immediately after
+clause (b):
+(ba) in the case of an applicant who received or was eligible to receive the Guaranteed Income
+Supplement, they were 65 years of age or older during the rebate year.
+2 (1) Subsection 4(1) of the regulations is amended by adding “who has not received the maximum
+property tax rebate in each of the 2 immediately preceding program years” immediately after “An
+applicant”.
+(2) Section 4 of the regulations is further amended by adding the following subsection immediately after
+subsection (1):
+(1A) An applicant who received the maximum property tax rebate in each of the 2 immediately
+preceding program years may apply for a property tax rebate by submitting to the
+Administrator from July 1 to December 31 of the program year a declaration, in the form
+prescribed by the Administrator, declaring all of the following:
+(a) that during at least part of the rebate year,
+(i) the applicant continued to own and reside at the property for which the property
+tax rebate was received in each of the 2 immediately preceding program years, and
+(ii) the property referred to in subclause (i) was the applicant’s principal residence;
+(b) that the applicant paid the property tax owed on the property in full for the rebate year.
+3 (1) Clause 5(1)(b) of the regulations is repealed.
+(2) Clause 5(1)(c) of the regulations is amended by
+(a) striking out “in January of” and substituting “at any point during”; [and]© NS Office of the Registrar of Regulations. Web version.
+251
+
+--- PDF page 14 of 23 ---
+
+N.S. Reg. 98/2021 - 99/2021 Royal Gazette Part II - Regulations Vol. 45, No. 14
+(b) striking out “allowance” in subclause (ii) and substituting “spouse’s allowance or survivor’s
+allowance”.
+(3) Subsection 5(1) of the regulations is further amended by adding the following clause immediately
+after clause (c):
+(ca) in the case of a deceased person who received or was eligible to receive the Guaranteed
+Income Supplement, they were 65 years of age or older during the rebate year.
+N.S. Reg. 99/2021
+Made: June 10, 2021
+Filed: June 15, 2021
+Prescribed Petroleum Products Prices
+Order dated June 10, 2021
+made by the Nova Scotia Utility and Review Board
+pursuant to Section 14 of the Petroleum Products Pricing Act
+and Sections 16 to 19 of the Petroleum Products Pricing Regulations
+Order
+In the matter of the Petroleum Products Pricing Act
+M10142
+- and -
+In the matter of prescribing prices for petroleum products
+pursuant to Section 14 of the Petroleum Products Pricing Act and
+Sections 16 to 19 of the Petroleum Products Pricing Regulations
+Before: Richard J. Melanson, LL.B., Member
+Whereas the purpose of the Petroleum Products Pricing Regulations is to ensure just and reasonable prices for
+specified petroleum products taking into consideration the objectives of preserving the availability of such
+products in rural areas, stabilizing prices of such products and minimizing the variances in prices of such
+products across the Province;
+And whereas the Nova Scotia Utility and Review Board (“Board”) considered the manner in which it would
+proceed to set petroleum product prices in its decision, 2006 NSUARB 108, issued on October 16, 2006;
+And whereas the Board revised the wholesale margin effective January 4, 2013, in its decision, 2012 NSUARB
+213, issued on December 12, 2012;
+And whereas on December 30, 2020, the Board issued an interim order in Matter M09952 increasing the
+wholesale margin for self-service and full-service gasoline and diesel, on an interim basis, by 2.50 cents per litre
+(cpl) to a total of 9.15 cpl;
+And whereas the Board revised the retail markup and the transportation allowance effective October 28, 2016,
+in its decision, 2016 NSUARB 168, issued on September 26, 2016, and on February 1, 2021, the Board issued
+an order in Matter M09727 approving an increase to the minimum self-service and full-service retail markup by
+0.3 cpl and to the maximum self-service retail markup by 0.4 cpl, to a total for the minimum of 5.4 cpl, and for
+the maximum of 7.4 cpl;
+And whereas in a decision dated April 15, 2021, in Matter 09727 (2021 NSUARB 50), the Board directed a
+process to consider a retail markup adjustment mechanism, applied monthly, to address ongoing Covid-19-© NS Office of the Registrar of Regulations. Web version.
+252

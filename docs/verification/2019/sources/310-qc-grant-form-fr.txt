@@ -1,0 +1,188 @@
+Title: TP-1029.TM (2018-10): French 2019 grant form and carryover maximum
+URL: https://www.revenuquebec.ca/documents/fr/formulaires/tp/TP-1029.TM(2018-10).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: e1ff7d1b202374b915171618d82025146896331282ba6878dc53f20cfb736dc3
+Publication date modified: 2018-12-07
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+TP-1029.TM (2018-10)
+1 de 3
+Subvention pour aînés relative
+à une hausse de taxes municipales
+Ce formulaire s’adresse à vous si vous voulez demander, pour l’année 2019,
+la subvention pour aînés relative à une hausse de taxes municipales à la
+ligne 462 de votre déclaration de revenus de 2018.
+Cette subvention vise à compenser en partie l’augmentation des taxes
+municipales payables à l’égard de votre résidence à la suite d’une hausse
+significative de la valeur de celle-ci.
+Vous pouvez demander cette subvention si toutes les conditions suivantes
+sont remplies :
+• au 31 décembre 2018,
+− vous résidiez au Québec,
+− vous aviez 65 ans ou plus,
+− vous étiez propriétaire de votre résidence depuis au moins 15 années
+consécutives (notez que cette période de 15 ans pourrait inclure
+une période pendant laquelle votre conjoint a été propriétaire de
+la résidence avant que vous en soyez devenu propriétaire);
+• votre résidence est une unité d’évaluation entièrement résidentielle
+comportant un seul logement et elle constitue votre lieu principal
+de résidence (notez que vous ne pouvez pas demander la subvention si
+votre résidence constitue un presbytère exempt, en partie ou en totalité,
+de taxe foncière en vertu de la Loi sur la fiscalité municipale);
+• vous avez reçu, ou vous étiez en droit de recevoir, un compte de taxes
+municipales à votre nom, pour l’année 2019, relativement à cette
+résidence (notez que, si vous êtes copropriétaire de votre résidence,
+le compte de taxes municipales peut avoir été délivré au nom d’un autre
+copropriétaire de la résidence);
+• votre revenu familial pour l’année 2018 ne dépasse pas 51 700 $
+(votre revenu familial correspond au montant de la ligne 275 de votre
+déclaration plus, si vous aviez un conjoint au 31 décembre 2018,
+le montant de la ligne 275 de sa déclaration)1.
+De plus, pour avoir droit à la subvention, vous devez remplir au moins l’une
+des deux conditions suivantes :
+• un montant correspondant à la subvention potentielle établie à la suite
+du rôle d’évaluation en vigueur est inscrit sur le compte de taxes
+municipales de 2019 ou sur le formulaire
+Subvention potentielle relative
+à une hausse de taxes municipales transmis par votre municipalité;
+• une subvention vous a été accordée ou a été accordée à l’un des
+copropriétaires de la résidence, pour la dernière année visée par le
+rôle d’évaluation précédent.
+Si, au 31 décembre 2018, vous étiez copropriétaire de votre résidence,
+vous pourriez partager le montant de la subvention entre vous et les
+autres copropriétaires, y compris votre conjoint. Dans ce cas, chacun des
+copropriétaires doit remplir un formulaire TP-1029.TM distinct.
+Si, à la date de facturation qui figure sur le compte de taxes municipales
+de 2019, vous n’êtes plus propriétaire de votre résidence ou qu’elle ne
+constitue plus votre lieu principal de résidence, vous n’êtes plus admissible à
+la subvention, même si un compte de taxes municipales a été délivré à votre
+nom par la municipalité pour l’année 2019.
+Joignez ce formulaire dûment rempli à votre déclaration de revenus de 2018.
+Ne joignez pas à votre déclaration votre compte de taxes municipales ni de
+copie de celui-ci, mais conservez-le pendant au moins six ans pour pouvoir
+nous le fournir sur demande.
+Avant de remplir ce formulaire, lisez les renseignements généraux
+à la page 3.
+14DR ZZ 49526882
+Année
+d’imposition 2018
+Formulaire prescrit – Président-directeur général
+1 Renseignements sur vous
+Nom de famille Prénom
+1 2
+Date de naissance Numéro d’assurance sociale (NAS)
+3 4
+A A A A M M J J
+2 Renseignements sur votre résidence
+Appartement Numéro Rue
+20
+Ville, village ou municipalité Province Code postal
+21 Q C 22
+Numéro matricule du compte de taxes municipales
+23
+1. Si vous ou votre conjoint au 31 décembre 2018 n’avez pas résidé au Canada toute l’année, vous devez tenir compte de tous les revenus que vous et votre conjoint avez
+gagnés pour établir votre revenu familial, y compris ceux gagnés pendant que vous ne résidiez pas au Canada.
+
+--- PDF page 2 of 3 ---
+
+14DS ZZ 49526883
+2. Si le rôle d’évaluation en vigueur est le rôle 2019-2020-2021, la dernière année visée par le rôle d’évaluation précédent est l’année 2018. Inscrivez à la ligne 43
+le montant de la subvention, demandé dans la déclaration de revenus de 2017, qui vous a été accordé ainsi qu’aux autres copropriétaires, s’il y a lieu, à l’égard de
+la résidence pour l’année 2018.
+Si le rôle d’évaluation en vigueur est le rôle 2018-2019-2020, la dernière année visée par le rôle d’évaluation précédent est l’année 2017. Inscrivez à la ligne 43
+le montant de la subvention, demandé dans la déclaration de revenus de 2016, qui vous a été accordé ainsi qu’aux autres copropriétaires, s’il y a lieu, à l’égard de
+la résidence pour l’année 2017.
+Si le rôle d’évaluation en vigueur est le rôle 2017-2018-2019, la dernière année visée par le rôle d’évaluation précédent est l’année 2016. Inscrivez à la ligne 43
+le montant de la subvention, demandé dans la déclaration de revenus de 2015, qui vous a été accordé ainsi qu’aux autres copropriétaires, s’il y a lieu, à l’égard de
+la résidence pour l’année 2016.
+Au 31 décembre 2018, depuis combien d’années consécutives étiez-vous propriétaire de votre résidence? ...................... 24
+Votre conjoint, s’il y a lieu, vous a-t-il transféré son droit de propriété? ..................................................................................... 25 Oui Non
+Si vous avez répondu oui, inscrivez la période pendant laquelle
+votre conjoint a été le propriétaire de votre résidence. ...................................................... 26 Du A A A A M M J J
+au A A A A M M J J
+Cette résidence est-elle votre lieu principal de résidence?......................................................................................................... 27 Oui Non
+Inscrivez la valeur totale de l’immeuble inscrite au rôle d’évaluation en vigueur. .................................................................... 28
+Inscrivez la valeur totale de l’immeuble inscrite au rôle d’évaluation précédent. ..................................................................... 29
+3 Renseignements sur le ou les copropriétaires au 31 décembre 2018
+S’il y a plus de deux copropriétaires, joignez une feuille contenant les renseignements demandés sur chacun d’eux.
+1
+Nom de famille Prénom
+30 31
+Numéro d’assurance sociale (NAS)
+32
+2
+Nom de famille Prénom
+33 34
+Numéro d’assurance sociale (NAS)
+35
+4 Subvention pour aînés relative à une hausse de taxes municipales
+Années visées par le rôle d’évaluation en vigueur :
+40 – –
+A A A A A A A A A A A A
+Montant de la subvention potentielle inscrit sur le compte de taxes municipales de 2019 ou sur le formulaire transmis par
+la municipalité relativement à la période visée par la subvention, soit du 1er janvier au 31 décembre 2019 (maximum : 500 $)
+Subvention relative au rôle d’évaluation en vigueur 41
+Années visées par le rôle d’évaluation précédent :
+42 – –
+A A A A A A A A A A A A
+Montant de la subvention qui vous a été accordé ainsi qu’aux autres copropriétaires de la résidence,
+s’il y a lieu, pour la dernière année visée par le rôle d’évaluation précédent (maximum : 500 $)2
+Subvention relative au rôle d’évaluation précédent + 43
+Additionnez les montants des lignes 41 et 43. = 44
+Montant total de la subvention demandé à la ligne 462 de la déclaration de revenus de 2018 des autres copropriétaires mentionnés
+à la partie 3 – 45
+Montant de la ligne 44 moins celui de la ligne 45. Reportez le résultat à la ligne 462 de votre déclaration de revenus de 2018.
+Subvention pour aînés relative à une hausse de taxes municipales = 46
+TP-1029.TM (2018-10)
+2 de 3
+
+--- PDF page 3 of 3 ---
+
+TP-1029.TM (2018-10)
+3 de 3
+Renseignements généraux
+143P ZZ 49525180
+Conjoint au 31 décembre 2018
+Personne qui, selon le cas,
+• était votre conjoint à la fin de cette journée et dont vous ne viviez pas
+séparé, à ce moment, en raison de la rupture de votre union. Notez que
+vous êtes considéré comme ayant eu un conjoint au 31 décembre 2018
+si vous étiez séparé le 31 décembre en raison de la rupture de votre
+union, mais que la rupture a duré moins de 90 jours;
+• était votre conjoint au moment de son décès en 2018 si vous ne vi-
+viez pas séparé à ce moment depuis au moins 90 jours en raison de
+la rupture de votre union et si vous n’aviez pas de nouveau conjoint au
+31 décembre 2018.
+Transfert d’une propriété en faveur du conjoint
+Si votre résidence appartenait à votre conjoint et que vous êtes devenu
+propriétaire de cette résidence après que votre conjoint vous a transféré son
+droit de propriété, vous êtes réputé avoir été propriétaire de cette résidence
+pendant chacune des années où votre conjoint en était propriétaire (ou
+réputé propriétaire en raison du droit de propriété de son conjoint précédent).
+Révision de la valeur de la résidence
+Si, après que vous avez fait une demande pour obtenir la subvention
+pour aînés relative à une hausse de taxes municipales, le montant de la
+subvention potentielle communiqué par la municipalité pour 2019 est
+modifié en raison de la révision de la valeur de votre résidence, vous
+recevrez un nouveau compte de taxes municipales pour 2019 ou un nouvel
+exemplaire du formulaire
+Subvention potentielle relative à une hausse de
+taxes municipales indiquant le montant de la subvention potentielle modifié.
+Dans ce cas, vous devez, dans les 60 jours suivant la réception de l’un de
+ces documents, nous transmettre une demande de modification de votre
+déclaration de revenus de 2018. Pour ce faire, remplissez le formulaire
+Demande de redressement d’une déclaration de revenus (TP-1.R) ou
+utilisez le service en ligne vous permettant de demander la modification de
+renseignements relatifs à une déclaration de revenus. Vous devez également
+remplir un nouvel exemplaire du présent formulaire et inscrire à la ligne 41
+le nouveau montant de la subvention potentielle pour 2019.
+Délai pour demander la subvention
+Pour obtenir la subvention pour aînés relative à une hausse de taxes
+municipales pour une année donnée, vous devez en faire la demande au
+plus tard le 31 décembre de la quatrième année qui suit l’année donnée.
+Par exemple, pour obtenir la subvention pour l’année 2019, vous devez faire
+votre demande au plus tard le 31 décembre 2023.

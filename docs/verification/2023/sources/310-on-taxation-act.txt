@@ -1,0 +1,1021 @@
+Title: Taxation Act, 2007: Ontario property relief excerpts, v58
+URL: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/07t11/v58
+Fetched: 2026-11-28
+SHA-256 of the original: 115092ec2bf1d09593778b05614a08b4e7eba555797759492972a5da1f0e0320
+Text extracted from official e-Laws API JSON with fetch-source htmlToText/formatExtract helpers.
+The public application shell yielded no text to npm run fetch-source; SHA-256 covers the full original JSON.
+================================================================================
+
+Official public page: https://www.ontario.ca/laws/statute/07t11/v58
+
+Historical version begins: 2022-12-08T05:00:00.000Z
+
+Consolidation notice: Disclaimer: This consolidation is not an official
+copy of the law because it is affected by one or more retroactive provisions
+which have not been incorporated into it. For information about the retroactive
+provisions, see S.O. 2023, chapter 8, Schedule 9, subsections 10 (2-5); S.O.
+2023, chapter 21, Schedule 13, subsection 6 (2, 3);
+S.O. 2024, chapter 20, Schedule 16, subsection 9 (2); S.O. 2025, chapter 15,
+Schedule 17, subsections 18 (2-6) and S.O. 2026, chapter 2, Schedule 15,
+subsection 9 (2).
+
+Kept: ss.23, 98, 103.2-103.11, 103.13, 104.1. Omitted sections are not reproduced.
+
+23 (1) Subject to the regulations, each amount expressed in dollars in the following provisions shall be adjusted in accordance with this section for every taxation year ending after December 31, 2009 or for every taxation year otherwise indicated:
+
+1. Paragraphs 1 and 2 of subsection 6 (1) with respect to taxation years ending after December 31, 2014.
+
+1.1 Paragraph 3 of subsection 6 (1), except for the amount of $150,000, with respect to taxation years ending after December 31, 2014.
+
+2. Subsections 9 (2) to (6), (8), (10), (11), (12) and (20).
+
+2.1 Subsection 9 (6.1) with respect to taxation years ending after December 31, 2017.
+
+3. Paragraphs 118.2 (2) (b.1), (l.5) and (l.7) of the Federal Act, as they apply in determining the amount of an individual’s medical expense tax credit deductible under subsection 9 (20).
+
+4. Subclauses 16 (1) (a) (ii) and (b) (ii) with respect to taxation years ending after December 31, 2010.
+
+4.1 Subsection 19.2 (4) with respect to taxation years ending after December 31, 2010.
+
+5. Subsections 20 (4) and (5).
+
+6., 7. Repealed: 2010, c. 26, Sched. 20, s. 1 (3).
+
+7.1 Repealed: 2016, c. 5, Sched. 28, s. 13 (3).
+
+7.2 Subsections 103.8 (3), 103.9 (3) and (4), 103.10 (3) and (4) and 103.12 (3) with respect to taxation years ending on or after December 31, 2010 that would be base taxation years under Part IV.1 if that Part came into effect at the beginning of 2011.
+
+7.3 Subsection 104 (5) with respect to taxation years ending on or after December 31, 2014 that are base taxation years under Part V.
+
+8. Subsection 104.11 (5) with respect to taxation years ending on or after December 31, 2010 that are base taxation years under Part V.3.
+
+8.1 Subsection 104.22 (2) with respect to taxation years ending on or after December 31, 2010 that are base taxation years under Part V.6.
+
+9. Subsections 104.37 (1) and (4) with respect to taxation years ending on or after December 31, 2010 that are base taxation years under Part V.8.
+
+10. Subsections 104.38 (1) and (2.1) with respect to taxation years ending on or after December 31, 2010 that are base taxation years under Part V.8. 2007, c. 11, Sched. A, s. 23 (1); 2009, c. 18, Sched. 28, s. 7; 2009, c. 34, Sched. U, s. 5 (1, 2); 2010, c. 1, Sched. 29, s. 2; 2010, c. 21, s. 1 (1); 2010, c. 23, s. 1; 2010, c. 26, Sched. 20, s. 1 (1-5); 2011, c. 9, Sched. 40, s. 3 (1-3); 2012, c. 9, s. 5; 2014, c. 8, s. 3; 2014, c. 7, Sched. 29, s. 6 (1); 2016, c. 5, Sched. 28, s. 13; 2017, c. 34, Sched. 40, s. 5.
+
+(1.1) Repealed: 2010, c. 26, Sched. 20, s. 1 (6).
+
+Calculation of adjusted income
+
+(2) Each amount referred to in a provision listed in subsection (1), other than a provision to which subsection (3.1) applies, shall be adjusted to the amount calculated using the formula,
+
+A + [A × (B/C – 1)]
+
+in which,
+
+“A” is the amount that would have been used for the preceding taxation year if it had not been rounded to a whole dollar,
+
+“B” is the Consumer Price Index for the 12-month period that ended on September 30 of the previous year, and
+
+“C” is the Consumer Price Index for the 12-month period preceding the 12-month period mentioned in the description of “B”.
+
+2007, c. 11, Sched. A, s. 23 (2); 2010, c. 26, Sched. 20, s. 1 (7).
+
+Same
+
+(3) For the purposes of subsection (2), the amount of “(B/C – 1)” shall be adjusted each year in such manner as may be prescribed and rounded to the nearest thousandth or, if the result obtained is equidistant between two consecutive thousandths, to the higher thousandth. 2007, c. 11, Sched. A, s. 23 (3).
+
+Calculation of adjusted income, certain tax credits
+
+(3.1) Each amount referred to in a provision listed in paragraph 7.2, 7.3, 8, 8.1, 9 or 10 of subsection (1) shall be adjusted to the amount calculated using the formula,
+
+D + [D × (E/F – 1)]
+
+in which,
+
+“D” is the amount that would have been used for the base taxation year if it had not been rounded to a whole dollar,
+
+“E” is the Consumer Price Index for the 12-month period that ended on September 30 of the base taxation year, and
+
+“F” is the Consumer Price Index for the 12-month period preceding the 12-month period mentioned in the description of “E”.
+
+2010, c. 26, Sched. 20, s. 1 (8, 9); 2011, c. 9, Sched. 40, s. 3 (4); 2014, c. 7, Sched. 29, s. 6 (2).
+
+Same
+
+(3.2) For the purposes of subsection (3.1), the amount of “(E/F – 1)” shall be adjusted each year in such manner as may be prescribed and rounded to the nearest thousandth or, if the result obtained is equidistant between two consecutive thousandths, to the higher thousandth. 2010, c. 26, Sched. 20, s. 1 (10).
+
+Rounding
+
+(4) If an amount as adjusted under this section is not a multiple of one dollar, it shall be rounded to the nearest multiple of one dollar or, if the amount is equidistant between two consecutive whole dollar amounts, to the higher dollar amount. 2007, c. 11, Sched. A, s. 23 (4).
+
+Consumer Price Index
+
+(5) In this section, the Consumer Price Index for any 12-month period is the result arrived at by,
+
+(a) determining the sum of the Consumer Price Index for Ontario as published by Statistics Canada under the authority of the Statistics Act (Canada), adjusted in the prescribed manner, for each month in that period;
+
+(b) dividing the sum obtained under clause (a) by 12; and
+
+(c) rounding the result obtained under clause (b) to the nearest one-thousandth or, if the result obtained is equidistant from two consecutive thousandths, to the higher thousandth. 2007, c. 11, Sched. A, s. 23 (5).
+
+Section Amendments with date in force (d/m/y)
+
+2009, c. 18, Sched. 28, s. 7 - 01/01/2009; 2009, c. 34, Sched. U, s. 5 (1-3) - 15/12/2009
+
+2010, c. 1, Sched. 29, s. 2 - 01/01/2010; 2010, c. 21, s. 1 (1, 2) - 29/11/2010; 2010, c. 23, s. 1 -29/11/2010; 2010, c. 26, Sched. 20, s. 1 (1-10) - 08/12/2010
+
+2011, c. 9, Sched. 40, s. 3 (1, 4) - 12/05/2011; 2011, c. 9, Sched. 40, s. 3 (2, 3) - 01/07/2011
+
+2012, c. 9, s. 5 - 01/01/2012
+
+2014, c. 8, s. 3 - 01/01/2014; 2014, c. 7, Sched. 29, s. 6 (1, 2) - 01/07/2015
+
+2016, c. 5, Sched. 28, s. 13 (1) - 01/01/2018; 2016, c. 5, Sched. 28, s. 13 (2) - 19/04/2016; 2016, c. 5, Sched. 28, s. 13 (3) - 01/01/2017
+
+2017, c. 34, Sched. 40, s. 5 - 14/12/2017
+
+Division C — Ontario Health Premium
+
+Liability for Ontario Health Premium
+
+98 (1) In this Division,
+
+“adjusted income” means, in respect of an individual for a taxation year, the individual’s adjusted income as determined for the purposes of subdivision a.1 of Division E of Part I of the Federal Act; (“revenu rajusté”)
+
+“designated principal residence” means, in respect of an individual for a taxation year, a principal residence of the individual, the individual’s qualifying spouse or qualifying common-law partner or both of them, that is designated by the individual for the year in the prescribed manner; (“résidence principale désignée”)
+
+“municipal tax” means,
+
+(a) taxes for municipal and school purposes levied in respect of real property in Ontario but, in the case of real property in the City of Toronto, excluding any tax imposed under Part X of the City of Toronto Act, 2006,
+
+(b) taxes levied for local improvements to real property in Ontario,
+
+(c) taxes levied under the Provincial Land Tax Act, 2006 or Local Roads Boards Act, and
+
+(d) such other type of tax, charge or rate as may be prescribed; (“impôts municipaux”)
+
+“principal residence” means, in respect of an individual, premises, including a mobile home, that are occupied by the individual as the individual’s primary place of residence; (“résidence principale”)
+
+“senior” means, in respect of a taxation year, an individual who has reached 65 years of age by December 31 of the year. (“personne âgée”) 2007, c. 11, Sched. A, s. 98 (1); 2007, c. 11, Sched. B, s. 5 (3); 2008, c. 19, Sched. U, s. 5; 2009, c. 18, Sched. 28, s. 12 (1, 2); 2015, c. 38, Sched. 20, s. 4 (1).
+
+Occupancy cost, single individual
+
+(2) For the purposes of this Division and subject to subsections (2.1), (2.2) and (5), the occupancy cost for a taxation year of an individual who is not a qualifying spouse or qualifying common-law partner at any time in the taxation year is the amount determined as follows:
+
+1. Determine the sum of all amounts, if any, each of which is the amount of municipal tax that was paid for the year by, or on behalf of, the individual in respect of a designated principal residence of the individual that was, during the year, beneficially owned by or held in trust for the use and occupation of the individual.
+
+2. Determine the sum of all amounts, if any, each of which is 20 per cent of the amount of municipal tax paid for the year by, or on behalf of, the individual in respect of a designated principal residence of the individual that was not beneficially owned or held in trust for the individual.
+
+3. Determine the sum of all amounts, if any, each of which is 20 per cent of the amount of rent paid for the year by, or on behalf of, the individual for a designated principal residence of the individual, to the extent that the rent applied to the period in the year in which the individual occupied the residence as a principal residence.
+
+4. Add the amounts, if any, determined under paragraphs 1, 2 and 3.
+
+5. Add to the amount, if any, determined under paragraph 4, the amount prescribed with respect to a designated principal residence of the individual in the year that was in a student’s residence designated by the Ontario Minister. 2007, c. 11, Sched. A, s. 98 (2); 2009, c. 18, Sched. 28, s. 12 (3, 4); 2010, c. 26, Sched. 20, s. 5 (1-3).
+
+Occupancy cost re mobile home owned by individual
+
+(2.1) For the purposes of this Division and subject to subsection (5), if a designated principal residence for a taxation year of an individual who is not a qualifying spouse or qualifying common-law partner at any time in the year is a mobile home owned by the individual, the individual’s occupancy cost for the year in respect of the mobile home is determined as follows:
+
+1. Determine the sum of all amounts, if any, each of which is the amount paid for the year by, or on behalf of, the individual to the owner of the land on which the mobile home is located that can reasonably be considered to have been paid to compensate the owner for municipal tax assessed against the land for the year.
+
+2. Determine the sum of all amounts, if any, each of which is an amount of municipal tax paid for the year by, or on behalf of, the individual in respect of the mobile home.
+
+3. Add the amounts, if any, determined under paragraphs 1 and 2. 2009, c. 18, Sched. 28, s. 12 (5); 2010, c. 26, Sched. 20, s. 5 (4, 5); 2015, c. 38, Sched. 20, s. 4 (2, 3).
+
+Occupancy cost, single individual re life lease interest, etc.
+
+(2.2) For the purposes of this Division and subject to subsection (5), if a designated principal residence for a taxation year of an individual who is not a qualifying spouse or qualifying common-law partner at any time in the year is occupied by the individual pursuant to a life lease or a lease having a term of 10 years or more, and the individual or a person on behalf of the individual has paid in full for the lease, the individual’s occupancy cost for the year in respect of the designated principal residence is the amount of municipal tax that is reasonably applicable to the residence for the taxation year. 2009, c. 18, Sched. 28, s. 12 (5); 2010, c. 26, Sched. 20, s. 5 (6).
+
+Occupancy cost, qualifying spouse or qualifying common-law partner
+
+(3) For the purposes of this Division and subject to subsections (3.1), (3.2), (4) and (5), if an individual is a qualifying spouse or qualifying common-law partner at any time in a taxation year, the individual’s occupancy cost for the year is the amount determined as follows:
+
+1. Determine the sum of all amounts, if any, each of which is the amount of municipal tax that was paid for the year by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner in respect of a designated principal residence of the individual that was, during the year, beneficially owned by either or both of them or held in trust for the use and occupation of either or both of them.
+
+2. Determine the sum of all amounts, if any, each of which is 20 per cent of the amount of municipal tax paid for the year by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner in respect of a designated principal residence of the individual that was not beneficially owned by either or both of them and was not held in trust for either or both of them.
+
+3. Determine the sum of all amounts, if any, each of which is 20 per cent of the amount of rent paid for the year by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner for a designated principal residence of the individual, to the extent that the rent applied to the period in the year in which either or both of them occupied the residence as a principal residence.
+
+4. Add the amounts, if any, determined under paragraphs 1, 2 and 3.
+
+5. Add to the amount, if any, determined under paragraph 4, the amount prescribed with respect to a designated principal residence of the individual in the year that was in a student’s residence designated by the Ontario Minister. 2007, c. 11, Sched. A, s. 98 (3); 2009, c. 18, Sched. 28, s. 12 (6, 7); 2010, c. 26, Sched. 20, s. 5 (7-9).
+
+Occupancy cost re mobile home owned by qualifying spouse or qualifying common law partner
+
+(3.1) For the purposes of this Division and subject to subsections (4) and (5), if a designated principal residence for a taxation year of an individual who is a qualifying spouse or qualifying common-law partner at any time in the year is a mobile home owned by the individual or his or her qualifying spouse or qualifying common-law partner, or by both of them, the individual’s occupancy cost in respect of the mobile home for the year is the amount determined as follows:
+
+1. Determine the sum of all amounts, if any, each of which is the amount paid for the year by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner to the owner of the land on which the mobile home is located that can reasonably be considered to have been paid to compensate the owner for municipal tax assessed against the land for the year.
+
+2. Determine the sum of all amounts, if any, each of which is an amount of municipal tax paid for the year by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner in respect of the mobile home.
+
+3. Add the amounts, if any, determined under paragraphs 1 and 2. 2009, c. 18, Sched. 28, s. 12 (8); 2010, c. 26, Sched. 20, s. 5 (10, 11); 2015, c. 38, Sched. 20, s. 4 (4, 5).
+
+Occupancy cost, qualifying spouse or qualifying common law partner re life lease interest, etc.
+
+(3.2) For the purposes of this Division and subject to subsections (4) and (5), if a designated principal residence for a taxation year of an individual who is a qualifying spouse or qualifying common-law partner at any time in the year is occupied by the individual pursuant to a life lease or a lease having a term of 10 years or more in respect of which the lease was paid in full by, or on behalf of, the individual or the individual’s qualifying spouse or qualifying common-law partner, the individual’s occupancy cost for the year in respect of the designated principal residence is the amount of municipal tax that is reasonably applicable to the residence for the year. 2009, c. 18, Sched. 28, s. 12 (8); 2010, c. 26, Sched. 20, s. 5 (12).
+
+Occupancy cost, if not spouse or partner for entire year
+
+(4) If an individual was a qualifying spouse or qualifying common-law partner for one or more periods during a taxation year but not throughout the year, the individual’s occupancy cost for the year is the sum of the following amounts:
+
+1. The individual’s occupancy cost, as determined under subsection (2), (2.1) or (2.2), as applicable, for the period or periods in the year when the individual was not a qualifying spouse or qualifying common-law partner.
+
+2. The individual’s occupancy cost, as determined under subsection (3), (3.1) or (3.2), as applicable, for the period or periods in the year throughout which the individual was a qualifying spouse or qualifying common-law partner. 2009, c. 18, Sched. 28, s. 12 (9).
+
+Same
+
+(5) The following rules apply in determining the amount of an individual’s occupancy cost for a taxation year:
+
+1. If the individual did not have a qualifying spouse or qualifying common-law partner at any time in the taxation year and occupied a designated principal residence for only part of the year, the individual’s occupancy cost in respect of that designated principal residence for the year must not include,
+
+i. any amounts paid by, or on behalf of, the individual that relate to a period when the residence was not the individual’s designated principal residence, and
+
+ii. the portion of any municipal tax for the year in respect of the residence that can reasonably be considered to relate to the part of the year when the residence was not the individual’s designated principal residence.
+
+1.1 If the individual had a qualifying spouse or qualifying common-law partner at any time in the taxation year but neither of them occupied a particular designated principal residence throughout the year, the occupancy cost in respect of that designated principal residence for the year must not include,
+
+i. any amounts paid by, or on behalf of, the individual or his or her qualifying spouse or qualifying common-law partner that relate to a period when the residence was not the designated principal residence of either of them, and
+
+ii. the portion of any municipal tax for the year in respect of the residence that can reasonably be considered to relate to the part of the year when the residence was not the designated principal residence of either of them.
+
+2. An amount paid on account of municipal tax in respect of a designated principal residence may be included in an amount determined under paragraph 2 of subsection (2) or paragraph 2 of subsection (3) only to the extent that the amount is included by the owner of the residence in computing income under the Federal Act.
+
+3. In determining the amount of rent paid in respect of a designated principal residence for the purposes of paragraph 3 of subsection (2) or paragraph 3 of subsection (3), no amount that may reasonably be considered to have been paid on account of meals or board shall be included.
+
+4. No amount may be included in determining the amount of an individual’s occupancy cost for a taxation year in respect of a principal residence that,
+
+i. consists of premises that are part of a chronic care facility or other similar institution that is prescribed, or that are part of any long-term care home or home for special care, if the facility, institution or home was exempt in whole or in part from municipal tax for the year and for which no grant in lieu of municipal tax is payable by the owner of the facility, institution or home under any statutory authority or, if such a grant in lieu is payable, the owner has not paid it, or
+
+ii. was exempt in whole or in part from municipal tax for the year and for which no grant in lieu of municipal tax is payable by the owner under any statutory authority or, if such a grant in lieu is payable, the owner has not paid it.
+
+5. If neither an individual nor his or her qualifying spouse or qualifying common-law partner owns a designated principal residence of the individual and one of them furnishes work or services to the owner or lessee of the designated principal residence instead of paying full rent for occupation of the designated principal residence, the value of the benefit received from paying less than full rent may, for the purposes of determining the occupancy cost, be included in the rent paid in respect of the designated principal residence to the extent that the value of the benefit is included in the income for the year of the person who furnished the work or services. 2007, c. 11, Sched. A, s. 98 (5); 2009, c. 18, Sched. 28, s. 12 (10); 2010, c. 1, Sched. 29, s. 15 (2, 3); 2010, c. 23, s. 3; 2010, c. 26, Sched. 20, s. 5 (13, 14); 2015, c. 38, Sched. 20, s. 4 (6).
+
+Qualifying spouse, etc.
+
+(6) For the purposes of this Division, a person who is an individual’s spouse or common-law partner at a particular time in the year is the individual’s qualifying spouse or qualifying common-law partner, as the case may be, at that time unless, on December 31 of that year, the individual and the spouse or common-law partner have been living separately and apart,
+
+(a) for at least 90 days as a result of the breakdown of their marriage or common-law partnership; or
+
+(b) because of medical necessity. 2007, c. 11, Sched. A, s. 98 (6).
+
+(7) Repealed: 2010, c. 1, Sched. 29, s. 15 (4).
+
+Section Amendments with date in force (d/m/y)
+
+2007, c. 11, Sched. B, s. 5 (3) - 04/06/2007
+
+2008, c. 19, Sched. U, s. 5 - 01/01/2009
+
+2009, c. 18, Sched. 28, s. 12 (1-10) - 01/01/2009
+
+2010, c. 1, Sched. 29, s. 15 (1, 4) - 15/12/2009; 2010, c. 1, Sched. 29, s. 15 (2) - 18/05/2010; 2010, c. 1, Sched. 29, s. 15 (3) - 01/07/2010; 2010, c. 23, s. 3 - 29/11/2010; 2010, c. 26, Sched. 20, s. 5 (1-14) - 08/12/2010
+
+2015, c. 38, Sched. 20, s. 4 (1-5) - 10/12/2015; 2015, c. 38, Sched. 20, s. 4 (6) - 01/07/2010
+
+Subdivision b — Property and Sales Tax Credits before 2010
+
+Interpretation
+
+Qualified dependant
+
+98.1 An individual is a qualified dependant of another individual for a taxation year for the purposes of this subdivision if he or she would be a qualified dependant for the year for the purposes of subdivision a.1 of Division E of Part I of the Federal Act if the reference in clause (a) of the definition of “qualified dependant” in section 122.6 of the Federal Act to “18 years” were read as “19 years”. 2010, c. 1, Sched. 29, s. 16.
+
+Section Amendments with date in force (d/m/y)
+
+2010, c. 1, Sched. 29, s. 16 - 15/12/2009
+
+Property and sales tax credits, individual other than a senior
+
+103.2 (1) For July 2012 and subsequent months, an individual is eligible to be paid an Ontario Trillium Benefit for a month if he or she is resident in Ontario at the beginning of the month. 2011, c. 9, Sched. 40, s. 6.
+
+Amount of Benefit
+
+(2) The amount of an individual’s Ontario Trillium Benefit for a month is the sum of the following:
+
+1. The amount, if any, of his or her Ontario sales tax credit for the month, as determined under section 103.8.
+
+2. The amount, if any, of his or her Ontario energy and property tax credit for the month, as determined under sections 103.9 to 103.11.
+
+3. The amount, if any, of his or her Northern Ontario energy credit for the month, as determined under section 103.12. 2011, c. 9, Sched. 40, s. 6.
+
+Same, 12-month period
+
+(2.1) The amount of an individual’s Ontario Trillium Benefit for the 12 months that relate to a particular base taxation year is the sum of all amounts each of which is the individual’s Benefit for a month in that 12-month period. 2013, c. 2, Sched. 14, s. 1.
+
+Status of Benefit
+
+(3) The amount of an individual’s Ontario Trillium Benefit for a month is deemed to be an overpayment on account of the individual’s liability for tax under this Act, and the overpayment is deemed to have arisen during that month. 2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2013, c. 2, Sched. 14, s. 1 - 21/06/2013
+
+Payment of Benefit
+
+103.3 (1) The Ontario Minister may pay an Ontario Trillium Benefit in accordance with this section to an individual who is eligible for the Benefit. 2013, c. 2, Sched. 14, s. 2 (1).
+
+Small amounts
+
+(2) If the total amount of an individual’s Ontario Trillium Benefit is not more than $2 for the 12 months that relate to a particular base taxation year, that amount for that 12-month period is deemed to be nil. 2011, c. 9, Sched. 40, s. 6; 2013, c. 2, Sched. 14, s. 2 (2).
+
+Payment arrangements
+
+(3) For a 12-month period that relates to a base taxation year, the Ontario Trillium Benefit is payable to an individual in the following ways:
+
+1. Monthly payment: The Benefit is payable as a monthly payment during the 12-month period except in the circumstances described in paragraphs 2 and 3.
+
+2. Single payment: The Benefit is payable as a single payment during or after the last month of the 12-month period,
+
+i. if the particular base taxation year commences after December 31, 2012,
+
+ii. if the total amount of the individual’s Benefit for the 12-month period is greater than $360, or such lesser amount as may be prescribed by the Minister of Finance,
+
+iii. if the individual has made a request to receive the Benefit for the 12-month period as a single payment in accordance with subsection (3.1), and
+
+iv. if the individual has not revoked his or her request to receive the Benefit for that period as a single payment.
+
+3. Other: The Benefit is payable in the amounts, in the manner and at the times prescribed by the Minister of Finance if the total amount of the individual’s Benefit is greater than $2 but not more than $360, or such lesser amount as may be prescribed by the Minister of Finance, for the 12-month period. 2013, c. 2, Sched. 14, s. 2 (3); 2014, c. 7, Sched. 29, s. 10 (1).
+
+Request for single payment
+
+(3.1) An individual may make a request to receive the Benefit as a single payment for a 12-month period that relates to a base taxation year in accordance with the following rules:
+
+1. The individual must make the request in his or her return of income under this Act for the base taxation year on or before December 31 of the year immediately following the base taxation year, or on or before such other date as may be prescribed by the Minister of Finance.
+
+2. The individual may not make the request in an amended return. 2013, c. 2, Sched. 14, s. 2 (3); 2014, c. 7, Sched. 29, s. 10 (2).
+
+Revocation of request
+
+(3.2) An individual may revoke a request to receive the Benefit as a single payment for a 12-month period that relates to a base taxation year,
+
+(a) without the Ontario Minister’s consent, if the revocation is made before June 1 of the year immediately following the base taxation year, or before such other date as may be prescribed by the Minister of Finance; or
+
+(b) with the Ontario Minister’s consent, if the revocation is made after May 31 of the year immediately following the base taxation year, or after such other date as may be prescribed by the Minister of Finance. 2013, c. 2, Sched. 14, s. 2 (3).
+
+Deemed revocation
+
+(3.3) An individual is deemed to have revoked his or her request to receive the Benefit as a single payment for a 12-month period on the day that any of the following events occur during that period:
+
+1. The individual becomes bankrupt.
+
+2. The individual ceases to be a resident of Ontario.
+
+3. The individual dies.
+
+4. The individual becomes confined to a prison or similar institution for a period of at least 90 days. 2013, c. 2, Sched. 14, s. 2 (3); 2014, c. 7, Sched. 29, s. 10 (3).
+
+(4) Repealed: 2014, c. 7, Sched. 29, s. 10 (4).
+
+Regulations
+
+(5) The Minister of Finance may make regulations prescribing any rules that the Minister considers necessary or advisable to facilitate the payment of the Benefit to an individual as a single payment under this section. 2013, c. 2, Sched. 14, s. 2 (4).
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2013, c. 2, Sched. 14, s. 2 (1, 3, 4) - 21/06/2013; 2013, c. 2, Sched. 14, s. 2 (2) - 01/07/2012
+
+2014, c. 7, Sched. 29, s. 10 (1-3) - 21/06/2013; 2014, c. 7, Sched. 29, s. 10 (4) - 24/07/2014
+
+Interpretation
+
+Interpretation
+
+103.4 (1) In this Part,
+
+“adjusted income” means, in respect of an individual for a taxation year, his or her adjusted income for the year as determined for the purposes of section 122.5 of the Federal Act; (“revenu rajusté”)
+
+“base taxation year” means, in relation to a month,
+
+(a) for any month from July to December, the taxation year that ended on December 31 of the preceding taxation year, or
+
+(b) for any month from January to June, the taxation year that ended on December 31 of the second preceding taxation year; (“année de base”)
+
+“designated long-term care home” means, in respect of an individual for a base taxation year, a designated principal residence of the individual that is a long-term care home in Ontario,
+
+(a) that was exempt in whole or in part from municipal tax for the year, and
+
+(b) for which no grant in lieu of municipal tax is payable by the owner under any statutory authority or, if payable, has not been paid; (“foyer de soins de longue durée désigné”)
+
+“designated principal residence” means, in respect of an individual for a month, a principal residence in Ontario of the individual, the individual’s qualified relation or both of them that is designated by the individual as his or her principal residence in his or her return of income under this Act for the base taxation year that relates to the particular month; (“résidence principale désignée”)
+
+“principal residence” means, in respect of an individual for a month, premises, including a mobile home, that are occupied by the individual, the individual’s qualified relation, or both of them, as their primary place of residence in the base taxation year that relates to the particular month; (“résidence principale”)
+
+“reserve” has the same meaning as in the Indian Act (Canada); (“réserve”)
+
+“return of income” has the meaning assigned by section 122.6 of the Federal Act; (“déclaration de revenu”)
+
+“senior” means an individual who is at least 64 years of age; (“personne âgée”)
+
+“seniors’ income threshold” means, in respect of an individual for a base taxation year, the sum of,
+
+(a) the maximum amount for the base taxation year of a pension payable under the Old Age Security Act (Canada) to a person and his or her spouse or common-law partner, within the meaning of that Act, where each of them is a pensioner,
+
+(b) the maximum amount for the base taxation year of a guaranteed income supplement payable under Part II of the Old Age Security Act (Canada) to a person and his or her spouse or common-law partner, within the meaning of that Act, where each of them is a pensioner, and
+
+(c) the maximum amount for the base taxation year of a guaranteed annual income increment payable under the Ontario Guaranteed Annual Income Act to a person and his or her spouse or common-law partner, within the meaning of that Act, where each of them is a beneficiary; (“seuil de revenu des personnes âgées”)
+
+“shared-custody parent”, in respect of a qualified dependant at a particular time, means a shared-custody parent as defined in section 122.6 of the Federal Act. (“parent ayant la garde partagée”) 2011, c. 9, Sched. 40, s. 6; 2015, c. 38, Sched. 20, s. 6.
+
+Seniors’ income threshold, rounding
+
+(2) If the amount that would otherwise be the seniors’ income threshold for a base taxation year is not a whole dollar amount, it shall be rounded up to the next whole dollar. 2011, c. 9, Sched. 40, s. 6.
+
+Occupancy cost
+
+(3) For the purposes of this Part, “occupancy cost” has the same meaning and is determined in the same manner as in Division D of Part IV and, in the application of section 98 for the purposes of this Part, references to a qualifying spouse or qualifying common-law partner are read as references to a qualified relation. 2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2015, c. 38, Sched. 20, s. 6 - 10/12/2015
+
+Qualified dependant
+
+For Ontario sales tax credit
+
+103.5 (1) For the purposes of section 103.8, an individual is a qualified dependant of another individual for a month,
+
+(a) if he or she is a qualified dependant of the individual as defined in subsection 122.5 (1) of the Federal Act; and
+
+(b) if he or she is not a person described in subsection 122.5 (2) of the Federal Act. 2011, c. 9, Sched. 40, s. 6.
+
+For other credits
+
+(2) For the purposes of sections 103.9, 103.10 and 103.12, an individual is a qualified dependant of another individual for a month,
+
+(a) if he or she would be a qualified dependant of the individual as defined in subsection 122.5 (1) of the Federal Act if the reference to “19 years” in clause (c) of that definition were read as “18 years”; and
+
+(b) if he or she is not a person described in subsection 122.5 (2) of the Federal Act. 2011, c. 9, Sched. 40, s. 6.
+
+Change in status
+
+(3) For the purposes of sections 103.9, 103.10 and 103.12, if a qualified dependant of an individual attains the age of 18 or becomes a parent who resides with their child after December 31 of a base taxation year that relates to a particular month, the amount of the individual’s credit under each of those sections for the month is determined as though the qualified dependant had not attained the age of 18 or had not become a parent who resides with their child. 2011, c. 9, Sched. 40, s. 6; 2021, c. 4, Sched. 11, s. 37 (1).
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2021, c. 4, Sched. 11, s. 37 (1) - 19/04/2021
+
+Qualified relation
+
+103.6 (1) For the purposes of this Part, an individual is a qualified relation of another individual for a month if he or she is a qualified relation of the individual as defined in subsection 122.5 (1) of the Federal Act and is not a person described in subsection 122.5 (2) of the Federal Act. 2011, c. 9, Sched. 40, s. 6.
+
+Deeming provision, certain credits
+
+(2) For the purposes of sections 103.9, 103.10 and 103.12, if an individual has a qualified relation at the end of a base taxation year, the individual is deemed to have a qualified relation for every month that relates to that base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Same
+
+(3) For the purposes of sections 103.9, 103.10 and 103.12, if an individual does not have a qualified relation at the end of a base taxation year, he or she is deemed not to have a qualified relation for every month that relates to that base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Exception and election
+
+(4) The following rules apply if two individuals are qualified relations in respect of each other but, because of medical necessity, they are living separate and apart at the end of a base taxation year:
+
+1. For the purposes of sections 103.9, 103.10, 103.11 and 103.12, subsections 103.13 (1) and (2) and section 103.14, the individuals may elect not to be qualified relations of each other for the months that relate to that base taxation year.
+
+2. They make this election by designating their preference in their returns of income under this Act for that base taxation year.
+
+3. If the individuals do not make such an election in this manner, the individuals are considered to be qualified relations of each other for the months that relate to that base taxation year. 2011, c. 9, Sched. 40, s. 6; 2014, c. 7, Sched. 29, s. 11.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2014, c. 7, Sched. 29, s. 11 - 12/05/2011
+
+Application of Federal Act
+
+103.7 Subsections 122.5 (5), (6), (6.1), (6.2) and (7) and 160.1 (1.1) and paragraph 164 (1.5) (a) of the Federal Act apply for the purposes of this Part in respect of the Ontario Trillium Benefit as if a reference in any of those provisions to a provision of subdivision a.1 of Division E of Part I of the Federal Act were a reference to the corresponding provision of this Part. 2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+Calculations
+
+Calculation of Ontario sales tax credit
+
+103.8 (1) This section governs the determination of the amount, if any, of an individual’s Ontario sales tax credit for a month. 2011, c. 9, Sched. 40, s. 6.
+
+Eligibility
+
+(2) An individual is eligible for an Ontario sales tax credit for a particular month if all of the following conditions are satisfied:
+
+1. At the beginning of the month, the individual is resident in Ontario.
+
+2. At the beginning of the month, the individual is an eligible individual as defined in subsection 122.5 (1) of the Federal Act and is not excluded from being an eligible individual because of subsection 122.5 (2) of the Federal Act.
+
+3. The individual and, if required by the Ontario Minister, the person who is the individual’s qualified relation for the month have each filed a return of income under this Act for the applicable base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Amount
+
+(3) The amount of the eligible individual’s Ontario sales tax credit for the month is the amount calculated using the formula,
+
+(A – [0.04 × (B – C)])/12
+
+in which,
+
+“A” is the total of,
+
+(a) $260,
+
+(b) $260 where the individual has a qualified relation for the month,
+
+(c) $260 where the individual has no qualified relation for the month and is entitled to deduct an amount for the applicable base taxation year under subsection 118 (1) of the Federal Act because of paragraph (b) of the definition of “B” in that subsection in respect of a qualified dependant of the individual for the month, and
+
+(d) $260 multiplied by the number of qualified dependants of the individual for the month other than a qualified dependant in respect of whom an amount is included under clause (c),
+
+“B” is,
+
+(a) the greater of $20,000 and the individual’s adjusted income for the base taxation year that relates to the particular month if the individual does not have a qualified relation or a qualified dependant for the month, and
+
+(b) the greater of $25,000 and the individual’s adjusted income for the base taxation year that relates to the particular month if the individual has a qualified relation, a qualified dependant or both for the month, and
+
+“C” is,
+
+(a) $20,000 if the individual does not have a qualified relation or qualified dependant for the month, and
+
+(b) $25,000 if the individual has a qualified relation, a qualified dependant or both for the month.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Same, shared-custody parent
+
+(4) Despite subsection (3), if an eligible individual is a shared-custody parent in respect of one or more qualified dependants at the beginning of the particular month, the amount of his or her Ontario sales tax credit for the month is the amount calculated using the formula,
+
+(D + E)/2
+
+in which,
+
+“D” is the amount determined for the month by the formula in subsection (3), calculated without reference to this subsection, and
+
+“E” is the amount determined for the month by the formula in subsection (3), calculated without reference to this subsection and calculated as if the individual were not an eligible individual in respect of any qualified dependants in respect of whom the individual is a shared-custody parent.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Seniors’ income threshold
+
+(5) Despite subsection (3), if the eligible individual is a senior at the end of the base taxation year and has a qualified relation, qualified dependant or both for the month, and if the amount referred to in clause (b) of the definition of “B” and the amount of clause (b) of the definition of “C” in subsection (3) for the base taxation year (as adjusted under section 23 for a base taxation year after 2010) is less than the seniors’ income threshold for that base taxation year, those clauses shall be read as if they referred to the amount of the senior’s income threshold. 2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+Calculation of Ontario energy and property tax credit (other than for seniors)
+
+103.9 (1) This section and sections 103.11 and 103.13 govern the determination of the amount, if any, of an individual’s Ontario energy and property tax credit for a month, if the individual is not a senior at the end of the base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Eligibility
+
+(2) An individual is eligible for an Ontario energy and property tax credit for a particular month if all of the following conditions are satisfied:
+
+1. At the beginning of the month, the individual is resident in Ontario.
+
+2. At the beginning of the month, the individual would be an eligible individual as defined in subsection 122.5 (1) of the Federal Act if the reference to “19 years” in clause (a) of that definition were read as “18 years”.
+
+3. At the beginning of the month, the individual is not a person described in subsection 122.5 (2) of the Federal Act.
+
+4. On the last day of the applicable base taxation year, the individual had a designated principal residence in Ontario and was resident in Ontario.
+
+5. The individual and, if required by the Ontario Minister, the person who is the individual’s qualified relation for the month have each filed a return of income under this Act for the applicable base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Amount
+
+(3) If the eligible individual is not a senior at the end of the applicable base taxation year, the amount of his or her Ontario energy and property tax credit for the month is the amount calculated using the formula,
+
+[(F + G) – 0.02 × (H – J)]/12
+
+in which,
+
+“F” is the individual’s energy amount equal to the lesser of,
+
+(a) $200, and
+
+(b) the sum of,
+
+(i) the amount, if any, of the individual’s occupancy cost for the base taxation year less any amount included under paragraph 5 of subsection 98 (2) or paragraph 5 of subsection 98 (3),
+
+(ii) the energy costs, if any, paid for the base taxation year by or on behalf of the individual or the individual’s qualified relation in respect of a designated principal residence of the individual on a reserve in Ontario, if the individual is resident on a reserve in Ontario at any time in the year, and
+
+(iii) 20 per cent of the amount, if any, paid by or on behalf of the individual or the individual’s qualified relation for accommodation for the individual at any time in the base taxation year in a designated long-term care home,
+
+“G” is the individual’s property tax amount equal to the least of,
+
+(a) $700,
+
+(b) the individual’s occupancy cost for the base taxation year, and
+
+(c) the sum of,
+
+(i) the lesser of $50 and the individual’s occupancy cost for the base taxation year, and
+
+(ii) an amount equal to 10 per cent of the individual’s occupancy cost for the base taxation year,
+
+“H” is,
+
+(a) the greater of $20,000 and the individual’s adjusted income for the base taxation year, if the individual does not have a qualified relation or a qualified dependant for the month, or
+
+(b) the greater of $25,000 and the individual’s adjusted income for the base taxation year, if the individual has a qualified relation, a qualified dependant or both for the month, and
+
+“J” is,
+
+(a) $20,000, if the individual does not have a qualified relation or a qualified dependant for the month, or
+
+(b) $25,000, if the individual has a qualified relation, a qualified dependant or both for the month.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Same, shared-custody parent
+
+(4) Despite subsection (3), if the eligible individual, other than an individual who is a senior at the end of the applicable base taxation year, is a shared-custody parent in respect of a qualified dependant for the particular month and did not have any other qualified dependants or a qualified relation for the month, the amount of his or her Ontario energy and property tax credit for the month is the amount that would be determined under subsection (3) if the definitions of “H” and “J” in that subsection read as follows:
+
+“H” is the amount determined by the formula,
+
+(K + L)/2
+
+in which,
+
+“K” is the greater of $20,000 and the individual’s adjusted income for the base taxation year, and
+
+“L” is the greater of $25,000 and the individual’s adjusted income for the base taxation year, and
+
+“J” is $22,500.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+Calculation of Ontario energy and property tax credit, seniors
+
+103.10 (1) This section and sections 103.11 and 103.13 govern the determination of the amount, if any, of an individual’s Ontario energy and property tax credit for a month if the individual is a senior at the end of the applicable base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Eligibility
+
+(2) Subsection 103.9 (2) applies to determine whether the senior is eligible for an Ontario energy and property tax credit for a particular month. 2011, c. 9, Sched. 40, s. 6.
+
+Amount for seniors
+
+(3) Subject to subsection (6), if the eligible individual is a senior at the end of the applicable base taxation year, the amount of his or her Ontario energy and property tax credit for the month is the amount calculated using the formula,
+
+[(F + M) – 0.02 × (N – P)]/12
+
+in which,
+
+“F” has the same meaning as in subsection 103.9 (3),
+
+“M” is the individual’s property tax amount equal to the least of,
+
+(a) $825,
+
+(b) the individual’s occupancy cost for the base taxation year, and
+
+(c) the sum of,
+
+(i) the lesser of $425 and the individual’s occupancy cost for the base taxation year, and
+
+(ii) an amount equal to 10 per cent of the individual’s occupancy cost for the base taxation year,
+
+“N” is,
+
+(a) the greater of $25,000 and the individual’s adjusted income for the base taxation year, if the individual does not have a qualified relation or a qualified dependant for the month, or
+
+(b) the greater of $30,000 and the individual’s adjusted income for the base taxation year, if the individual has a qualified relation, a qualified dependant or both for the month, and
+
+“P” is,
+
+(a) $25,000, if the individual does not have a qualified relation or a qualified dependant for the month, or
+
+(b) $30,000, if the individual has a qualified relation, a qualified dependant or both for the month.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Same, senior who is shared-custody parent
+
+(4) Despite subsection (3), if an eligible individual who is a senior at the end of the applicable base taxation year is a shared-custody parent in respect of a qualified dependant for the particular month and did not have any other qualified dependants or a qualified relation for the month, the amount of his or her Ontario energy and property tax credit for the month is the amount that would be determined under subsection (3) if the definitions of “N” and “P” in that subsection read as follows:
+
+“N” is the amount determined by the formula,
+
+(Q + R)/2
+
+in which,
+
+“Q” is the greater of $25,000 and the individual’s adjusted income for the base taxation year, and
+
+“R” is the greater of $30,000 and the individual’s adjusted income for the base taxation year, and
+
+“P” is $27,500.
+
+2011, c. 9, Sched. 40, s. 6.
+
+Seniors’ income threshold
+
+(5) Despite subsection (3), if the amount referred to in clause (b) of the definition of “N” in subsection (3) for the base taxation year (as adjusted under section 23 for a base taxation year after 2010) is less than the seniors’ income threshold for that base taxation year,
+
+(a) the amount referred to in clause (b) of the definition of “N” in subsection (3), the amount of clause (b) of the definition of “P” in subsection (3) and the amount referred to in the definition of “R” in subsection (4) shall be read as if they referred to the amount of the seniors’ income threshold; and
+
+(b) the amount of the definition of “P” in subsection (4) shall be read as the average of,
+
+(i) the amount referred to in the definition of “Q” in subsection (4) (as adjusted under section 23 for a base taxation year after 2010), and
+
+(ii) the amount of the seniors’ income threshold. 2011, c. 9, Sched. 40, s. 6.
+
+Reduction in tax credit
+
+(6) If an individual who is a senior at the end of the applicable base taxation year receives a grant under section 104.1 for the base taxation year, the amount determined in respect of the senior for a particular month under subsection (3) is reduced by one-twelfth of the amount, if any, of the amount by which the sum of “S” and “T” exceeds “U” where,
+
+“S” is the amount, if any, by which 12 times the amount determined in respect of the senior under subsection (3) before the application of this subsection exceeds the amount of “F” in subsection (3),
+
+“T” is the amount of the grant under section 104.1 which the senior received for the taxation year immediately following the base taxation year, and
+
+“U” is the amount of the individual’s occupancy cost for the base taxation year, as determined for the purposes of this Part. 2011, c. 9, Sched. 40, s. 6; 2014, c. 7, Sched. 29, s. 12.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2014, c. 7, Sched. 29, s. 12 - 12/05/2011
+
+Rules relating to the Ontario energy and property tax credit
+
+103.11 (1) The rules set out in this section apply in determining the amount, if any, of an individual’s Ontario energy and property tax credit under section 103.9 or 103.10. 2011, c. 9, Sched. 40, s. 6.
+
+Qualified relation, one individual is senior
+
+(2) If the individual has a qualified relation at the end of a particular base taxation year but only one of them is a senior, only the senior may receive an Ontario energy and property tax credit for the months that relate to that base taxation year. 2011, c. 9, Sched. 40, s. 6.
+
+Two or more individuals, one principal residence
+
+(3) If two or more individuals inhabit the same principal residence in a particular base taxation year and each of them is entitled to receive an Ontario energy and property tax credit in respect of the residence for a month that relates to that base taxation year, the total occupancy cost relating to the residence is allocated to each of them according to the following:
+
+1. The beneficial ownership of each of them in the principal residence, if the principal residence is not a mobile home and is not a residence occupied pursuant to a life lease or a lease having a term of 10 years or more.
+
+2. The portion of the rent for the principal residence that was paid by or on behalf of each of them in respect of the occupation of the residence in the year.
+
+3. In the case of a principal residence that is a mobile home owned and occupied by one or both of them, the amount paid for the year by or on behalf of each of them to the owner of the land on which the mobile home is located that can reasonably be considered to have been paid to compensate the owner for municipal tax assessed against the land for the year and the amount of municipal tax that was paid by or on behalf of each of them for the year in respect of the mobile home.
+
+4. In the case of a principal residence occupied pursuant to a life lease or a lease having a term of 10 years or more where the lease has been paid in full, the same percentage of the amount of municipal tax that is reasonably applicable to the residence for the taxation year as the percentage interest of each of them in the lease. 2011, c. 9, Sched. 40, s. 6; 2015, c. 38, Sched. 20, s. 7.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+2015, c. 38, Sched. 20, s. 7 - 10/12/2015
+
+Calculation of Northern Ontario energy credit
+
+103.13 (1) If an individual has a qualified relation at the end of a base taxation year and receives a grant under section 104.1 for that year, the individual and not his or her qualified relation may receive the following credits under this Part for the months that relate to that year:
+
+1. An Ontario energy and property tax credit.
+
+2. A Northern Ontario energy credit. 2011, c. 9, Sched. 40, s. 6.
+
+Same
+
+(2) If an individual has a qualified relation at the end of a base taxation year and the individual’s Ontario Trillium Benefit for a month relating to that taxation year includes an amount for the Northern Ontario energy credit, the individual and not his or her qualified relation may receive an Ontario energy and property tax credit for the month. 2011, c. 9, Sched. 40, s. 6.
+
+Same, if Ontario sales tax credit received
+
+(3) A regulation made by the Minister may provide that, if an individual has a qualified relation at the end of a base taxation year and the individual applies to receive an Ontario Trillium Benefit that includes an amount for an Ontario sales tax credit for a particular month, the individual and not his or her qualified relation may apply for, and receive, an Ontario energy and property tax credit and a Northern Ontario energy credit for the month. 2011, c. 9, Sched. 40, s. 6.
+
+Section Amendments with date in force (d/m/y)
+
+2011, c. 9, Sched. 40, s. 6 - 12/05/2011
+
+Effect of death of eligible individual, etc., on calculations
+
+104.1 (1) In this section,
+
+“adjusted income” has the meaning assigned by subsection 98 (1); (“revenu rajusté”)
+
+“cohabiting spouse or common-law partner” means, in respect of an eligible senior for a taxation year, the person who, on December 31 of the previous year, was the individual’s qualifying spouse or qualifying common-law partner under subsection 98 (6); (“conjoint ou conjoint de fait visé”)
+
+“designated principal residence” means, in respect of an eligible senior, a principal residence of the eligible senior, the eligible senior’s cohabiting spouse or common-law partner or both of them, that is designated by the individual in the prescribed manner; (“résidence principale désignée”)
+
+“eligible senior” means an individual who is an eligible senior under subsection (2); (“personne âgée admissible”)
+
+“individual” does not include a person described in clause 84 (2) (c); (“particulier”)
+
+“municipal tax” means an amount that is municipal tax for the purposes of determining occupancy cost under section 98; (“impôts municipaux”)
+
+“principal residence” has the meaning assigned by subsection 98 (1); (“résidence principale”) 2008, c. 7, Sched. S, s. 30; 2008, c. 19, Sched. U, s. 8 (1, 2); 2009, c. 18, Sched. 28, s. 15 (1, 2).
+
+Property tax
+
+(1.1) Subject to subsection (1.3), each of the following amounts paid by an eligible senior or his or her cohabiting spouse or common-law partner for a taxation year in respect of a designated principal residence of either or both of them is property tax for the purposes of this section:
+
+1. Municipal tax, if the designated principal residence is beneficially owned by one or both of them or is held in trust for the use or occupation of one or both of them.
+
+2. If the designated principal residence is a mobile home owned and occupied by one or both of them,
+
+i. municipal tax paid for the year in respect of the mobile home, and
+
+ii. any amount that can reasonably be considered to have been paid to the owner of the land on which the mobile home is located to compensate the owner for municipal tax assessed against the land for the year.
+
+3. If the designated principal residence is occupied by one or both of them pursuant to a life lease or a lease having a term of 10 years or more in respect of which one or both of them have paid in full for the lease, the amount of municipal tax that is reasonably applicable to the residence for the year. 2009, c. 18, Sched. 28, s. 15 (3); 2015, c. 38, Sched. 20, s. 8 (1).
+
+Deemed municipal tax payment re life lease, etc.
+
+(1.2) If paragraph 3 of subsection (1.1) applies in respect of an eligible senior or his or her cohabiting spouse or common-law partner for a taxation year, the amount of municipal tax that is reasonably applicable to the residence for the year is deemed to be paid by one or both of them for the purposes of this section. 2009, c. 18, Sched. 28, s. 15 (3).
+
+Amounts paid on behalf of an eligible senior
+
+(1.2.1) For the purposes of this section, an amount paid on behalf of an eligible senior is deemed to have been paid by that eligible senior. 2012, c. 8, Sched. 56, s. 6 (1).
+
+Property tax, exceptions
+
+(1.3) The following rules apply in determining the property tax paid for a taxation year by an eligible senior:
+
+1. If the eligible senior did not have a cohabiting spouse or common-law partner at any time in the taxation year and occupied a designated principal residence for only part of the year, the property tax paid in respect of that designated principal residence for the year must not include,
+
+i. any amounts paid by the eligible senior that relate to a period when the residence was not the eligible senior’s designated principal residence, and
+
+ii. the portion of any municipal tax for the year in respect of the residence that can reasonably be considered to relate to the part of the year when the residence was not the eligible senior’s designated principal residence.
+
+2. If the eligible senior had a cohabiting spouse or common-law partner at any time in the taxation year but neither of them occupied a particular designated principal residence throughout the year, the property tax paid in respect of that designated principal residence for the year must not include,
+
+i. any amounts paid by the eligible senior or his or her cohabiting spouse or common-law partner that relate to a period when the residence was not the designated principal residence of either of them, and
+
+ii. the portion of any municipal tax for the year in respect of the residence that can reasonably be considered to relate to the part of the year when the residence was not the designated principal residence of either of them. 2009, c. 18, Sched. 28, s. 15 (3).
+
+Eligible senior
+
+(2) An individual is an eligible senior for the purposes of this section for a taxation year if the following conditions are satisfied:
+
+1. The individual was at least 64 years old on December 31 of the previous taxation year.
+
+2. The individual was resident in Ontario on December 31 of the previous taxation year.
+
+3. A return of income for the previous taxation year was filed in respect of the individual for the purposes of this Act.
+
+4. The individual or his or her cohabiting spouse or common law partner paid property tax for the previous taxation year in respect of one or more principal residences that are designated principal residences for that year.
+
+5. On December 31 of the previous taxation year, the individual or his or her cohabiting spouse or common-law partner,
+
+i. beneficially owned and occupied a designated principal residence or occupied a designated principal residence held in trust for the use or occupation of one or both of them,
+
+ii. owned and occupied a designated principal residence that was a mobile home, or
+
+iii. occupied a designated principal residence pursuant to a life lease or a lease having a term of 10 years or more in respect of which one or both of them have paid in full for the lease.
+
+6. The individual was not confined to a prison or similar institution for a period that includes December 31 of the previous taxation year and the first 179 days in the taxation year.
+
+7. The Ontario Minister has not made a payment under this section for the taxation year to the individual’s cohabiting spouse or common-law partner. 2008, c. 7, Sched. S, s. 30; 2008, c. 19, Sched. U, s. 8 (3); 2009, c. 18, Sched. 28, s. 15 (4); 2015, c. 38, Sched. 20, s. 8 (2, 3).
+
+Amount of senior homeowners’ property tax grant
+
+(3) An individual who is an eligible senior for a taxation year and complies with the requirements of this section is deemed to have made an overpayment on account of tax payable under this Act in the amount calculated using the following formula and is entitled to a senior homeowners’ property tax grant for the taxation year equal to that amount:
+
+A – (B × C)
+
+in which,
+
+“A” is the lesser of,
+
+(a) the total amount of property tax paid by the eligible senior or his or her cohabiting spouse or common-law partner for the previous taxation year in respect of their designated principal residence for that year, and
+
+(b) the amount of,
+
+(i) $250 if the taxation year ends after December 31, 2008 and before January 1, 2010, or
+
+(ii) $500 if the taxation year ends after December 31, 2009,
+
+“B” is,
+
+(a) 0.0166 if the taxation year ends after December 31, 2008 and before January 1, 2010, or
+
+(b) 0.0333 if the taxation year ends after December 31, 2009, and
+
+“C” is the amount, if any, by which, the eligible senior’s adjusted income for the previous taxation year exceeds,
+
+(a) $35,000 if the eligible senior has no cohabiting spouse or common-law partner on December 31 of the previous taxation year, or
+
+(b) $45,000 if the eligible senior has a cohabiting spouse or common-law partner on December 31 of the previous taxation year.
+
+2008, c. 7, Sched. S, s. 30; 2008, c. 19, Sched. U, s. 8 (4); 2009, c. 18, Sched. 28, s. 15 (5); 2011, c. 9, Sched. 40, s. 8 (1).
+
+Application for grant
+
+(4) In order to receive a grant under this section for a taxation year, an eligible senior shall apply for the grant in the manner and at the time directed by the Ontario Minister no later than three years after the beginning of the taxation year. 2008, c. 7, Sched. S, s. 30.
+
+Exception
+
+(4.1) An eligible senior shall not apply for a grant under this section at a time when the senior is confined to a prison or similar institution. 2008, c. 19, Sched. U, s. 8 (5).
+
+Late applications for grant
+
+(4.2) Despite subsection (4), paragraph 164 (1.5) (a) of the Federal Act applies to permit the Ontario Minister to accept an application for the grant for a taxation year later than the time period set out in subsection (4). 2011, c. 9, Sched. 40, s. 8 (2).
+
+If both spouses would qualify
+
+(5) If an eligible senior and his or her cohabiting spouse or common-law partner are each entitled to a grant under this section, only one of them may apply for the grant for both of them. 2008, c. 7, Sched. S, s. 30.
+
+Exception, who may apply and receive grant
+
+(5.1) Despite subsection (5), if an eligible senior has a cohabiting spouse or common-law partner on December 31 in a taxation year ending after December 31, 2008 and claims or receives any of the following for a month or specified month that relates to that taxation year, the eligible senior and not his or her cohabiting spouse or common-law partner may apply for and receive a grant under this section for the taxation year:
+
+1. An Ontario Trillium Benefit under Part IV.1 that includes an amount for an Ontario energy and property tax credit or for a Northern Ontario energy credit.
+
+2. A Northern Ontario energy credit under Part V.6.
+
+3. An Ontario energy and property tax credit under section 101.2 or Part V.8. 2011, c. 9, Sched. 40, s. 8 (3).
+
+Notice and payment
+
+(6) If the Ontario Minister determines that an eligible senior is entitled to a grant under this section, the Ontario Minister,
+
+(a) shall send a notice to the eligible senior setting out the amount of the grant to which he or she is entitled; and
+
+(b) pay the grant to the eligible senior. 2008, c. 7, Sched. S, s. 30.
+
+Minimum grant
+
+(7) Despite subsection (3), if the amount of an eligible senior’s grant under this section for a taxation year, as otherwise calculated, is greater than $0.50 but less than $25, the amount of the grant for the year is $25. 2011, c. 9, Sched. 40, s. 8 (4).
+
+Exception, taxation years before 2011
+
+(7.1) Despite subsections (3) and (7), if the amount of an eligible senior’s grant under this section for a taxation year before 2011, as otherwise calculated, is greater than $1 but less than $25, the amount of the grant for the year is $25. 2011, c. 9, Sched. 40, s. 8 (4).
+
+Small amount
+
+(8) Despite subsection (3), if the amount of an eligible senior’s grant under this section for a taxation year, as otherwise calculated, is $0.50 or less, no grant is payable under this section. 2011, c. 9, Sched. 40, s. 8 (4).
+
+Exception, taxation years before 2011
+
+(8.1) Despite subsections (3), (7) and (8), if the amount of an eligible senior’s grant under this section for a taxation year before 2011, as otherwise calculated, is $1 or less, no grant is payable under this section. 2011, c. 9, Sched. 40, s. 8 (4).
+
+Application of other provisions
+
+(9) Sections 112, 124 and 125 apply with all necessary modifications to a notice referred to in clause (6) (a) as if the notice were a notice of assessment. 2008, c. 7, Sched. S, s. 30.
+
+Death
+
+(10) The following rules apply if an eligible senior is entitled to a grant under this section for a taxation year but dies before applying for the grant or after applying for the grant and before receiving it:
+
+1. If the eligible senior had no cohabiting spouse or common-law partner entitled to the grant for the year, the eligible senior’s estate may apply for the grant, if the senior died before applying for it, and may receive and retain the grant for which either it or the eligible senior applied for the year.
+
+2. If the eligible senior leaves a surviving co-habiting spouse or common-law partner entitled to the grant for the year, the co-habiting spouse or common-law partner, or his or her estate if he or she subsequently dies, may receive and retain the grant if the eligible senior applied for it before his or her death. 2008, c, 19, Sched. U, s. 8 (6).
+
+(11) Repealed: 2010, c. 26, Sched. 20, s. 9 (1).
+
+Amount not to be charged
+
+(12) A grant under this section or an entitlement to a grant under this section, as the case may be,
+
+(a) shall not be assigned, charged, attached or given as security; and
+
+(b) shall not be garnished. 2008, c. 7, Sched. S, s. 30.
+
+Exception, family orders
+
+(12.1) Subsection (12) does not affect or restrict the garnishment or attachment of payments under this section pursuant to the Family Orders and Agreements Enforcement Assistance Act (Canada). 2010, c. 26, Sched. 20, s. 9 (2).
+
+Repayment
+
+(13) If, after a grant is paid to an individual under this section, it is determined that the individual received a grant to which he or she is not entitled or received an amount greater than the amount to which he or she is entitled, the individual shall repay the amount or the excess amount, as the case may be, to the Ontario Minister. 2008, c. 7, Sched. S, s. 30.
+
+Exception
+
+(14) Subsection (13) does not apply if the amount that is repayable in respect of a taxation year is not more than $2. 2008, c. 7, Sched. S, s. 30.
+
+Collection
+
+(15) An amount payable to the Ontario Minister under subsection (13) constitutes a debt to the Crown and may be recovered by way of deduction or set-off or may be recovered in any court of competent jurisdiction in proceedings commenced at any time. 2008, c. 7, Sched. S, s. 30; 2008, c. 19, Sched. U, s. 8 (7).
+
+Bankruptcy
+
+(16) If an individual who is an eligible senior for a taxation year was bankrupt at any time in the previous taxation year,
+
+(a) the eligible senior is deemed to have only one taxation year in that previous year, beginning on January 1 and ending on December 31; and
+
+(b) the eligible senior’s adjusted income for that previous taxation year is deemed to be the total amount of the eligible senior’s adjusted income for the calendar year ending at the end of that taxation year. 2008, c. 7, Sched. S, s. 30.
+
+No interest payable
+
+(17) No interest is payable on the amount of a grant paid under this section or repayable by an individual under this section. 2008, c. 19, Sched. U, s. 8 (8).
+
+(18) Repealed: 2012, c. 8, Sched. 56, s. 6 (2).
+
+Section Amendments with date in force (d/m/y)
+
+2008, c. 7, Sched. S, s. 30 - 01/01/2009
+
+2008, c. 19, Sched. U, s. 8 (1-8) - 01/01/2009
+
+2009, c. 18, Sched. 28, s. 15 (1-5) - 01/01/2009
+
+2010, c. 1, Sched. 29. s. 21 - 01/01/2009; 2010, c. 23, s. 8 - 29/11/2010; 2010, c. 26, Sched. 20, s. 9 (1, 2) - 08/12/2010
+
+2011, c. 9, Sched. 40, s. 8 (1-4) - 12/05/2011
+
+2012, c. 8, Sched. 56, s. 6 (1) - 01/01/2009; 2012, c. 8, Sched. 56, s. 6 (2) - 01/04/2012
+
+2015, c. 38, Sched. 20, s. 8 (1, 2) - 10/12/2015; 2015, c. 38, Sched. 20, s. 8 (3) - 01/01/2009
+
+PART V.2
+ontario tax exemption for commercialization
+
+Definitions and interpretation
+
+Definitions

@@ -1,0 +1,18 @@
+Title: Property Tax Deferment Program benefits homeowners
+URL: https://archive.news.gov.bc.ca/releases/news_releases_2017-2021/2018FIN0023-000951.htm
+Fetched: 2026-11-28
+SHA-256 of the original: 724735cb2ccb9b90c42ad66fe2370ca873a42fa3dbf725e85991e2d3c37fae2c
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+View the printer-friendly version of this release.
+
+[image: Province of British Columbia]
+INFORMATION BULLETIN
+For Immediate Release 2018FIN0023-000951 May 17, 2018 | Ministry of Finance
+Property Tax Deferment Program benefits homeowners
+VICTORIA – Did you know you may be eligible to defer your property taxes? Property tax deferment is a provincial low-interest loan program that helps qualified homeowners pay their annual property taxes on their principal residence. Taxes can be deferred for any year the homeowner lives in the home and continues to qualify for the program. Who Can Defer Property tax deferment is available to B.C. homeowners who are 55 years or older, a surviving spouse, or eligible persons with disabilities. Deferment is also available for homeowners who financially support a dependent child. How it Helps Deferment helps seniors stay in their homes longer and allows families to focus on providing for their children. Eligible homeowners are then able to use some of the appreciation in the value of their home to pay their property taxes at a later date. How it Works You must apply each year you wish to defer your property taxes. There are two options: the Regular Program, and the Families with Children Program. For new applications to the Regular Program there is a one-time fee of $60, and a $10 annual renewal fee. For the Families with Children Program, there is no fee for applying or renewing. When you defer your annual property taxes, the Province charges interest on your tax deferment loan. The current loan rate is 1.2% for the Regular Program and 3.2% for the Families with Children Program. The deferred taxes and interest are paid when your home is sold or transferred. Learn More: Find out if you are eligible: Regular Program: https://forms.gov.bc.ca/taxes/property-tax-regular-deferment-eligibility/ Families with Children: https://forms.gov.bc.ca/taxes/property-tax-families-with-children-deferment-program-eligibility/ Learn more about property tax deferment: https://www2.gov.bc.ca/gov/content/taxes/property-taxes/annual-property-tax/defer-taxes
+Contact:
+Media Relations Ministry of Finance 250 387-1248
+
+Connect with the Province of B.C. at: news.gov.bc.ca/connect
