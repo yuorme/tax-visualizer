@@ -16,7 +16,10 @@ export class CalculationClient {
   calculate(job: CalculationJob): Promise<CalculationAnswer | undefined> {
     const key = JSON.stringify(job);
     const cached = this.cache.get(key);
-    if (cached) return Promise.resolve(cached);
+    if (cached) {
+      this.cancel();
+      return Promise.resolve(cached);
+    }
     if (this.pending?.key === key) return this.pending.promise;
     this.cancel();
     const worker = this.worker ?? new Worker(this.url);

@@ -281,6 +281,9 @@ This standalone-file run also passed worker cancellation, newest-result publicat
 assertions, with no script errors or unexpected asset requests. The numbers measure main-thread input latency;
 the numerical calculation continues asynchronously and can still take seconds. Full validation is reported
 in the PR. A six-viewport/theme comparison against `fead71c` showed no text or control-state differences.
+Chromium's page CPU throttling does not throttle dedicated workers. These measurements demonstrate input
+responsiveness, not numerical throughput on a phone. The round-2 reviewer measured input-to-final-results
+latency of 2.85 seconds normally and 2.79 seconds with page-only 4× throttling on the reviewed head.
 
 ### Independent new expectations
 
@@ -332,3 +335,23 @@ Final replay: **10/10 mutants killed, zero survivors**. Each formerly surviving 
 case: recipient age taper, Quebec retirement pool, Schedule F, Alberta individual income floors, GIS per-person
 accounting and both boundary-neighbour cases. The original four killed mutants (younger-recipient subset cap,
 RPP age rule, separate Quebec election and 50% cap) remain killed. The pristine targeted suite passes first.
+
+## Review round 2: pending surfaces and returning to cached inputs
+
+The [second review](https://github.com/yuorme/tax-visualizer/pull/242#issuecomment-7235563285) found that the
+normal-flow status was offscreen at the ledger, leaving old values looking final, and that a cache hit did
+not cancel a different unfinished job. Both new browser assertions failed on `fe22738` before the fixes.
+
+While calculating, stale household totals, chart values/order, comparison, rankings, complete ledgers,
+history tables and calculated panel summaries use `visibility: hidden`, preserving their layout boxes.
+Inputs remain available. Numeric tooltips are dismissed and suppressed until results are ready. A reserved
+status slot prevents page movement while its visible message stays fixed in the viewport, including at the
+bottom of the ledger. Pending ends after the matching result has been rendered. The regression holds real
+worker replies at the message boundary;
+at 375, 430 and desktop in light/dark it checks hidden stale values, visible status, unchanged page geometry
+and scroll position, no sideways scrolling, and restoration after the matching result arrives. It also
+checks a previously populated history table while the next comparison is pending.
+
+The calculation client cancels unfinished work before returning a cached answer; same-input pending requests
+still share their promise. The exact `7777 → 12345 → 7777` regression requires immediate termination, no new
+worker for the cache return, and the cached 7777 result. This round changes no engine code, data or goldens.

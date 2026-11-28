@@ -912,6 +912,7 @@ async function renderPage() {
     };
   };
   const busy = (pending: boolean) => {
+    if (pending) hideTip();
     document.body.dataset.calculating = String(pending);
     for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", String(pending));
     $("calculation-status").textContent = pending ? "Calculating…" : "";
@@ -945,7 +946,6 @@ async function renderPage() {
     calculator.cancel();
     res = P.map(p => ({ p, r: calc(p) }));
   }
-  busy(false);
   if (historyOpen)
     renderHistory(
       inputForHistory,
@@ -1236,6 +1236,7 @@ async function renderPage() {
   $<HTMLInputElement>("bpa-toggle").checked = useBpa;
   $("bpa-state").textContent = useBpa ? "Credits applied" : "Brackets only";
   save();
+  busy(false);
 }
 
 /** The retirement-age section for the selected person, and the notice beside results missing some of what's entered. */
@@ -2261,6 +2262,7 @@ document.querySelectorAll<HTMLElement>(".scale").forEach(renderScale);
 const tip = $("tip");
 let tipFor: HTMLElement | null = null;
 function showTip(btn: HTMLElement) {
+  if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
   const seg = segTips.get(btn);
   if (seg) tip.innerHTML = seg;

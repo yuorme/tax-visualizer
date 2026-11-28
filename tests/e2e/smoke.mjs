@@ -13,6 +13,7 @@ import { chromium } from "playwright";
 import { listYears, loadYear } from "../../src/data/load.ts";
 import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
+import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
 import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
@@ -1258,6 +1259,7 @@ const responsive = [
   ...GIS_ALLOWANCE_RESPONSIVE_STEPS,
   ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS,
   ...PENSION_SPLIT_RESPONSIVE_STEPS,
+  ...CALCULATION_PENDING_STEPS,
   [
     "layout: driving units show equivalent values without clipping",
     async p => {

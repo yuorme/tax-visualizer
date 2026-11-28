@@ -71,7 +71,7 @@ export const PENSION_CALCULATION_STEPS = [
           assert.ok(timing.trusted, "measure a Chromium input event, not a direct engine invocation");
           assert.ok(
             timing.eventMs < 500 && timing.frameMs < 500,
-            `input and next frame fit the phone budget at ${rate}x`,
+            `input handler and next frame stay responsive at ${rate}x page CPU (workers are not throttled)`,
           );
           await settle(page);
         }
@@ -112,6 +112,23 @@ export const PENSION_CALCULATION_STEPS = [
           "only newest input is published",
         );
         assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")).people[0].ord), 7777);
+        const cachedCycle = await page.evaluate(() => {
+          const before = { ...window.workerCounts };
+          const el = document.querySelector("#income");
+          for (const value of [12345, 7777]) {
+            el.value = String(value);
+            el.dispatchEvent(new Event("input", { bubbles: true }));
+          }
+          return { before, after: { ...window.workerCounts } };
+        });
+        assert.equal(
+          cachedCycle.after.terminations,
+          cachedCycle.before.terminations + 1,
+          "7777 → 12345 → cached 7777 terminates the obsolete job immediately",
+        );
+        assert.equal(cachedCycle.after.starts, cachedCycle.before.starts, "returning to cache starts no worker");
+        await settle(page);
+        assert.equal(await page.textContent("#col-ON .cv"), `${(expected.avg * 100).toFixed(1)}${suffix}`);
         const before = await page.evaluate(() => window.workerCounts);
         await page.click("#sort-geo");
         await settle(page);
