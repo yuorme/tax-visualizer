@@ -1,0 +1,206 @@
+Title: Alberta Regulation 224/2018, effective January 1, 2019, income definitions
+URL: https://kings-printer.alberta.ca/documents/gazette/2018/pdf/24_Dec31_Part2.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: a4aa3ff24def0ee6ed4d956637d8aa02ef4c6204bd906ca8437e09b2c308a2f1
+Publication date modified: 2018-12-18
+PDF pages: 19-23 of 171
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 171 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2018
+AR 223/2018 INCOME AND EMPLOYMENT SUPPORTS
+- 978 -
+12 Schedule 5 is repealed.
+13 This Regulation comes into force on January 1, 2019.
+--------------------------------
+Alberta Regulation 224/2018
+Seniors Benefit Act
+SENIORS BENEFIT ACT GENERAL
+AMENDMENT REGULATION
+Filed: December 11, 2018
+For information only: Made by the Lieutenant Governor in Council (O.C. 389/2018)
+on December 11, 2018 pursuant to section 6 of the Seniors Benefit Act.
+1 The Seniors Benefit Act General Regulation (AR 213/94)
+is amended by this Regulation.
+2 Section 1 is repealed and the following is substituted:
+Interpretation
+1(1) In this Regulation,
+(a) “Alberta resident” means a person lawfully entitled to remain
+in Alberta who makes his or her home and is ordinarily
+present in Alberta, but does not include a tourist, transient or
+visitor to Alberta;
+(b) “child” includes a foster child and any other person in respect
+of whom a senior is known as the parent of the person in the
+community in which they live;
+(c) “dependant” means an unmarried child under the age of 21
+years who is wholly dependent on the senior for support, an
+unmarried child less than 25 years of age who is in full time
+attendance at an accredited educational institute and an
+unmarried child 21 years of age or more but less than 65,
+who is wholly dependent on the senior by reason of mental or
+physical infirmity;
+(d) “lodge” means a facility that receives funding under the
+Lodge Assistance Program Regulation (AR 406/94).
+(2) For the purposes of the Act,
+
+--- PDF page 20 of 171 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2018
+AR 224/2018 SENIORS BENEFIT
+- 979 -
+(a) “adult interdependent partner” means the adult
+interdependent partner of a senior who lives with the senior
+or was living with the senior immediately before entering
+into a long-term care centre;
+(b) “designated assisted living unit” means the part of a
+residential facility approved by the Minister as a designated
+assisted living unit where residents are admitted or
+discharged by a regional health authority on the basis of
+health needs;
+(c) “income for calculating benefits” means the total income less
+the following deductions: Old Age Security payments,
+Canada Pension Death benefits, Social Assistance payments,
+Federal Guaranteed Income Supplement, Federal Spouse’s
+Allowance, Registered Retirement Savings Plan
+contributions, the greater of employment income up to a
+maximum of $3600 and other employment expenses allowed
+under the Income Tax Act (Canada) and registered pension
+plan contributions and carrying charges and interest expense
+up to the amount of the associated annuity income from a
+reverse mortgage;
+(d) “long-term care centre” means a nursing home or auxiliary
+hospital in Alberta;
+(e) “senior” means a person who is 65 years of age or older;
+(f) “senior couple” means 2 individuals who are the spouses or
+adult interdependent partners of each other and at least one of
+whom is a senior;
+(g) “single senior” means a senior who does not have a spouse or
+adult interdependent partner;
+(h) “spouse” means the spouse of a senior who lives with the
+senior or was living with the senior immediately before
+entering into a long-term care centre;
+(i) “total income” means,
+(i) in respect of a person or each individual in a senior
+couple,
+(A) the total income shown on line 150 less the amount
+shown on line 125 of the Notice of Assessment in
+respect of the income tax return filed by the person
+under the Income Tax Act (Canada), or
+
+--- PDF page 21 of 171 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2018
+AR 224/2018 SENIORS BENEFIT
+- 980 -
+(B) if a Notice of Assessment is not available, the
+amount that is determined by the Minister using
+the same income information that would have been
+used by the person to report total income on line
+150 of an income tax return less the amount that
+would have been used by the person on line 125 of
+an income tax return,
+(ii) in respect of a senior couple, the sum of each
+individual’s total income determined in accordance with
+subclause (i), and
+(iii) in respect of a senior couple where the 2 individuals
+have jointly elected to split pension income, the sum of
+(A) the amount shown on line 150 less the amount
+shown on line 210 and 125 of the Notice of
+Assessment in respect of the income tax return
+filed under the Income Tax Act (Canada) by the
+individual who is receiving the pension, and
+(B) the amount shown on line 150 less the amount
+shown on line 125 of the Notice of Assessment in
+respect of the income tax return filed under the
+Income Tax Act (Canada) by the other individual,
+where the amount deducted on line 210 of the Notice of
+Assessment of the individual who is receiving the
+pension and the amount claimed on line 116 of the other
+individual’s Notice of Assessment are the same.
+(3) For the purposes of subsection (2)(c), the income for calculating
+benefits for a senior couple is the total of the individuals’ incomes
+for calculating benefits.
+3 The following is added after section 1:
+Adjustment dates
+1.1 For the purposes of the Act,
+(a) the accommodation adjustment date is June 1,
+(b) the benefit adjustment date is July 1, and
+(c) the CPI adjustment date is January 1.
+4 Section 3(1)(c) is amended by striking out “of the Schedule”
+and substituting “of the Act”.
+
+--- PDF page 22 of 171 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2018
+AR 224/2018 SENIORS BENEFIT
+- 981 -
+5 Section 4 is amended by striking out “with the Schedule”
+and substituting “with the Act”.
+6 Section 8.1 is repealed and the following is substituted:
+Special needs component
+8.1(1) An applicant is eligible for a discontinuous special needs
+component of a benefit if
+(a) the applicant meets the requirements of section 3(1)(a), (b),
+(d) and (e),
+(b) the applicant is not disqualified from receiving a benefit
+under section 3(1.1) or (3), and
+(c) the applicant’s total income is less than the amount set out in
+section 9 of the schedule to the Act.
+(2) The Minister may by order classify the discontinuous special
+needs component into primary and secondary funded items and may,
+in the order, designate
+(a) the categories of primary funded items and secondary funded
+items,
+(b) any additional or other eligibility criteria, factors and
+conditions that must be met in respect of each funded item,
+(c) the maximum number of each funded item that may be
+provided and the frequency with which each may be
+provided to any person either annually or in a lifetime, or
+both, and
+(d) the maximum amount that may be paid for each funded item
+and whether that amount is subject to adjustment under
+section 2.2(5) of the Act.
+(3) An order made under subsection (2) is to be treated as a
+document incorporated by reference into this Regulation.
+7 Section 8.2 is amended by striking out “section 8.1” and
+substituting “section 10 of the Schedule to the Act or section 8.1 of
+this Regulation”.
+8 Section 9(1) is repealed and the following is substituted:
+
+--- PDF page 23 of 171 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2018
+AR 224/2018 SENIORS BENEFIT
+- 982 -
+Appeals
+9(1) A person may appeal the following in writing to the Minister in
+respect of a benefit or a component of a benefit under the Act:
+(a) a decision with respect to eligibility under section 3;
+(b) a decision with respect to the amount of a benefit under the
+Act.
+9 The Schedule is repealed.
+10 The Seniors’ Home Adaptation and Repair Regulation
+(AR 107/2016) is amended
+(a) in section 1(3)(b) by striking out “under the Seniors
+Benefit Act General Regulation (AR 213/94)” and
+substituting “under the Seniors Benefit Act”;
+(b) in section 8(1)(c) by striking out “under section 8.1(1)
+of the Seniors Benefit Act General Regulation (AR 213/94)”
+and substituting “under the Seniors Benefit Act”.
+11 This Regulation comes into force on January 1, 2019.
+--------------------------------
+Alberta Regulation 225/2018
+Post-secondary Learning Act
+ATHABASCA UNIVERSITY AMENDMENT REGULATION
+Filed: December 11, 2018
+For information only: Made by the Lieutenant Governor in Council (O.C. 390/2018)
+on December 11, 2018 pursuant to sections 33, 34 and 35 of the Post-secondary
+Learning Act.
+1 The Athabasca University Regulation (AR 50/2004) is
+amended by this Regulation.
+2 Section 3(1) is amended by adding the following after
+clause (d):
+(e) additional persons appointed by the Lieutenant Governor in
+Council on the recommendation of the Minister.

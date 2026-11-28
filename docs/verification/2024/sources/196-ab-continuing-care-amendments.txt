@@ -1,0 +1,203 @@
+Title: Alberta Regulations 22/2024 section 22 and 23/2024, continuing-care terminology and adjustment date
+URL: https://kings-printer.alberta.ca/documents/gazette/2024/pdf/05_Mar15_Part2.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c5f176600b35197e042d47c5f292e5d4bc1dd74018d2ef63b99aa656072830a6
+Publication date modified: 2024-03-04
+PDF pages: 77-81 of 90
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 77 of 90 ---
+
+THE ALBERTA GAZETTE, PART II, MARCH 15, 2024
+AR 22/2024 CONTINUING CARE
+- 95 -
+(2) Sections 9(5), (6) and (7), 10(2), 14(2) and 26(1.1) are
+repealed.
+19(1) The Personal Directives Regulation (AR 99/2008) is
+amended by this section.
+(2) Section 1 is amended
+(a) in subsection (1)(g)
+(i) by repealing subclauses (i) and (ii) and
+substituting the following:
+(i) a continuing care home as defined in the
+Continuing Care Act,
+(ii) a supportive living accommodation as
+defined in the Continuing Care Act,
+(ii) in subclause (iii) by striking out “or auxiliary
+hospital”;
+(b) in subsection (2)(e)(ii) by striking out “director”
+wherever it occurs and substituting “operator”.
+20(1) The Pesticide (Ministerial) Regulation (AR 43/97) is
+amended by this section.
+(2) Section 3(3)(b) is amended by striking out “nursing home”
+and substituting “continuing care home as defined in the
+Continuing Care Act”.
+21(1) The Protection for Persons in Care Regulation
+(AR 97/2010) is amended by this section.
+(2) Section 3(a) is repealed.
+22(1) The Seniors Benefit Act General Regulation
+(AR 213/94) is amended by this section.
+(2) Section 1 is amended
+(a) in subsection (1)
+(i) by renumbering clause (a) as clause (a.1) and
+adding the following before clause (a.1):
+
+--- PDF page 78 of 90 ---
+
+THE ALBERTA GAZETTE, PART II, MARCH 15, 2024
+AR 22/2024 CONTINUING CARE
+- 96 -
+(a) “adult interdependent partner” means the adult
+interdependent partner of a senior who lives with
+or was living with the senior immediately before
+entering into a continuing care home;
+(ii) by adding the following after clause (d):
+(e) “spouse” means the spouse of a senior who lives
+with or was living with the senior immediately
+before entering into a continuing care home.
+(b) in subsection (2)
+(i) by repealing clauses (a) and (b) and
+substituting the following:
+(a) “adult interdependent partner” means the adult
+interdependent partner of a senior
+(i) who was living with the senior immediately
+before entering into a long‑term care centre,
+with respect to individuals to whom section 5
+or 7(1)(b) of the Schedule to the Act applies,
+or
+(ii) who lives with or was living with the senior
+immediately before entering into a continuing
+care home, with respect to individuals to
+whom section 7(1)(a) of the Schedule to the
+Act applies;
+(a.1) “continuing care home” means a continuing care
+home as defined in the Continuing Care Act;
+(b) “designated assisted living unit” means the part of
+a continuing care home that was approved by the
+Minister as a designated assisted living unit where
+residents are admitted or discharged by a regional
+health authority on the basis of health needs before
+the coming into force of the Continuing Care Act;
+(ii) by repealing clause (d) and substituting the
+following:
+(d) “long-term care centre” means a nursing home
+under the Nursing Homes Act, RSA 2000 cN-7, or
+an auxiliary hospital under the Hospitals Act;
+(iii) by repealing clause (h) and substituting the
+following:
+
+--- PDF page 79 of 90 ---
+
+THE ALBERTA GAZETTE, PART II, MARCH 15, 2024
+AR 22/2024 CONTINUING CARE
+- 97 -
+(h) “spouse” means the spouse of a senior who
+(i) was living with the senior immediately before
+entering into a long‑term care centre, with
+respect to individuals to whom section 5 or
+7(1)(b) of the Schedule to the Act applies, or
+(ii) lives with or was living with the senior
+immediately before entering into a continuing
+care home, with respect to individuals to
+whom section 7(1)(a) of the Schedule to the
+Act applies;
+(3) Section 3(5) is repealed and the following is substituted:
+(5) An individual is not eligible for the supplementary
+accommodation assistance component of the benefit if
+(a) the individual lives in accommodation other than a
+continuing care home,
+(b) the individual lives in a continuing care home and is wholly
+exempt from paying the applicable accommodation charge
+under section 9(3) of the Continuing Care Act, or
+(c) the individual lives in a continuing care home and
+(i) is partially exempt from paying the applicable
+accommodation charge under section 9(3) of the
+Continuing Care Act, and
+(ii) the monthly average of the previous year’s total income,
+not including any supplementary accommodation
+assistance component of the benefit or Canada Pension
+Death benefit paid to the individual in that year, of the
+individual and, if applicable, the individual’s spouse or
+adult interdependent partner, is equal to or greater than
+the sum of
+(A) the portion of the accommodation charge the
+individual is required to pay, and
+(B) the monthly disposable income amount calculated
+in accordance with section 7(2)(a) of the Schedule
+to the Act.
+23(1) The Social Housing Accommodation Regulation
+(AR 244/94) is amended by this section.
+
+--- PDF page 80 of 90 ---
+
+THE ALBERTA GAZETTE, PART II, MARCH 15, 2024
+AR 22/2024 CONTINUING CARE
+- 98 -
+(2) Section 1(1) is amended by adding the following after
+clause (e):
+(e.1) “continuing care home” means a continuing care home as
+defined in the Continuing Care Act;
+(3) Sections 6.2 and 11.1 are amended by striking out
+“auxiliary hospital, nursing home” and substituting “continuing
+care home”.
+24(1) The Temporary Employment and Job Creation
+Programs Regulation (AR 33/2010) is amended by this
+section.
+(2) Section 2(g) is repealed and the following is substituted:
+(g) a society under the Societies Act operating a continuing care
+home under the Continuing Care Act;
+25(1) The Workers’ Compensation Regulation
+(AR 325/2002) is amended by this section.
+(2) Schedule A is amended by striking out
+medical and dental services, provision of, except when those services
+are provided by a regional health authority or a subsidiary health
+corporation under the Regional Health Authorities Act, a public
+hospital as defined in section 0.1(m) of the Health Facilities Act,
+long-term care facilities, including nursing homes, home care
+services and supportive living accommodation, emergency
+response or paramedic services or manufacturers of medical or
+dental devices;
+and substituting
+medical and dental services, provision of, except when those
+services are provided by a regional health authority or a
+subsidiary health corporation under the Regional Health
+Authorities Act, a public hospital as defined in section 0.1(m) of
+the Health Facilities Act, a continuing care home operator,
+supportive living accommodation operator or home and
+community care provider as defined in the Continuing Care Act,
+emergency response or paramedic services or manufacturers of
+medical or dental devices;
+26 This Regulation comes into force on April 1, 2024.
+
+--- PDF page 81 of 90 ---
+
+THE ALBERTA GAZETTE, PART II, MARCH 15, 2024
+- 99 -
+Alberta Regulation 23/2024
+Seniors Benefit Act
+SENIORS BENEFIT ACT
+GENERAL AMENDMENT REGULATION
+Filed: February 28, 2024
+For information only: Made by the Lieutenant Governor in Council (O.C. 35/2024)
+on February 28, 2024 pursuant to section 6 of the Seniors Benefit Act.
+1 The Seniors Benefit Act General Regulation (AR 213/94)
+is amended by this Regulation.
+2 Section 1.1(a) is amended by striking out “June 1” and
+substituting “July 1”.
+3 This Regulation comes into force on April 1, 2024.
+--------------------------------
+Alberta Regulation 24/2024
+Environmental Protection and Enhancement Act
+ENVIRONMENTAL ASSESSMENT
+(MANDATORY AND EXEMPTED ACTIVITIES)
+AMENDMENT REGULATION
+Filed: February 28, 2024
+For information only: Made by the Lieutenant Governor in Council (O.C. 37/2024)
+on February 28, 2024 pursuant to section 59 of the Environmental Protection and
+Enhancement Act.
+1 The Environmental Assessment (Mandatory and
+Exempted Activities) Regulation (AR 111/93) is amended by
+this Regulation.
+2 Schedule 1 is amended in item (b) by adding “of ore” after
+“tonnes”.

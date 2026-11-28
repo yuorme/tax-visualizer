@@ -1,0 +1,76 @@
+Title: Alberta Seniors Benefit thresholds rates and percentages July 2023
+URL: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/1e2e1304-14ab-48f9-9e3f-903cb74b5403/download/scss-seniors-benefit-thresholds-rates-percentages-2023-07.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c06b38f5b33b478af4e910008487cd48bfbf516edc84192a3a3f501c475cc2ad
+Publication date modified: 2023-12-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Classification: Public
+Alberta Seniors Benefit
+Thresholds, rates and percentages
+Alberta Seniors Benefit
+Provides a benefit to eligible seniors with low income to assist with living expenses.
+Period January 1, 2023 - June 30, 2023 July 1, 2023 - December 31, 2023
+Single Couple Single Couple
+Total income thresholds Threshold: $29,630 Threshold: $48,120 Threshold: $31,080 Threshold: $50,720
+Non-Deductible Income Amounts Threshold: $22,145 Threshold: $33,150 Threshold: $22,745 Threshold: $34,050
+Residence Type:
+Homeowner, Renter, Lodge
+Resident, Long-term Care,
+Max benefit: $3,637
+Percentage: 16.36
+Max benefit: $5,455
+Percentage: 16.40
+Max benefit: $3,637
+Percentage: 15.93
+Max benefit: $5,455
+Percentage: 15.96
+Designated Supportive Living
+Residence Type:
+Other
+Max benefit: $2,534
+Percentage: 11.41
+Max benefit: $5,066
+Percentage: 15.24
+Max benefit: $2,534
+Percentage: 11.11
+Max benefit: $5,066
+Percentage: 14.83
+• Maximum benefits are listed in annual amounts. To calculate the monthly Alberta Seniors Benefit: begin with the applicable
+Maximum Benefit subtract [income used to calculate benefits multiplied by applicable percentage] divide by 12.
+• Minimum Benefit: $10 per month | Negative Result: Not eligible for benefit
+Supplementary Accommodation Benefit
+Provides a benefit to eligible seniors with low income who entered long-term care or designated supportive living
+after October 1, 2007.
+Period January 1, 2023 - June 30, 2023 Effective July 1, 2023
+Residence Type:
+Long-Term Care, Designated
+Supportive Living
+Maximum benefit: $8,460
+Private room rate: $2,201
+Monthly disposable income: $342
+Maximum benefit: $8,460
+Private room rate: $2,201
+Monthly disposable income: $342
+• Maximum benefits are listed in annual amounts. To calculate the monthly Supplementary Accommodation Benefit: begin
+with the monthly long-term care private room rate add the monthly disposable income, subtract senior's previous year’s
+monthly total income (less any Supplementary Accommodation Benefit provided to the senior in that previous year). The
+difference is the senior's monthly benefit to a maximum of $705.
+• Minimum Benefit: $10 per month | Maximum Benefit: $705 per month Negative Result: Not eligible for benefit.
+Provides a benefit to eligible seniors with low income who resided in long-term care or designated supportive living
+before October 1, 2007.
+Period January 1, 2023 - June 30, 2023 Effective July 1, 2023
+Residence Type:
+Long-Term Care, Designated
+Supportive Living
+Maximum benefit: $16,797
+Percentage: 75.85
+Maximum benefit: $16,797
+Percentage: 75.85
+• Maximum benefits are listed in annual amounts.
+open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages
+©2023 Government of Alberta | July 1, 2023 | Seniors, Community and Social ServicesSuperseded
