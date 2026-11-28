@@ -1,9 +1,10 @@
 # Milestone 3 retro: Seniors
 
-Milestone 3 closed on November 27, 2026, when PR #242 merged #20. The work ran in two periods: November 4–6, covering
-#17, #18, #19, #21, #205 and #206, and November 6–27, covering #22 (split into #222–#227) and #20. On November 6 the user
-paused process changes. Codex was also out of quota, so #22's slices ran on Claude. Work resumed on Codex on November 27.
-#16, #138, #145, #146 and #147 closed earlier and have no token record here; #146 is in the milestone 2 retro.
+Milestone 3 closed on November 27, 2026, when PR #242 merged #20. The work ran in two periods: November 4–6,
+covering #17, #18, #19, #21, #205 and #206, and November 6–27, covering #22 (split into #222–#227) and #20. On
+November 6 the user paused process changes. Codex was also out of quota, so #22's slices ran on Claude. Work resumed
+on Codex on November 27. #16, #138, #145 and #147 closed before this orchestrator's records began: their agent, model,
+effort, tokens and rounds are unknown here. #146 is in the milestone 2 retro.
 
 ## Per issue
 
@@ -28,7 +29,7 @@ November 6 ran at `medium`.
 | #22 research, no PR | Normal, Sol `xhigh` | 345k / 21.3M + 749k / 32.6M spawned | None | | Replaced by the regional split below |
 | #222 shared shape (#229) | Normal, Sonnet `xhigh` | About 400k with review | Opus | 2 | Credits read the bill as entered, so gross and net bills gave different burdens |
 | #223 BC, MB (#230) | Normal, Sonnet `xhigh` | About 520k with review | Opus | 3 | Manitoba custom bill lost its credit; BC supplement double counted on net bills |
-| #227 BC, MB page (#231) | Simple UI, Sonnet `high` | About 241k with review | Sonnet `high` | 1 | |
+| #227 BC, MB page (#231) | Simple UI, Sonnet `high` | About 241k with review | Sonnet `high`, same-agent review | 1 | |
 | #224 ON, QC (#233) | Normal, Sonnet `xhigh`, two coder sessions | 303k + 217k | Astra, 144k | 2 | Toronto missing from bill-reflected programs; 3 surviving mutants |
 | #225 Atlantic (#234) | Normal, Sol `xhigh` | 201k, 234k after fixes | Astra, 131k | 2 | 2 surviving mutants; 30 NS golden cells |
 | #226 territories (#235) | Normal, Sol `xhigh` | 187k, 220k after fixes | Astra, 119k | 2 | 1 surviving mutant; 215 Yukon golden cells |
@@ -37,14 +38,14 @@ November 6 ran at `medium`.
 | #211, #212 | Simple, not recorded | Not recorded | Astra `medium`, 18k and 22k | 1 each | |
 | #214 | Simple, not recorded | Not recorded | Sol and Astra `medium`, 97k + 69k | 3 | Review resumed on the wrong model |
 | #218 | Simple, Sonnet `medium` | 43k | Opus, 21k | 1 | User merged; backtick fix went to #221 |
-| #228 regional rule | Simple, not recorded | Not recorded | 1 approval | 1 | |
+| #228 regional rule | Simple, Claude, model not recorded | Not recorded | Sonnet `high`, same-agent review, tokens not recorded | 1 | |
 
 Post-merge Opus audits, requested by the user to test Astra's reviews, cost 292k (#195) and 251k (#198). Both stopped at
 the 60-turn limit. The #195 audit found the #205 defect; together they produced the #206 test gaps.
 
 Fourteen of 17 merged feature pull requests needed more than one round. Every round after the first fixed something
-real; none was a disagreement. Claude's weekly use was 78% on November 6, reached the user's 97% cap during #224, read 6%
-on November 27 and 14% at the close.
+real; none was a disagreement. Claude's weekly use was 78% on November 6, reached the user's 97% cap during #224, read
+6% on November 27 and 14% at the close.
 
 ## The regional split
 
@@ -53,7 +54,8 @@ issues by region (PR #228). #22 then ran as six slices: a shared engine shape, t
 merged, in at most 3 rounds each, for about 2.5M tokens across Claude and Codex. The two Codex regional slices cost
 365k (#225) and 339k (#226) with review, against #21's 2.5M uncached for one 13-jurisdiction issue. The figures mix
 Claude totals with Codex uncached tokens, so they are indicative only. Each slice also stayed small enough to review:
-the blocking bugs in #229, #230 and #233 were each in one region's rule.
+#230's and #233's blocking bugs were each in one region's rule. #229's was in the shared engine shape and showed in
+both its test provinces, Ontario and Manitoba.
 
 ## What the session logs changed
 
@@ -70,8 +72,8 @@ the blocking bugs in #229, #230 and #233 were each in one region's rule.
 
 ## Sol against Astra
 
-Sol `xhigh` coded #206, #225, #226 and #20. Without spawning, its regional slices cost about 200k each before review, and
-#20 cost 766k over three rounds. #19, the closest Astra-coded engine issue, cost 550k. That is still not a like-for-like
+Sol `xhigh` coded #206, #225, #226 and #20. Its regional slices cost about 200k each before review, and #20 cost 766k
+over three rounds. #19, the closest Astra-coded engine issue, cost 550k. That is still not a like-for-like
 comparison, and token counts aren't credits.
 
 ## Two reviewers on #217
@@ -100,8 +102,8 @@ request isn't a trend, and no later issue was reviewed twice.
 - **Usage limits:** Claude's 5-hour limit stopped a #223 fix mid-round; it resumed cleanly after the reset. The 97% cap
   paused #224–#226 and #20 from November 7 to 27, during the user's vacation.
 - **Push denied:** auto mode refused #224's `git push` as a destructive action, and refused the AGENTS.md form
-  `[ "$(gh pr view N ...)" = OPEN ] && git push` even after the user added an allow rule. Two separate commands, checking
-  the state and then pushing, worked for every later push on #224, #225, #226 and #20. The cause is unknown.
+  `[ "$(gh pr view N ...)" = OPEN ] && git push` even after the user added an allow rule. Two separate commands,
+  checking the state and then pushing, worked for every later push on #224, #225, #226 and #20. The cause is unknown.
 - **Wrong model on resume:** `codex exec resume` without `-m` dropped Sol to Astra on #214's review, costing 69k. Fixed
   in `CLAUDE.md`.
 - **Push failures:** `remote: fatal error in commit_refs` recurred on several early pushes and cleared by itself.
@@ -120,4 +122,4 @@ split, proposed during the milestone, merged as #228.
    the user set on November 27, and its `tokens used` line says resumed sessions report a running total.
 
 Next retro: check whether regional slices keep their cost near 200k a region, and whether
-a resumed coder keeps rounds after the first under half of round 1's cost, as #20's did.
+a resumed coder keeps each round after the first below round 1's cost, as #20's did (236k and 130k against 400k).
