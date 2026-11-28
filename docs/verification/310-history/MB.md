@@ -14,9 +14,11 @@ The **2022–2024 Renters Tax Credit fits the 2025 renter handler**, with the ex
 no separate Renters Tax Credit in 2019–2021: tenants instead used the EPTC's rent-based occupancy cost.
 Omit the nonexistent program's YAML, rather than declaring a zero entitlement.
 
-Three official-source differences must survive the handoff: the 2021 rebate's $353 paper-form cap versus
-$352.50 statutory cap; the 2019–2020 age-55 credit's optional income table; and the 2022–2024 age-55
-credit's different residual-tax ordering in the statute and CRA forms. Details and counterexamples follow.
+Four official-source differences must survive the handoff: the 2021 rebate's $353 paper-form cap versus
+$352.50 statutory cap; the 2019–2020 age-55 credit's optional income table; its advance-dependent
+statutory residual versus the forms' total-entitlement deduction; and the 2022–2024 age-55 credit's
+different residual-tax ordering. Use the statutory basis for both residual calculations, retaining the
+administrative discrepancies and counterexamples below.
 
 ## Sources and precise locations
 
@@ -231,13 +233,13 @@ The annual formula has no cent discrepancy at $40,000 in these years.
 
 ## Historical age-55 School Tax Credit for Homeowners
 
-This refundable credit is additional to EPTC and the senior rebate, only against the remaining eligible
-school cost. HATC's 2025 introduction repealed it; the #22 note's exclusion of it is **not** a historical
+This refundable credit is additional to EPTC and the senior rebate, subject to income and school/occupancy
+cost caps. HATC's 2025 introduction repealed it; the #22 note's exclusion of it is **not** a historical
 no-program finding. `seniorAge: 65` from the 2025 handlers cannot stand in for its claimant age 55.
 
 | Effective tax year | Maximum before tax cap | Income taper above 15000 | Income endpoint | Residual-cost shape | Locations |
 |---|---:|---:|---:|---|---|
-| 2019 | 175 | 2%, or elected official table | 23750 formula; table pays $1 below 23800 | Three-way minimum including $160 school-tax floor | F19 p.4 lines 43–52; L19 s.5.5(2)–(3); T19 |
+| 2019 | 175 | 2%, or elected official table | 23750 formula; table pays $1 below 23800 | Three-way minimum including $160 school-tax floor; statutory residual depends on advance | F19 p.4 lines 43–52; L19 s.5.5(2)–(3); T19 |
 | 2020 | 175 | 2%, or elected official table | Same | Same | F20 p.4 lines 43–52; L20 s.5.5(2)–(3); T20 |
 | 2021 | 131.25 | 1.5% | 23750 | Remaining scaled occupancy cost after EPTC and S | F21 p.4 lines 47–59; A21 s.11; L21 s.5.5(2) |
 | 2022 | 109.375 statutory; 109.38 form | 1.25% | 23750 | Eligible-school-tax formula; statute/form difference below | F22 p.4 lines 59–71; A22 s.12; L22 s.5.5(2) |
@@ -249,12 +251,33 @@ A22 s.77(8) applies the replacement from 1 January 2022. The 2022 exact maximum 
 `0.625 × 175`; retain it internally if using the continuous statute formula. The form explicitly prints
 109.38, so its extra half-cent is an administrative precision difference, not an estimate.
 
-For 2019/2020 let `C = T + 0.20 × R`. Before the form's Rent Assist/social-assistance adjustments:
+For 2019/2020 let `C = T + 0.20 × R`. `E` still includes the advance. Let
+`K = max(0, E − advance)` be the statutory tax-return EPTC amount under s.5.4(3)–(4), after deducting
+the advance. Before the Rent Assist/social-assistance adjustments, the two calculations are:
 
 ```text
-H = max(0, min(incomeAmount, max(0, T − 160 − S), max(0, C − E)))
+statute H = max(0, min(incomeAmount, max(0, T − 160 − S), max(0, C − K)))
+CRA form H = max(0, min(incomeAmount, max(0, T − 160 − S), max(0, C − E)))
 incomeAmount, statutory formula = max(0, 175 − 0.02 × max(0, I − 15000))
 ```
+
+**Implementation basis: use the statute.** L19/L20 s.5.5(2)(c), PDF pp.85–86, subtract the EPTC amount
+computed under s.5.4(3)–(4), PDF p.84, which has already deducted the school-tax reduction (advance).
+Thus the statutory occupancy-cost residual is `C − (E − advance)` in the ordinary non-negative case.
+F19/F20 p.4 lines 49–51 instead subtract line 28, the total entitlement before the advance, yielding
+`C − E`. Keep that form calculation as an administrative discrepancy, not the model's entitlement basis.
+
+For a full-year owner aged 60 with I=0, T=C=750, R=0, advance=700, E=700 and S=0, K is zero.
+The income amount is 175 and the school-tax cap is `750 − 160 = 590`:
+
+```text
+statute H = min(175, 590, 750 − 0) = 175
+CRA form H = min(175, 590, 750 − 700) = 50
+```
+
+The advance is therefore a required separate fact for the statutory calculation; a gross tax bill and
+total EPTC entitlement alone are insufficient. With no advance in the same example, K=700 and both
+calculations give 50. Do not assume an unknown advance is zero or deduct it a second time from `C`.
 
 L19/L20 s.5.5(3) expressly allow an approved table instead of that income formula. T19/T20 pay 175 for
 income under 15100, 173 for 15100–15199.99, then decline by $2 per $100 band, reaching $1 for
@@ -266,7 +289,8 @@ In 2021, `H = min(max(0, 131.25 − 0.015 × max(0, I − 15000)), max(0, q × C
 The $160 cap and table election were removed by A21 s.11. In 2022 the rental component disappears from
 EPTC and s.5.5 is rewritten around eligible school taxes.
 
-**Unresolved 2022–2024 residual ordering:** A22 s.12 and L22/L24 s.5.5(2) put `q` outside the minimum:
+**2022–2024 implementation basis: use the statutory ordering.** A22 s.12(2) explicitly moves `q`
+outside the minimum, as reflected in L22/L24 s.5.5(2):
 
 ```text
 statute H = q × min(max(0, T − E − S), max(0, 175 − 0.02 × max(0, I − 15000)))
@@ -276,14 +300,16 @@ CRA form H = min(maximum − rate × max(0, I − 15000), max(0, q × T − E �
 Both use total EPTC, since statutory EPTC claim plus school-tax reduction equals `E`. The ordinary
 percentage rebate is not an EPTC advance; F24 p.2 footnote (2) says not to deduct it from school taxes.
 For a 60-year-old in 2024 with I=0, T=750, E=350 and S=0, the statute gives **87.50** while F24
-lines 67–72 give **25**. This difference is material, not rounding. The form ordering keeps total school
-relief within T in this example. Implementer/reviewer must resolve or explicitly scope this boundary
-before claiming complete age-55 coverage; an `estimated` amount does not resolve conflicting official rules.
+lines 67–72 give **25**. Use **87.50** for the project's continuous statutory-entitlement model; retain
+**25** as the documented administrative form result. This difference is material, not rounding.
+Keeping relief within gross school tax does not authorize replacing the enacted s.12(2) ordering.
+The statutory result is not an estimate, and the form discrepancy must remain visible in verification notes.
 
 **Program decision:** none of the 2025 IDs represent this credit. Suggested historical IDs are
-`mb-homeowners-school-tax-assistance-table` for 2019/2020 (retaining the table/formula election),
+`mb-homeowners-school-tax-assistance-table` for 2019/2020 (retaining the table/formula election and
+advance-dependent statutory residual),
 `mb-homeowners-school-tax-assistance-occupancy` for 2021, and
-`mb-homeowners-school-tax-assistance-eligible-tax` for 2022–2024 after resolving the ordering question.
+`mb-homeowners-school-tax-assistance-eligible-tax` for 2022–2024, with the percentage outside the minimum.
 These are proposals, not IDs accepted by the current schema. Do not paste them into data without handlers.
 
 F19/F20 p.4 and F21 p.4 also subtract Rent Assist from the combined property-credit subtotal; all annual
@@ -355,9 +381,11 @@ historical STAT 55+ award schedule or equate it with the tax-return homeowners c
 to that separate program, collect its Act/form award rules and add its own program ID. Rent Assist remains
 the separate #216 scope identified by #22.
 
-No required 2025-handler scalar or reference rate remains unsourced. Remaining implementation questions:
+No required 2025-handler scalar or reference rate remains unsourced. Implementation decisions and remaining questions:
 
-1. Resolve the 2022–2024 age-55 statutory/form residual ordering, with the T=750 counterexample above.
+1. Implement the statutory age-55 residuals: 2019/2020 subtract K after the advance; 2022–2024 put q
+   outside the minimum. Preserve both T=750 statute/form counterexamples as separate correctness cases,
+   including the 2019/2020 no-advance comparison; these implementation bases are resolved by review.
 2. Record the 2021 352.50/353 and 2022 109.375/109.38 filing precision choices explicitly in tests/notes.
 3. Preserve the 2019/2020 table election and identify whether the model exposes it or selects the lawful
    maximizing method. Test I=15050, 23750, 23799.99 and 23800; do not silently remove the election.
@@ -371,7 +399,7 @@ goldens and targeted tests without recapturing unrelated baselines.
 
 ## Validation
 
-Completed with Node 26 after merging `origin/main` (already up to date):
+Initial research-pass validation with Node 26, after merging the then-current `origin/main`:
 
 - `node scripts/check-docs.mjs`: passed; all local note links resolve.
 - `npm ci`: passed, including the required fresh install after the merge.
@@ -382,3 +410,7 @@ Completed with Node 26 after merging `origin/main` (already up to date):
 - `npm run format`: no fixes applied. `git diff --check`: passed. All 15 new extracts match their index
   entries, and existing index rows are preserved. `check-scope` reports `docs_only=false` because of the
   cached `.txt` publications, so the full application checks were run despite this being research only.
+
+Review correction: reread L19/L20 ss.5.4(3)–(4), 5.5(2)(c), F19/F20 lines 49–51 and A22 s.12(2).
+Recalculated the 2019/2020 advance=700 and advance=0 examples and the 2022–2024 percentage-ordering
+example above. The Markdown checker and `git diff --check` passed after merging current `origin/main`.
