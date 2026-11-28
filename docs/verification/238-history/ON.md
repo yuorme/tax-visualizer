@@ -132,9 +132,10 @@ base, claimant rules and refundability are unchanged. The enhancement ends befor
 no ready-to-paste 2021 block. No year check belongs in `ontario-care`.
 
 Algebraically, the current engine could reproduce the amount with `maxRate: 0.90` and `decrement: 0.024`,
-but those are derived effective rates, not the published line 7 schedule. This would also change the meaning
-of the reported rate. Do not present those values as directly sourced data; this note recommends preserving
-the official base-rate/top-up distinction in a new program. No such derived values are used in the blocks.
+but those are derived effective rates, not the published line 7 schedule. Their derivations are
+`0.75 × 1.2` and `0.02 × 1.2`; that encoding would need `estimated: true` under the repository's sourcing rule.
+It would also change the meaning of the reported rate. This note recommends preserving the official
+base-rate/top-up distinction in a new program. No such derived values are used in the blocks.
 
 The implementing coder should also extend the Ontario CARE dispatches in the household boundary sampler and
 pension-splitting code to recognize the enhanced program. Those currently select `ontario-care` explicitly.
@@ -146,7 +147,7 @@ year end. The original section 103.0.2(4) in Bill 100 supports that exception. B
 removes it; section 15(3) expressly makes the amendment effective **January 1, 2022**. The 2022–2024 guides
 accordingly disallow CARE on any return for a year in which the taxpayer was bankrupt, matching the 2025 guide.
 
-The five current numeric fields cannot express this eligibility change. It does not change the calculation
+The current numeric parameters cannot express this eligibility change. It does not change the calculation
 for the model's supported, otherwise eligible household. Keep bankruptcy cases outside automatic coverage.
 If later implementing bankruptcy eligibility, use a historical eligibility program/variant for 2019–2021,
 rather than silently applying the 2025 exclusion or inserting year checks. The existing ordinary-year YAML
@@ -250,7 +251,7 @@ childcareCredit:
 ## Continuity, independent checks and implementation handoff
 
 The 2024 and 2025 ON479-A schedules have identical 39-row base-rate tables, income add-backs, per-person
-zero floors, line 21400 expense bases and supporting-person structures. All five 2024 numeric settings
+zero floors, line 21400 expense bases and supporting-person structures. All 2024 numeric parameters
 match [2025's data](../../../data/years/2025/provinces/ON.yaml) exactly. The dependent-child ceiling changes
 from $15,705 to $16,129; the current CARE parameter block has no such field. Both guides exclude taxpayers
 bankrupt at any time in the calendar year. There is no continuing 2021 enhancement.
