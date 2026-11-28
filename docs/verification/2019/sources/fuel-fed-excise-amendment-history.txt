@@ -1,0 +1,374 @@
+Title: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement
+URL: https://laws-lois.justice.gc.ca/PDF/tops/eng/E.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: c67e9568eb92f2ba078711c9dc7b9c4c217a436d305c4b9f180837d1890d9624
+Publication date modified: 2026-11-17
+PDF pages: 38-39,45 of 53
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 38 of 53 ---
+
+38 Table of Public Statutes and Responsible Ministers
+E
+Excise Tax Act — R.S., 1985, c. E-15 — Continued
+2018, c. 27, s. 53; 2021, c. 23, s. 113; 2022, c. 19, s. 63;
+2024, c. 15, s. 136
+s. 299, added, 1990, c. 45, s. 12; 1997, c. 10, s. 80
+s. 300, added, 1990, c. 45, s. 12; 1997, c. 10, s. 81
+s. 300.1, added, 2014, c. 20, s. 51
+s. 301, added, 1990, c. 45, s. 12; 1997, c. 10, s. 82; 2010, c.
+12, s. 80
+s. 302, added, 1990, c. 45, s. 12
+s. 303, added, 1990, c. 45, s. 12; 1999, c. 17, par. 155(f);
+2000, c. 30, s. 90; 2007, c. 18, s. 49(F); 2017, c. 33, par.
+161(d)
+s. 304, added, 1990, c. 45, s. 12; 1999, c. 17, par. 155(g);
+2000, c. 30, s. 91; 2017, c. 33, s. 149(F)
+s. 305, added, 1990, c. 45, s. 12; 2000, c. 30, s. 92
+s. 306, added, 1990, c. 45, s. 12
+s. 306.1, added, 1997, c. 10, s. 83; 2010, c. 12, s. 81
+s. 307, added, 1990, c. 45, s. 12
+s. 308, added, 1990, c. 45, s. 12; 1999, c. 17, par. 155(h);
+2007, c. 18, s. 50
+s. 309, added, 1990, c. 45, s. 12; 1993, c. 27, s. 132
+s. 310, added, 1990, c. 45, s. 12
+s. 311, added, 1990, c. 45, s. 12; 2002, c. 8, par. 182(1)(q)
+s. 312, added, 1990, c. 45, s. 12
+s. 313, added, 1990, c. 45, s. 12; 2000, c. 30, s. 93; 2004, c.
+22, s. 49; 2006, c. 4, s. 155; 2010, c. 25, s. 138
+s. 314, added, 1990, c. 45, s. 12
+s. 315, added, 1990, c. 45, s. 12; 2006, c. 4, s. 156; 2010, c.
+25, s. 139(E)
+s. 316, added, 1990, c. 45, s. 12; 2000, c. 30, s. 94; 2006, c.
+4, s. 157
+s. 317, added, 1990, c. 45, s. 12; 1992, c. 27, s. 90; 1993, c.
+27, s. 133; 2000, c. 30, s. 95
+s. 318, added, 1990, c. 45, s. 12
+s. 319, added, 1990, c. 45, s. 12
+s. 320, added, 1990, c. 45, s. 12; 2000, c. 30, s. 96
+s. 321, added, 1990, c. 45, s. 12
+s. 322, added, 1990, c. 45, s. 12; 2000, c. 30, s. 97
+s. 322.1, added, 2000, c. 14, s. 36; 2006, c. 4, s. 158
+s. 323, added, 1990, c. 45, s. 12; 1992, c. 27, s. 90; 1997, c.
+10, s. 239; 2004, c. 25, s. 200; 2005, c. 30, s. 24
+s. 324, added, 1990, c. 45, s. 12; 2017, c. 33, s. 150(E)
+s. 325, added, 1990, c. 45, s. 12; 1993, c. 27, s. 134; 2000, c.
+12, ss. 112 and 113 (Sch. 1, par. 1(a)), c. 30, s. 98; 2017,
+c. 33, s. 151; 2022, c. 19, s. 64
+s. 326, added, 1990, c. 45, s. 12; 2001, c. 17, s. 261; 2006, c.
+4, s. 159; 2009, c. 32, s. 42; 2010, c. 12, s. 82
+s. 327, added, 1990, c. 45, s. 12; 2000, c. 19, s. 72, c. 30, s.
+99; 2006, c. 4, s. 160; 2009, c. 32, s. 43
+s. 327.1, added, 2013, c. 40, s. 123
+s. 328, added, 1990, c. 45, s. 12; 1993, c. 27, s. 135; 1999, c.
+26, s. 39; 2001, c. 17, s. 262; 2007, c. 18, s. 51
+s. 329, added, 1990, c. 45, s. 12
+s. 330, added, 1990, c. 45, s. 12
+s. 331, added, 1990, c. 45, s. 12
+s. 332, added, 1990, c. 45, s. 12; 1999, c. 17, par. 156(i);
+2017, c. 33, par. 161(e)
+s. 333, added, 1990, c. 45, s. 12
+s. 334, added, 1990, c. 45, s. 12
+s. 335, added, 1990, c. 45, s. 12; 1994, c. 13, s. 9; 1997, c.
+10, s. 84; 1998, c. 19, s. 285; 1999, c. 17, s. 154, par.
+156(j); 2005, c. 38, s. 107 and par. 145(2)(g); 2010, c. 25,
+s. 140; 2017, c. 33, s. 152 and par. 161(f); 2021, c. 23, s.
+71; 2023, c. 26, s. 84
+s. 336, added, 1990, c. 45, s. 12; 1993, c. 27, s. 136; 1997, c.
+10, s. 84.1
+s. 337, added, 1990, c. 45, s. 12; 1993, c. 27, s. 137; 1997, c.
+10, s. 240
+s. 338, added, 1990, c. 45, s. 12
+s. 339, added, 1990, c. 45, s. 12
+s. 340, added, 1990, c. 45, s. 12; 1994, c. 9, s. 24
+s. 340.1, added, 1993, c. 27, s. 138
+s. 341, added, 1990, c. 45, s. 12; 1993, c. 27, s. 139
+s. 341.1, added, 1993, c. 27, s. 140
+s. 342, added, 1990, c. 45, s. 12; 1993, c. 27, s. 141
+s. 343, added, 1990, c. 45, s. 12
+s. 344, added, 1990, c. 45, s. 12; 1993, c. 27, s. 142
+s. 345, added, 1990, c. 45, s. 12
+s. 346, added, 1990, c. 45, s. 12; 1993, c. 27, s. 143
+s. 347, added, 1993, c. 27, s. 144
+s. 348, added, 1997, c. 10, s. 241; 2000, c. 30, s. 100
+s. 349, added, 1997, c. 10, s. 241
+s. 350, added, 1997, c. 10, s. 241
+s. 351, added, 1997, c. 10, s. 241; 2000, c. 12, s. 113 (Sch. 1,
+par. 2(i)(E) and 4(a))(F) ; 2000, c. 30, s. 101
+s. 352, added, 1997, c. 10, s. 241; 2000, c. 30, s. 102; 2007,
+c. 18, ss. 63(2)(E), 63(3)(F)
+s. 353, added, 1997, c. 10, s. 241
+s. 354, added, 1997, c. 10, s. 241; 2000, c. 30, s. 103; 2007,
+c. 18, ss. 63(2)(E), 63(3)(F)
+s. 354.1, added, 2000, c. 30, s. 104
+s. 355, added, 1997, c. 10, s. 241
+s. 356, added, 1997, c. 10, s. 241
+s. 357, added, 1997, c. 10, s. 241
+s. 358, added, 1997, c. 10, s. 241
+s. 359, added, 1997, c. 10, s. 241
+s. 360, added, 1997, c. 10, s. 241
+s. 361, added, 1997, c. 10, s. 241
+s. 362, added, 1997, c. 10, s. 241
+s. 363, added, 1997, c. 10, s. 241; 2000, c. 30, s. 105
+s. 363.1, added, 2000, c. 30, s. 106
+s. 363.2, added, 2000, c. 30, s. 106
+s. 364, added, 1997, c. 10, s. 242; 2001, c. 13, s. 11
+s. 365, added, 1997, c. 10, s. 242
+s. 366, added, 1997, c. 10, s. 242
+s. 367, added, 1997, c. 10, s. 242
+s. 368, added, 1997, c. 10, s. 242
+Sch. I:
+s. 1, repealed, 1990, c. 45, s. 13; 2012, c. 19, s. 25
+s. 2, repealed, 1990, c. 45, s. 13
+s. 3, repealed, 1990, c. 45, s. 13
+s. 4, R.S., c. 15 (1st Supp.), s. 41; repealed, 1990, c. 45, s. 13
+s. 5, 2005, c. 30, s. 25, c. 55, s. 1; repealed, 2006, c. 4, s. 89
+s. 5.1, added, 2005, c. 30, s. 25; repealed, 2006, c. 4, s. 89
+s. 5.2, added, 2005, c. 30, s. 25; repealed, 2006, c. 4, s. 89
+s. 6, 2007, c. 29, s. 44; 2012, c. 19, s. 26
+s. 8, 1990, c. 45, s. 14; 1993, c. 27, s. 145; 2012, c. 19, s. 27
+
+--- PDF page 39 of 53 ---
+
+Table of Public Statutes and Responsible Ministers 39
+E
+Excise Tax Act — R.S., 1985, c. E-15 — Continued
+s. 9, R.S., c. 7 (2nd Supp.), s. 52; R.S., c. 42 (3rd Supp.), s.
+2; R.S., c. 12 (4th Supp.), s. 38; 1989, c. 22, s. 5; 1995, c.
+36, s. 8
+s. 9.1, added, R.S., c. 7 (2nd Supp.), s. 52; R.S., c. 42 (3rd
+Supp.), s. 2
+s. 9.2, added, 2026, c. 22, s. 11
+s. 10, 1990, c. 45, s. 15; 1993, c. 27, s. 146; 2012, c. 19, s. 28
+Sch. II:,repealed, 2002, c. 22, s. 390
+s. 1, R.S., c. 7 (2nd Supp.), s. 53, c. 42 (2nd Supp.), s. 11;
+R.S., c. 12 (4th Supp.), s. 39; 1989, c. 22, s. 6; 1990, c. 45,
+s. 16; 1991, c. 42, s. 5; 1994, c. 29, s. 14; 1995, c. 36, ss. 9
+and 10; 1997, c. 26, s. 74; 1998, c. 21, s. 82; 2000, c. 30,
+ss. 107 and 140; 2001, c. 16, s. 40; 2002, c. 22, s. 419;
+2003, c. 15, s. 58; repealed, 2002, c. 22, s. 390
+s. 2, R.S., c. 7 (2nd Supp.), s. 53; 1989, c. 22, s. 6; 1991, c.
+42, s. 5; 1994, c. 29, s. 14; 1997, c. 26, s. 75; 1998, c. 21,
+s. 83; 2000, c. 30, s. 108; 2001, c. 16, s. 41; 2002, c. 22, s.
+419; 2003, c. 15, s. 58; repealed, 2002, c. 22 s. 390
+s. 3, repealed, R.S., c. 7 (2nd Supp.), s. 53; added, 1991, c.
+42, s. 5; 1993, c. 25, s. 63; 1994, c. 29, s. 14; 1995, c. 36,
+s. 11; 1997, c. 26, s. 76; 2001, c. 16, s. 41; 2002, c. 22, s.
+419; 2003, c. 15, s. 58; repealed, 2002, c. 22, s. 390
+s. 4, added, 1991, c. 42, s. 5; 1993, c. 25, s. 64; 1994, c. 29,
+s. 14; 2003, c. 15, s. 58; repealed, 2002, c. 22, s. 390
+Sch. II.1,(ss. 1 to 5), added, R.S., c. 7 (2nd Supp.), s. 54
+s. 1, added, R.S., c. 7 (2nd Supp.), s. 54, c. 42 (2nd Supp.), s.
+12; R.S., c. 12 (4th Supp.), s. 40
+s. 2, added, R.S., c. 7 (2nd Supp.), s. 54, c. 42 (2nd Supp.), s.
+12; R.S., c. 12 (4th Supp.), s. 40
+s. 3, added, R.S., c. 7 (2nd Supp.), s. 54, c. 42 (2nd Supp.), s.
+12; repealed, R.S., c. 12 (4th Supp.), s. 40
+s. 4, added, R.S., c. 7 (2nd Supp.), s. 54, c. 42 (2nd Supp.), s.
+12; repealed, R.S., c. 12 (4th Supp.), s. 40
+s. 5, added, R.S., c. 7 (2nd Supp.), s. 54, c. 42 (2nd Supp.), s.
+12
+Sch. III, Part III:
+s. 3, R.S., c. 15 (1st Supp.), s. 42
+s. 14, added, R.S., c. 7 (2nd Supp.), s. 55(1), c. 42 (2nd
+Supp.), s. 13
+s. 15, added, R.S., c. 41 (3rd Supp.), s. 123
+Sch. III, Part IV:
+s. 14, R.S., c. 12 (4th Supp.), s. 41
+Sch. III, Part V:
+s. 1, R.S., c. 7 (2nd Supp.), s. 55(2); R.S., c. 12 (4th Supp.),
+s. 42
+s. 2, R.S., c. 7 (2nd Supp.), s. 55(2)
+Sch. III, Part VII:
+s. 1, R.S., c. 41 (3rd Supp.), s. 124; 1988, c. 65, s. 115
+s. 2, repealed, R.S., c. 41 (3rd Supp.), s. 124
+Sch. III, Part VIII:
+s. 1, R.S., c. 7 (2nd Supp.), s. 55(3)
+s. 1.1, added, R.S., c. 7 (2nd Supp.), s. 55(3)
+s. 1.2, added, R.S., c. 7 (2nd Supp.), s. 55(3)
+s. 1.3, added, R.S., c. 7 (2nd Supp.), s. 55(3)
+s. 1.4, added, R.S., c. 7 (2nd Supp.), s. 55(3); R.S., c. 12 (4th
+Supp.), s. 43
+s. 2, 1999, c. 31, s. 87
+s. 6, R.S., c. 12 (4th Supp.), s. 44
+s. 10, repealed, R.S., c. 7 (2nd Supp.), s. 55(4)
+s. 11, repealed, R.S., c. 7 (2nd Supp.), s. 55(4)
+s. 12, repealed, R.S., c. 7 (2nd Supp.), s. 55(4)
+s. 19, R.S., c. 7 (2nd Supp.), s. 55(5)
+s. 21, R.S., c. 12 (4th Supp.), s. 45
+s. 23, R.S., c. 15 (1st Supp.), s. 43; repealed, R.S., c. 7 (2nd
+Supp.), s. 55(6), added, R.S., c. 7 (2nd Supp.), s. 55(7)
+s. 24, R.S., c. 12 (4th Supp.), s. 46
+Sch. III, Part XI:
+s. 1, R.S., c. 41 (3rd Supp.), s. 125
+s. 19.1, added, R.S., c. 12 (4th Supp.), s. 47
+s. 24, added, R.S., c. 7 (2nd Supp.), s. 55(8)
+s. 25, added, R.S., c. 7 (2nd Supp.), s. 55(8)
+s. 26, added, R.S., c. 41 (3rd Supp.), s. 126
+s. 27, added, R.S., c. 41 (3rd Supp.), s. 126
+s. 28, added, 1990, c. 45, s. 17
+Sch. III, Part XII:
+s. 1, R.S., c. 15 (1st Supp.), s. 44
+Sch. III, Part XIII:
+s. 1, R.S., c. 15 (1st Supp.), s. 45; R.S., c. 7 (2nd Supp.), s.
+55(9); R.S., c. 12 (4th Supp.), s. 48; 1989, c. 22, s. 7
+Sch. III, Part XVI:
+s. 1, R.S., c. 12 (4th Supp.), s. 49
+Sch. III, Part XVII:
+s. 1, R.S., c. 15 (1st Supp.), s. 46; R.S., c. 12 (4th Supp.), s.
+50
+s. 10, R.S., c. 12 (4th Supp.), s. 51
+Sch. III, Part XVIII,repealed, R.S., c. 7 (2nd Supp.), s.
+55(10)
+Sch. III.1,(ss. 1 to 7), added, R.S., c. 12 (4th Supp.), s. 52
+s. 1, added, R.S., c. 12 (4th Supp.), s. 52
+s. 2, added, R.S., c. 12 (4th Supp.), s. 52
+s. 3, added, R.S., c. 12 (4th Supp.), s. 52
+s. 4, added, R.S., c. 12 (4th Supp.), s. 52
+s. 5, added, R.S., c. 12 (4th Supp.), s. 52
+s. 6, added, R.S., c. 12 (4th Supp.), s. 52
+s. 7, added, R.S., c. 12 (4th Supp.), s. 52
+s. 8, added, 1989, c. 22, s. 8
+Sch. IV, Part I:
+s. 12, R.S., c. 12 (4th Supp.), s. 53
+s. 14, repealed, R.S., c. 12 (4th Supp.), s. 54
+s. 18, R.S., c. 12 (4th Supp.), s. 55
+s. 24, R.S., c. 7 (2nd Supp.), s. 56
+s. 25, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 26, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 27, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 28, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 29, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 30, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 31, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 32, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 33, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 34, added, R.S., c. 7 (2nd Supp.), s. 56
+s. 35, added, R.S., c. 7 (2nd Supp.), s. 56
+Sch. V, Part I,(ss. 1 to 14), added, 1990, c. 45, s. 18
+s. 1, added, 1990, c. 45, s. 18; repealed, 1997, c. 10, s. 85
+s. 2, added, 1990, c. 45, s. 18; 1993, c. 27, s. 147; 1997, c.
+10, s. 243; 2001, c. 15, s. 21
+
+--- PDF page 45 of 53 ---
+
+Table of Public Statutes and Responsible Ministers 45
+E
+Excise Tax Act — R.S., 1985, c. E-15 — Continued
+CIF, 1994, c. 9, ss. 1 to 36 in force on assent 12.05.94 see
+also various coming force provisions throughout
+CIF, 1994, c. 13, ss. 7 and 9 in force on assent 12.05.94
+CIF, 1994, c. 21, ss. 126 to 128 in force on assent 15.06.94
+CIF, 1994, c. 29, ss. 1 to 14 in force on assent 23.06.94
+seealso various coming into force provisions throughout
+CIF, 1994, c. 41, s. 37 in force 12.01.95 see SI/95‑10
+CIF, 1995, c. 5, s. 25 in force 13.05.95 see SI/95‑65
+CIF, 1995, c. 36 in force on assent 08.11.95 except s. 1(1) to
+(4) deemed in force 01.05.95 see s. 1(5); 6(2) deemed in
+force 01.04.95 see s. 6(3); s. 8(1) deemed in force
+28.02.95 see 8(2); ss. 9(1) and (2) deemed in force
+18.02.95 see s. 9(3)
+CIF, 1995, c. 41, ss. 113 and 114 in force 01.01.96 see SI/
+96‑6
+CIF, 1995, c. 46, ss. 1 to 4 in force on assent 15.12.95
+CIF, 1996, c. 10, ss. 225 and 226 in force 01.07.96 see SI/
+96‑53
+CIF, 1996, c. 20, ss. 104 to 106 in force on assent 20.06.96
+CIF, 1996, c. 21, ss. 63 to 71 in force on assent 20.06.96
+CIF, 1996, c. 23, ss. 170 and 187 in force 30.06.96 see s. 190
+CIF, 1996, c. 31, s. 81 in force 31.01.97 see SI/97‑21
+CIF, 1997, c. 10, ss. 1 to 241, 243 to 260 and 271 to 273 in
+force on assent 20.03.97; s. 242(1) repealed before
+coming into force 31.12.2011 see 2008, c. 20, s. 3 see also
+various coming into force provisions throughout
+CIF, 1997, c. 26, ss. 59 to 76, 81 and 87 in force on assent
+see also various coming into force provisions throughout
+CIF, 1998, c. 19, ss. 275 to 285 in force on assent 18.06.98
+see also various coming into force provisions throughout
+CIF, 1998, c. 21, ss. 80 to 83 in force on assent 18.06.98 see
+also various coming into force provisions throughout; ss.
+84 to 89 are deemed to have come into force 05.12.97 see
+s. 90
+CIF, 1999, c. 17, ss. 145 to 157 in force 01.11.99 see SI/
+99‑111
+CIF, 1999, c. 26, ss. 38 and 39 in force on assent 17.06.99
+CIF, 1999, c. 28, ss. 158 to 160 in force 28.06.99 see SI/
+99‑70
+CIF, 1999, c. 31, ss. 85 to 87, 230 to 234 and 246 to 248 in
+force on assent 17.06.99
+CIF, 2000, c. 12, ss. 111 to 113 come into force 01.01.2001
+see s. 340(3); s. 114 in force 31.07.2000 see SI/2000-76
+CIF, 2000, c. 14, ss. 33, 35 and 36 in force on assent
+29.06.2000
+CIF, 2000, c. 19, ss. 70 to 72 in force on assent 29.06.2000
+CIF, 2000, c. 30, ss. 2 to 142 in force on assent 20.10.2000
+see also different coming into force provisions throughout
+CIF, 2000, c. 34, s. 94 in force 27.10.2000 see SI/2000-105
+CIF, 2001, c. 13, s. 11 in force 01.01.2006 see SI/2005-58
+CIF, 2001, c. 15 in force on assent 14.06.2001 see also
+various coming into force provisions throughout
+CIF, 2001, c. 16, ss. 16 to 42 and 44 in force on assent
+14.06.2001 see also various coming into force provisions
+throughout
+CIF, 2001, c. 17, ss. 233 to 237 and 257 to 262 in force on
+assent 14.06.2001
+CIF, 2002, c. 7, s. 166 in force 01.04.2003 see SI/2003-48
+CIF, 2002, c. 8, ss. 137 to 140, 182 and 183 in force
+02.07.2003 see SI/2003-109
+CIF, 2002, c. 22, ss. 413 to 421 and 426 to 429 in force on
+assent 13.06.2002 see also various coming into force
+provisions throughout; ss. 305, 308 to 311, 314, 316, 317
+and 366 to 392 in force 01.07.2003 see SI/2003-47
+CIF, 2003, c. 15,
+— ss. 55 to 58 deemed in force 18.06.2002 see s. 60(3)
+and see also s. 59 re application,
+— ss. 61(1) and 62(1) deemed in force 19.02.2003 see
+s. 61(2) and 62(2),
+— ss. 63, 64(3), 68, 94, 96 to 99, ss. 79.02 to 79.05 of
+the Excise Tax Act, as enacted by ss. 100(1) and (3), 103
+to 110 and 130 in force on assent 19.06.2003
+— ss. 64(1) and 65(1) deemed in force 17.12.1990
+seerespectively ss. 64(2) and 65(2)
+— s. 66(1) deemed in force on assent 19.06.2003 see s.
+66(2)
+— ss. 95(1), 78 to 79.01 of the Excise Tax Act, as
+enacted by s. 100(1), 101(1) to (3) and s. 102(1) come into
+force or are deemed in force 01.07.2003 see respectively
+ss. 95(2), 100(2), 101(4) and 102(2)
+see also various provisions throughout re application
+CIF, 2004, c. 11, s. 28 in force 21.05.2004 see SI/2004-58
+CIF, 2004, c. 22, ss. 29 to 44, 48 and 49 in force on assent
+14.05.2004 but see also the following provisions re
+different coming force dates: s. 29(1) deemed in force
+01.02.2004 see s. 29(2), s. 32(1) deemed in force
+31.01.2004 see s. 32(2), ss. 37(1) and (2) deemed in force
+01.02.2004 see s. 37(3), s. 39(6) deemed in force
+01.02.2004 see s. 39(9)
+see also various provisions throughout re application
+CIF, 2004, c. 25, ss. 199 and 200 in force on assent
+15.12.2004
+CIF, 2005, c. 30, ss. 22 to 24 in force on assent 29.06.2005;
+s. 25(1) is deemed in force 24.02.2005 see s. 25(2); s.
+26(1) in force 01.03.2009 see s. 26(2) [Note: s. 26
+repealed by 2006, c. 4, s. 90, 22.06.2006]
+CIF, 2005, c. 38, s. 145 in force on assent 03.11.2005; ss. 99
+to 110 in force 12.12.2005 see SI/2005-119
+CIF, 2005, c. 55, s. 1 in force on assent 25.11.2005
+CIF, 2006, c. 4, ss. 2 to 32, 89, 90 and 124 to 160 in force on
+assent 22.06.2006 see also various provisions throughout
+re application, except:
+— ss. 2(1) and (2), 13(1), 29(1) in force 01.07.2006 see
+respectively ss. 2(3); 13(2) and 29(2)
+— s. 14(1) deemed in force 01.04.97 see s. 14(2);
+— ss. 23(2) and (3) deemed in force 01.04.97 see also
+s. 23(5) re application;
+— s. 89(1) deemed in force 02.05.2006 see s. 89(2);
+— ss. 124(1), 125(1), 126(1), 127(1), 128(1), 129(1),
+133(1) to (4), 133.1(1), 134(1), 135(1), 139(1) and (3),
+140(1) and (3), 145(1), 146(1) and (7), 149(1), 151(1) to
+(5), (8) and (11) to (13), 153(1), 156(1), 158(1), 159(1)
+and 160(1) in force 01.04.2007 see respectively ss. 124(2),
+125(2), 126(2), 127(2), 128(2), 129(2), 133(5), 133.1(2),
+134(2), 135(2), 139(4), 140(4), 145(2), 146(11), 149(2),
+151(14), 153(2), 156(2), 158(2), 159(2) and 160(2)

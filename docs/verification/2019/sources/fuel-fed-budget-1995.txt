@@ -1,0 +1,87 @@
+Title: Finance Canada Budget Plan 1995: gasoline excise, printed pages 174 and 189
+URL: https://budget.canada.ca/archives/budget95/binb/budget1995-eng.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: f1c4c0f35b4b3a8b45d1b9ff5c5035d331809400d36ea0422ff6fdc81fa13db9
+Publication date modified: 2012-01-25
+PDF pages: 178,193 of 197
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 178 of 197 ---
+
+In conjunction with the federal tax increase, both Quebec and
+Ontario announced corresponding increases in their respective
+provincial tax rates applicable to tobacco products. This joint
+federal-provincial initiative is consistent with the matching tax
+reductions resulting from the National Action Plan on Smuggling
+and recognizes the importance of co-ordinated action to deal effec-
+tively with contraband activity. The government will also continue
+with the enhanced enforcement initiatives that were announced
+last February.
+The government remains committed to reducing tobacco
+consumption among all Canadians. Toward this end, Health
+Canada will be proceeding with programs and initiatives under its
+Tobacco Demand Reduction Strategy, funded by the special surtax
+on tobacco manufacturers.
+The increase in the federal excise tax rates for cigarettes became
+effective as of February 18, 1995, and is expected to generate
+additional revenues of $65 million in 1995-96 and subsequent
+fiscal years.
+Gasoline Excise Tax
+The budget proposes to increase the excise taxes on leaded and
+unleaded gasoline and aviation gasoline by 1.5 cents a litre, effec-
+tive February 28, 1995, to raise an additional $500 million per year.
+The excise tax on diesel fuel will not be increased.
+The excise tax on unleaded gasoline and unleaded aviation
+gasoline currently amounts to 8.5 cents per litre. Leaded gasoline
+and leaded aviation gasoline are taxed at the rate of 9.5 cents per
+litre. With the increases proposed, the new rates will be 10 cents per
+litre for unleaded and 11 cents per litre for leaded gasoline and
+aviation gasoline.
+Other Measures
+Air Transportation Tax
+The air transportation tax is imposed on the amount paid by a
+person for air transportation. Proceeds from the tax are used to
+fund a portion of the cost of Transport Canada’s air transport
+facilities and services.
+T A X M E A S U R E S : S U P P L E M E N T A R Y I N F O R M A T I O N
+1 7 4
+
+--- PDF page 193 of 197 ---
+
+N O T I C E S O F W A Y S A N D M E A N S M O T I O N S
+1 8 9
+Notice of Ways and Means Motion
+to amend the
+Excise Tax Act (1)
+That it is expedient to amend the Excise Tax Act to provide among
+other things:
+Air Transportation Tax
+(1) That the maximum amount of the air transportation tax
+imposed on an amount paid or payable in Canada for the trans-
+portation of a person by air that begins in the taxation area and
+ends outside the taxation area be increased to $55.
+(2) That the maximum amount of the air transportation tax
+imposed on an amount paid or payable outside Canada for the
+transportation of a person by air that begins in the taxation area
+and ends outside the taxation area be increased to
+(a) $55 where the first emplanement of the person occurs at an
+airport in Canada, and
+(b) $27.50 in any other case.
+(3) That any enactment founded on paragraphs (1) and (2) of this
+motion apply in respect of
+(a) an amount paid or payable in Canada on or after May 1,
+1995 for the transportation of a person by air on or after that
+date, and
+(b) an amount paid or payable outside Canada for the trans-
+portation of a person by air which includes an emplanement in
+Canada on or after May 1, 1995 on a specific flight having as a
+destination an airport outside Canada and subsequent deplane-
+ment by the person from the flight at an airport outside Canada,
+except where the tax in respect of such transportation has been
+paid to a licensed air carrier or the carrier’s agent before
+that date.
+Excise Tax on Gasoline
+(4) That the excise tax on unleaded gasoline, leaded gasoline,
+unleaded aviation gasoline and leaded aviation gasoline be
+increased by 1.5 cents per litre effective February 28, 1995.
