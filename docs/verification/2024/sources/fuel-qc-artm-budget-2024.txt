@@ -1,0 +1,62 @@
+Title: ARTM Budget 2024: gasoline tax, printed page 14
+URL: https://www.artm.quebec/wp-content/uploads/2024/03/2567_ARTM_Budget_2024_final_page_WEB.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 6ba80daec75450d860b4786360c820349f7208943c5a6d726672abb67436c301
+Publication date modified: 2024-03-11
+PDF pages: 16 of 22
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 22 ---
+
+Contributions des automobilistes
+Pour assurer une partie du financement de ses
+activités, l’ARTM reçoit une contribution des
+automobilistes au transport collectif par le biais
+du droit d’immatriculation et de la taxe sur
+l’essence. À compter du 1er janvier 2024, une taxe
+sur l’immatriculation des véhicules de promenade
+s’appliquera à l’ensemble du territoire de l’ARTM.
+Droit/Taxe d’immatriculation
+Conformément au règlement de la CMM, pour
+chaque véhicule de promenade de moins de
+3 000 kg immatriculé sur son territoire, l’ARTM
+reçoit un droit d’immatriculation de 30 $. Ces
+revenus sont estimés à 63,6 M$ en 2024, soit
+une hausse de 1,1 % par rapport au budget 2023.
+À cela s’ajoute l’entrée en vigueur de la nouvelle
+taxe d’immatriculation dont les revenus bruts
+seront de 125,2 M$ en 2024.
+Taxe sur l’essence
+Pour chaque litre d’essence vendu sur son territoire,
+l’ARTM reçoit 0,03 $ par le biais d’une taxe dédiée
+qui n’a pas été indexée depuis 1992. Ces revenus
+sont estimés à 85,8 M$ en 2024, soit une baisse
+de 1,5 % par rapport à l’exercice précédent.
+Autres revenus
+Les autres revenus de l’ARTM s’élèvent à
+51,0 M$ en 2024. Ils sont composés des revenus
+autonomes et des revenus des services hors
+territoire. La hausse prévue de 6,5 M$ est liée
+en grande partie à l’augmentation des revenus
+de publicité liée à la reprise de l’achalandage.
+Revenus autonomes
+Les revenus autonomes de l’ARTM proviennent,
+entre autres, d’activités connexes aux services
+courants de transport collectif. Parmi ces activités
+générant des revenus, on compte notamment :
+› les services nolisés;
+› la publicité dans le métro, les trains, les autobus
+et les abribus;
+› la location d’espaces commerciaux associés
+aux services et aux équipements de
+transport collectif;
+› les activités de formation et de consultation.
+Revenus des services hors territoire
+Afin d’assurer la continuité des services de
+transport collectif sur certains territoires situés
+à l’extérieur de celui qui est sous la responsabilité
+de l’ARTM, des ententes ont été conclues avec des
+municipalités desservies par exo. Les revenus de
+ces ententes s’élèvent à 4,6 M$ en 2024.
+14 › Budget 2024
