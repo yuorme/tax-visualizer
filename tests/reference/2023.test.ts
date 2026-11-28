@@ -39,6 +39,20 @@ const single = (ord: number, extra: Partial<Household> = {}): Household => ({
 const near = (actual: number, expected: number, message: string) =>
   assert.ok(Math.abs(actual - expected) < 0.005, `${message}: ${actual} vs ${expected}`);
 
+// CRA final T1 p.5 and line 30000 worksheet p.3 publish $13,520, not T4127's $13,521 payroll minimum.
+// https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-23e.pdf
+test("2023 federal BPA matches the final filing worksheet at the taper boundaries and midpoint", () => {
+  assert.deepEqual(y.federal.basicPersonalAmount, { max: 15000, min: 13520, from: 165430, to: 235675 });
+  // Enhanced CPP deduction is $631, so these salaries give the worksheet's exact net-income points.
+  for (const [salary, expected] of [
+    [166_061, 15_000],
+    [201_183.5, 14_260],
+    [236_306, 13_520],
+    [250_000, 13_520],
+  ])
+    near(compute(y, prov("ON"), single(salary)).list[0].fAmt, expected, `BPA at salary ${salary}`);
+});
+
 // TaxTips.ca 2023 columns: https://www.taxtips.ca/priortaxrates/tax-rates-2023-2024/<code>.htm
 // Cached as reference-rates-<code>.txt. Quebec includes the federal abatement and Ontario includes surtax.
 // NT/NU published ordinary rates are 47.05%/44.5%; add the territories' 2% employee payroll tax for this model.
