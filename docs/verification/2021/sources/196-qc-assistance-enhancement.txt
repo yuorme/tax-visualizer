@@ -1,0 +1,92 @@
+Title: Finance Quebec 2021-8: senior assistance enhancement from tax year 2021
+URL: https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/2021/documents/BULFR_2021-8-f-b.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 3e50f4827c48b2ee66586d3f8a5535a3e2b9a67313381c014a2af7f4feba317c
+Publication date modified: 2021-11-25
+PDF pages: 8-9 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 15 ---
+
+8
+25 novembre 2021 2021-8
+Ainsi, dans le cas où un particulier aura fait faillite au cours de l’année civile 2021, le montant du
+crédit d’impôt remboursable attribuant une prestation exceptionnelle sera considéré comme de
+l’impôt réputé payé en trop de l’année d’imposition débutant après la faillite du particulier (année
+d’imposition post-faillite) survenue dans l’année civile 2021.
+2. BONIFICATION DU CRÉDIT D’IMPÔT REMBOURSABLE POUR LE
+SOUTIEN AUX AÎNÉS
+Instauré en 2018 à l’occasion de la présentation du Point sur la situation économique et financière
+du Québec10, le crédit d’impôt remboursable pour le soutien aux aînés vise à procurer une aide
+financière aux particuliers admissibles âgés de 70 ans ou plus devant composer avec de
+modestes revenus.
+Actuellement, ce crédit d’impôt remboursable peut atteindre 209 $ dans le cas d’un aîné vivant
+seul et 418 $ dans le cas d’un couple formé d’aînés qui se qualifient comme particuliers
+admissibles. Par ailleurs, le crédit d’impôt fait l’objet d’une réduction correspondant à 5 % de
+l’excédent du revenu familial d’un particulier admissible sur l’un des montants suivants : 23 575 $
+lorsque le particulier n’a pas de conjoint admissible pour l’année, et 38 340 $ lorsque le particulier
+a un conjoint admissible pour l’année.
+Afin d’améliorer le soutien offert aux aînés en situation de vulnérabilité financière, particulièrement
+en cette période marquée par une hausse du coût des biens et services, le crédit d’impôt
+remboursable pour le soutien aux aînés sera bonifié par une révision de ses paramètres.
+❑ Augmentation du montant maximal offert aux aînés
+À compter de l’année d’imposition 2021, le montant maximal par aîné, considéré dans le calcul
+du crédit d’impôt remboursable pour le soutien aux aînés, est haussé de 191 $.
+Ainsi, un aîné âgé de 70 ans ou plus au 31 décembre 2021 qui se qualifiera à titre de particulier
+admissible au crédit d’impôt remboursable pour le soutien aux aînés, pour l’année
+d’imposition 2021, pourra recevoir, sous réserve de la réduction calculée en fonction du revenu
+familial, un montant maximal de 400 $ lorsqu’il n’aura pas de conjoint admissible pour l’année.
+Lorsqu’un aîné âgé de 70 ans ou plus au 31 décembre 2021 aura un conjoint admissible âgé
+également d’au moins 70 ans à la fin de l’année et que tous deux se qualifieront comme
+particuliers admissibles à ce crédit d’impôt remboursable, le montant maximal pour le soutien aux
+aînés qui pourra être versé à ce couple, pour l’année d’imposition 2021, sera de 800 $, sous
+réserve de la réduction calculée en fonction du revenu familial.
+Par ailleurs, dans les cas où seul l’un des conjoints se qualifiera comme particulier admissible au
+31 décembre 2021 ou que seul l’un des conjoints sera âgé de 70 ans ou plus au
+31 décembre 2021, le montant maximal du soutien aux aînés sera de 400 $ pour le couple, pour
+l’année d’imposition 2021, sous réserve de la réduction calculée en fonction du revenu familial.
+10 MINISTÈRE DES FINANCES DU QUÉBEC, Bulletin d’information 2018-9, 3 décembre 2018, p. 6-9.
+
+--- PDF page 9 of 15 ---
+
+9
+25 novembre 2021 2021-8
+❑ Autres modalités d’application
+Pour plus de précision, les autres modalités d’application du crédit d’impôt remboursable pour le
+soutien aux aînés demeurent inchangées, ce qui comprend la possibilité de partager le crédit
+d’impôt remboursable entre les conjoints, de bénéficier du mécanisme de versement automatique
+du crédit d’impôt remboursable et de préserver le pouvoir d’achat par l’indexation des paramètres
+du crédit d’impôt à compter de 2022.
+De plus, puisque le montant maximal du crédit d’impôt remboursable pour le soutien aux aînés
+est bonifié à compter de l’année d’imposition 2021, il pourra être versé au printemps 2022 à la
+suite de la production de la déclaration de revenus de 2021.
+3. MODIFICATIONS DU CRÉDIT D’IMPÔT REMBOURSABLE POUR FRAIS
+DE GARDE D’ENFANTS
+De façon générale, les familles qui paient des frais pour la garde d’un enfant peuvent bénéficier
+d’un crédit d’impôt remboursable qui leur permet d’obtenir une compensation pour une partie de
+ces frais.
+Ainsi, les frais engagés dans le but d’assurer à un enfant11 des services de garde fournis par un
+particulier, une garderie ou une colonie de vacances peuvent donner ouverture au crédit d’impôt
+remboursable pour frais de garde d’enfants, sous réserve de certaines exclusions12, pourvu que
+ces frais aient été engagés pour permettre au contribuable ou à son conjoint admissible de remplir
+les fonctions d’une charge ou d’un emploi, d’exploiter une entreprise, d’effectuer de la recherche,
+de poursuivre des études ou de se chercher activement un emploi13.
+Le montant de ce crédit d’impôt remboursable, qui peut être versé par anticipation, se calcule en
+appliquant aux frais de garde admissibles d’un contribuable, pour une année d’imposition, le taux
+correspondant au revenu familial du contribuable pour l’année.
+Une table des taux applicables aux fins du calcul du crédit d’impôt remboursable pour frais de
+garde d’enfants est élaborée de façon à amenuiser l’écart entre le coût net de garde supporté par
+les familles de la classe moyenne ne bénéficiant pas du programme gouvernemental de places
+à contribution réduite – lequel offre des services de garde éducatifs pour les enfants de moins de
+5 ans – et celui qui est supporté par les familles bénéficiant de ce programme.
+11 L’enfant doit être celui du contribuable ou de son conjoint admissible, et doit, à un moment quelconque de
+l’année, être âgé de moins de 16 ans ou être à charge du contribuable ou de son conjoint admissible en raison
+d’une infirmité mentale ou physique.
+12 De façon sommaire, parmi les frais de garde d’enfants exclus de l’application du crédit d’impôt, on trouve la
+contribution réduite exigible à l’égard des services de garde rendus par un centre de la petite enfance ou un
+service de garde en milieu familial ou, pour un enfant d’âge scolaire, par un service de garde en milieu scolaire,
+lorsque l’enfant fréquente ce service sur une base régulière.
+13 Sous réserve des modifications temporaires, applicables pour les années d’imposition 2020 et 2021, annoncées
+en février 2021 afin d’harmoniser la législation fiscale québécoise avec la législation fiscale fédérale. Voir à ce
+sujet : MINISTÈRE DES FINANCES DU QUÉBEC, Bulletin d’information 2021-1, 26 février 2021.
