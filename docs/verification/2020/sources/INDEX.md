@@ -51,6 +51,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-pe-sii-2020-21-report](196-pe-sii-2020-21-report.txt) | PEI Social Development and Housing annual report 2020-2021, SII review and inventory | https://www.princeedwardisland.ca/sites/default/files/publications/20-21_annual_report_compiled_webfile.pdf | 2026-11-28 | `6ecb5be558bbbc69ef02b7577225ee7b41f43f5dd4d937cc63b370c86849f81f` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 188, Economic and Fiscal Update Act, 2020 | https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-188 | 2026-11-28 | `25baa3632b398dc80d4597aac70240d2967bfdbfed1b596d5826e92182ad5dc8` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2020-01-01 to 2020-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/eab9822d-9a72-4a00-aa4d-9fcdbec82002/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `d7e540e0c88c08e4a89e6cc9c39d4bf50fd793bc6e3eae73b1497862af29126a` |
 | [196-on-gains-q2](196-on-gains-q2.txt) | Ontario GAINS 2020-04-01 to 2020-06-30, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/89bb6ed8-7b5c-410d-885e-0682d9cba4e4/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `4f76f7b6d78444d5709099d09c4bd10eb911771fd18ebcb88cc2972d81ac92bb` |

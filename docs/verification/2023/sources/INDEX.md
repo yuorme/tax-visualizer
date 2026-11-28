@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-pe-sii-budget-2023](196-pe-sii-budget-2023.txt) | PEI 2023 Budget Address, published senior credit changes and SII proposal | https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf | 2026-11-28 | `efafd78dfb65db06f12396eb58fa3171ccc05fd1dd9cc43008ad3c6771da4c33` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 36, Progress on the Plan to Build Act (Budget Measures), 2022 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-36 | 2026-11-28 | `7ca4e18aabbb0608063c8c6d2fa5d75b2ff0657bcc1f426d990257a310e5ef90` |
 | [196-on-gains-q1-75](196-on-gains-q1-75.txt) | Ontario GAINS 2023-01-01 to 2023-03-31, 75+ | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/174ad7b7-6788-4106-be6e-fe7c709ed0a5/download/gains_rate_tables_75_jan_1_to_march_31_2023.xlsx | 2026-11-28 | `d284d4e0b4fd10938566f7a41069d92f1f7a31677b957302f81d374a80464d08` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2023-01-01 to 2023-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/cac2f1a2-c085-42be-b804-7ec16490b588/download/gains_rate_tables_65-74_jan_1_to_march_31_2023.xlsx | 2026-11-28 | `55efaef3d811adb3dd8436050f618c20f895a2edb83e673df730026af6d07706` |

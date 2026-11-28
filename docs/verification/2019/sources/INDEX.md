@@ -12,6 +12,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [196-pe-sii-2019-20-report](196-pe-sii-2019-20-report.txt) | PEI Social Development and Housing annual report 2019-2020, SII inventory | https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf | 2026-11-28 | `68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a` |
 | [196-on-gains-q4-maximum](196-on-gains-q4-maximum.txt) | Community and Health Services | https://www.york.ca/media/77761/download | 2026-11-28 | `426b152e2139a58bd1a697a18149660d0d1693b04b8efaf52bdcb580861e2c29` |
 | [196-on-oas-q1](196-on-oas-q1.txt) | Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - January to March 2019 | https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-january-march.html | 2026-11-28 | `4782f21d7d80998d9f338b8267e2e8a39a93969551831f11fd46bf0d8c7c3ee0` |
 | [196-on-oas-q2](196-on-oas-q2.txt) | Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - April to June 2019 | https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-april-june.html | 2026-11-28 | `d092646484721add7271323b8b863aa3fcfc0cdf23206998f8c169d2e56dc120` |
