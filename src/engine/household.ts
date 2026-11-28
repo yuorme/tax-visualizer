@@ -18,6 +18,7 @@ import {
   registeredRefunds,
 } from "./household-tax-terms.ts";
 import { netIncomeParts, netIncomeTotal, workerDeductionOf } from "./payroll.ts";
+import { withPensionInputMemo } from "./pension-input-memo.ts";
 import {
   describePensionElection,
   type ElectionSample,
@@ -245,10 +246,11 @@ function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Pe
   if (!y.federal.pensionSplitting || !hh.spouse || people.length !== 2) return baselines;
   const bounds = pensionElectionBounds(y.federal, p, people);
   if (![...bounds.federal, ...bounds.provincial].some(n => n > 0)) return baselines;
-  const elections =
+  const elections = withPensionInputMemo(y.federal, p, () =>
     p.system === "quebec"
       ? peopleSets.map((people, i) => optimizeQuebecPension(y, p, hh, people, bounds, baselines[i]))
-      : searchOtherPensions(y, p, hh, peopleSets, baselines, bounds.federal);
+      : searchOtherPensions(y, p, hh, peopleSets, baselines, bounds.federal),
+  );
   return peopleSets.map((people, i) => {
     let { federal, provincial = 0 } = elections[i];
     const baseline = baselines[i];

@@ -1,5 +1,6 @@
 import type { Federal } from "../data/schema.ts";
 import { ElectionBound } from "./election-bounds.ts";
+import { inheritPensionInputMemo } from "./pension-input-memo.ts";
 import { validateSeniorInputs } from "./senior-credits.ts";
 import { type Person, type Province, retirementCashOf } from "./types.ts";
 
@@ -84,14 +85,18 @@ export function pensionElectionPeople(
   const recipientCredit = younger
     ? Math.min(incoming, qualified * (fed.pensionSplitting?.params.maximumShare ?? 0))
     : incoming;
-  return people.map((x, i) => ({
-    ...x,
-    pensionElection: {
-      federal: (i === 0 ? -federal : federal) / 100,
-      provincial: (i === 0 ? -provincial : provincial) / 100,
-      federalCredit: i === from ? -incoming : recipientCredit,
-    },
-  }));
+  return people.map((x, i) => {
+    const elected = {
+      ...x,
+      pensionElection: {
+        federal: (i === 0 ? -federal : federal) / 100,
+        provincial: (i === 0 ? -provincial : provincial) / 100,
+        federalCredit: i === from ? -incoming : recipientCredit,
+      },
+    };
+    inheritPensionInputMemo(fed, x, elected);
+    return elected;
+  });
 }
 
 export function describePensionElection(amount: number, eligible: number[]): ChosenPensionElection {

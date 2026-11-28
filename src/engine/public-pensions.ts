@@ -1,4 +1,5 @@
 import type { Federal } from "../data/schema.ts";
+import { pensionInputMemo } from "./pension-input-memo.ts";
 import type { Person } from "./types.ts";
 
 export class UnsupportedPublicPensionsError extends Error {
@@ -12,7 +13,15 @@ export class UnsupportedPublicPensionsError extends Error {
 
 /** Opt-in full resident pension starting after age 65, without deferral, residency proration or arrears.
  * The same birthday month used by payroll determines the first receipt and the 75+ increase. */
-export function publicPensionReceipts(fed: Federal, x: Person) {
+export function publicPensionReceipts(fed: Federal, x: Person): { oas: number; cppQpp: number; monthly: number[] } {
+  const memo = pensionInputMemo(fed, x);
+  if (memo?.receipts) return memo.receipts;
+  const result = calculatePublicPensionReceipts(fed, x);
+  if (memo) memo.receipts = result;
+  return result;
+}
+
+function calculatePublicPensionReceipts(fed: Federal, x: Person) {
   const active = x.oas !== undefined || x.cppQpp !== undefined;
   if (active && !fed.publicPensions) throw new UnsupportedPublicPensionsError(fed.year);
   if (x.oas !== undefined && typeof x.oas !== "boolean") throw new RangeError("OAS must be a boolean opt-in");
