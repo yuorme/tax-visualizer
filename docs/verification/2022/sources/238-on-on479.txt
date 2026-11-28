@@ -1,0 +1,100 @@
+Title: Ontario Credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-22e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: fc1ce67e53ad0773f0a0743552b9d795f84818f7b71fde9a98939e20718341e4
+Publication date modified: 2022-12-06
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Form ON479
+2022
+Protected B when completed
+Ontario Credits
+You can claim these refundable tax credits even if you do not have to pay any tax. If they are more than the taxes you have
+to pay, you may get a refund for the difference.
+Complete the calculations that apply to you and attach a copy of this form to your return.
+For more information about these credits, see the Ontario Information Guide in your income tax package.
+Ontario childcare access and relief from expenses (CARE) tax credit
+63050 1Complete Schedule ON479–A to calculate this amount. •
+Ontario staycation tax credit
+63051
+If you are claiming the Ontario staycation tax
+credit, tick the box that you completed on your
+Worksheet ON479. Box 1 Box 21 2
+263052
+Qualifying expenses for leisure accommodation:
+If you ticked Box 1, enter the amount from line 5 of your
+ON479 Worksheet.
+If you ticked Box 2, enter the amount from line 9 of your
+ON479 Worksheet. × 20% = +
+Ontario jobs training tax credit
+63055 3
+Amount from line 32000 of your federal
+Schedule 11 (1) × 50% = (maximum $2,000) + •
+(1) Claim this credit only if the amount from line 4 of your federal Schedule 11 is more than "0".
+Ontario seniors care at home tax credit
+Note: If the total of your family's net income (on line 9 below) is more than $65,000,
+enter "0" on line 14.
+4Enter the medical expenses from line 58769 of your Form ON428.
+5Allowable percentage ×
+6Line 4 multiplied by the percentage from line 5 (maximum $1,500) =
+If the total of your family's net income (on line 9 below) is $35,000 or less,
+enter "0" on line 13 and continue on line 14.
+7
+Enter your net income from line 23600
+of your return.
+8
+Your spouse's or common-law partner's net income
+from line 23600 of their return (if applicable) +
+9Line 7 plus line 8 =
+10Base amount –
+11Line 9 minus line 10 (if negative, enter "0") =
+12Applicable rate ×
+13Line 11 multiplied by the percentage from line 12 =
+Ż –
+63095 14Line 6 minus line 13 (if negative, enter "0") = •
+Ż +
+Ontario seniors' public transit tax credit
+1563100
+Amount paid in the year for eligible seniors'
+use of Ontario public transit services (maximum $3,000) × 15% = +
+16Add lines 1, 2, 3, 14, and 15. =
+5006-TC E (22) (Ce formulaire est disponible en français.) Page 1 of 2
+25%
+35,000.00
+5%
+
+--- PDF page 2 of 2 ---
+
+Protected B when completed
+17Amount from line 16 of the previous page
+Ontario seniors' home safety tax credit
+1863105
+Enter your total home renovation expenses from line 5 of
+your Schedule ON(S12). × 25% = +
+Ontario political contribution tax credit
+63110 19Ontario political contributions made in 2022
+20
+Enter $1,457 if your total contributions are $3,315 or more.
+If not, use Worksheet ON479. (maximum $1,457) +
+Ontario focused flow-through share tax credit
+2163220Enter your total expenses from your Form T1221. × 5% = +
+Ontario co-operative education tax credit
+63260
+Number of eligible work placements your business or partnership is
+claiming under the Ontario co-operative education tax credit program
+63265Are you claiming this credit as a member of a partnership? Yes No1 2
+63270If yes, enter your nine-digit business number.
+If the total salaries and wages paid in the previous year were:
+• $600,000 or more, enter 25% of the total eligible expenditures for all students on line 22
+• $400,000 or less, enter 30% of the total eligible expenditures for all students on line 22
+• more than $400,000 but less than $600,000, use Worksheet ON479 to calculate the amount to
+enter on line 22
+63300 22Enter the total amount claimed for all qualifying work placements. (maximum $3,000 per student) + •
+23Ontario creditsAdd lines 17, 18, 20, 21, and 22. =
+Enter the amount from line 23 on line 47900 of your return.
+See the privacy notice on your return.
+5006-TC E (22) Page 2 of 2
