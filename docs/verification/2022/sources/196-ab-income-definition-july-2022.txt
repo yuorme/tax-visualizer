@@ -1,0 +1,130 @@
+Title: Alberta Regulation 1/2022, effective July 1, 2022, income exclusions
+URL: https://kings-printer.alberta.ca/documents/gazette/2022/pdf/03_Feb15_Part2.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 861adaccfeaec008c188f4b568d05d0ed6c82383ad674d10a86adc524bbdbdfb
+Publication date modified: 2022-02-04
+PDF pages: 1-3 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+THE ALBERTA GAZETTE, PART II, FEBRUARY 15, 2022
+- 4 -
+Alberta Regulation 1/2022
+Seniors Benefit Act
+SENIORS BENEFIT ACT GENERAL
+AMENDMENT REGULATION
+Filed: January 26, 2022
+For information only: Made by the Lieutenant Governor in Council (O.C. 008/2022)
+on January 26, 2022 pursuant to section 6 of the Seniors Benefit Act.
+1 The Seniors Benefit Act General Regulation (AR 213/94)
+is amended by this Regulation.
+2 Section 1(2)(i) is repealed and the following is
+substituted:
+(i) “total income” means,
+(i) in respect of a single senior or each individual in a
+senior couple,
+(A) the amount shown on line 15000 of the Notice of
+Assessment in respect of the income tax return
+filed under the Income Tax Act (Canada) by the
+single senior or individual in the senior couple,
+less
+(I) the amount shown on line 12500 of the
+Notice of Assessment,
+(II) the amount of any one-time payment received
+under the program referred to in section 275
+of the Budget Implementation Act, 2021, No.
+1 (Canada) by the single senior or individual
+in the senior couple, and
+(III) the amount of any lump sum payment
+received under the Heroes’ Compensation
+Act by the single senior or individual in the
+senior couple,
+or
+(B) if a Notice of Assessment is not available, the
+amount that is determined by the Minister using
+the same income information that would have been
+used by the single senior or individual in the senior
+
+--- PDF page 2 of 9 ---
+
+THE ALBERTA GAZETTE, PART II, FEBRUARY 15, 2022
+AR 1/2022 SENIORS BENEFIT
+- 5 -
+couple to report total income on line 15000 of an
+income tax return, less
+(I) the amount that would have been used by the
+single senior or individual in the senior
+couple on line 12500 of an income tax return,
+(II) the amount of any one-time payment received
+under the program referred to in section 275
+of the Budget Implementation Act, 2021, No.
+1 (Canada) by the single senior or individual
+in the senior couple, and
+(III) the amount of any lump sum payment under
+the Heroes’ Compensation Act received by
+the single senior or individual in the senior
+couple,
+(ii) in respect of a senior couple, the sum of each
+individual’s total income determined in accordance with
+subclause (i), and
+(iii) in respect of a senior couple where the 2 individuals
+have jointly elected to split pension income, the sum of
+(A) the amount shown on line 15000 of the Notice of
+Assessment in respect of the income tax return
+filed under the Income Tax Act (Canada) by the
+individual who is receiving the pension, less
+(I) the amounts shown on line 21000 and 12500
+of the Notice of Assessment,
+(II) the amount of any one-time payment received
+under the program referred to in section 275
+of the Budget Implementation Act, 2021, No.
+1 (Canada) by the individual who is receiving
+the pension, and
+(III) the amount of any lump sum payment
+received under the Heroes’ Compensation
+Act by the individual who is receiving the
+pension,
+and
+(B) the amount shown on line 15000 of the Notice of
+Assessment in respect of the income tax return
+filed under the Income Tax Act (Canada) by the
+other individual, less
+
+--- PDF page 3 of 9 ---
+
+THE ALBERTA GAZETTE, PART II, FEBRUARY 15, 2022
+AR 1/2022 SENIORS BENEFIT
+- 6 -
+(I) the amount shown on line 12500 of the
+Notice of Assessment,
+(II) the amount of any one-time payment received
+under the program referred to in section 275 of
+the Budget Implementation Act, 2021, No. 1
+(Canada) by the other individual, and
+(III) the amount of any lump sum payment
+received under the Heroes’ Compensation
+Act by the other individual,
+where the amount deducted on line 21000 of the Notice
+of Assessment of the individual who is receiving the
+pension and the amount claimed on line 11600 of the
+Notice of Assessment of the other individual are the
+same.
+3 This Regulation comes into force on July 1, 2022.
+--------------------------------
+Alberta Regulation 2/2022
+Seniors’ Home Adaptation and Repair Act
+SENIORS’ HOME ADAPTATION AND REPAIR
+AMENDMENT REGULATION
+Filed: January 26, 2022
+For information only: Made by the Lieutenant Governor in Council (O.C. 009/2022)
+on January 26, 2022 pursuant to section 11 of the Seniors’ Home Adaptation and
+Repair Act.
+1 The Seniors’ Home Adaptation and Repair Regulation
+(AR 107/2016) is amended by this Regulation.
+2 Section 1 is amended
+(a) in subsection (2)
+(i) in clause (a)(i) and (ii) by striking out “line 150”
+and substituting “line 15000”;
+(ii) in clause (c)
