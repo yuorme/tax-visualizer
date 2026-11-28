@@ -1,0 +1,30 @@
+Title: TransLink 2019 Statutory Annual Report: Funding, page 13
+URL: https://www.translink.ca/-/media/translink/documents/about-translink/corporate-reports/statutory_annual_report/2019-statutory-annual-report-with-appendix-a.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: d459efda2995bac20ab5db26d9e28163d184302f9ad20002e3857351b699cbc3
+Publication date modified: 2020-03-31
+PDF pages: 13 of 100
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 100 ---
+
+South Coast British Columbia Transportation Authority—2019 Statutory Annual Report March 2020
+Page 13 of 61
+Funding
+New funding sources are needed to expand the transportation system and serve the rapidly growing population and
+increasingly urban region.
+ Transit fare rates increased across all modes of transit on July 1, 2019. Refer to Section 6 for the new short-
+term fare rates.
+ Parking tax increased from 21 per cent to 24 per cent on July 1, 2019.
+ Property tax increased by 5.3 per cent in 2019 and included an increase of $10.0 million to Standard
+Property Tax revenues in 2019 as outlined in the Plan.
+ In March 2019, TransLink and the Province received approval for $493.2 million of federal funding for the
+Expo and Millennium Upgrade Projects under the Investing in Canada Infrastructure Program. TransLink
+and the Province is currently working on completion of the Overarching Funding and Governance
+agreement and the Ultimate Recipient Agreement related to the Investing in Canada Infrastructure
+Program.
+ The Government of Canada announced a one-time doubling of the Federal Gas Tax Fund transfer as part of
+the 2019 Federal budget. The portion of this one-time transfer allocated to the Greater Vancouver regional
+fund was $138.0 million.
+ The fuel tax increase from $0.17/L to $0.185/L was implemented on July 1, 2019.

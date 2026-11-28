@@ -1,0 +1,48 @@
+Title: TransLink 2022 Investment Plan: Motor Fuel Tax, printed page 48
+URL: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2022/may/annex-a--investment-plan-20222031-investment-plan.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 9f523cfc5f8ee138bfc890973a178847133ecf4823559baa64f1828dd11d2480
+Publication date modified: 2022-05-20
+PDF pages: 49 of 222
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 49 of 222 ---
+
+MOTOR FUEL TAX
+Under the Motor Fuel Tax Act, TransLink receives a portion (18.5 cents per litre) of the tax assessed on clear
+gasoline and diesel fuel sold in Metro Vancouver. The 2022 Investment Plan maintains the fuel tax at the
+statutory maximum 18.5 cents per litre. TransLink anticipates a cumulative $1,168 million in motor fuel tax
+revenues during 2022-2024.
+Motor fuel sales are assumed to decline in the latter half of the plan, due to the increasing adoption of
+zero-emission vehicles and increasing fuel economy.
+PARKING TAX
+TransLink collects a 24% sales tax on off-street paid parking in Metro Vancouver, as outlined in the
+SCBCTA Act. This parking tax does not apply to residential or on-street parking. TransLink is maintaining
+the parking sales tax rate at the 24% for the duration of the plan. TransLink anticipates a cumulative
+$208 million in parking sales tax revenue during 2022-2024.
+HYDRO LEVY
+TransLink collects a hydro levy on every dwelling unit account with the British Columbia Hydro and Power
+Authority in the region. Under the SCBCTA Act, TransLink may levy $1.90 per account per month. This levy
+is sometimes referred to as the “power levy”.
+The plan maintains the power levy at the statutory maximum of a fixed $1.90 per BC Hydro account per
+month. In total, TransLink anticipates a cumulative $68 million in power levy revenues from 2022-2024.
+GOVERNMENT TRANSFERS
+Total transfers from government are estimated at $1,283 million during 2022-2024, including:
+• Capital Contributions from Senior Government: TransLink anticipates to recognize revenue of
+$906 million from capital contributions from senior government during 2022-2024. Revenue from
+senior government capital funding is recognized over multiple years depending on the agreement
+terms. These programs are outlined in more detail in the next section.
+• Canada Line Operations: TransLink receives an operating contribution from the Government of British
+Columbia. TransLink anticipated $58 million in provincial contributions for the Canada Line.
+• Golden Ears Bridge Toll Replacement Revenue: TransLink expects to recognize $143 million of revenue
+from amortization of Golden Ears Bridge foregone toll revenue replacement in 2022-2024.
+• Additional relief funding: TransLink received $176 million in additional senior government relief
+funding in 2022. This funding is intended to offset a portion of losses caused by pandemic in
+2023-2025. This funding is in addition to $675.8 million relief funding received under the Safe
+Restart Agreement.
+REVENUE RECOVERIES AND OTHER
+TransLink anticipates a cumulative $40 million in revenue recoveries and other revenues during
+2022-2024. This include recoveries for warranty work, revenue from adjacent development and gains
+or losses on capital assets disposals.
+482022 INVESTMENT PLAN
