@@ -1,0 +1,34 @@
+Title: Ontario 2024 c.12, Schedule 5 (gasoline tax extension)
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2024/2024-05/b180ra_e.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 75bbc711cbcedb89ee93341c465bd7ee895d40383d42d0aa8f15ed829f848122
+Publication date modified: 2024-05-16
+PDF pages: 1,16 of 25
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 25 ---
+
+1ST SESSION, 43RD LEGISLATURE, ONTARIO
+2 CHARLES III, 2024
+Bill 180
+(Chapter 12 of the Statutes of Ontario, 2024)
+An Act to implement Budget measures
+and to enact and amend various statutes
+The Hon. P. Bethlenfalvy
+Minister of Finance
+1st Reading March 26, 2024
+2nd Reading April 10, 2024
+3rd Reading May 16, 2024
+Royal Assent May 16, 2024
+
+--- PDF page 16 of 25 ---
+
+12
+SCHEDULE 5
+GASOLINE TAX ACT
+1 Clause 2 (1.1) (a) of the Gasoline Tax Act is repealed and the following substituted:
+(a) the tax is payable during the period beginning on July 1, 2022 and ending on December 31, 2024; or
+Commencement
+2 This Schedule comes into force on the day the Building a Better Ontario Act (Budget Measures), 2024 receives Royal
+Assent.

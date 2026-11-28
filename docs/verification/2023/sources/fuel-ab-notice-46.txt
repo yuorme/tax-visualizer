@@ -1,0 +1,85 @@
+Title: Special Notice Vol. 1 No. 46 Alberta Fuel Tax Relief Effective January 1, 2023
+URL: https://open.alberta.ca/dataset/a2332231-4aba-4a58-b38a-4122b16956c6/resource/e21fcc2f-9f48-43c7-9f51-ed273668ddd9/download/tbf-tra-fuel-tax-act-special-notice-vol-1-no-46-2022-11.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 2c8f3a0e4a7a5b85f06ca340dba3549acc7b5a3520f66b8a30f154d8dd688df6
+Publication date modified: 2022-11-24
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+TAX AND REVENUE ADMINISTRATION
+9811 - 109 STREET NW, EDMONTON AB T5K 2L5
+ Email: TRA.Revenue@gov.ab.ca
+ Website: tra.alberta.ca
+ Phone: 780-427-3044
+ Fax: 780-427-0348
+Note: for toll-free service in Alberta, call 310-0000, then enter the number.
+Tax and Revenue Administration (TRA)
+Fuel Tax Act
+Special Notice Vol. 1 No. 46
+Alberta Fuel Tax Relief Effective January 1, 2023
+Issued: November 24, 2022
+NOTE: This special notice is intended to explain legislation and provide specific information. Every effort has been
+made to ensure the contents are accurate. However, if a discrepancy should occur in interpretation between this
+special notice and governing legislation, the legislation takes precedence.
+Fuel Tax Relief from January 1 to June 30, 2023
+The Government of Alberta is continuing to provide relief to Albertans facing high fuel costs by
+reducing the fuel tax rate to nil from January 1 to June 30, 2023.
+Application of Fuel Tax Relief
+The fuel tax relief applies to clear and marked gasoline and diesel, ethanol, ethanol blended
+gasoline, biodiesel, blended diesel, methanol and condensate used to generate power by
+means of an internal combustion or turbine engine, as well as marked fuel used for heating
+purposes (heating fuel). The tax relief does not apply to aviation and jet fuel, liquefied petroleum
+gas or locomotive fuel.
+Reporting Requirements
+Direct remitters and other fuel sellers normally required to report, collect and remit fuel tax in
+respect of an applicable fuel must continue to file fuel tax returns and report fuel volumes, but
+are not required to remit fuel tax to TRA in respect of reporting periods between January 1 and
+June 30, 2023. Similarly, consumers (including direct remitters) of methanol or condensate
+used to generate motive power in an internal combustion engine must continue to file consumer
+returns to report fuel volumes, but are not required to remit fuel tax to TRA.
+A late-filing penalty may be assessed in respect of any fuel tax return or consumer return that
+is not filed on time, although interest otherwise payable under the Fuel Tax Act for the failure
+to remit the fuel tax will not be assessed in respect of reporting periods that fall within the time
+fuel tax is not required to be collected or remitted.
+Reductions to Fuel Prices
+Effective January 1, 2023, direct remitters must stop charging and collecting the provincial fuel
+tax on all applicable fuels sold to fuel sellers, retailers and consumers.
+
+--- PDF page 2 of 2 ---
+
+- 2 –
+Inventory Declarations and Refunds
+Fuel sellers and retailers who hold inventory of an applicable fuel that was purchased before
+January 1, 2023 with Alberta fuel tax included may apply to TRA for a refund of $0.045 per litre
+of clear fuel held in inventory at the close of business on December 31, 2022. A refund in
+respect of the current fuel tax relief may be claimed by completing and submitting to TRA a
+Fuel Tax Online Inventory Declaration no later than December 31, 2023. Once the declaration
+is approved, TRA will issue a refund by cheque.
+The inventory declaration for January 1, 2023 will be available on the Fuel tax – Information for
+fuel sellers page of the Government of Alberta website on the morning of January 1.
+Claimants must maintain records supporting the amounts reported on their declaration,
+including information to support the quantity of applicable fuels held in inventory at the close of
+business on December 31, 2022 and evidence that the quantities had been purchased with tax
+included at the rate of $0.045 per litre. Supporting documentation does not need to be
+submitted to TRA at the time a claim is submitted, but must be made available to TRA upon
+request.
+Additional Information
+Future changes to the fuel tax rate will be announced as and when required. For additional
+information on fuel tax relief in Alberta, refer to the Affordability Programs page of the website.
+For current and historical fuel tax rates, refer to the Tax, levy, and prescribed interest rates
+page of the website.
+For additional information on Alberta’s fuel tax program, refer to the Fuel Tax page of our
+website, including Information Circular FT-1, Overview of the Alberta Fuel Tax Program.
+Information for direct remitters and other fuel sellers is available on the Fuel tax – Information
+for fuel sellers page of our website, including Information Circular FT-2, Information for Direct
+Remitters, Fuel Sellers and Other Recipients. Information for consumers required to report fuel
+tax is available on the Consumer Fuel Tax Return page of our website.
+Contact Information and Useful Links
+Email TRA: TRA.Revenue@gov.ab.ca
+Visit our website: tra.alberta.ca
+Subscribe to receive email
+updates: tra.alberta.ca/subscribe.html
+TRA Client Self-service (TRACS): tra.alberta.ca/tracs
