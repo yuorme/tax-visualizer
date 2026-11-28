@@ -10,7 +10,10 @@ brackets:
   - [165430, 0.26]
   - [235675, 0.29]
   - [.inf, 0.33]
-basicPersonalAmount: {max: 15000, min: 13521, from: 165430, to: 235675}
+# BPA: final 2023 T1 p.5 and line 30000 worksheet p.3 supersede T4127's $13,521 payroll minimum.
+# https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-23e.pdf
+# https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-23e.pdf
+basicPersonalAmount: {max: 15000, min: 13520, from: 165430, to: 235675}
 quebecAbatement: 0.165
 employmentAmount: 1368
 indexation: 0.063
