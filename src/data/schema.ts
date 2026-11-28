@@ -199,6 +199,15 @@ const employeeRetirementParams = z.object({
   restartAfterCalendarYears: z.number().int().positive(),
   electionsFromYear: z.number().int().optional(),
 });
+// Shared with employee payroll: before 2024 QPP had neither an age ceiling nor a retirement stop election.
+const qppRetirement = z.union([
+  program("qpp-employee-retirement", employeeRetirementParams),
+  program("qpp-no-retirement-stop", z.object({ contributionStartAge: z.number().int().nonnegative() })),
+]);
+const selfEmploymentRetirement = z.object({
+  cpp: program("cpp-employee-retirement", employeeRetirementParams),
+  qpp: qppRetirement,
+});
 const cwbRegion = z.object({ max: pair, rate, floor: pair, threshold: pair, phaseOut: ratePair });
 const qcCwbRow = z.tuple([rate, amount, amount, amount]);
 
@@ -283,14 +292,21 @@ export const federalSchema = z.object({
     qpp: cppLike,
     selfEmployment: program(
       "self-employment-payroll",
-      z.object({
-        contributionShares: z.number().positive(),
-        baseCreditShare: rate,
-        contributionStartAge: z.number().int().nonnegative(),
-        cppStopAge: z.number().int().positive(),
-        qppStopAge: z.number().int().positive(),
-        qpip: z.object({ rate, minimumIncome: amount, deductionShare: rate }),
-      }),
+      z
+        .object({
+          contributionShares: z.number().positive(),
+          baseCreditShare: rate,
+          contributionStartAge: z.number().int().nonnegative(),
+          cppStopAge: z.number().int().positive(),
+          // null explicitly represents unlimited QPP age; never substitute an arbitrary large age.
+          qppStopAge: z.number().int().positive().nullable(),
+          retirement: selfEmploymentRetirement.optional(),
+          qpip: z.object({ rate, minimumIncome: amount, deductionShare: rate }),
+        })
+        .refine(
+          q => q.qppStopAge !== null || q.retirement?.qpp.program === "qpp-no-retirement-stop",
+          "Unlimited business QPP age requires the shared no-retirement-stop program",
+        ),
     ).optional(),
     employeeRetirement: z
       .object({

@@ -25,7 +25,7 @@ interface Case {
 const fixture: { defaults: Omit<Household, "people">; cases: Case[] } = JSON.parse(
   fs.readFileSync(new URL("./golden/features/self-employment.json", import.meta.url), "utf8"),
 );
-const years = new Map([2025, 2026].map(year => [year, loadYear(year)]));
+const years = new Map([2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].map(year => [year, loadYear(year)]));
 function yearOf(year: number) {
   const value = years.get(year);
   assert.ok(value);
@@ -136,9 +136,10 @@ test("legacy omission and explicit zero leave every ordinary result unchanged in
   }
 });
 
-test("unsupported historical years reject explicit zero too; omitted inputs remain valid", () => {
+test("unconfigured years reject explicit zero too; omitted inputs remain valid", () => {
   for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
     const y = loadYear(year);
+    delete y.federal.payroll.selfEmployment;
     for (const amount of [0, 10000]) {
       assert.throws(
         () => compute(y, y.provinces[0], hhOf({ selfEmployment: amount })),
@@ -217,15 +218,11 @@ test("real history scales business profit, preserves omission, and requires supp
   assert.equal(scaleHousehold(hh, 0.5).people[0].selfEmployment, 30000);
   assert.equal(scaleHousehold(hhOf({ ord: 30000 }), 0.5).people[0].selfEmployment, undefined);
   assert.equal(hh.people[0].selfEmployment, 60000);
+  const unconfigured = loadYear(2024);
+  delete unconfigured.federal.payroll.selfEmployment;
   assert.throws(
     () =>
-      historyComparison(
-        [loadYear(2024)],
-        { series: "test", values: { 2024: 100 }, sources: [] },
-        hh,
-        ["ON"],
-        "nominal",
-      ),
+      historyComparison([unconfigured], { series: "test", values: { 2024: 100 }, sources: [] }, hh, ["ON"], "nominal"),
     UnsupportedSelfEmploymentError,
   );
 });

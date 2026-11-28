@@ -55,7 +55,9 @@ export function selfEmploymentContributions(
     const age = x.age;
     return (
       age === undefined ||
-      (qc ? age <= q.qppStopAge : age < q.cppStopAge || (age === q.cppStopAge && month <= birthMonth))
+      (qc
+        ? q.qppStopAge === null || age <= q.qppStopAge
+        : age < q.cppStopAge || (age === q.cppStopAge && month <= birthMonth))
     );
   });
   // Verified independently: S8 Part 1 applies mixed earners' CPT30 to both sources. Parts 4/5 prorate
