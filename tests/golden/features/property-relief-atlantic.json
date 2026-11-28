@@ -107,13 +107,13 @@
     {
       "id": "ns-paid-0",
       "province": "NS",
-      "calc": "min(800, 0.5 x 0) = 0; custom bill: no automatic city relief",
+      "calc": "Otherwise qualifying owner with taxes paid in full: max(15, min(800, 0.5 x 0)) = 15; custom bill: no automatic city relief",
       "input": {
         "levy": 0,
         "supplied": true
       },
       "expect": {
-        "ns-senior-property-rebate": 0,
+        "ns-senior-property-rebate": 15,
         "halifax-low-income-property-exemption": "city-bill-required"
       }
     },

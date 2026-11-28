@@ -304,8 +304,7 @@ const BUILT_IN: BuiltIn = {
     const paidTax = Math.max(0, ctx.grossLevy - priorExemption);
     return {
       status: "modelled",
-      // The statutory floor is a payment minimum. A zero paid-tax proxy does not establish a qualifying paid bill.
-      entitled: paidTax > 0 ? money(Math.max(q.minimum, Math.min(q.maximum, q.rate * paidTax))) : 0,
+      entitled: money(Math.max(q.minimum, Math.min(q.maximum, q.rate * paidTax))),
       eligible: { priorPaidTax: paidTax, priorMunicipalExemption: priorExemption },
     };
   },

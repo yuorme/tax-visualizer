@@ -127,7 +127,7 @@ const seniorHousehold = (): Household => ({
 });
 
 for (const [paidTax, expected] of [
-  [0, 0],
+  [0, 15],
   [14.99, 15],
   [15, 15],
   [15.01, 15],

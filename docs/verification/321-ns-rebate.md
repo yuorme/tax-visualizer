@@ -34,10 +34,22 @@ age during the rebate year, which is 2025 for this program. The correction follo
 
 ## Independent calculations
 
-For an otherwise qualifying owner with positive eligible paid residential tax `T`, after municipal
+For an otherwise qualifying owner with eligible paid residential tax `T`, after municipal
 exemptions, the statutory calculation is `max(15, min(800, T / 2))`, rounded to cents.
-Ownership, principal residence and paid status retain the existing model assumptions. A zero paid-tax
-proxy alone does not establish a qualifying paid bill; the existing zero-bill baseline remains $0.
+Ownership, principal residence and paid status retain the existing model assumptions, including when
+the entered bill is zero. The independent zero-bill calculation is `max(15, min(800, 0 / 2)) = 15`.
+
+Review correction: removed the unsupported positive-paid-tax guard. Section 3(d) requires taxes owed
+to be paid in full; it does not expressly require a positive amount. Section 7 supplies the minimum
+without a positive-tax exception. Neither the cached
+[2026 application](22-property-tax-relief/sources/atlantic-ns-rebate-form-2025.txt) nor the official
+[program guidance](22-property-tax-relief/sources/atlantic-ns-rebate-2026.txt), checked against the live
+guidance, establishes that exclusion. The existing
+[paid-in-full assumption](22-property-tax-relief.md#slice-5-225-atlantic-built) also applies to this case.
+The earlier note's claim that zero established ineligibility was unsupported, so this correction follows
+the regulations rather than adding a new eligibility condition. Under AGENTS.md's baseline policy,
+the zero-bill expectation changes from $0 to $15 because this independently verified rule correction
+necessarily affects it. Its inputs, municipal status, assertions and tolerances remain unchanged.
 
 The three original review reproductions, calculated without the engine:
 
@@ -69,22 +81,26 @@ All monetary checks use exact cents, meeting the $1 precision goal without widen
 ## Golden audit and validation
 
 A throwaway Python script under the task's temporary directory compared the JSON against `origin/main`
-by case id, verified baseline ordering and complete case equality, and independently recomputed every
-new expected amount using decimal arithmetic and the statutory eligibility tests, without importing
-the engine or reading its parameters. It also checked all other golden paths for changes.
+by case id, verified baseline ordering and all existing inputs, and independently recomputed every new
+or corrected expected amount using decimal arithmetic and the statutory eligibility tests, without
+importing the engine or reading its parameters. It also checked all other golden paths for changes.
 
-**2026 NS:** 14 new cases with 14 new numeric expectation cells; **zero existing cases or cells changed
-or removed**. All 81 original Atlantic cases and their 99 expectation cells, including NL, are preserved
-exactly. Every other golden file and year is byte-unchanged. No capture command was run.
+**2026 NS:** 14 new cases with 14 new numeric expectation cells; **one existing case and one numeric
+expectation cell corrected**, with no removals. All 81 original Atlantic inputs remain unchanged;
+the other 80 cases and 98 existing expectation cells, including NL, are preserved exactly. Relative to
+the first PR head, only the zero-bill golden's amount and calculation explanation change. Every other
+golden file and year is byte-unchanged. No capture command was run.
 
 Minimum-payment cases cover the low-bill reproduction, bills around $15, percentage awards below/at/above
 $15, a municipal-net bill and ordinary Allowance. GIS-age cases cover December 31 versus January 1 and
 the June reproduction. Additional cases cover the combined-rule result and absent federal entitlement.
-The existing cap, zero bill, missing-age, Allowance-age and municipal accounting cases remain intact.
+The zero-bill golden and its targeted household assertion now require $15. The existing cap, missing-age,
+Allowance-age and municipal accounting cases remain intact.
 
 The targeted household and handler tests exercise these paths separately from the golden runner.
 Before the production edit, the 13 initial targeted tests passed 5 and failed 8, reproducing both defects.
-After the correction and added accounting checks, all **123 Atlantic tests pass**. Validation uses Node 26
+The review correction's zero-bill golden and household assertion both failed against the old guard
+before its removal. After the correction, all **123 Atlantic tests pass**. Validation uses Node 26
 with `npm ci`, `npm run format`, and the full `npm run check` (lint, typecheck, tests, build and browser smoke).
 
 Coverage remains 2026 only, as stated in `docs/SCOPE.md`; no historical coverage or Survivor Allowance
