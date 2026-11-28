@@ -110,7 +110,7 @@ components. The independently calculated maximum usable household relief remains
 and $53.593391 in 2026; the effective-rate/gap bounds remain 0.080822 and 0.083897 percentage points.
 They are below the 0.1-point scope rule. A freely chosen unrelated capital loss has the same disclosed
 denominator sensitivity as #147 and is not new evidence of materiality. No Alberta supplement data is added.
-Implementation checks will exercise the actual selected Alberta election as well as this invariant bound.
+Tests exercise the actual selected Alberta election as well as this invariant bound.
 
 ## Existing golden changes: independent checks
 
@@ -210,7 +210,7 @@ independent #147 bound above remains below 0.1 points. No Alberta data value cha
 ## Runtime and page validation
 
 Run `fnm exec --using=26 node --import tsx docs/verification/20-pension-splitting/benchmark.ts` on the M1 Pro.
-One measured 2026 run after the final search changes gave:
+At the initially reviewed head `fead71c`, one measured 2026 run gave:
 
 | Household | All 13 primary household optimizations | Full `computeAll`, including marginal counterfactuals |
 | --- | ---: | ---: |
@@ -221,7 +221,8 @@ One measured 2026 run after the final search changes gave:
 These are wall-clock observations, not performance assertions. The page's full result also re-optimizes each
 marginal/investment counterfactual; those dominate runtime. A connected-plateau optimization reduced the
 OAS example from about 25 seconds to about 6 seconds without changing the chosen objective. No background
-worker or page refactor is introduced. The full built-page smoke suite exercises the added tooltip sequence.
+worker existed at that head. Review round 1 below replaces that synchronous page path with an inlined worker.
+The full built-page smoke suite exercises the added tooltip sequence.
 
 The ledger shows the household's federal transfer, direction and share for the selected province, plus
 Quebec's independent provincial transfer. Both tooltip texts state the complete objective, typed eligible
@@ -229,3 +230,105 @@ receipts, exclusions, recipient-credit check, cap and year coverage. Existing no
 is unsupported in these years. Age/cap values in the tooltip come from annual data. Assertions for each
 tooltip and ledger/page overflow run at 375, 430 and desktop width in both themes. A focused run passed all
 six combinations, with both Ontario and Quebec selected and no browser errors.
+
+## Review round 1: responsiveness and interaction coverage
+
+The posted [Astra review](https://github.com/yuorme/tax-visualizer/pull/242#issuecomment-7234960699)
+identified repeated synchronous optimization and six surviving mutants. No existing golden input, expected
+value, assertion or tolerance changes in this round. New expectations are in the separate
+`features/pension-splitting-interactions.json` fixture; the original 23 cases remain intact.
+
+### Work reduction and cancellation
+
+`compute()` now submits the primary household, all income bumps and the investment counterfactual to one
+per-province search plan. They share a global mesh, boundary evaluations and numerical caches. Each objective
+still selects its own optimum: holding the primary election fixed would change marginal results at cliffs.
+The scalar search refines each objective's basins; the joint Quebec search does the same on the shared surface.
+Extra boundary/refinement samples evaluate only their owning objective, on demand; they do not multiply all
+other counterfactual calculations. Constant coordinate layout/threshold metadata is reused across samples.
+Independent Quebec objectives are grouped separately from coupled ones: a foreign-dividend counterfactual
+must not force every otherwise independent objective through a Cartesian mesh. A targeted comparison against
+standalone household searches checks all six income bumps in Ontario and Quebec, including OAS recovery.
+An additional differential run against `fead71c` matched totals, benefits, investment tax, all marginal rates
+and chosen elections for 78 province/year/household combinations: both years, all 13 provinces, and the small,
+OAS-recovery and investment-income household profiles. No different tie elections or rounding results occurred.
+
+Provable pruning skips thresholds outside each edge's coordinate image using binary search over the sorted
+source values. Constant coordinate edges and flat interior basins remain skipped. The childcare setup pass
+needs effective people and earnings only, so it uses the explicit zero-election engine path without marginal
+calculations. Completed province/history results are cached by the complete calculation input; display changes
+reuse them. No income approximation, tax constant or search-precision reduction is introduced.
+
+These cuts alone still measured 2.52–2.58 seconds for a real income event, or 10.78–11.00 seconds at 4× CPU
+throttling, on the review's $80,000 other-income/$2,000 RPP couple. Consequently the page runs pension calculations
+and historical comparisons in a Web Worker. The build bundles its code into a string in the single HTML;
+the page creates a local Blob worker, with no fetch or separate asset. Engine code remains DOM-free.
+New requests terminate the old worker, stopping its computation, and obsolete render revisions cannot publish.
+The page saves the newest inputs immediately and marks results busy until their matching answer arrives.
+
+The browser regression measures trusted Chromium income `input` events at normal and 4× CPU speed, checks the
+event and next animation frame against 500 ms, sends two changes while a job is running, verifies termination
+and the newest result, and checks that a sort change starts no calculation. Both original ledger tooltips
+still pass all six viewport/theme combinations. An isolated run at 375 px, opening `dist/index.html` directly
+from `file://`, measured the following on the M1 Pro:
+
+| Chromium CPU rate | Trusted income-event handling | Next animation frame |
+| --- | ---: | ---: |
+| Normal | 1.9 ms | 9.1 ms |
+| 4× throttling | 6.9 ms | 8.5 ms |
+
+This standalone-file run also passed worker cancellation, newest-result publication and the display-cache
+assertions, with no script errors or unexpected asset requests. The numbers measure main-thread input latency;
+the numerical calculation continues asynchronously and can still take seconds. Full validation is reported
+in the PR. A six-viewport/theme comparison against `fead71c` showed no text or control-state differences.
+
+### Independent new expectations
+
+These use the existing cached annual forms linked in the [senior-rule audit](138-senior-credit-rules.md),
+[Schedule F verification](91-qc-health-fund.md),
+[supplement verification](21-provincial-supplements/evidence-west-phase2.md)
+and [GIS verification](19-gis-allowance.md), plus the CRA and Quebec election sources cached above.
+`calculate.py` transcribes the following arithmetic without importing production code or YAML.
+
+- **Recipient age taper:** a $10,000 federal election into an older spouse's $50,000 other income creates
+  $60,000 net income. The federal age base is `9,208 − .15 × (60,000 − 46,432) = 7,172.80`; Alberta's is
+  `6,345 − .15 × (60,000 − 47,234) = 4,430.10`. Omitting incoming pension from the taper overstates both
+  bases by $1,500. The fixture also asserts the full $10,000 incoming eligible pension and $60,000 taxable income.
+- **Quebec retirement pool:** the older donor has $60,000 other income and $30,000 RPP; the spouse starts
+  at zero. A $2,000 provincial election leaves $28,000/$2,000 eligible receipts and $90,000 family income.
+  Schedule B's pool is `2 × 3,986 + min(3,541, 1.25 × 28,000) + min(3,541, 1.25 × 2,000)
+  − .1875 × (90,000 − 42,955) = 5,192.0625`. The higher-income return can use the whole pool, giving
+  `.14 × 5,192.0625 = 726.88875` credit. Ignoring the election loses the recipient's $2,500 base/$350 credit.
+- **Quebec Schedule F:** both spouses are 68; $30,000 RPP belongs to one spouse. With personal credits
+  enabled and refundable credits off, ordinary income tax is zero. The unsplit contribution is
+  `min(150, .01 × (30,000 − 18,500)) = $115`. A legal provincial transfer of at least $11,500 puts both
+  incomes at or below $18,500, giving zero contribution and total. The optimized fixture asserts the $115 saving.
+- **Alberta individual floors:** older OAS spouses have $4,000 RPP/$6,000 RRSP deduction and $20,000 RPP.
+  Without splitting, ASB income is `max(0, 4,000 − 6,000) + 20,000 = 20,000`. A $2,000 election from the
+  second spouse gives `max(0, 4,000 + 2,000 − 6,000) + 18,000 = 18,000`. Each half-year's annual couple
+  payment is `5,918 − income × rate`, using .1554 then .1717; divide by 24 for each person's monthly amount,
+  round to four intermediate decimals, then upward to cents. At $18,000 the monthly amounts are $130.04 and
+  $117.81: `2 × 6 × (130.04 + 117.81) = $2,974.20`. At $20,000 they are $117.09 and $103.50, totalling
+  $2,647.08. The difference is **$327.12**. Named recipients each receive $1,487.10; all $2,974.20 is reported
+  on the higher-income spouse's return. Adding signed income only after the individual floors is wrong.
+- **GIS accounting:** an OAS/GIS pensioner has $6,000 RPP and elects $2,000 to the Allowance spouse.
+  ISP3026 other/tested income is $4,000/$2,000 per person; the household table input remains $6,000.
+  Removing both signed adjustments leaves the combined input unchanged, so an aggregate-only assertion cannot
+  detect this mutant. The fixture asserts both individual `other`/`income` entries and the combined table input.
+- **Boundary neighbours:** two analytic golden cases test the scalar/joint search contract, rather than
+  purporting to be another government benefit. On the cent lattice, the open band
+  `[1,234.56 − .01, 1,234.56)` contains exactly $1,234.55. A $100 refund only in this band has the unique
+  federal optimum $1,234.55 and objective −$100; the exact root and right neighbour get zero. All global mesh
+  points tie at zero, preventing basin refinement from accidentally rescuing a missing left neighbour.
+  This catches the review mutant that retained only `+1` at scalar and joint boundary edges.
+
+`python3 -B docs/verification/20-pension-splitting/mutations.py` replays the ten review mutants in an isolated
+temporary copy, first requiring the pristine targeted suite to pass. It preserves the review mutations; the
+RPP-age mutation is restricted to the eligibility predicate so it does not introduce an unrelated out-of-scope
+variable into the donor-subset predicate. Logs name the specific failed assertions. This round adds five
+household interaction goldens and two analytic boundary goldens; existing fixtures are never recaptured.
+
+Final replay: **10/10 mutants killed, zero survivors**. Each formerly surviving mutant fails its new independent
+case: recipient age taper, Quebec retirement pool, Schedule F, Alberta individual income floors, GIS per-person
+accounting and both boundary-neighbour cases. The original four killed mutants (younger-recipient subset cap,
+RPP age rule, separate Quebec election and 50% cap) remain killed. The pristine targeted suite passes first.

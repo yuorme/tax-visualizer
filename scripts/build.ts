@@ -33,6 +33,25 @@ const virtualYears: esbuild.Plugin = {
 };
 
 async function bundle(): Promise<string> {
+  const worker = await esbuild.build({
+    entryPoints: [path.join(root, "src/ui/calculation-worker.ts")],
+    bundle: true,
+    format: "iife",
+    target: "es2020",
+    minify: !watch,
+    write: false,
+    logLevel: "warning",
+  });
+  const virtualWorker: esbuild.Plugin = {
+    name: "virtual-calculation-worker",
+    setup(b) {
+      b.onResolve({ filter: /^virtual:calculation-worker$/ }, () => ({ path: "worker", namespace: "worker" }));
+      b.onLoad({ filter: /.*/, namespace: "worker" }, () => ({
+        contents: `export default ${JSON.stringify(worker.outputFiles[0].text)};`,
+        loader: "js",
+      }));
+    },
+  };
   const res = await esbuild.build({
     entryPoints: [path.join(root, "src/ui/app.ts")],
     bundle: true,
@@ -40,7 +59,7 @@ async function bundle(): Promise<string> {
     target: "es2020",
     minify: !watch,
     write: false,
-    plugins: [virtualYears],
+    plugins: [virtualYears, virtualWorker],
     loader: { ".png": "dataurl" },
     logLevel: "warning",
   });

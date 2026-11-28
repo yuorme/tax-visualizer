@@ -21,6 +21,7 @@ import { HISTORY_STEPS } from "./history.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
+import { PENSION_CALCULATION_STEPS } from "./pension-calculation.mjs";
 import { PENSION_SPLIT_RESPONSIVE_STEPS } from "./pension-splitting.mjs";
 import { PORTFOLIO_RESPONSIVE_STEPS, PORTFOLIO_STEPS } from "./portfolio.mjs";
 import {
@@ -1228,6 +1229,7 @@ for (const [label, steps] of [
   ["public pensions", PUBLIC_PENSION_STEPS],
   ["GIS and Allowance", GIS_ALLOWANCE_STEPS],
   ["provincial seniors' supplements", SENIOR_SUPPLEMENT_STEPS],
+  ["pension calculation", PENSION_CALCULATION_STEPS],
   ["history", HISTORY_STEPS],
   ["carbon pricing", CARBON_STEPS],
   ["childcare", CHILDCARE_STEPS],

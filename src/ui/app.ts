@@ -1,5 +1,7 @@
 // Page logic: reads the inputs, runs the engine for every province and draws the chart and comparison.
 // All tax rules and amounts live in data/years/<year>/ and src/engine/; nothing here computes tax.
+
+import cpi from "virtual:cpi";
 import years from "virtual:years";
 import type { HistoryMode } from "../engine/history.ts";
 import {
@@ -11,6 +13,7 @@ import {
   deductionsOf,
   type Household,
   hasInv,
+  householdAtPensionElection,
   type IncomeKey,
   INCOME_KEYS as KEYS,
   type Person,
@@ -18,8 +21,10 @@ import {
   type Province,
   propertyRate,
   type Result,
+  rrspRoom,
 } from "../engine/index.ts";
 import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.ts";
+import { CalculationClient } from "./calculation-client.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import {
@@ -51,6 +56,7 @@ import {
   normalizeRetirement,
   normalizeRetirements,
   type Retirement,
+  type RetirementHistory,
   retirementActive,
   retirementGate,
   retirementResult,
@@ -339,7 +345,20 @@ const inputs = (withCare = true): Household => ({
   driving: DRIVING ? { km: kmNow(), lPer100km: effNow() } : undefined,
   childcare: withCare ? care.claimInput() : undefined,
 });
-const calc = (p: ProvView) => compute(Y, p.d, inputs());
+const calculationCache = new Map<string, Result>();
+const calculator = new CalculationClient();
+let renderRevision = 0;
+const calc = (p: ProvView) => {
+  const hh = inputs();
+  const key = `${YEAR}:${p.c}:${JSON.stringify(hh)}`;
+  let result = calculationCache.get(key);
+  if (!result) {
+    result = compute(Y, p.d, hh);
+    if (calculationCache.size >= 64) calculationCache.clear();
+    calculationCache.set(key, result);
+  }
+  return result;
+};
 const rowFor = (res: Row[], c: string) =>
   must(
     res.find(y => y.p.c === c),
@@ -830,6 +849,24 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   $("school-tax-label").textContent = net ? "School tax after the advance" : "School tax on your bill";
 }
 function render() {
+  void renderPage().catch(error => {
+    document.body.dataset.calculating = "false";
+    $("calculation-status").textContent = "Calculation unavailable";
+    for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", "false");
+    queueMicrotask(() => {
+      throw error;
+    });
+  });
+}
+async function renderPage() {
+  const revision = ++renderRevision;
+  // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
+  renderPeople();
+  renderPortfolio();
+  retirement.sync();
+  senior.sync();
+  publicPensions.sync();
+  paintCg();
   setProvinceFlag($<HTMLImageElement>("home-flag"), home);
   setProvinceFlag($<HTMLImageElement>("cmp-home-flag"), home);
   setProvinceFlag($<HTMLImageElement>("dest-flag"), dest);
@@ -844,7 +881,8 @@ function render() {
   $("history-nominal").setAttribute("aria-pressed", String(historyMode === "nominal"));
   // Ask the engine for effective adults, including a spouse with no separate income entry, and for age counts.
   benefitCounts = undefined;
-  const base = compute(Y, prov(home).d, inputs(false));
+  // This pass needs only effective adults and their original earnings, never tax optimization/marginals.
+  const base = householdAtPensionElection(Y, prov(home).d, inputs(false), { federal: 0 });
   care.configureView(
     base.list.map(p => childcareEarnings(p.x)),
     kids,
@@ -863,16 +901,54 @@ function render() {
       under6 = counts.under6;
     }
   }
+  const hh = inputs();
+  const offThread = spouse && adults >= 2 && people.some(x => x.retirementIncome?.some(r => r.amount > 0));
+  const inputForHistory = (data: typeof Y): Household => {
+    const rowPeople = enginePeople(data);
+    return {
+      ...inputs(),
+      people: rowPeople,
+      childcare: care.claimInput(base.list.map((_, i) => (rowPeople[i] ? childcareEarnings(rowPeople[i]) : 0))),
+    };
+  };
+  const busy = (pending: boolean) => {
+    document.body.dataset.calculating = String(pending);
+    for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", String(pending));
+    $("calculation-status").textContent = pending ? "Calculating…" : "";
+  };
+  let res: Row[];
+  let historyResult: RetirementHistory | undefined;
+  if (offThread) {
+    busy(true);
+    save();
+    const answer = await calculator.calculate({ kind: "provinces", year: Y, household: hh });
+    if (revision !== renderRevision || !answer || answer.kind !== "provinces") return;
+    res = P.map((p, i) => ({ p, r: answer.results[i].r }));
+    if (historyOpen) {
+      const comparison = await calculator.calculate({
+        kind: "history",
+        years: Object.values(years),
+        cpi,
+        retirement: retirements,
+        inputs: Object.fromEntries(Object.values(years).map(y => [y.year, inputForHistory(y)])),
+        home,
+        mode: historyMode,
+        selfEmployment: people.some(p => p.selfEmployment !== undefined),
+        seniorIncome: people.some(p => p.retirementIncome !== undefined),
+        publicPensions: people.some(hasPublicPensions),
+        seniorBenefits: people.some(hasSeniorBenefits),
+      });
+      if (revision !== renderRevision || !comparison || comparison.kind !== "history") return;
+      historyResult = comparison.comparison;
+    }
+  } else {
+    calculator.cancel();
+    res = P.map(p => ({ p, r: calc(p) }));
+  }
+  busy(false);
   if (historyOpen)
     renderHistory(
-      data => {
-        const rowPeople = enginePeople(data);
-        return {
-          ...inputs(),
-          people: rowPeople,
-          childcare: care.claimInput(base.list.map((_, i) => (rowPeople[i] ? childcareEarnings(rowPeople[i]) : 0))),
-        };
-      },
+      inputForHistory,
       retirements,
       home,
       historyMode,
@@ -902,8 +978,8 @@ function render() {
         seniorBenefitYears(Object.values(years)),
         retirements,
       ),
+      historyResult,
     );
-  const res: Row[] = P.map(p => ({ p, r: calc(p) }));
   const usd = metric === "usd";
   const val = (r: Result) => (usd ? r.total : r.avg); // net of benefits: what the label shows and sorting uses
   const top = (r: Result) => (usd ? r.gross : r.grossAvg); // gross: how tall the column is drawn
@@ -1130,11 +1206,7 @@ function render() {
   $("m-usd").setAttribute("aria-pressed", String(metric === "usd"));
   care.render(H.r);
   $<HTMLSelectElement>("wh").value = String(whRate);
-  paintCg();
-  renderPortfolio();
   renderRetirement(H);
-  senior.sync();
-  publicPensions.sync();
   const benefitNotice = $("senior-benefit-gate");
   benefitNotice.textContent = seniorBenefitGate(
     retirementPeople(),
@@ -1157,7 +1229,6 @@ function render() {
   const businessGate = $("self-employment-gate");
   businessGate.textContent = selfEmploymentGate(retirementPeople(), Y, selfEmploymentYears(Object.values(years)));
   businessGate.hidden = historyOpen || !businessGate.textContent;
-  renderPeople();
   $("sort-rate").setAttribute("aria-pressed", String(sort === "rate"));
   $("sort-geo").setAttribute("aria-pressed", String(sort === "geo"));
 
@@ -1703,7 +1774,7 @@ for (const key of deductionInputs) {
   });
 }
 $("max-rrsp").addEventListener("click", () => {
-  const estimate = calc(prov(home)).me.breakdown.rrspRoom;
+  const estimate = rrspRoom(F, enginePeople()[active]);
   me().rrsp = estimate;
   $<HTMLInputElement>("rrsp").value = estimate.toLocaleString("en-CA");
   render();

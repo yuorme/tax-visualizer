@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
-import { blank, type Household, household, householdAtPensionElection, type Person } from "../src/engine/index.ts";
+import {
+  blank,
+  compute,
+  type Household,
+  household,
+  householdAtPensionElection,
+  type Person,
+} from "../src/engine/index.ts";
 import {
   eligibleSplitIncome,
   minimizeJointPensionElections,
@@ -290,4 +297,50 @@ test("Quebec joint optimizer matches a complete cent grid with OAS recovery", ()
     for (let q = -50; q <= 100; q++)
       best = Math.min(best, householdAtPensionElection(y, p, hh, { federal: f / 100, provincial: q / 100 }).netTotal);
   assert.ok(Math.abs(result.netTotal - best) < 1e-8);
+});
+
+test("one shared search retains each counterfactual's independently optimized result", () => {
+  const y = years[1];
+  for (const code of ["ON", "QC"]) {
+    const p = province(y, code);
+    const hh = input(
+      [
+        { ...senior(2, 66), oth: 100000, oas: true },
+        { ...senior(1, 65), oth: 15000 },
+      ],
+      { useCredits: true, whRate: 0.15 },
+    );
+    const actual = compute(y, p, hh);
+    const primary = household(y, p, hh);
+    assert.ok(Math.abs(actual.netTotal - primary.netTotal) < 1e-8);
+    for (const key of ["ord", "cg", "ed", "nd", "fd", "oth"] as const) {
+      const changed = household(
+        y,
+        p,
+        hh,
+        hh.people.map((x, i) => (i === hh.active ? { ...x, [key]: (x[key] ?? 0) + 100 } : x)),
+      );
+      const expected = (changed.netTotal - primary.netTotal) / 100;
+      const marginal = key === "oth" ? actual.breakdown.margOther : actual.margBy[key];
+      assert.ok(Math.abs(marginal - expected) < 1e-9, `${code} ${key}: each counterfactual keeps its own optimum`);
+    }
+  }
+});
+
+test("a batched scalar search refines every objective's distinct basin", () => {
+  let evaluations = 0;
+  const best = minimizePensionElection([500, 0], [1.23, 3.17], amount => {
+    evaluations++;
+    return {
+      value: Math.abs(amount - 1.23),
+      values: [Math.abs(amount - 1.23), Math.abs(amount - 3.17)],
+      coordinates: [amount],
+      result: amount,
+    };
+  });
+  assert.deepEqual(
+    best.choices.map(c => c.amount),
+    [1.23, 3.17],
+  );
+  assert.ok(evaluations < 200, "the objectives share their mesh and boundary samples");
 });

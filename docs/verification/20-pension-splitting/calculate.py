@@ -1,5 +1,6 @@
 """Independent arithmetic for #20. No production engine, data loader or snapshot imports."""
 import json
+from decimal import Decimal, ROUND_CEILING, ROUND_HALF_UP
 
 FEDERAL = {
     2025: [(57375, .145), (114750, .205), (177882, .26), (253414, .29), (float('inf'), .33)],
@@ -47,6 +48,27 @@ def checks():
     assert 3000 - 3470 / 1.25 == 224
     assert abs(3000 - 3541 / 1.25 - 167.2) < 1e-8
     assert 1500 * .15 * .1875 == 42.1875
+    # Review round 1: 2026 federal/AB age schedules, Quebec B/F, ASB's published period rates.
+    out['2026-recipient-age-federal'] = 9208 - .15 * (60000 - 46432)
+    out['2026-recipient-age-Alberta'] = 6345 - .15 * (60000 - 47234)
+    pool = 2 * 3986 + min(3541, 1.25 * 28000) + min(3541, 1.25 * 2000) - .1875 * (90000 - 42955)
+    out['2026-QC-pool'] = pool
+    out['2026-QC-pool-credit'] = .14 * pool
+    out['2026-QC-Schedule-F-saving'] = min(150, .01 * (30000 - 18500))
+    def asb(income):
+        # Four intermediate decimals, then each monthly payment rounded UP to cents, before summing.
+        payments = [(Decimal(5918) - Decimal(income) * Decimal(rate)) / 24 for rate in ('.1554', '.1717')]
+        return sum(p.quantize(Decimal('.0001'), rounding=ROUND_HALF_UP)
+                   .quantize(Decimal('.01'), rounding=ROUND_CEILING) * 12 for p in payments)
+    out['2026-ASB-after-election'] = float(asb(18000))
+    out['2026-ASB-no-election'] = float(asb(20000))
+    out['2026-ASB-saving'] = float(asb(18000) - asb(20000))
+    assert asb(18000) == Decimal('2974.20')
+    assert asb(18000) - asb(20000) == Decimal('327.12')
+    # ISP3026 excludes OAS. Signed pension entries are retained per person, then combined before floors.
+    assert (6000 - 2000) + (0 + 2000) == 6000
+    # The only whole cent in [1234.56 − .01, 1234.56) is 1234.55, for scalar and joint search contracts.
+    assert Decimal('1234.56') - Decimal('.01') == Decimal('1234.55')
     # #147 invariants continue to bound all supported split credit bases.
     for year, p, age, pension, payroll, threshold, offset in [
         (2025, 22323, 6221, 1719, 4433.58, 46308, 60000),
