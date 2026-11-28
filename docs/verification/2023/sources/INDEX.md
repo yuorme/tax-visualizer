@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-sk-guide](241-sk-guide.txt) | ARCHIVED - Saskatchewan tax information for 2023 - Personal income tax | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/saskatchewan/5008-pc.html | 2026-11-28 | `42ecb325ddb283ff829ee401241b55bf9b3a4b632e9b5077c03b23ed32a35982` |
+| [241-sk-s2](241-sk-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s2/5008-s2-23e.pdf | 2026-11-28 | `44c32bd6e09da61d8d10abbdd6c46452bfb531bb1dbb959cbe489e004078e84d` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2023 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-23e.pdf | 2026-11-28 | `d0c5eb3602b07aba94c9bd4b9ae48e2b9b966e297ed868a11b773cbf2383b6ab` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2023 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-23e.pdf | 2026-11-28 | `f78e3e0c52a76ef38281cbcc65be155fc192c928137b61173d651629e132818c` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2023 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.R-V(2023-12).pdf | 2026-11-28 | `9386338a3e5d328502d2ab59207cd826712f67a19a62e08ff1f57482dc916c3a` |

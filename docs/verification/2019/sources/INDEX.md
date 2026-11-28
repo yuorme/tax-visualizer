@@ -12,6 +12,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [241-sk-guide](241-sk-guide.txt) | ARCHIVED - Information for residents of Saskatchewan | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2019/saskatchewan/5008-pc/information-residents-saskatchewan.html | 2026-11-28 | `3ac78c4b314dd5627ed023a38faf75ada53aa928541c2a7d5d9dc28439d811b3` |
+| [241-sk-s2](241-sk-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s2/5008-s2-19e.pdf | 2026-11-28 | `9c13d89bf398fafa433ee62a6c3296a6392e23b14101854b12e837ae5185786f` |
+| [241-sk-s11](241-sk-s11.txt) | Provincial Tuition and Education Amounts | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s11/5008-s11-19e.pdf | 2026-11-28 | `1c7ed63561c6f8afcba302996bacf38dfa74d653688bca6c369f32c23f55f81f` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2019 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-19e.pdf | 2026-11-28 | `c43e673842cb678b8e4a883105157693ccbd3d8f4a1d6a5bac6e4c6ec3923d5a` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2019 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-19e.pdf | 2026-11-28 | `f62022c6dba44dc8da4c72568183765d23a54770e31e327714013d15c1167653` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2019 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.R-V(2019-12).pdf | 2026-11-28 | `0ada477659114697795f97dc530a7a4a634ce3daafc249a794375b7dbfc8eed9` |
