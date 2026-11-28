@@ -1,0 +1,101 @@
+Title: PEI Income Tax Act section 9(5): young-child start date and eligibility
+URL: https://www.princeedwardisland.ca/sites/default/files/legislation/i-01-income_tax_act.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 4b50ee73ca3e3d968b2db5e2806752b8a18c33775478f5e222e364ea0b089ede
+Publication date modified: 2025-06-17
+PDF pages: 16-17 of 82
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 82 ---
+
+PART II — INCOME TAX
+Section 9 Income Tax Act
+Page 16 Current to: July 1, 2025 t c
+if, in computing that income, no amount were included in respect of a gain from a disposition
+of property to which section 79 of the Federal Act applies and as if no amount were
+deductible under paragraph 20(1)(ww) of the Federal Act.
+Pension credit
+(3) For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, there may be deducted an amount determined by the formula
+A x B
+where
+A is the appropriate percentage for the year; and
+B is the lesser of
+(a) $1,000; and
+(b) the amount determined under paragraph (b) of the description of B in subsection
+118(3) of the federal Act and used in computing the individual’s deduction under that
+section for the taxation year.
+Non-resident not entitled to deduction
+(3.1) An individual described in clause 3(b) is not entitled to deduct an amount under
+subsection (3) for a taxation year.
+Application of Federal Act provisions
+(4) Subsections 118(4),(5) and (6) of the Federal Act apply to subsection (1) and
+subsections 118(7) and (8) of the Federal Act apply to subsection (3).
+Young child tax credit
+(5) For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, there may be deducted by an eligible individual in respect of each qualified dependant
+an amount determined by the formula
+A × B
+where
+A is the appropriate percentage for the taxation year; and
+B is the product obtained when $100 is multiplied by the number of months in the
+taxation year, beginning with July of 2006, that the individual is the eligible individual in
+respect of the qualified dependant on the first day of the month, but only one eligible
+individual may claim the amount determined by the formula in respect of the same qualified
+dependant for any given month, and, in this subsection,
+(a) “eligible individual” means a person who, on the last day of the taxation year was
+resident in Prince Edward Island, and who, at that time,
+(i) does not have a cohabiting spouse or common-law partner as defined in
+section 122.6 of the Federal Act,
+(ii) has a cohabiting spouse or common-law partner, as defined in section 122.6
+of the Federal Act, whose income for the taxation year is greater than the
+individual’s income for the taxation year,
+(iii) has a cohabiting spouse or common-law partner, as defined in section 122.6
+of the Federal Act, whose income for the taxation year is equal to the
+individual’s income for the taxation year and the cohabiting spouse or
+
+--- PDF page 17 of 82 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 10
+c t Current to: July 1, 2025 Page 17
+common-law partner renounces his or her entitlement to deduct an amount
+determined by the formula under this subsection; and
+(b) “qualified dependant” means a person who, on the first day of the month,
+(i) has not attained the age of six years,
+(ii) resides with the eligible individual, and
+(iii) is not a person in respect of whom a special allowance under the Children’s
+Special Allowances Act (Canada) is payable for the month. 1983,c.21,s.1;
+1992,c.17,s.3; 2000,c.1,s.9; 2000,c.12,s.2; 2003,c.10,s.1; 2006,c.9,s.1; 2007,c.26,s.2;
+2007,c.26,s.6; 2016,c.11,s.1; 2017,c.67,s.1; 2018,c.29,s.1; 2018,c.50,s.1; 2019,c.7,s.1;
+2020,c.48,s.1(2),1(1); 2021,c.38,s.1; 2022,c.60.s.1; 2023,c.3,s.1,4; 2024,c.69,s.2;
+2025,c.6,s.2(1).
+10. Charitable and other gifts
+For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, if the individual is entitled to a deduction under subsection 118.1(3) of the Federal Act
+for the year, there may be deducted such amount as determined by the formula
+(A × B) + [C × (D - B)]
+where
+A is the appropriate percentage for the year;
+B is the lesser of $200 and the amount determined for D;
+C is the highest percentage; and
+D is the amount of the individual’s total gifts used to determine the deducted amount
+under subsection 118.1(3) of the Federal Act by the individual for the year. R.S.P.E.I. 1974, Cap.
+I-1, s.8; 1977,c.19,s.2; 2000,c.1,s.10; 2000,c.12,s.2; 2008,c.19,s.1; 2013,c.16,s.1.
+11. Medical expense tax credit
+For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, if the individual is entitled to a deduction under subsection 118.2(1) of the Federal Act
+for the year, there may be deducted an amount determined by the formula
+A x [(B - C) + D]
+where
+A is the appropriate percentage for the taxation year;
+B is the amount determined for B in the formula in subsection 118.2(1) of the Federal Act for
+the purpose of computing the individual’s tax payable under Part I of the Federal Act for the
+year;
+C is the lesser of $1,678 and 3% of the individual’s income for the taxation year; and
+D is the amount that would be determined for D in the formula in subsection 118.2(1) of the
+Federal Act for the purpose of computing the individual’s tax payable under Part I of the
+Federal Act for the year, if the reference to “$1,813” (or to the amount that it is amended to
+read) in the description of F is read as a reference to “$1,678”. R.S.P.E.I. 1974, Cap. I-1, s.9;
+2000,c.12,s.2; 2005,c.10,s.1.

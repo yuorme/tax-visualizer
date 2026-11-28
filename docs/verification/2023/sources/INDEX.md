@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2023 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-23e.pdf | 2026-11-28 | `70c5656009c2453a6eb62ecfdf92eb31768df42ae8118a64b3640e6a44b2e2e2` |
+| [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2023 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-23e.pdf | 2026-11-28 | `be8c051321c38dea935ba0ae12275c76d0184f85feb2b8cd9168e21a60bc91ae` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2023 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-23e.pdf | 2026-11-28 | `11b807f805053c851b1622bebf9cae9c1ce983a4a51031e53f1375eddd4e765d` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-23e.pdf | 2026-11-28 | `9e697ffcc2cdcae244aff6f7a957e13cb185b689d9a72a9623291bff1b6f4f8c` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (23) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-23e.pdf | 2026-11-28 | `140604e8bc3324b638d220fb9cb72cecca21e711fb1affd3207d969ec0c9d4b4` |
