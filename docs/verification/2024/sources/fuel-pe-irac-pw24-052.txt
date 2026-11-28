@@ -1,0 +1,103 @@
+Title: IRAC Order PW24-052, December 27, 2024 dealer and consumer prices
+URL: https://irac.pe.ca/wp-content/uploads/PW24-052.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: bcc0d5d20f4f5cd7295715247f3201eb31278efb8aef842bb1233aa8a1236108
+Publication date modified: 2024-12-24
+PDF pages: 3,5-6 of 11
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 11 ---
+
+Orders of the Prince Edward Island Regulatory and Appeals Commission Order PW24-052 - Page 3
+Dockets P-1-1, P-6-1A, P-6-12A, P-6-2A, P-6-11A & P-6-9A & P-6-9A—Petroleum Pricing Tuesday, December 24, 2024
+IT IS ORDERED THAT
+1. the prices contained in the attached Retail Dealer Pump Prices
+Schedule shall be effective 12:01 a.m. on Friday, December 27,
+2024;
+2. the prices contained in the attached Maximum Consumer Petroleum
+Prices Schedule shall be the maximum prices charged by the
+respective licensee, effective 12:01 a.m. on Friday, December 27,
+2024;
+3. the attached dealer prices, with H.S.T. added, shall be indicated on
+all documents accompanying deliveries of these products;
+4. effective 12:01 a.m. Friday, December 27, 2024, the maximum
+propane prices charged by:
+a. Irving be in accordance with Appendix "A" to this Order;
+b. Superior be in accordance with Appendix "B" to this Order;
+c. Kenmac be in accordance with Appendix "C" to this Order;
+d. Avenir be in accordance with Appendix "D" to this Order; and
+e. Noonan be in accordance with Appendix “E” to this Order;
+5. the propane prices approved herein shall appear on all invoices
+covering sales or deliveries of propane; and
+6. the prices determined in this Order, with adjustments resulting
+from tax changes only, shall remain in effect until otherwise
+ordered by the Commission.
+DATED at Charlottetown, Prince Edward Island, this 24th day of December,
+2024.
+BY THE COMMISSION:
+(Sgd) M. Douglas Clow
+M. Douglas Clow, Acting Chair
+(Sgd) Kerri Carpenter
+Kerri Carpenter, Commissioner
+(Sgd) Terry McKenna
+Terry McKenna, Commissioner
+
+--- PDF page 5 of 11 ---
+
+Orders of the Prince Edward Island Regulatory and Appeals Commission Dealer Schedule
+Dockets P-1-1, P-6-1A, P-6-12A, P-6-2A, P-6-11A & P-6-9A & P-6-9A—Petroleum Pricing Tuesday, December 24, 2024Prince Edward Island Regulatory and Appeals Commission
+Prince Edward Island Effe ctive : De ce mbe r 27, 2024
+ALL BRANDS:
+Period Average Rack
++ Forward Averaging Adj
++ Wholesale Margin
+= Dealer Base Price
++ Federal Excise Tax
++ PEI Prov. Tax
++ Federal Fuel Charge
+= Wholesale Price (DTT)
+Self-Serve Min Max Min Max Min Max Min Max
++ Self-Serve Retail Margin 7.0 8.0 7.0 8.0 7.0 8.0 7.0 8.0
++ HST (15%) 21.3 21.4 22.0 22.1 22.7 22.8 24.2 24.4
+= Self-Serve Pump Price 163.2 164.3 168.5 169.6 173.8 174.9 185.8 187.0
+Full-Serve Min Max Min Max Min Max Min Max
++ Full-Serve Retail Margin 7.0 10.5 7.0 10.5 7.0 10.5 7.0 10.5
++ HST (15%) 21.3 21.8 22.0 22.5 22.7 23.2 24.2 24.8
+= Full-Serve Pump Price 163.2 167.2 168.5 172.5 173.8 177.8 185.8 189.9
+103.498.8 108.0 115.1
++0.8
+10.0 10.0 10.0 4.0
+8.47 8.47 8.47 14.15
+17.61 17.61
+RETAIL DEALER PUMP PRICES
+CANADIAN CENTS PER LITRE (cpl)
++0.8 +1.0
+PRODUCT Regular Mid-Grade Premium
+Gasoline Gasoline Gasoline Diesel
+92.9 97.6 102.2 109.1
+134.9 139.5 144.1 154.6
+17.61 21.39
++0.9
+5.0 5.0 5.0 5.0
+
+--- PDF page 6 of 11 ---
+
+Orders of the Prince Edward Island Regulatory and Appeals Commission Consumer Schedule
+Dockets P-1-1, P-6-1A, P-6-12A, P-6-2A, P-6-11A & P-6-9A & P-6-9A—Petroleum Pricing Tuesday, December 24, 2024Prince Edward Island Regulatory and Appeals Commission
+Prince Edward Island Effe ctive : De ce mbe r 27, 2024
+Maximum Federal Price Incl. PEI Federal MAXIMUM
+Consumer Excise Excise Prov. Fuel Consumer Price
+CENTS PER LITRE (CPL) Base Price Tax Tax Tax Charge (Before HST)*
+Regular Unleaded Gasoline 108.9 10.0 118.9 8.47 17.61 145.0
+Mid-Grade Unleaded Gasoline 112.2 10.0 122.2 8.47 17.61 148.3
+Premium Unleaded Gasoline 115.6 10.0 125.6 8.47 17.61 151.7
+Ultra Low-Sulphur Diesel 133.2 4.0 137.2 14.15 21.39 172.7
+Stove Oil** 127.9 127.9 127.9
+Furnace Oil 120.5 120.5 120.5
+Furnace Oil-ThermaClean 124.0 124.0 124.0
+MAXIMUM CONSUMER PETROLEUM PRICES
+FOR PRODUCTS NOT SOLD AT RETAIL OUTLETS
+*TAXATION RATES ON MAXIMUM POSTED TANK TRUCK PRICES: GAS AND DIESEL PRODUCTS SUBJECT TO 15%;
+STOVE AND FURNACE OIL PRODUCTS SUBJECT TO 5%
+**ASSUMING COMPRISED OF A MIXTURE OF MINIMUM 60% FURNACE OIL AND MAXIMUM OF 40% KEROSENE
