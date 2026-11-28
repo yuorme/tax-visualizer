@@ -1,0 +1,39 @@
+Title: Nunavut legislation: current Petroleum Products Tax Regulations consolidation listing
+URL: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-regulations-consolidation
+Fetched: 2026-11-27
+SHA-256 of the original: a914215e043043c5c7d4ff5282ea2f9da3359b71234d6a30b1714179a00ea5ed
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content
+
+Language
+
+- English
+- ᐃᓄᒃᑎᑐᑦ
+- Français
+- Inuinnaqtun
+
+[image: Home]
+Legislation
+
+# Petroleum Products Tax Regulations, Consolidation of
+
+Download
+
+- Français
+
+## For more information contact:
+
+Nunavut Official Editor/Territorial Printer
+Email: Territorial.Printer@gov.nu.ca
+Tel: 867-975-6305
+Fax: 867-975-6189
+
+Legislation Division
+Department of Justice
+Government of Nunavut
+P.O. Box 1000, Station 550
+Iqaluit, Nunavut X0A 0H0
+
+Legislation Division cannot provide legal advice, interpret the law or conduct research. For assistance in these areas we recommend contacting a lawyer.

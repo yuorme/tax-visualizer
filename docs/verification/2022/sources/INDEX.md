@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nu-nwt-fiscal-review-2022](fuel-nu-nwt-fiscal-review-2022.txt) | NWT Fiscal Review 2022-2023: Nunavut gasoline rate at February 14, 2022 (page 22) | https://www.fin.gov.nt.ca/sites/fin/files/resources/2022-23_budget_address_and_papers_final_-_fiscal_review.pdf | 2026-11-27 | `7190b1a75551a46f3fb944820f16fbc17afa6d3a822da5a82d4ec3e3fd403075` |
 | [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 7, 2022, Zone 1 provincial tax | https://nsuarb.novascotia.ca/sites/default/files/gasprice_effective_Jan_7_22.pdf | 2026-11-27 | `3f9a8720ec4d9bb2a36385b4fe15fd62df94c735b8f6c4d5ccdb142089cb6a51` |
 | [fuel-pe-notice-309](fuel-pe-notice-309.txt) | PEI Finance, Gasoline Tax Notice 309 (May 2022), ordinary rate unchanged | https://www.princeedwardisland.ca/sites/default/files/publications/gtn_309_-cln_121-notice_carbon_levy_rates_2022.pdf | 2026-11-27 | `d4580e516af208554d2d98a5926c3c164f59e20d3124bab456978d06cf8bd46c` |
 | [fuel-bc-icbc-relief-rebate](fuel-bc-icbc-relief-rebate.txt) | ICBC relief rebate coming for drivers: March 25, 2022 | https://news.gov.bc.ca/releases/2022pssg0016-000430 | 2026-11-27 | `f416e640e43346ab495917a89ee657494684fff1289b6a14db4c32bcb9d80c5c` |

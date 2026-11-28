@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nu-nwt-fiscal-review-2023](fuel-nu-nwt-fiscal-review-2023.txt) | NWT Fiscal Review 2023-2024: Nunavut gasoline rate at January 16, 2023 (B23) | https://www.fin.gov.nt.ca/sites/fin/files/fiscal_review_2023-2024.pdf | 2026-11-27 | `44d3be23edfb853beb076627ddcaa5aaddad1ecb73004c58e5dec1cea9fc9e8b` |
 | [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 6, 2023, Zone 1 provincial tax | https://nserbt.ca/sites/default/files/gasprice_142.pdf | 2026-11-27 | `392ff5ae7b458fb3812d9ffc5fa771fe0e3e8fdfddd47937352cbe8e4b6aed33` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |
