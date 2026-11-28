@@ -239,8 +239,9 @@ claimant test or taper; do not mistake the Act-index amendment warning for a sec
 slip-issuance threshold from the obligation to report smaller benefits. The source covers 2018 receipts and
 establishes that treatment already existed before this back-fill period; the current program also confirms
 annual T5007 reporting. Zero here means no exclusion of receipts from reportable income, not a promise that
-every small payment produces a slip. The [CRA T5007 instructions](../21-provincial-supplements/sources/territories-t5007.txt),
-Box 11, send the amount to lines **14500 and 25000**. Co-resident spouses use the higher-net-income reporter
+every small payment produces a slip. The
+[CRA T5007 instructions](../21-provincial-supplements/sources/territories-t5007.txt), Box 11, send the amount
+to lines **14500 and 25000**. Co-resident spouses use the higher-net-income reporter
 (the named recipient at a tie). Cash entitlement and tax reporting must remain separate; the equal deduction
 does not remove the receipt from net-income-tested age credits. Do not feed it back into GIS entitlement.
 
