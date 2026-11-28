@@ -12,6 +12,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [310-on-general-regulation](310-on-general-regulation.txt) | O. Reg. 37/09, General: property relief excerpts v6 | https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/regulation/090037/v6 | 2026-11-28 | `4d866ad6c5255e2bc236fcf34a235ff9f51afd346bc17dce9363c07eb4327f94` |
+| [310-on-oeptc-single](310-on-oeptc-single.txt) | 2019 Ontario energy and property tax credit (OEPTC) - | https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc19_clc_ss-eng.pdf | 2026-11-28 | `5fb9b7f8d65031c783b460d7e9a79bc6bce5d812462fffebefd1bc778e7ad884` |
+| [310-on-onben](310-on-onben.txt) | 5006-tg-18e.pdf | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-18e.pdf | 2026-11-28 | `83a64ef13f8793531d76f387620338a37b1d2c706cb6cfb60b70700e8caf5c45` |
+| [310-on-taxation-act](310-on-taxation-act.txt) | Taxation Act, 2007: Ontario property relief excerpts, v44 | https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/07t11/v44 | 2026-11-28 | `a8cc68c0b40be9ce2f410e4cbcb2a1efbf2e20b7c304fbaf55bc543c7470e78c` |
+| [310-on-toronto-budget](310-on-toronto-budget.txt) | 2019 City of Toronto Budget Summary | https://www.toronto.ca/wp-content/uploads/2019/09/968e-2019-Toronto-Budget-Public-Book.pdf | 2026-11-28 | `47296339cff3aafa2526fb8bf9014e5d0b007d4de624da539da71192adde47b1` |
 | [196-nu-rate-increase-2015](196-nu-rate-increase-2015.txt) | Nunavut SCSB increase effective April 1 2015 | https://www.gov.nu.ca/en/newsroom/changes-senior-citizen-supplementary-benefit-2015-04-08 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
 | [196-nu-t5007](196-nu-t5007.txt) | Nunavut T5007 Tax Slips: reporting even when no slip is issued | https://www.gov.nu.ca/en/newsroom/t5007-tax-slips-2019-02-11-0 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
 | [196-pe-sii-2019-20-report](196-pe-sii-2019-20-report.txt) | PEI Social Development and Housing annual report 2019-2020, SII inventory | https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf | 2026-11-28 | `68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a` |
