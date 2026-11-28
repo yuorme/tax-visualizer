@@ -1,8 +1,24 @@
 import type { CpiData } from "../data/cpi.ts";
 import { compute } from "./index.ts";
-import { type Household, INCOME_KEYS, type YearData } from "./types.ts";
+import { type Household, INCOME_KEYS, type PropertyReliefFacts, type YearData } from "./types.ts";
 
 export type HistoryMode = "real" | "nominal";
+
+/** The relief facts that are dollar amounts, which scale with the bill. Others (BC's region flag, Quebec's years of
+ *  ownership) do not. */
+const RELIEF_FACT_DOLLARS = [
+  "schoolTax",
+  "torontoPriorYearLevy",
+  "torontoCarryover",
+  "qcPotentialGrant",
+  "qcPrecedingRollGrant",
+  "qcOtherClaims",
+] as const satisfies readonly (keyof PropertyReliefFacts)[];
+function scaleReliefFacts(facts: PropertyReliefFacts, factor: number): PropertyReliefFacts {
+  const scaled = { ...facts };
+  for (const key of RELIEF_FACT_DOLLARS) if (facts[key] !== undefined) scaled[key] = facts[key] * factor;
+  return scaled;
+}
 
 /** Hold household composition, rates and driving fixed; scale monetary inputs together. */
 export function scaleHousehold(input: Household, factor: number): Household {
@@ -56,13 +72,14 @@ export function scaleHousehold(input: Household, factor: number): Household {
           ),
         }
       : {}),
-    // The school tax is part of the bill's dollars too.
+    // The school tax, Toronto's levies and Quebec's grant figures are dollars like the bill; the ownership years and the
+    // flags (BC's region) are not.
     ...(input.propertyReliefFacts
       ? {
           propertyReliefFacts: Object.fromEntries(
             Object.entries(input.propertyReliefFacts).map(([code, facts]) => [
               code,
-              facts && { ...facts, ...(facts.schoolTax === undefined ? {} : { schoolTax: facts.schoolTax * factor }) },
+              facts && scaleReliefFacts(facts, factor),
             ]),
           ),
         }

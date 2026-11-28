@@ -1,6 +1,7 @@
 // Browser assertions for #227 (property-tax relief page, BC and Manitoba, 2026), run by smoke.mjs at every
 // viewport/theme pair: the five tooltips, the gross/net bill choice, Manitoba's school-tax input, ledger statuses
-// shown as text (never $0), and saved state across a reload.
+// shown as text (never $0), and saved state across a reload. checkOntarioQuebecRelief adds #224's Ontario seniors, Toronto
+// and Quebec rows: the seven tooltips, the inputs, the senior credit replacing the ordinary one, and saved state.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 
@@ -136,4 +137,166 @@ export async function checkPropertyRelief(p) {
   await noSideScroll(p, "after reload");
   // Leave the page as other steps expect: no bill, estimate.
   await type(p, "#property-tax-bill", "");
+}
+
+/** Replaces the saved scenario and reloads, so a step can start from a senior household (the page has no age field
+ *  outside the senior editor, which other checks cover). */
+async function seed(p, state) {
+  await p.evaluate(state => {
+    localStorage.setItem(
+      "taxcmp",
+      JSON.stringify({
+        v: 3,
+        year: 2026,
+        dest: "AB",
+        adults: 1,
+        spend: 0,
+        km: 0,
+        tab: "home",
+        tenure: "own",
+        ...state,
+      }),
+    );
+    history.replaceState(null, "", location.pathname);
+  }, state);
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+}
+// One adult with `oth` of income whose age on December 31, 2026 is `age` (the app keeps the birth year in `retirement`).
+const senior = (age, oth) => ({
+  people: [{ ord: 0, oth }],
+  retirement: [{ birthYear: 2026 - age, birthMonth: 6 }],
+});
+
+/** #224: Ontario's grant and senior credit, Toronto's cancellation and Quebec's grant, with each tooltip. */
+export async function checkOntarioQuebecRelief(p) {
+  // Ontario: age 65 takes the grant and the senior credit schedule, as one credit line; age 64 keeps the ordinary credit.
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(65, 35000) });
+  await type(p, "#property-tax-bill", "4000");
+  await expectTip(p, "#relief-tip-ontario", "64 on December 31", "age 65", "replaces the ordinary one");
+  const senior65 = await ledger(p);
+  assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), "$500");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,307", "senior schedule, no overlap");
+  assert.equal(
+    senior65.filter(([n]) => n === "Ontario energy and property tax credit").length,
+    1,
+    "the ordinary and senior credits never both show",
+  );
+  // The overlap: $600 tax, low income. Credit 890 less overlap 500 = 390, plus the grant 500 (not 890 + 500).
+  await type(p, "#property-tax-bill", "600");
+  assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), "$500");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$390", "overlap with the grant");
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(64, 35000) });
+  await type(p, "#property-tax-bill", "4000");
+  assert.equal(await amountOf(p, "Ontario senior homeowners' property tax grant"), undefined, "age 64 has no grant");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$644", "age 64 keeps the ordinary credit");
+  await noSideScroll(p, "Ontario");
+
+  // Toronto: default-city bill only, first-time basis unless last year's tax and carryover are stated.
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 30000) });
+  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), true, "Toronto inputs on the default bill");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$82", "3,800 x 0.022/1.022");
+  await expectTip(p, "#relief-tip-toronto-prior", "first-time claimant", "2.2%", "$62,000");
+  await expectTip(p, "#relief-tip-toronto-carryover", "first application");
+  await type(p, "#toronto-prior-levy", "3700");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$100", "stated increase");
+  await type(p, "#toronto-carryover", "268");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$368", "increase plus carryover");
+  await type(p, "#property-tax-bill", "3800");
+  assert.equal(
+    await amountOf(p, "Toronto property tax increase cancellation"),
+    "Default city bill only",
+    "a custom bill gets no automatic city relief",
+  );
+  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "no Toronto inputs on a custom bill");
+  await type(p, "#property-tax-bill", "");
+  await noSideScroll(p, "Toronto");
+
+  // A net bill that already reflects a cancellation: the amount is added back to the levy, so the net bill reaches the
+  // gross bill's result. Age 70, income 35,000: a 3,800 levy gives the senior credit 290 + 617 + 380 = 1,287; 3,700 gives
+  // 290 + 617 + 370 = 1,277.
+  await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 35000) });
+  await type(p, "#property-tax-bill", "3800");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287", "gross bill of 3,800");
+  const grossTotal = await p.textContent("#cred-sum");
+  const reflected = "#relief-applied-toronto-property-tax-increase-cancellation";
+  assert.equal(await p.locator(reflected).isVisible(), false, "a gross bill states nothing reflected");
+  await p.selectOption("#property-bill-basis", "net");
+  await type(p, "#property-tax-bill", "3700");
+  assert.equal(await p.locator(reflected).isVisible(), true, "a net bill can state the cancellation it reflects");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,277", "blank means none on the bill");
+  await expectTip(p, "#relief-tip-toronto-applied", "net of a cancelled tax increase", "Leave blank");
+  await type(p, reflected, "100");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287", "100 is added back to the levy");
+  assert.equal(await p.textContent("#cred-sum"), grossTotal, "net bill plus the 100 it reflects equals the gross bill");
+  assert.equal(
+    await amountOf(p, "Toronto property tax increase cancellation"),
+    "Default city bill only",
+    "a custom bill is still given no automatic cancellation",
+  );
+  await noSideScroll(p, "Toronto net bill");
+  // It is saved and restored with the bill, not dropped on reload.
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#property-bill-basis"), "net");
+  assert.equal(await p.inputValue(reflected), "100", "the reflected cancellation survives a reload");
+  assert.equal(await amountOf(p, "Ontario energy and property tax credit"), "$1,287");
+  assert.equal(await p.textContent("#cred-sum"), grossTotal);
+  assert.deepEqual(
+    await p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")).propertyReliefApplied),
+    { "toronto-property-tax-increase-cancellation": 100 },
+    "saved with the bill",
+  );
+  // 2025 declares none of these programs: the Ontario tooltip, the Toronto inputs and the credit rows go with the year.
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await p.locator("#relief-tip-ontario").isVisible(), false, "2025: no Ontario seniors tooltip");
+  assert.equal(await p.locator("#toronto-prior-levy").isVisible(), false, "2025: no Toronto inputs");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), undefined, "2025: no Toronto row");
+  await p.selectOption("#tax-year", "2026");
+  await settle(p);
+
+  // Quebec: the municipality's potential grant and the previous roll's awards; none of it is guessed.
+  await seed(p, { home: "QC", homeValue: 500000, ...senior(66, 40000) });
+  const name = "Grant for seniors to offset a municipal tax increase";
+  assert.equal(await amountOf(p, name), "Incomplete", "ownership years not stated");
+  await expectTip(p, "#relief-tip-qc-years", "15 consecutive years", "$64,200");
+  await expectTip(p, "#relief-tip-qc-potential", "potential grant", "$500");
+  await expectTip(p, "#relief-tip-qc-preceding", "2026 to 2028", "$500 plus $120 is $620");
+  await expectTip(p, "#relief-tip-qc-others", "only claimant", "$320");
+  await type(p, "#qc-ownership-years", "20");
+  assert.equal(await amountOf(p, name), "Incomplete", "potential grant not stated");
+  await type(p, "#qc-potential-grant", "500");
+  await type(p, "#qc-preceding-grant", "120");
+  assert.equal(await amountOf(p, name), "$620", "the cap is on the new roll only");
+  await type(p, "#qc-other-claims", "320");
+  assert.equal(await amountOf(p, name), "$300", "co-owner claims are subtracted");
+  await type(p, "#qc-ownership-years", "14");
+  assert.equal(await amountOf(p, name), undefined, "14 years of ownership is short");
+  await type(p, "#qc-ownership-years", "20");
+  await noSideScroll(p, "Quebec");
+
+  // Reload: the inputs come back; a save from before has them blank.
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#qc-potential-grant"), "500");
+  assert.equal(await p.inputValue("#qc-other-claims"), "320");
+  assert.equal(await amountOf(p, name), "$300");
+  await p.evaluate(() => {
+    const saved = JSON.parse(localStorage.getItem("taxcmp") || "{}");
+    for (const key of ["qcOwnershipYears", "qcPotentialGrant", "qcPrecedingGrant", "qcOtherClaims"]) delete saved[key];
+    localStorage.setItem("taxcmp", JSON.stringify(saved));
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#qc-potential-grant"), "", "old saves have no Quebec grant inputs");
+  assert.equal(await amountOf(p, name), "Incomplete");
+  // Leave the page as other steps expect.
+  await p.selectOption("#home", "ON");
+  await settle(p);
 }

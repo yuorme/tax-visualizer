@@ -308,3 +308,40 @@ test("damaged property relief fields fall back field by field", () => {
   assert.deepEqual(bad("propertyReliefApplied", [1])?.propertyReliefApplied, {});
   assert.deepEqual(bad("propertyReliefApplied", { "bad id!": 5, ok: -1, fine: 7 })?.propertyReliefApplied, { fine: 7 });
 });
+
+test("Toronto and Quebec relief figures round-trip, default to not stated, and fall back field by field", () => {
+  const keys = [
+    "torontoPriorLevy",
+    "torontoCarryover",
+    "qcOwnershipYears",
+    "qcPotentialGrant",
+    "qcPrecedingGrant",
+    "qcOtherClaims",
+  ] as const;
+  const state = {
+    ...scenarioDefaults(context, 2026),
+    home: "QC",
+    torontoPriorLevy: 3700,
+    torontoCarryover: 268,
+    qcOwnershipYears: 20,
+    qcPotentialGrant: 500,
+    qcPrecedingGrant: 0, // a stated zero is not "not stated"
+    qcOtherClaims: 320,
+  };
+  const hash = scenarioHash(state, context);
+  assert.deepEqual(readScenario(hash, context), state);
+  assert.equal(scenarioHash(readScenario(hash, context), context), hash);
+  // Old links never carried them: every figure reads as not stated, and the defaults stay out of a link.
+  const old = readScenario("#s=1&year=2026&home=%22QC%22", context);
+  for (const key of keys) assert.equal(old?.[key], null, key);
+  assert.equal(scenarioHash({ ...scenarioDefaults(context) }, context), "#s=1&year=2026");
+  // A damaged figure falls back to not stated without disturbing the others.
+  const bad = readScenario(
+    `#s=1&qcPotentialGrant=-1&qcOtherClaims=${encodeURIComponent('"1"')}&qcOwnershipYears=20&torontoCarryover=5`,
+    context,
+  );
+  assert.deepEqual(
+    keys.map(key => bad?.[key]),
+    [null, 5, 20, null, null, null],
+  );
+});
