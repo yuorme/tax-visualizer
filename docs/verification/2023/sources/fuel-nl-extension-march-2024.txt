@@ -1,0 +1,26 @@
+Title: NL 2023 c3, extension of reduced gasoline tax through March 31, 2024
+URL: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2023/2303.chp.htm
+Fetched: 2026-11-27
+SHA-256 of the original: 1dcc66b5fd7ea4259cfd64951f4493e77d4990cec966e6a9be83119bc95e418a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+CHAPTER 3
+
+AN ACT TO AMEND THE REVENUE ADMINISTRATION ACT NO. 3
+
+(Assented to March 27, 2023)
+
+Analysis
+
+1. S.51 Amdt.
+Tax levied on gasoline
+
+Be it enacted by the Lieutenant-Governor and House of Assembly in Legislative Session convened, as follows:
+
+SNL2009 cR-15.01
+as amended
+
+1. Subsection 51(2) of the Revenue Administration Act is amended by deleting the date "March 31, 2023" and substituting the date "March 31, 2024".
+
+©King's Printer

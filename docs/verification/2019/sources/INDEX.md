@@ -158,6 +158,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [rule-t4114](rule-t4114.txt) | untitled | https://publications.gc.ca/collections/collection_2019/arc-cra/Rv1-36-2019-eng.pdf?download=1 | 2026-11-02 | `71823ca91df934f391fce8bbe1e1701a7681ccaa028ce2b50c1b64403720b856` |
 | [qc-guide-line-431](qc-guide-line-431.txt) | 2019 TP-1 guide: spouse credit transfer (line 431) | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-05 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
 | [qc-solidarity-guide](qc-solidarity-guide.txt) | Guide - Income Tax Return 2019 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-04 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
+| [fuel-nl-gasoline-rate-history](fuel-nl-gasoline-rate-history.txt) | NL Finance, provincial motive fuel tax rate history (2019 onward) | https://www.gov.nl.ca/fin/tax-programs-incentives/business/gasolinetax/ | 2026-11-27 | `610bcc77038d898aeea66f0f401361d802b7f3e08855ed721f80398d60f00333` |
+| [fuel-nl-january-2019-law](fuel-nl-january-2019-law.txt) | NL 2018 c40, ordinary gasoline tax rate from January 1, 2019 | https://www.assembly.nl.ca/legislation/sr/annualstatutes/2018/1840.chp.htm | 2026-11-27 | `bf86d8ed648a8f087074766d3ec0fee63b5f08f09db8e7b2d3bf042c7942abb5` |
+| [fuel-nl-nrcan-municipal-tax-check](fuel-nl-nrcan-municipal-tax-check.txt) | NRCan, Fuel Consumption Levies in Canada, municipalities with gasoline taxes | https://prod-natural-resources.azure.cloud.nrcan-rncan.gc.ca/domestic-international-markets/fuel-consumption-levies-canada | 2026-11-27 | `ab41118955730064250504648c0aa808e3b63218dc884ae3ae370822ec5b20c5` |
+| [fuel-nl-st-johns-municipal-taxation-2017-2023](fuel-nl-st-johns-municipal-taxation-2017-2023.txt) | NL Assembly, St. Johns Municipal Taxation Act, May 31, 2017 to April 3, 2023 | https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pitc17-1.20230403.htm | 2026-11-27 | `b8bc16557e43500835a2976ede2b5617d0683a23619642e20b95c789df88930b` |
 
 ## Provincial collection audit
 
