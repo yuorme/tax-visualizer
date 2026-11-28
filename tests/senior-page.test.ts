@@ -83,7 +83,7 @@ test("incomplete age and unsupported years keep receipts saved but omit unsuppor
   const person = { ...blank(0), retirementIncome: receipts };
   const birth = normalizeRetirement({ birthYear: 1960, birthMonth: 12 });
   const older = withSeniorIncome(withRetirement(person, birth, loadYear(2024)), loadYear(2024));
-  assert.deepEqual(older, blank(0));
+  assert.deepEqual(older, { ...blank(0), age: 64, birthMonth: 12 });
   assert.equal(person.retirementIncome, receipts);
   assert.match(seniorGate([person], loadYear(2024), [2025, 2026], true), /2025 and 2026 only/);
   const noAge = withSeniorIncome(person, loadYear(2025));

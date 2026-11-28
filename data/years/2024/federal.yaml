@@ -58,6 +58,25 @@ payroll:
             electionEffectiveMonthOffset: 1
             restartAfterCalendarYears: 1
             electionsFromYear: 2024
+  # Employee timing: reviewed #239 annual Schedule 8 and Quebec employer guide.
+  employeeRetirement:
+    cpp:
+      program: cpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 70
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+    qpp:
+      program: qpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 72
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+        electionsFromYear: 2024
   cpp: {exempt: 3500, ympe: 68500, yampe: 73200, base: 0.0495, enh1: 0.01, enh2: 0.04}
   qpp: {exempt: 3500, ympe: 68500, yampe: 73200, base: 0.054, enh1: 0.01, enh2: 0.04}
   ei: {maxInsurable: 63200, rate: 0.0166, quebecRate: 0.0132}
@@ -101,6 +120,14 @@ workersBenefit: # 2024 Schedule 6; [single, family] pairs; disability supplement
     coupleKids: [0.239, 3600, 19092.00836820084, 21456.77]
 
 sources:
+  - label: "#239 2024: QPP employee retirement timing: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
+  - label: "#239 2024: QPP deemed age: R-9 section 9"
+    url: https://www.legisquebec.gouv.qc.ca/fr/pdf/lc/R-9.pdf
+  - label: "#239 2024: QPP employee elections: enacted law"
+    url: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/Fichiers_client/lois_et_reglements/LoisAnnuelles/en/2024/2024C11A.PDF
+  - label: "#239 2024: QPP deemed-age election examples: explanatory notes"
+    url: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/Recueil_PL49_2024c11_public.pdf
   - label: "#237 2024: CPP business contributions and retirement timing: Schedule 8"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-24e.pdf
   - label: "#237 2024: CPP deductions and credit: T1 guide"

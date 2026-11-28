@@ -76,9 +76,14 @@ function employeeElection(
   pensionSince: PayrollMonth | undefined,
   election: EmployeeContributionElection | undefined,
   rule: RetirementRule,
-) {
+): { status: RetirementPayroll["election"]; from?: number; to?: number } {
   if (!election) return { status: "none" as const };
-  if (rule.program === "qpp-no-retirement-stop") return { status: "ineligible-stop" as const };
+  if (rule.program === "qpp-no-retirement-stop") {
+    if (election.stop.year <= year || !rule.params.futureElection) return { status: "ineligible-stop" as const };
+    // Status describes validity at the original delivery date. Historical wages remain compulsory.
+    const future = employeeElection(year, age, birthMonth, pensionSince, election, rule.params.futureElection);
+    return { status: future.status };
+  }
   const stop = election.stop;
   const ageAtStop = age - (year - stop.year) - (stop.month < birthMonth ? 1 : 0);
   const params = rule.params;
@@ -109,7 +114,7 @@ function employeeElection(
  *  QPP uses Schedule U's full annual exemption and ceilings for optional employee elections. Withholding is
  *  separately estimated from monthly pay-period exemptions and each plan's contribution maximum. */
 function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings: number) {
-  // #237 supplies timing only for explicit business inputs. Employee-only history remains #239's scope.
+  // Explicit business inputs can also supply employee timing in data without the employee feature.
   const rules =
     fed.payroll.employeeRetirement ??
     (x.selfEmployment !== undefined ? fed.payroll.selfEmployment?.params.retirement : undefined);

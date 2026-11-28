@@ -4,7 +4,7 @@ import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
 import { federalSchema } from "../src/data/schema.ts";
 import { blank, compute, type Household, type Person } from "../src/engine/index.ts";
-import { payrollDetailsOf, UnsupportedRetirementPayrollError } from "../src/engine/payroll.ts";
+import { payrollDetailsOf } from "../src/engine/payroll.ts";
 
 interface Case {
   id: string;
@@ -60,7 +60,7 @@ for (const c of fixture.cases) {
     check(payrollDetailsOf(y.federal, p, person), c.expected, c.id);
     if (person.selfEmployment === 0) {
       const { selfEmployment: _profit, ...employee } = person;
-      assert.throws(() => payrollDetailsOf(y.federal, p, employee), UnsupportedRetirementPayrollError);
+      assert.deepEqual(payrollDetailsOf(y.federal, p, employee).pay, payrollDetailsOf(y.federal, p, person).pay);
     }
     if (Object.keys(c.personal).length)
       check(compute(y, p, { ...fixture.defaults, people: [person] }).list[0], c.personal, c.id);
@@ -85,9 +85,9 @@ test("the historical QPP program is reusable, rejects stop elections, and follow
   assert.equal(result.selfEmployment?.contributoryMonths.length, 12);
   assert.equal(result.pay.base + result.pay.enh, 4512.15);
   assert.ok(federalSchema.safeParse(y.federal).success);
-  // The business-only timing configuration must not enable employee-only historical inputs (#239).
+  // Employee-only inputs now share the historical timing program (#239).
   const { selfEmployment: _profit, ...employee } = person;
-  assert.throws(() => payrollDetailsOf(y.federal, qc, employee), UnsupportedRetirementPayrollError);
+  assert.equal(payrollDetailsOf(y.federal, qc, employee).pay.base, 1431);
 });
 
 test("QPP age cessation is a configured policy, and unlimited age cannot silently lose its program", () => {

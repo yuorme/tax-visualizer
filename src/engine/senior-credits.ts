@@ -19,7 +19,9 @@ export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | nul
   if (!hasSeniorInputs(x)) return;
   const memo = pensionInputMemo(fed, x, p ?? null);
   if (memo?.seniorInputsValid) return;
-  if (!fed.seniorCredits || (p && !p.seniorCredits)) throw new UnsupportedSeniorCreditsError(fed.year);
+  // Age also supplies employee payroll timing in years without age/pension-credit coverage.
+  if ((!fed.seniorCredits || (p && !p.seniorCredits)) && x.retirementIncome !== undefined)
+    throw new UnsupportedSeniorCreditsError(fed.year);
   if (x.age !== undefined && (!Number.isSafeInteger(x.age) || x.age < 0))
     throw new RangeError("Age must be a whole, nonnegative year-end age");
   if (x.retirementIncome !== undefined && !Array.isArray(x.retirementIncome))

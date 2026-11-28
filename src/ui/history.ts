@@ -102,7 +102,7 @@ export function renderHistory(
     info.dataset.tip += ` Self-employment is modelled only for ${yearList(selfEmploymentYears(installedYears))}, so ${yearList(comparison.noSelfEmploymentData)} are left out.`;
   if (businessNotice) info.dataset.tip += ` ${businessNotice}`;
   if (seniorIncome || byBirthYear)
-    info.dataset.tip += ` Age and pension credits are modelled for ${yearList(seniorYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. Typed retirement receipts retain their category and survivor status; real mode scales their amounts with the other income.`;
+    info.dataset.tip += ` Age and pension credits are modelled for ${yearList(seniorYears(installedYears))} only; ${seniorIncome ? "earlier years are left out, not complete senior-tax comparisons" : "earlier years exclude these credits, so these are not complete senior-tax comparisons"}. Typed retirement receipts retain their category and survivor status; real mode scales their amounts with the other income.`;
   if (seniorNotice) info.dataset.tip += ` ${seniorNotice}`;
   if (publicPensions)
     info.dataset.tip += ` OAS and CPP/QPP retirement income are modelled for ${yearList(publicPensionYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. OAS uses each year's published monthly amounts and each adult's age in that year; real mode scales entered CPP/QPP income with other income. Recovery is current-year liability, not withholding based on the preceding return. OAS deferral and residency rules are not modelled.`;
