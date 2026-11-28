@@ -21,6 +21,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (22) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-22e.pdf | 2026-11-28 | `51d63ff8722764872e5fad654263154f46ebeab584c00302723ece87214dc4a7` |
+| [239-fed-s8](239-fed-s8.txt) | 2022 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-22e.pdf | 2026-11-28 | `ce0b769572f96b1fb45c2d62a1985663c21a404f07b55c1bf12ebeef32aedd89` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2022 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-22e.pdf | 2026-11-28 | `100c064592cb5b582956cbfe7e07ed09e75ea499080e5f83f62f45b912ef895d` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2022 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-22e.pdf | 2026-11-28 | `ef410d8efc0c7792cd19153299284a0f8ae38dc5a94cf643d3ebeb70841614dc` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2022 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D.R-V(2022-12).pdf | 2026-11-28 | `782071215c5887aa7a3bf38cb11cbf73f091e715991c4e408a7e4d73d2f284b8` |
