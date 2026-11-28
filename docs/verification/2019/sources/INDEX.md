@@ -161,6 +161,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [qc-guide-line-431](qc-guide-line-431.txt) | 2019 TP-1 guide: spouse credit transfer (line 431) | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-05 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
 | [qc-solidarity-guide](qc-solidarity-guide.txt) | Guide - Income Tax Return 2019 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-04 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
 | [fuel-ab-historical-rates](fuel-ab-historical-rates.txt) | Historical fuel tax rates | https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf | 2026-11-27 | `7d31265ba45e4a7a205dcecb8b1f55d503ab74306a0ea0f8a1725735fe70b902` |
+| [fuel-yt-fuel-oil-tax-act](fuel-yt-fuel-oil-tax-act.txt) | Yukon Fuel Oil Tax Act (official consolidation archived July 6, 2024): gasoline tax and exemptions | https://web.archive.org/web/20240706094646id_/https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0097/2002-0097_3.pdf | 2026-11-27 | `d3415743e4165c3969b133885080c8c371c696723e6e04785e68604c899fcd91` |
+| [fuel-yt-historical-tax-rates](fuel-yt-historical-tax-rates.txt) | Yukon historical tax rates (official PDF archived October 9, 2024): gasoline effective July 1993 | https://web.archive.org/web/20241009043614id_/https://yukon.ca/sites/yukon.ca/files/fin/fin-historical-tax-rates.pdf | 2026-11-27 | `1f3f86710798dc7ee633b9e39d559d8cd4c2d4fa58b97f944cb19eacdbac1ac3` |
 
 ## Provincial collection audit
 
