@@ -1,0 +1,120 @@
+Title: Territorial Tuition, Education, and Textbook Amounts
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s11/5014-s11-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 5ac1ebee70cc37f422c20193dcf29972287d12940b5f1a78d0850c2e0df4598d
+Publication date modified: 2019-11-13
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Schedule NU(S11)
+2019
+Protected B when completed
+Territorial Tuition, Education,
+and Textbook Amounts
+Complete this schedule using your completed Form T2202, TL11A, TL11C, or other official tuition tax receipts.
+For more information, see Guide P105, Students and Income Tax.
+Note: Only the student completes this schedule and attaches it to their return. The person claiming the transferred amount
+does not attach this schedule to their return.
+Nunavut tuition, education, and textbook amounts claimed for 2019
+1
+Enter your unused Nunavut tuition, education, and textbook amounts from your 2018 notice of
+assessment or reassessment. (If you resided in another province or territory on December 31, 2018,
+enter your unused federal tuition, education, and textbook amounts from your 2018 notice of
+assessment or reassessment.)
+59140 2Enter your eligible tuition fees paid for 2019
+Education and textbook amounts for 2019
+If you ticked box 32005 of your federal Schedule 11, do not complete
+lines 3 and 4. Instead, complete lines 6 and 7 using the number of months
+you entered in box 32010 of your federal Schedule 11.
+Part-time students
+Use the information on Forms T2202, TL11A, and TL11C to complete
+lines 3 and 4.
+Only one claim per month (maximum 12 months).
+3
+Education amount:
+Number of months from box 24 of
+Form T2202 and column B of
+Forms TL11A and TL11C. × $120 =
+4
+Textbook amount:
+Number of months from box 24 of
+Form T2202 and column B of
+Forms TL11A and TL11C. × $20 = +
+59160 5Add lines 3 and 4. =
+Ż +
+Full-time students
+Use the information on Forms T2202, TL11A, and TL11C to complete
+lines 6 and 7.
+Only one claim per month (maximum 12 months).
+6
+Education amount:
+Number of months from box 25 of
+Form T2202 and column C of
+Forms TL11A and TL11C. × $400 =
+7
+Textbook amount:
+Number of months from box 25 of
+Form T2202 and column C of
+Forms TL11A and TL11C. × $65 = +
+59180 8Add lines 6 and 7. =
+Ż +
+9
+Total 2019 tuition, education, and
+textbook amountsAdd lines 2, 5, and 8. =
+Ż +
+10Total available tuition, education, and textbook amountsAdd lines 1 and 9. =
+Continue on the next page.
+5014-S11 (Ce formulaire est disponible en français.)
+
+--- PDF page 2 of 2 ---
+
+Protected B when completed
+11
+Enter the amount from line 26000 of your return if it is $45,414 or less. If
+the amount is more than $45,414, complete Part B of your Form NU428
+before entering the result of the following calculation:
+amount from line 46 of your Form NU428 divided by 4%.
+12Total of lines 9 to 19 of your Form NU428 –
+13Line 11 minus line 12 (if negative, enter "0") =
+14
+Unused Nunavut tuition, education, and textbook
+amounts claimed for 2019
+Enter whichever is less: amount from line 1 or line 13 –
+Ż
+15Line 13 minus line 14 =
+16
+2019 tuition, education, and textbook amounts claimed for 2019
+Enter whichever is less: amount from line 9 or line 15 +
+17
+Nunavut tuition, education, and textbook amounts
+claimed by the student for 2019Add lines 14 and 16. =
+Enter this amount on line 58560 of your Form NU428.
+Transfer or carryforward of unused amount
+Complete this section if you are transferring a current-year amount or if you have an unused amount to carry forward to a
+future year.
+18Amount from line 10 of the previous page
+19Amount from line 17 above –
+20Total unused amountLine 18 minus line 19 =
+If you are transferring an amount to another individual, continue on line 21.
+If not, enter the amount from line 20 on line 25.
+21Amount from line 9 of the previous page (maximum $5,000)
+22Amount from line 16 above –
+23Maximum transferableLine 21 minus line 22 (if negative, enter "0") =
+To transfer all or part of the amount from line 23 to your spouse or common-law partner, to their
+parent or grandparent, or to your parent or grandparent, use Form T2202, TL11A, or TL11C to
+designate the individual and specify the territorial amount you are transferring.
+Enter the amount on line 24 below.
+Note: You cannot transfer your unused current-year amounts to your parent or grandparent,
+or your spouse's or common-law partner's parent or grandparent, if your spouse or
+common-law partner is claiming an amount on line 58120 or line 58640 of their Form NU428.
+59200 24Territorial amount transferred
+Enter the amount you are transferring
+(cannot be more than line 23). –
+25
+Unused territorial amount available
+to carry forward to a future yearLine 20 minus line 24 =
+See the privacy notice on your return.
+5014-S11
