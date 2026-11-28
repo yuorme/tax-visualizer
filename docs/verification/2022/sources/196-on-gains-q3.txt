@@ -1,0 +1,92 @@
+Title: Ontario GAINS 2022-07-01 to 2022-09-30, all ages / 65-74
+URL: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/64771c8d-dbfb-4dc4-8c11-66c2d241f8c2/download/gains_rate_tables_65-74_july_1_to_sep_30_2022.xlsx
+Fetched: 2026-11-28
+SHA-256 of the original: 80b97797c65d52d93c586088e57c395529ba50b9cb70d195eeecf5ed891d6143
+Extraction: XLSX ZIP/XML with Python standard library; cached cell values, no formulas recomputed.
+Selected cells: summary, table headers, first rows, maximum-to-taper and last-positive-to-zero boundaries, final rows.
+Cell coordinates and worksheet names preserve figure locations. Floating-point strings are unchanged.
+The repository fetch-source script does not decode XLSX, so these use this documented format fallback.
+================================================================================
+
+--- Worksheet: Summary (Sommaire) ---
+A1=GAINS Benefit Rate Tables Summary for the Guaranteed Annual Income System for age 65 to 74 / Sommaire du barème des prestations pour le Régime de revenu annuel garanti pour les 65 à 74 ans | B1=Column1 | C1=Column2
+A2=Benefit Period: July 1, 2022 to September 30, 2022 / Période des prestations: 1 juillet 2022 au 30 septembre 2022
+A3=Guaranteed Income Level / Niveau de revenu garanti | B3=Monthly / Par mois | C3=Annually / Par année
+A4=Single Pensioners / Pensionnés seuls | B4=1745.82 | C4=20949.84
+A5=Qualified Couples, Per Person / Couples admissibles, par personne | B5=1349.36 | C5=16192.32
+A6=Summary of Maximum Monthly Benefits / Sommaire des prestations mensuelles maximales
+A7=Benefit Program / Programme des prestations | B7=Single / Personne seule | C7=Qualified Couple      Per Person / Couple admissible par personne
+A8=OAS - Old Age Security /  SV - Sécurité de la vieillesse | B8=666.83 | C8=666.83
+A9=GIS - Guaranteed Income Supplement / SRG - Supplément de revenu garanti | B9=995.99 | C9=599.53
+A10=GAINS - Guaranteed Annual Income System / RRAG - Régime de revenu annuel garanti | B10=83 | C10=83
+A11=Total | B11=1745.82 | C11=1349.36
+
+--- Worksheet: 1-Single (Personne seule) ---
+A1=Table 1: 65 to/à 74 - Single Pensioner / Tableau 1: Personne âgée seule - July 1, 2022 to September 30, 2022 / du 1er juillet 2022 au 30 septembre 2022
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=23.99 | C3=83 | D3=1662.82 | E3=666.83 | F3=995.99 | G3=1745.82 | H3=1747.81 | I3=0 | J3=1.99
+A4=24 | B4=47.99 | C4=82 | D4=1661.82 | E4=666.83 | F4=994.99 | G4=1745.82 | H4=1747.81 | I4=2 | J4=3.99
+A5=48 | B5=71.989999999999995 | C5=81 | D5=1660.82 | E5=666.83 | F5=993.99 | G5=1745.82 | H5=1747.81 | I5=4 | J5=5.99
+A6=72 | B6=95.99 | C6=80 | D6=1659.82 | E6=666.83 | F6=992.99 | G6=1745.82 | H6=1747.81 | I6=6 | J6=7.99
+A84=1944 | B84=1967.99 | C84=2 | D84=1581.82 | E84=666.83 | F84=914.99 | G84=1745.82 | H84=1747.81 | I84=162 | J84=163.99
+A85=1968 | B85=1991.99 | C85=1 | D85=1580.82 | E85=666.83 | F85=913.99 | G85=1745.82 | H85=1747.81 | I85=164 | J85=165.99
+A86=1992 | B86=2015.99 | C86=0 | D86=1579.82 | E86=666.83 | F86=912.99 | G86=1745.82 | H86=1747.81 | I86=166 | J86=167.99
+A87=2016 | B87=2039.99 | C87=0 | D87=1578.82 | E87=666.83 | F87=911.99 | G87=1746.82 | H87=1748.81 | I87=168 | J87=169.99
+A88=2040 | B88=2047.99 | C88=0 | D88=1577.82 | E88=666.83 | F88=910.99 | G88=1747.82 | H88=1748.48 | I88=170 | J88=170.66
+A998=20160 | B998=20183.990000000002 | C998=0 | D998=668.55 | E998=666.83 | F998=1.7200000000000299 | G998=2348.5500000000002 | H998=2350.54 | I998=1680 | J998=1681.99
+A999=20184 | B999=20207.990000000002 | C999=0 | D999=667.55 | E999=666.83 | F999=0.72000000000002695 | G999=2349.5500000000002 | H999=2351.54 | I999=1682 | J999=1683.99
+
+--- Worksheet: 2-Married Couple (Couple marié) ---
+A1=Table 2: 65 to/à 74 - Married Both Pensioners /Tableau 2 : Couple marié, deux personnes âgées - July 1, 2022 to September 30, 2022 / du 1er juillet 2022 au 30 septembre 2022
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=47.99 | C3=83 | D3=1266.3599999999999 | E3=666.83 | F3=599.53 | G3=1349.36 | H3=1351.35 | I3=0 | J3=3.99
+A4=48 | B4=95.99 | C4=82 | D4=1265.3599999999999 | E4=666.83 | F4=598.53 | G4=1349.36 | H4=1351.35 | I4=4 | J4=7.99
+A5=96 | B5=143.99 | C5=81 | D5=1264.3599999999999 | E5=666.83 | F5=597.53 | G5=1349.36 | H5=1351.35 | I5=8 | J5=11.99
+A6=144 | B6=191.99 | C6=80 | D6=1263.3599999999999 | E6=666.83 | F6=596.53 | G6=1349.36 | H6=1351.35 | I6=12 | J6=15.99
+A84=3888 | B84=3935.99 | C84=2 | D84=1185.3599999999999 | E84=666.83 | F84=518.53 | G84=1349.36 | H84=1351.36 | I84=324 | J84=327.99
+A85=3936 | B85=3983.99 | C85=1 | D85=1184.3599999999999 | E85=666.83 | F85=517.53 | G85=1349.36 | H85=1351.36 | I85=328 | J85=331.99
+A86=3984 | B86=4031.99 | C86=0 | D86=1183.3599999999999 | E86=666.83 | F86=516.53 | G86=1349.36 | H86=1351.36 | I86=332 | J86=335.99
+A87=4032 | B87=4079.99 | C87=0 | D87=1182.3599999999999 | E87=666.83 | F87=515.53 | G87=1350.36 | H87=1352.36 | I87=336 | J87=339.99
+A88=4080 | B88=4095.99 | C88=0 | D88=1181.3599999999999 | E88=666.83 | F88=514.53 | G88=1351.36 | H88=1352.02 | I88=340 | J88=341.33
+A601=26592 | B601=26639.99 | C601=0 | D601=668.65 | E601=666.83 | F601=1.8199999999999401 | G601=1776.65 | H601=1778.64 | I601=2216 | J601=2219.9899999999998
+A602=26640 | B602=26687.99 | C602=0 | D602=667.65 | E602=666.83 | F602=0.819999999999936 | G602=1777.65 | H602=1779.64 | I602=2220 | J602=2223.9899999999998
+
+--- Worksheet: 3-Mrrd, 1 Pens (Marié, 1 prsn)  ---
+A1=Table 3: 65 to/à 74 - Married, One Pensioner / Tableau 3 : Couple marié, une personne âgée - July 1, 2022 to September 30, 2022 / du 1er juillet 2022 au 30 septembre 2022
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=4095.99 | C3=83 | D3=1662.82 | E3=666.83 | F3=995.99 | G3=1745.82 | H3=2087.15 | I3=0 | J3=341.33
+A4=4096 | B4=4191.99 | C4=83 | D4=1661.82 | E4=666.83 | F4=994.99 | G4=2086.16 | H4=2094.15 | I4=341.34 | J4=349.33
+A5=4192 | B5=4287.99 | C5=83 | D5=1660.82 | E5=666.83 | F5=993.99 | G5=2093.16 | H5=2101.15 | I5=349.34 | J5=357.33
+A6=4288 | B6=4383.99 | C6=83 | D6=1659.82 | E6=666.83 | F6=992.99 | G6=2100.16 | H6=2108.15 | I6=357.34 | J6=365.33
+A44=7936 | B44=8031.99 | C44=83 | D44=1621.82 | E44=666.83 | F44=954.99 | G44=2366.16 | H44=2374.15 | I44=661.34 | J44=669.33
+A45=8032 | B45=8063.99 | C45=83 | D45=1620.82 | E45=666.83 | F45=953.99 | G45=2373.16 | H45=2375.81 | I45=669.34 | J45=671.99
+A46=8064 | B46=8111.99 | C46=82 | D46=1619.82 | E46=666.83 | F46=952.99 | G46=2373.8200000000002 | H46=2377.81 | I46=672 | J46=675.99
+A47=8112 | B47=8127.99 | C47=81 | D47=1618.82 | E47=666.83 | F47=951.99 | G47=2375.8200000000002 | H47=2377.15 | I47=676 | J47=677.33
+A48=8128 | B48=8159.99 | C48=81 | D48=1617.82 | E48=666.83 | F48=950.99 | G48=2376.16 | H48=2378.81 | I48=677.34 | J48=679.99
+A167=11952 | B167=11967.99 | C167=1 | D167=1498.82 | E167=666.83 | F167=831.99 | G167=2495.8200000000002 | H167=2497.15 | I167=996 | J167=997.33
+A168=11968 | B168=11999.99 | C168=1 | D168=1497.82 | E168=666.83 | F168=830.99 | G168=2496.16 | H168=2498.81 | I168=997.34 | J168=999.99
+A169=12000 | B169=12047.99 | C169=0 | D169=1496.82 | E169=666.83 | F169=829.99 | G169=2496.8200000000002 | H169=2500.81 | I169=1000 | J169=1003.99
+A170=12048 | B170=12063.99 | C170=0 | D170=1495.82 | E170=666.83 | F170=828.99 | G170=2499.8200000000002 | H170=2501.15 | I170=1004 | J170=1005.33
+A171=12064 | B171=12095.99 | C171=0 | D171=1494.82 | E171=666.83 | F171=827.99 | G171=2500.16 | H171=2502.81 | I171=1005.34 | J171=1007.99
+A998=48336 | B998=48383.99 | C998=0 | D998=668.55 | E998=666.83 | F998=1.7200000000000299 | G998=4696.55 | H998=4700.54 | I998=4028 | J998=4031.99
+A999=48384 | B999=48431.99 | C999=0 | D999=667.55 | E999=666.83 | F999=0.72000000000002695 | G999=4699.55 | H999=4703.54 | I999=4032 | J999=4035.99
+
+--- Worksheet: 4-Married, Spouse (Marié, conj) ---
+A1=Table 4: 65 to/à 74 - Married Pensioner, Spouse 60-64 / Tableau 4 : Personne âgée marié, conjoint entre 60-64 ans - July 1, 2022 to September 30, 2022 / du 1er juillet 2022 au 30 septembre 2022
+A2=Private Income (min.) /Revenu privé (min.) | B2=Private Income (max.) /Revenu privé (max.) | C2=GAINS / RRAG | D2=Pensioner - OAS /Personne âgée - SV | E2=Pensioner - GIS /Personne âgée - SRG | F2=Pensioner - Total /Personne âgée - Total | G2=Spouse - Total /Conjoint - Total | H2=Total Family Income /Revenu Familial Total
+A3=0 | B3=47.99 | C3=83 | D3=666.83 | E3=599.53 | F3=1266.3599999999999 | G3=1266.3599999999999 | H3=2615.71
+A4=48 | B4=95.99 | C4=83 | D4=666.83 | E4=599.53 | F4=1266.3599999999999 | G4=1263.3599999999999 | H4=2616.71
+A5=96 | B5=143.99 | C5=83 | D5=666.83 | E5=599.53 | F5=1266.3599999999999 | G5=1260.3599999999999 | H5=2617.71
+A6=144 | B6=191.99 | C6=83 | D6=666.83 | E6=599.53 | F6=1266.3599999999999 | G6=1257.3599999999999 | H6=2618.71
+A211=8016 | B211=8031.99 | C211=83 | D211=666.83 | E211=558.53 | F211=1225.3599999999999 | G211=724.36 | H211=2700.72
+A212=8032 | B212=8063.99 | C212=83 | D212=666.83 | E212=557.53 | F212=1224.3599999999999 | G212=723.36 | H212=2700.05
+A213=8064 | B213=8111.99 | C213=82 | D213=666.83 | E213=557.53 | F213=1224.3599999999999 | G213=720.36 | H213=2698.72
+A214=8112 | B214=8127.99 | C214=81 | D214=666.83 | E214=557.53 | F214=1224.3599999999999 | G214=717.36 | H214=2698.72
+A215=8128 | B215=8159.99 | C215=81 | D215=666.83 | E215=556.53 | F215=1223.3599999999999 | G215=716.36 | H215=2698.05
+A295=11904 | B295=11951.99 | C295=2 | D295=666.83 | E295=530.82000000000005 | F295=1197.6500000000001 | G295=530.82000000000005 | H295=2722.47
+A296=11952 | B296=11999.99 | C296=1 | D296=666.83 | E296=529.82000000000005 | F296=1196.6500000000001 | G296=529.82000000000005 | H296=2723.47
+A297=12000 | B297=12047.99 | C297=0 | D297=666.83 | E297=528.82000000000005 | F297=1195.6500000000001 | G297=528.82000000000005 | H297=2724.47
+A298=12048 | B298=12095.99 | C298=0 | D298=666.83 | E298=527.82000000000005 | F298=1194.6500000000001 | G298=527.82000000000005 | H298=2726.47
+A299=12096 | B299=12143.99 | C299=0 | D299=666.83 | E299=526.82000000000005 | F299=1193.6500000000001 | G299=526.82000000000005 | H299=2728.47
+A824=37296 | B824=37343.99 | C824=0 | D824=666.83 | E824=229.9 | F824=896.73 | G824=1.8199999999999401 | H824=4006.55
+A825=37344 | B825=37391.99 | C825=0 | D825=666.83 | E825=229.9 | F825=896.73 | G825=0.819999999999936 | H825=4009.55

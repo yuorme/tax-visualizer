@@ -1,0 +1,92 @@
+Title: Ontario GAINS 2023-01-01 to 2023-03-31, all ages / 65-74
+URL: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/cac2f1a2-c085-42be-b804-7ec16490b588/download/gains_rate_tables_65-74_jan_1_to_march_31_2023.xlsx
+Fetched: 2026-11-28
+SHA-256 of the original: 55efaef3d811adb3dd8436050f618c20f895a2edb83e673df730026af6d07706
+Extraction: XLSX ZIP/XML with Python standard library; cached cell values, no formulas recomputed.
+Selected cells: summary, table headers, first rows, maximum-to-taper and last-positive-to-zero boundaries, final rows.
+Cell coordinates and worksheet names preserve figure locations. Floating-point strings are unchanged.
+The repository fetch-source script does not decode XLSX, so these use this documented format fallback.
+================================================================================
+
+--- Worksheet: Summary (Sommaire) ---
+A1=GAINS Benefit Rate Tables Summary for the Guaranteed Annual Income System for age 65 to 74 / Sommaire du barème des prestations pour le Régime de revenu annuel garanti pour les 65 à 74 ans | B1=Column1 | C1=Column2
+A2=Benefit Period: January 1, 2023 to March 31, 2023 / Période des prestations: 1 janvier 2023 au 31 mars 2023
+A3=Guaranteed Income Level / Niveau de revenu garanti | B3=Monthly / Par mois | C3=Annually / Par année
+A4=Single Pensioners / Pensionnés seuls | B4=1797.52 | C4=21570.240000000002
+A5=Qualified Couples, Per Person / Couples admissibles, par personne | B5=1388.71 | C5=16664.52
+A6=Summary of Maximum Monthly Benefits / Sommaire des prestations mensuelles maximales
+A7=Benefit Program / Programme des prestations | B7=Single / Personne seule | C7=Qualified Couple      Per Person / Couple admissible par personne
+A8=OAS - Old Age Security /  SV - Sécurité de la vieillesse | B8=687.56 | C8=687.56
+A9=GIS - Guaranteed Income Supplement / SRG - Supplément de revenu garanti | B9=1026.96 | C9=618.15
+A10=GAINS - Guaranteed Annual Income System / RRAG - Régime de revenu annuel garanti | B10=83 | C10=83
+A11=Total | B11=1797.52 | C11=1388.71
+
+--- Worksheet: 1-Single (Personne seule) ---
+A1=Table 1: 65 to/à 74 - Single Pensioner / Tableau 1: Personne âgée seule - January 1, 2023 to March 31, 2023 / du 1er janvier 2023 au 31 mars 2023
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=23.99 | C3=83 | D3=1714.52 | E3=687.56 | F3=1026.96 | G3=1797.52 | H3=1799.51 | I3=0 | J3=1.99
+A4=24 | B4=47.99 | C4=82 | D4=1713.52 | E4=687.56 | F4=1025.96 | G4=1797.52 | H4=1799.51 | I4=2 | J4=3.99
+A5=48 | B5=71.989999999999995 | C5=81 | D5=1712.52 | E5=687.56 | F5=1024.96 | G5=1797.52 | H5=1799.51 | I5=4 | J5=5.99
+A6=72 | B6=95.99 | C6=80 | D6=1711.52 | E6=687.56 | F6=1023.96 | G6=1797.52 | H6=1799.51 | I6=6 | J6=7.99
+A84=1944 | B84=1967.99 | C84=2 | D84=1633.52 | E84=687.56 | F84=945.96 | G84=1797.52 | H84=1799.51 | I84=162 | J84=163.99
+A85=1968 | B85=1991.99 | C85=1 | D85=1632.52 | E85=687.56 | F85=944.96 | G85=1797.52 | H85=1799.51 | I85=164 | J85=165.99
+A86=1992 | B86=2015.99 | C86=0 | D86=1631.52 | E86=687.56 | F86=943.96 | G86=1797.52 | H86=1799.51 | I86=166 | J86=167.99
+A87=2016 | B87=2039.99 | C87=0 | D87=1630.52 | E87=687.56 | F87=942.96 | G87=1798.52 | H87=1800.51 | I87=168 | J87=169.99
+A88=2040 | B88=2047.99 | C88=0 | D88=1629.52 | E88=687.56 | F88=941.96 | G88=1799.52 | H88=1800.18 | I88=170 | J88=170.66
+A1029=20784 | B1029=20807.990000000002 | C1029=0 | D1029=689.45 | E1029=687.56 | F1029=1.89 | G1029=2421.4499999999998 | H1029=2423.44 | I1029=1732 | J1029=1733.99
+A1030=20808 | B1030=20831.990000000002 | C1030=0 | D1030=688.45 | E1030=687.56 | F1030=0.89 | G1030=2422.4499999999998 | H1030=2424.44 | I1030=1734 | J1030=1735.99
+
+--- Worksheet: 2-Married Couple (Couple marié) ---
+A1=Table 2: 65 to/à 74 - Married Both Pensioners /Tableau 2 : Couple marié, deux personnes âgées - January 1, 2023 to March 31, 2023 / du 1er janvier 2023 au 31 mars 2023
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=47.99 | C3=83 | D3=1305.71 | E3=687.56 | F3=618.15 | G3=1388.71 | H3=1390.7 | I3=0 | J3=3.99
+A4=48 | B4=95.99 | C4=82 | D4=1304.71 | E4=687.56 | F4=617.15 | G4=1388.71 | H4=1390.7 | I4=4 | J4=7.99
+A5=96 | B5=143.99 | C5=81 | D5=1303.71 | E5=687.56 | F5=616.15 | G5=1388.71 | H5=1390.7 | I5=8 | J5=11.99
+A6=144 | B6=191.99 | C6=80 | D6=1302.71 | E6=687.56 | F6=615.15 | G6=1388.71 | H6=1390.7 | I6=12 | J6=15.99
+A84=3888 | B84=3935.99 | C84=2 | D84=1224.71 | E84=687.56 | F84=537.15 | G84=1388.71 | H84=1390.7 | I84=324 | J84=327.99
+A85=3936 | B85=3983.99 | C85=1 | D85=1223.71 | E85=687.56 | F85=536.15 | G85=1388.71 | H85=1390.7 | I85=328 | J85=331.99
+A86=3984 | B86=4031.99 | C86=0 | D86=1222.71 | E86=687.56 | F86=535.15 | G86=1388.71 | H86=1390.7 | I86=332 | J86=335.99
+A87=4032 | B87=4079.99 | C87=0 | D87=1221.71 | E87=687.56 | F87=534.15 | G87=1389.71 | H87=1391.7 | I87=336 | J87=339.99
+A88=4080 | B88=4095.99 | C88=0 | D88=1220.71 | E88=687.56 | F88=533.15 | G88=1390.71 | H88=1391.38 | I88=340 | J88=341.33
+A621=27456 | B621=27503.99 | C621=0 | D621=688.65 | E621=687.56 | F621=1.0900000000000001 | G621=1832.65 | H621=1834.64 | I621=2288 | J621=2291.9899999999998
+A622=27504 | B622=27551.99 | C622=0 | D622=687.65 | E622=687.56 | F622=0.09 | G622=1833.65 | H622=1835.64 | I622=2292 | J622=2295.9899999999998
+
+--- Worksheet: 3-Mrrd, 1 Pens (Marié, 1 prsn)  ---
+A1=Table 3: 65 to/à 74 - Married, One Pensioner / Tableau 3 : Couple marié, une personne âgée - January 1, 2023 to March 31, 2023 / du 1er janvier 2023 au 31 mars 2023
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=4095.99 | C3=83 | D3=1714.52 | E3=687.56 | F3=1026.96 | G3=1797.52 | H3=2138.85 | I3=0 | J3=341.33
+A4=4096 | B4=4191.99 | C4=83 | D4=1713.52 | E4=687.56 | F4=1025.96 | G4=2137.86 | H4=2145.85 | I4=341.34 | J4=349.33
+A5=4192 | B5=4287.99 | C5=83 | D5=1712.52 | E5=687.56 | F5=1024.96 | G5=2144.86 | H5=2152.85 | I5=349.34 | J5=357.33
+A6=4288 | B6=4383.99 | C6=83 | D6=1711.52 | E6=687.56 | F6=1023.96 | G6=2151.86 | H6=2159.85 | I6=357.34 | J6=365.33
+A46=8128 | B46=8223.99 | C46=83 | D46=1671.52 | E46=687.56 | F46=983.96 | G46=2431.86 | H46=2439.85 | I46=677.34 | J46=685.33
+A47=8224 | B47=8303.99 | C47=83 | D47=1670.52 | E47=687.56 | F47=982.96 | G47=2438.86 | H47=2445.5100000000002 | I47=685.34 | J47=691.99
+A48=8304 | B48=8319.99 | C48=82 | D48=1669.52 | E48=687.56 | F48=981.96 | G48=2443.52 | H48=2444.85 | I48=692 | J48=693.33
+A49=8320 | B49=8351.99 | C49=82 | D49=1668.52 | E49=687.56 | F49=980.96 | G49=2443.86 | H49=2446.5100000000002 | I49=693.34 | J49=695.99
+A50=8352 | B50=8399.99 | C50=81 | D50=1667.52 | E50=687.56 | F50=979.96 | G50=2444.52 | H50=2448.5100000000002 | I50=696 | J50=699.99
+A169=12160 | B169=12191.99 | C169=2 | D169=1548.52 | E169=687.56 | F169=860.96 | G169=2563.86 | H169=2566.5100000000002 | I169=1013.34 | J169=1015.99
+A170=12192 | B170=12239.99 | C170=1 | D170=1547.52 | E170=687.56 | F170=859.96 | G170=2564.52 | H170=2568.5100000000002 | I170=1016 | J170=1019.99
+A171=12240 | B171=12255.99 | C171=0 | D171=1546.52 | E171=687.56 | F171=858.96 | G171=2566.52 | H171=2567.85 | I171=1020 | J171=1021.33
+A172=12256 | B172=12287.99 | C172=0 | D172=1545.52 | E172=687.56 | F172=857.96 | G172=2566.86 | H172=2569.5100000000002 | I172=1021.34 | J172=1023.99
+A173=12288 | B173=12335.99 | C173=0 | D173=1544.52 | E173=687.56 | F173=856.96 | G173=2568.52 | H173=2572.5100000000002 | I173=1024 | J173=1027.99
+A1029=49824 | B1029=49871.99 | C1029=0 | D1029=689.45 | E1029=687.56 | F1029=1.89 | G1029=4841.45 | H1029=4845.4399999999996 | I1029=4152 | J1029=4155.99
+A1030=49872 | B1030=49919.99 | C1030=0 | D1030=688.45 | E1030=687.56 | F1030=0.89 | G1030=4844.45 | H1030=4848.4399999999996 | I1030=4156 | J1030=4159.99
+
+--- Worksheet: 4-Married, Spouse (Marié, conj) ---
+A1=Table 4: 65 to/à 74 - Married Pensioner, Spouse 60-64 / Tableau 4 : Personne âgée marié, conjoint entre 60-64 ans - January 1, 2023 to March 31, 2023 / du 1er janvier 2023 au 31 mars 2023
+A2=Private Income (min.) /Revenu privé (min.) | B2=Private Income (max.) /Revenu privé (max.) | C2=GAINS / RRAG | D2=Pensioner - OAS /Personne âgée - SV | E2=Pensioner - GIS /Personne âgée - SRG | F2=Pensioner - Total /Personne âgée - Total | G2=Spouse - Total /Conjoint - Total | H2=Total Family Income /Revenu Familial Total
+A3=0 | B3=47.99 | C3=83 | D3=687.56 | E3=618.15 | F3=1305.71 | G3=1305.71 | H3=2694.42
+A4=48 | B4=95.99 | C4=83 | D4=687.56 | E4=618.15 | F4=1305.71 | G4=1302.71 | H4=2695.42
+A5=96 | B5=143.99 | C5=83 | D5=687.56 | E5=618.15 | F5=1305.71 | G5=1299.71 | H5=2696.42
+A6=144 | B6=191.99 | C6=83 | D6=687.56 | E6=618.15 | F6=1305.71 | G6=1296.71 | H6=2697.42
+A218=8224 | B218=8255.99 | C218=83 | D218=687.56 | E218=574.15 | F218=1261.71 | G218=748.71 | H218=2778.75
+A219=8256 | B219=8303.99 | C219=83 | D219=687.56 | E219=574.15 | F219=1261.71 | G219=745.71 | H219=2778.42
+A220=8304 | B220=8319.99 | C220=82 | D220=687.56 | E220=574.15 | F220=1261.71 | G220=742.71 | H220=2778.42
+A221=8320 | B221=8351.99 | C221=82 | D221=687.56 | E221=573.15 | F221=1260.71 | G221=741.71 | H221=2777.75
+A222=8352 | B222=8399.99 | C222=81 | D222=687.56 | E222=573.15 | F222=1260.71 | G222=738.71 | H222=2776.42
+A302=12144 | B302=12191.99 | C302=2 | D302=687.56 | E302=550.09 | F302=1237.6500000000001 | G302=550.09 | H302=2801.74
+A303=12192 | B303=12239.99 | C303=1 | D303=687.56 | E303=549.09 | F303=1236.6500000000001 | G303=549.09 | H303=2802.74
+A304=12240 | B304=12287.99 | C304=0 | D304=687.56 | E304=548.09 | F304=1235.6500000000001 | G304=548.09 | H304=2803.74
+A305=12288 | B305=12335.99 | C305=0 | D305=687.56 | E305=547.09 | F305=1234.6500000000001 | G305=547.09 | H305=2805.74
+A306=12336 | B306=12383.99 | C306=0 | D306=687.56 | E306=546.09 | F306=1233.6500000000001 | G306=546.09 | H306=2807.74
+A851=38496 | B851=38543.99 | C851=0 | D851=687.56 | E851=236.8 | F851=924.36 | G851=1.0900000000000001 | H851=4133.45
+A852=38544 | B852=38591.99 | C852=0 | D852=687.56 | E852=236.8 | F852=924.36 | G852=0.09 | H852=4136.45
