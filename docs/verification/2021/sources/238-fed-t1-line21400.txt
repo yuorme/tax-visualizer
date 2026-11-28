@@ -1,0 +1,111 @@
+Title: CRA 2021 T1 guide line 21400
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: b094be305bd9ba1ee9d93374273613635a90f6850c044b5c0da80f97d62e1996
+Publication date modified: 2022-01-14
+PDF pages: 18 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 32 ---
+
+18 5000-G(E)
+Line 21200 – Annual union, professional,
+or like dues
+Claim the total of the following amounts that you paid (or
+that were paid for you and reported as income) in the year
+related to your employment:
+● annual dues for membership in a trade union or an
+association of public servants
+● professional board dues required under provincial or
+territorial law
+● professional or malpractice liability insurance premiums
+or professional membership dues required to keep a
+professional status recognized by law
+● parity or advisory committee (or similar body) dues
+required under provincial or territorial law
+For more information, see archived Interpretation
+Bulletins IT-103R, Dues Paid to a Union or to a Parity or
+Advisory Committee, and IT-158R2, Employees’
+Professional Membership Dues.
+Line 21400 – Child care expenses
+You or your spouse or common-law partner may have paid
+someone to look after your child so that one of you could
+earn employment or self-employment income, go to school,
+or do research. The expenses are deductible only if the
+child was under 16 years of age or had an impairment in
+physical or mental functions at sometime in 2021.
+Note
+If you received employment insurance benefits, provincial
+parental insurance plan benefits, or COVID-19-related
+income replacement benefits in 2021, you may be able to
+claim eligible child care expenses that you paid even if
+you did not:
+● earn employment or self-employment income
+● go to school
+● do research
+For more information, see Form T778, Child Care
+Expenses Deduction.
+Line 22100 – Carrying charges, interest
+expenses, and other expenses
+Claim the following carrying charges and interest that you
+paid to earn income from investments:
+● fees to manage or take care of your investments (other
+than fees you paid for services in connection with your
+pooled registered pension plan (PRPP), registered
+retirement income fund (RRIF), registered retirement
+savings plan (RRSP), specified pension plan (SPP), and
+your tax-free savings account (TFSA))
+● fees for certain investment advice (see archived
+Interpretation Bulletin IT-238R2, Fees Paid to Investment
+Counsel) or for recording investment income
+● fees to have someone complete your return if all of the
+following apply:
+○ You have income from a business or property
+○ Accounting is a usual part of the operations of your
+business or property
+○ You did not use the amounts claimed to reduce the
+business or property income you reported (see
+consolidated and archived Interpretation
+Bulletin IT-99R5, Legal and Accounting Fees)
+● most interest you paid on money you borrowed for
+investment purposes, but generally only if you use it to try
+to earn investment income, such as interest and dividends
+Note
+If the only earnings your investment can produce are
+capital gains, you cannot claim the interest you paid.
+● legal fees you incurred relating to support payments that
+your current or former spouse or common-law partner, or
+the natural parent of your child, paid or will have to pay
+to you
+Note
+Legal fees you incurred to try to make child support
+payments non-taxable must be deducted on line 23200
+of your return. For more information, see Guide P102,
+Support Payments.
+Policy loan interest
+To claim interest paid during the year on a policy loan made
+to earn income, ask your insurer to complete Form T2210,
+Verification of Policy Loan Interest by the Insurer.
+Refund interest
+If the CRA paid interest on your income tax refund, report
+the interest on line 12100 of your return in the year that you
+received it. If the CRA then reassessed your return and you
+repaid any of the refund interest in 2021, you can claim, on
+line 22100 of your return, a deduction for the amount you
+repaid up to the amount you had reported as income.
+You cannot deduct any of the following amounts on
+line 22100 of your return:
+● interest you paid on money that you borrowed to
+contribute to a registered retirement savings
+plan (RRSP), a deferred profit-sharing plan (DPSP),
+a pooled registered pension plan (PRPP), a registered
+pension plan (RPP), a retirement compensation
+arrangement (RCA), a net income stabilization account,
+a specified pension plan (SPP), a registered education
+savings plan (RESP), a registered disability savings
+plan (RDSP), or a tax-free savings account (TFSA)
+● safety deposit box charges
+● the interest paid on your student loans (although you may
+be able to claim a credit on line 31900 of your return for
+this amount)
