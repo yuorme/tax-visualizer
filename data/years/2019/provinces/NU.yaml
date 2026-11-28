@@ -15,6 +15,8 @@ brackets:
 basicPersonalAmount: 16000
 dividendTaxCredit: {eligible: 0.0551, nonEligible: 0.0261}
 spouseAmount: {max: 16000, threshold: 0}
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: schedule-2}
 childAmount: {perChild: 1200, ages: under6}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: 5% GST}
@@ -26,6 +28,10 @@ childBenefit:
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
 sources:
+  - label: "CRA, NU return guide for 2019: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-19e.pdf
+  - label: "CRA, NU Schedule 2 for 2019: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-19e.pdf
   - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Act: rate formula and amendment annotations"
     url: https://www.nunavutlegislation.ca/en/file-download/download/public/285
   - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Regulations: highway definition and prescribed gasoline price"
