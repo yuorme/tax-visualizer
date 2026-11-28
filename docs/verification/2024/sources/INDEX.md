@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-nu-scsb-program](196-nu-scsb-program.txt) | Nunavut Senior Citizen Supplementary Benefit: current administrative rules | https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb | 2026-11-28 | `unavailable (HTTP 403; official browser text)` |
 | [196-on-budget](196-on-budget.txt) | Chapter 1, Section B: Working for You | https://budget.ontario.ca/2024/chapter-1b.html | 2026-11-28 | `5646b1b815f07eefc5c8cf6d335e62453888be60154a0046ba00b0371306a846` |
 | [196-on-gains-expansion-act](196-on-gains-expansion-act.txt) | Bill 85, Building a Strong Ontario Act (Budget Measures), 2023 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-85 | 2026-11-28 | `2997a745d6e18937bf7555e987e0225f0078f66edb11ec633bdead9699bb28d5` |
 | [196-on-gains-q1-75](196-on-gains-q1-75.txt) | Ontario GAINS 2024-01-01 to 2024-03-31, 75+ | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/18c614c0-9fdf-4e42-abc3-6ccc12520ef8/download/gains_rate_tables_75_jan_1_to_march_31_2024.xlsx | 2026-11-28 | `bc64e44df32dfc716118e87c82ef4e25a0cff630139c89c61328790ed104738a` |

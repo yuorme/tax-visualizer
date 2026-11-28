@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-nu-poverty-report-2022-23](196-nu-poverty-report-2022-23.txt) | Minister’s 2022-23 Report on Poverty Reduction: SCSB | https://www.assembly.nu.ca/sites/default/files/2023-11/Minister%27s%20Annual%20Report%20on%20Poverty%20Reduction%2022-23%20en.pdf | 2026-11-28 | `49bfdb28260887721a3d3b671ab01a8c725d8e614b535ae69617a4a152c84e9d` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2022-01-01 to 2022-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/290c9e1d-c8b2-4981-b5d7-77a3d03294f2/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `aadede6a2b959f6ca53794208921356cee5e85a163a01864dc783c5285f88709` |
 | [196-on-gains-q2](196-on-gains-q2.txt) | Ontario GAINS 2022-04-01 to 2022-06-30, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f38512f1-6990-438a-be75-6f2d9ee64441/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `e0bc1d0fc3e1440ced312d46a50690a113694d81cf0c4ffc9032363f9a62bb92` |
 | [196-on-gains-q3-75](196-on-gains-q3-75.txt) | Ontario GAINS 2022-07-01 to 2022-09-30, 75+ | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/5acaf2ca-e0a4-47f1-87f3-7141a24c3c8e/download/gains_rate_tables_75july_1_to_sep_30_2022.xlsx | 2026-11-28 | `e49d4653b7ef85d15aafe960702bcf608c7b6facdc7ae3724cb0ed06ae2345ba` |
