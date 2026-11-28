@@ -1,0 +1,33 @@
+Title: Ontario 2024 c.20, Schedule 8 (gasoline tax extension)
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2024/2024-11/b216ra_e_1.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 7f366249584d75674eea8c0e41262af559de5f11e8ad47373280a75e2fcaa0f0
+Publication date modified: 2024-11-07
+PDF pages: 1,28 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 57 ---
+
+1ST SESSION, 43RD LEGISLATURE, ONTARIO
+3 CHARLES III, 2024
+Bill 216
+(Chapter 20 of the Statutes of Ontario, 2024)
+An Act to implement Budget measures and to enact and amend various statutes
+The Hon. P. Bethlenfalvy
+Minister of Finance
+1st Reading October 30, 2024
+2nd Reading November 6, 2024
+3rd Reading November 6, 2024
+Royal Assent November 6, 2024
+
+--- PDF page 28 of 57 ---
+
+22
+SCHEDULE 8
+GASOLINE TAX ACT
+1 Clause 2 (1.1) (a) of the Gasoline Tax Act is amended by striking out “December 31, 2024” and substituting “June 30,
+2025”.
+Commencement
+2 This Schedule comes into force on the day the Building Ontario For You Act (Budget Measures), 2024 receives Royal
+Assent.
