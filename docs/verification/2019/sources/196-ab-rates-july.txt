@@ -1,0 +1,97 @@
+Title: For information, call the Alberta Supports Contact Centre at 1-877-644-9992
+URL: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/ab6616f3-9ca5-4107-90f1-4a5207c56c98/download/alberta-seniors-benefit-thresholds-and-phase-out-rates-open-government-doc-july-2019-web.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 9a45f5e6d5d8daa35d3b582b7b59978a18d4df52a7e34777fed56b26a341e1fe
+Publication date modified: 2022-07-04
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+For information, call the Alberta Supports Contact Centre at 1-877-644-9992
+©2019 Government of Alberta | Published: July 2019
+Alberta Seniors Benefit
+Thresholds Rates and Percentages
+Alberta Seniors Benefit
+Provides a benefit to eligible seniors with low income to assist with living expenses.
+Period January 1, 2019 to
+June 30, 2019 July 1, 2019
+Total Income Thresholds Threshold Single: $27,690
+Threshold Couple: $44,965
+Threshold Single: $28,150
+Threshold Couple: $45,720
+Non-Deductible Income
+Amounts
+Threshold Single: $20,715
+Threshold Couple: $31,010
+Threshold Single: $21,030
+Threshold Couple: $31,480
+Residence Type: Homeowner,
+Renter, Lodge Resident, Long-
+term Care, Designated
+Supportive Living
+Adjustment Rate: 2.1 per cent
+Single Maximum Benefit: $3,431
+Single Percentage: 16.52
+Single Maximum Benefit: $3,431
+Single Percentage: 16.27
+Adjustment Rate: 2.1 per cent
+Couple Maximum Benefit: $5,146
+Couple Percentage: 16.56
+Couple Maximum Benefit: $5,146
+Couple Percentage: 16.31
+Residence Type: Other Adjustment Rate: 2.1 per cent
+Single Maximum Benefit: $2,390
+Single Percentage: 11.52
+Single Maximum Benefit: $2,390
+Single Percentage: 11.34
+Adjustment Rate: 2.1 per cent
+Couple Maximum Benefit: $4,779
+Couple Percentage: 15.38
+Couple Maximum Benefit: $4,779
+Couple Percentage: 15.16
+Maximum benefits are listed in annual amounts. To calculate the monthly Alberta Seniors Benefit: Begin with the
+applicable Maximum Benefit subtract [income used to calculate benefits multiplied by applicable percentage] divide by 12.
+Minimum Benefit: $10 per month Negative Result: Not eligible for benefit
+Supplementary Accommodation Benefit
+Provides a benefit to eligible seniors with low income who entered long-term care or
+designated supportive living after October 1, 2007.
+Period January 1, 2019 to
+June 30, 2019 July 1, 2019
+Residence Type: Long-Term Care,
+Designated Supportive Living
+Maximum Benefit: $8,340
+Private Room Rate: $2,036
+Adjustment Rate: 2.1 per cent
+Monthly Disposable Income: $322
+Maximum Benefit: $8,340
+Private Room Rate: $2,074
+Monthly Disposable Income: $322
+Maximum benefits are listed in annual amounts. To calculate the monthly Supplementary Accommodation Benefit:
+Begin with the monthly long-term care private room rate add the monthly disposable income subtract senior's previous
+year’s monthly total income (less any Supplementary Accommodation Benefit provided to the senior in that previous year).
+The difference is the senior's monthly benefit to a maximum of $695.
+Minimum Benefit: $10 per month Maximum Benefit: $695 per month Negative Result: Not eligible for benefit
+Continued on page 2SupersededView the current version of this publication at https://open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages
+
+--- PDF page 2 of 2 ---
+
+For information, call the Alberta Supports Contact Centre at 1-877-644-9992
+©2019 Government of Alberta | Published: July 2019
+Supplementary Accommodation Benefit
+Provides a benefit to eligible seniors with low income who resided in long-term care or
+designated supportive living before October 1, 2007.
+Period January 1, 2019 to
+Jun 30, 2019 July 1, 2019
+Residence Type: Long-Term
+Care, Designated Supportive
+Living
+Adjustment Rate: 2.1 per cent
+Maximum Annual Benefit:
+$13,875
+Percentage: 66.98
+Maximum Annual Benefit:
+$14,259
+Percentage: 68.83
+Maximum benefits are listed in annual amounts.SupersededView the current version of this publication at https://open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages

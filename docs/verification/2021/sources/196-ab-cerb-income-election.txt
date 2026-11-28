@@ -1,0 +1,55 @@
+Title: Seniors and Housing annual report 2021–2022, printed page 16, CERB income-estimate exception
+URL: https://open.alberta.ca/dataset/5e26add6-8c5c-4404-9ae8-c65bd7985038/resource/cefba152-7353-49a4-8ac8-40995ef16176/download/sh-annual-report-2021-2022.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c5d37fc2837435cc39ded665a87388a8e125a9976761a065ab75e6398b98b5bd
+Publication date modified: 2022-06-22
+PDF pages: 18 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 86 ---
+
+Results Analysis
+16 Seniors and Housing | Annual Report 2021–2022
+Discussion and Analysis of Results
+COVID-19 / Recovery Plan
+Seniors and Housing identified risks include public emergencies and natural disasters, and changes
+to support by other orders of government that could affect the ministry’s ability to deliver on
+planned outcomes. In 2021-22, the ministry’s emergency management responses included the
+COVID-19 pandemic. Throughout the 2021-22 fiscal year, the ministry supported the government’s
+cross-ministry public health emergency response and coordination efforts to protect the health of
+Albertans and limit the spread of COVID-19.
+The ministry activated the Business Continuity Plan and developed a Pandemic Response Plan. Staff
+were deployed to the Provincial Operations Centre, Pandemic Planning Response Team, and Health.
+The ministry also coordinated with Provincial Emergency Social Services committee and sought
+approval from the Priorities and Implementation Cabinet Committee for personal protective
+equipment to be delivered to seniors’ organizations and housing management bodies for
+distribution in the community.
+Seniors and Housing supported cross-ministry collaboration to address social and economic issues
+and responses emerging from the pandemic. It supported research and analysis of potential
+approaches and impacts of the pandemic on ministry stakeholders, clients, and broader vulnerable
+population groups to inform ministry response.
+The following key initiatives helped to mitigate the impacts of the pandemic and aid the safety of
+tenants and housing provider staff, community-based seniors-serving organizations, and seniors by
+providing access to critical information on public health orders, access to personal protective
+equipment (PPE) supplies and financial resources:
+• Provided $29.2 million to the 61 seniors’ lodge operators in Alberta to cover eligible
+incremental expenditures due to COVID-19 and implementation of the public health orders,
+including staffing, cleaning supplies, and PPE.
+• Worked with Labour and Immigration, and Health to implement Phase 2 of the Critical
+Worker Benefit for housing provider staff and seniors-serving organizations ($0.6 million for
+approximately 400 housing provider staff and seniors-serving organization staff). Eligibility
+criteria for these workers was determined by Seniors and Housing.
+• Implemented policy changes to protect low-income seniors who received Canada Emergency
+Response Benefits from loss of provincial seniors financial assistance supports. Specifically,
+Minister of Seniors and Housing approved exceptional policy to allow low-income recipients
+of seniors financial assistance programs to estimate their income for the current year if they
+experienced a significant one-time increase in income based on receipt of CERB.
+• Engaged with over 3,700 participants from community-based senior-serving organizations
+through the Healthy Aging Alberta initiative and the Collaborative Online Resources and
+Education (CORE) Alberta platform on key issues such as COVID-19 vaccination,
+transportation to COVID-19 vaccination appointments, caregivers, prevention of elder abuse,
+Canada Emergency Response Benefits, and other topics.
+• Provided approximately $4,000 in contract funding to three non-profit organizations in
+Calgary, Red Deer, and Edmonton to provide assisted transportation services for low-income
+seniors to access transportation to COVID-19 vaccination clinics, where the cost of
