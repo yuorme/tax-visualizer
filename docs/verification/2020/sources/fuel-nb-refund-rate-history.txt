@@ -1,0 +1,89 @@
+Title: NB gasoline refund application: historical gasoline tax rates
+URL: https://www.pxw1.snb.ca/snb7001/e/1000/CSS-FOL-GMF-27E.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 59db0b622d08387c92af8d29e1ead1d1b3759eb1f27589508f7fc699083edee5
+Publication date modified: 2023-06-27
+PDF pages: 7-8 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 8 ---
+
+- 7 -
+Finance and Treasury Board, Revenue Administration Division
+Gasoline and Motive Fuel Tax Rates
+Product April 1, 2020 to Present Unit
+Gasoline: 10.87¢ litre
+Diesel: 15.45¢ litre
+Propane: 6.70¢ litre
+Locomotive Fuel: 4.30¢ litre
+Aviation Fuel: 2.50¢ litre
+Carbon Emitting Product Tax Rates
+Product April 1, 2020 to
+March 31, 2021
+April 1, 2021 to
+March 31, 2022
+April 1, 2022 to
+June 30, 2023 Unit
+Butane $0.0534 $0.0712 $0.0890 litre
+Diesel fuel $0.0805 $0.1073 $0.1341 litre
+Ethane $0.0306 $0.0408 $0.0509 litre
+Gas liquids $0.0499 $0.0666 $0.0832 litre
+Gasoline $0.0663 $0.0884 $0.1105 litre
+Heavy fuel oil $0.0956 $0.1275 $0.1593 litre
+Light fuel oil $0.0805 $0.1073 $0.1341 litre
+Methanol $0.0329 $0.0439 $0.0549 litre
+Naphtha $0.0676 $0.0902 $0.1127 litre
+Petroleum coke $0.1151 $0.1535 $0.1919 litre
+Pentanes plus $0.0534 $0.0712 $0.0890 litre
+Propane $0.0464 $0.0619 $0.0774 litre
+Coke oven gas $0.0210 $0.0280 $0.0350 cubic metre
+Marketable natural gas $0.0587 $0.0783 $0.0979 cubic metre
+Non-marketable natural gas $0.0776 $0.1034 $0.1293 cubic metre
+Still gas $0.0810 $0.1080 $0.1350 cubic metre
+Coke $95.39 $127.19 $158.99 tonne
+High heat value coal $67.55 $90.07 $112.58 tonne
+Low heat value coal $53.17 $70.90 $88.62 tonne
+Combustible waste $59.92 $79.89 $99.87 tonne
+Note: If you are covering different claim periods with different tax rates, you must complete separate schedules for different tax rates.
+
+--- PDF page 8 of 8 ---
+
+- 8 -
+Finance and Treasury Board, Revenue Administration Division
+Gasoline and Motive Fuel Tax Rates
+Product April 1, 2015 to
+March 31, 2020 April 1, 2020 to Present Unit
+Gasoline: 15.5¢ 10.87¢ litre
+Diesel: 21.5¢ 15.45¢ litre
+Propane: 6.70¢ 6.70¢ litre
+Locomotive Fuel: 4.30¢ 4.30¢ litre
+Aviation Fuel: 2.50¢ 2.50¢ litre
+Carbon Emitting Product Tax Rates
+Product April 1, 2020 to
+March 31, 2021
+April 1, 2021 to
+March 31, 2022
+April 1, 2022 to
+Present Unit
+Butane $0.0534 $0.0712 $0.0890 litre
+Diesel fuel $0.0805 $0.1073 $0.1341 litre
+Ethane $0.0306 $0.0408 $0.0509 litre
+Gas liquids $0.0499 $0.0666 $0.0832 litre
+Gasoline $0.0663 $0.0884 $0.1105 litre
+Heavy fuel oil $0.0956 $0.1275 $0.1593 litre
+Light fuel oil $0.0805 $0.1073 $0.1341 litre
+Methanol $0.0329 $0.0439 $0.0549 litre
+Naphtha $0.0676 $0.0902 $0.1127 litre
+Petroleum coke $0.1151 $0.1535 $0.1919 litre
+Pentanes plus $0.0534 $0.0712 $0.0890 litre
+Propane $0.0464 $0.0619 $0.0774 litre
+Coke oven gas $0.0210 $0.0280 $0.0350 cubic metre
+Marketable natural gas $0.0587 $0.0783 $0.0979 cubic metre
+Non-marketable natural gas $0.0776 $0.1034 $0.1293 cubic metre
+Still gas $0.0810 $0.1080 $0.1350 cubic metre
+Coke $95.39 $127.19 $158.99 tonne
+High heat value coal $67.55 $90.07 $112.58 tonne
+Low heat value coal $53.17 $70.90 $88.62 tonne
+Combustible waste $59.92 $79.89 $99.87 tonne
+Note: If you are covering different claim periods with different tax rates, you must complete separate schedules for different tax rates.
