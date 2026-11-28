@@ -1,0 +1,16 @@
+Title: Government of Yukon making life more affordable across the territory
+URL: https://yukon.ca/en/news/government-yukon-making-life-more-affordable-across-territory
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete HTML text extract.
+================================================================================
+
+Published: August 29, 2023; release 23-347.
+Location: section beginning Some of the ways that the Government of Yukon is looking out for the most vulnerable
+Yukoners, nested list on September 2022 top-ups.
+Figure record: describes the one-time $150 YSIS payment as October 2022, and the April 2023-March 2024 monthly
+extra as 37.5%. These descriptions conflict with the contemporaneous September 2022 announcement and HSS Spring
+2023 briefing (November payment), and the more precise HSS Spring 2024/2025 briefings (38.75%).
+Keep this discrepancy visible; do not silently select 37.5% or treat the October/November date as settled.
