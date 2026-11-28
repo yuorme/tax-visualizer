@@ -1,4 +1,4 @@
-import { computeAll } from "../engine/household.ts";
+import { computeAll, PensionSearchCache } from "../engine/household.ts";
 import { type CalculationAnswer, type CalculationJob, calculateJob } from "./calculation-jobs.ts";
 
 export type CalculationRequest = { job: CalculationJob; workerCount: number };
@@ -8,9 +8,10 @@ type ProvinceJob = Extract<CalculationJob, { kind: "provinces" }>;
 type ProvinceAnswer = Extract<CalculationAnswer, { kind: "provinces" }>;
 
 const workers: Worker[] = [];
+const searchCache = new PensionSearchCache();
 
 function calculateProvinces(job: ProvinceJob): ProvinceAnswer {
-  return { kind: "provinces", results: computeAll(job.year, job.household) };
+  return { kind: "provinces", results: computeAll(job.year, job.household, searchCache) };
 }
 
 function dispatch(worker: Worker, job: ProvinceJob): Promise<ProvinceAnswer> {

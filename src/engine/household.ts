@@ -138,7 +138,43 @@ function householdBreakdown(list: PersonResult[]) {
  *  The higher-net-income spouse is the supporting-spouse proxy and claims Ontario's child reduction.
  *  Verified programs resolve their own claims separately. Child benefits use family net income. */
 export function household(y: YearData, p: Province, hh: Household, peopleIn: Person[] = hh.people) {
-  return pensionHouseholds(y, p, hh, [peopleIn])[0];
+  return pensionHouseholds(y, p, pensionSearchInput(hh), [peopleIn])[0];
+}
+
+type PensionSearchInput = Omit<Household, "monthlySpending" | "driving"> & { monthlySpending: 0; driving?: never };
+
+function pensionSearchInput({ monthlySpending: _spend, driving: _drive, ...hh }: Household): PensionSearchInput {
+  // The search ledger stops at income taxes, payroll, benefits and refunds. Sales tax and driving costs
+  // are assembled in compute. Pass only the search inputs, retaining spending's required field for shared helpers.
+  return { ...hh, monthlySpending: 0 };
+}
+
+/** One set of elections per province, belonging to one worker. Counterfactuals retain their own elections. */
+export class PensionSearchCache {
+  private readonly latest = new Map<string, { key: string; elections: PensionElection[] }>();
+
+  choose(
+    federal: YearData["federal"],
+    p: Province,
+    input: PensionSearchInput,
+    optimize: () => PensionElection[],
+  ): PensionElection[] {
+    // Include all rules and every search input, including the active person, care, housing and relief facts.
+    // Preserve open-ended brackets, signed zero and explicit optional fields in the serialized key.
+    const key = JSON.stringify([federal, p, input], (_key, value: unknown) => {
+      if (value === undefined) return "\0undefined";
+      if (typeof value === "number") {
+        if (Object.is(value, -0)) return "\0-0";
+        if (!Number.isFinite(value)) return `\0${value}`;
+      }
+      return typeof value === "string" && value.startsWith("\0") ? `\0${value}` : value;
+    });
+    const hit = this.latest.get(p.code);
+    if (hit?.key === key) return hit.elections;
+    const elections = optimize();
+    this.latest.set(p.code, { key, elections });
+    return elections;
+  }
 }
 
 /** One search surface per province/input, shared by the household and every marginal counterfactual.
@@ -239,18 +275,26 @@ function optimizeQuebecPension(
   return { federal, provincial };
 }
 
-function pensionHouseholds(y: YearData, p: Province, hh: Household, variants: Person[][]): HouseholdResult[] {
+function pensionHouseholds(
+  y: YearData,
+  p: Province,
+  hh: PensionSearchInput,
+  variants: Person[][],
+  cache?: PensionSearchCache,
+): HouseholdResult[] {
   const baselines = variants.map(people => householdAtPensionElection(y, p, hh, { federal: 0 }, people));
   const peopleSets = variants.map(people => (people.length === 1 && hh.adults >= 2 ? [people[0], blank(0)] : people));
   const people = peopleSets[0];
   if (!y.federal.pensionSplitting || !hh.spouse || people.length !== 2) return baselines;
   const bounds = pensionElectionBounds(y.federal, p, people);
   if (![...bounds.federal, ...bounds.provincial].some(n => n > 0)) return baselines;
-  const elections = withPensionInputMemo(y.federal, p, () =>
-    p.system === "quebec"
-      ? peopleSets.map((people, i) => optimizeQuebecPension(y, p, hh, people, bounds, baselines[i]))
-      : searchOtherPensions(y, p, hh, peopleSets, baselines, bounds.federal),
-  );
+  const optimize = () =>
+    withPensionInputMemo(y.federal, p, () =>
+      p.system === "quebec"
+        ? peopleSets.map((people, i) => optimizeQuebecPension(y, p, hh, people, bounds, baselines[i]))
+        : searchOtherPensions(y, p, hh, peopleSets, baselines, bounds.federal),
+    );
+  const elections = cache ? cache.choose(y.federal, p, hh, optimize) : optimize();
   return peopleSets.map((people, i) => {
     let { federal, provincial = 0 } = elections[i];
     const baseline = baselines[i];
@@ -925,7 +969,7 @@ const zeroInv = (x: Person): Person => ({ ...x, cg: 0, ed: 0, nd: 0, fd: 0 });
 export const hasInv = (x: Person) => x.cg !== 0 || x.ed > 0 || x.nd > 0 || x.fd > 0;
 
 /** Full result for one province: household tax plus marginal rates, investment tax, sales, property and fuel tax. */
-export function compute(y: YearData, p: Province, hh: Household) {
+export function compute(y: YearData, p: Province, hh: Household, cache?: PensionSearchCache) {
   const keys: MarginalIncome[] = [...MARGINAL_KEYS, "oth"];
   const selected = hh.people[hh.active];
   const selfMarginalModelled = !(p.system !== "quebec" && selected?.ord === 0 && selected.employeePayroll?.cppElection);
@@ -936,7 +980,7 @@ export function compute(y: YearData, p: Province, hh: Household) {
     ...keys.map(key => hh.people.map((x, i) => (i === hh.active ? bump(x, key, 100) : x))),
     ...(hasAnyInv ? [hh.people.map(zeroInv)] : []),
   ];
-  const results = pensionHouseholds(y, p, hh, variants);
+  const results = pensionHouseholds(y, p, pensionSearchInput(hh), variants, cache);
   const h = results[0];
   // Subtract the contribution separately: a constant charge must not perturb an unrelated marginal rate's
   // fourth-decimal rounding through cancellation of larger household totals.
@@ -1005,6 +1049,6 @@ export function compute(y: YearData, p: Province, hh: Household) {
 export type Result = ReturnType<typeof compute>;
 
 /** Results for every province and territory, in west-to-east order. */
-export function computeAll(y: YearData, hh: Household) {
-  return y.provinces.map(p => ({ p, r: compute(y, p, hh) }));
+export function computeAll(y: YearData, hh: Household, cache?: PensionSearchCache) {
+  return y.provinces.map(p => ({ p, r: compute(y, p, hh, cache) }));
 }
