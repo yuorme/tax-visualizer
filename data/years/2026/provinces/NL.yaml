@@ -23,6 +23,13 @@ lowIncomeReduction:
   estimated: true   # family threshold is 2025's indexed by 2%
 salesTax: {rate: 0.15, label: "15% HST"}
 propertyTax: {rate: 0.0091, city: "St. John's"}
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    # Principal residence/registered ownership assumed; GIS eligibility uses the current-income federal proxy.
+    estimated: true
+    params: {seniorAge: 65, survivorAge: 60, rate: 0.25}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (3.74¢ a litre on gasoline): an allowance that
 # the Public Utilities Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
@@ -50,6 +57,8 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 sources:
+  - {label: "St. John's, 2026 tax rates and seniors' 25% reduction (water charged separately)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/tax-rates/"}
+  - {label: "St. John's, seniors' tax reductions (GIS or Allowance for the Survivor)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"}
   - {label: "Amounts that are not reported or taxed", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html"}
   - label: NLR 32/16 - Income Supplement and Seniors' Benefit Regulations under the Income Tax Act, 2000
     url: https://www.assembly.nl.ca/legislation/sr/regulations/rc160032.htm

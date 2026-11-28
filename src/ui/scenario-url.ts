@@ -57,6 +57,7 @@ export function scenarioDefaults(context: ScenarioContext, year = latest(context
     propertyReliefApplied: {},
     schoolTax: null,
     bcNorthernRural: false,
+    stjohnsSurvivorAllowance: false,
     // Toronto and Quebec relief facts (#224); null is not stated.
     torontoPriorLevy: null,
     torontoCarryover: null,
@@ -124,7 +125,7 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     dest: context.provinces,
   };
   for (const [key, values] of Object.entries(enums)) if (values.includes(input[key])) result[key] = input[key];
-  for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural"])
+  for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural", "stjohnsSurvivorAllowance"])
     if (typeof input[key] === "boolean") result[key] = input[key];
   for (const key of [
     "homeValue",

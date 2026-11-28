@@ -792,8 +792,25 @@ const seniorSupplement = z.discriminatedUnion("program", [
 const propertyReliefScope = z.enum(["provincial", "municipal"]);
 const reliefProgram = <Id extends string, P extends z.ZodTypeAny>(id: Id, params: P) =>
   program(id, params).extend({ scope: propertyReliefScope });
+// Halifax's fiscal-year tables stay separate: the provincial rebate uses the preceding bill year's exemption.
+const halifaxTable = z.object({
+  bands: z.array(z.object({ through: amount, share: rate, tableFloor: amount, orderFloor: amount })),
+  taxBands: z.array(z.object({ through: z.union([amount, z.literal(Infinity)]), maximum: amount })),
+});
 const propertyReliefProgram = z.discriminatedUnion("program", [
   reliefProgram("property-relief-not-modelled", z.object({ reason: z.string().min(1) })),
+  reliefProgram(
+    "halifax-low-income-property-exemption",
+    z.object({ assessmentLimit: amount, current: halifaxTable, preceding: halifaxTable }),
+  ),
+  reliefProgram(
+    "ns-senior-property-rebate",
+    z.object({ seniorAge: z.number().int(), allowanceAge: z.number().int(), rate, maximum: amount }),
+  ),
+  reliefProgram(
+    "stjohns-senior-property-reduction",
+    z.object({ seniorAge: z.number().int(), survivorAge: z.number().int(), rate }),
+  ),
   // BC: the grant for the ordinary or senior schedule by region, then the assessed-value reduction. One program for both
   // schedules, so a bill's stated grant is floored against one total (see property-relief.ts).
   reliefProgram(

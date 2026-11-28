@@ -345,3 +345,12 @@ test("Toronto and Quebec relief figures round-trip, default to not stated, and f
     [null, 5, 20, null, null, null],
   );
 });
+
+test("St. John's Survivor receipt round-trips, old links default false, and invalid values stay false", () => {
+  const atlanticContext = { ...context, provinces: [...context.provinces, "NL"] };
+  const state = { ...scenarioDefaults(atlanticContext), home: "NL", stjohnsSurvivorAllowance: true };
+  assert.deepEqual(readScenario(scenarioHash(state, atlanticContext), atlanticContext), state);
+  assert.equal(readScenario("#s=1&year=2026", context)?.stjohnsSurvivorAllowance, false);
+  assert.equal(readScenario('#s=1&stjohnsSurvivorAllowance="yes"', context)?.stjohnsSurvivorAllowance, false);
+  assert.equal(scenarioHash(scenarioDefaults(context), context).includes("stjohnsSurvivorAllowance"), false);
+});

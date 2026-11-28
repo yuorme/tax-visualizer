@@ -19,6 +19,7 @@ import {
   propertyRate,
   type Result,
 } from "../engine/index.ts";
+import type { AtlanticPropertyReliefFacts } from "../engine/property-relief.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import {
@@ -182,6 +183,7 @@ let homeValue = 0,
   propertyReliefApplied: Record<string, number> = {}, // net bills: relief on the bill, by program id (home province)
   schoolTax: number | null = null, // Manitoba: school tax on the bill, or null to estimate it where possible
   bcNorthernRural = false,
+  stjohnsSurvivorAllowance = false,
   // Toronto (default-city bill only) and Quebec facts a bill alone does not say; null is not stated (#224).
   torontoPriorLevy: number | null = null,
   torontoCarryover: number | null = null,
@@ -220,10 +222,16 @@ const BILL_RELIEF = [
   "bc-home-owner-grant",
   "mb-homeowners-school-tax-credit",
   "toronto-property-tax-increase-cancellation",
+  "halifax-low-income-property-exemption",
+  "stjohns-senior-property-reduction",
 ];
-/** Bill lines a household may leave blank, which means 0: Toronto's cancellation is municipal, so a typed bill never
- *  gets it from the model, and a bill that reflects one only needs it added back to the levy (#224). */
-const BILL_RELIEF_BLANK_IS_ZERO = ["toronto-property-tax-increase-cancellation"];
+/** Municipal bill lines may be blank, meaning 0: a typed bill never gets an automatic city award, and an actual award
+ *  the bill reflects only needs to be restored to the levy. */
+const BILL_RELIEF_BLANK_IS_ZERO = [
+  "toronto-property-tax-increase-cancellation",
+  "halifax-low-income-property-exemption",
+  "stjohns-senior-property-reduction",
+];
 const netBill = () => hasPropertyBill() && propertyBillBasis === "net" && reliefPrograms().length > 0;
 /** Amount already on a net bill for each program; a bill line left blank is omitted, so its relief is incomplete,
  *  except one that may be left blank. */
@@ -244,7 +252,7 @@ const torontoInputs = () =>
   hasProgram("toronto-property-tax-increase-cancellation") && !hasPropertyBill() && propOverride == null;
 const reliefFacts = () => {
   const qc = hasProgram("qc-senior-municipal-tax-increase-grant");
-  const facts = {
+  const facts: AtlanticPropertyReliefFacts = {
     ...(hasProgram("bc-home-owner-grant") ? { bcNorthernRural } : {}),
     ...(hasProgram("mb-homeowners-school-tax-credit") && schoolTax !== null ? { schoolTax } : {}),
     ...(torontoInputs() && torontoPriorLevy !== null ? { torontoPriorYearLevy: torontoPriorLevy } : {}),
@@ -253,6 +261,7 @@ const reliefFacts = () => {
     ...(qc && qcPotentialGrant !== null ? { qcPotentialGrant } : {}),
     ...(qc && qcPrecedingGrant !== null ? { qcPrecedingRollGrant: qcPrecedingGrant } : {}),
     ...(qc && qcOtherClaims !== null ? { qcOtherClaims } : {}),
+    ...(hasProgram("stjohns-senior-property-reduction") ? { stjohnsSurvivorAllowance } : {}),
   };
   return Object.keys(facts).length ? { [home]: facts } : undefined;
 };
@@ -373,6 +382,7 @@ try {
         if (BILL_RELIEF.includes(id) && isNum(v) && Number.isFinite(v) && v >= 0) propertyReliefApplied[id] = v;
     if (isNum(s.schoolTax) && Number.isFinite(s.schoolTax) && s.schoolTax >= 0) schoolTax = s.schoolTax;
     if (s.bcNorthernRural === true) bcNorthernRural = true;
+    if (s.stjohnsSurvivorAllowance === true) stjohnsSurvivorAllowance = true;
     const amount = (v: unknown) => (isNum(v) && Number.isFinite(v) && v >= 0 ? v : null);
     torontoPriorLevy = amount(s.torontoPriorLevy);
     torontoCarryover = amount(s.torontoCarryover);
@@ -434,6 +444,7 @@ function scenarioState() {
     propertyReliefApplied,
     schoolTax,
     bcNorthernRural,
+    stjohnsSurvivorAllowance,
     torontoPriorLevy,
     torontoCarryover,
     qcOwnershipYears,
@@ -723,7 +734,7 @@ const RELIEF_STATE = {
 } as const;
 /** Shows the property-relief controls the home province's data for this year needs. Any year of data having relief
  *  shows the section, so a year without it says why (the year tooltip) rather than silently dropping the controls. */
-function renderRelief() {
+function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   const anyYear = Object.values(years).some(yr =>
     yr.provinces.find(p => p.code === home)?.propertyRelief?.some(r => r.program !== "property-relief-not-modelled"),
   );
@@ -733,20 +744,38 @@ function renderRelief() {
   const show = (id: string, on: boolean) => {
     $(id).hidden = !on;
   };
-  show("relief", anyYear);
+  show("relief", anyYear || home === "NB" || home === "PE");
+  show("relief-none-field", home === "NB" || home === "PE");
   show("relief-tips", programs);
   show("relief-basis-field", programs && bill);
   show("relief-bc-field", hasProgram("bc-home-owner-grant"));
   show("relief-school-field", hasProgram("mb-homeowners-school-tax-credit"));
   show("relief-ontario-wrap", hasProgram("ontario-senior-homeowners-property-grant"));
+  show("relief-ns-wrap", hasProgram("ns-senior-property-rebate"));
+  show("relief-halifax-wrap", hasProgram("halifax-low-income-property-exemption"));
+  show("relief-stjohns-wrap", hasProgram("stjohns-senior-property-reduction"));
+  show(
+    "relief-stjohns-survivor-field",
+    hasProgram("stjohns-senior-property-reduction") && !bill && propOverride == null,
+  );
+  $<HTMLInputElement>("stjohns-survivor-allowance").checked = stjohnsSurvivorAllowance;
+  const halifax = relief?.lines.find(l => l.program === "halifax-low-income-property-exemption");
+  const halifaxTip = $("relief-tip-halifax");
+  halifaxTip.dataset.baseTip ??= halifaxTip.dataset.tip;
+  halifaxTip.dataset.tip = halifaxTip.dataset.baseTip;
+  if (halifax?.status === "incomplete" && halifax.eligible.tableAward !== undefined) {
+    const qualified = (n: number | null | undefined) =>
+      `$${(n ?? 0).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    halifaxTip.dataset.tip += ` Your qualified award: guide ${qualified(halifax.eligible.tableAward)}, AO10 ${qualified(halifax.eligible.orderAward)}. Neither is counted pending clarification.`;
+  }
   show("relief-toronto-prior-field", torontoInputs());
   show("relief-toronto-carryover-field", torontoInputs());
   for (const f of ["years", "potential", "preceding", "others"])
     show(`relief-qc-${f}-field`, hasProgram("qc-senior-municipal-tax-increase-grant"));
   for (const id of BILL_RELIEF) show(`relief-applied-${id}-field`, net && hasProgram(id));
   $("relief-tip-years").dataset.tip = programs
-    ? "Property-tax relief (the B.C., Manitoba, Ontario, Toronto and Quebec programs) is modelled for 2026 only; other tax years show none, so their results exclude it."
-    : `Property-tax relief is modelled for 2026 only. ${YEAR} results do not include the B.C., Manitoba, Ontario, Toronto and Quebec programs, and switching to 2026 adds them.`;
+    ? "Property-tax relief (the B.C., Manitoba, Ontario, Toronto, Quebec and Atlantic programs) is modelled for 2026 only; other tax years show none, so their results exclude it."
+    : `Property-tax relief is modelled for 2026 only. ${YEAR} results do not include these programs, and switching to 2026 adds them where available.`;
   const set = (id: string, value: string) => {
     const el = $<HTMLInputElement>(id);
     if (document.activeElement !== el) el.value = value;
@@ -1029,7 +1058,7 @@ function render() {
       ? `Your rate (${prov(home).d.propertyTax.city} is ${rateFmt(prov(home).d.propertyTax.rate)})`
       : `${prov(home).d.propertyTax.city} ${YEAR} rate`;
   $("pr-reset").hidden = propOverride == null;
-  renderRelief();
+  renderRelief(H.r.breakdown.propertyRelief);
   for (const b of document.querySelectorAll<HTMLElement>("[data-tenure]"))
     b.setAttribute("aria-pressed", String(b.dataset.tenure === tenure));
   $("own-body").hidden = tenure !== "own";
@@ -1921,6 +1950,10 @@ $<HTMLSelectElement>("bc-region").addEventListener("change", e => {
   bcNorthernRural = (e.target as HTMLSelectElement).value === "rural";
   render();
 });
+$("stjohns-survivor-allowance").addEventListener("change", e => {
+  stjohnsSurvivorAllowance = (e.target as HTMLInputElement).checked;
+  render();
+});
 const schoolTaxIn = $<HTMLInputElement>("school-tax");
 schoolTaxIn.addEventListener("input", () => {
   const v = amountOf(schoolTaxIn);
@@ -2181,6 +2214,7 @@ homeSel.addEventListener("change", () => {
   propertyReliefApplied = {};
   schoolTax = null;
   bcNorthernRural = false;
+  stjohnsSurvivorAllowance = false;
   for (const v of Object.values(RELIEF_NUMBERS)) v.set(null);
   if (dest === home) dest = home === "AB" ? "BC" : "AB";
   fillSelects();

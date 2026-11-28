@@ -850,3 +850,103 @@ reintroducing the mutation and watching the new cases fail.
 | QC income is line 275 (worker deduction and enhanced QPP), not federal net income, at the 64,200 limit | `qc-line-275-wages-*` |
 | QC missing facts are incomplete; a net bill states 0; a custom bill receives it | `qc-*-missing`, `qc-net-bill-*`, `qc-custom-bill-*` |
 | Ordinary and senior OEPTC never together; the guard; the credits switch; 2025 declares none | the tests after the cases |
+
+## Slice 5 (#225): Atlantic, built
+
+**Coverage is 2026 only.** NS declares the Halifax exemption, followed by the provincial rebate; NL declares the
+St. John's reduction. Both city programs have municipal scope, so a typed bill or rate override gets no automatic
+city award. There are no 2025 entries, year checks, or NB/PE placeholder programs. NB has no identified provincial
+senior property grant or Moncton grant; PE has no identified provincial senior grant or Charlottetown grant, and its
+ordinary resident credit is already in the reference rate. Repayable deferrals remain excluded.
+
+**Inputs and estimates.** As in earlier slices, this year's bill, gross incomes and home value stand in for the
+historical paid residential bill, historical incomes and taxable assessment. Registered ownership, principal residence
+and prior taxes paid in full are assumed. Halifax uses the sum of gross incomes (line 15000), including federal
+supplements, rather than AFNI; deductions do not lower it. AO10's special income exclusions and disability exceptions
+are not modelled. If additional adult residents have no represented income, Halifax is incomplete; that missing income
+is never zero. These approximations are marked `estimated: true` in the YAML and explained in tooltips.
+
+**Federal gates.** NS and St. John's consume positive GIS/Allowance amounts from the verified federal calculation,
+not just checked elections or a generic income ceiling. NS allows GIS at 65+ and ordinary Allowance at 60–64; St.
+John's allows GIS at 65+ or **Allowance for the Survivor** at 60–64, never ordinary spousal Allowance. The page's
+Survivor receipt checkbox attests an owner's federal confirmation letter. It enables city relief only, without
+calculating Survivor Allowance cash. Missing age or receipt does not invent eligibility. The regional
+`AtlanticPropertyReliefFacts` type in the relief module extends the shared facts structurally; a typed value fits
+`Household.propertyReliefFacts`, and history's existing copy preserves the boolean without monetary scaling.
+No files outside the assigned ownership were changed.
+
+**Bill years and arithmetic.** Halifax's current table is the **2026/27 annual entitlement**. NS's 2026 rebate refunds
+the **2025 bill**, so the evaluator records a separate **2025/26** exemption against that prior bill. The current
+assessment cap does not retroactively gate that earlier exemption. At $35,000 income and a $1,830 gross bill:
+2025/26 exemption = `1,200 × 80% = 960`; prior eligible paid tax = `1,830 − 960 = 870`; provincial rebate =
+`min(800, 870 × 50%) = 435`. Separately, 2026/27 exemption = `1,200 × 100% = 1,200`. Using the current exemption
+against the earlier bill would wrongly yield $315. At income under $33,000 the prior exemption really is $1,200,
+so provincial relief is $315. A custom net bill of $830 that already reflects $1,000 of municipal relief restores a
+$1,830 gross levy, then uses $830 eligible paid tax and credits $415; the municipal exemption is not deducted twice.
+NS's rebate is paid separately and never appears on the bill: the UI supplies zero reflected, and the engine refuses
+a positive amount. A custom bill receives no new city award even if it records an actual one already reflected.
+
+**Halifax's qualified low bills.** The guide's minimums are $170/$350/$390/$430/$470; AO10's midpoint formula on the
+new bands gives $200/$420/$470/$520/$570. The latter are derived (one percent, rounded to $10), not independently
+published awards. Both readings are calculated; when they differ, the line is **Incomplete**, both amounts are shown
+as qualified in the tooltip, and neither is credited as exact. On $1,300 tax the guide gives $1,130 versus AO10's
+$1,100. On $1,830 tax both give $1,200. The minimum floors the remaining bill; it is not subtracted from every
+scheduled maximum. An income-band crossing can resolve a qualified award at a smaller exact amount: on $1,053.0918
+tax, income $49,000 gives qualified $663.09/$583.09, while $49,001 gives exact $480. The known subtotal increases
+when uncertainty resolves; neither source's entitlement increases. Invariant tests allow only that precise transition,
+checking the exact new award against both previous alternatives, rather than labelling the program a phase-in.
+
+**St. John's arithmetic.** `300,000 × 0.0091 = 2,730`; `2,730 × 25% = 682.50`. At $200,000 assessment it is $455.
+Water is charged separately and is excluded. The net-bill field records any reduction already deducted; municipal
+gating prevents a second automatic award on that custom bill. Survivor receipt and both municipal reflected amounts
+round-trip through scenario links and device storage; old saves default to gross bills and no Survivor attestation.
+
+**Existing golden changes: 2026, NS only, five cases and 30 numeric cells**, plus five new credit labels. Each case
+gets exactly $1,200 broader Halifax relief: refund/benefits rise $1,200, total/net total fall $1,200, the average is
+recomputed from the unchanged base, and one $1,200 credit is appended. No marginal-rate cell moves, no cell combines
+two new rules, and no existing NL case moves: the main scenarios have no ages or federal eligibility elections.
+The $300,000 homes have $1,830 tax, income in the first band, and ordinary assessment eligibility. The complete
+expected fixture was updated by an independent script reading only the old fixture and scenario inputs (not engine
+code), then compared in full against a separately captured temporary engine result before writing it.
+Other years, provinces, cases and existing feature goldens remain unchanged. Examples of total tax before/after:
+$2,943.2803 → $1,743.2803; −$5,586.45 → −$6,786.45; $19,485.6059 → $18,285.6059.
+
+**Evidence and rule mapping.** No new research was performed. The data's official source URLs match the cached
+[Atlantic evidence](22-property-tax-relief/atlantic.md) and
+[Halifax follow-up](22-property-tax-relief/municipal-follow-up.md); cached extracts were opened to confirm entered
+amounts, bands and age gates. The new `tests/golden/features/property-relief-atlantic.json` contains **81 separate
+hand-calculated cases**, each with its derivation, rather than captured engine expectations.
+
+| Rule path or material boundary | Separate golden cases / targeted tests |
+| --- | --- |
+| NS half-bill, published $485.89, $1,600 cap and adjacent cents, explicit zero | `ns-paid-*` |
+| NS GIS / Allowance age gates, no election, no positive federal entitlement | `ns-allowance-*`, `ns-gis-*`, `ns-no-*`, real federal household test |
+| Prior/current municipal ordering; every preceding income-band boundary | `ns-default-municipal-*`, `ns-preceding-band-*`; wrong-reading test |
+| Custom gross/net, explicit/missing reflected zero, separate rebate never on bill | `ns-net-*`, `ns-rebate-never-on-bill`, household net test |
+| Halifax every current income-band boundary and property-tax maximum boundary | `halifax-income-*`, `halifax-tax-band-*` |
+| All adults' gross income, not deductions or spouse-only AFNI | `halifax-gross-not-afni`, `halifax-all-adults-*`, household gross-income test |
+| Inclusive $425,000 assessment cap, positive GIS exception, election alone fails | `halifax-assessment-*`, `halifax-gis-*` |
+| Both low-bill readings, all five floors, $170 prior floor and agreement boundary | `halifax-low-bill-*`, `halifax-floor-*`, `halifax-prior-170-*`, `halifax-just-below-*` |
+| Missing other adults' income, renter, no age and rate/custom-bill city gate | `halifax-other-adult-*`, `ns-renter`, `ns-default-no-age`, `*-rate-override`, `*-custom-bill` |
+| St. John's 25%, GIS, Survivor Allowance ages 59/60/64/65/missing, ordinary Allowance rejected | `stjohns-gis-*`, `stjohns-survivor-*`, `stjohns-assessment-*` |
+| City award already in a net bill, no automatic custom award, water exclusion | `stjohns-net-bill`, `stjohns-custom-bill`, household accounting test |
+| Saved inputs, default gross and false receipt, data-year coverage, credits switch | scenario codec, household and e2e tests |
+
+The invariant sweep now identifies relief lines by program id. Halifax's five income bands are classified as cliffs:
+crossing $54,000 reduces a full first-tax-band award from $480 to $240. Every new tooltip and the qualified amounts,
+city limits, net fields and saved-state reloads are asserted at 375 px, 430 px and desktop in both themes, including
+no sideways scrolling. No baseline inputs, tolerances or unrelated expectations were weakened.
+
+**PR #234 Astra review follow-up.** Five additional household tests close the two mutation survivors. For each of
+NS and NL, zero-input-income adults aged 50 and 70 are evaluated in both orders, with only the age-70 adult opting
+into OAS/GIS and receiving positive GIS. On a $300,000 home, NS's prior bill is `300,000 × 0.0061 = 1,830`, the
+2025/26 Halifax exemption is $1,200, and `(1,830 − 1,200) × 50% = 315`. St. John's relief is independently
+`300,000 × 0.0091 × 25% = 682.50`. Temporarily restricting `receivesGis` to array index zero fails both younger-first
+tests ($0 instead of $315/$682.50); both reverse-order controls pass.
+
+The fifth test uses $425,001 assessment, $30,000 gross income and no GIS. The current exemption is $0 because the
+assessment exceeds today's $425,000 cap. The prior bill proxy is `425,001 × 0.0061 = 2,592.5061`, in the prior
+$2,500–$3,500 tax band, so the 2025/26 exemption is `1,300 × 100% = 1,300`; its $170 remaining-tax floor does not
+bind. Applying today's assessment/GIS gate to `precedingAward` fails this metadata assertion ($0 instead of $1,300).
+Each mutant was run separately and then removed; all five tests pass with the original engine restored. Production
+code, all 81 feature golden cases and all existing golden files remain unchanged by this follow-up.

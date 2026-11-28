@@ -497,6 +497,8 @@ function calculateHousehold(
           famNet,
           provincialFamNet: benefitFamNet,
           federalNets: nets,
+          federalBenefits: gisAllowance?.adults,
+          adults: hh.adults,
           totalIncomes: ppl.map((x, i) =>
             totalIncomeOf(
               netIncomeParts(

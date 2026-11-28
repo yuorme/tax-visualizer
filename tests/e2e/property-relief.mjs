@@ -2,6 +2,7 @@
 // viewport/theme pair: the five tooltips, the gross/net bill choice, Manitoba's school-tax input, ledger statuses
 // shown as text (never $0), and saved state across a reload. checkOntarioQuebecRelief adds #224's Ontario seniors, Toronto
 // and Quebec rows: the seven tooltips, the inputs, the senior credit replacing the ordinary one, and saved state.
+// checkAtlanticRelief adds #225's qualified awards, Survivor receipt and municipal net-bill controls.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 
@@ -297,6 +298,130 @@ export async function checkOntarioQuebecRelief(p) {
   assert.equal(await p.inputValue("#qc-potential-grant"), "", "old saves have no Quebec grant inputs");
   assert.equal(await amountOf(p, name), "Incomplete");
   // Leave the page as other steps expect.
+  await p.selectOption("#home", "ON");
+  await settle(p);
+}
+
+/** #225: Atlantic municipal scope, qualified Halifax floors, net accounting and persistence. */
+export async function checkAtlanticRelief(p) {
+  const ns = "Nova Scotia seniors' property tax rebate (2026)";
+  const halifax = "Halifax property tax exemption (2026/27)";
+  const stjohns = "St. John's seniors' property tax reduction";
+  await seed(p, { home: "NS", homeValue: 300000, people: [{ ord: 35000 }] });
+  assert.equal(await amountOf(p, halifax), "$1,200", "ordinary owners get Halifax's broader exemption");
+  assert.equal(await amountOf(p, ns), undefined, "no federal election invents no senior eligibility");
+  await expectTip(p, "#relief-tip-ns", "2025", "2025/26", "never on the tax bill");
+  await expectTip(p, "#relief-tip-halifax", "all adult residents", "$425,000", "$1,130", "$1,100", "Incomplete");
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await p.locator("#relief-tip-ns").isVisible(), false);
+  assert.equal(await amountOf(p, halifax), undefined);
+  assert.equal(await amountOf(p, ns), undefined);
+  await p.selectOption("#tax-year", "2026");
+  await settle(p);
+  // A low bill hits the two conflicting floors. Qualified alternatives stay out of the credits.
+  await type(p, "#hv", "213115");
+  assert.equal(await amountOf(p, halifax), "Incomplete");
+  await expectTip(p, "#relief-tip-halifax", "Your qualified award: guide $1,130.00, AO10 $1,100.00");
+  await noSideScroll(p, "Halifax qualified low bill");
+  await type(p, "#hv", "300000");
+
+  // Real positive GIS from the federal calculation; no boolean shortcut.
+  await seed(p, {
+    home: "NS",
+    homeValue: 300000,
+    ...senior(70, 0),
+    people: [{ ord: 0, oas: true, gis: true }],
+  });
+  assert.equal(await amountOf(p, halifax), "$1,200");
+  assert.equal(await amountOf(p, ns), "$315", "prior bill uses 2025/26 exemption before the provincial half");
+  await type(p, "#property-tax-bill", "1830");
+  assert.equal(await amountOf(p, halifax), "Default city bill only");
+  assert.equal(await amountOf(p, ns), "$800", "custom gross bill has no assumed city exemption");
+  await p.selectOption("#property-bill-basis", "net");
+  await type(p, "#property-tax-bill", "830");
+  const nsApplied = "#relief-applied-halifax-low-income-property-exemption";
+  await expectTip(p, "#relief-tip-halifax-applied", "Leave blank", "without subtracting it twice");
+  await type(p, nsApplied, "1000");
+  assert.equal(await amountOf(p, ns), "$415", "net tax already excludes the municipal exemption once");
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#property-bill-basis"), "net");
+  assert.equal(await p.inputValue(nsApplied), "1,000");
+  assert.equal(await amountOf(p, ns), "$415");
+  await noSideScroll(p, "NS net reload");
+
+  await seed(p, {
+    home: "NL",
+    homeValue: 300000,
+    ...senior(70, 0),
+    people: [{ ord: 0, oas: true, gis: true }],
+  });
+  assert.equal(await amountOf(p, stjohns), "$683", "2,730 x 25% = 682.50, rounded only for display");
+  await expectTip(
+    p,
+    "#relief-tip-stjohns",
+    "25%",
+    "Allowance for the Survivor",
+    "Ordinary spousal Allowance",
+    "water charge",
+  );
+  await expectTip(
+    p,
+    "#relief-tip-stjohns-survivor",
+    "60–64",
+    "Ordinary spousal Allowance",
+    "federal letter",
+    "does not calculate",
+  );
+  await type(p, "#property-tax-bill", "2047.50");
+  await p.selectOption("#property-bill-basis", "net");
+  const nlApplied = "#relief-applied-stjohns-senior-property-reduction";
+  await type(p, nlApplied, "682.50");
+  await expectTip(p, "#relief-tip-stjohns-applied", "Leave blank", "without adding a second city award");
+  assert.equal(await amountOf(p, stjohns), "Default city bill only");
+  await p.evaluate(() => history.replaceState(null, "", location.pathname));
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue(nlApplied), "682.5", "device storage retains reflected reduction");
+  assert.equal(await p.inputValue("#property-bill-basis"), "net");
+  await noSideScroll(p, "St. John's net reload");
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await p.locator("#relief-tip-stjohns").isVisible(), false);
+  assert.equal(await p.locator("#stjohns-survivor-allowance").isVisible(), false);
+  assert.equal(await amountOf(p, stjohns), undefined);
+  await p.selectOption("#tax-year", "2026");
+  await seed(p, { home: "NL", homeValue: 300000, ...senior(60, 0) });
+  assert.equal(await amountOf(p, stjohns), undefined, "age 60 without confirmed Survivor Allowance has no reduction");
+  await p.check("#stjohns-survivor-allowance");
+  await settle(p);
+  assert.equal(await amountOf(p, stjohns), "$683", "confirmed Survivor Allowance enables the age 60 path");
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.isChecked("#stjohns-survivor-allowance"), true);
+  assert.equal(await amountOf(p, stjohns), "$683");
+  await p.evaluate(() => history.replaceState(null, "", location.pathname));
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.isChecked("#stjohns-survivor-allowance"), true, "device storage retains Survivor receipt");
+  await type(p, "#property-tax-bill", "2730");
+  assert.equal(
+    await p.locator("#stjohns-survivor-allowance").isVisible(),
+    false,
+    "custom bills get no automatic city award",
+  );
+  assert.equal(await amountOf(p, stjohns), "Default city bill only");
+  for (const home of ["NB", "PE"]) {
+    await p.selectOption("#home", home);
+    await settle(p);
+    await expectTip(p, "#relief-tip-none", "Repayable deferrals", "already embedded", "Other municipalities");
+    await noSideScroll(p, `${home} no in-scope program`);
+  }
   await p.selectOption("#home", "ON");
   await settle(p);
 }

@@ -1,0 +1,1158 @@
+{
+  "note": "Atlantic property relief (#225), 2026 only. Hand calculations in calc, not engine captures. Synthetic federalBenefits isolate the municipal/provincial gates; separate household tests exercise real federal GIS/Allowance. Numeric expect values are entitlements, status strings carry null amounts.",
+  "cases": [
+    {
+      "id": "ns-paid-0",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 0) = 0; custom bill: no automatic city relief",
+      "input": {
+        "levy": 0,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-971.77",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 971.77) = 485.89; custom bill: no automatic city relief",
+      "input": {
+        "levy": 971.77,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 485.89,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-1000",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 1000) = 500; custom bill: no automatic city relief",
+      "input": {
+        "levy": 1000,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-1599.98",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 1599.98) = 799.99; custom bill: no automatic city relief",
+      "input": {
+        "levy": 1599.98,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 799.99,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-1600",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 1600) = 800; custom bill: no automatic city relief",
+      "input": {
+        "levy": 1600,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-1600.02",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 1600.02) = 800; custom bill: no automatic city relief",
+      "input": {
+        "levy": 1600.02,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-paid-1830",
+      "province": "NS",
+      "calc": "min(800, 0.5 x 1830) = 800; custom bill: no automatic city relief",
+      "input": {
+        "levy": 1830,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800,
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-no-federal-entitlement",
+      "province": "NS",
+      "calc": "GIS opt-in with no actual federal entitlement does not qualify",
+      "input": {
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ],
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-ordinary-no-election",
+      "province": "NS",
+      "calc": "No GIS or Allowance: no provincial senior rebate",
+      "input": {
+        "people": [
+          {
+            "age": 70
+          }
+        ],
+        "benefits": [],
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-allowance-age-59",
+      "province": "NS",
+      "calc": "Allowance requires 60 <= age < 65; half of 1,000 = 500 when eligible",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "people": [
+          {
+            "age": 59
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 1
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-allowance-age-60",
+      "province": "NS",
+      "calc": "Allowance requires 60 <= age < 65; half of 1,000 = 500 when eligible",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "people": [
+          {
+            "age": 60
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 1
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      }
+    },
+    {
+      "id": "ns-allowance-age-64",
+      "province": "NS",
+      "calc": "Allowance requires 60 <= age < 65; half of 1,000 = 500 when eligible",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "people": [
+          {
+            "age": 64
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 1
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      }
+    },
+    {
+      "id": "ns-allowance-age-65",
+      "province": "NS",
+      "calc": "Allowance requires 60 <= age < 65; half of 1,000 = 500 when eligible",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 1
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-gis-age-64",
+      "province": "NS",
+      "calc": "GIS receipt still requires age 65",
+      "input": {
+        "people": [
+          {
+            "age": 64
+          }
+        ],
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-default-municipal-order-low-income",
+      "province": "NS",
+      "calc": "2025/26 Halifax 1,200; (1,830-1,200)/2 = 315; current city 1,200",
+      "input": {
+        "income": 30000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200,
+        "ns-senior-property-rebate": 315
+      }
+    },
+    {
+      "id": "ns-default-municipal-order-35000",
+      "province": "NS",
+      "calc": "2025/26 band 2: 1,200 x 0.8 = 960; (1,830-960)/2 = 435; 2026/27 band 1 = 1,200",
+      "input": {
+        "income": 35000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200,
+        "ns-senior-property-rebate": 435
+      }
+    },
+    {
+      "id": "ns-net-municipal-reflected",
+      "province": "NS",
+      "calc": "830 net + 1,000 municipal = 1,830 gross; prior paid 830; rebate 415",
+      "input": {
+        "levy": 830,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 1000,
+          "ns-senior-property-rebate": 0
+        }
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 415
+      }
+    },
+    {
+      "id": "ns-net-explicit-zero",
+      "province": "NS",
+      "calc": "Gross 1,000 restored by zero reflected; rebate 500",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 0,
+          "ns-senior-property-rebate": 0
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      }
+    },
+    {
+      "id": "ns-net-missing-amount",
+      "province": "NS",
+      "calc": "NS separate rebate reflected amount must explicitly be zero on a net engine bill",
+      "input": {
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 0
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": "incomplete"
+      }
+    },
+    {
+      "id": "ns-rebate-never-on-bill",
+      "province": "NS",
+      "calc": "NS rebate is a separate payment; a nonzero reflected amount is invalid",
+      "input": {
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 0,
+          "ns-senior-property-rebate": 100
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-income-39000",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 1200",
+      "input": {
+        "income": 39000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "halifax-income-39001",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 960",
+      "input": {
+        "income": 39001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960
+      }
+    },
+    {
+      "id": "halifax-income-44000",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 960",
+      "input": {
+        "income": 44000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960
+      }
+    },
+    {
+      "id": "halifax-income-44001",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 720",
+      "input": {
+        "income": 44001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 720
+      }
+    },
+    {
+      "id": "halifax-income-49000",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 720",
+      "input": {
+        "income": 49000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 720
+      }
+    },
+    {
+      "id": "halifax-income-49001",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 480",
+      "input": {
+        "income": 49001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 480
+      }
+    },
+    {
+      "id": "halifax-income-54000",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 480",
+      "input": {
+        "income": 54000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 480
+      }
+    },
+    {
+      "id": "halifax-income-54001",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 240",
+      "input": {
+        "income": 54001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 240
+      }
+    },
+    {
+      "id": "halifax-income-59000",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 240",
+      "input": {
+        "income": 59000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 240
+      }
+    },
+    {
+      "id": "halifax-income-59001",
+      "province": "NS",
+      "calc": "2026/27 income band: 1,200 x share = 0",
+      "input": {
+        "income": 59001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "ns-preceding-band-33000",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 1200; min(800,(1,830-1200)/2) = 315",
+      "input": {
+        "income": 33000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 315
+      }
+    },
+    {
+      "id": "ns-preceding-band-33001",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 960; min(800,(1,830-960)/2) = 435",
+      "input": {
+        "income": 33001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 435
+      }
+    },
+    {
+      "id": "ns-preceding-band-37000",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 960; min(800,(1,830-960)/2) = 435",
+      "input": {
+        "income": 37000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 435
+      }
+    },
+    {
+      "id": "ns-preceding-band-37001",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 720; min(800,(1,830-720)/2) = 555",
+      "input": {
+        "income": 37001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 555
+      }
+    },
+    {
+      "id": "ns-preceding-band-41000",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 720; min(800,(1,830-720)/2) = 555",
+      "input": {
+        "income": 41000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 555
+      }
+    },
+    {
+      "id": "ns-preceding-band-41001",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 480; min(800,(1,830-480)/2) = 675",
+      "input": {
+        "income": 41001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 675
+      }
+    },
+    {
+      "id": "ns-preceding-band-45000",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 480; min(800,(1,830-480)/2) = 675",
+      "input": {
+        "income": 45000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 675
+      }
+    },
+    {
+      "id": "ns-preceding-band-45001",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 240; min(800,(1,830-240)/2) = 795",
+      "input": {
+        "income": 45001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 795
+      }
+    },
+    {
+      "id": "ns-preceding-band-49000",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 240; min(800,(1,830-240)/2) = 795",
+      "input": {
+        "income": 49000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 795
+      }
+    },
+    {
+      "id": "ns-preceding-band-49001",
+      "province": "NS",
+      "calc": "2025/26 prior exemption 0; min(800,(1,830-0)/2) = 800",
+      "input": {
+        "income": 49001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      }
+    },
+    {
+      "id": "halifax-tax-band-2500",
+      "province": "NS",
+      "calc": "Gross levy 2500 selects scheduled maximum 1200; floor does not bind",
+      "input": {
+        "levy": 2500,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "halifax-tax-band-2500.01",
+      "province": "NS",
+      "calc": "Gross levy 2500.01 selects scheduled maximum 1300; floor does not bind",
+      "input": {
+        "levy": 2500.01,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1300
+      }
+    },
+    {
+      "id": "halifax-tax-band-3500",
+      "province": "NS",
+      "calc": "Gross levy 3500 selects scheduled maximum 1300; floor does not bind",
+      "input": {
+        "levy": 3500,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1300
+      }
+    },
+    {
+      "id": "halifax-tax-band-3500.01",
+      "province": "NS",
+      "calc": "Gross levy 3500.01 selects scheduled maximum 1400; floor does not bind",
+      "input": {
+        "levy": 3500.01,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1400
+      }
+    },
+    {
+      "id": "halifax-assessment-425000",
+      "province": "NS",
+      "calc": "Ordinary taxable assessment cap is inclusive 425,000; award 1200",
+      "input": {
+        "homeValue": 425000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "halifax-assessment-425001",
+      "province": "NS",
+      "calc": "Ordinary taxable assessment cap is inclusive 425,000; award 0",
+      "input": {
+        "homeValue": 425001,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "halifax-gis-cap-exception",
+      "province": "NS",
+      "calc": "Positive GIS waives current 425,000 assessment cap",
+      "input": {
+        "homeValue": 425001
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "halifax-gis-election-is-not-receipt",
+      "province": "NS",
+      "calc": "GIS election with zero federal payment does not waive assessment cap",
+      "input": {
+        "homeValue": 425001,
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "halifax-low-bill-conflict",
+      "province": "NS",
+      "calc": "1,300-170=1,130 per guide; 1,300-200=1,100 per AO10; no exact award",
+      "input": {
+        "levy": 1300,
+        "qualified": [1130, 1100]
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete",
+        "ns-senior-property-rebate": 85
+      }
+    },
+    {
+      "id": "halifax-floor-conflict-40000",
+      "province": "NS",
+      "calc": "500 bill: guide floor 350, AO10 floor 420; qualified, never exact",
+      "input": {
+        "levy": 500,
+        "income": 40000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-floor-conflict-45000",
+      "province": "NS",
+      "calc": "500 bill: guide floor 390, AO10 floor 470; qualified, never exact",
+      "input": {
+        "levy": 500,
+        "income": 45000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-floor-conflict-50000",
+      "province": "NS",
+      "calc": "500 bill: guide floor 430, AO10 floor 520; qualified, never exact",
+      "input": {
+        "levy": 500,
+        "income": 50000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-floor-conflict-55000",
+      "province": "NS",
+      "calc": "500 bill: guide floor 470, AO10 floor 570; qualified, never exact",
+      "input": {
+        "levy": 500,
+        "income": 55000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-below-both-floors",
+      "province": "NS",
+      "calc": "100 tax is below both 170/200 floors, so both imply zero",
+      "input": {
+        "levy": 100,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "halifax-rate-override",
+      "province": "NS",
+      "calc": "Rate override does not identify Halifax: no automatic municipal award",
+      "input": {
+        "rateOverride": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required"
+      }
+    },
+    {
+      "id": "ns-renter",
+      "province": "NS",
+      "calc": "Renters do not receive owner rebate or municipal exemption",
+      "input": {
+        "homeValue": 0,
+        "levy": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0,
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "stjohns-gis-age-65",
+      "province": "NL",
+      "calc": "GIS recipient age 65+ receives 25% x 2,730 = 682.50; ordinary Allowance never qualifies",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 1,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 682.5
+      }
+    },
+    {
+      "id": "stjohns-gis-age-64",
+      "province": "NL",
+      "calc": "GIS recipient age 65+ receives 25% x 2,730 = 682.50; ordinary Allowance never qualifies",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 64
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 1,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "stjohns-gis-age-70",
+      "province": "NL",
+      "calc": "GIS recipient age 65+ receives 25% x 2,730 = 682.50; ordinary Allowance never qualifies",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 70
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "stjohns-gis-age-60",
+      "province": "NL",
+      "calc": "GIS recipient age 65+ receives 25% x 2,730 = 682.50; ordinary Allowance never qualifies",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 60
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 1
+          }
+        ]
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "stjohns-assessment-200000",
+      "province": "NL",
+      "calc": "1,820 tax x 25% = 455; no water charge in levy",
+      "input": {
+        "homeValue": 200000,
+        "levy": 1820
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 455
+      }
+    },
+    {
+      "id": "stjohns-custom-bill",
+      "province": "NL",
+      "calc": "Custom gross bill gets no automatic city award",
+      "input": {
+        "levy": 2730,
+        "supplied": true
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": "city-bill-required"
+      }
+    },
+    {
+      "id": "stjohns-net-bill",
+      "province": "NL",
+      "calc": "2,047.50 net with 682.50 already deducted: no automatic second municipal award",
+      "input": {
+        "levy": 2047.5,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "stjohns-senior-property-reduction": 682.5
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": "city-bill-required"
+      }
+    },
+    {
+      "id": "stjohns-rate-override",
+      "province": "NL",
+      "calc": "Rate override gets no city award",
+      "input": {
+        "rateOverride": true
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": "city-bill-required"
+      }
+    },
+    {
+      "id": "stjohns-survivor-age-59",
+      "province": "NL",
+      "calc": "Confirmed Survivor Allowance requires 60 <= age < 65; 25% x 2,730 = 682.50 when eligible",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 59
+          }
+        ],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "stjohns-survivor-age-60",
+      "province": "NL",
+      "calc": "Confirmed Survivor Allowance requires 60 <= age < 65; 25% x 2,730 = 682.50 when eligible",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 60
+          }
+        ],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 682.5
+      }
+    },
+    {
+      "id": "stjohns-survivor-age-64",
+      "province": "NL",
+      "calc": "Confirmed Survivor Allowance requires 60 <= age < 65; 25% x 2,730 = 682.50 when eligible",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 64
+          }
+        ],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 682.5
+      }
+    },
+    {
+      "id": "stjohns-survivor-age-65",
+      "province": "NL",
+      "calc": "Confirmed Survivor Allowance requires 60 <= age < 65; 25% x 2,730 = 682.50 when eligible",
+      "input": {
+        "levy": 2730,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "stjohns-survivor-missing-age",
+      "province": "NL",
+      "calc": "Receipt cannot invent an age: no automatic senior reduction",
+      "input": {
+        "levy": 2730,
+        "people": [{}],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      }
+    },
+    {
+      "id": "ns-default-no-age",
+      "province": "NS",
+      "calc": "Without any age no senior rebate is invented; ordinary Halifax exemption still applies",
+      "input": {
+        "people": [{}],
+        "benefits": []
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0,
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "stjohns-survivor-custom-bill",
+      "province": "NL",
+      "calc": "Confirmed Survivor Allowance still cannot bypass the default-city gate",
+      "input": {
+        "levy": 2730,
+        "supplied": true,
+        "people": [
+          {
+            "age": 60
+          }
+        ],
+        "benefits": [],
+        "facts": {
+          "stjohnsSurvivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": "city-bill-required"
+      }
+    },
+    {
+      "id": "halifax-prior-170-floor-169.98",
+      "province": "NS",
+      "calc": "2025/26 exemption max(0,169.98-170); NS half of the remaining paid bill is 84.99; current floors 170/200 remain separate",
+      "input": {
+        "levy": 169.98
+      },
+      "expect": {
+        "ns-senior-property-rebate": 84.99,
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "halifax-prior-170-floor-170",
+      "province": "NS",
+      "calc": "2025/26 exemption max(0,170-170); NS half of the remaining paid bill is 85; current floors 170/200 remain separate",
+      "input": {
+        "levy": 170
+      },
+      "expect": {
+        "ns-senior-property-rebate": 85,
+        "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "halifax-prior-170-floor-170.02",
+      "province": "NS",
+      "calc": "2025/26 exemption max(0,170.02-170); NS half of the remaining paid bill is 85; current floors 170/200 remain separate",
+      "input": {
+        "levy": 170.02
+      },
+      "expect": {
+        "ns-senior-property-rebate": 85,
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-prior-170-floor-200",
+      "province": "NS",
+      "calc": "2025/26 exemption max(0,200-170); NS half of the remaining paid bill is 85; current floors 170/200 remain separate",
+      "input": {
+        "levy": 200
+      },
+      "expect": {
+        "ns-senior-property-rebate": 85,
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-just-below-agreement",
+      "province": "NS",
+      "calc": "1,399.98 tax: guide 1,200 vs AO10 1,199.98, still qualified",
+      "input": {
+        "levy": 1399.98,
+        "qualified": [1200, 1199.98]
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      }
+    },
+    {
+      "id": "halifax-floor-agreement-boundary",
+      "province": "NS",
+      "calc": "1,400 tax: both floors allow the full 1,200",
+      "input": {
+        "levy": 1400
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      }
+    },
+    {
+      "id": "halifax-other-adult-income-unknown",
+      "province": "NS",
+      "calc": "Three adult residents but only one income entry: unknown household income, not zero relief",
+      "input": {
+        "adults": 3
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete",
+        "ns-senior-property-rebate": "incomplete"
+      }
+    },
+    {
+      "id": "ns-custom-bill-with-no-home-value",
+      "province": "NS",
+      "calc": "A supplied owner bill remains an owner bill at zero home value; half of 1,000 is 500",
+      "input": {
+        "supplied": true,
+        "homeValue": 0,
+        "levy": 1000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      }
+    },
+    {
+      "id": "halifax-gross-not-afni",
+      "province": "NS",
+      "calc": "40,000 gross selects 80% x 1,200 = 960; 25,000 AFNI must not select 100%",
+      "input": {
+        "income": 40000,
+        "famNet": 25000,
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960
+      }
+    },
+    {
+      "id": "halifax-all-adults-not-spouses",
+      "province": "NS",
+      "calc": "All-adult gross income 60,000 exceeds 59,000, even if family net income is 40,000",
+      "input": {
+        "income": 60000,
+        "famNet": 40000,
+        "people": [
+          {
+            "age": 40
+          },
+          {
+            "age": 50
+          }
+        ],
+        "benefits": []
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      }
+    }
+  ]
+}
