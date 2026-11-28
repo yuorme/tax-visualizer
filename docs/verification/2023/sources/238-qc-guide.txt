@@ -1,0 +1,349 @@
+Title: 2023 TP-1 guide: childcare expenses, line 455
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d
+Publication date modified: 2023-12-13
+PDF pages: 65-67 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 65 of 86 ---
+
+65
+2023 – GUIDE-V
+REFUND OR BAL ANCE DUE
+451 Québec income tax withheld at source
+Enter the amount of Québec income tax withheld at source and shown
+in box E of your RL-1 slip, box J of your RL-2 slip, box G of your RL-6 slip,
+box 16 of your RL-15 slip, box I of your RL-25 slip or box D of your RL-32 slip.
+Income tax withheld from Employment Insurance benefits is shown on
+your T4E slip, and the income tax withheld from the Old Age Security
+pension is shown on your T4A(OAS) slip.
+451.1 Amount from line 58 of your Schedule Q
+If, by mutual agreement between you and your spouse, you are transferring
+a portion of your retirement income to your spouse, you must also transfer
+the Québec income tax withheld from that income to your spouse.
+On line 451.1 of your return, enter the amount from line 58 of your
+Schedule Q. Your spouse must enter the same amount on line 451.3 of his
+or her return.
+451.3 Québec income tax withholding
+transferred by your spouse
+If, by mutual agreement between you and your spouse, your spouse is
+transferring a portion of his or her retirement income to you, your spouse
+must also transfer the Québec income tax withheld from that income
+to you. On line 451.3 of your return, enter the amount from line 58 of your
+spouse’s Schedule Q.
+452 Québec Pension Plan (QPP) or Canada Pension
+Plan (CPP) overpayment
+You made only QPP contributions
+If the amount you entered on line 98 is more than $4,038.40, enter the
+overpayment (that is, the excess), on line 452. You may have made
+an overpayment even if the amount on line 98 is less than $4,038.40.
+If this is the case, we will calculate the overpayment for you.
+You made only CPP contributions
+If the amount you entered on line 96 is more than $3,754.45, enter the
+overpayment (that is, the excess), on line 452. You may have made
+an overpayment even if the amount on line 96 is less than $3,754.45.
+If this is the case, we will calculate the overpayment for you.
+You made both QPP and CPP contributions
+If you entered an amount on lines 98 and 96, we will determine whether
+you made an overpayment and enter the amount of any overpayment
+on line 452 of your return.
+If you completed form LE-35-V,
+Contribution and Deduction Related to
+the QPP or the CPP, in order to calculate the amount of the QPP contribution
+you are required to make on income from self-employment (line 445),
+enter on line 452 the amount from line 58 of form LE-35-V.
+IMPORTANT
+Make sure that you have entered:
+• on line 96, the total CPP contributions shown on your RL slip(s)
+or other information slip(s);
+• on line 98, the total QPP contributions shown on your RL slip(s);
+• on line 96.1, the total pensionable earnings under the CPP shown
+on your RL slip(s) or other information slip(s);
+• on line 98.1, the total pensionable salary or wages under the QPP
+shown on your RL slip(s).
+Form to enclose
+If you are at least 65 but younger than 70 and you either elected to stop
+making CPP contributions or revoked such an election, enclose your
+Election to Stop Contributing to the Canada Pension Plan, or Revocation
+of a Prior Election (Canada Revenue Agency form CPT30) with your return,
+unless you are filing your return using software.
+453 Income tax paid in instalments
+Enter the total of the instalments you paid for 2023, which may be shown
+on the copy of form TPZ-1026.A-V,
+Instalment Payments Made by an
+Individual, that you received for the purposes of your March 2024 payment.
+Interest on instalments
+We charge interest, compounded daily, on any instalment (or portion
+thereof) not paid by the due date. If the amount paid is less than 75%
+of the required instalment, additional interest of 10% per year, compounded
+daily, is charged on the unpaid portion of the instalment.
+454 Transferable portion of the income tax withheld
+for another province
+If you were resident in Québec on December 31, 2023, and your employer
+(or a payer) withheld income tax at source for a province or territory other
+than Québec, you can obtain a credit for a portion of the total income tax
+withheld. The credit represents the amount transferred to Québec
+by the Government of Canada under a federal-provincial agreement.
+To be entitled to this credit, you must have requested a tax transfer
+on line 43800 of your federal income tax return. Enter the amount
+of that transfer.
+455 Tax credit for childcare expenses
+You can claim the refundable tax credit for childcare expenses
+if all of the following requirements are met:
+•• You were resident in Québec on December 31, 2023, or you were resident
+in Canada, outside Québec, on December 31, 2023, and you carried on
+a business in Québec in 2023.
+•• The childcare expenses were incurred for an eligible child (see the
+definition in Schedule C) while you or your spouse on December 31, 2023
+(see the definition at line 12), was:
+– carrying out the duties of an office or employment;
+– actively carrying on a business;
+– practising a profession;
+– carrying out research under a grant;
+– actively seeking employment;
+– attending a secondary school or taking a course remotely or in person
+at a
+qualified educational institution on a full-time or part-time basis;
+– receiving benefits under the Québec parental insurance plan (QPIP)
+or benefits related to a birth or adoption under the Employment
+Insurance plan.
+•• You or your spouse on December 31, 2023, paid childcare expenses
+for 2023 and the child was living with you (or with your spouse)
+at the time the expenses were incurred.
+•• The childcare services were provided in Canada by a person resident
+in Canada, and you paid the person for childcare only for the period
+you resided in Canada in 2023, unless you were living outside
+Canada temporarily.
+
+--- PDF page 66 of 86 ---
+
+66
+2023 – GUIDE-V
+To claim the credit and calculate the amount to enter on line 455, complete
+Schedule C
+For examples of childcare expenses that do and do not qualify for the credit,
+see brochure IN-103-V,
+Refundable Tax Credit for Childcare Expenses
+Qualifying educational institution
+The following institutions are covered by the tax credit:
+1. an institution where you or your spouse was enrolled in a
+post-secondary program or occupational skills courses that are
+not at the post-secondary level
+2. an institution recognized by us where you or your spouse was
+enrolled for the purpose of acquiring or upgrading skills necessary
+for a remunerated activity;
+3. a university outside Canada that you or your spouse attended full
+time for at least three consecutive weeks (the course of study must
+lead to a diploma);
+4. an institution in the United States where you or your spouse was
+enrolled in a post-secondary program, provided you lived in Canada
+near the U.S. border throughout 2023 and regularly commuted
+between your home and the institution.
+The qualified educational institutions referred to in points 1 and 2
+must be located in Canada, unless, during the period for which
+the childcare expenses were paid, you or your spouse was living outside
+Canada temporarily.
+NOTE
+We consider enrolment to be:
+•• full time, if you or your spouse was enrolled in an educational
+program of at least three consecutive weeks, in which students
+must devote at least 10 hours per week to courses or assignments
+related to the program;
+•• part time, if you or your spouse was enrolled in an educational
+program of at least three consecutive weeks, in which students
+must devote at least 12 hours per month to courses related
+to the program.
+NOTE
+Online and correspondence courses
+You can take courses offered by a qualified educational institution
+at a distance without any virtual presence at a fixed time or interaction
+with the professor or the class being required. However, presence (either
+physical or virtual) is mandatory for courses offered by a secondary school.
+Child with a severe and prolonged impairment in mental
+or physical functions
+You must enclose a document from a healthcare professional certifying
+the child’s impairment if you have never done so and you or your spouse
+on December 31, 2023, paid childcare expenses for a child with a severe
+and prolonged impairment in mental or physical functions and the expenses
+were more than:
+•• $11,360 if the child was born after December 31, 2016; or
+•• $5,720 if the child was born before January 1, 2017.
+If the child’s health has improved since you last filed a document certifying
+the impairment, you must inform us.
+RL-24 slip
+Your childcare provider must give you an RL-24 slip to keep as proof
+that you paid the expenses. Receipts for childcare services will no longer
+be accepted, except in a few specific cases (for example, when fees are
+paid to a childcare service provider outside Québec).
+Note that the reduced contribution set by the government that you paid
+for childcare services is not covered by the tax credit.
+Boarding school or camp
+You can claim childcare expenses up to the following amounts for fees
+paid to a boarding school or camp that provides lodging:
+•• $275 per week for an eligible child of any age who has a severe and
+prolonged impairment in mental or physical functions;
+•• $200 per week for an eligible child who was six or under on
+December 31, 2023;
+•• $125 per week for an eligible child over six, but under 16 at some point
+in the year.
+Splitting the tax credit for childcare expenses
+If you and your spouse want to split the tax credit for childcare expenses,
+you can jointly choose the amounts that will be attributed to each of you.
+To do so, you must each complete your own Schedule C and file it with your
+respective income tax returns. In Schedule C, you must enter the amount
+claimed by your spouse and subtract it from the amount you are claiming.
+Note that if you received advance payments of this tax credit and you
+choose to split the credit with your spouse on December 31, 2023,
+the amount you are entitled to may be less than the advance payments
+you received. In this case, you may have to repay part of the credit.
+Advance payments of the tax credit
+for childcare expenses
+If you received advance payments of the tax credit for childcare expenses
+in 2023, enter on line 441 the amount from box C of your RL-19 slip.
+You were resident in Canada, outside Québec,
+on December 31, 2023, and you carried on a business
+in Québec in 2023
+If you were resident in Canada, outside Québec, on December 31, 2023,
+and you carried on a business in Québec in 2023, contact us for the specific
+rules that apply.
+Tax-exempt individuals
+Special rules apply if you or your spouse on December 31, 2023, was
+exempt from income tax because one of you worked for an international
+organization, the government of a foreign country or an office of a political
+subdivision of a foreign state recognized by the Ministère des Finances.
+For more information, contact us.
+You were resident in Canada for only part of the year
+Under certain conditions, you can claim the tax credit for childcare expenses
+if you were in one of the following situations:
+•• You were resident in Québec on the day you ceased to reside in Canada.
+•• You were resident in Canada, outside Québec, on the day you ceased
+to reside in Canada, and you carried on a business in Québec in 2023.
+If you were resident in Québec on the day you ceased to reside in Canada
+and you carried on a business outside Québec, you must reduce
+your tax credit in proportion to the reduction in your income tax payable.
+If, for all or part of the year, you or your spouse on December 31, 2023,
+was not resident in Canada, you must include, in your family income
+(Part C of Schedule C), all of the income that you and your spouse earned,
+including income earned while you or your spouse was not resident
+in Canada.
+
+--- PDF page 67 of 86 ---
+
+67
+2023 – GUIDE-V
+Allowance for or reimbursement of childcare expenses
+from the Ministère de l’Emploi et de la Solidarité sociale
+or the Ministère de l’Immigration, de la Francisation
+et de l’Intégration
+If you included allowances for or reimbursements of childcare expenses
+received from the Ministère de l’Emploi et de la Solidarité sociale or the
+Ministère de l’Immigration, de la Francisation et de l’Intégration in
+calculating your childcare expenses for a previous year, and you are required
+to repay those amounts, you can ask us to adjust your tax credit for
+childcare expenses for the year in which you received the allowance or
+reimbursement. If you want us to do so, complete and file form TP-1.R-V,Request for an Adjustment to an Income Tax Return
+456 Tax credits respecting the work premium
+Basic requirements
+To claim any of the refundable tax credits respecting the work premium
+(work premium, adapted work premium or supplement to the work premium
+[for former recipients of last-resort financial assistance or financial
+assistance under the Aim for Employment Program]), you must meet
+all of the following requirements:
+•• You were resident in Québec on December 31, 2023, and are a Canadian
+citizen, an Indian registered as such under the
+Indian Act, a permanent
+resident within the meaning of the
+Immigration and Refugee Protection
+Act or a person on whom Canada has conferred refugee protection
+under that Act.
+•• You were born before January 1, 2006 (or you were born after
+December 31, 2005, and one of the following applies to your situation:
+you had a spouse on December 31; you were the father or mother of a child
+who lived with you; or you were recognized as an emancipated minor
+by a competent authority such as a court).
+•• You or your
+spouse on December 31, if applicable, is reporting
+employment income, a research grant, Wage Earner Protection Program
+(WEPP) payments or income from a business that was carried on
+by you and/or your spouse, either independently or as a partner actively
+engaged in the business.
+•• You did not transfer to your father or mother an amount as a child
+18 or over enrolled in post-secondary studies (line 20 of Schedule S).
+•• No one received the family allowance from Retraite Québec with regard
+to you, unless you turned 18 before December 1, 2023.
+•• No one designated you as a dependent child for purposes of the work
+premium or the adapted work premium (line 50 of Schedule P).
+•• You were not a
+full-time student (if you were a full-time student,
+you are not entitled to the tax credits respecting the work premium
+unless, on December 31, 2023, you were the mother or father
+of a child who lived with you).
+You cannot claim any of the tax credits respecting the work premium if
+you were confined to a prison or similar institution on December 31, 2023,
+and you were confined for more than 183 days in 2023.
+Spouse on December 31
+(for purposes of the tax credits respecting the work premium)
+A spouse on December 31, 2023 (see the definition at line 12),
+who, at the end of that day:
+•• was resident in Québec; and
+•• was not confined to a prison or similar institution (or was confined
+to such an institution for fewer than 184 days in 2023).
+Full-time student
+A person who began a term of vocational training at the secondary level
+or post-secondary studies during the year, devoted at least nine hours
+per week to attending classes or completing assignments in the course
+of the program in which they were enrolled, and completed the term
+in question.
+NOTE
+If the person has a major functional deficiency within the meaning of
+the
+Regulation respecting financial assistance for education
+expenses, he or she must receive, as part of his or her program,
+at least 20 hours of instruction per month.
+Claiming the credits
+You can now receive the work premium tax credits without completing
+Schedule P. However, completing it is the only way to make sure that
+you receive the full amount you are entitled to
+Advance payments of the tax credits respecting
+the work premium
+If, in 2023, you received advance payments of any of the tax credits
+respecting the work premium (work premium, adapted work premium or
+supplement to the work premium [for former recipients of last-resort
+financial assistance or financial assistance under the Aim for Employment
+Program]), enter on line 441 the amount from box A (and, if applicable,
+the amount from box B) of your RL-19 slip.
+Work income (Part A of Schedule P)
+Do not include, on lines 10 and 30 of Schedule P, employment income
+consisting only of taxable benefits that you or your spouse on December 31
+received because of previous employment. This income is shown
+in box 211 of the RL-1 slip.
+Designated dependent child (Part B of Schedule P)
+For purposes of the work premium and adapted work premium, you can
+designate your child or that of your spouse on December 31 as a dependent
+child if he or she is:
+•• a child for whom you or your spouse on December 31 received the family
+allowance payment from Retraite Québec for the last month of 2023;
+•• a child who was born after December 31, 2005, who was a full-time
+student pursuing vocational training at the secondary level or
+post-secondary studies in 2023, and for whom you or your spouse is
+claiming (or could have claimed, had the child not earned income)
+an amount for a child under 18 enrolled in post-secondary studies
+(line 21 of Schedule A);
+•• a child who was born before January 1, 2006, and who, in 2023,
+was a full-time student pursuing vocational training at the secondary
+level or post-secondary studies for which he or she received an RL-8 slip
+with an amount in box A; or
+•• a child who had not yet turned 18 at the end of 2023 and who ordinarily
+lived with you, does not have a child of his or her own with whom
+he or she lives, and is not recognized as an emancipated minor
+by a competent authority such as a court. Where custody of the child is
+shared under a judgment or written agreement, the child is deemed
+to have ordinarily lived with you only if, for the last month of the year,
+you or your spouse had custody at least 40% of the time.
+You cannot designate as a dependent child a person who was confined
+to a prison or a similar institution on December 31, 2023, if he or she was
+confined for more than 183 days in 2023.
+Your designated dependent child cannot claim any of the tax credits
+respecting the work premium for the year.

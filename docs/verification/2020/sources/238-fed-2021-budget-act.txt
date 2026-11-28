@@ -1,0 +1,540 @@
+Title: Budget Implementation Act 2021 No. 1, section 10
+URL: https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html
+Fetched: 2026-11-28
+SHA-256 of the original: 779c56cc54377e7c4dcbfecd83b816bfff689d962bcf893fbc177ca5581a9976
+Publication date modified: 2025-10-03
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+This Web page has been archived on the Web.
+
+# Budget Implementation Act, 2021, No. 1 (S.C. 2021, c. 23)
+
+Full Document:
+
+- HTMLFull Document: Budget Implementation Act, 2021, No. 1 (Accessibility Buttons available)
+- PDFFull Document: Budget Implementation Act, 2021, No. 1 [3013 KB]
+
+Assented to 2021-06-29
+
+## Budget Implementation Act, 2021, No. 1
+
+S.C. 2021, c. 23
+
+Assented to 2021-06-29
+
+An Act to implement certain provisions of the budget tabled in Parliament on April 19, 2021 and other measures
+
+RECOMMENDATION
+
+His Excellency the Administrator of the Government of Canada recommends to the House of Commons the appropriation of public revenue under the circumstances, in the manner and for the purposes set out in a measure entitled “An Act to implement certain provisions of the budget tabled in Parliament on April 19, 2021 and other measures”.
+
+## SUMMARY
+
+Part 1 implements certain income tax measures by
+
+(a) providing relieving measures in connection with COVID-19 in respect of the use by an employee of an employer-provided automobile for the 2020 and 2021 taxation years;
+
+(b) limiting the benefit of the employee stock option deduction for employees of certain employers;
+
+(c) providing an adjustment for payments or repayments of government assistance in determining capital cost allowance for certain zero-emission vehicles;
+
+(d) expanding the scope of the foreign affiliate dumping rules to further their objectives;
+
+(e) providing change in use rules for multi-unit residential properties;
+
+(f) establishing rules for advanced life deferred annuities;
+
+(g) providing for an option to deduct repaid emergency benefit amounts in the year of benefit receipt and clarifying the tax treatment of non-resident beneficiaries;
+
+(h) removing the time limitation for a registered disability savings plan to remain registered after the cessation of a beneficiary’s eligibility for the disability tax credit and modifying grant and bond repayment obligations;
+
+(i) increasing the basic personal amount for certain taxpayers;
+
+(j) providing a temporary special reading of certain rules relating to the child care expense deduction and the disability supports deduction for the 2020 and 2021 taxation years;
+
+(k) providing flow-through share issuers with temporary additional time to incur eligible expenses to be renounced to investors under their flow-through share agreements;
+
+(l) applying the short taxation year rule to the accelerated investment incentive for resource expenditures;
+
+(m) introducing the Canada Recovery Hiring Program refundable tax credit to support the post-pandemic recovery;
+
+(n) amending the employee life and health trust rules to allow for the conversion of health and welfare trusts to employee life and health trusts;
+
+(o) expanding access to the Canada Workers Benefit by revising the applicable eligibility thresholds for the 2021 and subsequent taxation years;
+
+(p) amending the income tax measures providing support for Canadian journalism;
+
+(q) clarifying the definition of shared-custody parent for the purposes of the Canada Child Benefit;
+
+(r) revising the eligibility criteria, as well as the level of subsidization, under the Canada Emergency Wage Subsidy (CEWS) and Canada Emergency Rent Subsidy (CERS), extending the CEWS and the CERS until September 25, 2021, providing authority to enable the extension of these subsidies until November 30, 2021, and ensuring that the level of CEWS benefits for furloughed employees continues to align with the benefits provided through the Employment Insurance Act until August 28, 2021;
+
+(s) preventing the use by mutual fund trusts of a method of allocating capital gains or income to their redeeming unitholders where the use of that method inappropriately defers tax or converts ordinary income into capital gains;
+
+(t) extending the income tax deferral available for certain patronage dividends paid in shares by an agricultural cooperative corporation to payments made before 2026;
+
+(u) limiting transfers of pensionable service into individual pension plans;
+
+(v) establishing rules for variable payment life annuities;
+
+(w) preventing listed terrorist entities under the Criminal Code from qualifying as registered charities and providing for the suspension or revocation of a charity’s registration where it makes false statements for the purpose of maintaining registration;
+
+(x) ensuring the appropriate interaction of transfer pricing rules and other rules in the Income Tax Act;
+
+(y) preventing non-resident taxpayers from avoiding Canadian dividend withholding tax on compensation payments made under cross-border securities lending arrangements with respect to Canadian shares;
+
+(z) allowing for the electronic delivery of requirements for information to banks and credit unions;
+
+(aa) improving existing rules meant to prevent taxpayers from using derivative transactions to convert ordinary income into capital gains;
+
+(bb) extending to a wider array of eligible automotive equipment and vehicles the 100% capital cost allowance write-off for business investments in certain zero-emission vehicles;
+
+(cc) ensuring that the accelerated investment incentive for depreciable property applies properly in particular circumstances; and
+
+(dd) providing rules for contributions to a specified multi-employer plan for older members.
+
+It also makes related and consequential amendments to the Excise Tax Act, the Air Travellers Security Charge Act, the Excise Act, 2001, the Greenhouse Gas Pollution Pricing Act, the Income Tax Regulations and the Canada Disability Savings Regulations.
+
+Part 2 implements certain Goods and Services Tax/Harmonized Sales Tax (GST/HST) measures by
+
+(a) temporarily relieving supplies of certain face masks and face shields from the GST/HST;
+
+(b) ensuring that non-resident vendors supplying digital products or services (including traditional services) to consumers in Canada be required to register for the GST/HST and to collect and remit the tax on their taxable supplies to consumers in Canada;
+
+(c) requiring distribution platform operators and non-resident vendors to register under the normal GST/HST rules and to collect and remit the GST/HST in respect of certain supplies of goods shipped from a fulfillment warehouse or another place in Canada;
+
+(d) applying the GST/HST on all supplies of short-term accommodation in Canada facilitated through a digital platform;
+
+(e) expanding the eligibility for the GST rebate for new housing;
+
+(f) expanding the definition of freight transportation service for the purposes of the GST/HST;
+
+(g) extending the application of the drop-shipment rules for the purposes of the GST/HST;
+
+(h) treating virtual currency as a financial instrument for the purposes of the GST/HST; and
+
+(i) clarifying the GST/HST holding corporation rules and expanding those rules to holding partnerships and trusts.
+
+It also makes related and consequential amendments to the New Harmonized Value-added Tax System Regulations, No. 2.
+
+Part 3 implements certain excise measures by increasing excise duty rates on tobacco products by $4.00 per carton of 200 cigarettes along with corresponding increases to the excise duty rates on other tobacco products.
+
+Part 4 enacts an Act and amends several Acts in order to implement various measures.
+
+Division 1 of Part 4 amends the Canada Deposit Insurance Corporation Act to, among other things,
+
+(a) specify the steps that an assessor must follow when they review a determination of the Canada Deposit Insurance Corporation with respect to the payment of compensation to certain persons;
+
+(b) clarify that the determination of whether or not persons are entitled to compensation is to be made in accordance with the regulations;
+
+(c) prevent a person from taking certain actions in relation to certain agreements between the person and a federal member institution by reason only of a monetary default by that institution in the performance of obligations under those agreements if the default occurs in the period between the making of an order directing the conversion of that institution’s shares or liabilities and the occurrence of the conversion;
+
+(d) require certain federal member institutions to ensure that certain provisions of that Act — or provisions that have substantially the same effect as those provisions — apply to certain eligible financial contracts, including those contracts that are subject to the laws of a foreign state;
+
+(e) exempt eligible financial contracts between a federal member institution and certain entities, including Her Majesty in right of Canada, from a provision of that Act that prevents certain actions from being taken in relation to those contracts; and
+
+(f) extend periods applicable to certain restructuring transactions for financial institutions.
+
+It also amends the Payment Clearing and Settlement Act to
+
+(a) specify the steps that an assessor must follow when they review a determination of the Bank of Canada with respect to the payment of compensation to certain persons or entities; and
+
+(b) clarify that systems or arrangements for the exchange of payment messages for the purpose of clearing or settlement of payment obligations may be overseen by the Bank of Canada as clearing and settlement systems.
+
+Finally, it amends not-in-force provisions of the Canada Deposit Insurance Corporation Act, enacted by the Budget Implementation Act, 2018, No. 1, so that, under certain circumstances, an error or omission that results in a failure to meet a requirement of the schedule to the Canada Deposit Insurance Corporation Act will not prevent a deposit from being considered a separate deposit.
+
+Division 2 of Part 4 amends the Bank of Canada Act to authorize the Bank of Canada to publish certain information about unclaimed amounts.
+
+It also amends the Pension Benefits Standards Act, 1985 with respect to the transfer of pension plan assets relating to the pension benefit credit of any person who cannot be located to, among other things,
+
+(a) limit the circumstances in which such assets may be transferred and specify conditions for the transfer; and
+
+(b) specify the effects of a transfer on any claims that may be made in respect of those assets.
+
+Finally, it amends the Trust and Loan Companies Act and the Bank Act to
+
+(a) include amounts that are not in Canadian currency in the unclaimed amounts regime; and
+
+(b) impose additional requirements on financial institutions in connection with their transfers of unclaimed amounts to the Bank of Canada and communications with the owners of those amounts.
+
+Division 3 of Part 4 amends the Budget Implementation Act, 2018, No. 2 to exclude certain businesses from the application of a provision of the Bank Act that it enacts, which allows certain agreements that have been entered into with banks to be cancelled.
+
+Division 4 of Part 4 amends the Trust and Loan Companies Act, the Bank Act and the Insurance Companies Act to extend the period during which federal financial institutions governed by those Acts may carry on business to June 30, 2025.
+
+Division 5 of Part 4 amends the Justice for Victims of Corrupt Foreign Officials Act (Sergei Magnitsky Law) to
+
+(a) provide that the entities referred to in that Act are no longer required to disclose to the principal agency or body that supervises or regulates them the fact that they do not have in their possession or control any property of a foreign national who is the subject of an order or regulation made under that Act; and
+
+(b) change the frequency with which those entities are required to disclose to the principal agency or body that supervises or regulates them the fact that they have such property in their possession or control from once a month to once every three months.
+
+Division 6 of Part 4 amends the Proceeds of Crime (Money Laundering) and Terrorist Financing Act to
+
+(a) extend the application of Part 1 of that Act to include persons and entities engaged in the business of transporting currency or certain other financial instruments;
+
+(b) provide that the Financial Transactions and Reports Analysis Centre make assessments to be paid by persons or entities to which Part 1 applies, based on the amount of certain expenses incurred by the Centre, and to authorize the Governor in Council to make regulations respecting those assessments;
+
+(c) amend the definitions of designated information to include certain information associated with virtual currency transactions and widely held or publicly traded trusts that the Centre can disclose to law enforcement or other governmental bodies;
+
+(d) change the maximum penalties for summary conviction offences;
+
+(e) expand the list of persons or entities that are not eligible for registration with the Centre; and
+
+(f) make other technical amendments.
+
+Division 7 of Part 4 enacts the Retail Payment Activities Act, which establishes an oversight framework for retail payment activities. Among other things, that Act requires certain payment service providers to identify and mitigate operational risks, safeguard end-user funds and register with the Bank of Canada. That Act also provides the Minister of Finance with powers to address risks related to national security that could be posed by payment service providers. This Division also makes related amendments to the Canada Deposit Insurance Corporation Act, the Proceeds of Crime (Money Laundering) and Terrorist Financing Act, the Financial Consumer Agency of Canada Act and the Payment Card Networks Act.
+
+Division 8 of Part 4 amends the Pension Benefits Standards Act, 1985 to establish new requirements and grant new regulation-making powers to the Governor in Council with respect to negotiated contribution plans.
+
+Division 9 of Part 4 amends the First Nations Fiscal Management Act to allow First Nations that are borrowing members of the First Nations Finance Authority to assign their rights to certain revenues payable by Her Majesty in right of Canada, for the purpose of securing financing for that Authority’s borrowing members.
+
+Division 10 of Part 4 amends the Federal-Provincial Fiscal Arrangements Act to, among other things, increase the maximum amount of a fiscal stabilization payment that may be made to a province and to make technical changes to the calculation of fiscal stabilization payments.
+
+Division 11 of Part 4 amends the Federal-Provincial Fiscal Arrangements Act to authorize additional payments to the provinces and territories.
+
+Division 12 of Part 4 authorizes payments to be made out of the Consolidated Revenue Fund in relation to Canada’s COVID-19 immunization plan.
+
+Division 13 of Part 4 authorizes payments to be made out of the Consolidated Revenue Fund in relation to infrastructure and amends the heading of Part 9 of the Keeping Canada’s Economy and Jobs Growing Act.
+
+Division 14 of Part 4 authorizes amounts to be paid out of the Consolidated Revenue Fund, to a maximum total amount of $3,056,491,000, for annual payments to Newfoundland and Labrador in accordance with the terms and conditions of the Hibernia Dividend Backed Annuity Agreement.
+
+Division 15 of Part 4 amends the Nova Scotia and Newfoundland and Labrador Additional Fiscal Equalization Offset Payments Act to authorize the Minister of Finance to make an additional fiscal equalization offset payment to Nova Scotia for the 2020–2021 fiscal year and to extend that Minister’s authority to make additional fiscal equalization offset payments to Nova Scotia until March 31, 2023.
+
+Division 16 of Part 4 amends the Telecommunications Act to provide that decisions made by the Canadian Radio-television and Telecommunications Commission on whether or not to allocate funding to expand access to telecommunications services in underserved areas are not subject to review under section 12 or 62 of that Act but are subject to review by the Commission on its own initiative. It also amends that Act to provide for the exchange of information within the federal government and with provincial governments for the purpose of coordinating financial support for access to telecommunications services in underserved areas.
+
+Division 17 of Part 4 amends the Canada Small Business Financing Act to, among other things,
+
+(a) specify that lines of credit are loans;
+
+(b) set a limit on the liability of the Minister of Small Business and Tourism in respect of each lender for lines of credit;
+
+(c) remove the restriction excluding not-for-profit businesses, charitable businesses and businesses having as their principal object the furtherance of a religious purpose as eligible borrowers;
+
+(d) increase the maximum amount of all loans that may be made in relation to a borrower under that Act; and
+
+(e) provide that lesser maximum loan amounts may be prescribed by regulation for loans other than lines of credit, lines of credit and prescribed classes of loans.
+
+Division 18 of Part 4 amends the Customs Act to change certain rules respecting the correction of declarations made under section 32.2 of that Act, the payment of interest due to Her Majesty and securities required under that Act, and to define the expression “sold for export to Canada” for the purposes of Part III of that Act.
+
+Division 19 of Part 4 amends the Canada–United States–Mexico Agreement Implementation Act to require the concurrence of the Minister of Finance when the Minister designated for the purposes of section 16 of that Act appoints panellists and committee members and proposes the names of individuals for rosters under Chapter 10 of the Canada–United States–Mexico Agreement.
+
+Division 20 of Part 4 amends Part 5 of the Department of Employment and Social Development Act to make certain reforms to the Social Security Tribunal, including
+
+(a) changing the criteria for granting leave to appeal and introducing a de novo model for appeals of decisions of the Income Security Section at the Appeal Division;
+
+(b) giving the Governor in Council the authority to prescribe the circumstances in which hearings may be held in private; and
+
+(c) giving the Chairperson of the Social Security Tribunal the authority to make rules of procedure governing appeals.
+
+Division 21 of Part 4 amends the definition of “previous contractor” in Part I of the Canada Labour Code in order to extend equal remuneration protection to employees who are covered by a collective agreement and who work for an employer that
+
+(a) provides services at an airport to another employer in the air transportation industry; or
+
+(b) provides services to another employer in another industry and at other locations that may be prescribed by regulation.
+
+Division 22 of Part 4 amends Part III of the Canada Labour Code to establish a federal minimum wage of $15 per hour and to provide that if the minimum wage of a province or territory is higher than the federal minimum wage, the employer is to pay a minimum wage that is not less than that higher minimum wage. It also provides that, except in certain circumstances, the federal minimum wage per hour is to be adjusted upwards annually on the basis of the Consumer Price Index for Canada.
+
+Division 23 of Part 4 amends the provisions of the Canada Labour Code respecting leave related to the death or disappearance of a child in cases in which it is probable that the child died or disappeared as a result of a crime, in order to, among other things,
+
+(a) increase the maximum length of leave for a parent of a child who has disappeared from 52 weeks to 104 weeks;
+
+(b) extend eligibility to parents of children who are 18 years of age or older but under 25 years of age; and
+
+(c) limit the exception that applies in the case of a parent of a child who has died as a result of a crime if it is probable that the child was a party to the crime so that the exception applies only with respect to a child who is 14 years of age or older.
+
+Division 24 of Part 4 authorizes the Minister of Employment and Social Development to make a one-time payment to Quebec for the purpose of offsetting some of the costs of aligning the Quebec Parental Insurance Plan with temporary measures set out in Part VIII.5 of the Employment Insurance Act.
+
+Division 25 of Part 4 amends the Judges Act to provide that, if the Canadian Judicial Council recommends that a judge be removed from judicial office, the time counted towards the judge’s pension entitlements will be frozen and their pension contributions will be suspended, as of the day on which the recommendation is made. If the recommendation is rejected, the judge’s pension contributions will resume, the time counted towards their pension entitlement will include the suspension period and the judge will be required to make all the contributions that would have been required had the contributions never been suspended.
+
+Division 26 of Part 4 amends the Federal Courts Act and the Tax Court of Canada Act to increase the number of judges for the Federal Court of Appeal by one and the number of judges for the Tax Court of Canada by two. It also amends the Judges Act to authorize the salary for the new Associate Chief Justice for the Trial Division of the Supreme Court of Newfoundland and Labrador and the salaries for the following new judges: five judges for the Ontario Superior Court of Justice, two judges for the Supreme Court of British Columbia and two judges for the Court of Queen’s Bench for Saskatchewan.
+
+Division 27 of Part 4 amends the National Research Council Act to provide the National Research Council of Canada with the authority to engage in the production of “drugs” or “devices”, as those terms are defined in the Food and Drugs Act, for the purpose of protecting or improving public health. It also amends that Act to provide authority for the incorporation of corporations and the acquisition of shares in corporations.
+
+Division 28 of Part 4 amends the Department of Employment and Social Development Act in relation to the collection and use of Social Insurance Numbers by the Minister of Labour.
+
+Division 29 of Part 4 amends the Canada Student Loans Act to provide that, during the period that begins on April 1, 2021 and ends on March 31, 2023, no interest is payable by a borrower on a guaranteed student loan.
+
+It also amends the Canada Student Financial Assistance Act to provide that, during the period that begins on April 1, 2021 and ends on March 31, 2023, no interest is payable by a borrower on a student loan.
+
+Finally, it amends the Apprentice Loans Act to provide that, during the period that begins on April 1, 2021 and ends on March 31, 2023, no interest is payable by a borrower on an apprentice loan.
+
+Division 30 of Part 4 confirms the validity of certain regulations in relation to the cancellation or postponement of certain First Nations elections.
+
+Division 31 of Part 4 amends the Old Age Security Act to increase the Old Age Security pension payable to individuals aged 75 and over by 10%. It also provides that any amount payable in relation to a program to provide a one-time payment of $500 to pensioners who are 75 years of age or older may be paid out of the Consolidated Revenue Fund.
+
+Division 32 of Part 4 amends the Public Service Employment Act to, among other things,
+
+(a) require that the establishment and review of qualification standards and the use of assessment methods in respect of appointments include an evaluation of whether there are biases or barriers that disadvantage persons belonging to any equity-seeking group;
+
+(b) provide that audits and investigations may include the determination of whether there are biases or barriers that disadvantage persons belonging to any equity-seeking group; and
+
+(c) give permanent residents the same preference as Canadian citizens in external advertised appointment processes.
+
+Division 33 of Part 4 authorizes the making of payments to the provinces for early learning and child care for the fiscal year beginning on April 1, 2021.
+
+Division 34 of Part 4 amends the Canada Recovery Benefits Act to, among other things,
+
+(a) provide that the maximum number of two-week periods in respect of which a Canada recovery benefit is payable is 25;
+
+(b) reduce the amount of a Canada recovery benefit for a week to $300 in certain circumstances;
+
+(c) provide that certain persons who were paid benefits under the Employment Insurance Act are eligible to be paid a Canada recovery benefit in certain circumstances;
+
+(d) provide that the maximum number of weeks in respect of which a Canada recovery caregiving benefit is payable is 42; and
+
+(e) provide that the Governor in Council may, by regulation, on the recommendation of the Minister of Employment and Social Development and the Minister of Finance, amend certain provisions of that Act to replace the date of September 25, 2021 by a date not later than November 20, 2021.
+
+It also amends the Canada Labour Code to provide that the maximum number of weeks of leave for COVID-19 related caregiving responsibilities is 42.
+
+Finally, it repeals provisions of the Canada Recovery Benefits Regulations and the Canada Labour Standards Regulations.
+
+Division 35 of Part 4 amends the Employment Insurance Act to, among other things,
+
+(a) facilitate access to unemployment benefits for a period of one year by
+
+(i) reducing the number of hours of insurable employment required to qualify for unemployment benefits to a national threshold of 420 hours,
+
+(ii) reducing the amount of earnings from self-employment that a self-employed person is required to have to be eligible to access special unemployment benefits,
+
+(iii) providing that only a claimant’s most recent separation from employment will be considered in determining whether they qualify for unemployment benefits,
+
+(iv) ensuring that earnings paid to a person because of the complete severance of their relationship with their former employer do not extend the person’s benefit period, and
+
+(v) providing for an increase in the maximum number of weeks for which regular unemployment benefits may be paid to a seasonal worker if certain conditions are met; and
+
+(b) extend the maximum number of weeks for which benefits may be paid because of a prescribed illness, injury or quarantine from 15 to 26.
+
+It also amends the Canada Labour Code to, among other things, extend to 27 the maximum number of weeks to which an employee is entitled for a medical leave of absence from employment.
+
+It also amends the Employment Insurance Regulations to, among other things, ensure that, for a period of one year, earnings paid to a person because of the complete severance of their relationship with their former employer do not extend the person’s benefit period or delay payment of benefits to the person.
+
+Finally, it amends the Employment Insurance (Fishing) Regulations to, among other things, reduce, for a period of one year, the amount of earnings that a fisher is required to have to qualify for unemployment benefits.
+
+Division 36 of Part 4 amends the Canada Elections Act to provide that the offences related to the prohibition on making or publishing certain false statements with the intention of affecting the results of an election require that the person or the entity making or publishing the statement knows that the statement in question is false.
+
+Her Majesty, by and with the advice and consent of the Senate and House of Commons of Canada, enacts as follows:
+
+## Short Title
+
+Marginal note:Short title
+
+1 This Act may be cited as the Budget Implementation Act, 2021, No. 1.
+
+## PART 1Amendments to the Income Tax Act and Other Legislation
+
+### R.S., c. 1 (5th Supp.)Income Tax Act
+
+2 Section 6 of the Income Tax Act is amended by adding the following after subsection (2.1):
+
+Marginal note:COVID-19 — automobile operating expense benefit
+
+(2.2) If a taxpayer met the condition in subparagraph (iv) of the description of A in paragraph (1)(k) for the 2019 taxation year in respect of the use of an automobile made available to the taxpayer, or to a person related to the taxpayer, by an employer (within the meaning assigned by subsection (2)), then for the purpose of applying paragraph (1)(k) in respect of an automobile provided by that employer in 2020 or 2021 (referred to in this subsection as the “relevant year”), the amount determined for A in paragraph (1)(k) in respect of the automobile for the relevant year is deemed to be the lesser of
+
+(a) ½ of the amount determined under subparagraph (1)(e)(i) in respect of the automobile for the relevant year, and
+
+(b) the amount determined under subparagraph (v) of the description of A in paragraph (1)(k) in respect of the automobile for the relevant year.
+
+Marginal note:COVID-19 — reasonable standby charge
+
+(2.3) A taxpayer is deemed to meet the condition in subparagraph (a)(ii) of the description of A in subsection (2) in respect of an employer (within the meaning assigned by subsection (2)) for the 2020 or 2021 taxation year if the taxpayer met the conditions in subparagraphs (a)(i) and (ii) of the description of A in subsection (2) for the 2019 taxation year in respect of an automobile made available to the taxpayer, or to a person related to the taxpayer, by that employer.
+
+3 (1) The portion of subsection 7(7) of the Act before the first definition is replaced by the following:
+
+Marginal note:Definitions
+
+(7) The following definitions apply in this section and in subsection 47(3), paragraph 53(1)(j), subsection 110(0.1), paragraphs 110(1)(d), (d.01) and (e) and subsections 110(1.1) to (1.9) and (2.1).
+
+(2) Subsection (1) comes into force or is deemed to have come into force on July 1, 2021.
+
+4 (1) Clause (B) of the description of B in subparagraph 13(7)(i)(ii) of the Act is replaced by the following:
+
+(B) in any other case, the amount determined for C, and
+
+(2) The description of C in subparagraph 13(7)(i)(ii) of the Act is replaced by the following:
+
+C
+is the amount determined by the formula
+
+D + (E + F) − (G + H)
+
+where
+
+D
+is the cost to the taxpayer of the vehicle,
+E
+is the amount determined under paragraph (7.1)(d) in respect of the vehicle at the time of disposition,
+F
+is the maximum amount determined for C in the definition undepreciated capital cost in subsection (21) in respect of the vehicle,
+G
+is the amount determined under paragraph (7.1)(f) in respect of the vehicle at the time of disposition, and
+H
+is the maximum amount determined for J in the definition undepreciated capital cost in subsection (21) in respect of the vehicle.
+
+(3) Subsections (1) and (2) apply in respect of dispositions made after July 29, 2019.
+
+5 (1) Subsection 17.1(2) of the Act is replaced by the following:
+
+Marginal note:Acquisition of control
+
+(2) If at any time a parent or group of parents referred to in section 212.3 acquires control of a CRIC and the CRIC was not controlled by a non-resident person, or a group of non-resident persons not dealing with each other at arm’s length, immediately before that time, no amount is to be included under subsection (1) in computing the income of the CRIC in respect of a pertinent loan or indebtedness (as defined in subsection 212.3(11)) for the period that begins at that time and ends on the day that is 180 days after that time.
+
+(2) Subsection (1) applies in respect of transactions or events that occur after March 18, 2019.
+
+6 (1) Subsection 45(2) of the Act is replaced by the following:
+
+Marginal note:Election where change of use
+
+(2) For the purposes of this Subdivision and section 13, if a taxpayer elects in respect of any property of the taxpayer in the taxpayer’s return of income for a taxation year under this Part,
+
+(a) if subparagraph (1)(a)(i) or paragraph 13(7)(b) would otherwise apply to the property for the taxation year, the taxpayer is deemed not to have begun to use the property for the purpose of gaining or producing income;
+
+(b) if subparagraph (1)(c)(ii) or 13(7)(d)(i) would otherwise apply to the property for the taxation year, the taxpayer is deemed not to have increased the use regularly made of the property for the purpose of gaining or producing income relative to the use regularly made of the property for other purposes; and
+
+(c) if the taxpayer rescinds the election in respect of the property in the taxpayer’s return of income under this Part for a subsequent taxation year,
+
+(i) if paragraph (a) applied to the taxpayer in the taxation year, the taxpayer is deemed to have begun to use the property for the purpose of gaining or producing income on the first day of the subsequent taxation year, and
+
+(ii) if paragraph (b) applied to the taxpayer in the taxation year, the taxpayer is deemed to have increased the use regularly made of the property for the purpose of gaining or producing income on the first day of the subsequent taxation year by the amount that would have been the increase in the taxation year if the election had not been made.
+
+(2) The portion of subsection 45(3) of the Act before paragraph (a) is replaced by the following:
+
+Marginal note:Election concerning principal residence
+
+(3) If at any time a property that was acquired by a taxpayer for the purpose of gaining or producing income, or that was acquired in part for that purpose, ceases in whole or in part to be used for that purpose and becomes, or becomes part of, the principal residence of the taxpayer, paragraphs (1)(a) and (c) shall not apply to deem the taxpayer to have disposed of the property at that time and to have reacquired it immediately thereafter if the taxpayer so elects by notifying the Minister in writing on or before the earlier of
+
+(3) Subsections (1) and (2) apply in respect of changes in the use of property that occur after March 18, 2019.
+
+7 (1) Paragraph 56(1)(d) of the Act is amended by striking out “or” at the end of subparagraph (ii), by adding “or” at the end of subparagraph (iii) and by adding the following after subparagraph (iii):
+
+(iv) described in subsection 146.5(3) that is not required by that subsection to be included in the taxpayer’s income;
+
+(2) Subparagraph 56(1)(r)(iv) of the Act is replaced by the following:
+
+(iv) financial assistance provided under a program established by a government, or government agency, in Canada that provides income replacement benefits similar to income replacement benefits provided under a program established under the Employment Insurance Act, other than amounts referred to in subparagraph (iv.1),
+
+(iv.1) financial assistance provided under
+
+(A) the Canada Emergency Response Benefit Act,
+
+(B) Part VIII.4 of the Employment Insurance Act,
+
+(C) the Canada Emergency Student Benefit Act,
+
+(D) the Canada Recovery Benefits Act, or
+
+(E) a program established by a government, or government agency, of a province, that provides income replacement benefits similar to income replacement benefits provided under a program established under an Act referred to in any of clauses (A) to (D), or
+
+(3) Subsection 56(1) of the Act is amended by striking out “and” at the end of paragraph (z.3), by adding “and” at the end of paragraph (z.4) and by adding the following after paragraph (z.4):
+
+Marginal note:Advanced life deferred annuity
+
+(z.5) any amount required by section 146.5 to be included in computing the taxpayer’s income for the year.
+
+(4) Subsections (1) to (3) are deemed to have come into force on January 1, 2020.
+
+8 (1) Subparagraph 60(l)(v) of the Act is amended by adding the following after clause (A.1):
+
+(A.2) the amount included by subsection 146.5(3) in computing the taxpayer’s income for the year as a payment received by the taxpayer as a consequence of the death of an individual who was
+
+(I) immediately before the death, the spouse or common-law partner of the taxpayer, or
+
+(II) a parent or grandparent of the taxpayer, if, immediately before the death, the taxpayer was financially dependent on the individual for support because of mental or physical infirmity,
+
+(2) Section 60 of the Act is amended by adding the following after paragraph (v.2):
+
+Marginal note:COVID-19 – other benefit repayments
+
+(v.3) any benefit repaid by the taxpayer before 2023 to the extent that the amount of the benefit was included in computing the taxpayer’s income for the year under any of clauses 56(1)(r)(iv.1)(A) to (D), except to the extent that the amount is
+
+(i) deducted in computing the taxpayer’s income for any year under paragraph (n), or
+
+(ii) deductible in computing the taxpayer’s income for any year under paragraph (v.2);
+
+(3) Subsections (1) and (2) are deemed to have come into force on January 1, 2020.
+
+9 (1) The definition specified RDSP payment in subsection 60.02(1) of the Act is amended by striking out “and” at the end of paragraph (c), by adding “and” at the end of paragraph (d) and by adding the following after paragraph (d):
+
+(e) if the eligible individual is not a DTC-eligible individual (as defined in subsection 146.4(1)), is made not later than the end of the fourth taxation year following the first taxation year throughout which the beneficiary is not a DTC-eligible individual. (paiement de REEI déterminé)
+
+(2) Subsection (1) is deemed to have come into force on March 19, 2019.
+
+10 (1) Paragraph (b) of the definition eligible child in subsection 63(3) of the Act is replaced by the following:
+
+(b) a child dependent on the taxpayer or the taxpayer’s spouse or common-law partner for support and whose income for the year does not exceed the amount determined for F in subsection 118(1.1) for the year
+
+(2) Section 63 of the Act is amended by adding the following after subsection (3):
+
+Marginal note:COVID-19 – child care expenses
+
+(3.1) For the purpose of applying this section in respect of a taxpayer for the 2020 or 2021 taxation year,
+
+(a) the definition child care expense in subsection (3) is to be read without reference to its paragraph (a) if at any time in the year the taxpayer was entitled to an amount referred to in subparagraph 56(1)(a)(iv) or (vii) or paragraph 56(1)(r), in respect of the year; and
+
+(b) paragraph (b) of the definition earned income in subsection (3) is to be read as follows:
+
+(b) all amounts that are included, or that would, but for paragraph 81(1)(a) or subsection 81(4), be included, because of section 6 or 7, subparagraph 56(1)(a)(iv) or (vii) or paragraph 56(1)(n), (n.1), (o) or (r), in computing the taxpayer’s income,
+
+(3) Subsection (1) applies to the 2020 and subsequent taxation years.
+
+(4) Subsection (2) is deemed to have come into force on January 1, 2020.
+
+11 (1) The Act is amended by adding the following after section 64:
+
+Marginal note:COVID-19 – disability supports deduction
+
+64.01 For the purpose of applying section 64 in respect of a taxpayer for the 2020 or 2021 taxation year,
+
+(a) the description of A in paragraph 64(a) is to be read without reference to its subparagraph (i) if at any time in the year the taxpayer was entitled to an amount referred to in subparagraph 56(1)(a)(iv) or (vii) or paragraph 56(1)(r), in respect of the year; and
+
+(b) clause 64(b)(i)(A) is to be read as follows:
+
+(A) an amount included under section 5, 6 or 7, subparagraph 56(1)(a)(iv) or (vii) or paragraph 56(1)(n), (o) or (r) in computing the taxpayer’s income for the year, or
+
+(2) Subsection (1) is deemed to have come into force on January 1, 2020.
+
+12 (1) Section 66 of the Act is amended by adding the following after subsection (12.6):
+
+Marginal note:COVID-19 – time extension to 36 months
+
+(12.6001) The references to “24 months” in subsections (12.6) and (12.62) are to be read as references to “36 months” in respect of agreements entered into after February 2018 and before 2021.
+
+(2) Section 66 of the Act is amended by adding the following after subsection (12.73):
+
+Marginal note:COVID-19 – agreements in 2019 or 2020
+
+(12.731) If an agreement is entered into in 2019 or 2020 by a corporation to issue flow-through shares of the corporation,
+
+(a) the reference in subparagraph (12.73)(a)(ii) to “at the end of the year” is to be read as a reference to “at the end of the subsequent year”; and
+
+(b) the reference in paragraph (12.73)(c) to “before March of the calendar year” is to be read as a reference to “before March of the second calendar year”.
+
+(3) Subsection 66(13.1) of the Act is replaced by the following:
+
+Marginal note:Short taxation year
+
+(13.1) If a taxpayer has a taxation year that is less than 51 weeks, the amount determined in respect of the year under each of subparagraph (4)(b)(i), paragraphs 66.2(2)(c) and (d), subparagraph (b)(i) of the definition global foreign resource limit in subsection 66.21(1), subparagraph 66.21(4)(a)(i), clause 66.21(4)(a)(ii)(B) and paragraphs 66.4(2)(b) and (c) and 66.7(2.3)(a), (4)(a) and (5)(a) shall not exceed that proportion of the amount otherwise determined that the number of days in the year is of 365.
+
+(4) Subsection (3) applies to taxation years that end after July 30, 2019.
+
+13 (1) Paragraph 87(2)(g.6) of the Act is replaced by the following:
+
+Marginal note:COVID-19 – emergency subsidies
+
+(g.6) for the purposes of section 125.7, the new corporation is deemed to be the same corporation as, and a continuation of, each predecessor corporation unless it is reasonable to consider that one of the main purposes of the amalgamation is to cause the new corporation to qualify for the deemed overpayment under any of subsections 125.7(2) to (2.2) or to increase the amount of that deemed overpayment;
+
+(2) Subsection 87(2) of the Act is amended by adding the following after paragraph (g.6):
+
+Marginal note:COVID-19 — automobile benefits
+
+(g.7) for the purposes of subsections 6(2.2) and (2.3), the new corporation is deemed to be the same corporation as, and a continuation of, each predecessor corporation;
+
+(3) Subsection 87(2) of the Act is amended by adding the following after paragraph (j.96):
+
+Marginal note:Continuing corporation
+
+(j.97) for the purposes of subsection 110(0.1), paragraph 110(1)(e) and subsection 110(1.31), the new corporation is deemed to be the same corporation as, and a continuation of, each predecessor corporation;
+
+(4) Subsection (2) is deemed to have come into force on January 1, 2020.
+
+(5) Subsection (3) comes into force or is deemed to have come into force on July 1, 2021.
+
+## Table of Contents
