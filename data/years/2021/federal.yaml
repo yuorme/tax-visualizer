@@ -51,6 +51,30 @@ payroll:
         qpp:
           program: qpp-no-retirement-stop
           params: {contributionStartAge: 18}
+  # Employee timing: reviewed #239 annual Schedule 8 and Quebec employer guide.
+  employeeRetirement:
+    cpp:
+      program: cpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 70
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+    qpp:
+      program: qpp-no-retirement-stop
+      params:
+        contributionStartAge: 18
+        # Future delivery validity only; no election removes this year's compulsory wages.
+        futureElection:
+          program: qpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 72
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+            electionsFromYear: 2024
   cpp: {exempt: 3500, ympe: 61600, yampe: 61600, base: 0.0495, enh1: 0.005, enh2: 0}
   qpp: {exempt: 3500, ympe: 61600, yampe: 61600, base: 0.054, enh1: 0.005, enh2: 0}
   ei: {maxInsurable: 56300, rate: 0.0158, quebecRate: 0.0118}
@@ -92,6 +116,10 @@ workersBenefit: # Published 2021 Schedule 6; disability supplement excluded.
     coupleKids: [0.239, 3600, 17005.983263598326, 19051.09]
 
 sources:
+  - label: "#239: QPP future employee-election validity from 2024: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
+  - label: "#239 2021: QPP employee retirement timing: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2021-01).pdf
   - label: "#237 2021: CPP business contributions and retirement timing: Schedule 8"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf
   - label: "#237 2021: CPP deductions and credit: T1 guide"

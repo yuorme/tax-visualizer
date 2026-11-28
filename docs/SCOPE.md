@@ -228,12 +228,13 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 - CPP/QPP base and enhanced contributions, EI or EI plus QPIP, Ontario Health Premium, the 2% payroll tax in the
   Northwest Territories and Nunavut. EI and territorial payroll tax are on employment income only.
   CPP/QPP and Quebec QPIP also apply to the new business-profit input for 2025–2026.
-- Retirement-age employee CPP/QPP for 2025–2026 (#146), entered per adult in the Income tab: birth year and month,
+- Retirement-age employee CPP/QPP for 2019–2026 (#146, #239), entered per adult in the Income tab: birth year and month,
   continuous retirement-pension receipt, independent CPP/QPP stop/restart elections, and monthly
-  earnings weights (equal monthly pay by default). CPP includes the 70th birthday month; QPP includes the whole
-  year turning 72. Turning 65 alone stops neither plan. QPP optional elections retain annual ceilings/exemption;
+  earnings weights (equal monthly pay by default). CPP includes the 70th birthday month. QPP has no upper
+  age or employee stop election in 2019–2023; from 2024 it includes the whole year turning 72.
+  Turning 65 alone stops neither plan. QPP optional elections retain annual ceilings/exemption;
   the annual burden excludes excess withholding. EI/QPIP continue on employment income. One continuing employer,
-  no disability/death or pension cancellation. New inputs fail explicitly in unsupported historical data;
+  no disability/death or pension cancellation. Every installed year has employee payroll coverage;
   legacy inputs remain available in every year. Business payroll uses verified timing under #14 and #237:
   CPP includes the 70th birthday month and prorates annual profit; QPP has no upper-age stop before 2024,
   and includes the whole year turning 72 from 2024 onward.
@@ -247,10 +248,11 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   `federal.payroll.employeeRetirement`, or an age at or below the contribution start age, uses ordinary
   CPP/QPP for that person and says so beside the results. When any person has retirement inputs, the
   historical view leaves out those years, and says which in its tooltip. Real mode needs published annual
-  CPI as well, so with these inputs it can show one row or none.
+  CPI as well. Age-only payroll history includes 2019–2024; separate age/pension-credit and typed
+  retirement-income coverage remains 2025–2026, and historical rows exclude those age credits.
   #17 omits unset retirement fields: `age: null` activates the path and throws, and any
-  supplied `age` throws in 2019–2024 even at zero pay. Childcare's nullable drafts cannot be passed through as adult
-  ages.
+  supplied valid age is accepted for historical payroll even at zero pay. Childcare's nullable drafts cannot
+  be passed through as adult ages.
   One stop and optional revocation cannot represent two cycles affecting one tax year, or validate RR-50's
   condition that no earlier election was revoked in the year of a new stop; those histories are unsupported.
   Schedule 8's possible CRA proration of the basic exemption in the year a CPP pension starts is unmodelled.

@@ -113,7 +113,7 @@ test("business history filters before computing and preserves each row's age and
     nominal.rows.map(r => r.year),
     [2026],
   );
-  assert.deepEqual(nominal.young, [2025]);
+  assert.deepEqual(nominal.young, [2019, 2020, 2021, 2022, 2023, 2024, 2025]);
   assert.deepEqual(nominal.noSelfEmploymentData, []);
   assert.equal(retirementHistory(years, loadCpi(), [entry], inputFor, "ON", "real", true).rows.length, 0);
 });

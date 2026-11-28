@@ -10,7 +10,6 @@ import {
   type Person,
   UnsupportedSeniorCreditsError,
 } from "../src/engine/index.ts";
-import { UnsupportedRetirementPayrollError } from "../src/engine/payroll.ts";
 
 const input = (people: Partial<Person>[], extra: Partial<Household> = {}): Household => ({
   people: people.map(p => ({ ...blank(0), ...p })),
@@ -82,10 +81,7 @@ test("line 431 needs neither historical senior data nor permission to accept uns
     assert.ok(q);
     assert.deepEqual(compute(without, q, h), compute(y, p, h));
     if (year < 2025) {
-      assert.throws(
-        () => household(y, p, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])),
-        UnsupportedRetirementPayrollError,
-      );
+      assert.doesNotThrow(() => household(y, p, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])));
       assert.throws(
         () => household(y, p, input([{ ed: 20000, retirementIncome: [] }, { oth: 40000 }])),
         UnsupportedSeniorCreditsError,
