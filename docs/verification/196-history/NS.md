@@ -1,7 +1,7 @@
 # NS age and pension credits (#196) and seniors' supplements (#220), 2019–2024
 
-Research only; checked **2026-11-28**. Class: **Data**. Requested collector assignment:
-**Codex Sol (`gpt-6.1-sol`), `xhigh`**. The session does not expose its actual model ID.
+Research only; checked **2026-11-28**. Class: **Data**. Collector:
+**Codex Sol (`gpt-6.1-sol`), `xhigh`**, verified against the session's launch command.
 Production YAML, engine, tests and goldens are unchanged. This note supplies implementation inputs and does
 not complete either issue. Amounts are CAD; page numbers count PDF sheets unless identified as printed pages.
 Source-cache headers and their annual `INDEX.md` rows contain official URLs, retrieval dates and original hashes.
