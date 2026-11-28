@@ -1,0 +1,34 @@
+Title: IRAC, Retail Petroleum Prices effective January 1, 2019
+URL: https://irac.pe.ca/infocentre/documents/petroleumpriceseff190101.asp
+Fetched: 2026-11-27
+SHA-256 of the original: fc1000837ccdab75ba8461f084c054b754a471f7ddf8cfe312e9c28ced2bed39
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Approved Minimum and Maximum Prices Effective: January 1,2019 Click Here for Related News Release Click Here for Petroleum FAQs
+Approved Prices for 2018: Jan 01 Jan 15 Jan 26 Feb 01 Feb 13 Feb 15 Mar 01 Mar 15 Mar 23 Apr 01 Apr 15 May 01 May 15 Jun 01 Jun 15 Jul 01 Jul 15 Aug 01 Aug 15 Sep 01 Sep 15 Oct 01 Oct 06 Oct 15 Oct 20 Nov 01 Nov 08 Nov 15 Nov 28 Dec 01 Dec 15 Dec 20 Approved Prices for 2017: Jan 1 Jan 15 Feb 01 Feb 16 Mar 1 Mar 15 Apr 1 Apr 13 May1 May 15 Jun 1 Jun 15 July 1 July 1 July 15 Aug 1 Aug 15 Sep 1 Sep 06 Sep 15 Oct 01 Oct 15 Oct 28 Nov 1 Nov 11 Nov 15 Dec 1 Dec 15
+
+Following are the approved pump prices in cents per litre of gasolines and diesel fuels in P.E.I. as of January 1, 2019. Dealers may price anywhere within the following ranges providing allowable dealer markups* are consistently applied to all grades of gasoline, and at split-serve outlets, self-serve prices are at least 2.0 cents per litre below full-serve prices.
+
+A detailed breakdown of gasoline and diesel prices is available by clicking here.
+Posted consumer prices are available by clicking here.
+An allowable mark-up pricing grid is available by clicking here.
+PUMP PRICES - ALL BRANDS:
+
+| | Self-Serve (SS) Pump Prices | Full-Serve (FS) Pump Prices
+| | Min. | Max. | Min. | Max.
+| | *(5.5) | (6.5) | (7.5) | (10.5)
+Regular Unleaded Gasoline | 95.7 | 96.8 | 98.0 | 101.4
+Mid-Grade Unleaded Gasoline | 99.7 | 100.9 | 102.0 | 105.5
+Premium Unleaded Gasoline | 103.6 | 104.8 | 105.9 | 109.4
+Ultra Low Sulphur Diesel | 114.7 | 115.8 | 117.0 | 120.4
+
+POSTED FURNACE FUEL PRICE - ALL WHOLESALERS (Subject to 5% tax):
+| 84.4
+
+PROPANE PRICES (Click on link below)
+Irving Energy Distribution and Marketing
+Kenmac Energy Inc.
+Superior Propane
+
+Posted: 2019-01-01

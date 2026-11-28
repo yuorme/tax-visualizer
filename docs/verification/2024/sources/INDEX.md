@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-pe-irac-pw24-052](fuel-pe-irac-pw24-052.txt) | IRAC Order PW24-052, December 27, 2024 dealer and consumer prices | https://irac.pe.ca/wp-content/uploads/PW24-052.pdf | 2026-11-27 | `bcc0d5d20f4f5cd7295715247f3201eb31278efb8aef842bb1233aa8a1236108` |
 | [fuel-bc-translink-bylaws](fuel-bc-translink-bylaws.txt) | TransLink bylaws: Motor Fuel Tax current enactments | https://www.translink.ca/about-us/about-translink/bylaws | 2026-11-27 | `6d065d43b161b83c1ec7075a46d3cc8f1da6b32517bee7e51c267341361ba3bf` |
 | [fuel-sk-general-information](fuel-sk-general-information.txt) | FT-1 Fuel Tax General Information: July 2025 gasoline rate | https://pubsaskdev.blob.core.windows.net/pubsask-prod/11619/FT.001%252BFuel%252BTax%252B-%252BGeneral%252BInformation.pdf | 2026-11-27 | `4f82ad587ea56c7619b7a407399d067419ef72924c97db2f1dfd9306a961bab7` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |

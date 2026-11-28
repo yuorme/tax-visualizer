@@ -1,0 +1,254 @@
+Title: PEI Municipal Government Act, municipal revenue powers (November 29, 2023 consolidation)
+URL: https://www.princeedwardisland.ca/sites/default/files/legislation/m-12.1-municipal_government_act.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 96dce699b61ceecc98c07e0192ff78d8a34c93fda6bc7eac7ad1d033e6d20585
+Publication date modified: 2023-12-04
+PDF pages: 2,84-88 of 130
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 130 ---
+
+PLEASE NOTE
+This document, prepared by the Legislative Counsel Office, is an office consolidation of this Act,
+current to November 29, 2023. It is intended for information and reference purposes only.
+This document is not the official version of the Act. The Act and the amendments as printed under the
+authority of the King’s Printer for the province should be consulted to determine the authoritative
+statement of the law.
+For more information concerning the history of this Act, please see the Table of Public Acts on the
+Prince Edward Island Government web site (www.princeedwardisland.ca).
+If you find any errors or omissions in this consolidation, please contact:
+Legislative Counsel Office
+Tel: (902) 368-4292
+Email: legislation@gov.pe.ca
+
+--- PDF page 84 of 130 ---
+
+PART 6 - FINANCIAL MATTERS
+Section 159 Municipal Government Act
+Page 84 Current to: November 29, 2023 t c
+(a) council determines that the loan or guarantee will be used for a purpose that will
+benefit the municipality;
+(b) the loan or guarantee is made to a non-profit organization or controlled corporation;
+(c) the loan or guarantee is specifically authorized by bylaw; and
+(d) the amount of the loan or guarantee, together with the unpaid principal of any other
+loan or guarantee, is within the borrowing limits set out in Division 3 of this Part.
+Qualifying criteria for grant, etc.
+A bylaw passed pursuant to subsection (1) shall state the criteria to be met for any person,
+institution, association, group, government or other body to apply for and obtain a grant, a
+gift, a sale, lease or use of municipal property, a loan of money or guarantee of the repayment
+of a loan or another kind of assistance referred to in subsection (1).
+Other qualifying criteria
+(4.1) A bylaw passed pursuant to subsection (1) shall state, in the case of a loan or a guarantee of
+the repayment of a loan referred to in subsection (3),
+(a) the amount of money to be loaned or guaranteed and, in general terms, the purpose
+for which it is to be used;
+(b) the name of the non-profit organization or controlled corporation to which the loan or
+guarantee is to be made; and
+(c) where the municipality
+(i) is lending money, the minimum rate of interest, the term of the loan and the
+terms of repayment of the loan and the source of the money to be loaned, and
+(ii) is guaranteeing repayment of a loan, the rate of interest of the loan, the terms
+and conditions of the loan and the terms and conditions of the guarantee.
+Inclusion in capital debt
+The amount of a loan or a guarantee made by a council pursuant to clause (1)(b) shall be
+included in the total capital debt of the municipality for the purpose of calculating the
+borrowing limit for capital expenditures under subsection 164(3).
+Application
+For greater certainty, this section does not apply to a loan or guarantee that was validly made
+by a council prior to the coming into force of this section, despite that the loan or guarantee
+continues in effect after the coming into force of this section. 2016,c.44,s.158; 2020,c.76,s.25.
+Division 2 - Raising of Revenue
+159. Definition
+In this Division, “tax rate group” means commercial or non-commercial real property in a
+municipality that has similar specified attributes, including but not limited to
+(a) access to municipal services not available in other areas of the municipality;
+(b) access to a higher level of municipal services than that available in other areas of the
+municipality;
+(c) geographic location in the municipality;
+(d) property use; or
+(e) property ownership. 2016,c.44,s.159.
+
+--- PDF page 85 of 130 ---
+
+Municipal Government Act PART 6 - FINANCIAL MATTERS
+Section 160
+c t Current to: November 29, 2023 Page 85
+160. Property subject to taxation
+Subject to this Act, the Real Property Assessment Act R.S.P.E.I. 1988, Cap.R-4, and the Real
+Property Tax Act, a council shall by resolution, after estimating the probable revenue from all
+sources other than taxes, approve a tax rate or rates applicable to all real property within the
+jurisdiction and boundaries of the municipality for the purpose of raising revenue sufficient to
+defray projected municipal expenditures for that year including any deficit carried forward
+from the previous year, and shall notify the Provincial Tax Commissioner in accordance with
+the Real Property Tax Act respecting the approved tax rate or rates.
+Establishment of tax rate groups
+A council may by bylaw establish tax rate groups in the municipality for the purposes of
+subsection (1).
+Restructured municipality
+If, at the time a municipality is restructured pursuant to clause 21(1)(b), a municipality or an
+area of a municipality included in the restructuring has an outstanding capital debt obligation,
+the council of the restructured municipality may fix a different rate or rates of tax in respect
+of the land which comprised that former municipality that reflects the cost of servicing the
+outstanding capital debt.
+Exception
+Subsection (3) does not apply in respect of the capital debt of a utility of the former
+municipality referred to in subsection (3).
+Prohibition
+A council shall not approve a change to a tax rate
+(a) to take effect at any time except on January 1 of the year in which the new tax rate
+applies; or
+(b) to apply for a period of time less than a full calendar year.
+Notice to Provincial Tax Commissioner
+Where a municipality is restructured under clause 21(1)(b) or a tax rate group has been
+established or changed, the council or, where no council has been established, the Minister,
+shall notify the Provincial Tax Commissioner and send to the Provincial Tax Commissioner
+any information required by the Provincial Tax Commissioner respecting the change, on or
+before
+(a) September 30 of the preceding calendar year, if the municipality has been
+restructured; and
+(b) December 31 of the preceding calendar year, if the council has established or
+changed a tax rate group.
+New municipality
+Where a new municipality is created pursuant to clause 21(1)(a), the Minister shall notify the
+Provincial Tax Commissioner and send to the Provincial Tax Commissioner any information
+required by the Provincial Tax Commissioner in respect of the new municipality on or before
+the date that is six months prior to its date of incorporation. 2016,c.44,s.160.
+
+--- PDF page 86 of 130 ---
+
+PART 6 - FINANCIAL MATTERS
+Section 161 Municipal Government Act
+Page 86 Current to: November 29, 2023 t c
+161. Definitions
+In this section,
+(a) “accommodation” means the provision of lodging in a tourism establishment;
+(b) “operator” means the operator of a tourism establishment;
+(c) “purchase price” means the price for which accommodation is purchased, including
+the price in money, the value of services rendered and other consideration accepted
+by the operator in return for the accommodation provided, but does not include any
+sales or other taxes;
+(d) “tourism accommodation levy” means the tourism accommodation levy imposed
+pursuant to this section;
+(e) “tourism establishment” means a tourism establishment as defined in the Tourism
+Industry Act R.S.P.E.I. 1988, Cap. T-3.3.
+Tourism accommodation levy
+A council may, by bylaw, impose a tourism accommodation levy on any person who for a
+daily charge, fee or remuneration purchases accommodation at a tourism establishment in the
+municipality.
+Rate
+The tourism accommodation levy shall be at the rate set by the council.
+Imposition of levy
+The tourism accommodation levy may be imposed, as the council may determine, on the
+purchase of accommodation
+(a) at every tourism establishment in the municipality; or
+(b) at only those classes or types of tourism establishments in the municipality that are
+specified in the bylaw.
+Purpose of levy
+The council shall use the tourism accommodation levy imposed and collected pursuant to this
+section to promote the municipality as a tourist destination.
+Grant
+Without restricting the generality of subsection (5) and despite any other provision of this
+Act, the council may pay a portion of the tourism accommodation levy by way of a grant, as
+the council considers appropriate, to any organization formed to promote the municipality as
+a tourist destination.
+Duties of operator
+Where a tourism accommodation levy is imposed, pursuant to this section, on the purchase of
+accommodation at a tourism establishment in the municipality, the operator of the tourism
+establishment
+(a) is deemed to be an agent of the municipality for the purpose of collecting the tourism
+accommodation levy and remitting it to the municipality; and
+(b) shall, in accordance with subsection (8), collect the tourism accommodation levy
+from the purchaser and remit it to the municipality.
+
+--- PDF page 87 of 130 ---
+
+Municipal Government Act PART 6 - FINANCIAL MATTERS
+Section 162
+c t Current to: November 29, 2023 Page 87
+Levy payable at time of purchase
+The tourism accommodation levy, whether the accommodation price is stipulated to be
+payable in cash, on terms, by instalments or otherwise, shall be collected at the time of the
+purchase on the total amount of the purchase price and shall be remitted to the municipality
+at the times and in the manner specified in the bylaw.
+Unremitted levy
+Subject to subsection (10), where an operator collects or should have collected a tourism
+accommodation levy pursuant to this section but has failed to remit the tourism
+accommodation levy to the municipality to which it is owed at the times and in the manner
+established by bylaw, the amount of the unremitted tourism accommodation levy and any
+accrued interest owed by the operator to the municipality constitutes a lien on the real
+property that comprises the tourism establishment that has priority over every claim, privilege
+or encumbrance of every person, except the Crown, against that property until the amount is
+remitted to the municipality.
+Notification
+A lien pursuant to subsection (9) is not effective until the council has notified, by registered
+mail, the operator of the tourism establishment, and the owner of the property that comprises
+the tourism establishment, if different, as listed on the municipal assessment roll, respecting
+(a) the amount of the unremitted tourism accommodation levy; and
+(b) the time period within which it is required to be remitted to the municipality.
+2016,c.44,s.161.
+162. Other revenues
+In accordance with the provisions of this Act, a council may
+(a) by bylaw
+(i) impose requirements for, establish fees for and establish a process for the
+collection of fees for business licenses, inspections, parking, recreation and
+other matters,
+(ii) impose municipal utility charges under the control of council, and fines and
+penalties as considered necessary by council; and
+(b) take into revenue deposits and investments, any charges for the operation of a service
+or municipal utility under the control of council and any other funds the municipality
+may acquire.
+Fines owed to municipality
+Except as otherwise provided in an agreement entered into by a council with the Government
+concerning the collection of fines, every fine imposed for a contravention of a provision of
+this Act or a bylaw is an amount owing to the municipality in which the contravention
+occurred.
+Refusal to issue license
+A municipality may refuse to issue or renew any license or authorization that the municipality
+is authorized under this or another Act to issue or renew to a person who has failed to pay
+municipal utility charges, fees, fines or penalties referred to in clause (1)(a), including any
+interest accruing to any of them.
+
+--- PDF page 88 of 130 ---
+
+PART 6 - FINANCIAL MATTERS
+Section 163 Municipal Government Act
+Page 88 Current to: November 29, 2023 t c
+Unpaid charges, etc.
+All unpaid municipal utility charges and accrued interest, or other expenses or costs incurred
+by a municipality in relation to a property or levied on a property, constitute a lien on the real
+property in respect of which the service was provided, the expenditure was made or the
+charge was levied, that has priority over every claim, privilege or encumbrance of every
+person, except the Crown, against that property until payment in full is made. 2016,c.44,s.162.
+163. Differential fee
+A municipality may levy a differential fee on any real property
+(a) that had previously been assessed as commercial property pursuant to the Real
+Property Assessment Act;
+(b) that has not been used or occupied as commercial property for a period of at least six
+months; and
+(c) that is currently assessed as a non-commercial property.
+Differential fee requirements
+A differential fee levied by a municipality pursuant to subsection (1) shall
+(a) not be greater than the difference between the commercial and non-commercial rates
+of taxation applicable to the property on which the fee is levied;
+(b) be charged and collected by the municipality that levies the fee; and
+(c) be in effect only during the period when the property is not used or occupied as
+commercial property.
+Unpaid differential fee
+An unpaid differential fee and accrued interest constitutes a lien on the real property in
+respect of which the differential fee was levied that has priority over every claim, privilege or
+encumbrance of every person, except the Crown, against that property until payment in full is
+made. 2016,c.44,s.163.
+Division 3 - Debt Restrictions
+164. Borrowing
+A council may by bylaw authorize the borrowing of money for the purpose of capital
+expenditures.
+Capital project
+Subject to the provisions of this Division, a council may by resolution authorize a capital
+project and the borrowing of money for that capital project.
+Restriction
+Except as authorized by the Lieutenant Governor in Council, and subject to subsections (4)
+and (5), a council shall not borrow money for capital expenditures where the amount
+borrowed increases the total capital debt of the municipality, including the capital debt of a
+controlled corporation, to an amount in excess of ten per cent of the current assessed value of
+real property in the municipality.
