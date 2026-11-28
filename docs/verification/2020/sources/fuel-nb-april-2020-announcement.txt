@@ -1,0 +1,61 @@
+Title: NBEUB notice: new gasoline tax rate effective April 1, 2020
+URL: https://nbeub.ca/uploads/Scheduling%20Changes%20PPPA%20-%20Apr%201%202020.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 2ce026594cc54c6e46aa3df2aba13038b70b7b40a1a6be75e51ea58fe6c08d04
+Publication date modified: 2020-03-27
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+NEW BRUNSWICK ENERGY AND UTILITIES BOARD
+P.O. Box 5001
+15 Market Square, Suite 1400
+Saint John, New Brunswick
+E2L 4Y9
+COMMISSION DE L’ÉNERGIE ET DES SERVICES PUBLICS
+DU NOUVEAU-BRUNSWICK
+C. P. 5001
+15 Market Square, Bureau 1400
+Saint John, Nouveau-Brunswick
+E2L 4Y9
+Telephone: (506) 658-2504
+Fax: (506) 643-7300
+Email: general@nbeub.ca
+Website: www.nbeub.ca
+PROVINCE OF NEW BRUNSWICK
+PROVINCE DU NOUVEAU-BRUNSWICK
+Téléphone : (506) 658-2504
+Télécopieur : (506) 643-7300
+Courriel : general@cespnb.ca
+Site Web : www. cespnb.ca
+March 26, 2020
+NOTICE
+(Motor Fuel and Heating Fuel)
+Schedule for Changes to Maximum Prices
+April 1, 2020
+The New Brunswick Energy and Utilities Board (Board) wishes to advise petroleum
+wholesalers that Bills 30 and 32, amendments to the Gasoline and Motive Fuel Tax Act,
+received Royal Assent earlier this month. These bills create a Carbon Emitting Product Tax
+to replace the federal fuel charge that has been in effect since April 2019. The bills also set
+new Carbon Emitting Product Tax rates and make changes to the current tax rates for
+gasoline and motive fuel. These amendments will come into force on April 1, 2020.
+The Board will set new maximum petroleum prices, effective April 1, 2020, to incorporate the
+new tax rates on regulated petroleum products.
+The carbon emitting product tax rates, effective April 1, 2020, will be:
+Gasoline: 6.63 cents per litre
+Ultra-low sulphur diesel: 8.05 cents per litre
+Furnace Oil: 0.00 cents per litre, and
+Propane: 0.00 cents per litre
+The gasoline and motive fuel tax rates, effective April 1, 2020, will be:
+Gasoline: 10.87 cents per litre
+Ultra-low sulphur diesel: 15.45 cents per litre
+HST is applicable to the new tax rates on regulated petroleum products and will be included
+in the new maximum petroleum prices.
+The Board will issue new maximum prices to wholesalers on Tuesday March 31, 2020.
+As always, in accordance with subsection 3(4) of the Petroleum Products Pricing Act,
+wholesalers are to ensure that any retailers to whom they sell petroleum products are
+informed of any changes to maximum prices before they come into effect.
+If you have any questions, please contact the Board at (506) 658-2504 or by email at
+general@nbeub.ca.

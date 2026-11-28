@@ -1,0 +1,46 @@
+Title: NWT Fiscal Review 2019-2020: Nunavut gasoline rate at January 1, 2019 (B18)
+URL: https://www.fin.gov.nt.ca/sites/fin/files/resources/2019-20_nwt_budget_paper_-_fiscal_review.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 117c644bceff4cb9a134a9139bf0dab49d4706fe19e524b76e5bd45beaf0c62b
+Publication date modified: 2019-02-04
+PDF pages: 20 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 20 of 20 ---
+
+B18  Fiscal Review 2019-2020
+Provincial/Territorial Tax Rates at January 1, 2019
+Combined Capital Tax
+Top Marginal on Financial
+Personal Income Retail Tobacco Payroll Institutions(e)
+Tax (a) Sales Tax Gasoline Diesel Tax (c) Tax (d) Small Large
+(%) (%) (¢/litre) (¢/litre) ($/carton) (%) (%) (%) (%)
+Northwest Territories 47.05 - 10.7 9.1 60.80 2.00 4.0 11.5 -
+Nunavut 44.50 - 6.4 9.1 60.00 2.00 4.0 12.0 -
+Yukon 48.00 - 6.2 7.2 60.00 - 2.0 12.0 -
+British Columbia 49.80 7.0 22.28 23.95 55.00 - 2.0 12.0 -
+Alberta 48.00 - 19.73 21.03 50.00 - 2.0 12.0 -
+Saskatchewan 47.50 6.0 15.0 15.0 54.00 - 2.0 12.0 4.0
+Manitoba 50.40 8.0 14.0 14.0 59.00 2.15 0.0 12.0 6.0
+Ontario 53.53 8.0 14.7 14.3 36.95 1.95 3.5 11.5 1.25
+Quebec 53.31 9.975 19.2 20.2 29.80 4.26 6.0 11.6 1.25
+New Brunswick 53.30 10.0 15.5 21.5 51.04 - 2.5 14.0 5.0
+Nova Scotia 54.00 10.0 15.5 15.4 55.04 - 3.0 16.0 4.0
+Prince Edward Island 51.37 10.0 13.1 20.2 50.00 - 3.5 16.0 5.0
+Newfoundland & Labrador(f ) 51.30 10.0 16.5 16.5 49.00 2.00 3.0 15.0 6.0
+Weighted average(g) 51.97 7.3 17.3 17.9 41.68 1.83 3.5 11.9 1.42
+(e) Ontario and Quebec levy capital taxes on life insurance institutions. Saskatchew an and Manitoba also levy capital tax on provincial crow n corporations.
+(a) Combined federal-provincial/ territorial highest 2019 personal income tax rate and surtax.
+(d) NWT and Nunavut levy payroll taxes on employees. Other provinces that levy payroll taxes provide exemptions for small business and/or rates vary depending
+on payroll size.
+(g) Average w eighted by provincial/ territorial populations at July 1, 2018.
+(b) The NWT’s off-highw ay gasoline tax rate is 6.4 cents/litre. British Columbia fuel tax rates include carbon tax, w hich are uniform across the province, but does
+not include surtaxes that apply only in Victoria and the Low er Mainland. Quebec fuel tax rates also vary regionally. Alberta's fuel tax rate includes carbon tax.
+(c) Manitoba and Saskatchew an apply provincial sales tax to tobacco product sales. Harmonized sales tax is applied to tobacco product sales in Ontario, New
+Brunsw ick, Prince Edw ard Island, New foundland & Labrador, and Nova Scotia. BC's provincial sales tax does not apply to tobacco products. Quebec does not
+apply the Quebec sales tax to sales of tobacco products.
+(f) New foundland & Labrador taxpayers pay a temporary deficit reduction levy of up to $1,800.
+Corporate
+Fuel Tax (b) Income Tax
+Notes:

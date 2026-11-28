@@ -1,0 +1,155 @@
+Title: Yukon historical tax rates (official PDF archived October 9, 2024): gasoline effective July 1993
+URL: https://web.archive.org/web/20241009043614id_/https://yukon.ca/sites/yukon.ca/files/fin/fin-historical-tax-rates.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 1f3f86710798dc7ee633b9e39d559d8cd4c2d4fa58b97f944cb19eacdbac1ac3
+Publication date modified: 2024-02-08
+PDF pages: 2 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 3 ---
+
+YUKON HISTORICAL TAX RATES
+Last Updated: 2/8/2024
+Corporate Income Tax
+Taxation Year 2024 2023 2022 2021 2020 2019 2018
+Effective
+July 1
+2017
+to
+June 30
+2017
+2016 2015
+Effective
+July 1
+2014
+to
+June 30
+2014
+2013 2012 2011 2010 2009 2008 2007 2006 2005 2004
+2000
+to
+2003
+General Rate 12.0% 12.0% 12.0% 12.0% 12.0% 12.0% 12.0% 12.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0% 15.0%
+Small Business
+Rate 0.0% 0.0% 0.0% 0.0% 2.0% 2.0% 2.0% 2.0% 3.0% 3.0% 3.0% 3.0% 4.0% 4.0% 4.0% 4.0% 4.0% 4.0% 4.0% 4.0% 4.0% 4.0% 6.0% 6.0%
+Small Business
+Threshold 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 500,000 400,000 400,000 400,000 400,000 300,000 300,000 250,000 200,000
+Fuel Tax Rates (per litre)
+Effective Date July
+1993 1986 April
+1981 1973 1968
+Gasoline Tax Rate $0.062 $0.042 $0.042 $0.031 $0.031
+Diesel Tax Rate $0.072 $0.052 $0.052 $0.035 $0.031
+Aviation Tax Rate $0.011 $0.007 $0.007 $0.004 $0.004
+Heating Tax Rate exempt exempt $0.002 $0.002 $0.031
+Propane Tax Rate exempt exempt $0.042 $0.031 $0.031
+Tobacco Tax Rates
+Effective Date Effective
+January 1 2024
+Effective
+January 1 2023
+Effective
+January 1 2021
+Effective
+April 1 2018
+Effective
+July 1 2017 July 2008 July 2002 June 2001 1993 1986 1974
+Cigarettes $0.35 per cigarette $0.32 per cigarette $0.31 per cigarette $0.30 per cigarette $0.25 per cigarette $0.21 per cigarette $0.132 per cigarette $0.092 per cigarette $0.082 per cigarette $0.032 per cigarette $0.006 per cigarette
+Tobacco $0.35 per gram $0.32 per gram $0.31 per gram $0.30 per gram $0.25 per gram $0.21 per gram $1.17 1 $0.82 1 $0.73 1 $0.285 1 $0.055 1
+Cigars 130% of taxable price
+per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+130% of taxable price
+per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+130% of taxable price
+per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+130% of taxable price
+per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+130% of taxable
+price per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+130% of taxable
+price per cigar
+(taxable price per
+cigar is 130%
+of manufacturer's or
+importer's
+selling price)
+$0.09 2
+$0.16 3
+$0.24 4
+$0.34 5
+$0.50 6
+$0.66 7
+$0.82 8
+$1.03 9
+$1.23 10
+$0.06 2
+$0.11 3
+$0.17 4
+$0.24 5
+$0.35 6
+$0.46 7
+$0.57 8
+$0.72 9
+$0.86 10
+$0.05 2
+$0.10 3
+$0.15 4
+$0.21 5
+$0.31 6
+$0.41 7
+$0.51 8
+$0.64 9
+$0.77 10
+$0.02 2
+$0.04 3
+$0.06 4
+$0.08 5
+$0.12 6
+$0.16 7
+$0.20 8
+$0.25 9
+$0.30 10
+$0.01 2
+$0.02 3
+$0.03 4
+$0.04 5
+$0.06 6
+$0.08 7
+$0.10 11
+1 per 25 grams or part thereof
+2 per cigar where the retail selling price is between 0-5 cents
+3 per cigar where the retail selling price is between 6-10 cents
+4 per cigar where the retail selling price is between 11-15 cents
+5 per cigar where the retail selling price is between 16-20 cents
+6 per cigar where the retail selling price is between 21-30 cents
+7 per cigar where the retail selling price is between 31-40 cents
+8 per cigar where the retail selling price is between 41-50cents
+9 per cigar where the retail selling price is between 51-60 cents
+10 per cigar where the retail selling price is over 60 cents
+11 for 1974 up to 1986 only - per cigar where the retail selling price is over 40 cents

@@ -1,0 +1,26 @@
+Title: NL 2022 c30, extension of reduced gasoline tax through March 31, 2023
+URL: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2022/2230.chp.htm
+Fetched: 2026-11-27
+SHA-256 of the original: f58b0ac3fa29a58445ff76d66f747cd293bddcc072fd0384aa7966abbc9e9259
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+CHAPTER 30
+
+AN ACT TO AMEND THE REVENUE ADMINISTRATION ACT NO. 2
+
+(Assented to November 9, 2022)
+
+Analysis
+
+1. S.51 Amdt.
+Tax levied on gasoline
+
+Be it enacted by the Lieutenant-Governor and House of Assembly in Legislative Session convened, as follows:
+
+SNL2009 cR-15.01
+as amended
+
+1. Subsection 51(2) of the Revenue Administration Act is amended by deleting the date "December 31, 2022" and substituting the date "March 31, 2023".
+
+©King's Printer

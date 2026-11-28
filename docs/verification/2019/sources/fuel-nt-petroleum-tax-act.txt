@@ -1,0 +1,449 @@
+Title: Petroleum Products and Carbon Tax Act
+URL: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/petroleum-products-carbon-tax/petroleum-products-carbon-tax.a.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 0268fab4b252d56302018766fcdfbeeff834399ea1b33d893a6b97036643b715
+Publication date modified: 2024-03-28
+PDF pages: 1-2,9-11 of 37
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 37 ---
+
+PETROLEUM PRODUCTS AND CARBON
+TAX ACT
+RSNWT 1988,c.P-5
+LOI DE LA TAXE SUR LES PRODUITS
+PÉTROLIERS ET LA TAXE SUR
+LE CARBONE
+LRTN-O 1988, ch. P-5
+AMENDED BY
+RSNWT 1988,c.23(Supp.)
+RSNWT 1988,c.79(Supp.)
+RSNWT 1988,c.89(Supp.)
+SNWT 1995,c.12
+In force August 1, 1995;
+SI-004-95
+SNWT 1994,c.34
+In force September 30, 1995;
+SI-012-95
+SNWT 1997,c.8
+SNWT 2004,c.11
+SNWT 2009,c.21
+In force October 27, 2009, except s.2,
+deemed in force July 16, 1991
+SNWT 2015,c.13
+In force April 1, 2016
+SI-001-2016
+SNWT 2019,c.25
+In force September 1, 2019
+SI-012-2019
+SNWT 2019,c.30
+In force January 1, 2020
+SI-019-2019
+SNWT 2023,c.11
+In force April 1, 2023
+SNWT 2023,c.30
+SNWT 2023,c.33
+In force April 1, 2023
+SI-003-2024
+MODIFIÉE PAR
+LRTN-O 1988, ch. 23 (Suppl.)
+LRTN-O 1988, ch. 79 (Suppl.)
+LRTN-O 1988, ch. 89 (Suppl.)
+LTN-O 1995, ch. 12
+En vigueur le 1er août 1995;
+TR-004-95
+LTN-O 1994, ch. 34
+En vigueur le 30 septembre 1995;
+TR-012-95
+LTN-O 1997, ch. 8
+LTN-O 2004, ch. 11
+LTN-O 2009, ch. 21
+En vigueur le 27 octobre 2009 sauf
+pour art. 2, réputé en vigueur le
+16 juillet 1991
+LTN-O 2015, ch. 13
+En vigueur le 1er avril 2016
+TR-001-2016
+L.T.N.-O 2019, ch. 25
+En vigueur le 1er septembre 2019
+TR-012-2019
+LTN-O 2019, ch. 30
+En vigueur le 1er janvier 2020
+TR-019-2019
+LTN-O 2023, ch. 11
+En vigueur le 1er avril 2023
+LTN-O 2023, ch. 30
+LTN-O 2023, ch. 33
+En vigueur le 1er avril 2023
+TR-003-2024
+
+--- PDF page 2 of 37 ---
+
+This consolidation is not an official statement of the
+law. It is an office consolidation prepared by
+Legislation Division, Department of Justice, for
+convenience only. The authoritative text of statutes can
+be ascertained from the Revised Statutes of the
+Northwest Territories, 1988 and the Annual Volumes of
+the Statutes of the Northwest Territories.
+Any Certified Bills not yet included in the Annual
+Volumes can be obtained through the Office of the
+Clerk of the Legislative Assembly.
+Certified Bills, copies of this consolidation and other
+G.N.W.T. legislation can be accessed online at
+https://www.justice.gov.nt.ca/en/browse/laws-and-leg
+islation/
+La présente codification administrative ne constitue pas
+le texte officiel de la loi; elle n’est établie qu’à titre
+documentaire par les Affaires législatives du ministère
+de la Justice. Seules les lois contenues dans les Lois
+révisées des Territoires du Nord-Ouest (1988) et dans
+les volumes annuels des Lois des Territoires du Nord-
+Ouest ont force de loi.
+Les projets de loi certifiés ne figurant pas dans les
+volumes annuels peuvent être obtenus en s’adressant au
+bureau du greffier de l’Assemblée législative.
+Les projets de loi certifiés, copies de la présente
+codification administrative et autres lois du G.T.N.-O.
+sont disponibles en ligne à l’adresse suivante :
+https://www.justice.gov.nt.ca/en/browse/laws-and-leg
+islation/
+
+--- PDF page 9 of 37 ---
+
+"Taxation Section" means the Taxation Section of the
+Taxation, Corporate Credit and Collections Division of
+the Department of Finance; (Service de la fiscalité)
+"vendor" means a person who sells or delivers
+petroleum products or natural gas in the Northwest
+Territories to a purchaser; (vendeur)
+"vessel" means any conveyance navigated in or on
+water and includes a ship, boat, canoe, raft or
+underwater boat. (navire)
+RSNWT 1988,c.89(Supp.),s.1; SNWT 1995, c.12,s.2;
+SNWT 2009,c.21,s.2(1),(2); SNWT 2019,c.25,
+s . 3 , 4 ( 1 ) , 5 ; S N W T 2 0 2 3 , c . 3 0 , s . 7 ( 2 ) ;
+SNWT 2023,c.33,s.2.
+«réservoir» Réservoir ou contenant qui est :
+a) soit originellement fourni par le fabricant
+d’une machine mobile, d’un avion ou
+d’un navire pour transporter le carburant
+nécessaire à leur propulsion;
+b) soit transporté sur ou dans une machine
+mobile et pouvant être facilement
+r a c c o r d é à s o n s y s t è m e
+d’approvisionnement. (fuel tank)
+«Service de la fiscalité» Le Service de la fiscalité de la
+Division de la fiscalité, du crédit et du recouvrement
+du ministère des Finances. (Taxation Section)
+«taxe» Taxe imposée au titre de la présente loi. (tax)
+«vendeur» Personne qui vend ou livre des produits
+pétroliers ou du gaz naturel à un acheteur dans les
+Territoires du Nord-Ouest. (vendor)
+LRTN-O 1988, ch. 89 (Suppl.), art. 1; LTN-O 1995,
+ch. 12, art. 2; LTN-O 2009, ch. 21, art. 2(1) et (2);
+LTN-O 2019, ch. 25, art. 3, 4(1) et 5; LTN-O 2023,
+ch. 30, art. 7(2); LTN-O 2023, ch. 33, art. 2.
+FUEL TAX
+SNWT 2019,c.25,s.6(1).
+TAXE SUR LE CARBURANT
+LTN-O 2019, ch. 25, art. 6(1).
+Fuel tax 2. (1) Subject to this section, there shall be imposed,
+levied and collected on all petroleum products, other
+than propane, butane or naphtha, that are delivered by
+a vendor to a purchaser, a fuel tax,
+(a) in the case of gasoline purchased at a
+location on the highway system, and used
+for any purpose other than for aviation
+purposes, at the rate of 17% of the
+taxable price per litre of gasoline, and
+where no taxable price per litre is
+prescribed, at the rate of $0.058 per litre;
+(b) in the case of gasoline not purchased at a
+location on the highway system, and used
+for any purpose other than for aviation
+purposes, at the rate of 0.6 times the rate
+of tax imposed on gasoline under
+paragraph (a);
+(c) in the case of petroleum products used
+for aviation purposes, at a rate of $0.01
+per litre;
+(d) in the case of petroleum products used in
+a railway locomotive, other than a
+vehicle used exclusively in a mine as
+defined in the Mine Health and Safety
+Act, at a rate of 1.07 times the rate of tax
+imposed on gasoline under paragraph (a);
+2. (1) Sous réserve du présent article, une taxe sur
+le carburant est instituée et perçue sur tous les produits
+pétroliers, à l’exception du propane, du butane ou du
+naphte délivrés, par un vendeur à un acheteur :
+a) au taux de 17 % du prix taxable par litre
+d’essence et, si un tel prix n’est pas
+prescrit, au taux de 0,058 $ le litre, dans
+le cas de l’essence achetée sur le réseau
+routier et non destinée à l’aviation;
+b) au taux de 0,6 fois le taux visé à
+l’alinéa a), dans le cas de l’essence non
+achetée sur le réseau routier et non
+destinée à l’aviation;
+c) au taux de 0,01 $ le litre, dans le cas des
+produits pétroliers destinés à l’aviation;
+d) au taux de 1,07 fois le taux visé à
+l’alinéa a), dans le cas des produits
+pétroliers utilisés par une locomotive,
+a ut r e q u’ un vé hi c ul e ut i l i sé
+exclusivement dans une mine au sens de
+la Loi sur la santé et la sécurité dans les
+mines;
+e) au taux de 0,85 fois le taux visé à
+l’alinéa a), dans le cas du carburant
+diesel utilisé par une machine mobile;
+f) au taux de 0,29 fois le taux visé à
+Taxe sur le
+carburant
+7
+
+--- PDF page 10 of 37 ---
+
+(e) in the case of diesel oil used in a mobile
+machine, at the rate of 0.85 times the rate
+of tax imposed on gasoline under
+paragraph (a); and
+(f) in the case of any petroleum products not
+falling under paragraphs (a) to (e), at the
+rate of 0.29 times the rate of tax imposed
+on gasoline under paragraph (a).
+l’alinéa a), dans le cas de tout produit
+pétrolier non visé par les alinéas a) à e).
+Multiple
+paragraphs (1.1) If the use of a petroleum product is taxable
+under more than one paragraph of subsection (1), it
+shall be taxed under the paragraph that occurs earliest
+in the subsection.
+(1.1) Si l’utilisation d’un produit pétrolier est
+taxable en vertu de plus d’un alinéa visé au
+paragraphe (1), elle l’est selon le premier alinéa
+applicable.
+Plusieurs
+alinéas
+applicables
+Computation
+of fuel tax (2) The fuel tax payable under subsection (1)
+shall be computed to the nearest tenth of a cent per
+litre, and for this purpose, 1/20 of a cent shall be
+computed as 1/10 of a cent.
+(2) La taxe sur le carburant payable aux termes
+du paragraphe (1) est calculée au dixième de cent près
+le litre et, à cette fin, un vingtième de cent vaut un
+dizième de cent.
+Calcul de
+la taxe sur le
+carburant
+Fuel tax on
+self-
+consumption
+by vendors,
+importers and
+producers
+(3) Subject to this section, every vendor, importer
+or producer shall, with respect to any petroleum
+products, other than propane, butane or naphtha that
+are used or consumed by himself or herself or his or
+her agents or employees, pay a fuel tax at the rate
+specified in the relevant paragraph of subsection (1).
+(3) Sous réserve du présent article, chaque
+vendeur, importateur ou producteur est assujetti à la taxe
+sur le carburant au taux mentionné à l’alinéa pertinent
+du paragraphe (1) sur tout produit pétrolier, autre que le
+propane, le butane et le naphte, utilisé ou consommé par
+lui-même, ses mandataires ou son personnel.
+Taxe sur le
+carburant
+sur la
+consommation
+personnelle
+(4) Repealed, RSNWT 1988,c.79(Supp.), s.3. (4) Abrogé, LRTN-O 1988, ch. 9 (Suppl.),
+art. 3.
+Hospitals (5) No fuel tax is payable in respect of petroleum
+products used or to be used by a hospital.
+(5) Aucune taxe sur le carburant n’est payable sur
+les produits pétroliers destinés aux hôpitaux.
+Hôpitaux
+Reserves (5.1) No fuel tax is payable in respect of petroleum
+products
+(a) delivered to an Indian or Indian band on
+a reserve; or
+(b) purchased by an Indian or Indian band on
+a reserve.
+(5.1) Aucune taxe sur le carburant n’est payable
+sur les produits pétroliers, selon le cas :
+a) délivrés sur une réserve à un Indien ou
+une bande;
+b) achetés sur une réserve par un Indien ou
+une bande.
+Réserves
+Municipalities,
+other
+authorities
+and visiting
+forces
+(6) No fuel tax is payable in respect of petroleum
+products used by
+(a) a municipality;
+(b) an authority recognized by the Minister
+under subsection (6.1) as representative
+of a community other than a
+municipality; or
+(c) a visiting force as defined in the Visiting
+Forces Act (Canada).
+(6) Aucune taxe sur le carburant n’est payable sur
+les produits pétroliers utilisés par, selon le cas :
+a) une municipalité;
+b) une autorité reconnue par le ministre en
+application du paragraphe (6.1) comme
+représentative d’une collectivité, autre
+qu’une municipalité;
+c) des forces étrangères au sens de la Loi
+sur les forces étrangères présentes au
+Canada (Canada).
+Municipalités,
+autres autorités
+et forces
+étrangères
+Minister may
+recognize
+authority
+(6.1) The Minister may, for the purposes of this
+section, recognize an authority as representative of a
+community other than a municipality.
+(6.1) Le ministre peut reconnaître, aux fins du
+présent article, une autorité comme représentative
+d’une collectivité, autre qu’une municipalité.
+Pouvoir du
+ministre de
+reconnaître
+une autorité
+8
+
+--- PDF page 11 of 37 ---
+
+Petroleum
+products for
+specified
+purposes
+(7) No fuel tax is payable in respect of petroleum
+products used or to be used
+(a) for the purpose of heating premises;
+(b) for lubricating purposes;
+(c) for laying or sprinkling on roads or
+streets; or
+(d) as cleaning fluids or solvents.
+RSNWT 1988,c.79(Supp.),s.3; SNWT 1997,c.8,
+s.26(3); SNWT 2004,c.11,s.15(2); SNWT 2009,
+c.21,s.2(2); SNWT 2019,c.25,s.6,7.
+(7) Aucune taxe sur le carburant n’est payable sur
+les produits pétroliers destinés :
+a) au chauffage de locaux;
+b) à être utilisés comme lubrifiant;
+c) à être répandus sur des routes ou des
+rues;
+d) à être utilisés comme liquide de
+nettoyage ou solvant.
+LRTN-O 1988, ch. 79 (Suppl.), art. 3; LTN-O 1997,
+ch. 8, art. 26(3); LTN-O 2004, ch. 11, art. 15(2);
+LTN-O 2009, ch. 21, art. 2(2); LTN-O 2019, ch. 25,
+art. 6 et 7.
+Produits
+pétroliers
+destinés
+à des fins
+spécifiques
+(8) Repealed, SNWT 2004,c.11,s.15(2). (8) Abrogé, LTN-O 2004, ch. 11, art. 15(2).
+CARBON TAX
+SNWT 2019,c.25,s.8.
+TAXE SUR LE CARBONE
+LTN-O 2019, ch. 25, art. 8.
+Tax on
+carbon 2.1. (1) Subject to this section, there shall be imposed,
+levied and collected on those petroleum products listed
+in the Schedule and on natural gas delivered by a
+vendor to a purchaser, a carbon tax, at the rate for that
+type of product as set out in the Schedule.
+2.1. (1) Sous réserve du présent article, une taxe sur
+le carbone est instituée et perçue sur tous les produits
+pétroliers mentionnés à l’annexe et sur le gaz naturel
+livrés par un vendeur à un acheteur au taux fixé à
+l’annexe pour ce type de produit.
+Taxe sur le
+carbone
+Carbon tax on
+self-
+consumption
+by vendors,
+importers and
+producers
+(2) Subject to this section, every vendor, importer
+or producer shall, with respect to any petroleum
+products listed in the Schedule or natural gas used or
+consumed by himself or herself or his or her agents or
+employees, pay a carbon tax at the rate for that type of
+product as set out in the Schedule.
+(2) Sous réserve du présent article, chaque
+vendeur, importateur ou producteur est assujetti à la
+taxe sur le carbone sur tout produit pétrolier mentionné
+à l’annexe ou gaz naturel utilisé ou consommé par
+lui-même, ses mandataires ou son personnel au taux
+prévu à l’annexe pour ce type de produit.
+Taxe sur le
+carbone sur la
+consommation
+personnelle
+Aviation gas or
+fuel (3) No carbon tax is payable in respect of aviation
+gasoline or aviation jet fuel.
+(3) Aucune taxe sur le carbone n’est payable sur
+l’essence d’aviation ou le carburant de turbo-moteur.
+Essence
+d’aviation ou
+carburant de
+turbo-moteur
+Indian or
+Indian band (4) No carbon tax is payable in respect of
+petroleum products or natural gas
+(a) delivered to an Indian or Indian band on
+a reserve; or
+(b) purchased by an Indian or Indian band on
+a reserve.
+(4) Aucune taxe sur le carbone n’est payable sur
+les produits pétroliers ou le gaz naturel, selon le cas :
+a) délivrés sur une réserve à un Indien ou
+une bande;
+b) achetés sur une réserve par un Indien ou
+une bande.
+Indien ou
+bande
+Visiting
+forces (5) No carbon tax is payable in respect of
+petroleum products or natural gas used by a visiting
+force as defined in the Visiting Forces Act (Canada).
+(5) Aucune taxe sur le carbone n’est payable sur
+les produits pétroliers ou le gaz naturel utilisés par des
+forces étrangères au sens de la Loi sur les forces
+étrangères présentes au Canada (Canada).
+Forces
+étrangères
+Pre-packaged
+container (6) No carbon tax is payable in respect of those
+fuels listed in the Schedule, when purchased in a
+sealed, pre-packaged container that holds not more
+than 10 litres of fuel. SNWT 2019,c.25,s.8.
+(6) Aucune taxe sur le carbone n’est payable sur
+les carburants mentionnés à l’annexe lorsqu’ils sont
+achetés dans des contenants scellés et préemballés qui
+contiennent un maximum de 10 litres de carburants.
+LTN-O 2019, ch. 25, art. 8.
+Contenant
+préemballé
+9

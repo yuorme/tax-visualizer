@@ -1,0 +1,215 @@
+Title: Yukon Municipal Act, December 2024 copy hosted by the Village of Carmacks: municipal taxation powers
+URL: https://carmacks.ca/vertical/sites/%7B31AAE0B8-AEF0-45C8-BD3F-AB4B6306DD21%7D/uploads/Yukon_Municipal_Act_December_2024.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 5f7283536d21fc52171ae9f7e18a1273170223769f9dcc2a4cb21378a152be39
+Publication date modified: 2024-04-26
+PDF pages: 2,125-126 of 192
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 192 ---
+
+Municipal Act Loi sur les municipalités
+INFORMATION INFORMATION
+UNOFFICIAL CONSOLIDATION OF THE STATUTES OF YUKON CODIFICATION NON OFFICIELLE DES LOIS DU YUKON
+c
+MUNICIPAL ACT LOI SUR LES MUNICIPALITÉS
+RSY 2002, c. 154; amended by SY 2003, c.11;
+SY 2007, c.13; SY 2008, c.18; SY 2012, c.14;
+SY 2014, c.15; SY 2015, c.12; SY 2016, c.8;
+SY 2022, c.2; SY 2023, c.5; SY 2024, c.6
+LRY 2002, ch. 154; modifiée par LY 2003, ch. 11;
+LY 2007, ch. 13; LY 2008, ch. 18; LY 2012, ch. 14;
+LY 2014, ch. 15; LY 2015, ch. 12; LY 2016, ch.8;
+LY 2022, ch. 2; LY 2023, ch. 5; LY 2024, ch. 6
+Please Note: This document, prepared by the Yukon
+Legislative Counsel Office, is an unofficial consolidation
+of this Act and includes any amendments to the Act that
+are in force and is current to: currency date.
+Veuillez noter: ce document préparé par le Bureau des
+conseillers législatifs du Yukon est une codification
+administrative de la présente loi, laquelle comporte les
+modifications à celle-ci qui sont en vigueur au : date en
+vigueur.
+For information concerning the date of assent or coming
+into force of the Act or any amendments, please see the
+Table of Public Statutes and the Annual Acts on the
+laws.yukon.ca web site. Links to amending legislation,
+where appropriate, are provided at the end of each
+section in this document.
+Pour l’information concernant la date de sanction ou la
+date d’entrée en vigueur de la loi, ou de ses
+modifications, veuillez consulter le tableau des lois
+d’intérêt public et des lois annuelles sur le site web
+laws.yukon.ca. Des liens vers les lois modificatives, le cas
+échéant, sont fournis à la fin de chaque article du
+présent document.
+If you find any errors or omissions in this consolidation,
+please contact:
+Si vous trouvez des erreurs ou des oublis dans cette
+codification, veuillez communiquer avec:
+Legislative Counsel Office
+Tel: (867) 667-8405
+Email: lco@gov.yk.ca
+le Bureau des conseillers législatifs
+Tél: (867) 667-8405
+courriel: lco@gov.yk.ca
+
+--- PDF page 125 of 192 ---
+
+Municipal Act Loi sur les municipalités
+PART 5 PARTIE 5
+Section 244 Article 244
+c UNOFFICIAL CONSOLIDATION OF THE STATUTES OF YUKON CODIFICATION NON OFFICIELLE DES LOIS DU YUKON Page 109
+(d) units in pooled funds managed by provincial
+municipal finance authorities.
+d) les unités de caisses en gestion commune gérées
+par les autorités provinciales responsables de la
+surveillance des finances municipales.
+[S.Y. 2002, c. 154, s. 243] [L.Y. 2002, ch. 154, art. 243]
+244 Reserve funds (Fonds de réserve)
+244 Reserve funds 244 Fonds de réserve
+(1) Council may by bylaw establish one or more reserve
+funds in the name of the municipality.
+(1) Le conseil peut, par arrêté, constituer un ou
+plusieurs fonds de réserve au nom de la municipalité.
+(2) A bylaw to establish a reserve fund shall specify (2) L’arrêté qui constitue un fonds de réserve précise :
+(a) the purpose for which the reserve fund is
+established;
+a) le but pour lequel le fonds est constitué;
+(b) whether or not the reserve fund is cash funded; b) une indication de la nature ⎯ en espèce ou
+autrement ⎯ du fonds de réserve;
+(c) the method of calculating contributions to the
+reserve fund; and
+c) le mode de calcul des contributions au fonds de
+réserve;
+(d) the criteria and conditions governing
+withdrawals from the reserve fund.
+d) les critères et modalités applicables aux retraits
+du fonds de réserve.
+[S.Y. 2002, c. 154, s. 244] [L.Y. 2002, ch. 154, art. 244]
+245 Grants and ot he r assistance (Subve ntions et autres formes d’aide)
+245 Grants and other assistance 245 Subventions et autres formes d’aide
+Council may by bylaw provide grants, gifts, or loans of
+money or municipal property or a guarantee of any
+borrowing within borrowing limits, including grants for
+property taxes or municipal service charges, as council
+considers expedient, to any person, institution,
+association, group, government, or body of any kind.
+Un conseil peut, par arrêté, accorder des subventions,
+des dons, des prêts d’argent ou de biens appartenant à
+la municipalité ou des garanties de prêt - sans toutefois
+dépasser sa limite d’emprunt - notamment des
+allégements de taxes foncières ou de redevances pour
+des services municipaux, selon ce qu’il estime indiqué, à
+toute personne, établissement, association ou à tout
+groupe, gouvernement ou organisme quel qu’il soit.
+[S.Y. 2015, c. 12, s. 84] [S.Y. 2002, c. 154, s. 245] [L.Y. 2015, ch. 12, art. 84] [L.Y. 2002, ch. 154, art. 245]
+DIVI SION 2 ( SE CTI ON 2)
+DIVISION 2 SECTION 2POWER S OF TAXATION AND OTH ER F ORM S OF MUNI CI PAL RE VENU E ( POUVOIRS D’IM POSITION ET AUTR ES FOR ME S D E RE VENU S MUN ICI PAU X)
+POWERS OF TAXATION AND OTHER FORMS OF
+MUNICIPAL REVENUE
+POUVOIRS D’IMPOSITION ET AUTRES FORMES DE
+REVENUS MUNICIPAUX246 Council ’s pow er of taxation (Pouvoir d’imposition d’un c onse il)
+246 Council’s power of taxation 246 Pouvoir d’imposition d’un conseil
+A council may, by bylaw and to the extent of its
+jurisdiction
+Dans les limites de sa compétence, un conseil peut, par
+arrêté :
+(a) in accordance with the Assessment and Taxation
+Act, levy a tax on any taxable real property
+within its municipal boundaries; and
+a) d’une part, imposer une taxe sur un bien réel
+imposable se trouvant dans les limites de sa
+municipalité en conformité avec la Loi sur
+l’évaluation et la taxation;
+(b) in accordance with the Assessment and Taxation
+Act, levy a local improvement tax.
+b) d’autre part, prélever une taxe d’amélioration
+locale en conformité avec la Loi sur l’évaluation
+et la taxation.
+[S.Y. 2015, c. 12, s. 85] [L.Y. 2015, ch. 12, art. 85]
+
+--- PDF page 126 of 192 ---
+
+Municipal Act Loi sur les municipalités
+PART 5 PARTIE 5
+Section 247 Article 247
+Page 110 UNOFFICIAL CONSOLIDATION OF THE STATUTES OF YUKON CODIFICATION NON OFFICIELLE DES LOIS DU YUKON
+c
+247 Tax defe rme nt agreem ent for seniors (E nte nte de re port de t axe f oncière pour l es aînés)
+247 Tax deferment agreement for seniors 247 Entente de report de taxe foncière pour
+les aînés
+(1) A council may, by bylaw, authorize its collector of
+taxes to enter into an agreement with a taxpayer, in
+accordance with the Seniors Property Tax Deferment
+Act, to defer the payment of taxes levied under
+section 246.
+(1) Un conseil peut, par arrêté, autoriser son percepteur
+de taxes à conclure une entente avec un contribuable, en
+conformité avec la Loi sur le report de la taxe foncière
+payable par les aînés, pour reporter le paiement de taxes
+imposées en vertu de l’article 246.
+(2) The Minister may make a loan to a municipality to
+compensate it for any loss of taxes it would have been
+entitled to receive but for an agreement entered into in
+accordance with subsection (1).
+(2) Le ministre peut consentir un prêt à une
+municipalité pour la dédommager pour les taxes qu’elle
+aurait été en droit de percevoir n’eût été d’une entente
+conclue en vertu du paragraphe (1).
+[S.Y. 2015, c. 12, s. 85] [L.Y. 2015, ch. 12, art. 85]
+248 Municipal serv ice c harges (Re dev ances pour des se rvices municipaux)
+248 Municipal service charges 248 Redevances pour des services municipaux
+(1) A council may, by bylaw and to the extent of its
+jurisdiction, impose a municipal service charge.
+(1) Dans la mesure de sa compétence, un conseil peut,
+par arrêté, imposer des redevances pour des services
+municipaux.
+(2) An unpaid municipal service charge may be collected
+in the same manner as an unpaid tax under the
+Assessment and Taxation Act.
+(2) Les redevances pour des services municipaux
+impayées peuvent être perçues de la même façon que
+des taxes impayées sous le régime de la Loi sur
+l’évaluation et la taxation.
+[S.Y. 2015, c. 12, s. 85] [L.Y. 2015, ch. 12, art. 85]
+DIVI SION 3 ( SE CTI ON 3)
+DIVISION 3 SECTION 3DEBT R ESTRICTI ONS (LI MITES À L’E NDETTE MENT )
+DEBT RESTRICTIONS LIMITES À L’ENDETTEMENT249 Liabilities in relation to re venues (E ndetteme nt m axim al)
+249 Liabilities in relation to revenues 249 Endettement maximal
+(1) Except as provided in this Act, the council shall not
+incur any current-year liability beyond the amount of the
+municipal revenue for the current year and any of the
+accumulated revenue surplus of prior years
+appropriated for the annual operating budget.
+(1) Il est interdit au conseil de s’engager pour un
+montant supérieur à celui des revenus de la municipalité
+pour l’année courante et de l’excédent accumulé du
+revenu des années antérieures affectés au budget annuel
+de fonctionnement, sauf en conformité avec la présente
+loi.
+(2) Despite subsection (1), the council may contract for
+the supply of materials, equipment, and services,
+professional or otherwise, required for the operation,
+maintenance, and administration of the municipality and
+of municipal property.
+[S.Y. 2002, c. 154, s. 249]
+(2) Malgré le paragraphe (1), le conseil peut signer un
+contrat en vue de la fourniture de matériaux,
+d’équipements et de services, notamment de services
+professionnels, nécessaires au fonctionnement, à
+l’entretien et à la gestion de la municipalité et de ses
+biens. L.Y. 2002, ch. 154, art. 249
+250 Borrowing for curre nt expendit ures (Em prunts)
+250 Borrowing for current expenditures 250 Emprunts
+(1) The council may by bylaw provide for the borrowing
+of any sums of money as may be required to meet the
+current budgeted expenditures of the municipality.
+(1) Le conseil peut prévoir, par arrêté, l’emprunt des
+sommes nécessaires pour faire face aux dépenses
+courantes de la municipalité prévues dans son budget.
+(2) The total of the outstanding liabilities incurred under
+subsection (1) shall not at any time exceed the sum of
+(2) Le total des obligations en cours contractées sous le
+régime du paragraphe (1) ne peut jamais dépasser le

@@ -1,0 +1,68 @@
+Title: ARTM Budget 2022: gasoline tax, printed page 16
+URL: https://www.artm.quebec/wp-content/uploads/2022/04/Budget_ARTM_2022.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: b6f419c077308a91b52d2ea09d2295b758f9b3bfb66bcc88dfbd864b13ecd3dc
+Publication date modified: 2022-04-29
+PDF pages: 18 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 24 ---
+
+Projetco doit également verser une contribution
+de 24,5 M$ à l’Autorité, au cours des années
+2019 à 2024, pour la mise en place des
+mesures d’atténuation.
+Depuis l’annonce des travaux du REM, en avril
+2018, l’Autorité a été au cœur de la coordination
+des efforts des organismes qui planifient et qui
+déploient les mesures d’atténuation en transport
+collectif pour le chantier du REM. En 2022, elle
+bénéficiera d’une aide financière de 16,2 M$ pour
+le déploiement de ces mesures d’atténuation.
+Contributions des automobilistes
+Pour assurer une partie du financement de
+ses activités, l’Autorité reçoit une contribution
+des automobilistes au transport collectif par le
+biais du droit d’immatriculation et de la taxe
+sur l’essence.
+Droit d’immatriculation
+Pour chaque véhicule de promenade de moins de
+3 000 kg immatriculé sur son territoire, l’Autorité
+reçoit un droit d’immatriculation de 30 $. Ces
+revenus sont estimés à 64,7 M$ en 2022, soit une
+croissance de 2,2 % par rapport au budget 2021.
+Taxe sur l’essence
+Pour chaque litre d’essence vendu sur son
+territoire, l’Autorité reçoit 0,03 $ par le biais d’une
+taxe dédiée. Ces revenus sont estimés à 84,7 M$
+en 2022, soit une croissance de 1,8 % par rapport
+à l’exercice précédent.
+Autres revenus
+Les autres revenus de l’Autorité s’élèvent à
+42,1 M$ en 2022. Ils sont composés des revenus
+autonomes et des revenus des services hors
+territoire. La hausse prévue de 4,8 M$ est liée
+en grande partie à l’augmentation des revenus
+de publicité.
+Revenus autonomes
+Les revenus autonomes de l’Autorité proviennent,
+entre autres, d’activités connexes aux services
+réguliers de transport collectif. Parmi ces activités
+générant des revenus, on compte notamment :
+› les services nolisés ;
+› la publicité dans le métro, les trains, les autobus
+et les abribus ;
+› la location d’espaces commerciaux associés
+aux services et aux équipements de
+transport collectif ;
+› les activités de formation et de consultation.
+Revenus des services hors territoire
+Afin d’assurer la continuité des services de
+transport collectif pour les territoires situés à
+l’extérieur de celui qui est sous la responsabilité
+de l’Autorité, des ententes ont été conclues avec
+ces municipalités qui sont desservies par exo.
+Les revenus de ces ententes généreront près de
+4,7 M$ pour l’année 2022.
+16 › Budget 2022

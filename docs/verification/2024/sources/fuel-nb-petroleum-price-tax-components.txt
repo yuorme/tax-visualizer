@@ -1,0 +1,169 @@
+Title: NBEUB petroleum price questions: taxes and clean-fuel compliance costs
+URL: https://nbeub.ca/petroleum-prices-questions-answers
+Fetched: 2026-11-27
+SHA-256 of the original: 81cb8e3d611855f140bcdab91f06a2d05e13a66f41a2c5c73ea3d8b35bd9c0dc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+| [image: nbeub]
+
+HOME | CAREERS | CONTACT US | | [image: YouTube]
+
+| | FRAN&Ccedil;AIS
+
+[image: about EUB]
+
+Who We Are
+Board Members
+Board Staff
+Video – Who We Are
+What We Do
+Annual Reports
+Careers
+
+- [image: acts & regulations]
+
+What We Regulate
+Energy & Utilities Board
+Act
+General Regulation
+Electricity
+Act
+General Regulation
+Transitional Transmission Tariff Regulation
+Reliability Standards Regulation
+Electricity from Renewable Resources Regulation
+Regulatory Variance Accounts and Deferral Account Regulation
+Energy Efficiency Regulation
+Gas Distribution
+Act
+Gas Distributor Marketing Regulation
+Gas Distribution & Marketers' Filing Regulation
+Gas Distribution Uniform Accounting Regulation
+Gas Distribution & Marketers' Schedule of Fees Regulation
+Single End Use Franchise Fee Adjustment
+Pipeline
+Act
+Pipeline Regulation
+Pipeline Filing Regulation
+Motor Carrier
+Act
+General Regulation
+Motor Vehicle
+Act
+Regulations
+Petroleum Products Pricing
+Act
+General Regulation
+Mining
+Mining Act
+Mining Lease Regulation
+Mining Forms Regulation
+
+- [image: regulatory proceedings]
+
+All Current and Past Matters and Decisions
+What is the Process of a Hearing
+
+- [image: rules & procedures]
+
+Rules of Procedure
+Rules of Procedure
+Practice Directives
+Procedural Forms
+Procedural Forms - Utility Matters
+Procedural Forms – Financial and Consumer Services
+Helpful Guides
+Participation in Proceedings
+The Hearing Process
+Video Conferences – Participant Guidelines
+
+- [image: consumer]
+
+Natural Gas Suppliers
+Current Petroleum Prices
+Past Petroleum Prices
+
+[image: https://nbeub.ca/uploads/images/headers/petroleum.jpg]
+
+ELECTRICITY | NATURAL GAS | PIPELINE | PETROLEUM | MOTOR CARRIER | MINING | FINANCIAL & CONSUMER SERVICES
+
+[image: Petroleum Retailer Reporting Portal] Access to the Petroleum Retailer Reporting Portal
+
+Petroleum Products
+Acts & Regulations
+Act
+Regulations
+Current Petroleum Prices
+Past Petroleum Prices
+07/01/2006 - Present
+Petroleum Prices - Questions and Answers
+Petroleum Industry Forms
+
+[image: regulatory proceedings] Click here to search for current & past matters and decisions
+
+Current Max Regular Self-serve is 156.5 Current Max ultra-low sulphur diesel Self-serve is 232.8 Current Max heating oil 229.1 CLICK HERE FOR ALL MAXIMUM PRICES
+
+| Petroleum Prices - Questions and Answers How are the maximum prices established? STEP 1: Calculating the Benchmark Price: Benchmark prices for refined petroleum products are based on the average prices on international markets where the product is sold in significant volumes. For motor fuels and furnace oil, the benchmark price is based on the average New York Harbour Price. The benchmark prices for mid-grade and premium gasoline include mark-ups established by Regulation. In the case of propane, the Sarnia, Ontario market price is used. The Board calculates weekly benchmark prices based on the average of its daily reference prices for the seven-day period, excluding the weekend, since the benchmark price of that petroleum product was last published. STEP 2: The Wholesale Margin is added: The maximum wholesale margin is added to the benchmark price. The maximum wholesale margin is 6.51 cents per litre for each type of motor fuel, 5.5 cents per litre for furnace oil and 25.0 cents per litre for propane. STEP 3: The Cost of Carbon Adjustor is added: The cost of carbon adjustor for motor fuels is added to the other prices. The cost of carbon adjustor is a monetary adjustment intended to mitigate the added costs for petroleum wholesalers and retailers to comply with federal carbon intensity standards imposed by the Clean Fuel Regulations under the Canadian Environmental Protection Act. The cost of carbon adjustor only applies to motor fuels. STEP 4: Taxes are added: Once the benchmark price, the maximum wholesale margin, and the cost of carbon adjustments are added together, all applicable taxes and fuel charges are applied. In the case of motor fuels, this includes the federal excise tax, the provincial gasoline and motive fuel tax, the federal fuel charge, and the harmonized sales tax (HST). For heating fuels, only the federal fuel charge and HST is added. This results in the maximum wholesale price. STEP 5: Setting the Maximum Retail Price: The retail margin is added to the maximum wholesale price. The maximum retail margin is 8.46 cents per litre for each type of motor fuel. In the case of full-service motor fuels, the retailer may also charge up to an additional 3.0 cents per litre. The HST is then applied to the retail mark-up to produce the maximum retail price. The process is the same for furnace oil and propane except that the maximum retail margins are higher. For furnace oil, the maximum retail margin is 27.21 cents per litre; for propane, the maximum retail margin is 25.0 cents per litre. STEP 6: Adding the Delivery Cost: Wholesalers are allowed to recover the actual cost of delivering petroleum products to various parts of the province, up to a maximum of 3.75 cents per litre for motor fuels. On Grand Manan Island, the maximum delivery cost is 5.0 cents per litre. Retailers are allowed to pass these delivery costs on to consumers. The maximum delivery cost for furnace oil is 5.0 cents per litre, and for propane, it is 10.0 cents per litre. The HST is then applied to the maximum delivery cost for each fuel type. STEP 7: Market Adjustor: The market adjustor has been set at 0.00 cents per litre as of December 20, 2022. It will be reset following a process that will be established by the Board. What are the cost of carbon calculations? STEP 1: Determine the clean fuels regulation credit price
+
+| Unit | Reference | Inputs | Source
+California LCFS credit | USD / tonne | A | TBD | Note 1
+California low carbon fuels intensity target | gCO2e/MJ | B | TBD | Note 2
+California renewable diesel carbon intensity | gCO2e/MJ | C | TBD | Note 3
+Difference | gCO2e/MJ | D = B - C
+California renewable diesel energy density | MJ / litre | E | 34.25 | Note 4
+Conversion factor | | F | 1,000,000 | Note 5
+Exchange Rate (weekly) | | G | TBD | Note 6
+Low carbon fuels standard credit price | $CDN / litre | H = A*D*E/F*G
+D4 RIN Value | USD / US gallon | I | TBD | Note 7
+Renewable diesel RIN eqivalence value | USD / US gallon | J | 1.7 | Note 8
+Exchange Rate (weekly) | | G | TBD | Note 6
+Conversion US gallon to litres | | K | 3.78541
+D4 RIN Price | $CDN / litre | L = I*J*G/K
+Interim clean fuel credit price | $CDN / litre | M = H + L
+
+STEP 2: Convert the credit price per litre calculated in Step 1 to a credit price per tonne
+
+| Unit | Reference | Inputs | Source
+Clean Fuels Regulation liquid class reference carbon intensity | gCO2e/MJ | N | TBD | Note 9
+Clean Fuels Regulation renewable diesel default carbon intensity | gCO2e/MJ | O | 35 | Note 10
+Incremental carbon intensity | gCO2e/MJ | P = N - O
+Clean Fuels Regulation renewable diesel energy density | MJ / litre | Q | 34.921 | Note 11
+Conversion factor | | F | 1,000,000 | Note 12
+CFR credit price per tonne | $CDN / tonne | R = M/P/Q*F
+
+STEP 3: Apply the CFR adjustor from Step 2 by fuel type (ULSD & gasoline)
+
+| Unit | Reference | Gasoline | ULSD
+Clean fuels regulations default (baseline) carbon intensity | gCO2e/MJ | S | 95.00 | 93.00 | Note 13
+Clean fuels regulations target | gCO2e/MJ | T | TBD | TBD | Note 14
+Incremental | gCO2e/MJ | U=S-T | 3.5 | 3.5
+Clean fuels regulation energy density | MJ / litre | V | 34.69 | 38.65 | Note 15
+Conversion factor | | F | 1,000,000 | 1,000,000 | Note 5
+Proposed Cost of Carbon Adjustor | $CDN / litre | W = R*U*V/F
+
+Notes:
+
+- California Air Resources Board: Weekly LCFS Credit Transfer Activity Report, Average Price (All Non Zero Transfers) (weekly
+- California Low Carbon Fuel Standard Regulation: Table 2. LCFS Carbon Intensity Benchmarks for 2011 to 2030 for Diesel Fuel and Fuels Used as a Substitute for Diesel Fuel (current year)
+- California Air Resources Board: LCFS Pathway Certified Carbon Intensities, Soybean and Soybean Oil Feedstock for Renewable Diesel (RND) (weekly)
+- Argus Air Daily: Methodology and Specifications Guide, Energy density of renewable diesel (129.65 MJ/gal / 3.7854 = 34.25 MJ/litre) (fixed)
+- Convert tonnes to gCO2e/MJ - divide by 1 million
+- Weekly USD/$CDN exchange rate (Bank of Canada), corresponding to weekly LCFS Credit Transfer Price (weekly)
+- Weekly average biomass-based diesel (D4) RIN price (current year), Source: Argus Americas Biofuels, corresponding to weekly LCFS Credit Transfer Price (weekly)
+- US Code of Federal Regulations, Equivalence values for renewable fuel, §80.1415(b)(4) (fixed)
+- Clean Fuel Regulations, Schedule 1, Reference Carbon Intensity, Liquid class (current year)
+- Clean Fuel Regulations, Section 170(1), liquid class default carbon intensity (fixed)
+- Clean Fuel Regulations, Schedule 2, Energy Density of Fuels (Item 10 – Hydrogenation-derived renewable diesel) (fixed)
+- Convert gCO2e/MJ to tonnes - multiply by 1 million
+- Clean Fuel Regulations, Section 5(3), Baseline Carbon-Intensity (fixed)
+- Clean Fuel Regulations, Section 5(1), Fuel Carbon-Intensity Limits (current year)
+- Clean Fuel Regulations, Schedule 2, Energy Density of Fuels (Item 9 – Gasoline and Item 13 - Diesel) (fixed)
+
+About the EUB | | | Acts & Regulations | | | Regulatory Proceedings | | | Procedural Rules | | | Consumer
+
+Electricity | | | Natural Gas | | | Pipeline | | | Petroleum | | | Motor Carrier
+
+Links | | | Sitemap | | | Disclaimer | | | Français
+
+| [image: NBEUB] | | © 2026 New Brunswick Energy & Utilities Board. All rights reserved.

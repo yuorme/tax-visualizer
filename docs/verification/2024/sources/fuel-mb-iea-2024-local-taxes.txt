@@ -1,0 +1,60 @@
+Title: IEA Energy Prices April 2024 edition, Canada excise tax municipalities
+URL: https://iea.blob.core.windows.net/assets/eae8fd6e-371f-4daf-a87f-4d75a72334ac/EnergyPricesDocumentation.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: ef0aba1fcb9db2e51a2e9457b6c78a48f71b6db67d6a9bef701fef322998642f
+Publication date modified: 2024-04-25
+PDF pages: 1,93 of 607
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 607 ---
+
+Energy Prices
+April 2024 edition
+Database documentation
+
+--- PDF page 93 of 607 ---
+
+Energy prices 2024 edition
+PAGE | 93
+IEA. All rights reserved.
+On 1 April 1997, Newfoundland and Labrador, Nova Scotia and New Brunswick
+introduced a Harmonized Sales Tax/Taxe de Vente Harmonisée (HST/TVH),
+effectively merging their provincial sales taxes with the GST/TPS. The system was
+introduced in Ontario and British Columbia on 1 July 2010, and on 1 April 2013, in
+Prince Edward Island. On 1 April 2013, British Columbia reverted to the previous
+system following a provincial referendum. HST/TVH revenues are collected by the
+Canada Revenue Agency, which then transfers the provincial component back to
+the provinces.
+In Canada’s four Atlantic Provinces (Nova Scotia, Newfoundland and Labrador,
+New Brunswick and Prince Edward Island), natural gas and light fuel oil for heating
+are exempt from the provincial component of HST/TVH. For these products, only
+the GST/TPS rate applies.
+Nunavut, Yukon and the Northwest Territories cannot levy PST on account of their
+non-provincial status. In these regions, only the GST/TPS applies.
+Alberta is the only province where PST is effectively not levied.
+In Quebec, both GST/TPS and the Quebec Sales Tax/ Taxe de vente du Québec
+(QST/TVQ) are collected by Revenu Québec, which then transfers GST revenue
+to the federal government.
+The table at the end of this section shows the effective total VAT-equivalent tax
+levied in each province and territory.
+Excise tax
+Excise taxes in Canada are levied on oil products at national and provincial levels.
+Three municipalities in Canada (Vancouver, Victoria and Montréal) levy additional
+taxes on fuel consumption sold within municipal boundaries. In general, provincial
+fuel taxes are set at a higher rate than federal taxes.
+There are no national-level excise taxes on natural gas, coal and electricity.
+Tax applicability table (not exhaustive)
+HSFO/LSFO
+LFO
+Diesel
+Gasoline
+LPG
+Natural gas
+Steam coal
+Coking coal
+Electricity
+Federal
+excise
+taxes
+× ×
