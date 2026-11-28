@@ -1,0 +1,59 @@
+Title: Review of Early COVID-19 Emergency Support Programs
+URL: https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/services-policies-for-government/internal-corporate-services/internal-audits/covid19-emergency-support-review.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 831004678c354bd048ee5ebea7b91a3fc65c090ee805403db5a3fcfcd54c06fb
+Publication date modified: 2021-10-07
+PDF pages: 1,10 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 31 ---
+
+REVIEW OF:
+Early COVID-19
+Emergency Support
+Programs
+
+--- PDF page 10 of 31 ---
+
+REVIEW OF EARLY COVID-19 EMERGENCY SUPPORT PROGRAMS ● SEPTEMBER 2021 │ 8
+1.1 Temporary COVID-19 Crisis Supplement
+The Ministry of Social Development and Poverty Reduction (SDPR) focuses on
+reducing poverty, creating opportunities and supporting vulnerable clients. SDPR’s
+clients have incomes below the poverty line and the pandemic increased the
+challenges and barriers already faced by this population, including disruptions to
+the supports they rely upon, such as food banks and other community programs.
+In response, SDPR created a monthly $300 Temporary COVID-19 Crisis Supplement
+(Crisis Supplement) designed to support vulnerable British Columbians. Qualifying
+recipients included approximately 200,000 clients who receive Income or Disability
+Assistance and nearly 60,000 individuals who receive the Senior’s Supplement.1
+Individuals received the Crisis Supplement through a temporary addition to their
+monthly income support cheques.
+The Crisis Supplement was approved by Treasury Board on March 27, 2020 and
+announced to the public April 2020. It was first delivered between April and June
+2020 and subsequently extended through to December 2020.2 In total, $630 million
+in support was provided through the Crisis Supplement.
+1.2 Temporary Emergency Funding
+The Ministry of Children and Family Development (MCFD) supports children, youth
+and families throughout the Province. As of March 18, 2020, the Provincial Health
+Officer advised that some childcare providers should remain operational to provide
+services to essential service staff and parents who were unable to keep their
+children at home.
+Providers that closed still needed to pay for their fixed costs such as rent, insurance
+and basic utilities in order to support their eventual reopening. Providers that
+remained open also incurred wages, supplies and other incremental costs
+associated with the pandemic such as masks and additional cleaning. A significant
+number of parents kept their children at home, therefore the providers who
+remained open also encountered reductions in their revenues. To address these
+challenges, MCFD created the Temporary Emergency Funding (TEF) program. For
+those providers who decided or were required to close, funding was provided to
+help ensure they would be able to eventually reopen. Additional funding was
+provided to those who remained open to help promote MCFD’s goal of ensuring
+childcare was available to those parents, including essential service workers, who
+could not keep their children at home.
+1 The Senior’s Supplement is a provincial top-up to the federal Old Age Security/Guaranteed Income Supplement
+payment. The Senior’s Supplement provides for a minimum income level for BC residents and is paid to
+low-income residents who are ages 65 years or older and are receiving the above federal benefits.
+2 From January to March 2021 SDPR clients received a $150 per month recovery supplement. In April 2021,
+permanent rate increases were introduced to each of the Income Assistance, Disability Assistance and Senior’s
+Supplement supports.

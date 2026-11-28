@@ -1,0 +1,45 @@
+Title: This webpage was last updated: October 1, 2020
+URL: https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/policies-for-government/bc-employment-assistance-policy-procedure-manual/archived-rate-tables/seniorssupplementratetable_20201001.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 623cde84c660ed11e1ccee06c5018b1122ebfacc6d05916bedd1028c42ca5cb4
+Publication date modified: 2021-01-14
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+This webpage was last updated: October 1, 2020
+Senior's Supplement Rate Table
+Effective: October 1, 2020
+The following table shows how to calculate the Senior’s Supplement (SS) based on October 1, 2020 federal
+Old Age Security (OAS)/Guaranteed Income Supplement (GIS)/Allowance payment levels.
+The asterisk indicates the most recent rate table changes
+Supplement
+Single
+or married to spouse not on
+OAS/GIS/Allowance
+Married
+(both on OAS/GIS)
+(each) x 2 = Couple
+Married (Spouse on
+Allowance)
+Pensioner
+Married (Spouse on
+Allowance)
+Spouse
+OAS *$614.14 *$614.14 *$614.14 *$614.14
+GIS +*$917.29 +*$552.18 +*$552.18 +*$552.18
+*$1,531.43 *$1,166.32 *$1,166.32 *$1,166.32
+Seniors
+Supplement +$49.30 +$60.25 +$60.25 +$49.83
+*$1,226.57 +*$1,216.15
+Guaranteed
+Totals = *$1,580.73 =*$2,453.14 =*$2,442.72
+OAS/GIS/Allowance are reviewed for adjustment quarterly.
+Notes:
+In cases where the family unit consists of a couple where one adult only receives OAS/GIS/Allowance and the
+Senior's Supplement and the family receives top up from BCEA, the system will automatically deduct these
+payments. Deductions are first taken from the family’s support portion, then the shelter portion. Any remaining
+entitlement will be paid by the system.
+BC Seniors Supplement Rates by Income and Marital Status are available here.
