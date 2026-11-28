@@ -54,7 +54,8 @@ const federal = {
   2023: {
     thresholds: [53359, 106717, 165430, 235675],
     first: 0.15,
-    bpa: [15000, 13521],
+    // Final CRA worksheet p.3, line 30000; docs/verification/287-bpa-2023.md.
+    bpa: [15000, 13520],
     employment: 1368,
     ympe: 66600,
     yampe: 66600,
