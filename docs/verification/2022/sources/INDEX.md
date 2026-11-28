@@ -21,6 +21,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 7, 2022, Zone 1 provincial tax | https://nsuarb.novascotia.ca/sites/default/files/gasprice_effective_Jan_7_22.pdf | 2026-11-27 | `3f9a8720ec4d9bb2a36385b4fe15fd62df94c735b8f6c4d5ccdb142089cb6a51` |
 | [fuel-bc-icbc-relief-rebate](fuel-bc-icbc-relief-rebate.txt) | ICBC relief rebate coming for drivers: March 25, 2022 | https://news.gov.bc.ca/releases/2022pssg0016-000430 | 2026-11-27 | `f416e640e43346ab495917a89ee657494684fff1289b6a14db4c32bcb9d80c5c` |
 | [fuel-bc-translink-2022-investment-plan](fuel-bc-translink-2022-investment-plan.txt) | TransLink 2022 Investment Plan: Motor Fuel Tax, printed page 48 | https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/council-minutes-and-reports/2022/may/annex-a--investment-plan-20222031-investment-plan.pdf | 2026-11-27 | `9f523cfc5f8ee138bfc890973a178847133ecf4823559baa64f1828dd11d2480` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
