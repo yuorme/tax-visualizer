@@ -2,11 +2,12 @@
 
 ## Coverage and evidence
 
-The 2025 claimant rules are verified against cached CRA guides and forms. The same rules are enabled in 2026
+The 2019–2025 claimant rules are verified against cached CRA guides and forms; the
+[historical back-fill](241-history/README.md) covers #241 and PE's young-child claimant rule in #182.
+The same rules are enabled in 2026
 as **provisional continuations**, with `estimated: true` on each claimant program. CRA's 2026 return guides/forms
-are not yet published; this is not verification of the 2026 return rules. All 2019–2024 data and goldens remain
-unchanged. No senior transfers are implemented, and the existing single-parent child eligibility/counting model
-is outside this spouse-allocation change.
+are not yet published; this is not verification of the 2026 return rules. The historical back-fill does not
+enable senior features or extend the existing single-parent child eligibility/counting model.
 
 | Program | 2025 source | Claimant and transfer rule |
 | --- | --- | --- |
@@ -15,7 +16,7 @@ is outside this spouse-allocation change.
 | NU child | 5014-PC line 58230; NU(S2) lines 1, 6–13 | Lower net income initially; unused base transfers |
 | NS reduction | NS428 pp. 3–4; 5003-PC reduction section | Either spouse; no unused-reduction transfer |
 | NB reduction | NB428 lines 68, 86, 88–90; 5004-PC | Either spouse; unused reduction transfers |
-| NL reduction | NL428 lines 86, 103, 106–108; 5001-PC | Either spouse; unused reduction transfers |
+| NL reduction | NL428 lines 86, 104, 106–108; 5001-PC | Either spouse; unused reduction transfers |
 | PE reduction | PE428 lines 66, 87, 99–101; 5002-PC | Either spouse; unused reduction transfers |
 | ON child reduction | ON428 p. 3, lines 75–76 | Higher net income; existing behavior retained |
 | Federal spouse | TD1 2026 line 7 | Supporting spouse; existing higher-net-income proxy retained |
@@ -227,8 +228,8 @@ The full T2036 cap passes every unrelated locked baseline, so no transfer-only f
 ## Deferred work and issue handoff
 
 Finding 5 is resolved: the child-claimant tooltip refers to each program's claimant and transfer rules when
-the year's data includes a child-amount claimant program (2025–2026). For 2019–2024, it retains "are claimed
-by the parent who claims the children". Regression tests pin the wording for all eight years.
+the year's data includes a child-amount claimant program (now 2019–2026, following #241/#182).
+Regression tests pin that wording for all eight years.
 
 Finding 8: PE428 line 58230 amount for young children is tracked in #162.
 
