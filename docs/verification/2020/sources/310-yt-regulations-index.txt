@@ -1,0 +1,19 @@
+Title: Yukon Index of Regulations H: Home Owners Grant Regulation history
+URL: https://laws.yukon.ca/cms/index.php?id=195%3Aindex-of-regulations-h&view=article
+Fetched: 2026-11-28
+Evidence: Factual paraphrase of the official table read with the web reader.
+SHA-256 of the original: unavailable (npm run fetch-source returned HTTP 403)
+================================================================================
+
+Location: introductory currency statement and Home Owners Grant Act entry,
+between Historic Resources Act and Hospital Act.
+
+The index identifies the Home Owners Grant Regulation as OIC 2013/13, effective
+January 18, 2013, with the publication/update date March 31, 2013. There is no
+amending order listed under that regulation. The index's stated currency date is
+September 30, 2026. This is evidence of continuity across 2019-2025, not a new
+regulation effective in 2020.
+
+The older static regs_h.html page is current only to March 31, 2020. The URL above
+is the current history table; do not treat the static page as current legislation.
+This is a paraphrase, not the original page bytes or an original-file hash.

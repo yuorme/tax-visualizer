@@ -1,0 +1,18 @@
+Title: Yukon Table of Public Statutes H: Home Owners Grant Act history
+URL: https://laws.yukon.ca/cms/index.php?catid=95&id=249%3Atable-of-public-statutes-h&view=article
+Fetched: 2026-11-28
+Evidence: Factual paraphrase of the official table read with the web reader.
+SHA-256 of the original: unavailable (npm run fetch-source returned HTTP 403)
+================================================================================
+
+Location: introductory paragraphs and the Home Owners Grant Act entry, between
+Historic Resources Act and Hospital Act.
+
+The introduction states that Acts in the Revised Statutes of Yukon 2002 came into
+force on January 1, 2003. The table lists the Home Owners Grant Act as RSY 2002,
+chapter 110. Its only listed amendment is to section 3, by SY 2009, chapter 21,
+section 6. It lists no amendment to sections 1, 2 or 4-10 during 2019-2025.
+
+The amending Act itself, cached as 310-yt-hog-2009-amendment.txt, shows that the
+section 3 amendment changes the department's name. It does not change the deadline.
+This is a paraphrase, not the original page bytes or an original-file hash.

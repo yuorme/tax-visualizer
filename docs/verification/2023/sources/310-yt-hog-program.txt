@@ -1,0 +1,61 @@
+Title: Apply for Home Owners Grant (official page archived 2023)
+URL: https://web.archive.org/web/20230828233524id_/https://yukon.ca/en/housing-and-property/property-tax-and-assessments/apply-home-owners-grant
+Fetched: 2026-11-28
+SHA-256 of the original: f3bf192d82f186978d56cc057d0a50dc031440c3fc12c66302c9e999a034c2bc
+Publication date modified: 2023-05-15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Apply for Home Owners Grant
+
+You may be eligible for a Home Owners Grant for the 2023 tax year. The deadline for the Home Owners Grant application is February 15, 2024.
+
+### What is the Home Owners Grant?
+
+The Home Owners Grant reduces the amount of property tax you pay for your principal residence. It's available to homeowners that pay property taxes to a municipality or to the Government of Yukon if they live in a rural area.
+
+The main residence is the only portion of a mixed-use or agricultural property that is eligible for the Home Owners Grant.
+
+Eligible individuals can receive up to 50% of the property taxes owing on their residence to a maximum of $450 and subject to a $100 minimum tax. Eligible individuals 65+ can receive up to 75% of the property taxes owing on their residence to a maximum of $500.
+
+## Eligibility
+
+Apply for 1 grant each year if you:
+
+- are a Yukon homeowner;
+- have paid property taxes in full; and
+- lived in your home for 184 days (6 months) of the tax year.
+
+## Apply for a Home Owners Grant
+
+Your Home Owners Grant application is attached to your property tax notice. If you have lost your property tax notice, you can get the Home Owners Grant application here.
+
+The application must be received by the Yukon government or postmarked no later than February 15 in the year following the tax year for which the application is being made.
+
+### You pay your property taxes in person
+
+We are open from Monday to Friday, 8:30 a.m. to 5 p.m at 308 Steele Street, 1st floor.
+
+1. Bring your property tax notice to our office when you go to pay. Sign your application and attach it to your payment.
+
+2. The grant will be deducted from the total amount of taxes you owe.
+
+3. You will pay the remainder.
+
+Rural property taxes: The Home Owners Grant is deducted from your rural property taxes when you pay in person.
+
+If your property is located within a municipality, you need to pay your taxes at your municipal office.
+
+### You pay your property taxes through your mortgage company
+
+- You will get your property tax notice in the mail shortly after May 15.
+- Your mortgage company's name should appear on the bottom portion of the notice in the section called 'Copy of notice sent to.'
+- Submit your signed grant application to us no later than June 10 to ensure your mortgage company will pay the taxes less the grant.
+
+Contact:
+
+For questions about applying for a Home Owners Grant email assessment.taxation@yukon.ca or call 867-667-5268 or toll free in Yukon: 1-800-661-0408, ext. 5268.
+
+Related tasks:
+Pay rural property taxes
+Pay property taxes
