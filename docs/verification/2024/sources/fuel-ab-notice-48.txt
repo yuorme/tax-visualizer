@@ -1,0 +1,52 @@
+Title: Alberta Fuel Tax Act - Special Notice Vol 1 No 48 - Collection and Remittance of Alberta Fuel Tax resumes January 1, 2024
+URL: https://open.alberta.ca/dataset/dfaee45d-4eb5-471d-a2cc-1c1930a667f8/resource/d70f4470-77ad-44ed-8d3f-2c4cce7760cf/download/tbf-tra-fuel-tax-act-special-notice-vol-1-no-48-2023-12.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: a7e868817dfc3323f1999f5ac9a2ebade64f41621e0e18423453949f6c8f31e8
+Publication date modified: 2023-12-19
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Visit https://www.alberta.ca/fuel-tax.aspx for more information
+©2023 Government of Alberta | December 19, 2023 | Treasury Board and Finance
+Classification: Public
+Alberta Fuel Tax Act
+Special Notice Vol. 1 No. 48
+Collection and Remittance of Alberta Fuel Tax Resumes January 1, 2024
+Issued: December 19, 2023
+Important information
+This special notice is intended to explain legislation and provide specific information. Every effort has been made to ensure the
+contents are accurate. However, if a discrepancy should occur in interpretation between this special notice and governing
+legislation, the legislation takes precedence.
+Collection and Remittance of Alberta Fuel Tax Resumes January 1, 2024
+Further to the extension of the fuel tax relief explained in Special Notice Vol. 1 No. 47, the Government of Alberta will resume
+collecting fuel tax effective the beginning of day on January 1, 2024 at the rate of $0.09 per litre on clear gasoline and diesel,
+ethanol, ethanol blended gasoline, biodiesel, blended diesel, methanol and condensate used to generate power in an internal
+combustion or turbine engine. The fuel tax rate applicable to marked gasoline and diesel remains at nil.
+Direct remitters and other fuel sellers normally required to report, collect and remit fuel tax in respect of an applicable fuel must
+resume collecting and remitting the fuel tax at the rate of $0.09 per litre effective January 1, 2024. Similarly, consumers (including
+direct remitters) of methanol or condensate used to generate motive power in an internal combustion or turbine engine, who file
+consumer returns to report fuel volumes, must resume remitting fuel tax to TRA on those volumes.
+Fuel retailers should resume charging the fuel tax to consumers at the pump effective January 1, 2024.
+Inventory Declarations and Fuel Tax Due by January 31, 2024
+Fuel sellers and retailers who hold unsold inventory of an applicable fuel that was purchased before January 1, 2024, are
+required to report those litres of fuel by completing and submitting to TRA a fuel tax online inventory declaration, and must remit
+the tax owing on that fuel, on or before January 31, 2024. The inventory declaration will be available on the Fuel tax – Fuel
+sellers page of the Government of Alberta website on January 1, 2024. For information on how to remit fuel tax to TRA, refer to
+the ‘Making payments to Tax and Revenue Administration’ page of the website.
+Fuel sellers and retailers must maintain records supporting the amounts reported on their inventory declaration, including
+information to support the quantity of the applicable fuels held in inventory at the close of business on December 31, 2023.
+Supporting documentation does not need to be submitted to TRA at the time the inventory declaration is submitted but must be
+made available to TRA upon request.
+Additional Information
+The fuel tax rate is reviewed on a quarterly basis and may increase or decrease depending on the average price of West Texas
+Intermediate for the most recent 20 trading days before the 16th day of the calendar month that immediately precedes the
+particular calendar quarter. Future changes to the fuel tax rate will be announced as and when required. For additional
+information on fuel tax relief in Alberta, refer to the Affordability Action Plan page of the Government of Alberta website. For
+current and historical fuel tax rates, refer to the Tax, levy, and prescribed interest rates page of the website.
+For additional information on Alberta’s fuel tax program, refer to the Fuel Tax page of the website, including Information Circular
+FT-1, Overview of Fuel Tax. Information for direct remitters and other fuel sellers is available on the Fuel tax – Fuel sellers page
+of the website. Information for consumers required to report fuel tax is available on the Fuel tax – Consumers page of the
+website.

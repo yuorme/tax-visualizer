@@ -1,0 +1,52 @@
+Title: Alberta Fuel Tax - Special Notice Vol. 1 No. 50 - Increase to Alberta Fuel Tax Rates effective April 1, 2024
+URL: https://open.alberta.ca/dataset/e9d6e1b4-9e55-4fb4-8902-29b2e5ab1c3d/resource/dbb97343-c564-4abd-985c-ac44a5557f20/download/tbf-tra-fuel-tax-act-special-notice-vol-1-no-50-2024-03.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 3cd0cf14453f6f66db302eecba07d5e0a6da3a7f9e70236d08b25f960b2e6508
+Publication date modified: 2024-03-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Visit alberta.ca/fuel-tax for more information
+©2024 Government of Alberta | March 21, 2024 | Treasury Board and Finance
+Classification: Public
+Alberta Fuel Tax Act
+Special Notice Vol. 1 No. 50
+Increase to Alberta Fuel Tax Rates Effective April 1, 2024
+Issued: March 21, 2024
+Important information
+This special notice is intended to explain legislation and provide specific information. Every effort has been made to ensure the
+contents are accurate. However, if a discrepancy should occur in interpretation between this special notice and governing
+legislation, the legislation takes precedence.
+Increase to Alberta Fuel Tax Rate
+Effective the beginning of day on April 1, 2024, Alberta’s fuel tax rate is increasing from $0.09 per litre to $0.13 per litre. The rate
+increase applies to clear gasoline and diesel, ethanol, ethanol blended gasoline, biodiesel, blended diesel, methanol and
+condensate used to generate power in an internal combustion or turbine engine.
+The effective rate of fuel tax applicable to marked gasoline and diesel, after applying the tax-exempt consumer exemption, will
+be $0.04 per litre.
+Fuel retailers should increase the rate of fuel tax charged to consumers at the pump to $0.13 per litre effective the beginning of
+day on April 1, 2024.
+Inventory Declarations and Fuel Tax Due by May 1, 2024
+Fuel sellers and retailers who hold unsold inventory of an applicable fuel that was purchased before April 1, 2024, are required
+to report those litres of fuel by completing and submitting to TRA a fuel tax online inventory declaration, and must remit the tax
+owing on that fuel, on or before May 1, 2024. As explained in Special Notice Vol. 1 No. 49, Changes to Filing Requirements for
+Alberta Fuel Tax Inventory Declarations, inventory declarations must be filed electronically through the Tax and Revenue
+Administration Client Self-Service (TRACS) secure online portal using the ‘File inventory declaration’ feature. For information on
+how to access TRACS, refer to the TRACS page of the Government of Alberta website.
+For information on how to remit fuel tax, refer to the ‘Making payments to Tax and Revenue Administration’ page of the website.
+Fuel sellers and retailers must maintain records supporting the amounts reported on their inventory declaration, including
+information to support the quantity of the applicable fuels held in inventory at the close of business on March 31, 2024. Supporting
+documentation does not need to be submitted to TRA at the time the inventory declaration is submitted but must be made
+available to TRA upon request.
+Additional Information
+The fuel tax rate is reviewed on a quarterly basis and may increase or decrease depending on the average price of West Texas
+Intermediate for the most recent 20 trading days before the 16th day of the calendar month that immediately precedes the
+particular calendar quarter. Future changes to the fuel tax rate will be announced as and when required. For additional
+information on fuel tax relief in Alberta, refer to the Affordability Action Plan page of the Government of Alberta website. For
+current and historical fuel tax rates, refer to the Tax, levy, and prescribed interest rates page of the website.
+For additional information on Alberta’s fuel tax program, refer to the Fuel Tax page of the website, including Information Circular
+FT-1, Overview of Fuel Tax. Information for direct remitters and other fuel sellers is available on the Fuel tax – Fuel sellers page
+of the website. Information for consumers required to report fuel tax is available on the Fuel tax – Consumers page of the
+website.
