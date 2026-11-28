@@ -242,8 +242,10 @@ Chromium launch was denied by the macOS sandbox; rerunning `npm run e2e` with es
 All six pasted YAML blocks parse, use the same claimant settings as 2025 and preserve the existing historical
 child/reduction amounts. Every local evidence link resolves. Fresh downloads of all six PE428 PDFs match
 their existing cached SHA-256 hashes; page-four figures were checked visually. The only index changes add
-the 13 new source rows; all pre-existing index content is preserved. The `origin/main` merge check reported
-already up to date. Scope classification is `docs_only=false` because of the new `.txt` source extracts.
+the 13 new source rows; all pre-existing index content is preserved. Merged current `origin/main` before
+pushing, retaining the concurrent QC research/cache rows. That merge changed documentation only; the
+application files tested above are unchanged. Documentation validation and `npm ci` were repeated after
+the merge. Scope classification is `docs_only=false` because of the new `.txt` source extracts.
 
 [g19]: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-19e.pdf
 [g20]: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf
