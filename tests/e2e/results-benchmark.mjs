@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { chromium } from "playwright";
-import { BASE_TRIALS, profiles } from "./results-profiles.mjs";
+import { profiles } from "./results-profiles.mjs";
 
 const [htmlPath = "dist/index.html", resultsPath] = process.argv.slice(2);
 const html = fs.readFileSync(htmlPath, "utf8");
@@ -34,10 +34,15 @@ try {
             if (!event.target.matches(selector)) return;
             const start = performance.now();
             const trusted = event.isTrusted;
-            window.resultTiming = new Promise(resolve => {
+            window.resultTiming = new Promise((resolve, reject) => {
+              const timer = setTimeout(() => {
+                observer.disconnect();
+                reject(new Error("Results did not finish within 30 seconds"));
+              }, 30_000);
               const observer = new MutationObserver(() => {
                 if (document.body.dataset.calculating !== "false") return;
                 observer.disconnect();
+                clearTimeout(timer);
                 resolve({ ms: performance.now() - start, trusted });
               });
               observer.observe(document.body, { attributes: true, attributeFilter: ["data-calculating"] });
@@ -53,7 +58,7 @@ try {
     const initial = await page.evaluate(() => window.results.at(-1));
     assert.equal(initial.answer.results.length, 13);
     const timings = [];
-    for (const value of values.slice(0, BASE_TRIALS)) {
+    for (const value of values) {
       await page.fill(selector, String(value));
       const timing = await page.evaluate(() => window.resultTiming);
       assert.ok(timing.trusted);

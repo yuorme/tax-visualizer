@@ -1,5 +1,5 @@
-// The issue #259 audit couple and its zero-pension control. The Quebec profile shows both
-// elections and uses a foreign dividend so the base objective also exercises the joint search.
+// The issue #259 audit couple. The Quebec profile shows both elections and uses a foreign
+// dividend so the base objective also exercises the joint search.
 const common = {
   v: 3,
   year: 2026,
@@ -26,7 +26,6 @@ const common = {
   ],
 };
 
-export const BASE_TRIALS = 5;
 export const profiles = [
   { name: "income", state: common, selector: "#income", values: [100, 101, 102, 103, 104] },
   {

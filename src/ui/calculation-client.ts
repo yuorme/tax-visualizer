@@ -5,7 +5,8 @@ import type { CalculationReply, CalculationRequest } from "./calculation-worker.
 /** Keep display-only renders free of calculation. Termination also stops the worker's nested province shards. */
 export class CalculationClient {
   private readonly cache = new Map<string, CalculationAnswer>();
-  private readonly url = URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" }));
+  private readonly source = new Blob([workerSource], { type: "text/javascript" });
+  private readonly url = URL.createObjectURL(this.source);
   private readonly workerCount = Math.min(4, Math.max(1, navigator.hardwareConcurrency || 1));
   private worker?: Worker;
   private pending?: {
@@ -58,7 +59,7 @@ export class CalculationClient {
         fail(new Error(event.message));
       };
       worker.onmessageerror = () => fail(new Error("Unable to read calculation results"));
-      worker.postMessage({ job, workerCount: this.workerCount } satisfies CalculationRequest);
+      worker.postMessage({ job, workerCount: this.workerCount, source: this.source } satisfies CalculationRequest);
     } catch (error) {
       fail(error instanceof Error ? error : new Error(String(error)));
     }
