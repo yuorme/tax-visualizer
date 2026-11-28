@@ -115,6 +115,10 @@ the final 2025 evidence in the #22 note includes the later 2025 replacement. Do 
 `q` is the applicable percentage below. `E` means total EPTC entitlement **including its advance**.
 The ordinary School Tax Rebate is a separate amount `(1 − q) × T` from 2021. Never subtract it again
 from a base already multiplied by `q`. The tax-return EPTC payment is `max(0, E − advance)`.
+For a 2024 bill showing both the percentage rebate and EPTC advance, restore both when reconstructing
+gross school tax. Restoring only the advance, as a 2025 HATC bill would require, understates `T`.
+The 2021–2023 percentage-rebate cheque is not automatically an amount reflected on the tax notice
+(B22–B24). Delivery changes gross/net accounting, not the annual entitlement.
 
 | Effective tax year, from 1 January | q | Ordinary annual EPTC/maximum advance | Senior annual ceiling | Senior income reduction, starting at $0 | Cost cap | Figure locations |
 |---|---:|---:|---:|---:|---|---|
@@ -145,6 +149,9 @@ section give the components. Earlier guides do not support backdating that new d
 guide expressly reports lot rent as rent under the then-combined EPTC. An actual-school-tax input may
 carry the eligible aggregate; deriving it from fees requires historical component rules and inputs,
 not a new numeric maximum or a backdated 2025 school-tax definition.
+No extra program ID is needed when the user supplies that aggregate. Automatic fee derivation is a new
+rule shape that the current params cannot express: use a distinct credit-program shape, for example
+`mb-education-property-senior-mobile-school-tax`, with the 0.5/0.1 coefficients in data, not year checks.
 
 **Program decision:** `mb-homeowners-school-tax-credit` has only `max` and `reference`, so cannot express
 these income tests or the earlier rental cost. New historical IDs are required. Suggested names:
@@ -281,7 +288,7 @@ These are proposals, not IDs accepted by the current schema. Do not paste them i
 
 F19/F20 p.4 and F21 p.4 also subtract Rent Assist from the combined property-credit subtotal; all annual
 forms apply their stated Manitoba T5007 social-assistance fraction to the relevant subtotal. F22–F24
-reorder that subtotal to include the personal credit before the fraction. These need separate inputs if
+also include the personal credit before that fraction, as the earlier forms do. These need separate inputs if
 modeled; the 2025 annual property handlers do not already implement them. Do not imply precise coverage
 of Rent Assist/EIA/MSPD households from the simple formulas above.
 
@@ -364,4 +371,14 @@ goldens and targeted tests without recapturing unrelated baselines.
 
 ## Validation
 
-Pending final branch validation: Markdown checker, clean dependency install and the full `npm run check`.
+Completed with Node 26 after merging `origin/main` (already up to date):
+
+- `node scripts/check-docs.mjs`: passed; all local note links resolve.
+- `npm ci`: passed, including the required fresh install after the merge.
+- `npm run check`: lint, typecheck, all 4,968 tests and build passed. The browser stage's first launch
+  was denied by the macOS sandbox (`bootstrap_check_in`, permission denied).
+- `npm run e2e`, retried outside that sandbox: passed, 62 pages, 391 states and 60 contrast scans;
+  desktop/430/375 widths in light and dark mode. No browser assertions were changed or skipped.
+- `npm run format`: no fixes applied. `git diff --check`: passed. All 15 new extracts match their index
+  entries, and existing index rows are preserved. `check-scope` reports `docs_only=false` because of the
+  cached `.txt` publications, so the full application checks were run despite this being research only.
