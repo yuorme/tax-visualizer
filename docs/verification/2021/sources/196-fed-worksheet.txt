@@ -1,0 +1,106 @@
+Title: CRA 2021 federal worksheet: lines 30100 and 31400
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-21e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: fcb4ed321c24c7191c1846bd20a82f0b116a4c5ef02b9f1838e13e762ce3cdd9
+Publication date modified: 2022-11-21
+PDF pages: 4-5 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 9 ---
+
+Line 30000 – Basic personal amount
+If the amount from line 23600 of your return is:
+• $151,978 or less, enter $13,808 on line 30000 of your return
+• $216,511 or more, enter $12,421 on line 30000 of your return
+Otherwise, complete the calculation below.
+1Base amount
+2Supplement amount
+3Amount from line 23600 of your return
+4Income threshold –
+5Line 3 minus line 4 =
+6÷
+7Line 5 divided by line 6 =
+8×
+9Line 7 multiplied by line 8 =
+Ż –
+10Line 2 minus line 9 (if negative, enter "0") =
+Ż +
+11
+Line 1 plus line 10
+Enter this amount on line 30000 of your return. (maximum $13,808) =
+Line 30100 – Age amount
+If the amount from line 23600 of your return is:
+• $38,893 or less, enter $7,713 on line 30100 of your return
+• $90,313 or more, enter "0" on line 30100 of your return
+Otherwise, complete the calculation below.
+1Maximum amount
+2Amount from line 23600 of your return
+3Income threshold –
+4Line 2 minus line 3 (if negative, enter "0") =
+5Applicable rate × 15%
+6Line 4 multiplied by the percentage from line 5 =
+Ż –
+7
+Line 1 minus line 6 (if negative, enter "0")
+Enter this amount on line 30100 of your return. =
+5000-D1 E (21) Page 4 of 9
+12,421.00
+1,387.00
+151,978.00
+64,533.00
+1,387.00
+7,713.00
+38,893.00
+
+--- PDF page 5 of 9 ---
+
+Line 31285 – Home accessibility expenses
+Complete this chart to calculate your eligible home accessibility expenses. For more information, go to canada.ca/line-31285.
+Date of
+sales slip
+or contract
+Supplier or contractor
+Name GST/HST No.
+(if applicable)
+Description
+Amount paid
+(including all
+applicable taxes)
++
++
++
++
+1Total eligible expenses =
+2Enter whichever is less: amount from line 1 or $10,000.
+3
+Enter the amount claimed by other qualifying individuals and eligible individuals living in the
+same eligible dwelling from line 31285 of their return. –
+4Home accessibility expenses
+Line 2 minus line 3
+Enter this amount on line 31285 of your return. =
+Line 31400 – Pension income amount
+Complete the calculation below if you reported eligible pension, superannuation, or annuity payments on line 11500,
+line 11600, or line 12900 of your return.
+1Amount from line 11500 of your return
+2
+Foreign pension income included in the amount on line 11500 and deducted
+on line 25600 of your return
+3
+Income from a U.S. individual retirement account (IRA) included in the amount
+on line 11500 of your return +
+4
+Amounts from a RRIF or a PRPP included in the amount on line 11500 of your
+return and transferred to an RRSP, a RRIF, a PRPP, or an annuity +
+5Add lines 2 to 4. =
+Ż –
+6Line 1 minus line 5 =
+7
+Annuity payments from line 12900 of your return (box 16 of all your T4RSP slips) only if you were
+65 years of age or older on December 31, 2021, or you received the payments because of the death
+of your spouse or common-law partner +
+8Line 6 plus line 7 =
+Enter on line 31400 of your return whichever amount is less: line 8 or $2,000. However, if you are electing to split your
+eligible pension with your spouse or common-law partner, enter the amount from line 8 on line 1 of your Form T1032, Joint
+Election to Split Pension Income.
+5000-D1 E (21) Page 5 of 9

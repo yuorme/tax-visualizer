@@ -1,0 +1,393 @@
+Title: The Budget Implementation and Tax Statutes Amendment Act, 2022
+URL: https://web2.gov.mb.ca/laws/statutes/2022/pdf/c04522.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: b357f0caac28ac96a11828e2db46ab514a251e2832bd82b3305b0e0107f0df8c
+Publication date modified: 2024-07-18
+PDF pages: 1,22-26 of 60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 60 ---
+
+THE BUDGET IMPLEMENTATION
+AND TAX STATUTES AMENDMENT
+ACT, 2022
+LOI D'EXÉCUTION DU BUDGET DE
+2022 ET MODIFIANT DIVERSES
+DISPOSITIONS LÉGISLATIVES EN
+MATIÈRE DE FISCALITÉ
+STATUTES OF MANITOBA 2022
+Chapter 45
+LOIS DU MANITOBA 2022
+Chapitre 45
+Bill 45
+4th Session, 42nd Legislature
+Assented to November 3, 2022
+Projet de loi 45
+4e session, 42e législature
+Date de sanction : 3 novembre 2022
+
+--- PDF page 22 of 60 ---
+
+Budget Implementation, S.M. 2022, c. 45 Exécution du budget, L.M. 2022, c. 45
+Renters tax credit for seniors
+5.6.1(4) If an individual or their cohabiting spouse or
+common-law partner is at least 65 years of age at the
+end of a taxation year, the individual's renters tax credit
+for the taxation year is the lesser of the individual's
+eligible rental cost for the year and the amount
+determined by the following formula:
+($825 ! A) × M/12
+In this formula,
+A is the lesser of $300 and 0.75% of the
+individual's family income for the year;
+M is the number of months in the year that the
+individual is eligible for the credit.
+Crédit d'impôt pour locataire pour les personnes
+âgées
+5.6.1(4) Le crédit d'impôt pour locataire auquel a droit
+pour une année d'imposition un particulier âgé d'au
+moins 65 ans, ou dont le conjoint ou conjoint de fait
+visé a atteint cet âge, à la fin de l'année d'imposition
+correspond aux frais de loyer admissibles du particulier
+ou, si elle est inférieure, à la somme calculée au moyen
+de la formule suivante :
+(825 $ ! A) × M/12
+Dans la présente formule :
+A représente 300 $ ou, si elle est inférieure, la
+somme correspondant à 0,75 % du revenu
+familial du particulier pour l'année;
+M représente le nombre de mois dans l'année
+pendant lesquels le particulier est admissible au
+crédit.
+Interpretation of "month"
+5.6.1(5) For the purpose of subsections (3) and (4), a
+month means a calendar month more than half of the
+days of which the individual is eligible to claim the
+renters tax credit with respect to a residence.
+Sens de « mois »
+5.6.1(5) Tout mois civil au cours duquel le particulier
+a été admissible au crédit d'impôt pour locataire à
+l'égard d'une résidence pendant plus de la moitié des
+jours constitue un mois aux fins des paragraphes (3)
+et (4).
+15 Clause 5.7(1)(a) is replaced with the
+following:
+(a) the individual is
+(i) less than 16 years old at the end of the year,
+(ii) exempt from tax under paragraph 149(1)(a)
+or (b) of the federal Act (employee of a country
+other than Canada), or
+(iii) not a Canadian citizen and is on active
+military service as a member of the armed forces
+of a country other than Canada, or a member of
+the family of such an individual;
+15 L'alinéa 5.7(1)a) est remplacé par ce qui
+suit :
+a) il répond à un des critères suivants :
+(i) il est âgé de moins de 16 ans à la fin de
+l'année,
+(ii) il est exempté de l'impôt en vertu de
+l'alinéa 149(1)a) ou b) de la loi fédérale,
+(iii) il n'est pas citoyen canadien et est en service
+militaire actif à titre de membre des forces
+armées d'un autre pays que le Canada, ou est
+membre de la famille d'un tel particulier;
+14
+
+--- PDF page 23 of 60 ---
+
+Budget Implementation, S.M. 2022, c. 45 Exécution du budget, L.M. 2022, c. 45
+16 Section 5.14 and the centred heading before
+it are repealed.
+16 L'article 5.14 est abrogé et l'intertitre qui le
+précède est supprimé.
+17 The following is added as sections 6.1 to 6.6: 17 Il est ajouté, à titre d'articles 6.1 à 6.6, ce qui
+suit :
+2022 Affordability Tax Credits Crédits d'impôt pour l'abordabilité de 2022
+Definitions
+6.1 The following definitions apply in
+sections 6.2 to 6.4.
+"2021 adjusted income", of an individual for
+the 2021 taxation year, means the total of all
+amounts each of which would be the income for the
+year of the individual or of the person who was the
+individual's cohabiting spouse or common-law
+partner on July 31, 2022, if in computing that
+income
+(a) no amount were included
+(i) under paragraph 56(1)(q.1) or
+subsection 56(6) of the federal Act, or
+(ii) in respect of any gain from a disposition
+of property to which section 79 of the federal
+Act applies;
+(b) no amount were deductible under
+paragraph 20(1)(ww) or 60(y) or (z) of the
+federal Act; and
+(c) subsection 122.61(3) of the federal Act was
+applicable. (« revenu rajusté pour 2021 »)
+"cohabiting spouse or common-law partner" and
+"family income" have the same meaning as in
+subsection 5.3(1). (« conjoint ou conjoint de fait
+visé » et « revenu familial »)
+"qualified dependant" and "return of income"
+have the same meaning as in section 122.6 of the
+federal Act. (« déclaration de revenu » et
+« personne à charge admissible »)
+Définitions
+6.1 Les définitions qui suivent s'appliquent aux
+articles 6.2 à 6.4.
+« conjoint ou conjoint de fait visé » et « revenu
+familial » s'entendent au sens du paragraphe 5.3(1).
+("cohabiting spouse or common-law partner" and
+"family income")
+« déclaration de revenu » et « personne à charge
+admissible » s'entendent au sens de l'article 122.6
+de la loi fédérale. ("qualified dependant" and "return
+of income")
+« revenu rajusté pour 2021 » Le total de chacune
+des sommes représentant le revenu pour l'année du
+particulier et celui de la personne qui était,
+le 31 juillet 2022, son conjoint ou conjoint de fait
+visé si ce revenu était calculé compte tenu des règles
+suivantes :
+a ) a u c u n e d e s s o m m e s p r é v u e s
+à l'alinéa 56(1)q.1) ou au paragraphe 56(6) de la
+loi fédérale ni de celles relatives à un gain
+provenant d'une disposition de biens à laquelle
+s'applique l'article 79 de la loi fédérale ne sont
+incluses;
+b) aucune somme n'est déduite au titre des
+alinéas 20(1)ww) ou 60y) ou z) de la loi fédérale;
+c) le paragraphe 122.61(3) de la loi fédérale
+s'applique. ("2021 adjusted income")
+15
+
+--- PDF page 24 of 60 ---
+
+Budget Implementation, S.M. 2022, c. 45 Exécution du budget, L.M. 2022, c. 45
+Eligibility for tax credit for families
+6.2(1) Subject to subsection (2), an individual is
+eligible for an affordability tax credit under this section
+for the 2022 taxation year if
+(a) the individual is resident in Manitoba on
+December 31, 2022;
+(b) the individual is an eligible individual (as
+defined in section 122.6 of the federal Act) in
+respect of one or more qualified dependants on
+August 31, 2022, or would have been an eligible
+individual if subsection 122.62(1) of the federal Act
+did not apply;
+(c) the individual's 2021 adjusted income is less
+than $175,000; and
+(d) the individual and their cohabiting spouse or
+common-law partner, if any, filed their return of
+income for the 2021 taxation year before
+January 1, 2023.
+Admissibilité des familles au crédit d'impôt
+6.2(1) Sous réserve du paragraphe (2), le particulier
+qui répond aux critères établis ci-dessous est admissible
+à un crédit d'impôt pour l'abordabilité au titre du présent
+article pour l'année d'imposition 2022 :
+a) il réside au Manitoba le 31 décembre 2022;
+b) il est un particulier admissible, au sens de
+l'article 122.6 de la loi fédérale relativement à une
+ou à plusieurs personnes à charge admissibles
+le 31 août 2022, ou le serait si le
+paragraphe 122.62(1) de la loi fédérale ne
+s'appliquait pas;
+c) son revenu rajusté pour 2021 est inférieur
+à 175 000 $;
+d) le particulier et son conjoint ou conjoint de fait
+visé, le cas échéant, ont produit une déclaration de
+revenu pour l'année d'imposition 2021 avant
+le 1er janvier 2023.
+Limitation
+6.2(2) An individual is not eligible for the credit in
+respect of a qualified dependant if the credit in respect
+of that dependant was paid to or claimed by the
+individual's cohabiting spouse or common-law partner.
+Inadmissibilité
+6.2(2) Le particulier n'est pas admissible au crédit
+relativement à une personne à charge admissible si le
+crédit relativement à cette personne a été versé au
+conjoint ou conjoint de fait visé du particulier ou si ce
+conjoint ou conjoint de fait en a fait la demande.
+Affordability tax credit amount — families
+6.2(3) The affordability tax credit under this section
+of an individual for the 2022 taxation year is the total of
+(a) $250 for the first qualified dependant of the
+individual on August 31, 2022; and
+(b) $200 for each additional qualified dependant of
+the individual on August 31, 2022.
+Montant du crédit d'impôt pour l'abordabilité pour
+les familles
+6.2(3) Le crédit d'impôt pour l'abordabilité auquel un
+particulier a droit au titre du présent article pour l'année
+d'imposition 2022 correspond au total des sommes
+suivantes :
+a) 250 $ pour sa première personne à charge
+admissible le 31 août 2022;
+b) 200 $ pour chacune de ses autres personnes à
+charge admissibles à cette même date.
+Eligibility for tax credit for seniors
+6.3(1) An individual is eligible for an affordability
+tax credit under this section for the 2022 taxation year
+if
+Admissibilité des personnes âgées au crédit d'impôt
+6.3(1) Tout particulier est admissible à un crédit
+d'impôt pour l'abordabilité au titre du présent article
+pour l'année d'imposition 2022 dans le cas suivant :
+16
+
+--- PDF page 25 of 60 ---
+
+Budget Implementation, S.M. 2022, c. 45 Exécution du budget, L.M. 2022, c. 45
+(a) the individual or their cohabiting spouse or
+common-law partner is at least 65 years of age on
+December 31, 2021;
+(b) the individual
+(i) has received an education property tax credit
+under section 5.4 greater than nil or a school tax
+reduction under section 5.6 for the 2021 taxation
+year, or
+(ii) would have been eligible for an education
+property tax credit under section 5.4 greater than
+nil for the 2021 taxation year if section 5 were
+read without reference to clause (1)(a) (education
+property tax credit reduced by shelter allowance
+benefit) and subsection (2) (limited credits for
+recipients of social assistance);
+(c) the individual's family income for the 2021
+taxation year is less than $40,000;
+(d) the individual is resident in Manitoba on
+December 31, 2022;
+(e) the individual filed their return of income for
+the 2021 taxation year before January 1, 2023; and
+(f) the individual's cohabiting spouse or
+common-law partner, if any, filed their return of
+income for the 2021 taxation year before
+January 1, 2023, and has not claimed a credit under
+this section or received an advance payment of the
+credit described in subsection 6.4(1).
+a) le particulier ou son conjoint ou conjoint de fait
+visé est âgé d'au moins 65 ans le 31 décembre 2021;
+b) le particulier, selon le cas :
+(i) a reçu un crédit d'impôt foncier pour
+l'éducation en vertu de l'article 5.4 qui est
+supérieur à zéro ou une réduction des taxes
+scolaires en vertu de l'article 5.6 pour l'année
+d'imposition 2021,
+(ii) aurait été admissible en vertu de l'article 5.4
+à un crédit d'impôt foncier pour l'éducation
+supérieur à zéro pour l'année d'imposition 2021
+si l'article 5 n'avait fait aucune mention de
+l'alinéa (1)a) et du paragraphe (2);
+c) le revenu familial du particulier pour l'année
+d'imposition 2021 est inférieur à 40 000 $;
+d) le particulier réside au Manitoba
+le 31 décembre 2022;
+e) le particulier a produit sa déclaration de revenu
+pour l'année d'imposition 2021 avant
+le 1er janvier 2023;
+f) le conjoint ou conjoint de fait visé du particulier,
+le cas échéant, a produit sa déclaration de revenu
+pour l'année d'imposition 2021 avant
+le 1er janvier 2023 et n'a pas demandé de crédit au
+titre du présent article ni reçu de paiement anticipé
+du crédit mentionné au paragraphe 6.4(1).
+Affordability tax credit amount — seniors
+6.3(2) The affordability tax credit under this section
+of an individual for the 2022 taxation year is $300.
+Montant du crédit d'impôt pour l'abordabilité pour
+les personnes âgées
+6.3(2) Le crédit d'impôt pour l'abordabilité auquel un
+particulier a droit au titre du présent article pour l'année
+d'imposition 2022 est de 300 $.
+Advance payment of credit
+6.4(1) A payment to an individual of the amount of
+the individual's anticipated affordability tax credit under
+section 6.2 or 6.3, without application by the individual,
+is deemed to be paid on account of the affordability tax
+credit to which the individual may be entitled.
+Paiement anticipé du crédit
+6.4(1) Le versement à un particulier du montant du
+crédit d'impôt pour l'abordabilité anticipé à son égard au
+titre des articles 6.2 ou 6.3, sans que le particulier n'en
+ait fait la demande, est réputé avoir été fait à l'égard du
+crédit d'impôt pour l'abordabilité auquel il pourrait avoir
+droit.
+17
+
+--- PDF page 26 of 60 ---
+
+Budget Implementation, S.M. 2022, c. 45 Exécution du budget, L.M. 2022, c. 45
+Application for credit if not received in 2022
+6.4(2) An individual who has not received their
+affordability tax credit under section 6.2 or 6.3 in 2022
+ceases to be eligible for it unless they apply for the
+credit to the Minister of Finance for Manitoba, in the
+form and manner acceptable to the minister, before
+March 1, 2023.
+Demande de crédit non reçu en 2022
+6.4(2) Le particulier qui n'a pas reçu son crédit
+d'impôt pour l'abordabilité au titre des articles 6.2
+ou 6.3 en 2022 cesse d'y être admissible sauf s'il
+demande le crédit auprès du ministre des Finances
+du Manitoba, en la forme et de la façon que le ministre
+juge acceptables, avant le 1er mars 2023.
+Application for credit of deceased individual
+6.4(3) If
+(a) an individual dies in 2022, is resident in
+Manitoba immediately before death and would have
+been eligible for an affordability tax credit but for
+their death;
+(b) a tax credit has not been paid to the deceased
+individual as an advance payment described in
+subsection (1);
+(c) the deceased individual did not apply for the
+credit under subsection (2);
+(d) the deceased individual had a cohabiting spouse
+or common-law partner immediately before death;
+and
+(e) the surviving spouse or common-law partner is
+resident in Manitoba on December 31, 2022;
+the surviving spouse or common-law partner may apply
+to the Minister of Finance for Manitoba, in the form and
+manner acceptable to the minister, for the affordability
+tax credit that the deceased individual would have been
+entitled to under section 6.2 or 6.3. The application
+must be made before March 1, 2023.
+Demande de crédit pour un particulier décédé
+6.4(3) Le particulier dont le conjoint ou conjoint de
+fait visé est décédé en 2022 peut, si ce dernier aurait eu
+droit au crédit d'impôt pour l'abordabilité en vertu des
+articles 6.2 ou 6.3, demander le crédit auprès du
+ministre des Finances du Manitoba, en la forme et de la
+façon qu'il juge acceptables, dans le cas suivant :
+a) le particulier décédé résidait au Manitoba
+immédiatement avant sa mort et aurait été, n'eût-ce
+été de son décès, admissible à un crédit d'impôt pour
+l'abordabilité;
+b) aucun crédit d'impôt n'a été versé au particulier
+décédé à titre de paiement anticipé prévu au
+paragraphe (1);
+c) le particulier décédé n'a pas demandé de crédit au
+titre du paragraphe (2);
+d) le particulier décédé était son conjoint ou
+conjoint de fait visé immediatement avant sa mort;
+e) le particulier survivant réside au Manitoba
+le 31 décembre 2022.
+La demande doit être présentée avant le 1er mars 2023.
+Payment of affordability tax credit
+6.4(4) If, on application under subsection (2) or (3),
+the Minister of Finance for Manitoba is satisfied that an
+affordability tax credit is payable, the minister must pay
+the amount of the credit to the applicant.
+Versement du crédit d'impôt pour l'abordabilité
+6.4(4) Le ministre des Finances du Manitoba verse
+à l'auteur d'une demande présentée en vertu des
+paragraphes (2) ou (3) le montant du crédit demandé
+dès qu'il reçoit la demande et qu'il est convaincu qu'un
+crédit est payable.
+18

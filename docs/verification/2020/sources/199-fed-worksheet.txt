@@ -1,0 +1,382 @@
+Title: Worksheet for the return
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 5ec6440091598941bc17f86315f18e989f415b42df8d61d1d8939897d2a91952
+Publication date modified: 2022-11-21
+PDF pages: all 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+T1-2020
+Protected B when completedWorksheet for the return
+Use this worksheet to calculate the amounts to report on your return. Complete the charts for the lines that apply to your
+situation. Keep this worksheet for your records.
+Do not attach this worksheet to the return you send to the CRA.
+Lines 12000, 12010, 12100, and 22100 – Statement of investment income, carrying charges,
+and interest expenses
+For more information, see lines 12000, 12100, and 22100 in the guide.
+I – Taxable amount of dividends (eligible and other than eligible) from taxable
+Canadian corporations
+1Taxable amount of dividends other than eligible dividends (specify):
+2+
+12010 3Add lines 1 and 2, and enter this amount on line 12010 of your return. =
+4Taxable amount of eligible dividends (specify): +
+5+
+6+
+12000 7Add lines 3 to 6, and enter this amount on line 12000 of your return. =
+II – Interest, other investment income, and income from foreign sources
+8Specify:
+9+
+10
+Income from foreign sources, including foreign dividends
+Specify: +
+12100 11Add lines 8 to 10, and enter this amount on line 12100 of your return. =
+III – Carrying charges, interest expenses, and other expenses
+12Carrying charges (specify):
+13Interest expenses (specify): +
+14Other expenses (specify): +
+22100 15Add lines 12 to 14, and enter this amount on line 22100 of your return. =
+5000-D1 E (20) (Ce formulaire est disponible en français.) Page 1 of 7
+
+--- PDF page 2 of 7 ---
+
+Protected B when completed
+Line 23500 – Social benefits repayment
+Complete the chart below if one or more of the following applies:
+• You have a repayment of Employment insurance (EI) benefits
+• You have an amount in box 202 of your T4A slip and the amount on line 23400 is more than $38,000
+• You entered an amount on line 11300 or line 14600 and the amount on line 23400 is more than $79,054
+1Net income before adjustments from line 23400 of your return
+2Universal child care benefit (UCCB) (line 11700 of your return)
+3Registered disability savings plan (RDSP) income (line 12500 of your return) +
+4Add lines 2 and 3. =
+Ż –
+5Line 1 minus line 4 =
+6UCCB repayment (line 21300 of your return)
+7RDSP income repayment (included in the amount on line 23200 of your return) +
+8Add lines 6 and 7. =
+Ż +
+9Adjusted net incomeAdd lines 5 and 8. =
+If you received the Canada Recovery Benefit (CRB) in 2020, complete lines 10 to 16.
+If not, enter "0" on line 16 and continue.
+10Amount from line 9
+11CRB received in the year (box 202 of all T4A slips) –
+12Line 10 minus line 11 =
+13CRB base amount –
+14Line 12 minus line 13 (if negative, enter "0") =
+15Multiply the amount on line 14 by 50%
+16CRB repaymentEnter the amount from line 11 or line 15, whichever is less.
+17Amount from line 11300 of your return
+18Amount from line 14600 of your return +
+19Add lines 17 and 18. =
+20
+Overpayment of Old Age Security (OAS) benefits recovered
+(box 20 of your T4A(OAS) slip) –
+21Line 19 minus line 20 (if negative, enter "0") =
+22Amount from line 9
+23
+EI benefits repayment from line 4 of the chart on
+your T4E slip (if any)
+24Enter the amount from line 16 above (if any). +
+25Add lines 23 and 24. =
+Ż –
+26Line 22 minus line 25 =
+27OAS base amount –
+28Line 26 minus line 27 (if negative, enter "0") =
+29Multiply the amount on line 28 by 15%.
+30OAS repaymentEnter the amount from line 21 or line 29, whichever is less.
+31EI benefits repayment amount from line 23 above (if any). +
+32CRB repayment amount from line 16 above (if any). +
+33
+Add lines 30 to 32.
+Enter this amount on lines 23500 and 42200 of your return. =
+5000-D1 E (20) Page 2 of 7
+38,000.00
+79,054.00
+
+--- PDF page 3 of 7 ---
+
+Protected B when completed
+Line 30000 – Basic personal amount
+If your net income at line 23600 of your return is more than $150,473, but less than $214,368, complete the following
+calculation to determine how much to claim on line 30000 of your return.
+Otherwise, follow the instructions above line 30000 of your return.
+1Minimum amount
+2Additional amount
+3Your net income from line 23600 of your return
+4Base amount –
+5Line 3 minus line 4 =
+6Line 5 divided by $63,895 =
+7Multiply line 6 by $931 =
+Ż –
+8Line 2 minus line 7 =
+Ż +
+9
+Add lines 1 and 8.
+Enter this amount on line 30000 of your return. (maximum $13,229) =
+Line 30100 – Age amount
+If your net income at line 23600 of your return is $38,508 or less, enter $7,637 on line 30100 of your return.
+If your net income is $89,422 or more, enter "0" on line 30100.
+Otherwise, complete the following calculation to determine how much to claim on line 30100.
+1Maximum claim
+2Your net income from line 23600 of your return
+3Base amount –
+4Line 2 minus line 3 (if negative, enter "0") =
+5Multiply the amount on line 4 by 15%. –
+6
+Line 1 minus line 5 (if negative, enter "0")
+Enter this amount on line 30100 of your return. =
+Line 31285 – Home accessibility expenses
+Complete this chart if you had eligible home accessibility expenses and you are claiming this credit.
+For more information, go to canada.ca/line-31285.
+Date of
+sales slip
+or contract
+Supplier or contractor
+Name GST/HST No.
+(if applicable)
+Description
+Amount paid
+(including all
+applicable taxes)
++
++
++
++
+1Total eligible expenses =
+2Enter $10,000 or the amount from line 1, whichever is less.
+3
+Enter the amount claimed by other qualifying individuals and eligible individuals living in the
+same eligible dwelling from line 31285 of their return. –
+4
+Home accessibility
+expenses
+Line 2 minus line 3
+Enter this amount on line 31285 of your return. =
+5000-D1 E (20) Page 3 of 7
+12,298.00
+931.00
+150,473.00
+7,637.00
+38,508.00
+
+--- PDF page 4 of 7 ---
+
+Protected B when completed
+Line 31400 – Pension income amount
+You may be able to claim up to $2,000 if you reported eligible pension, superannuation, or annuity payments on lines 11500,
+11600, or 12900 of your return.
+1Amount from line 11500 of your return
+2
+Foreign pension income you included on line 11500 and deducted on
+line 25600 of your return
+3
+Income from a U.S. individual retirement account (IRA) included on
+line 11500 of your return +
+4
+Amounts from a RRIF or a PRPP included on line 11500 of your return
+and transferred to an RRSP, a RRIF, a PRPP, or an annuity +
+5Add lines 2, 3, and 4. =
+Ż –
+6Line 1 minus line 5 =
+7
+Annuity payments from line 12900 of your return (box 16 of your T4RSP slip) only if you were
+65 years of age or older on December 31, 2020, or you received the payments because of the
+death of your spouse or common-law partner +
+AAdd lines 6 and 7. =
+Enter $2,000 on line 31400 of your return or the amount on line A, whichever is less. However, if you and your spouse or
+common-law partner are electing to split your eligible pension income, enter the amount from line A of this chart on line A of
+Form T1032, Joint Election to Split Pension Income.
+Line 31600 – Disability amount (for self)
+Complete this calculation if you were under 18 years of age on December 31, 2020, and you qualify for the disability amount.
+1Base amount
+2Maximum amount
+3
+Total of child care and attendant care expenses
+for you, claimed by you or by another person
+4Threshold for child care and attendant care expenses –
+5Line 3 minus line 4 (if negative, enter "0") =
+Ż –
+6Line 2 minus line 5 (if negative, enter "0") =
+Ż +
+7Add lines 1 and 6 (maximum $13,579) =
+Enter the amount from line 7 on line 31600 of your return.
+5000-D1 E (20) Page 4 of 7
+8,576.00
+5,003.00
+2,930.00
+
+--- PDF page 5 of 7 ---
+
+Protected B when completed
+Line 31800 – Disability amount transferred from a dependant
+Complete this calculation for each eligible dependant. If you have more than one dependant, use a separate sheet of paper.
+1Base amount
+If the dependant was under 18 years of age on December 31, 2020, complete lines 2 to 13.
+If the dependant was 18 years of age or older, complete lines 7 to 13.
+2Maximum amount
+3
+Total of child care and attendant care expenses for
+your dependant, claimed by you or by another person
+4Threshold for child care and attendant care expenses –
+5Line 3 minus line 4 (if negative, enter "0") =
+Ż –
+6Line 2 minus line 5 (if negative, enter "0") =
+7
+If the dependant was under 18 years of age on December 31, 2020, enter the amount from line 6.
+If the dependant was 18 years of age or older, enter "0". +
+8Add lines 1 and 7. (maximum $13,579) =
+9
+For provinces and territories other than Quebec: Total of amounts your dependant can claim
+on lines 79 to 91 in Step 5 of their return
+For Quebec: Total of amounts your dependant can claim on lines 80 to 95 in Step 5 of their return +
+10Add lines 8 and 9. =
+11Dependant's taxable income from line 26000 of their return –
+12Line 10 minus line 11 (if negative, enter "0") =
+13Allowable amount for this dependant: amount from line 8 or line 12, whichever is less
+Enter the total amount claimed for all dependants that qualify for the disability amount on line 31800 of your return.
+Line 33199 – Allowable amount of medical expenses for other dependants
+Complete the calculation using lines 1 to 3 for each eligible dependant. Start with column 1, and complete columns 2 and 3 as
+needed. If you have more than three eligible dependants, use a separate sheet to complete the calculation for the additional
+eligible dependants. For more information, go to line 33199 in the guide.
+Column 1
+Eligible Dependant 1
+1Medical expenses for other dependant
+2
+Enter $2,397 or 3% of the dependant's net income
+(line 23600 of their return), whichever is less. –
+3Line 1 minus line 2 (if negative, enter "0"). =
+Column 2
+Eligible Dependant 2
+1
+2–
+3=
+Column 3
+Eligible Dependant 3
+1
+2–
+3=
+4
+Add the amounts from line 3 of column 1, column 2, and column 3.
+Enter the result on line 33199 of your return.
+5000-D1 E (20) Page 5 of 7
+8,576.00
+5,003.00
+2,930.00
+
+--- PDF page 6 of 7 ---
+
+Protected B when completed
+Line 41000 – Federal political contribution tax credit
+You can claim a credit for the amount of contributions either you or your spouse or common-law partner made in the year to a
+registered federal political party, a registered association, or a candidate in a federal election.
+The eligible amount is the amount by which the fair market value of your monetary contribution exceeds any advantage you
+received or will receive for making it. Generally, an advantage includes the value of certain property, service, compensation,
+use, or any other benefit.
+If your total federal political contributions (line 40900 of your return) were $1,275 or more, enter $650 on line 41000 of your
+return.
+Otherwise, complete the appropriate column depending on the amount on line 40900 of your return.
+Column 1
+Line 40900 is
+$400 or less
+Enter your total contributions.
+–
+Line 1 minus line 2 (if negative, enter "0") =
+×
+Multiply line 3 by line 4. =
++
+Add lines 5 and 6.
+Enter this amount on line 41000 of your return. =
+Column 2
+Line 40900 is
+more than $400
+but not more
+than $750
+–
+=
+×
+=
++
+=
+Column 3
+Line 40900 is
+more than $750
+–
+=
+×
+=
++
+=
+1
+2
+3
+4
+5
+6
+7
+5000-D1 E (20) Page 6 of 7
+0.00
+75%
+0.00
+400.00
+50%
+300.00
+750.00
+33.33%
+475.00
+
+--- PDF page 7 of 7 ---
+
+Protected B when completed
+Line 45200 – Refundable medical expense supplement
+You may be able to claim this supplement if all the following apply:
+• you have an amount on lines 21500 or 33200 of your return
+• you were resident in Canada throughout 2020
+• you were 18 years of age or older at the end of 2020
+In addition, the total of the following two amounts has to be $3,714 or more:
+• your employment income on lines 10100 and 10400 of your return (other than amounts received from a wage-loss
+replacement plan) minus the amounts on lines 20700, 21200, 22900, and 23100 of your return (if the result is negative,
+enter "0")
+• your net self-employment income, not including losses, from lines 13500, 13700, 13900, 14100, and 14300 of your return
+Note
+If you have income from more than one business reported on one specific self-employment line (13500, 13700, 13900,
+14100, or 14300) and you are reporting a profit from one business and a loss from another, use only the profit amounts
+when determining if you meet the income requirement (noted above) to be eligible for this credit. Otherwise, if you are
+reporting a loss from only one business at one of these lines, do not include that loss.
+You can claim this supplement for the same medical expenses you claimed on lines 21500 and 33200 of your return.
+If you were separated because of a breakdown in your relationship for a period of 90 days or more that included
+December 31, 2020, you do not have to include your spouse's or common-law partner's income when you calculate
+this supplement.
+1Your net income from line 23600 of your return
+2Net income of your spouse or common-law partner from page 1 of your return +
+3Add lines 1 and 2. =
+Ż
+4
+Your universal child care benefit (UCCB) (line 11700 of your return) or
+the benefit of your spouse or common-law partner from page 1 of your return
+5
+Registered disability savings plan (RDSP) income
+(line 12500 of your and your spouse's or common-law partner's return) +
+6Add lines 4 and 5. =
+Ż –
+7Line 3 minus line 6 =
+8
+Your UCCB repayment (line 21300 of your return) plus the UCCB repayment
+of your spouse or common-law partner from page 1 of your return
+9
+RDSP income repayment (included in the amount on line 23200
+of your and your spouse's or common-law partner's return) +
+10Add lines 8 and 9. =
+Ż +
+11Adjusted family net income: add lines 7 and 10. =
+12Base amount –
+13Line 11 minus line 12 (if negative, enter "0") =
+14Enter $1,272 or 25% of the total of lines 21500 and 33200 of your return, whichever is less.
+15Multiply the amount on line 13 by 5%. –
+16
+Line 14 minus line 15 (if negative, enter "0")
+Enter this amount on line 45200 of your return. =
+5000-D1 E (20) Page 7 of 7
+28,164.00
