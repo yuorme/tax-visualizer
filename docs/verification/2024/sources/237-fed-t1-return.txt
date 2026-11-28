@@ -1,0 +1,114 @@
+Title: CRA 2024 T1 Ontario: federal tax and non-refundable credit rate
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 8e56944d57b1acadcc6fe573662ac80426e19ad6812d96433f085eb0edbefff8
+Publication date modified: 2025-02-06
+PDF pages: 6-7 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 8 ---
+
+Protected B when completed
+Part B – Federal non-refundable tax credits (continued)
+90Enter the amount from line 89 of the previous page.
+Base CPP or QPP contributions (complete Schedule 8 or Form RC381, whichever applies):
+30800 91through employment income •
+31000 92on self-employment income and other earnings + •
+Employment insurance premiums:
+31200 93through employment (boxes 18 and 55 of all T4 slips) (maximum $1,049.12) + •
+31217 94on self-employment and other eligible earnings (complete Schedule 13) + •
+31220 95Volunteer firefighters' amount (VFA) +
+31240 96Search and rescue volunteers' amount (SRVA) +
+31260 97
+Canada employment amount:
+Enter whichever is less: $1,433 or line 1 plus line 2. +
+31270 98Home buyers' amount (maximum $10,000) +
+31285 99Home accessibility expenses (use Federal Worksheet) (maximum $20,000) +
+31300 100Adoption expenses +
+31350 101Digital news subscription expenses (maximum $500) +
+102Add lines 91 to 101. =
+Ż +
+31400 103Pension income amount (use Federal Worksheet) (maximum $2,000) +
+104Add lines 90, 102, and 103. =
+31600 105
+Disability amount for self
+(if you were under 18 years of age, use Federal Worksheet; if not, claim $9,872) +
+31800 106Disability amount transferred from a dependant (use Federal Worksheet) +
+107Add lines 104 to 106. =
+31900 108Interest paid on your student loans (see Guide P105) +
+32300 109Your tuition, education, and textbook amounts (complete Schedule 11) +
+32400 110Tuition amount transferred from a child or grandchild +
+32600 111Amounts transferred from your spouse or common-law partner (complete Schedule 2) +
+112Add lines 107 to 111. =
+33099 113
+Medical expenses for self, spouse or common-law partner
+and your dependent children under 18 years of age
+114Amount from line 23600 × 3% =
+115Enter whichever is less: $2,759 or the amount from line 114. –
+116Line 113 minus line 115 (if negative, enter "0") =
+33199 117
+Allowable amount of medical expenses for other dependants
+(use Federal Worksheet) +
+33200 118Line 116 plus line 117 =
+Ż +
+33500 119Line 112 plus line 118 =
+120Federal non-refundable tax credit rate ×
+33800 121Line 119 multiplied by the percentage from line 120 =
+34900 122Donations and gifts (complete Schedule 9) +
+35000 123Total federal non-refundable tax creditsLine 121 plus line 122 =
+5006-R E (24) Page 6 of 8
+15%
+
+--- PDF page 7 of 8 ---
+
+Protected B when completed
+Part C – Net federal tax
+124Enter the amount from line 81.
+40424 125Federal tax on split income (TOSI) (complete Form T1206) + •
+40400 126Line 124 plus line 125 =
+127Amount from line 35000
+40425 128Federal dividend tax credit (use Federal Worksheet) + •
+40427 129Minimum tax carryover (complete Form T691) + •
+130Add lines 127 to 129. =
+Ż –
+42900 131Basic federal taxLine 126 minus line 130 (if negative, enter "0") =
+132Federal surtax on income earned outside Canada (complete Form T2203) +
+133Line 131 plus line 132 =
+40500 134Federal foreign tax credit (complete Form T2209) –
+135Line 133 minus line 134 =
+136Recapture of investment tax credit (complete Form T2038(IND)) +
+137Line 135 plus line 136 =
+138Federal logging tax credit –
+40600 139Federal taxLine 137 minus line 138 (if negative, enter "0") = •
+41000 140
+Federal political contribution tax credit (use Federal Worksheet)
+40900
+Total federal political contributions
+(attach receipts) (maximum $650) •
+41200 141Investment tax credit (complete Form T2038(IND)) + •
+41400 142
+Labour-sponsored funds tax credit
+41300
+Net cost of shares of a provincially
+registered fund Allowable credit + •
+41600 143Add lines 140 to 142. =
+Ż –
+41700 144Line 139 minus line 143 (if negative, enter "0") =
+41500 145Advanced Canada workers benefit (ACWB) (complete Schedule 6) + •
+41800 146Special taxes + •
+42000 147Net federal taxAdd lines 144 to 146. =
+Step 6 – Refund or balance owing
+148Amount from line 42000
+42100 149
+CPP contributions payable on self-employment income and other earnings
+(complete Schedule 8 or Form RC381, whichever applies) + •
+42120 150
+Employment insurance premiums payable on self-employment and other eligible earnings
+(complete Schedule 13) +
+42200 151Social benefits repayment (amount from line 23500) +
+42800 152
+Provincial or territorial tax
+(complete and attach your provincial or territorial Form 428, even if the result is "0") + •
+43500 153Total payableAdd lines 148 to 152. = •
+5006-R E (24) Page 7 of 8
