@@ -36,6 +36,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-ab-calgary-tax-brochure](310-ab-calgary-tax-brochure.txt) | 21-0013314 ADV-8533 Property Tax Brochure 2021.FP.indd | https://www.calgary.ca/content/dam/www/cfod/finance/documents/property-tax/property-tax-brochure-2021.pdf | 2026-11-28 | `f65e3a7fa9a28cf4c73db0b9d5ca8c0761966ec86072ad3aa3585a6ee160d302` |
 | [196-pe-sii-june-2021](196-pe-sii-june-2021.txt) | More funding and supports available for Island seniors | https://web.archive.org/web/20210617151346id_/https://www.princeedwardisland.ca/en/news/more-funding-and-supports-available-for-island-seniors | 2026-11-28 | `eab0d95207d63a43b84c88d23b7051dc2e7095ed5c3dd7e00fd9d95d5f782848` |
 | [196-pe-sii-policy-april-2021](196-pe-sii-policy-april-2021.txt) | PEI SII Eligibility Policy 1.1, effective April 1, 2021, archived January 2022 | https://web.archive.org/web/20220105202119id_/https://www.princeedwardisland.ca/sites/default/files/publications/sii_1.1_eligibility.pdf | 2026-11-28 | `c0795e3cb5b0fc5404217021b88f120b49e8ad29d8779c01606b38e5629b54ad` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2021-01-01 to 2021-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f5d287f3-2fc2-435f-82fb-7f2595b03c98/download/gains-benefit-rates-en67.xlsx | 2026-11-28 | `6752e11d47ff76ca0f0409ae28d6bb5855cb89e0142e84c56bffd8d0f421c042` |

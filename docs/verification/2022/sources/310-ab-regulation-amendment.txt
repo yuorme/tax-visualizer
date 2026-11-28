@@ -1,0 +1,39 @@
+Title: Alberta Gazette December 31, 2022, AR 249/2022, expiry extension only
+URL: https://kings-printer.alberta.ca/documents/gazette/2022/pdf/24_Dec31_Part2.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 256452032172fe64a997255829f13466814972c1adb7f07bd2a90b88a2ea6830
+Publication date modified: 2022-12-20
+PDF pages: 13 of 152
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 152 ---
+
+THE ALBERTA GAZETTE, PART II, DECEMBER 31, 2022
+- 1423 -
+Alberta Regulation 248/2022
+Seniors Benefit Act
+SENIORS BENEFIT ACT GENERAL
+AMENDMENT REGULATION
+Filed: December 14, 2022
+For information only: Made by the Lieutenant Governor in Council (O.C. 400/2022)
+on December 14, 2022 pursuant to section 2.4 of the Seniors Benefit Act.
+1 The Seniors Benefit Act General Regulation (AR 213/94)
+is amended by this Regulation.
+2 The following is added after section 1.1:
+CPI adjustment year
+1.2 For the purposes of section 2.4 of the Act, the CPI adjustment
+year is the 2023 CPI adjustment year.
+--------------------------------
+Alberta Regulation 249/2022
+Seniors’ Property Tax Deferral Act
+SENIORS’ PROPERTY TAX DEFERRAL (EXPIRY
+DATE EXTENSION) AMENDMENT REGULATION
+Filed: December 14, 2022
+For information only: Made by the Lieutenant Governor in Council (O.C. 401/2022)
+on December 14, 2022 pursuant to section 7 of the Seniors’ Property Tax Deferral
+Act.
+1 The Seniors’ Property Tax Deferral Regulation
+(AR 85/2013) is amended by this Regulation.
+2 Section 9 is amended by striking out “March 31, 2023” and
+substituting “March 31, 2028”.

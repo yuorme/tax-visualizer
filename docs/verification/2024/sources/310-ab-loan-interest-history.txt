@@ -1,0 +1,50 @@
+Title: Seniors home equity loan programs interest rate summary
+URL: https://open.alberta.ca/dataset/1f32a863-df67-4b50-85e3-c354e9c2f711/resource/7c4f507b-649a-47f4-903c-c0b91542cbcd/download/alss-seniors-home-equity-loan-programs-interest-rate-summary.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: be537021554eb916dc5da4973a61f5e3050cb3fb268681ad1023562093b493ea
+Publication date modified: 2026-09-28
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+For information, call the Alberta Supports Contact Centre at 1-877-644-9992
+©2026 Government of Alberta | October 1, 2026 | Assisted Living and Social Services
+Classification: Public
+Seniors home equity loan programs
+Interest rate summary
+The following is a summary of interest rates charged on loans approved under the Seniors Property Tax Deferral
+Program and beginning on July 1, 2016 under the Seniors Home Adaptation and Repair Program.
+Rates may be adjusted every six months in April and October.
+Simple interest charges start the date that a home equity loan is issued and end when the loan is repaid in full.
+Period Interest Rate
+April 1, 2013 to March 31, 2014 2.90 per cent
+April 1, 2014 to March 31, 2015 3.00 per cent
+April 1, 2015 to September 30, 2015 2.85 per cent
+October 1, 2015 to September 30, 2017 2.70 per cent
+October 1, 2017 to March 31, 2018 3.20 per cent
+April 1, 2018 to September 30, 2018 3.45 per cent
+October 1, 2018 to March 31, 2019 3.70 per cent
+April 1, 2019 to March 31, 2020 3.95 per cent
+April 1, 2020 to March 31, 2022 2.45 per cent
+April 1, 2022 to September 30, 2022 2.70 per cent
+October 1, 2022 to March 31, 2023 5.45 per cent
+April 1, 2023 to September 30, 2023 6.70 per cent
+October 1, 2023 to September 30, 2024 7.20 per cent
+October 1, 2024 to March 31, 2025 6.45 per cent
+April 1, 2025 to September 30, 2025 4.95 per cent
+Continued on page 2
+
+--- PDF page 2 of 2 ---
+
+For information, call the Alberta Supports Contact Centre at 1-877-644-9992
+©2026 Government of Alberta | October 1, 2026 | Assisted Living and Social Services
+Classification: Public
+Period Interest Rate
+October 1, 2025 to March 31, 2026 4.70 per cent
+April 1, 2026 to March 31, 2027 4.45 per cent
+More information on interest rates for the Seniors Property Tax Deferral Program is available under the Loan
+Details header at www.alberta.ca/seniors-property-tax-deferral-program.
+More information on interest rates for the Seniors Home Adaptation and Repair Program is available under the
+Loan Details header at www.alberta.ca/seniors-home-adaptation-repair-program.

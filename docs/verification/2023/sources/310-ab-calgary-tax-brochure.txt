@@ -1,0 +1,43 @@
+Title: City of Calgary 2023 property tax brochure, Help is available, PDF page 7
+URL: https://www.calgary.ca/content/dam/www/cfod/finance/documents/property-tax/property-tax-brochure-2023.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: a1721a78e825211fa51d30d51b12dbd033005a6a59ed7f4f49b72533dbf2f7de
+Publication date modified: 2023-05-15
+PDF pages: 7 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 12 ---
+
+Help is available
+Property Tax Assistance Program
+If you are a residential property owner experiencing
+financial hardship, regardless of age, you may be
+eligible for a credit/grant of the increase on your
+property tax account.
+For more information, including eligibility and to
+apply, visit calgary.ca/ptap
+Please note: Even though an application has been
+made to the Property Tax Assistance Program, all
+property tax must be paid in full by the due date,
+to avoid a late payment penalty.
+Government of Alberta
+Seniors Property Tax Deferral Program
+The Seniors Property Tax Deferral Program allows
+eligible senior homeowners to defer all or part of
+their property tax through a home equity loan with
+the Alberta government.
+If you qualify, the Alberta government will pay
+your residential property tax directly to the
+City of Calgary on your behalf. You repay the loan,
+with interest, when you sell the home, or sooner
+if you wish.
+You can apply at any time of year; however, for
+the Province to pay your property tax on your
+behalf by the due date of June 30 and avoid a late
+payment penalty, the Seniors Property Tax Deferral
+Program must receive your application at least 30
+days before the property tax deadline.
+For program information, including eligibility and
+to apply, visit seniors-housing.alberta.ca or call
+Alberta Supports Contact line at 1-877-644-9992.
