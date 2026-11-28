@@ -1,0 +1,623 @@
+Title: 2020 TP-1 guide: QPP/QPIP contributions, deductions and basic credit
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: aee53081a4f737ffea0eab70fa53fe97963be3f1c9cf652bfdad4ad55d4b6082
+Publication date modified: 2021-01-05
+PDF pages: 28,46-47,55,73,75 of 108
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 28 of 108 ---
+
+282020 – G UIDE-V
+96 Canada Pension Plan (CPP) contribution
+On line 96, enter the total of the CPP contributions that are shown:
+• in box B-1 of your RL-1 slips;
+• on your T4 slips, if you did not receive any corresponding RL-1 slips
+If you are at least 65 but younger than 70 and have either elected to stop
+contributing to the CPP or revoked such an election, you must enclose
+Canada Revenue Agency form CPT30,
+Election to Stop Contributing
+to the Canada Pension Plan, or Revocation of a Prior Election, with your
+income tax return (unless you complete your return using software)
+Deduction for QPP and CPP contributions
+If you entered an amount on line 96, use form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, to calculate the amount to enter
+on line 248
+Overpayment
+You may have made an overpayment If so, you can enter it on line 452
+For more information, see the instructions for line 452
+96.1 Pensionable earnings under
+the Canada Pension Plan (CPP)
+On line 96 1, enter the total of the following amounts:
+• the amounts in box G-2 of your RL-1 slips;
+• the amounts in box 26 of your T4 slips, if you did not receive any
+corresponding RL-1 slips
+Deduction for QPP and CPP contributions
+If you entered an amount on line 96 1, use form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, to calculate the amount to enter
+on line 248
+97 Québec parental insurance plan (QPIP) premium
+On line 97, enter the QPIP premium shown in box H of your RL-1 slip If you
+received more than one RL-1 slip, enter the total of the amounts shown
+in box H of all your RL-1 slips
+Overpayment
+If the amount on line 97 is more than $387 79, enter the overpayment
+(that is, the excess) on line 457 of your return
+You may have made an overpayment even if the amount you entered
+on line 97 is less than $387 79 If that is the case, we will enter the
+overpayment on line 457
+If the total of your employment income, your net business income and your
+insurable earnings as a person responsible for a family-type resource
+or an intermediate resource is less than $2,000, carry the amount
+from line 97 to line 457
+You worked outside Québec
+If you worked outside Québec (in Canada or elsewhere), and you did not
+receive an RL-1 slip for that employment, complete Schedule R to find out
+whether you must pay a QPIP premium
+98 Québec Pension Plan (QPP) contribution
+On line 98, enter the amount shown in box B of your RL-1 slip If you received
+more than one RL-1 slip, enter the total of the amounts shown in box B
+of all your RL-1 slips
+Deduction for QPP and CPP contributions
+If you entered an amount on line 98 and did not earn income from
+self-employment, use Work Chart 248 to calculate the amount to enter
+on line 248 If you earned income from self-employment, use Work
+Chart 445 instead
+Overpayment
+You may have made an overpayment If so, you can enter it on line 452
+For more information, see the instructions for line 452
+98.1 Pensionable salary or wages under
+the Québec Pension Plan (QPP)
+On line 98 1, enter the amount shown in box G of your RL-1 slip If you
+received more than one RL-1 slip, enter the total of the amounts shown
+in box G of all your RL-1 slips
+Deduction for QPP and CPP contributions
+If you entered an amount on line 98 1 and did not earn income from
+self-employment, use Work Chart 248 to calculate the amount to enter
+on line 248 If you earned income from self-employment, use Work
+Chart 445 instead
+101 Employment income
+Add the following amounts and enter the total on line 101:
+• the amount shown in box A of your RL-1 slip;
+• the amount shown in box R-1 of your RL-1 slip; and
+• the amount shown in box D-1 of your RL-25 slip
+You worked in Québec but did not receive an RL-1 slip
+Ask your employer for an RL-1 slip if you have not received one
+by mid-March 2021 If you are unable to obtain one, estimate your gross
+employment income and your source deductions (income tax, Québec
+Pension Plan contribution, Québec parental insurance plan premium, etc )
+and enter the estimated amounts in your return
+If you worked in Québec for an employer located outside Québec, you must
+include in your employment income the total income shown on
+your T4 slip(s) Enclose a copy of the T4 slip(s) with your return
+You worked outside Québec
+You must include on line 101 the employment income you earned
+outside Québec:
+• If you worked outside Canada, check box 94 of your return
+• If the income was earned in Canada and you did not receive an RL-1 slip,
+check box 95 and enclose a copy of your T4 slip with your return
+If either of the above situations applies, complete Schedule R to find out
+whether you are required to pay a Québec parental insurance plan (QPIP)
+premium
+D1 – Version 8 – 2 décembre 2020
+
+--- PDF page 46 of 108 ---
+
+462020 – G UIDE-V
+Repayment of income after receiving a retroactive payment
+of an income replacement indemnity
+If, after receiving a retroactive payment of an income replacement
+indemnity, you repaid an amount included in the calculation of your
+income for a previous year and the result is a non-capital loss,
+you can carry the loss back three years or carry it forward twenty years
+to reduce your taxable income To carry your loss back to previous years,
+complete form TP-1012 A-V,
+Carry-Back of a Loss, and file it separately
+from your return
+You can carry the loss back more than three years if you use it to reduce
+your taxable income for the year for which the amount repaid was included
+in the calculation of your income However, you cannot carry the loss
+back to a year before 2004
+248 Deduction for Québec Pension Plan (QPP)
+and Canada Pension Plan (CPP)
+contributions and Québec parental
+insurance plan (QPIP) premiums
+Enter the total deductions you are entitled to for QPP and CPP contributions
+and for QPIP premiums on line 248 In box 248.1, enter the corresponding
+number from the list below If you earned both employment income
+and income from self-employment, enter “14” in box 248.1
+01 Deduction for QPP and CPP contributions
+on employment income
+02 Deduction for QPP and CPP contributions and QPIP
+premiums on income from self-employment
+01 Deduction for QPP and CPP contributions
+on employment income
+If you earned only employment income in Québec (line 98 or line 98 1
+of your return), use Work Chart 248 to calculate your deduction
+However, if you earned income from self-employment (line 27 of
+Schedule L), see the instructions for point 2 opposite
+If you entered an amount on line 96 or line 96 1, use form LE-35-V,Contribution and Deduction Related to the QPP or the CPP, to calculate your
+deduction Do not enclose the form with your return, but keep it in your files
+in case we ask for it
+Personal exemption
+Enter $3,500 on line 4 of Work Chart 248, unless any of the situations
+in the table below applied to you in 2020 In that case, multiply $3,500
+by the applicable number of months and divide the result by 12
+Situation Applicable number of months
+You turned 18 Number of months between your birthday
+and the end of the year
+You started receiving
+a disability pension under
+the QPP or the CPP
+Number of months between the beginning
+of the year and the month you were declared
+disabled (including that month)
+You stopped receiving
+a disability pension under
+the QPP or the CPP
+Number of months between the last month
+for which you were entitled to the pension
+and the end of the year
+You are completing
+the income tax return
+of a deceased person
+Number of months between the beginning
+of the year and the month the person died
+(including that month)
+02 Deduction for QPP and CPP contributions and QPIP
+premiums on income from self-employment
+Deduction for QPP and CPP contributions
+Income from self-employment
+If you meet the following conditions, complete Work Chart 445 to determine
+the amount you can deduct:
+• You earned income from self-employment (line 27 of Schedule L)
+• You did not enter any amounts on lines 96 and 96 1
+• The amount you entered on line 98 is less than $3,146 40
+If you entered an amount on line 96 or 96 1, complete form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP, to calculate the
+amount you can deduct Do not enclose the form with your return, but
+keep it in your files in case we ask for it
+Optional contribution on certain employment income
+If the total CPP and QPP contributions (lines 96 and 98, respectively)
+you made as an employee in 2020 were less than $3,146 40, and you wish
+to increase your QPP benefits, you can make an additional contribution
+on all or part of the income reported on line 107 and on certain income
+included on line 101 (see “Optional contribution to the Québec Pension
+Plan (QPP)” in the instructions for line 101)
+If you decide to make an additional contribution, check box 444
+on your return and complete:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96 1, or
+• form LE-35-V,
+Contribution and Deduction Related to the QPP
+or the CPP, if you entered an amount on line 96 or line 96 1 Do not
+enclose form LE-35-V with your return, but keep it in your files in case
+we ask for it
+Reduction of the maximum contribution
+If, in 2020, you turned 18 or were entitled to a disability pension under
+the QPP or the CPP, contact us
+Indian
+If you are an Indian and you earned income from employment entitling
+you to a deduction on line 293, see the instructions for line 445
+and complete Work Chart 445 or form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, as applicable
+However, if all of the employment or business income on which
+you choose to make an optional contribution entitles you to a deduction
+on line 293, you cannot claim a deduction for the optional contribution
+Special cases
+• If you are self-employed and all of the income you earned from
+carrying on a business entitles you to a deduction on line 297
+(point 7, 9 or 12), you cannot claim a deduction for the QPP contribution
+you are required to make in relation to the business If necessary,
+we will correct the amount you enter on line 248
+• If you are a person responsible for a family-type resource
+or an intermediate resource and you received an RL-29 slip,
+you cannot claim a deduction for the QPP contribution you are required
+to make on the pensionable earnings you enter on line 40 of Schedule L
+If you entered an amount on lines 1 and 3 of Work Chart 445
+or on lines 94 and 96 of form LE-35-V,
+Contribution and Deduction
+Related to the QPP or the CPP, contact us
+D1 – Version 8 – 2 décembre 2020
+
+--- PDF page 47 of 108 ---
+
+472020 – G UIDE-V
+Deduction for the QPIP premium
+Income from self-employment
+If you earned income from self-employment (line 27 of Schedule L)
+and the amount on line 97 is less than $387 79, complete Schedule R
+to determine the amount that you can enter on line 248
+Special cases
+• If you are self-employed and all of the income you earned from
+carrying on a business entitles you to a deduction on line 293 or line 297
+(point 7, 9 or 12), you cannot claim a deduction for the premium
+you are required to pay in relation to the business If necessary,
+we will correct the amount you enter on line 248
+• If you are a person responsible for a family-type resource or
+an intermediate resource and you received an RL-29 slip,
+you cannot claim a deduction for the premium you are required
+to pay on the insurable earnings you enter on line 40 of Schedule L
+If necessary, we will correct the amount you enter on line 248
+250 Other deductions
+On line 250, enter the amount of the deduction to which you are entitled
+and, in box 249, enter the corresponding number from the list below
+If you are claiming more than one deduction, enter the total deduction
+on line 250 and “77” in box 249
+03 Deduction for a social benefits repayment
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+07 Disability supports deduction
+08 Deduction for legal fees
+09 Deduction for Québec exploration expenses that give
+entitlement to an additional deduction
+11 Deduction for the purchase of an income-averaging annuity
+for artists
+12 Deduction for a repayment of support
+14 Deduction for a loss in the value of investments in an RRSP,
+a RRIF or a PRPP/VRSP
+15 Deduction for the repayment of a QESI amount
+16 Deduction for amounts transferred to a registered disability
+savings plan (RDSP)
+17 Other deductions
+03 Deduction for a social benefits repayment
+You can deduct the Canada Recovery Benefit (CRB) payments, Employment
+Insurance benefits, Old Age Security pension and net federal supplements
+you are required to repay for 2020
+Enter the amount from line 23500 of your federal income tax return
+for 2020.
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+You can deduct the amounts that you transferred in 2020 or the first
+60 days of 2021 to a registered pension plan (RPP), a registered retirement
+savings plan (RRSP), a registered retirement income fund (RRIF) or
+a pooled registered pension plan (PRPP), including a voluntary retirement
+savings plan (VRSP), or that you used to purchase an annuity Enter
+the total amount deducted in this respect on line 20700, 20800 or 23200
+of your 2020 federal income tax return
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+In your 2020 income tax return, you can deduct the amount shown in box I
+of your RL-2 slip, which corresponds to the deduction to which you are
+entitled in respect of the amount you included in your income for the year
+in which the trust governing your RRSP or your RRIF acquired
+a non-qualifying investment or used the property of your RRSP or RRIF
+as a loan guarantee (or permitted the property to be used as such)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+Registered retirement savings plan (RRSP)
+You can deduct the amounts that were refunded to you or your
+spouse for unused contributions that you made after 1990 to an RRSP
+Enter the amount deducted in that respect on line 23200 of your federal
+income tax return for 2020
+Pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP)
+You can deduct the amounts that you were refunded for unused
+contributions that you made after 2012 to your PRPP/VRSP Enter the
+amount deducted in that respect on line 23200 of your federal income tax
+return for 2020
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs
+07 Disability supports deduction
+If you have a disability, you can, under certain conditions, deduct
+the disability supports expenses you paid in 2020, provided the goods
+and services you acquired allowed you to carry out employment duties,
+actively carry on a business, do research for which you received a grant,
+take a course offered by a designated educational institution or attend
+a secondary school Full details on the eligibility requirements are provided
+on form TP-358 0 1-V,
+Disability Supports Deduction, which you must
+complete to calculate the amount of the deduction Enclose the form
+with your return
+Under certain conditions, you may also be entitled to the refundable
+tax credit for medical expenses For more information, see point 1
+in the instructions for line 462
+D1 – Version 8 – 2 décembre 2020
+
+--- PDF page 55 of 108 ---
+
+552020 – G UIDE-V
+NON-REFUNDABLE TA X CREDITS
+There are two types of tax credits: refundable and non-refundable. Refundable tax credits are paid to you even if you have no income tax
+payable, whereas non-refundable tax credits reduce or cancel your income tax payable.
+You were not resident in Canada throughout the year
+You must reduce certain amounts used to calculate your non-refundable
+tax credits in proportion to the number of days you were resident in Canada
+in 2020 For more information, see brochure IN-119-V,
+New Residents
+and Income Tax
+350 Basic personal amount
+The basic personal amount for 2020 is $15,532 It takes into account
+contributions to the Québec Pension Plan and the health services fund, and
+premiums under the Québec parental insurance plan and the Employment
+Insurance program
+358 Adjustment for income replacement
+indemnities
+Income replacement indemnities from the Commission
+des normes, de l’équité, de la santé et de la sécurité
+du travail (CNESST) or the Société de l’assurance
+automobile du Québec (SAAQ)
+If you were resident in Québec on December 31, 2020, and you received
+income replacement indemnities or compensation for the loss of financial
+support from the CNESST or the SAAQ, enter the amount from box M
+of your RL-5 slip (maximum $13,978 80)
+This will reduce the basic personal amount for 2020, which was taken into
+account in calculating your indemnities or compensation
+If, in 2020, you received income replacement indemnities or compensation
+for the loss of financial support owed to you for one or more previous years,
+and one or more amounts are shown in box O of your RL-5 slip, we will
+calculate a tax adjustment for you on line 443
+In calculating the tax adjustment for the previous year(s) concerned,
+we can, at your request, include the carry-over of non-capital losses
+or non-refundable tax credits If you want us to do so, check box 405 of
+your return, complete Part 4 of form TP-766 2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support,
+and enclose the form with your return
+Income replacement indemnities received under a law
+of Canada or a province other than Québec
+If, under a law of Canada or a province other than Québec, you received
+income replacement indemnities or compensation for the loss of financial
+support based on your net employment income and relating to a period
+in 2020, complete form TP-752 0 0 6-V,
+Adjustment for Income Replacement
+Indemnities Received from a Public Compensation Plan Outside Québec,
+and enclose it with your return (Income replacement indemnities include
+workers’ compensation and indemnities received further to a precautionary
+cessation of work, a traffic accident, an act of good citizenship or because
+you were the victim of a crime )
+If you received income replacement indemnities or compensation for the loss
+of financial support that was not based on your net employment income
+(for example, benefits from the Workplace Safety and Insurance Board [WSIB]
+of Ontario received further to an accident that occurred before April 1, 1985),
+you do not have to calculate an adjustment using form TP-752 0 0 6-V
+Contact us if:
+• in 2020, you received income replacement indemnities that were owed
+to you for 2004 to 2019; or
+• in 2020, you received compensation for the loss of financial support
+that was owed to you for 2005 to 2019
+NOTE
+If you are an Indian and you received any of the above-mentioned indemnities,
+do not include the income replacement indemnities situated on a reserve or
+premises in calculating the adjustment to be entered on line 358 An indemnity
+is considered to be situated on a reserve or premises if the income entitling
+you to the indemnity was situated on a reserve or premises
+361 Age amount, amount for a person living
+alone and amount for retirement income
+The age amount, the amount for a person living alone and the amount
+for retirement income may be reduced on the basis of net family income
+Age amount
+You can claim an amount if you were born before January 1, 1956 If your
+spouse on December 31, 2020 (see the definition at line 12), was born
+before January 1, 1956, he or she is also entitled to an amount To calculate
+the amount you can claim, complete parts A and B of Schedule B
+The age amount can be claimed for a deceased person only if he or she
+was 65 or older at the time of death
+Amount for a person living alone
+You can claim the amount for a person living alone if, throughout 2020,
+you maintained and ordinarily resided in a dwelling in which you lived:
+• alone (that is, you did not share your dwelling at any time in 2020 with
+another person, such as a co-tenant, your mother or father, or a sister
+or brother); or
+• only with one or more people under 18, or one or more of your children,
+grandchildren or great-grandchildren 18 or older who were full-time
+students pursuing vocational training at the secondary level or
+post-secondary studies for which they received an RL-8 slip with
+an amount in box A
+Dwelling
+A house, an apartment or a similar place of residence in which
+a person ordinarily eats and sleeps, and that is equipped with kitchen
+and bathroom facilities
+NOTE
+A room in a hotel establishment or a rooming house is not a dwelling
+Your spouse on December 31, 2020, may be able to claim the amount
+for a person living alone if he or she meets the conditions stated
+above For more information, contact us
+To calculate the amount you can claim, complete parts A and B
+of Schedule B
+NOTE
+Keep any documents that support your claim for the amount for a person
+living alone (school and municipal tax bills, lease, home insurance policy,
+phone and utility bills, etc )
+D1 – Version 8 – 2 décembre 2020
+
+--- PDF page 73 of 108 ---
+
+732020 – G UIDE-V
+You do not have to pay a fee for the year in which you registered for the first
+time or for the following year For example, if you registered for the
+first time in 2020 or 2021, you do not have to pay the fee for 2021
+For more information, call Entreprises Québec at one of the following
+numbers:
+• 418 644-0075 (Québec City area);
+• 1 800 644-0075 (toll-free elsewhere in Québec); or
+• 1 418 644-0075 (fees apply outside Québec)
+439 Québec parental insurance plan (QPIP)
+premium on income from self-employment
+or employment outside Québec
+You do not have to pay a premium if the total of the following amounts
+is less than $2,000:
+• your net business income;
+• your insurable earnings as a person responsible for a family-type
+resource or an intermediate resource; and
+• your employment income subject to the QPIP
+Self-employed persons and persons responsible
+for a family-type resource or an intermediate resource
+If you earned income from self-employment (line 27 of Schedule L)
+or as a person responsible for a family-type resource or an intermediate
+resource (line 40 of Schedule L if you received an RL-29 slip; otherwise,
+line 27 of Schedule L) and the amount on line 97 of your return
+is less than $387 79, complete Schedule R to calculate the QPIP premium
+you are required to pay on that income
+Employment outside Québec
+If you worked outside Québec (either elsewhere in Canada or in another
+country) and you did not receive an RL-1 slip for that employment,
+complete Schedule R to determine whether you are required to pay
+a QPIP premium
+441 Advance payments of tax credits
+Tax credits respecting the work premium
+If you received advance payments of any of the tax credits respecting
+the work premium (the work premium, adapted work premium or supplement
+to the work premium [for former recipients of social assistance]):
+• enter the amounts from boxes A and B of your RL-19 slip on line 441
+of your return;
+• complete Schedule P to calculate the exact amount of the tax credits
+respecting the work premium to which you are entitled for 2020 and
+then enter that amount on line 456 of your return (see the instructions
+for line 456)
+Tax credit for childcare expenses
+If you received advance payments of the tax credit for childcare expenses:
+• enter the amount from box C of your RL-19 slip on line 441 of your
+return;
+• complete Schedule C to calculate the exact amount of the tax credit
+for childcare expenses to which you are entitled for 2020 and then
+enter that amount on line 455 of your return (see the instructions
+for line 455)
+Tax credit for home-support services for seniors
+If you received advance payments of the tax credit for home-support
+services for seniors:
+• enter the amount from box D of your RL-19 slip on line 441 of your return
+(this amount may include financial compensation);
+• enter on line 458 of your return the amount of the tax credit for
+home-support services for seniors to which you are entitled for 2020
+(see the instructions for line 458)
+If there is an amount in box E of your RL-19 slip, see the instructions
+for line 466
+Tax credit for the treatment of infertility
+If you received advance payments of the tax credit for the treatment
+of infertility:
+• enter the amount from box G of your RL-19 slip on line 441 of your return;
+• complete form TP-1029 8 66 2-V,
+Tax Credit for the Treatment
+of Infertility, to calculate the exact amount of the tax credit
+for the treatment of infertility to which you are entitled for 2020
+and then enter that amount on line 462 of your return (see point 11
+in the instructions for line 462)
+Joint liability
+If you receive an overpayment in 2020 and are unable to repay it at the end
+of the year, the person considered to be your spouse at that time for
+purposes of the tax credits will be jointly liable for repaying it
+443 Special taxes and tax adjustment
+Special taxes payable
+If you have to pay any of the following special taxes, enter the amount
+payable on line 443 In box 442, enter the corresponding number from
+the list below If you have to pay more than one special tax, enter
+the total on line 443 and “55” in box 442
+01 Special tax related to the Québec education savings
+incentive (QESI)
+02 Special tax related to a registered education savings plan
+(RESP)
+03 Special tax related to the non-purchase of replacement
+shares in a labour-sponsored fund
+04 Tax on split income
+05 Special tax on amounts from an income-averaging annuity
+for artists
+06 Other special taxes
+01 Special tax related to the Québec education
+savings incentive (QESI)
+If the educational assistance payments (EAPs) you received included
+QESI amounts totalling more than the $3,600 cumulative limit, you must
+pay a special tax equal to the excess QESI amount you received Enter
+the excess amount on line 443 You can claim a deduction on line 250
+for the special tax you must pay
+D1 – Version 8 – 2 décembre 2020
+
+--- PDF page 75 of 108 ---
+
+752020 – G UIDE-V
+445 Québec Pension Plan (QPP) contribution
+on income from self-employment
+Self-employed persons and persons responsible
+for a family-type resource or an intermediate resource
+You must pay a QPP contribution on any income you earned from
+self-employment (line 27 of Schedule L) or as a person responsible for
+a family-type resource or an intermediate resource (line 40 of Schedule L,
+if you received an RL-29 slip; otherwise, line 27 of Schedule L)
+To calculate the QPP contribution, complete:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96 1
+and the amount entered on line 98 is less than $3,146 40, or
+• form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP,
+if you entered an amount on line 96 or line 96 1 Do not enclose
+the form with your return but keep it for your files
+Optional contribution on certain employment income
+If the CPP and QPP contributions (lines 96 and 98 of your return) you made as
+an employee in 2020 totaled less than $3,146 40 and you wish to increase
+your QPP benefits, you can, under certain conditions, make an additional
+contribution on all or a portion of the income reported on line 107 and
+on certain income included on line 101 (see “Optional contribution
+to the Québec Pension Plan (QPP)” in the instructions for line 101) If you
+want to make an additional contribution, check box 444 on your return
+and complete either:
+• Work Chart 445, if you did not enter an amount on line 96 or line 96 1; or
+• form LE-35-V, if you entered an amount on line 96 or line 96 1 Do not
+enclose the form with your return but keep it for your files
+Note, however, that the deadline for making an optional QPP
+contribution is June 15 of the second year following the year to which
+the contribution applies
+Reduction of the maximum contribution
+If, in 2020, you turned 18 or were entitled to a disability pension under
+the QPP or CPP, contact us
+Indian
+If you are an Indian, follow the instructions below when completing either
+Work Chart 445 or form LE-35-V
+• On line 1 of Work Chart 445 or line 53 of form LE-35-V, include the net
+business income entitling you to a deduction on line 293, if you want
+to make a QPP contribution on that income
+• On line 2 of Work Chart 445 or line 54 of form LE-35-V, include your
+pensionable earnings as a person responsible for a family-type resource
+or an intermediate resource that constitute income situated on a reserve
+or premises, if you want to make a QPP contribution on those earnings
+• On line 3 of Work Chart 445 or line 55 of form LE-35-V, include
+the employment income entitling you to a deduction on line 293
+of your return if no QPP contribution was withheld from that income
+and you want to make an optional QPP contribution on that income
+446 Contribution to the health services fund
+The purpose of this contribution is to ensure that everyone helps
+finance Québec’s health services Consequently, you may have to pay
+a contribution to the health services fund if you were resident in Québec
+on December 31, 2020 (or on the day you ceased to be resident in Canada
+in 2020), and the result of the following calculation is over $15,170:
+the amount on line 199 (total income) plus any amount included on line 276
+as an income-averaging deduction for forest producers, minus the total
+of lines 101 and 105 To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F
+Special cases
+• If you were resident in Québec on December 31, 2020, and you carried
+on a business in Canada, outside Québec, in 2020, calculate the amount
+of your contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,
+Outside Québec
+• If you are claiming a deduction on line 297 under point 9, 12, 14 or 21,
+do not include on line 62 of Schedule F any portion of the deduction that
+pertains to employment income (line 101) or support payments received
+(line 142)
+• If you received a retroactive payment that must be reported on
+line 107, 110, 111, 119, 122 or 154, or interest on a retroactive
+payment (line 130), we can, at your request, calculate whether it is
+to your advantage to deduct the portion of the payment that relates to
+previous years from your income subject to the contribution for 2020,
+provided that portion is $300 or more If it is to your advantage, we
+will adjust your contribution Similarly, if you received a repayment of
+support that must be reported on line 142, we can calculate whether it
+is to your advantage to have the portion of the payment that applies to
+previous years deducted from your income subject to the contribution
+for 2020 If it is, we will adjust your contribution If you want us to
+do these calculations, check box 404 on your return and complete
+form TP-766 2-V,
+Averaging of a Retroactive Payment, Support-Payment
+Arrears or a Repayment of Support Enclose the form with your return
+D1 – Version 8 – 2 décembre 2020

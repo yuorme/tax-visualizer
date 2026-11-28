@@ -1,0 +1,304 @@
+Title: 2019 TP-1 Work Charts 248 and 445: QPP contributions and deductions
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.GR-V(2019-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 39dc06503078613738634e5390f816e58efe189acad0d7e9e0b53501471636ce
+Publication date modified: 2020-01-06
+PDF pages: all 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+105 WORK CHART – Correction of employment income
+Amount from
+box A of your RL-22 slip 1
+Total of the amounts from
+box P of your RL-1 slips – 2
+Subtract line 2 from line 1. Carry the result to line 105 of your return.
+If the result is negative, enter a minus sign (–) before the amount
+and subtract it instead of adding it. Correction of employment income = 3
+142 WORK CHART – Support payments received (taxable amount)
+Total support payments received in 2019 1
+Non-taxable support:
+• that you should have received for 1997 through 2018
+but had not received by December 31, 2018 2
+• that you should have received for 2019 + 3
+Add lines 2 and 3. = 4 4
+Subtract line 4 from line 1. If the result is negative,
+see “Carry-forward of non-taxable support” (line 142 in the guide).
+If the result is positive, carry it to line 142 of your return. Support payments received (taxable amount) = 5
+201 WORK CHART – Deduction for workers
+Eligible work income (lines 101, 107 and, if positive, 105, minus the amount from
+box 211 of your RL-1 slip.
+See line 201 in the guide. 1
+Amounts received under a work-incentive project (see line 154, point 2, in the guide) + 2
+Net amount of research grants (see line 154, point 3(j), in the guide) + 3
+Wage Earner Protection Program (WEPP) payments (see line 154, point 12, in the guide) + 4
+Net business income (line 27 of Schedule L). If the result is negative, enter 0. + 5
+Add lines 1 through 5. = 6
+Amount entitling you to a deduction on line 293 for any of the sources of income listed on lines 1 through 5 above – 7
+Subtract line 7 from line 6. = 8
+× 6%
+Multiply line 8 by 6%.
+Carry the result to line 201 of your return (maximum: $1,170). Deduction for workers = 9
+225 WORK CHART – Support payments made (deductible amount)
+Total support payments made in 2019 1
+Non-deductible support:
+• that you should have paid for 1997 through 2018
+but had not paid by December 31, 2018 2
+• that you should have paid for 2019 + 3
+Add lines 2 and 3. = 4 4
+Subtract line 4 from line 1. If the result is negative,
+see “Carry-forward of non-deductible support” (line 225 in the guide).
+If the result is positive, carry it to line 225 of your return. Support payments made (deductible amount) = 5
+Work Charts
+(Keep these pages for your files.)
+2019
+TP-1.D.GR-V (2019-12)T
+
+--- PDF page 2 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+248 WORK CHART – Deduction for the QPP contribution on employment income
+Complete this work chart if you entered an amount on line 98 or 98.1 of your return.
+Do not complete this work chart if:
+• you earned income from self-employment (complete Work Chart 445 instead); or
+• you entered an amount on line 96 or line 96.1 of your return (complete form LE-35-V,
+Contribution and Deduction Related to the QPP
+or the CPP, instead).
+QPP contribution (line 98 of your return [maximum: $2,991.45]) 1
+× 0.027027
+Multiply line 1 by 0.027027. = 2
+Pensionable salaries and wages (QPP) (line 98.1 of your return [maximum: $57,400]) 3
+Personal QPP exemption (see “Personal exemption” at line 248 of the guide) – 4
+Subtract line 4 from line 3. = 5
+× 0.15%
+Multiply line 5 by 0.15%. = 6
+Enter the amount from line 2 or line 6, whichever is less.
+Carry this amount to line 248 of your return. Deduction for the QPP contribution on employment income 7
+297 WORK CHART – Deduction for copyright income
+1 15,000 00
+Copyright income (see line 297 in the guide) 2
+– 3 30,000 00
+Subtract line 3 from line 2. If the result is negative, enter 0. = 4 × 0.5 5
+Subtract line 5 from line 1. = 6
+Enter the amount from line 2 or line 6, whichever is less.
+Carry this amount to line 297 of your return. Deduction for copyright income 7
+391 WORK CHART – Tax credit for career extension
+Eligible work income (see the definition of “eligible work income” at line 391 in the guide) 1
+Amount deducted on lines 293 and 297 for an amount included on line 1 or employment income received from an employer
+with whom you are not dealing at arm’s length or from an employer that is a partnership, if you are not dealing at arm’s length
+with one of the partnership’s members – 2
+Subtract line 2 from line 1 (see “Line 3 of Work Chart 391” at line 391 in the guide). = 3
+Portion of the income on line 3 that you earned before turning 60 or that relates to a previous year (retroactive amount) – 4
+Subtract line 4 from line 3.
+If you were born in 1954, go to line 10. Otherwise, go to line 7. = 5
+– 6 5,000 00
+Subtract line 6 from line 5 (maximum: $11,000 if you were born before January 1, 1954, or $10,000 if you were
+born after 1954 but before 1960). Carry the result to line 24 and then go to line 25. = 7
+Complete lines 10 through 22 only if you were born in 1954.
+Amount from line 5 10
+Income included on line 5 that you earned before your 65th birthday – 11
+Subtract line 11 from line 10. = 12
+13 5,000 00
+Amount from line 11 – 14
+Subtract line 14 from line 13. If the result is negative, enter 0. = 15 15
+Subtract line 15 from line 12. = 16
+Amount from line 11 18
+– 19 5,000 00
+Subtract line 19 from line 18 (maximum: $10,000).
+If the result is negative, enter 0. = 20 20
+Add lines 16 and 20 (maximum: $11,000). = 22
+Continued on the next page.T TP-1.D.GR-V (2019-12)
+
+--- PDF page 3 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+Amount from line 7 or line 22, as applicable 24
+× 15%
+Multiply line 24 by 15%. If you were born before January 1, 1951, and the result is $600 or less, enter it on line 35
+and go to line 37. Otherwise, go to line 26. = 25
+Amount from line 3 26
+– 27 34,610 00
+Amount from line 26 minus $34,610. If the result is negative, enter 0. = 28
+× 5%
+Multiply line 28 by 5%. = 29 29
+Subtract line 29 from line 25. If the result is negative, enter 0. Enter the result on line 35, unless you were born
+before January 1, 1951; if you were, enter on line 35 either the amount from line 30 or $600, whichever is greater. = 30
+Amount from line 25, amount from line 30 or $600, as applicable 35
+Income tax on taxable income (line 401 of your return) 37
+Add lines 359 through 367 of your return. × 15% 38
+Subtract line 38 from line 37. If the result is negative, enter 0. = 39
+Enter the amount from line 35 or line 39, whichever is less.
+Carry this amount to line 391 of your return. Tax credit for career extension 40
+395 WORK CHART – Tax credits for donations and gifts
+Complete Schedule V (available on our website at revenuquebec.ca) instead of this work chart if you:
+• made donations or gifts in previous years that you can carry forward to 2019;
+• made donations or gifts other than those mentioned on line 1 below;
+• would like to claim the additional tax credit for a large cultural donation; or
+• would like to claim the tax credit for cultural patronage.
+Monetary donations made in 2019 to registered charities, registered amateur athletic associations
+and recognized political education organizations.
+Carry this amount to line 393 of your return.
+If the amount on line 1 is $200 or less, go to line 6. 1
+– 200 00
+Amount from line 1 minus $200 = 2 2
+Amount from line 299 of your return 3
+– 106,555 00
+Amount from line 3 minus $106,555. If the result is negative, enter 0. = 4 4
+Subtract line 4 from line 2. If the result is negative, enter 0. = 5
+Enter the amount from line 1 or $200, whichever is less. 6 × 20% 7
+Enter the amount from line 2 or line 4, whichever is less. 8 × 25.75% 9
+Amount from line 5 10 × 24% 11
+Add lines 7, 9 and 11.
+Carry the result to line 395 of your return. Tax credits for donations and gifts = 12T TP-1.D.GR-V (2019-12)
+
+--- PDF page 4 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+401 WORK CHART – Income tax on taxable income
+Taxable income (line 299 of your return) 1
+If your taxable income on line 1 above:
+• is $43,790 or less, enter it on line 2 of column A;
+• is more than $43,790 but not more than $87,575, enter it on line 2 of column B;
+• is more than $87,575 but not more than $106,555, enter it on line 2 of column C;
+• is more than $106,555, enter it on line 2 of column D.
+A B C D
+Taxable income (see the instructions above) 2
+– 3 00,000 00 43,790 00 87,575 00 106,555 00
+Subtract line 3 from line 2. = 4
+× 5 15% 20% 24% 25.75%
+Multiply line 4 by line 5. = 6
++ 7 00 ,000 00 6,568 50 15,325 50 19,880 70
+Add lines 6 and 7.
+Carry the result to line 401 of your return.
+Income tax on taxable income = 8
+414 WORK CHART – Tax credit for contributions to authorized Québec political parties
+Contributions to authorized Québec municipal political parties
+(maximum: $200) 1
+Enter the amount from line 1 or $50, whichever is less. – 2 × 85% 10
+Subtract line 2 from line 1. = 3 × 75% 11
+Add lines 10 and 11.
+Carry the result to line 414 of your return (maximum: $155).
+Tax credit for contributions to authorized Québec political parties = 14
+432 WORK CHART – Alternative minimum tax
+Taxable capital gains (line 139 of your return) 1
+× 60%
+Multiply line 1 by 60%. = 2
+Losses deducted with respect to a tax shelter + 3
+Interest and carrying charges (see line 432, point 3, in the guide) + 4
+Deduction for exploration and development expenses (line 241 of your return) and deduction for certain films (line 250 of your return) + 5
+Exploration expenses incurred in Québec (see line 250, point 9, in the guide) + 6
+Deduction for strategic investments (line 287 of your return minus the additional deduction
+for Québec resources referred to in point 4 of line 287 in the guide) + 7
+Deduction for share- and security-issue expenses related to Québec resources
+(see line 297, point 13, in the guide) + 8
+Carry-over of the adjustment of investment expenses (line 252 of your return) + 9
+Taxable income (line 299 of your return) + 10
+Add lines 2 through 10. = 11
+Taxable amount of dividends (line 128 of your return) 14
+Actual amount of dividends (total of lines 166 and 167 of your return) – 15
+Subtract line 15 from line 14. = 16
+Amount from line 234 of your return × 60% 17
+Deduction for the CIP minus the cost of the securities
+for which you are claiming a deduction. If the result is negative, enter 0. + 18
+Exemption + 19 40 ,000 00
+Add lines 16 through 19. = 20 20
+Subtract line 20 from line 11. If the result is negative, you are not subject to alternative minimum tax.
+If the result is positive, continue your calculations. = 21
+× 15%
+Multiply line 21 by 15%. = 24
+Continued on the next page.T TP-1.D.GR-V (2019-12)
+
+--- PDF page 5 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+Amount from line 24 24
+Non-refundable tax credits (line 399 of your return) 25
+Tax credit for tuition or examination fees transferred by a child
+(line 398.1 of your return) – 26
+Subtract line 26 from line 25. = 27 27
+Subtract line 27 from line 24. = 28
+Amount from line 430 of your return 29
+Amount from line 431 of your return – 30
+Subtract line 30 from line 29. If the result is negative, enter 0. = 31 31
+Subtract line 31 from line 28.
+If the result is negative, you are not subject to alternative minimum tax.
+If the result is positive, complete form TP-776.42-V. = 32
+445 WORK CHART – QPP contribution on income from self-employment
+If you entered an amount on line 96 or line 96.1 of your return, do not complete this work chart. Instead, complete form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP.
+Net business income (line 27 of Schedule L). If this amount is negative, enter 0. 1
+Pensionable earnings of a person responsible for a family-type resource or an intermediate resource (line 40 of Schedule L) + 2
+Employment income on which you want to make an optional contribution (see line 445 in the guide) + 3
+QPP contribution (line 98 of your return). If you did not enter an amount on line 98 of your return,
+enter 0 on line 15 and go to line 16 4
+× 18.018018
+Multiply line 4 by 18.018018. = 5
+Exemption + 6 3 ,500 00
+Add lines 5 and 6. = 7
+Pensionable salary or wages under the QPP (line 98.1 of your return) 8
+Enter the amount from line 7 or line 8, whichever is less. + 15
+Add lines 1 through 3 and 15 (maximum: $57,400). = 16
+Exemption – 17 3 ,500 00
+Subtract line 17 from line 16. If the result is negative, enter 0. = 18
+× 11.10%
+Multiply line 18 by 11.10% (maximum: $5,982.90). = 19
+Amount from line 4 × 2 20
+Subtract line 20 from line 19. If the result is negative, enter 0.
+Carry the result to line 445 of your return. QPP contribution on income from self-employment = 21
+× 0.486486
+Multiply line 21 by 0.486486.
+If you entered an amount on line 2 above, see line 248 in the guide. = 37
+Amount from line 21 40
+× 0.027027
+Multiply line 40 by 0.027027. = 41 41
+Amount from line 4 42
+× 0.027027
+Multiply line 42 by 0.027027. = 43
+Amount from line 18 44
+× 0.15%
+Multiply line 44 by 0.15%. = 45
+Enter the amount from line 43 or line 45, whichever is less. + 46
+Add lines 37, 41 and 46.
+Carry this amount to line 248 of your return. Deduction for the QPP contribution = 50T TP-1.D.GR-V (2019-12)
+
+--- PDF page 6 of 6 ---
+
+D1 – Version 5 – 23 octobre 2019Keep this page for your files.
+466 WORK CHART – Financial compensation for home-support services
+Read the instructions for line 466 in the guide before completing this work chart if:
+• you moved in 2019;
+• the number of services included in your rent decreased in 2019; or
+• there is a date in
+box F of your RL-19 slip.
+Monthly amount of the protected credit,
+RL-19 slip, box E 1
+Amount from line 89 of Schedule J ÷ 12 2
+Subtract line 2 from line 1.
+If the result is negative, enter 0. Protected amount adjusted for 2019 = 3
+Cost of eligible services included in your rent for January
+(line 10 or 31 of Schedule J, as applicable) 5
+× 35%
+Multiply line 5 by 35%. = 6
+Amount from line 2 – 7
+Subtract line 7 from line 6. If the result is negative, enter 0. = 8 8
+Subtract line 8 from line 3. If the result is negative, enter 0. = 9
+Number of months for which the cost of eligible services included in your rent is equal to the amount on line 5 × 10
+Multiply line 9 by line 10. = 15
+Amount from line 3 20
+If, at any time in the year, the cost of eligible services included in your rent was different
+from the cost entered on line 5, enter the new cost. 21
+× 35%
+Multiply line 21 by 35%. = 22
+Amount from line 2 – 23
+Subtract line 23 from line 22. If the result is negative, enter 0. = 24 24
+Subtract line 24 from line 20. If the result is negative, enter 0. = 25
+Number of months for which the cost of eligible services included in your rent is equal to the amount on line 21 × 26
+Multiply line 25 by line 26. = 27
+Amount from line 15 28
+Amount from line 27 + 29
+Add lines 28 and 29.
+Carry the result to line 466 of your return. Financial compensation for home-support services = 30T TP-1.D.GR-V (2019-12)

@@ -36,6 +36,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [237-qc-federal-s8](237-qc-federal-s8.txt) | 2021 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-21e.pdf | 2026-11-28 | `e326839bea3c69a5278479ed391d2c074a4361c4f89f76dbdf1d1b4617ce8730` |
+| [237-qc-schedule-10](237-qc-schedule-10.txt) | 2021 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-21e.pdf | 2026-11-28 | `ea789c1b62a7c15819553f3a2400441660f8d97bcec32f11a5658737420fd303` |
+| [237-qc-schedule-r](237-qc-schedule-r.txt) | 2021 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.R-V(2021-12).pdf | 2026-11-28 | `20883bc8cff08568f4fde6219fd94e5f7ce4f6ce71623f35f7348801aefda272` |
+| [237-qc-tp1-guide](237-qc-tp1-guide.txt) | 2021 TP-1 guide: QPP/QPIP contributions, deductions and basic credit | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf | 2026-11-28 | `fed6373665113afe1e38beb9ab6094e78fd89cf6969b451ddddf69f71949a4ed` |
+| [237-qc-work-charts](237-qc-work-charts.txt) | 2021 TP-1 Work Charts 248 and 445: QPP contributions and deductions | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.GR-V(2021-12).pdf | 2026-11-28 | `32f4417553c051a2b9b8584c7bb23e9b7ac3bb894e53f04d943f29c24a0724c9` |
 | [fuel-nt-revenue-options-2021](fuel-nt-revenue-options-2021.txt) | BUDGET DIALOGUE 2021 | https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf | 2026-11-27 | `2a1e7f411baf1c307e7f7c686eb66510ad53052c819840fa065f70fdc48ab17a` |
 | [fuel-nt-yellowknife-budget-2021](fuel-nt-yellowknife-budget-2021.txt) | 2021 | https://www.yellowknife.ca/consolidated-2021-budget?download= | 2026-11-27 | `ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad` |
 | [fuel-nu-iqaluit-budget-2021](fuel-nu-iqaluit-budget-2021.txt) | Iqaluit 2021 approved budget: municipal revenue schedules | https://iqaluit.ca/sites/default/files/city_of_iqaluit_2021_approved_budget_eng.pdf | 2026-11-27 | `bc324da64573dbe66da80912f6ab183958e49aefffd2abc5eeb914775ee5e7ee` |

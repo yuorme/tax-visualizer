@@ -16,6 +16,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [237-qc-federal-s8](237-qc-federal-s8.txt) | 2024 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-24e.pdf | 2026-11-28 | `2befbbda5499ab49cb38ff8393d2544b42f4a73f5c9447fcd11f2191459ff4cd` |
+| [237-qc-schedule-10](237-qc-schedule-10.txt) | 2024 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-24e.pdf | 2026-11-28 | `34f38d56411d4148b1d965f4f6ee08706d245399ebc994e5edcaaaff56ed9569` |
+| [237-qc-schedule-r](237-qc-schedule-r.txt) | 2024 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.R-V(2024-12).pdf | 2026-11-28 | `d1c6cb6b86544221fdac1b00c26edec56fc823515e13c618ef4e29f70ab9a98e` |
+| [237-qc-schedule-u](237-qc-schedule-u.txt) | 2024 Schedule U: QPP contributions and deductions | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.U-V(2024-12).pdf | 2026-11-28 | `bf6226fa460e1790b02f0c021c982488b5230a71c5fd7781800fcf182dec5137` |
+| [237-qc-tp1-guide](237-qc-tp1-guide.txt) | 2024 TP-1 guide: QPP/QPIP contributions, deductions and basic credit | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf | 2026-11-28 | `0137d78cc617c37871caf6efc8978654e9d0c11e639e7ea9f6d6bfc973b10e7f` |
 | [fuel-nt-budget-2024](fuel-nt-budget-2024.txt) | Budget Address | https://www.fin.gov.nt.ca/sites/fin/files/2024-25_budget_address_and_papers_final.pdf | 2026-11-27 | `8d578e991a9b3846ec34cba9abccd25591991f01a5980a705e66f7f88662b0e2` |
 | [fuel-nt-petroleum-tax-regulations](fuel-nt-petroleum-tax-regulations.txt) | Petroleum Products and Carbon Tax Regulations | https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/petroleum-products-carbon-tax/petroleum-products-carbon-tax.r1.pdf | 2026-11-27 | `bc8e97503c1766fbcebeb1bb3112ce5ea067d4402614a71bb765759cdcaa7d18` |
 | [fuel-nt-yellowknife-budget-2024](fuel-nt-yellowknife-budget-2024.txt) | 2024 | https://www.yellowknife.ca/consolidated-2024-budget?download= | 2026-11-27 | `cf7ecebed5311868fcc57724b7c699900367e6cdba40ca5f5af16924d80d3896` |
