@@ -86,6 +86,7 @@ export function seniorCashSupplementsOf(
             (x.selfEmployment ?? 0) +
             (x.oth ?? 0) +
             retirementCashOf(x) +
+            (x.pensionElection?.federal ?? 0) +
             (x.cppQpp ?? 0) +
             Math.max(0, x.cg) * fed.investment.capitalGainsInclusion +
             x.ed * fed.investment.grossUp.eligible +
@@ -178,6 +179,7 @@ export function seniorCashSupplementsOf(
               (x.selfEmployment ?? 0) +
               (x.oth ?? 0) +
               retirementCashOf(x) +
+              (x.pensionElection?.federal ?? 0) +
               (x.cppQpp ?? 0) +
               x.cg +
               x.ed +

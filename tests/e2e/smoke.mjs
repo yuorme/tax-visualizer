@@ -13,6 +13,7 @@ import { chromium } from "playwright";
 import { listYears, loadYear } from "../../src/data/load.ts";
 import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
+import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
 import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
@@ -21,6 +22,8 @@ import { HISTORY_STEPS } from "./history.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
+import { PENSION_CALCULATION_STEPS } from "./pension-calculation.mjs";
+import { PENSION_SPLIT_RESPONSIVE_STEPS } from "./pension-splitting.mjs";
 import { PORTFOLIO_RESPONSIVE_STEPS, PORTFOLIO_STEPS } from "./portfolio.mjs";
 import {
   checkAtlanticRelief,
@@ -1227,6 +1230,7 @@ for (const [label, steps] of [
   ["public pensions", PUBLIC_PENSION_STEPS],
   ["GIS and Allowance", GIS_ALLOWANCE_STEPS],
   ["provincial seniors' supplements", SENIOR_SUPPLEMENT_STEPS],
+  ["pension calculation", PENSION_CALCULATION_STEPS],
   ["history", HISTORY_STEPS],
   ["carbon pricing", CARBON_STEPS],
   ["childcare", CHILDCARE_STEPS],
@@ -1254,6 +1258,8 @@ const responsive = [
   ...PUBLIC_PENSION_RESPONSIVE_STEPS,
   ...GIS_ALLOWANCE_RESPONSIVE_STEPS,
   ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS,
+  ...PENSION_SPLIT_RESPONSIVE_STEPS,
+  ...CALCULATION_PENDING_STEPS,
   [
     "layout: driving units show equivalent values without clipping",
     async p => {

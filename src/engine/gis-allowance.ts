@@ -54,6 +54,7 @@ export function gisIncomeOf(fed: Federal, p: Province, x: Person, childcare = 0,
     (x.oth ?? 0) +
     (x.cppQpp ?? 0) +
     retirementCashOf(x) +
+    (x.pensionElection?.federal ?? 0) +
     x.fd +
     Math.max(0, x.cg) * fed.investment.capitalGainsInclusion +
     x.ed * fed.investment.grossUp.eligible +

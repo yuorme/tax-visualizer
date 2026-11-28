@@ -38,9 +38,9 @@
         "spouse": true
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 508.0,
-        "list.1.breakdown.familyTaxBenefit.calculated": 18.9
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 1508,
+        "list.1.breakdown.familyTaxBenefit.calculated": 232.2
       }
     },
     {
@@ -67,9 +67,9 @@
         "spouse": true
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 1000.0,
-        "list.1.breakdown.familyTaxBenefit.calculated": 18.9
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 2000,
+        "list.1.breakdown.familyTaxBenefit.calculated": 232.2
       }
     },
     {
@@ -888,9 +888,9 @@
         "spouse": true
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 3515.48125,
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 3473.29375,
         "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.publicPensions.recoveryTax": 981.9
+        "list.0.breakdown.publicPensions.recoveryTax": 756.9
       }
     },
     {
@@ -1202,9 +1202,9 @@
         "spouse": true
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 508.0,
-        "list.1.breakdown.familyTaxBenefit.calculated": 18.9
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 1508,
+        "list.1.breakdown.familyTaxBenefit.calculated": 232.2
       }
     },
     {
@@ -1231,9 +1231,9 @@
         "spouse": true
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 1000.0,
-        "list.1.breakdown.familyTaxBenefit.calculated": 18.9
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 2000,
+        "list.1.breakdown.familyTaxBenefit.calculated": 232.2
       }
     },
     {
@@ -2052,9 +2052,9 @@
         "spouse": true
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 3927.103125,
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 3884.915625,
         "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.publicPensions.recoveryTax": 701.55
+        "list.0.breakdown.publicPensions.recoveryTax": 476.55
       }
     },
     {

@@ -7,6 +7,7 @@ import { money, rate } from "./notes.ts";
 import {
   historyRetirementNote,
   type Retirement,
+  type RetirementHistory,
   retirementActive,
   retirementHistory,
   retirementYears,
@@ -55,19 +56,22 @@ export function renderHistory(
   publicNotice = "",
   seniorBenefits = false,
   benefitNotice = "",
+  calculated?: RetirementHistory,
 ) {
-  const comparison = retirementHistory(
-    installedYears,
-    cpi,
-    retirement,
-    inputFor,
-    home,
-    mode,
-    selfEmployment,
-    seniorIncome,
-    publicPensions,
-    seniorBenefits,
-  );
+  const comparison =
+    calculated ??
+    retirementHistory(
+      installedYears,
+      cpi,
+      retirement,
+      inputFor,
+      home,
+      mode,
+      selfEmployment,
+      seniorIncome,
+      publicPensions,
+      seniorBenefits,
+    );
   const name = installedYears.at(-1)?.provinces.find(p => p.code === home)?.name ?? home;
   const byBirthYear = retirement.some(retirementActive);
   const ageing = byBirthYear

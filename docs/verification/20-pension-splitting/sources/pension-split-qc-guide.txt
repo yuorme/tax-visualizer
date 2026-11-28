@@ -1,0 +1,317 @@
+Title: Quebec 2025 guide: retirement transfers and deduction
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.G-V%282025-12%29.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 84badbd0c3e35d93d3ea2fd36470b7664f6552c1dca81e8aad3f569637d3317b
+Publication date modified: 2025-12-05
+PDF pages: 22-23,35 of 84
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 22 of 84 ---
+
+22
+2025 – GUIDE-V
+05 Other employment income
+On line 107, enter the employment income for which no other line is
+provided in the return. Make sure that the income does not have to be
+entered elsewhere on the return. Enclose a note specifying the type of
+income you are reporting.
+Optional contribution to the Québec Pension Plan (QPP)
+If, in 2025, your total QPP contributions as an employee were less
+than $4,735.20 (total of lines 96, 96.2, 98 and 98.2), and you want to
+increase your QPP benefits, you can (under certain conditions) make an
+additional contribution on all or part of the income that you are reporting
+on line 107. For more information, see Schedule U.
+110 Parental insurance benefits
+If you received benefits under the Québec parental insurance plan (QPIP),
+enter the amount shown in box A of your RL-6 slip on line 110.
+111 Employment Insurance benefits
+If you received Employment Insurance benefits, enter the amount shown
+in that respect on your T4E slip on line 111.
+114 Old Age Security pension
+If you received the Old Age Security pension, enter the amount from
+your T4A(OAS) slip on line 114.
+EnterthenetfederalsupplementsfromyourT4A(OAS)sliponline148,
+notonline114.
+119 Québec Pension Plan (QPP) or Canada Pension
+Plan (CPP) benefits
+If you received, from Retraite Québec or under the CPP, a retirement,
+disability, surviving spouse’s or orphan’s pension, or a pension for a disabled
+person’s child, enter on line 119 the amount shown in this respect
+in box C of your RL-2 slip (or on your T4A(P) slip, if you did not receive
+an RL-2 slip).
+Orphan’s pension or pension for a disabled
+person’s child
+A pension paid for an orphan or for the child of a disabled person is part
+of the child’s income, even if you received it.
+Death benefit
+Donotincludeadeathbenefitintheincomeofthedeceased. The amount
+of the benefit must be reported in the succession’s income tax return
+(filed using the
+Trust Income Tax Return [form TP-646-V]), regardless
+of whom the cheque was made payable to. However, if the death benefit
+is the only income to be reported in the trust return, the return does not
+need to be filed; instead, each beneficiary of the succession must include
+their share of the death benefit in their income. If you are a beneficiary,
+enter your share of the benefit on line 154 of your income tax return
+and enter “08” in box 153.
+122 Payments from a pension plan, an RRSP, a RRIF,
+a DPSP or a PRPP/VRSP, or annuities
+On line 122, enter the total of the following:
+•• payments you received from:
+– a pension plan,
+– a registered retirement savings plan (RRSP),
+– a registered retirement income fund (RRIF), including a life income
+fund (LIF),
+– a pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP),
+– a deferred profit-sharing plan (DPSP);
+•• the Income Replacement Benefit (IRB) received under the federal
+Veterans Well-being Act for the months following the month in which
+the veteran turned (or would have turned) 65; and
+•• annuities you received, including an advanced life deferred annuity
+(ALDA).
+IMPORTANT
+• The amount on line 122 may entitle you to an amount for retirement
+income. See the instructions for line 361.
+• If you were born before January 1, 1961, and had a spouse
+on December 31, 2025 (see the definition at line 12), you and
+your spouse (regardless of age) can jointly decide to include up to 50%
+of your eligible retirement income for the year in the calculation of
+your spouse’s income. See“Transferofretirementincomebetween
+spouses”onthenextpage.
+Payments from a pension plan
+If you received payments from a pension plan, enter on line 122 the total
+of the amounts shown in box A of your RL-2 slip and in box D
+of your RL-16 slip
+Pension from a foreign country
+Any pension you received from a foreign country must be included in your
+income. However, you can claim a deduction on line 297 of your income
+tax return if all or part of the pension is not taxable pursuant to a tax treaty
+or agreement concluded between the foreign country and Québec
+or Canada. You must report these amounts in Canadiandollars. To convert
+them, use the exchange rate in effect at the time you received them. You
+can use the average exchange rate for the year if the amounts were received
+over the entire year. To find out the exchange rate, consult the Bank
+of Canada website at bank-banque-canada.ca
+United States individual retirement account (IRA)
+If, in 2025, you received payments from a United States individual retirement
+account (IRA) or converted an IRA into a Roth IRA, contact us.
+Payments from an RRSP, a RRIF, a DPSP or a PRPP/VRSP
+Enter the amount from box Bof your RL-2slip if you received payments
+from a registered retirement savings plan (RRSP), a registered retirement
+income fund (RRIF) (including a life income fund [LIF]), a deferred
+profit-sharing plan (DPSP) or a pooled registered pension plan (PRPP)
+(including a voluntary retirement savings plan [VRSP]).
+Amounts received from a RRIF or a PRPP/VRSP
+further to a death
+If you received amounts from a RRIF or a PRPP/VRSP further to the death
+of your spouse or another person, enter the amount from box K
+of your RL-2 slip
+
+--- PDF page 23 of 84 ---
+
+23
+2025 – GUIDE-V
+Recovery of a deduction for contributions to a spousal RRSP
+If your spouse contributed to one of your RRSPs after 2022, they may have
+to include all or part of any payments you received from your registered
+retirement income fund (RRIF) in their income. Complete form TP-931.1-V,Amounts from a Spousal RRSP or RRIF, to calculate the amounts you
+and your spouse must each include in your income.
+NOTE
+If, on the date the amounts were withdrawn, you and your spouse were
+separated because of the breakdown of your relationship, you must
+report the total of the amounts received.
+Annuities
+Annuities that constitute retirement income
+If you received an income-averaging annuity or an ordinary annuity, enter
+the amount from boxBofyourRL-2slip. In the “Provenance des revenus”
+box of the slip, income-averaging annuities are identified by the abbreviation
+“RE” and ordinary annuities by the abbreviation “RO.”
+Income accrued under certain life insurance policies
+You must report income accrued under certain life insurance policies
+or annuity contracts. This income is shown in boxJof your RL-3 slip
+Advanced life deferred annuity (ALDA)
+If you received payments under an advanced life deferred annuity,
+enter the amount from box B of your RL-2 slip.
+Transfer of retirement income between spouses
+If you were born before January 1, 1961, and had a spouse
+on December 31, 2025 (see the definition at line 12), you and your spouse
+(regardless of age) can jointly decide to include up to 50% of your eligible
+retirement income for the year in the calculation of your spouse’s income.
+You can deduct the transferred amount on line 245 of your return, and
+your spouse must include the amount on line 123 of their return.
+You must also transfer the corresponding Québec income tax withheld
+from that income to your spouse. To make the transfer, you must
+complete Schedule Q and file it with your return.
+NOTE
+IfyouceasedtoberesidentinCanadain 2025, you must have been
+at least 65 years old on the day you ceased to be resident in order
+to transfer part of your retirement income to your spouse.
+Eligible retirement income
+Eligible retirement income includes:
+•• the income reported on line 122; and
+•• the amount entered on line 154 (point 3) as life annuity payments under
+a retirement compensation arrangement, if certain conditions are met
+(contact us for more information).
+Your spouse was resident in Canada, outside Québec
+If you are transferring part of your retirement income toyourspouse, who
+was residentinCanada,outsideQuébec, the amount you deduct on line 245
+must be the same as the amount you are deducting on line 21000
+of your federal income tax return.
+123 Retirement income transferred by your spouse
+If your spouse on December 31, 2025 (see the definition at line 12),
+was 65 or older at the end of the year (or on the day they ceased
+to be resident in Canada in 2025) and received eligible retirement income
+(see the instructions for line 122), you and your spouse can jointly decide
+to include up to 50% of the eligible retirement income your spouse
+received during the year in the calculation of your income. You must
+include the transferred amount on line 123 of your return, and your spouse
+can deduct the amount on line 245 of their return. To make the transfer,
+your spousemustcompleteScheduleQ and enclose it with their return.
+They must also transfer the corresponding Québec income tax withheld
+from that income to you.
+Your spouse was resident in Canada, outside Québec
+If your spouse was resident in Canada, outside Québec, and was 65 or older
+at the end of the year, the amount deducted on line 21000 of their federal
+return must be included on line 123 of your return.
+IMPORTANT
+The amount on line 123 may entitle you to an amount for retirement
+income. For more information, see the instructions for line 361.
+128 Taxable amount of dividends from taxable
+Canadian corporations
+The taxable amount of dividends from taxableCanadiancorporations
+is the total of the following amounts:
+•• the amount from box B of your RL-3 slip;
+•• the amount from box I of your RL-16 slip;
+•• the amount from box F of your RL-25 slip; and
+•• the amounts from boxes 6-1 to 6-3 of your RL-15 slip.
+If you did not receive one or more of the above-mentioned RL slips,
+the amounts are shown on your T3, T4PS, T5 and T5013 slips.
+If you did not receive RL slips or other information slips for certain
+dividends, you can determine the amount to be reported by multiplying
+the actual amount of the dividends by the following rates:
+•• 138% for eligibledividends;
+•• 115% for ordinarydividends
+If you do not know what type of dividends you received, contact the payer
+of the dividends.
+Reporting dividends
+To report dividends, enter:
+•• the taxable amount of all your dividends on line 128;
+•• the actual amount of all your eligible dividends on line 166;
+•• the actual amount of all your ordinary dividends on line 167.
+IMPORTANT
+Dividends from taxable Canadian corporations entitle you to a dividend
+tax credit. See the instructions for line 415.
+
+--- PDF page 35 of 84 ---
+
+35
+2025 – GUIDE-V
+234 Business investment loss
+As a rule, you can deduct a business investment loss on line 234 if you
+sustained losses in 2025 on investments (shares or debt securities)
+in a Canadian-controlled private corporation (that is, a corporation whose
+shares are not listed on a stock exchange).
+For more information, see guide IN-120-V,
+Capital Gains and Losses
+Form to enclose
+TP-232.1-V,
+Business Investment Loss
+236 Deduction for residents
+of designated remote areas
+You can claim the deduction for residents of designated remote areas
+if you lived in a designated remote area (a Northern zone or an intermediate
+zone) for a period of at least six consecutive months that started or ended
+in 2025. The amount you can claim includes the housing deduction
+and the travel deduction.
+Taxable travel benefits
+If you received taxable travel benefits because you held employment
+in a Northern or intermediate zone, you can claim a travel deduction of
+up to one of the following amountsfor each eligible member of your family
+(including yourself):
+•• an amount equal to the value of the taxable benefits (box K of your
+RL-1 slip);
+•• a lump sum of up to $1,200 if you lived in a Northern zone or $600
+if you lived in an intermediate zone.
+If you didnot receive such a taxable benefit, you can claim a deduction
+for each eligible member of your family (including yourself) of up to $1,200
+if you lived in a Northern zone or $600 if you lived in an intermediate zone.
+If you claim a deduction for trips made to obtain medical services,
+you cannot take those expenses into account in the calculation of a credit
+elsewhere in your return.
+Form to encloseCalculation of the Deduction for Residents of Designated Remote Areas
+(TP-350.1-V)
+241 Deduction for exploration
+and development expenses
+You can deduct Canadian exploration or development expenses, foreign
+resource expenses and Canadian oil and gas property expenses. To find
+out how much you can deduct, see your RL-11 slip and refer to document
+RL-15.EX,
+Instructions pour les membres de la société de personnes
+(for instructions in English, see documents RL-11-T and RL-15.EX-T
+on our website).
+Donotincludethefollowingon line 241:
+•• the deduction for Québec exploration expenses that give entitlement
+to the additional deduction for Québec resources (this amount is to be
+entered on line 250);
+•• the additional deduction for Québec resources (this amount is to be
+entered on line 287);
+•• the deduction for share- and security-issue expenses related to Québec
+resources that were waived in your favour (this amount is to be entered
+on line 297).
+If you are claiming a deduction for exploration and development expenses,
+see theinstructionsfor line 260andcompleteSchedule N
+245 Deduction for retirement income transferred
+to your spouse on December 31
+If you meet the following conditions, you can deduct the amount from
+line 22 of Schedule Q on line 245:
+•• you were 65 or older at the end of the year (or on the day you ceased
+to be resident in Canada in 2025);
+•• you had a spouse on December 31, 2025 (see the definition at line 12); and
+•• you and your spouse agreed to include a portion of your retirement
+income in the calculation of your spouse’s income.
+File Schedule Q with your return.
+Your spouse was resident in Canada, outside Québec
+If you are transferring a portion of your retirement income to your spouse
+and they were resident in Canada, outside Québec, you can deduct,
+on line 245, the amount you are deducting on line 21000 of your federal
+income tax return
+246 Deduction for a repayment
+of amounts overpaid to you
+You can deduct overpayments that you were required to repay in 2025,
+provided they were included in your income for 2025 or a previous year.
+These include:
+•• social assistance payments and any similar government financial
+assistance, such as financial assistance received under the Aim for
+Employment Program (the amount of the repayment is shown in box H
+of your RL-5 slip);
+•• research grants;
+•• scholarships, bursaries or any similar financial assistance (also enter
+this repayment on line 276 of your return, but only if you claimed
+a deduction on line 295 in a previous year for the scholarship or bursary
+in question);
+•• the Canada Education Savings Grant (CESG);
+•• income replacement indemnities (if you received an RL-5 slip, the amount
+of the repayment is shown in box P). Also enter this amount on line 276;
+•• the Apprenticeship Incentive Grant;
+•• benefits paid to the parents of a crime victim;
+•• amounts received in error from a registered pension plan (RPP)
+or a pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP), or interest on these amounts, provided
+they do not entitle you to a deduction for RPP or PRPP/VRSP
+contributions in 2025.
+Certain overpayments that you received in 2019to2024 and were required
+to repay in 2025 can be deducted in the year they were included
+in your income instead of in 2025. The repayments must exceed
+your taxable income for 2025 and must not have been deducted
+in a previous year. These include:
+•• the Old Age Security pension, other than repayments covered
+on line 250, point 3;
+•• financial assistance paid by the Ministère de l’Emploi et de la Solidarité
+sociale;
+•• net federal supplements (also enter this repayment on line 276 of your
+return), other than repayments covered on line 250, point 3;
+•• labour adjustment benefits;
+•• income assistance payments;
+•• retiring allowances;

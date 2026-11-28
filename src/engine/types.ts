@@ -43,6 +43,12 @@ export interface Person {
   selfEmployment?: number; // annual net business profit after expenses, before personal payroll deductions; >= 0
   oth?: number; // omitted in legacy inputs
   retirementIncome?: RetirementReceipt[]; // additional taxable domestic receipts; never also enter them in oth
+  /** Internal election accounting, created by pension-splitting.ts, never a cash receipt or saved input. */
+  pensionElection?: {
+    federal: number; // signed net-income adjustment: positive incoming, negative outgoing
+    provincial: number;
+    federalCredit: number; // signed adjustment to eligible income BEFORE the pension credit cap
+  };
   oas?: boolean; // opt in to full OAS, requires age + birthMonth; remove OAS from oth, never copy it
   gis?: boolean; // full-residency GIS opt-in; zero in months without OAS; requires age + birthMonth
   allowance?: boolean; // eligible resident spouse opt-in; requires age + birthMonth and partner receiving GIS
@@ -59,7 +65,7 @@ export interface Person {
   employeePayroll?: EmployeePayrollInput; // requires age + birthMonth; retirement payroll coverage selected by year data
 }
 
-/** Cash retained after any rollover; special slips, splitting and Schedule B transfer deductions are unsupported. */
+/** Cash retained after any rollover; special slips and Schedule B rollover deductions are unsupported. */
 export type RetirementReceipt =
   | { type: "rppLifetime" | "rrspWithdrawal"; amount: number }
   | { type: "rrif" | "rrspAnnuity"; amount: number; survivorEligible?: boolean };

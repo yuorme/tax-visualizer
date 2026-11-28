@@ -9,6 +9,10 @@ declare module "virtual:cpi" {
   const cpi: import("../data/cpi.ts").CpiData;
   export default cpi;
 }
+declare module "virtual:calculation-worker" {
+  const source: string;
+  export default source;
+}
 declare module "*.png" {
   const url: string;
   export default url;

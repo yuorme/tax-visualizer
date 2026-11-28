@@ -2,6 +2,8 @@
 # Benefit amounts (CCB, Groceries and Essentials Benefit) are for the July 2026 – June 2027 payment year,
 # which is based on 2025 income; the calculator applies them to current-year income.
 year: 2026
+# Continuing T1032 election rules pending final 2026 filing forms; not an indexed estimate.
+pensionSplitting: {program: t1032-pension-election, estimated: true, params: {maximumShare: 0.5}}
 
 # Full resident GIS and spouse Allowance, using quarterly monthly amounts and historical-income proxies.
 gisAllowance:
@@ -206,6 +208,8 @@ driving:
   estimated: true
 
 sources:
+  - label: "CRA T1032 2025: continuing pension election rules pending 2026 forms"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-25e.pdf
   - label: "ESDC 2025 statistical bulletin, GIS/Allowance calculation guide (pp. 166–170)"
     url: https://publications.gc.ca/collections/collection_2025/edsc-esdc/em9/Em9-7-2025-eng.pdf
   - label: "Service Canada, Allowance payment commencement and termination"

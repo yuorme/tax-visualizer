@@ -1,0 +1,119 @@
+{
+  "description": "Independent review-round interaction calculations, documented in 20-pension-splitting.md; no captured engine expectations.",
+  "cases": [
+    {
+      "id": "2026-recipient-age-taper",
+      "year": 2026,
+      "province": "AB",
+      "people": [
+        { "age": 68, "birthMonth": 1, "retirementIncome": [{ "type": "rppLifetime", "amount": 40000 }] },
+        { "age": 68, "birthMonth": 1, "oth": 50000 }
+      ],
+      "election": { "federal": 10000 },
+      "expected": {
+        "list.1.ti": 60000,
+        "list.1.breakdown.seniorCredits.federalAge": 7172.8,
+        "list.1.breakdown.seniorCredits.provincialAge": 4430.1,
+        "list.1.breakdown.seniorCredits.eligibleFederal": 10000
+      }
+    },
+    {
+      "id": "2026-Quebec-retirement-pool",
+      "year": 2026,
+      "province": "QC",
+      "people": [
+        { "age": 68, "birthMonth": 1, "oth": 60000, "retirementIncome": [{ "type": "rppLifetime", "amount": 30000 }] },
+        { "age": 68, "birthMonth": 1 }
+      ],
+      "election": { "federal": 0, "provincial": 2000 },
+      "expected": {
+        "list.0.breakdown.seniorCredits.eligibleQuebec": 28000,
+        "list.1.breakdown.seniorCredits.eligibleQuebec": 2000,
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 5192.0625,
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
+        "list.0.breakdown.seniorCredits.provincialApplied": 726.88875
+      }
+    },
+    {
+      "id": "2026-Quebec-Schedule-F-optimization",
+      "useCredits": false,
+      "year": 2026,
+      "province": "QC",
+      "people": [
+        { "age": 68, "birthMonth": 1, "retirementIncome": [{ "type": "rppLifetime", "amount": 30000 }] },
+        { "age": 68, "birthMonth": 1 }
+      ],
+      "expected": {
+        "netTotal": 0,
+        "breakdown.healthServicesFund": 0,
+        "breakdown.pensionSplit.saving": 115
+      }
+    },
+    {
+      "id": "2026-Alberta-before-individual-income-floors",
+      "year": 2026,
+      "province": "AB",
+      "people": [
+        {
+          "age": 68,
+          "birthMonth": 1,
+          "oas": true,
+          "rrsp": 6000,
+          "retirementIncome": [{ "type": "rppLifetime", "amount": 4000 }]
+        },
+        { "age": 68, "birthMonth": 1, "oas": true, "retirementIncome": [{ "type": "rppLifetime", "amount": 20000 }] }
+      ],
+      "election": { "federal": -2000 },
+      "expected": {
+        "breakdown.provincialSupplements.total": 2974.2,
+        "breakdown.provincialSupplements.payments.0.recipients.0": 1487.1,
+        "breakdown.provincialSupplements.payments.0.recipients.1": 1487.1,
+        "breakdown.provincialSupplements.reported.0": 0,
+        "breakdown.provincialSupplements.reported.1": 2974.2
+      }
+    },
+    {
+      "id": "2026-GIS-individual-accounting-cancels-only-after-summing",
+      "year": 2026,
+      "province": "ON",
+      "people": [
+        {
+          "age": 68,
+          "birthMonth": 1,
+          "oas": true,
+          "gis": true,
+          "retirementIncome": [{ "type": "rppLifetime", "amount": 6000 }]
+        },
+        { "age": 62, "birthMonth": 1, "allowance": true }
+      ],
+      "election": { "federal": 2000 },
+      "expected": {
+        "breakdown.gisAllowance.incomes.0.other": 4000,
+        "breakdown.gisAllowance.incomes.1.other": 2000,
+        "breakdown.gisAllowance.incomes.0.income": 4000,
+        "breakdown.gisAllowance.incomes.1.income": 2000,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6000
+      }
+    }
+  ],
+  "searchCases": [
+    {
+      "id": "scalar-open-band-left-neighbour",
+      "joint": false,
+      "threshold": 1234.56,
+      "maximum": 10000,
+      "refund": 100,
+      "expectedElection": 1234.55,
+      "expectedValue": -100
+    },
+    {
+      "id": "joint-open-band-left-neighbour",
+      "joint": true,
+      "threshold": 1234.56,
+      "maximum": 10000,
+      "refund": 100,
+      "expectedElection": 1234.55,
+      "expectedValue": -100
+    }
+  ]
+}

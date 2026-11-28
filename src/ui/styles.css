@@ -572,6 +572,9 @@ tfoot td {
   border-bottom: 0;
   font-weight: 600;
 }
+.pension-split-ledger :where(td.r) {
+  white-space: normal;
+}
 .cred-list td {
   border-bottom: 1px solid var(--rule);
   padding: 5px 6px;
@@ -2144,4 +2147,45 @@ footer a {
 .relief-grid [hidden],
 .relief-grid[hidden] {
   display: none;
+}
+.calculation-status-slot,
+#calculation-status {
+  min-height: 1.5em;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+/* Reserve every result's geometry while hiding values from the previous input, at any scroll position. */
+body[data-calculating="true"]
+  :is(
+    #chart-title,
+    .cc-scroll,
+    #cmp-eyebrow,
+    #detail-body,
+    #history-title,
+    .history-table,
+    .panel-sum,
+    .tabbar small,
+    #ded-total,
+    #max-rrsp,
+    #cred-list,
+    #retirement-status,
+    #tip
+  ) {
+  visibility: hidden;
+  pointer-events: none;
+}
+body[data-calculating="true"] #calculation-status {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 3px 12px rgb(0 0 0 / 0.15);
+  pointer-events: none;
+  z-index: 30;
 }
