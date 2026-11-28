@@ -1,0 +1,34 @@
+Title: Halifax Tax Reform Committee: municipal fuel-tax authority, May 2008, page 10
+URL: https://legacycontent.halifax.ca/taxreform/documents/ConceptsinTaxReformProposal-May2008.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 7e59744744dfb14a15f9e57cda16353a9a1f1cad7c98f7ab28188db56012dc58
+Publication date modified: 2008-05-07
+PDF pages: 10 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 10 ---
+
+Page 10 of 10
+Options to the Tax Reform Committee's Proposal
+Information related to Tax Reform Survey questions 8. j., k., l. and m.
+Should there be a Municipal Fuel Tax?
+Nova Scotia municipalities do not have the authority to levy a fuel tax. The Tax Reform Committee has
+not included a fuel tax proposal in its model.
+A municipal fuel tax could help offset the cost of roads. Those who consume more fuel are presumably
+driving more than others and might be expected to share a greater portion of the road costs. Such a tax
+could align the costs of the service with those who most benefit from the service.
+Should there be a Municipal Income Tax?
+Nova Scotia municipalities do not have the authority to levy an income tax. The Tax Reform Committee
+has not included an income tax proposal in its model.
+A municipal income tax would move municipal taxation more toward the ability to pay concept of
+taxation and, consequently, further away from a service-based tax system.
+Should there be a Relief for Homeowners on a portion of the
+Deed Transfer Tax?
+See “What other options are there for reducing the Deed Transfer Tax?” on page 3 of this document.
+Should Transit costs be spread across More Taxpayers?
+In the proposed tax model, local transit costs would be paid by those who ride the buses (thru bus fares)
+and those who live within 1 kilometre of a bus stop (thru property tax). Several benefits of transit – such
+as reduced road congestion, deferred road expansion costs and reduced greenhouse gases – are broadly
+enjoyed by virtually all HRM residents. Should those who receive these indirect benefits contribute more
+toward the cost of transit services?
