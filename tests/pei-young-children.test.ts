@@ -136,6 +136,10 @@ test("PE notes explain annual approximation, provisional amounts and the histori
   for (let year = 2019; year <= 2024; year++) {
     const p = loadYear(year).provinces.find(p => p.code === "PE");
     assert.deepEqual(p?.childAmount, { perChild: 1200, ages: "under6" }, `${year}: existing amount retained`);
-    assert.equal(p?.claimants?.childAmount, undefined, `${year}: claimant follow-up remains separate`);
+    assert.deepEqual(
+      p?.claimants?.childAmount,
+      { claimant: "lower-net-income", transfer: "none" },
+      `${year}: reviewed historical claimant rule enabled`,
+    );
   }
 });

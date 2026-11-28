@@ -44,20 +44,20 @@ competing claim or children's special allowance. Births, sixth birthdays and res
 prorated. The fixture's age 0/5/6 cases lock this annual approximation, not a month-by-month filing entitlement.
 The page notes disclose it, the claimant rule, non-transferability and the provisional continuation.
 
-## Historical coverage gap
+## Historical coverage gap (resolved by #182)
 
 The credit predates 2025: cached PE428 forms already list it in
 [2019](2019/sources/provincial-5002-c.txt), [2020](2020/sources/provincial-5002-c.txt),
 [2021](2021/sources/provincial-5002-c.txt), [2022](2022/sources/provincial-5002-c.txt),
 [2023](2023/sources/provincial-5002-c.txt) and [2024](2024/sources/provincial-5002-c.txt).
 
-Contrary to the initial assumption, **all six historical PE YAML files already contain the $1,200 child amount**.
-Their gap is claimant coverage: they omit `claimants.childAmount` and use the legacy supporting-parent allocation.
-Thus 2025 is a claimant-coverage step, not the introduction of a historically absent credit. Earlier amounts,
-allocation rules and golden results remain untouched, as requested. The history follow-up is
-[#182](https://github.com/yuorme/tax-visualizer/issues/182).
-When the lower-income spouse lacks capacity, history overstates the credit by allocating it to the higher earner.
-At the 2025 rate this is up to $114 per child, so the claimant change at 2025 is a tax increase for those households.
+Contrary to the initial assumption, **all six historical PE YAML files already contained the $1,200 child amount**.
+At #162's merge they omitted `claimants.childAmount`, creating an artificial claimant-coverage step at 2025.
+Coverage is now **2019–2026**: [#182's back-fill](241-history/README.md), implemented with #241, enables each
+reviewed historical claimant rule and preserves the existing amounts. The 2019–2025 rules are verified;
+2026 remains a provisional continuation. The verification note reconciles the changed historical goldens.
+The old supporting-parent allocation overstated the credit when the lower-income spouse lacked capacity.
+At the 2025 rate the difference is up to $114 per child.
 The historical dollar amounts use their own rates: up to `$1,200 × 9.65% = $115.80` in 2024 and
 `$1,200 × 9.8% = $117.60` in 2019–2023 before surtax (up to $129.36 including the old 10% surtax).
 Thus $114 describes the effect at the 2025 rate, not a ceiling on every historical year's error.
