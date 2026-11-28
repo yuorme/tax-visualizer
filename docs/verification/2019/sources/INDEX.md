@@ -12,6 +12,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [241-pe-act-young-child](241-pe-act-young-child.txt) | PEI Income Tax Act section 9(5): young-child start date and eligibility | https://www.princeedwardisland.ca/sites/default/files/legislation/i-01-income_tax_act.pdf | 2026-11-28 | `4b50ee73ca3e3d968b2db5e2806752b8a18c33775478f5e222e364ea0b089ede` |
+| [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-19e.pdf | 2026-11-28 | `48ee04e195f5d9b49b48babb3ca0a95c3d59419b3f0a6c2a3ce3bb3cde424c8a` |
+| [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2019 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-19e.pdf | 2026-11-28 | `81c1f112480b03e5dd1968f22df95d8bb063cdad8eabdc615a82c5167f71c419` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf | 2026-11-28 | `98e96f1d821fd9405dae93eb25ecc362b4260d15b202555ae482e40c5c2952ba` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-19e.pdf | 2026-11-28 | `f0a30ee19d88082d04e4888f9adb29b4e0892bbe0b73c298bacdf2440988b1ff` |
 | [239-fed-cpp-2012-rules](239-fed-cpp-2012-rules.txt) | CRA webinar: CPP working beneficiary rules effective January 2012 | https://www.canada.ca/en/revenue-agency/news/cra-multimedia-library/individuals-video-gallery/transcript-changes-canada-pension-plan-effective-january-1-2012.html | 2026-11-28 | `e81a0b877b3cd4da1abafced1cda92bcb913e48917cce78f0fe545dbb1077a6c` |

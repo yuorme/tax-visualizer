@@ -51,6 +51,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf | 2026-11-28 | `5d35ccf269fd76f1b34aef1dcce17d306f39988a9d80b3218550cfe938da9da7` |
+| [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2020 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-20e.pdf | 2026-11-28 | `6da965aac37e3561252f47fafee38a48f2694a4d979acef5e7a46aed7e120944` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-20e.pdf | 2026-11-28 | `8777ee006a7a9be409622161631bc95a591a4db2505dbb0b96520a4ff2188087` |
 | [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-20e.pdf | 2026-11-28 | `60037971c2357cd8c41d8a7635920cb51044d07193ae0d91fcaadd4ac29f3966` |
 | [239-fed-s8](239-fed-s8.txt) | 2020 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-20e.pdf | 2026-11-28 | `8bebfd3e153a4125412387b5fe735b3b6e5d09f9f0fbcada39eb06af34089c5a` |
