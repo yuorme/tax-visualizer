@@ -1,0 +1,191 @@
+Title: CRA 2019 T1 Ontario: federal tax and non-refundable credit rate
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f8d64f264a5949865c60e10e52a4bae3751a9b0bdc8410d7d86d9293b1322081
+Publication date modified: 2019-11-27
+PDF pages: 6-7 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 8 ---
+
+Protected B when completed
+Step 5 – Federal tax (formerly Schedule 1)
+Part A – Federal non-refundable tax credits
+30000 1Basic personal amount claim $12,069
+30100 2
+Age amount (if you were born in 1954 or earlier)
+(Complete the Worksheet for the return.) (maximum $7,494) +
+30300 3Spouse or common-law partner amount (Complete Schedule 5.) +
+30400 4Amount for an eligible dependant (Complete Schedule 5.) +
+30425 5
+Canada caregiver amount for spouse or common-law partner, or eligible dependant
+age 18 or older (Complete Schedule 5.) +
+30450 6Canada caregiver amount for other infirm dependants age 18 or older (Complete Schedule 5.) +
+Canada caregiver amount for infirm children under 18 years of age
+30499Enter the number of children for whom you are claiming this amount. × $ = 30500 7+
+Base CPP or QPP contributions:
+30800 8
+through employment income
+(Complete Schedule 8 or get and complete Form RC381, whichever applies.) + •
+31000 9
+on self-employment and other earnings
+(Complete Schedule 8 or get and complete Form RC381, whichever applies.) + •
+Employment insurance premiums:
+31200 10through employment from box 18 and box 55 of all T4 slips (maximum $860.22) + •
+31217 11on self-employment and other eligible earnings (Complete Schedule 13.) + •
+31220 12Volunteer firefighters' amount +
+31240 13Search and rescue volunteers' amount +
+31260 14
+Canada employment amount (Enter $1,222 or the total of your employment income you reported
+on lines 10100 and 10400, whichever is less.) +
+31270 15Home buyers' amount +
+31285 16Home accessibility expenses (Complete the Worksheet for the return.) (maximum $10,000) +
+31300 17Adoption expenses +
+31400 18Pension income amount (Complete the Worksheet for the return.) (maximum $2,000) +
+31600 19
+Disability amount (for self)
+(Claim $8,416 or if you were under 18 years of age, complete the Worksheet for the return.) +
+31800 20Disability amount transferred from a dependant (Complete the Worksheet for the return.) +
+31900 21Interest paid on your student loans (See Guide P105.) +
+32300 22Your tuition, education, and textbook amounts (Complete Schedule 11.) +
+32400 23Tuition amount transferred from a child +
+32600 24Amounts transferred from your spouse or common-law partner (Complete Schedule 2.) +
+33099 25
+Medical expenses for self, spouse or common-law partner, and
+your dependent children born in 2002 or later
+26Enter $2,352 or 3% of line 23600, whichever is less. –
+27Line 25 minus line 26 (if negative, enter "0") =
+33199 28
+Allowable amount of medical expenses for other dependants
+(Complete the Worksheet for the return.) +
+33200 29Add lines 27 and 28. =
+Ż +
+33500 30Add lines 1 to 24, and line 29. =
+31Federal non-refundable tax credit rate ×
+33800 32Multiply line 30 by line 31. =
+34900 33Donations and gifts (Complete Schedule 9.) +
+35000 34Total federal non-refundable tax credits
+Add lines 32 and 33.
+Enter this amount on line 46 on the next page. =
+5006-R Page 6
+2,230
+15%
+
+--- PDF page 7 of 8 ---
+
+Protected B when completed
+Part B – Federal tax on taxable income
+35Enter your taxable income from line 26000.
+Complete the
+appropriate column
+depending on the
+amount on line 35.
+Line 35 is
+$47,630 or less
+Enter the amount
+from line 35.
+–Line 36 minus line 37
+(cannot be negative) =
+×Multiply line 38
+by line 39. =
++
+Add lines 40 and 41. =
+Line 35 is more
+than $47,630 but
+not more than
+$95,259
+–
+=
+×
+=
++
+=
+Line 35 is more
+than $95,259 but
+not more than
+$147,667
+–
+=
+×
+=
++
+=
+Line 35 is more
+than $147,667 but
+not more than
+$210,371
+–
+=
+×
+=
++
+=
+Line 35 is more
+than $210,371
+–
+=
+×
+=
++
+=
+36
+37
+38
+39
+40
+41
+42
+Part C – Net federal tax
+43Enter the amount from line 42.
+40424 44Federal tax on split income (Get and complete Form T1206.) + •
+40400 45Add lines 43 and 44. =Ż
+35000 46
+Enter your total federal non-refundable tax credits
+from line 34 on the previous page.
+40425 47Federal dividend tax credit (See line 40425 in the guide.) + •
+40427 48Minimum tax carryover (Get and complete Form T691.) + •
+49Add lines 46, 47, and 48. =Ż –
+42900 50Basic federal taxLine 45 minus line 49 (if negative, enter "0") =
+40500 51Federal foreign tax credit (Get and complete Form T2209.) –
+40600 52Federal taxLine 50 minus line 51 (if negative, enter "0") =
+40900 53
+Total federal political contributions
+(attach receipts)
+41000 54
+Federal political contribution tax credit
+(Complete the Worksheet for the return.) (maximum $650) •
+41200 55Investment tax credit (Get and complete Form T2038(IND).) + •
+Labour-sponsored funds tax credit
+(See lines 41300 and 41400 in the guide.)
+41300
+Net cost of shares of a
+provincially registered fund 41400 56Allowable credit + •
+41600 57Add lines 54, 55, and 56. =
+Ż –
+41700 58Line 52 minus line 57 (if negative, enter "0") =
+41500 59
+Canada workers benefit advance payments received
+(box 10 of the RC210 slip) + •
+41800 60Special taxes (See line 41800 in the guide.) +
+42000 61Net federal tax
+Add lines 58, 59, and 60.
+Enter this amount on line 42000 on the next page. =
+Step 6 – Provincial or territorial tax
+Complete Form 428 to calculate your provincial tax.
+5006-R Page 7
+0.00
+15%
+0.00
+47,630.00
+20.5%
+7,145.00
+95,259.00
+26%
+16,908.00
+147,667.00
+29%
+30,535.00
+210,371.00
+33%
+48,719.00

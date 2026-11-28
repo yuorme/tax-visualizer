@@ -1,0 +1,324 @@
+Title: Canada Pension Plan  Contributions and Overpayment
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 8bebfd3e153a4125412387b5fe735b3b6e5d09f9f0fbcada39eb06af34089c5a
+Publication date modified: 2020-10-30
+PDF pages: all 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+T1-2020 Protected B when completed
+Schedule 8
+Canada Pension Plan
+Contributions and Overpayment
+The Canada Pension Plan (CPP) was amended to provide for the enhancement of pensions. The government of Quebec also
+adopted legislative amendments to enhance the Quebec Pension Plan (QPP) in a similar way to the federal plan. The
+enhancements are funded by additional enhanced contributions, which began in January 2019.
+As an employee, your employer will already have deducted the contributions from your salary and wages. The contributions
+consist of a base and an enhanced amount. As a self-employed individual, you will calculate your required contributions
+(if any) on this schedule, which will include the base and the enhanced amounts.
+Complete this schedule and attach it to your return to calculate your required Canada Pension Plan (CPP) contributions or
+overpayment for 2020 if you were a resident of a province or territory other than Quebec on December 31, 2020, and
+have no earned income from the province of Quebec.
+Do not use this schedule if any of your T4 slips have Quebec Pension Plan (QPP) contributions. Instead complete
+Form RC381, Inter-Provincial Calculation for CPP and QPP Contributions and Overpayments for 2020.
+Part 1 – Complete this part if you are electing to stop contributing to the CPP or revoking a prior election.
+Part 2 – Complete this part to determine the number of months for the CPP contributions calculation.
+Part 3 – Complete this part if you are reporting employment income.
+Part 4 – Complete this part if you are reporting only self-employment income or other earnings you are electing to pay CPP
+contributions on.
+Part 5 – Complete this part if you are reporting employment income and self-employment income or other earnings you are
+electing to pay CPP contributions on. You must first complete Part 3.
+For more information, see lines 22200, 22215, 30800, and 31000 in the guide.
+Part 1 – Election to stop contributing to the Canada Pension Plan or revocation of
+a prior election
+If in 2020 you were 60 to 70 years of age, you received a CPP or QPP retirement pension, and you had employment and/or
+self-employment income, you were considered a CPP working beneficiary and you were required to make CPP contributions.
+However, if you were at least 65 years of age but under 70, you can elect to stop paying CPP contributions.
+If you have employment income for 2020 and elected in 2020 to stop paying CPP contributions or revoked in 2020 an
+election made in a prior year, you should have already completed Form CPT30, Election to Stop Contributing to the Canada
+Pension Plan or Revocation of a Prior Election, and sent it to us and your employer(s).
+If you had only self-employment income for 2020 and elect in 2020 to stop paying CPP contributions on your self-employment
+earnings, enter the month in 2020 for which you choose to start this election in box 50372 on the next page. The date cannot
+be earlier than the month you turn 65 and you are receiving a CPP or QPP retirement pension. For example, if you turn 65 in
+June, you can choose any month from June to December. If you choose the month of June, enter 06 in box 50372 because
+June is the sixth month of the year. If in 2020 you are revoking an election made in a prior year on contributions on
+self-employment earnings, enter the month in 2020 for which you choose to revoke this election in box 50374 on the next
+page. Your election remains valid until you revoke it or you turn 70. If you start receiving employment income (other than
+employment income earned in Quebec) in a future year, you will have to complete Form CPT30 in that year for your election
+to remain valid.
+If you had both employment income and self-employment income in 2020 and wanted to elect to stop paying CPP contributions
+in 2020, or to revoke in 2020 an election made in a prior year, you should have completed Form CPT30 in 2020. An election
+filed using Form CPT30 applies to all income from pensionable earnings, including self-employment earnings, as of the first
+day of the month after the date you gave this form to your employer. If you completed and submitted Form CPT30 when you
+became employed in 2020 but your intent was to elect in 2020 to stop paying CPP contributions or revoke an election made
+in a prior year on your self-employment income before you became employed, enter the month you want to stop contributing
+in box 50372 on the next page, or if you want to revoke in 2020 an election made in a prior year, enter the month you want
+to resume contributing in box 50374 on the next page. If you did not complete and submit Form CPT30 for 2020 when you
+became employed, you cannot elect to stop paying CPP contributions or revoke an election made in a prior year on your
+self-employment earnings for 2020 on this schedule.
+5000-S8 E (20) (Ce formulaire est disponible en français.) Page 1 of 6
+
+--- PDF page 2 of 6 ---
+
+Protected B when completed
+50372
+I elect to stop contributing to the Canada Pension Plan on my self-employment earnings on the
+first day of the month that I entered in box 50372.
+Month
+50374
+I want to revoke an election made in a prior year to stop contributing to the Canada Pension
+Plan on my self-employment earnings and resume contributing on the first day of the month
+that I entered in box 50374.
+Month
+If you had self-employment income in 2020, an election or revocation that begins in 2020 must be filed on or
+before June 15, 2022 to be valid.
+Part 1 – Election to stop contributing to the Canada Pension Plan or revocation of
+a prior election (continued)
+Part 2 – Determine the number of months for the CPP contributions calculation
+Enter "12" in box A unless any of the situations below apply:
+• if you turned 18 years of age in 2020, enter the number of months in the year after the month you turned 18
+• if for all of 2020 you were receiving a CPP or QPP disability pension, enter "0". If you started or stopped receiving a CPP
+or QPP disability pension in 2020, enter the number of months during which you were not receiving a disability pension
+• if you were 65 to 70 years of age in 2020, you were receiving a CPP or QPP retirement pension, and you elected to stop
+paying CPP contributions in 2020, enter the number of months in the year up to and including the month you made the
+election. If you had self-employment income in 2020 and have an entry in box 50372 of Part 1, enter the number of months
+in the year prior to the month you entered in box 50372 of Part 1
+• if you were 65 to 70 years of age in 2020, you were receiving a CPP or QPP retirement pension, you elected to stop
+paying CPP contributions in a prior year, and you have not revoked that election, enter "0"
+• if you were 65 to 70 years of age in 2020, you were receiving a CPP or QPP retirement pension, you elected to stop
+paying CPP contributions in a prior year, and you revoked that election in 2020, enter the number of months in the year
+after the month you revoked the election. If you had self-employment income in 2020 and have an entry in box 50374 of
+Part 1, enter the number of months in the year after and including the month you entered in box 50374 of Part 1
+• if you turned 70 years of age in 2020 and you did not elect to stop paying CPP contributions, enter the number of months
+in the year up to and including the month you turned 70 years of age
+• if for all of 2020 you were 70 years of age or older, enter "0"
+• if the individual died in 2020, enter the number of months in the year up to and including the month the individual died
+AEnter the number of months during which the CPP applies in 2020
+Monthly proration table for 2020
+Applicable
+number of
+months
+Maximum CPP
+pensionable earnings
+Maximum basic
+CPP exemption 1
+1 $4,891.67 $291.67
+2 $9,783.33 $583.33
+3 $14,675.00 $875.00
+4 $19,566.67 $1,166.67
+5 $24,458.33 $1,458.33
+6 $29,350.00 $1,750.00
+Applicable
+number of
+months
+Maximum CPP
+pensionable earnings
+Maximum basic
+CPP exemption 1
+7 $34,241.67 $2,041.67
+8 $39,133.33 $2,333.33
+9 $44,025.00 $2,625.00
+10 $48,916.67 $2,916.67
+11 $53,808.33 $3,208.33
+12 $58,700.00 $3,500.00
+(1) If you started receiving CPP retirement benefits in 2020, your basic exemption may be prorated by the CRA.
+5000-S8 E (20) Page 2 of 6
+
+--- PDF page 3 of 6 ---
+
+Protected B when completed
+Part 3 – Calculating your CPP contributions and overpayment on employment income
+1
+Enter your yearly maximum CPP pensionable earnings
+(see the monthly proration table on the previous page to find the amount
+that corresponds to the number of months entered in box A of Part 2). (maximum $58,700)
+50339 2
+Total CPP pensionable earnings:
+Enter the total of box 26 of all your T4 slips (maximum $58,700 per slip).
+If box 26 is blank, enter the amount from box 14.
+3Enter the amount from line 1 or the amount from line 2, whichever is less.
+4
+Enter your maximum basic CPP exemption
+(see the monthly proration table on the previous page to find the amount
+that corresponds to the number of months entered in box A of Part 2). (maximum $3,500) –
+5
+Earnings subject to CPP contributions:
+Line 3 minus line 4 (if negative, enter "0") (maximum $55,200) =
+50340 6
+Actual total contributions on CPP pensionable earnings:
+Enter the total CPP contributions deducted from box 16 of all your T4 slips. •
+7
+Actual base contributions on CPP pensionable earnings:
+amount from line 6 × 94.2857% = –
+8
+Actual enhanced contributions on CPP pensionable earnings:
+Line 6 minus line 7 =
+9
+Required base contributions on CPP pensionable earnings:
+amount from line 5 × 4.95% = (maximum $2,732.40)
+10
+Required enhanced contributions on CPP pensionable earnings:
+amount from line 5 × 0.3% = (maximum $165.60) +
+11
+Total required contributions on CPP pensionable earnings:
+Add lines 9 and 10. =
+12Enter the amount from line 6.
+13Enter the amount from line 11. –
+14Line 12 minus line 13 (if negative, enter "0") =
+If you are self-employed or you are electing to pay additional CPP contributions on other earnings, continue with Part 5.
+You may be able to make additional CPP contributions if the calculated amount on line 14 is negative. See Form CPT20,
+Election To Pay Canada Pension Plan Contributions.
+Note: If you are completing Part 5, and you calculate that your self-employment and other earnings subject to contributions
+(line 18 of Part 5) are "0", report your CPP contributions as noted below.
+If your earnings subject to contributions are from employment only, claim the deduction and tax credit as follows:
+• Enter the amount, in dollars and cents, from line 7 or line 9, whichever is less, on line 30800 of your return.
+If applicable, also enter this amount, in dollars and cents, on line 58240 of your Form 428.
+• Enter the amount, in dollars and cents, from line 8 or line 10, whichever is less, on line 22215 of your return.
+• If the amount on line 14 is positive, enter the amount, in dollars and cents, on line 44800 of your return.
+5000-S8 E (20) Page 3 of 6
+
+--- PDF page 4 of 6 ---
+
+Protected B when completed
+Part 4 – CPP contributions on self-employment income and other earnings only
+(no employment income)
+1
+Pensionable net self-employment earnings 2
+(amounts from lines 12200, 13500, 13700, 13900, 14100, and 14300 of your return)
+50373 2
+Employment earnings not shown on a T4 slip on which you elect to pay additional
+CPP contributions (complete Form CPT20) +
+3
+CPP pensionable earnings
+Add lines 1 and 2 (if negative enter "0"). (maximum $58,700) 2 =
+4Basic exemption (maximum $3,500) 2 –
+5Line 3 minus line 4 (if negative enter "0") (maximum $55,200) =
+6CPP rate ×
+7
+Total CPP contributions payable on self-employment and other earnings:
+Multiply line 5 by line 6. Enter this amount, in dollars and cents, on line 42100 of your return. =
+Deduction and tax credit for CPP contributions on self-employment and other earnings
+8
+Required base contributions on CPP pensionable earnings:
+amount from line 7 × 94.2857% = –
+9
+Required enhanced contributions on CPP pensionable earnings:
+Line 7 minus line 8 =
+10
+Enter the result of the following calculation, in dollars and cents, on line 31000 of your return.
+Amount from line 8 × 50% = +
+11
+Add lines 9 and 10.
+Enter this amount, in dollars and cents, on line 22200 of your return. =
+(2) Self-employment earnings, CPP pensionable earnings, and the basic exemption should be prorated according to the
+number of months entered in box A of Part 2. See the monthly proration table under Part 2 to find the amount that
+corresponds to the number of months entered in box A of Part 2. Do not prorate the self-employment earnings if the
+individual died in 2020.
+5000-S8 E (20) Page 4 of 6
+10.5%
+
+--- PDF page 5 of 6 ---
+
+Protected B when completed
+Part 5 – CPP contributions on self-employment income and other earnings when you have
+employment income
+1
+Pensionable net self-employment earnings 3
+(amounts from lines 12200, 13500, 13700, 13900, 14100, and 14300 of your return)
+50373 2
+Employment earnings not shown on a T4 slip on which you elect to pay additional CPP
+contributions (Complete Form CPT20.) +
+50399 3
+Employment earnings shown on a T4 slip on which you elect to pay additional CPP
+contributions (Complete Form CPT20.) +
+4Add lines 1, 2, and 3. =
+5Actual total CPP contributionsEnter the amount from line 6 of Part 3.
+6
+If the amount on line 14 of Part 3 is positive, enter the amount from line 14 of Part 3. Otherwise,
+enter "0". –
+7Line 5 minus line 6 (if negative, enter "0") =
+8Amount from line 7 × 19.04762 =
+9
+CPP pensionable earnings
+Enter the amount from line 1 of Part 3. (maximum $58,700)
+10
+Basic exemption
+Enter the amount from line 4 of Part 3. (maximum $3,500) –
+11Line 9 minus line 10 (if negative, enter "0") (maximum $55,200) =
+12Enter the amount from line 8. –
+13Line 11 minus line 12 (if negative, enter "0") =
+14Enter whichever is less: amount from line 4 or line 13
+If the amount on line 2 of Part 3 is less than the amount on line 4 of Part 3, complete lines 15 to 17.
+Otherwise, enter "0" on line 17 and continue on line 18.
+15Line 4 of Part 3 minus line 2 of Part 3
+16Line 4 minus line 11 (if negative, enter "0") –
+17Line 15 minus line 16 (if negative, enter "0") =
+Ż –
+18
+Earnings subject to contributions: Line 14 minus line 17
+(If the result is negative, enter "0" and follow the instructions at the end of Part 3 to claim the
+deduction and tax credit for the contributions on your employment income.
+If the result is positive, continue at line 19.) =
+19Amount from line 18 × 10.5% =
+20Amount from line 14 of Part 3 (if positive only) × 2 = –
+21
+Line 19 minus line 20 (if negative, enter the amount as a positive amount on line 28 on the next
+page and enter "0" on line 21) =
+(3) Self-employment earnings should be prorated according to the number of months entered in box A of Part 2.
+Do not prorate the self-employment earnings if the individual died in 2020.
+Continue on the next page.
+5000-S8 E (20) Page 5 of 6
+
+--- PDF page 6 of 6 ---
+
+Protected B when completed
+Part 5 – CPP contributions on self-employment income and other earnings when you have
+employment income (continued)
+Deductions and tax credits for CPP contributions
+22Enter the amount from line 7 of Part 3.
+23Enter the amount from line 9 of Part 3. –
+24Line 22 minus line 23 (if negative enter "0") =
+Enter the amount, in dollars and cents, from line 22 or line 23, whichever is less, on line 30800
+of your return.
+25Enter the amount from line 8 of Part 3.
+26Enter the amount from line 10 of Part 3. –
+27Line 25 minus line 26 (if negative enter "0") =
+Enter the amount, in dollars and cents, from line 25 or line 26, whichever is less, on line 22215
+of your return.
+If the calculated amount on line 21 from the previous page is negative, complete lines 28 to 33
+below.
+If the calculated amount on line 21 from the previous page is positive, complete lines 34 to 40
+below.
+Otherwise, if the calculated amount on line 21 from the previous page is "0", enter the amount,
+in dollars and cents, from line 24 on line 31000 of your return, and enter the amount, in dollars
+and cents, from line 27 on line 22200 of your return.
+28Enter the calculated amount from line 21 from the previous page as a positive amount.
+29
+Enter the result of the following calculation, in dollars and cents, on line 44800 of your return.
+Amount from line 28 × 50% =
+30Amount from line 29 × 94.2857% = –
+31Line 29 minus line 30 =
+32
+Line 24 minus line 30.
+Enter this amount, in dollars and cents, on line 31000 of your return. =
+33
+Line 27 minus line 31.
+Enter this amount, in dollars and cents, on line 22200 of your return. =
+34
+Enter the amount from line 21 from the previous page.
+Enter this amount, in dollars and cents, on line 42100 of your return.
+35Amount from line 34 × 94.2857% = –
+36Line 34 minus line 35 =
+37Amount from line 35 × 50% = +
+38Add lines 36 and 37. =
+39
+Add lines 24 and 37.
+Enter this amount, in dollars and cents, on line 31000 of your return. =
+40
+Add lines 27 and 38.
+Enter this amount, in dollars and cents, on line 22200 of your return. =
+See the privacy notice on your return.
+5000-S8 E (20) Page 6 of 6
