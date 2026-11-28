@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-nu-cgs-report-2023-24](310-nu-cgs-report-2023-24.txt) | CGS grants and contributions results 2023-2024: Iqaluit senior tax relief | https://www.assembly.nu.ca/sites/default/files/2025-06/TD-410-6%282%29-EN-Grants%20and%20Contributions%20Report%202023-24.pdf | 2026-11-28 | `80e3cf8f0301f4bcc2a3ffff318d21ffd07969310df67662cfea422d8a8fcca8` |
+| [310-nu-policy-dates](310-nu-policy-dates.txt) | NU policy directory: January 2023 to January 2027 (official web-reader evidence) | https://www.gov.nu.ca/en/policies?page=0 | 2026-11-28 | `unavailable (HTTP 403; official web-reader evidence)` |
 | [196-pe-sii-budget-2023](196-pe-sii-budget-2023.txt) | PEI 2023 Budget Address, published senior credit changes and SII proposal | https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf | 2026-11-28 | `efafd78dfb65db06f12396eb58fa3171ccc05fd1dd9cc43008ad3c6771da4c33` |
 | [196-nl-seniors-advocate](196-nl-seniors-advocate.txt) | November 2023 | https://www.seniorsadvocatenl.ca/pdfs/OSARecommendationsReportNov2023.pdf | 2026-11-28 | `8b1895f16c93131f097c25afebf61d8dc19570a8df326ae5757fe9a5502135b5` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 36, Progress on the Plan to Build Act (Budget Measures), 2022 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-36 | 2026-11-28 | `7ca4e18aabbb0608063c8c6d2fa5d75b2ff0657bcc1f426d990257a310e5ef90` |

@@ -1,0 +1,119 @@
+Title: CGS grants and contributions results 2022-2023: Iqaluit senior tax relief
+URL: https://assembly.nu.ca/sites/default/files/2024-03/CGS%20G%26C%20Grants%20%26%20Contributions%20Result%20Reporting%202022-2023.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: afded371011dbd7e6ad1dbeea3883cc2e5610f300d6dca9329fc691d0393c5f3
+Publication date modified: 2024-03-11
+PDF pages: 15-17 of 38
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 15 of 38 ---
+
+Grants and Contributions
+Results Reporting 2022‐2023 15 | 38
+Grant in Lieu of Taxes
+The Government of Nunavut (GN), under the authority of the Financial Administration Act, may pay
+grants to cities, towns, villages, and hamlets to compensate for the municipal services provided to GN
+buildings, as cities, towns, villages, and hamlets cannot tax a higher authority. The department’s Grant in
+Lieu of Tax Program provides tax‐based communities with a grant equal to the property taxes that a
+private citizen or company would pay for a similar property (the City of Iqaluit is the only tax‐based
+community in Nunavut). The amount changes as the government acquires new properties.
+Figure 5: City of Iqaluit Mill Rates
+Calculation
+𝐴𝑠𝑠𝑒𝑠𝑠𝑒𝑑 𝑉𝑎𝑙𝑢𝑒
+1000 𝑥 𝑀𝑖𝑙𝑙 𝑅𝑎𝑡𝑒𝑠 ∗
+*Mill rates are calculated by the City of Iqaluit.
+Table 3: Percentage Increase in Grant In Lieu of Taxes
+2020 2021 2022 2023
+56.06 56.62 58.32 59.49
+Over the past three years, CGS continues to show its commitment to communities through annual
+increases in municipal block funding support. From 2020‐2021, CGS has increased investment in
+municipal block funding by 8.7%.
+This increase in municipal investment signifies a
+commitment to the sustainable growth and development of
+local communities. This consistent rise in funding
+demonstrates a recognition of the critical role municipalities
+play in providing essential services, fostering economic
+prosperity, and improving the overall quality of life for
+residents. Such investment empowers local governments to
+address a broader spectrum of community needs, from
+infrastructure development to social services, and it
+bolsters the ability to respond to emerging challenges. By
+allocating more resources annually, CGS acknowledges the
+importance of promoting local autonomy, fostering
+innovation, and strengthening the long‐term planning
+capabilities of municipalities, ultimately contributing to the
+well‐being of citizens and the vitality of the entire region.
+2020/21
+32%
+2021/22
+33%
+2022/23
+35%
+2020/21
+2021/22
+2022/23
+Figure 6: Percentage Increase in Grant In Lieu of Taxes
+
+--- PDF page 16 of 38 ---
+
+Grants and Contributions
+Results Reporting 2022‐2023 16 | 38
+Senior Citizens and Disabled Persons Tax Credit
+The City of Iqaluit, the sole tax‐based municipality in the territory, submits a comprehensive application
+supported by property tax notices for eligible recipients. Funding is disbursed upon receipt and
+acceptance of the application.
+Figure 7: Senior Citizen and Disabled Persons Tax Relief Expenditures 2020‐2023
+Municipal Funding and Water and Sewage Subsidy Programs
+The Municipal Funding Program (MFP) allocates basic operational funding to each municipality in
+Nunavut based on the scale and scope of their operations and includes the following programs and
+services:
+ General Works
+ General Government Services
+ Protective Services
+ Transportation
+ Building Maintenance
+ Utilities
+ Planning and Lands Administration
+The Water and Sewage Subsidy Program (WSSP) supports municipal corporations to assist with the
+provision of water and sewage services and to subsidize costs and reduce user fees for these services.
+$250,000
+$261,000
+$292,000
+220,000 240,000 260,000 280,000 300,000
+2020/21
+2021/22
+2022/23
+
+--- PDF page 17 of 38 ---
+
+Grants and Contributions
+Results Reporting 2022‐2023 17 | 38
+Figure 8: MFP and WSSP Expenditures 2020‐2023
+Table 4: 2022‐2023 MFP Funding Community Allocations
+Community MFP Amounts % Allocation WSSP Amounts % Allocation
+Arctic Bay $ 1,909,184 3.67% 177,928.00 2%
+Qikiqtarjuaq $ 1,797,212 3.45% 127,596.00 2%
+Kinngait $ 2,580,564 4.96% 324,690.00 2%
+Clyde River $ 1,582,364 3.04% 155,482.00 5%
+Grise Fiord $ 1,184,657 2.28% 124,311.00 16%
+Sanirajak $ 1,591,242 3.06% 95,945.00 3%
+Igloolik $ 2,335,575 4.49% 395,580.00 4%
+Iqaluit $ 2,189,307 4.21% 1,257,913.00 17%
+Kimmirut $ 1,520,826 2.92% 212,874.00 3%
+Pangnirtung $ 1,975,899 3.80% 1,349,139.00 2%
+Pond Inlet $ 2,335,436 4.49% 214,753.00 2%
+Resolute Bay $ 1,830,637 3.52% 146,224.00 2%
+Sanikiluaq $ 1,544,097 2.97% 138,565.00 1%
+$47,180,000 $48,429,000 $52,018,000
+$8,018,000 $8,018,000
+$8,018,000
+2020/21 2021/22 2022/23
+0
+10,000,000
+20,000,000
+30,000,000
+40,000,000
+50,000,000
+60,000,000
+Municipal Funding Program Water Sewage Subsidy Program
