@@ -12,6 +12,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [196-pe-sii-2019-20-report](196-pe-sii-2019-20-report.txt) | PEI Social Development and Housing annual report 2019-2020, SII inventory | https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf | 2026-11-28 | `68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a` |
 | [196-bc-guide](196-bc-guide.txt) | British Columbia cover sheet | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-19e.pdf | 2026-11-28 | `666fd3351f0f794e3e3148c33d5a35cd54f5228e7a8b6ef533c8d0c903a233cc` |
 | [196-bc-s2](196-bc-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-s2/5010-s2-19e.pdf | 2026-11-28 | `f60fc494a4c7790cc61b01bbd341bf761150ab5f3b464bd8ca173708af0ffc24` |
 | [196-bc-supplement-january](196-bc-supplement-january.txt) | This webpage was last updated: January 1, 2019 | https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/policies-for-government/bc-employment-assistance-policy-procedure-manual/archived-rate-tables/seniorssupplementratetable_20190101.pdf | 2026-11-28 | `fdf9e63130751464a9aa889b60a26ff2d80d4530b6a0fd2f754105588be91e8b` |

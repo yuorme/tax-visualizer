@@ -51,6 +51,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-pe-sii-2020-21-report](196-pe-sii-2020-21-report.txt) | PEI Social Development and Housing annual report 2020-2021, SII review and inventory | https://www.princeedwardisland.ca/sites/default/files/publications/20-21_annual_report_compiled_webfile.pdf | 2026-11-28 | `6ecb5be558bbbc69ef02b7577225ee7b41f43f5dd4d937cc63b370c86849f81f` |
 | [196-ab-booklet-july](196-ab-booklet-july.txt) | Seniors | https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/2ae0d805-bfc7-4786-98cc-ef94a5243db3/download/sh-seniors-financial-assistance-information-booklet-2020-07.pdf | 2026-11-28 | `c27cc9e6bc548245c5a106fa8e71381772f32dcc5572035adcb62bf9bd577ddf` |
 | [196-ab-guide](196-ab-guide.txt) | ARCHIVED - Alberta Information Guide | https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/alberta/5009-pc/information-residents-alberta.html | 2026-11-28 | `6c1275d41b91705e16beeaeb92d7b373abc98385b533d526ddfa7cf4d3ef3b30` |
 | [196-ab-rates-july](196-ab-rates-july.txt) | Alberta Seniors Benefit Thresholds and Phase-out rates July 2020 | https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/49235bbd-ab2d-4280-9c30-f22ba5554638/download/sh-seniors-benefit-thresholds-rates-percentages-2020-07.pdf | 2026-11-28 | `1ca12ce347d8217af749eb60539ef99c0c11df8287fc023a6b80ba13dc3be82d` |
