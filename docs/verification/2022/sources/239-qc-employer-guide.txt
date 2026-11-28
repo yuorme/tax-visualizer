@@ -1,0 +1,238 @@
+Title: 2022 TP-1015.G-V: employee QPP rates, exemption and retirement-age rules
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2022-01).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 3f227e25afa5a94d3be875f51265fb793418b7b6b9ec8159a58e1db577c14f36
+Publication date modified: 2021-11-30
+PDF pages: 37-38,41-44 of 117
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 37 of 117 ---
+
+37
+4 QPP CONTRIBUTIONS
+The QPP provides pension income to employees who have retired or who have become disabled� If an employee
+dies, the QPP provides benefits to the employee’s spouse or dependants�
+If you have an employee who is 18 or older, both you and the employee must contribute to the QPP� This rule applies
+even if the employee:
+• receives a retirement pension under the QPP or the CPP; or
+• is 70 or older�
+QPP contributions are shared equally by you and the employee� You stop withholding the employee’s QPP contribution
+and paying your contribution when the employee’s earnings reach the maximum pensionable salary or wages under
+the QPP for the year�
+You must remit an employee’s QPP contribution and your contribution to us at the same time� The remittance must be
+made periodically, according to your remittance frequency, using the payment option that is best for you (see Part 11)�
+We remit the QPP contributions to Retraite Québec which records each employee’s contribution and pensionable
+salary or wages in the Record of Contributors�
+NOTE
+Every employee who contributes to the QPP must have a SIN� For more information, see section 2�4�
+To calculate QPP contributions, use one of the following:
+• WebRAS (tool for calculating source deductions and employer contributions);
+• the
+Source Deduction Tables for QPP Contributions (TP-1015�TR-V); or
+• the
+Formulas to Calculate Source Deductions and Contributions (TP-1015�F-V)�
+Enhancement of the QPP
+On January 1, 2019, the QPP was enhanced and now consists of the base plan and an additional plan�
+Consequently, the employee’s QPP contribution is now comprised of the base contribution and an additional contribution�
+The additional contribution is being phased in as follows:
+• For the years 2019 to 2023, the employee’s QPP contribution includes the base contribution and a first additional
+contribution� The contributions are calculated on the portion of an employee’s pensionable salary or wages
+that exceeds $3,500 for the year, up to the maximum pensionable earnings under the QPP for the year� The rate
+of the first additional contribution will progressively increase until it reaches 2% in 2023 (shared equally by the
+employee and the employer)�
+• As of 2024, the employee’s QPP contribution will include the base contribution, a first additional contribution
+and a second additional contribution� The second additional contribution will be calculated on the portion of
+an employee’s pensionable salary or wages exceeding the employee’s maximum pensionable earnings under
+the QPP for the year, up to the additional maximum pensionable earnings under the QPP for the year� The second
+additional contribution will be withheld at a rate of 8% (shared equally by the employee and the employer)� The
+amount of the additional maximum pensionable earnings will be equal to 107% of the maximum pensionable
+earnings for 2024 and 114% of the maximum pensionable earnings for 2025 and subsequent years�
+For more information, go to the Retraite Québec website�
+
+--- PDF page 38 of 117 ---
+
+38
+4.1 Maximum pensionable salary or wages and contribution rate
+The table below provides the QPP data for 2022�
+QPP data 2022
+Maximum pensionable earnings (pensionable salaries and wages)2 $64,900
+Basic exemption $3,500
+Maximum contributory earnings $61,400
+Contribution rate3 6�15%
+Employee’s maximum contribution $3,776�10
+Employer’s maximum contribution (per employee)4 $3,776�10
+The total of the amounts you withhold during the year for an employee must not exceed the maximum employee
+contribution for the year� Once the maximum employee contribution is reached, you must stop withholding QPP
+contributions from the employee’s remuneration� You must also stop paying the employer contribution on this
+remuneration because the maximum employer contribution for the year is also reached once the maximum employee
+contribution is reached�
+4.2 Remuneration subject to QPP contributions (pensionable salary or wages)
+Consult the table in Appendix 1 to determine whether the remuneration you pay is subject to QPP contributions�
+QPP contributions are generally withheld from the following types of remuneration:
+• a salary or wages (see section 1�4), other than the types of remuneration described in section 4�3;
+• the salary or wages deemed paid to an employee who has a phased retirement agreement (see section 4�5�6);
+• the salary or wages paid to a Québec employee who is temporarily posted outside Canada to a country that has
+a social security agreement with Québec, if you have a certificate of coverage from the Bureau des ententes en
+matière de sécurité sociale of Retraite Québec (see section 4�6);
+• the salary or wages paid to an employee who was resident in Québec at the time of the employee’s posting to
+a foreign country, if you have an agreement with Retraite Québec in regard to the employee and the employee’s
+work performed outside Canada (see section 10�8�3);
+• amounts you pay to a trustee of a profit-sharing plan or an employee trust, or to a custodian of an employee
+benefit plan (see section 9�19)�
+These types of remuneration are subject to QPP contributions if they are paid for work performed in Québec�
+Work performed in Québec
+Work is considered to be performed in Québec if one of the following conditions is met:
+• The employee reports for work at one of your establishments located in Québec�
+• The employee is not required to report for work at any of your establishments (located in Québec or elsewhere),
+but is paid from one of your establishments located in Québec�
+2� In this guide, the expression “pensionable earnings” is replaced by the expression “pensionable salary or wages�”
+3� The contribution rate includes the base contribution rate (5�40%) and the rate of the first additional contribution (0�75%)�
+4� Your employer QPP contribution for an employee is equal to the QPP contribution you must withhold from the employee’s pensionable
+salary or wages�
+
+--- PDF page 41 of 117 ---
+
+41
+4.4 Basic exemption
+An annual basic exemption of $3,500 is applicable to the pensionable salary or wages under the QPP� When
+calculating the QPP contribution, you must subtract the exemption from the pensionable salary or wages paid to
+your employees� The exemption is calculated differently for continuous employment and non-continuous employment�
+NOTE
+Do not subtract the exemption from pensionable salary or wages paid to your employees if you use the
+Source Deduction
+Tables for QPP Contributions (TP-1015�TR-V)� The tables already take the pay period exemption into account�
+4.4.1 Continuous employment
+Employment is considered continuous if it does not meet the definition of the expression “non-continuous
+employment” given in section 4�4�2�
+Regular pay periods
+You must divide the basic exemption of $3,500 by the number of pay periods in the year� For example, if you have
+26 pay periods, divide $3,500 by 26 to determine the amount of the pay period exemption�
+The table below shows the exemption per pay period that applies to the salary or wages of an employee whose
+employment is continuous�
+TABLE 2 Pay period exemption for continuous employment
+Number of pay periods Pay period exemption
+1 $3,500�00
+12 $291�66
+24 $145�83
+26 $134�61
+27 $129�62
+52 $67�30
+53 $66�03
+Irregular pay periods
+If an employee’s pay periods are irregular, the pay period exemption is equal to the greater of the following amounts:
+• $3,500, multiplied by the number of days in the pay period and divided by 365 (if the result is an amount with a
+fraction of a cent, do not take the fraction into account);
+• $67�30�
+An irregular pay period begins on one of the following dates, depending on which is the closest to the date
+remuneration is paid: January 1 of the current year, the date on which the employee was hired, or the date on which
+the employee received the last pay�
+NOTE
+You cannot use the
+Formulas to Calculate Source Deductions and Contributions (TP-1015�F-V) to calculate the employee QPP
+contribution for an employee whose employment is continuous, with irregular pay periods� You must do the calculation
+yourself or use the table showing the exemption per pay period in Schedule I of the
+Source Deduction Tables for QPP
+Contributions (TP-1015�TR-V)�
+
+--- PDF page 42 of 117 ---
+
+42
+Example
+Allan, who is 50 years old, is employed only from March 8 to March 26, 2022, and receives wages of $900 for
+the entire period� The exemption for the period is $182�19 ($3,500 × 19/365)� You must withhold a QPP contribution
+of $44�15 (6�15% × ($900 – $182�19))�
+Employee who does not work the entire year
+If an employee does not work for you for the entire year, the exemption that applies to the employee’s salary or
+wages may be less than $3,500 during the year�
+Example
+You pay your employees on a monthly basis� The pay period exemption is $291�66�
+One of your employees works two months in the year� The exemption for the year for this employee is $583�32
+($291�66 × 2)�
+You pay pensionable salary or wages more than once to an employee
+If you pay pensionable salary or wages to the same employee more than once in the same pay period, you can use
+the tables (and take the exemption into account) for only one such payment� For subsequent payments of pensionable
+salary or wages in the pay period, simply withhold the lesser of the following amounts:
+• the amount of the pensionable salaries or wages (without taking the exemption into account because it is
+already taken into account in the employee’s salary or wages) multiplied by the employee’s contribution rate;
+• the employee’s maximum contribution for the year, minus the amounts already withheld�
+See the example in section 9�5�
+4.4.2 Non-continuous employment
+The pay period exemption for an employee whose employment is non-continuous is:
+• $1�75 per hour, if the employee is paid by the hour ($3,500 ÷ 2,000 hours = $1�75); or
+• $14�58 per day, if the employee is paid by the day ($3,500 ÷ 240 days = $14�58)�
+NOTE
+You cannot use the formula in the
+Formulas to Calculate Source Deductions and Contributions (TP-1015�F-V) to calculate the
+QPP contribution of an employee whose employment is non-continuous� You must do the calculation yourself or use Table B
+in document TP-1015�TR-V�
+Example
+An employee worked for two days (non-continuous employment) at the rate of $90 per day and was paid $180
+at the end of the two-day period� The exemption is $14�58 per day, and the QPP contribution is $9�28
+(6�15% × [$180 – ($14�58 × 2)])� If Table B is used, multiply the QPP contribution of $4�64 per day by 2�
+Non-continuous employment
+Work performed for an employer that operates a business or has at least one full-time employee, by:
+• an employee whose pay period covers fewer than seven days; or
+• an employee who normally performs the same type of work for two or more employers in turn�
+
+--- PDF page 43 of 117 ---
+
+43
+4.5 Employee’s situation and QPP contributions
+You have to take an employee’s situation into account when calculating his or her QPP contribution� The employee’s
+maximum contribution for the year must be reduced in the situations described in sections 4�5�1 through 4�5�3�
+4.5.1 Employee who turns 18 in the year
+Start withholding QPP contributions in the first month after the month in which the employee turns 18�
+Example
+Lisa turned 18 on August 15, 2022� She receives a salary of $6,000 per month ($72,000 per year), which exceeds
+the maximum pensionable salary or wages ($64,900)�
+Contribution for the pay period
+From January to August 2022
+No QPP contributions
+From September to December 2022
+• The basic monthly exemption is: $3,500 ÷ 12 = $291�66�
+• The monthly contributory earnings are: $6,000 – $291�66 = $5,708�34�
+• The contribution for the pay period is: $5,708�34 × 6�15% = $351�06�
+Maximum contribution for 2022
+$3,776�10 × 4/12 = $1,258�70
+Maximum pensionable salary for 2022
+$64,900 × 4/12 = $21,633�33
+4.5.2 Employee who receives a disability pension under the QPP or the CPP
+Withhold employee QPP contributions up to and including the month that includes the date (set by Retraite Québec)
+on which the employee became disabled� If the employee is no longer considered disabled by Retraite Québec, you
+must start withholding QPP contributions in the first month after the month in which the employee stopped receiving
+a disability pension�
+
+--- PDF page 44 of 117 ---
+
+44
+4.5.3 Employee who dies
+Withhold employee QPP contributions up to and including the day the employee dies� To calculate the QPP contribution,
+take into account the number of months up to and including the month of the employee’s death�
+Example
+At the time of his death, on March 15, 2022, Benjamin was receiving a weekly salary of $900, and his pensionable
+salary was $9,000�
+Contribution for the pay period
+From January to March 2022
+• The basic weekly exemption is: $3,500 ÷ 52 = $67�30�
+• The weekly contributory earnings are: $900 – $67�30 = $832�70�
+• The weekly QPP contribution withheld is: $832�70 × 6�15% = $51�21�
+Maximum contribution for 2022
+$3,776�10 × 3/12 = $944�03
+Maximum pensionable salary for 2022
+$64,900 × 3/12 = $16,225
+4.5.4 Employee who turns 70 or who receives a retirement pension
+Withhold QPP contributions from the pensionable salary or wages paid to an employee during the year, even if the
+employee is 70 or older or receives a retirement pension under the QPP or the CPP�
+4.5.5 Employee who works for more than one employer
+Make source deductions regardless of whether other amounts have been, are being or will be withheld by another
+employer with respect to the same employee, unless you have succeeded the other employer (see section 2�6)�
+4.5.6 Employee taking phased retirement
+An employee who is at least 55 years of age but under 70 years of age and who reduces his or her working
+time by taking phased retirement can, if certain conditions are met, make an agreement with you to have all or part
+of the amount of the reduction in the employee’s salary or wages be deemed, for the purpose of determining the
+QPP contribution, to have been paid to the employee�
+The agreement must be formalized using the form prescribed by Retraite Québec and is valid only if approved by
+Retraite Québec� Payment of an additional QPP contribution resulting from the agreement is shared equally by
+you and the employee� For more information on the conditions that must be met in order to enter into such an
+agreement, contact Retraite Québec�
