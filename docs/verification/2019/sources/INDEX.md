@@ -166,6 +166,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [fuel-qc-artm-budget-2019](fuel-qc-artm-budget-2019.txt) | ARTM Budget 2019: gasoline tax, page 17 | https://www.artm.quebec/wp-content/uploads/2018/12/Budget-2019.pdf | 2026-11-27 | `eb49182ac54e4d3d6bbcd80295686e79cfd3feec94ccbbd3e48240b8ec27f820` |
 | [fuel-qc-rq-regional-rates](fuel-qc-rq-regional-rates.txt) | Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015 | https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf | 2026-11-27 | `930ee78ba97bdb9fdd078129082010454a5962e847672f40ba2a5669c26b4824` |
 | [fuel-ab-historical-rates](fuel-ab-historical-rates.txt) | Historical fuel tax rates | https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf | 2026-11-27 | `7d31265ba45e4a7a205dcecb8b1f55d503ab74306a0ea0f8a1725735fe70b902` |
+| [fuel-nb-iea-2019-municipal-taxes](fuel-nb-iea-2019-municipal-taxes.txt) | IEA Energy Prices and Taxes for OECD Countries 2019: Canada municipal fuel taxes | https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf | 2026-11-27 | `c0003989318e410176aec0850c85b648542ce09131a08e77b5bdad5d79ccbdbb` |
 
 ## Provincial collection audit
 
