@@ -35,6 +35,16 @@ childBenefit:
       minThreshold: 80000
       rate: 0.04
 sources:
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: gasoline and transportation taxes"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_01
+  - label: "Gasoline fuel tax: Motor Fuel Tax Act: point-in-time amendment history"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96317_pit
+  - label: "Gasoline fuel tax: Transportation Act Regulation: section 2 BCTFA fuel tax"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/13_546_2004
+  - label: "Gasoline fuel tax: TransLink Motor Fuel Tax Bylaw 132-2019"
+    url: https://www.translink.ca/-/media/translink/documents/about-translink/governance-and-board/bylaws/bylaw_132_2019.pdf
+  - label: "Gasoline fuel tax: TransLink bylaws: Motor Fuel Tax current enactments"
+    url: https://www.translink.ca/about-us/about-translink/bylaws
   - {label: "CRA, BC428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-c/5010-c-20e.pdf}
   - {label: "CRA, BC428 worksheet for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-d/5010-d-20e.pdf}
   - {label: "CRA, T4114-20: July 2020–June 2021 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2020/arc-cra/Rv1-36-2020-eng.pdf?download=1}
@@ -102,3 +112,8 @@ carbon:
             firstChild: 43.5
             threshold: [35748, 41706]
             rate: 0.005
+
+fuelTax:
+  gasoline: 0.085
+  area: Vancouver area
+  regional: {name: TransLink, gasoline: 0.185}

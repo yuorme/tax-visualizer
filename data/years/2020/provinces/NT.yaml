@@ -28,6 +28,18 @@ childBenefit:
     fullUpTo: 30000
     endsAt: 80000
 sources:
+  - label: "Gasoline fuel tax: Microsoft Word - TAXATION POLICY AND RATES ON FUEL USAGE.doc"
+    url: https://www.fin.gov.nt.ca/sites/fin/files/Taxation%20Policy%20and%20Rates%20on%20Fuel%20Usage.pdf
+  - label: "Gasoline fuel tax: Petroleum Products and Carbon Tax Act"
+    url: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/petroleum-products-carbon-tax/petroleum-products-carbon-tax.a.pdf
+  - label: "Gasoline fuel tax: Petroleum Products and Carbon Tax Regulations"
+    url: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/petroleum-products-carbon-tax/petroleum-products-carbon-tax.r1.pdf
+  - label: "Gasoline fuel tax: BUDGET DIALOGUE 2021"
+    url: https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf
+  - label: "Gasoline fuel tax: Cities Towns and Villages Act"
+    url: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/cities-towns-and-villages/cities-towns-and-villages.a.pdf
+  - label: "Gasoline fuel tax: 2021"
+    url: https://www.yellowknife.ca/consolidated-2021-budget?download=
   - {label: "CRA, NT428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-c/5012-c-20e.pdf}
   - {label: "CRA, NT428 worksheet for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5012-d/5012-d-20e.pdf}
   - {label: "CRA, T4114-20: July 2020–June 2021 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2020/arc-cra/Rv1-36-2020-eng.pdf?download=1}
@@ -103,3 +115,5 @@ carbon:
       rate: 0.047
     - from: 2020-07-01
       rate: 0.07
+
+fuelTax: {gasoline: 0.107}   # Zone A (highway system), including Yellowknife
