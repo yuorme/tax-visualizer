@@ -1,0 +1,73 @@
+Title: St. Johns senior citizens tax reduction application, updated December 29 2022
+URL: https://media-003-ca.cdn.govstack.com/stjohns-ca/media/piwpikk3/senior-citizens-tax-reduction.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: d3c624a50fdba91ddc9a966c3f8ad2b3564180ec95c944bd6d62f18b76838573
+Publication date modified: 2023-03-14
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+FCS – Application for Senior Citizens Tax Reduction
+Application For Senior Citizens
+Tax Reduction
+Property Information SECTION 1
+Property Location
+Account # Parcel ID #
+Applicant Information SECTION 2
+Owner Name
+Mailing Address
+Postal Code Date of Birth
+E-mail
+Applicant Eligibility SECTION 3
+For first time applicants or for those seniors who may have a lapse in their Senior Citizens
+Tax Reduction.
+Please attach a letter of confirmation from the Government of Canada stating that you are in
+receipt of, and the effective date of, either the Guaranteed Income Supplement or the Allowance
+for the Survivor (under OAS). Please call Service Canada’s Toll-Free number 1-800-277-9914 to
+request this confirmation letter and submit with your application.
+Form last updated: 2022-12-29 Page 1 of 2
+Finance and
+Corporate Services
+Telephone (mobile)Telephone (home)
+
+--- PDF page 2 of 2 ---
+
+FCS – Application for Senior Citizens Tax Reduction
+Finance and
+Corporate Services
+Applicant Declaration SECTION 4
+Please answer each question with
+Yes or No.
+• I am 65 years of age or older and I am in receipt of the Guaranteed Income Supplement
+provided under the Old Age Security Act or I am between the ages of 60 and 64, and in receipt
+of the Allowance for the Survivor provided under the Old Age Security Act.
+Yes No
+• I am the assessed owner (joint owner) of the above-described property.
+Yes No
+• I occupy the property as my principal year-round residence.
+Yes No
+• I am attaching a Letter of Confirmation indicating I am in receipt of the Guaranteed
+Income Supplement or the Allowance for the Survivor.
+Signature of Applicant Date (yyyy-mm-dd)
+Privacy Notice SECTION 5
+Collection of personal information via this form is authorized under the Access to Information and
+Protection of Privacy Act, 2015 and is needed for the purpose of processing the above application.
+Questions about the collection and use of the information may be directed to Revenue Accounting
+Billing Clerk, Revenue Accounting Division, (709) 576-8400 or 576-8251.
+Please send
+completed form to:
+Revenue Accounting Division For further information:
+Phone: (709)-576-8251
+Email: taxation@stjohns.ca
+Fax: (709) 576-8162
+City of St. John’s
+P.O. Box 908
+St. John’s, NL A1C 5M2
+10 New Gower Street
+1st Floor City Hall
+Form last updated: 2022-12-29 Page 2 of 2
+I hereby apply for the City of St. John’s Senior Citizens Tax Reduction for
+To qualify for the Senior Citizens Tax Reduction, I certify that: (Applicable year(s))
+Yes No
