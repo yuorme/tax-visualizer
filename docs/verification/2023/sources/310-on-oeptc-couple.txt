@@ -1,0 +1,76 @@
+Title: 2023 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or common law seniors who have or do not have children
+URL: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2023-ontario-energy-property-tax-credit-oeptc-calculation-sheet-married-common-law-seniors-who-have-do-not-have-children.html
+Fetched: 2026-11-28
+SHA-256 of the original: e17b749a864d1b3c621e9113d5b49f189f4ab756b305b0c9427aa795d191dfa9
+Publication date modified: 2026-07-30
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2023 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or common law seniors who have or do not have children
+
+Download a calculation sheet in pdf format.
+
+Use this calculation if you had a spouse or a common law partner and either of you were 64 years of age or older on December 31, 2022. This calculation applies whether you have children or not.
+
+Note:
+If one of you was 64 years of age or older on December 31, 2022, that spouse or common-law partner has to apply for the credit for your household.
+
+## Step 1 - Occupancy cost
+
+- Multiply your rent paid in Ontario for 2022 by 20%.
+- Add your property tax paid in Ontario for 2022.
+- Add $25.00 if you lived in a student residence.
+
+This is your occupancy cost.
+
+### Step 2 - Energy component
+
+- Multiply the amount paid for a public or non-profit long-term care home in Ontario for 2022 by 20%.
+- Add the amount paid for home energy costs on a reserve in Ontario for 2022.
+- Add the result of Step 1.
+- Subtract $25.00 if you lived in a student residence.
+
+Your energy component is D or $265.00, whichever is less.
+
+### Step 3 - Property tax component
+
+- Multiply the result of Step 1 by 10%.
+- Use A or $531.00, whichever is less.
+- Add $564.00 to B.
+
+Your property tax component is C or the result of Step 1, whichever is less.
+
+### Step 4 - Energy and property tax credit
+
+- Add the results of Step 2 and Step 3.
+- Subtract $39,803.00 from your adjusted family net income for 2022 (if negative, the result is zero).
+- Multiply B by 2%.
+- Subtract C from A.
+
+This is your annual energy and property tax credit, unless Step 5 applies.
+
+### Step 5 - Annual Ontario energy and property tax credit
+
+If you will receive or have received a 2023 Ontario senior homeowners' property tax grant (OSHPTG), complete this Step. Otherwise, divide the result of Step 4 by 12 to calculate your monthly OEPTC entitlement.
+
+- Add the amount of your 2023 OSHPTG to the result of Step 4.
+- Subtract the result of Step 2 from A (if negative, the result is zero).
+- Subtract the result of Step 1 from B (if negative, the result is zero)
+- Subtract C from the result of Step 4.
+- Divide D by 12.
+
+D is your annual OEPTC entitlement.
+
+E is your monthly OEPTC entitlement.
+
+If your annual OEPTC amount plus, if applicable, your annual Ontario sales tax credit and Northern Ontario energy credit is:
+
+- $2.00 or less, no payment will be issued.
+- from $2.01 to $10.00, you will receive one payment of $10.00.
+- $360.00 or less, you will receive it in one payment instead of monthly.
+
+The first monthly 2023 Ontario trillium benefit payment, which includes any OEPTC entitlement, will be issued on July 10, 2023.
+
+However, if you made a choice on your 2022 return to wait to receive your 2023 OTB entitlement, it will be issued on June 10, 2024.
+
+2023 OEPTC calculation sheets

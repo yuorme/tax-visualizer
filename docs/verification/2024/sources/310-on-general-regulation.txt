@@ -1,0 +1,74 @@
+Title: O. Reg. 37/09, General: property relief excerpts current
+URL: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/regulation/090037
+Fetched: 2026-11-28
+SHA-256 of the original: d3b58d24f7b55b7a18e1f6935e2fd4c58995c4be5e09b052ae44557b60ea5ca2
+Text extracted from official e-Laws API JSON with fetch-source htmlToText/formatExtract helpers.
+The public application shell yielded no text to npm run fetch-source; SHA-256 covers the full original JSON.
+================================================================================
+
+Official public page: https://www.ontario.ca/laws/regulation/090037
+
+Kept: ss.0.1-4; later provisions omitted.
+
+0.1 This Regulation applies in respect of taxation years ending after December 31, 2008, except as otherwise provided in this or any other regulation. O. Reg. 70/10, s. 1.
+
+Part I
+Income Tax — Individuals
+
+Carryforward amount re tax credit for minimum tax
+
+1. (1) For the purposes of clause 15 (1) (b) of the Taxation Act, 2007, an individual’s carryforward amount for a taxation year in respect of minimum tax is the amount calculated using the formula,
+
+A × B × C
+
+in which,
+
+“A” is the amount deducted under section 120.2 of the Federal Act for the year,
+
+“B” is the amount determined by dividing “D” by “E” where,
+
+“D” is the lowest tax rate for the year, and
+
+“E” is the appropriate percentage for the year under the Federal Act, and
+
+“C” is the Ontario allocation factor in respect of the individual for the year.
+
+O. Reg. 70/10, s. 2.
+
+(2) For the purposes of subsection (1), the result obtained by dividing “D” by “E” shall be rounded to the nearest one-thousandth or, if the result obtained by that division is equidistant from two consecutive thousandths, to the higher thousandth. O. Reg. 70/10, s. 2.
+
+Property and sales tax credits
+
+2. (1) For the purposes of the definition of “designated principal residence” in subsection 98 (1) of the Act an individual shall designate his or her principal residence for a taxation year by,
+
+(a) completing a declaration setting out the address of his or her principal residence for the year; and
+
+(b) filing the completed declaration as part of the return filed by the individual for the year. O. Reg. 37/09, s. 2 (1).
+
+(2) If an individual’s principal residence changes during the year, the individual shall set out the address of each principal residence in the declaration. O. Reg. 37/09, s. 2 (2).
+
+(3) The following are prescribed for the purposes of clause (d) of the definition of “municipal tax” in subsection 98 (1) of the Act:
+
+1. Amounts paid under the Statute Labour Act, or under a by-law passed under the authority of that Act for the commutation of statute labour.
+
+2. Amounts paid for fees charged by a school board or licence fees levied by a municipality in respect of a mobile home. O. Reg. 37/09, s. 2 (3).
+
+(4) For the purposes of paragraph 5 of subsection 98 (2) of the Act and paragraph 5 of subsection 98 (3) of the Act, the prescribed amount for a taxation year with respect to a designated principal residence of an individual for the year that is in a student’s residence designated by the Ontario Minister is $25. O. Reg. 37/09, s. 2 (4).
+
+(5) The following institutions are prescribed for the purposes of subparagraph 4 i of subsection 98 (5) of the Act:
+
+1. An “institution” as defined in subsection 21 (1) of the Health Protection and Promotion Act.
+
+2. A hospital listed in Group F or G in the list of public hospitals maintained under subsection 32.1 (2) of the Public Hospitals Act. O. Reg. 37/09, s. 2 (5).
+
+Senior homeowners’ property tax grant
+
+3. (1) For the purposes of the definition of “designated principal residence” in subsection 104.1 (1) of the Act an individual shall designate his or her principal residence for a taxation year by,
+
+(a) completing a declaration setting out the address of his or her principal residence for the year; and
+
+(b) filing the completed declaration as part of the return filed by the individual for the year. O. Reg. 37/09, s. 3 (1).
+
+(2) If an individual’s principal residence changes during the year, the individual shall set out the address of each principal residence in the declaration. O. Reg. 37/09, s. 3 (2).
+
+4. Revoked: O. Reg. 137/17, s. 1.

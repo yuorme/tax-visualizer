@@ -1,0 +1,51 @@
+Title: 2019 City of Toronto Budget Summary
+URL: https://www.toronto.ca/wp-content/uploads/2019/09/968e-2019-Toronto-Budget-Public-Book.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 47296339cff3aafa2526fb8bf9014e5d0b007d4de624da539da71192adde47b1
+Publication date modified: 2019-10-24
+PDF pages: 97 of 534
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 97 of 534 ---
+
+City Budget Corporate Report
+ An addition of 256 positions to deliver new/enhanced service priorities (218
+operating and 38 capital).
+Please refer to Appendix 1.5.4 for the 2019 Council Approved Staff Complement details
+by City Program and Agency.
+Property Tax Rate Increase to Fund the 2019 Operating Budget
+The 2019 Council Approved Tax Supported Operating Budget keeps the cost of City
+services affordable with a residential tax rate increase of 2.55%, reflective of an
+inflation-level adjustment.
+In addition, City Council previously approved in 2017 an incremental special tax levy of
+0.50% for each of 5 years that will grow to 2.50% by 2021 for the City Building Fund to
+be dedicated to fund transit and social housing capital expenditures.
+When taking into account City Council tax policy and Current Value Assessment (CVA)
+policy shifts and other regulatory impacts, the total residential tax rate will be increased
+by a further 0.53% or $15.00 to a total of 3.58%, resulting in a $104.00 total annual
+increase for a household with an average assessed home value. The total City of
+Toronto property tax rate, when taken across all tax classes, will increase by 2.63% as
+shown in Table 3 below.
+Table 3: Budget Tax Increase Including City Building Fund and Current Value
+Assessment (CVA) Policy Shift
+Residential Tax
+Increase
+Total City Tax
+Increase
+Budget Impact 2.55% 1.80%
+City Building Fund 0.50% 0.35%
+CVA / Policy / Regulatory Impacts 0.53% 0.48%
+Total Impact 3.58% 2.64%
+2020 and 2021 Operating Plans
+Looking out two years, the City of Toronto will be challenged with addressing gross
+expenditure pressures of $498.0 million in 2020 and $359.0 million in 2021. The
+forecasted pressures, to a small extent, are driven by costs associated with 2019
+decisions such as the reversal of one-time bridging strategies used to balance the 2019
+Operating Budget and the annualized costs of 2019 new/enhanced service investments.
+These 2019 decisions result in a $36.0 million net pressure for 2020 and $2.0 million for
+2021.
+Incremental debt servicing costs and operating contribution to capital to finance the
+City's approved capital works program, as well as inflationary increases to maintain
+2019 services and service levels will have a cumulative cost of $462.0 million in 2020
+and $359.0 million in 2021.97

@@ -1,0 +1,137 @@
+Title: 2023 City of Toronto Budget Summary
+URL: https://www.toronto.ca/wp-content/uploads/2023/05/95f8-2023-City-of-Toronto-Budget-Summary.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c14f9c1bf4128f6e95ee86d063112ef0b800e0ccb659201cdf7ecf149c89886c
+Publication date modified: 2023-05-17
+PDF pages: 5,39-40 of 159
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 159 ---
+
+Budget Committee
+Chair Message
+Councillor
+Gary Crawford
+I have been Chair of the Budget
+Committee for eight previous budgets
+and this budget, without a doubt,
+was the most challenging to date
+– from the pressures of inflation, to
+rising fuel, food and debt-servicing
+costs, to the significant financial
+repercussions of the pandemic that
+we continue to face today. Despite
+these challenges, Toronto’s 2023
+Budget maintains front line services,
+invests in housing, community safety, transit, emergency
+services and parks, while managing affordability, and in
+response to feedback from Members of Council, Toronto
+residents and businesses, City Council also made
+additional investments in homelessness responses, anti-
+violence initiatives, young people, mental health and key
+organizations across the city.
+These investments are critical as we all know that
+Toronto’s strong economic recovery is crucial for the
+region, province and country. This is the fourth year
+that the City continues to experience both added costs
+and revenue losses as a result of the pandemic, and as
+a result, the City requires continued funding from the
+Government of Canada and the Province of Ontario to
+ensure Toronto’s recovery continues.
+The 2023 operating budget expected $1.08 billion in
+necessary funding from other orders of government
+to address the ongoing effects of the pandemic ($933
+million), fund federal priorities (refugee shelter response:
+$97 million) and provincial priorities (supportive
+housing: $48 million). I want to express my gratitude
+to the Province of Ontario for meeting our request for
+supportive housing funding in their 2023 budget.
+To meet the significant budget pressures this year, the
+2023 Budget includes a property tax increase of 5.5
+per cent for residential properties. To bolster recovery
+efforts and support a vibrant economy, the budget
+continues to include a 15 per cent property tax rate
+reduction to support more than 29,000 small businesses
+across Toronto. The budget also includes a planned 1.5
+per cent increase to the City Building Levy consistent
+with the City’s approved capital funding strategy.
+I want to thank the members of the Budget Committee
+for their work on the budget as well as Toronto residents
+and organizations who participated in the public
+consultations that we held across the city. Despite the
+numerous challenges, we have delivered a budget
+committed to fiscal responsibility and sound financial
+management while continuing to protect services and
+prioritize investments that address the needs of our
+growing city.
+Sincerely,
+Councillor Gary Crawford (Scarborough Southwest)
+Chair of the Budget Committee
+City of Toronto2023 City of Toronto Budget Summary5
+
+--- PDF page 39 of 159 ---
+
+City Finances Funding Sources
+increase).This measure was designed to reduce non-residential tax ratios to 2.5 times the
+residential rate over 15 years (now to be achieved in all tax classes by 2023). In addition, the
+policy provided for an accelerated tax rate reduction for neighborhood retail and small
+businesses that would see their tax ratios fall to 2.5 times residential over a ten year period.
+Other City efforts to enhance competitiveness have resulted in a successful agreement with the
+provincial government to reduce Business Education Tax (BET) rates (for Toronto businesses)
+closer to the average of surrounding GTA municipalities, creating a new, fair water rate structure
+for industrial and manufacturing companies and continuing the relief of development charges for
+the city's commercial industry.
+The Municipal Act and the City of Toronto Act mandates limits on re-assessment related tax
+increases (10% for the 2023 for the commercial, industrial and multi-residential property
+classes). The tax revenue adjustments as a result of this cap, however, are fully recovered by
+tax adjustments that claw-back from properties facing tax decreases.
+Special provisions to provide tax relief for low-income seniors and disabled persons, as well as
+charities and similar organizations, are also required. Tax relief policies in effect for 2023
+include:
+Residential Property Tax Increase Deferral Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a deferral of property tax increases.
+To qualify for a deferral of a property tax increase the applicant must:
+• Have a combined household income of $50,000 or less and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a Guaranteed Income Supplement under the Old
+Age Security Act: if widowed, be in receipt of the Spouse's Allowance under the Old Age
+Security Act; or
+• Be 50 years of age or older and be receiving either a pension or a pension annuity resulting
+from a pension plan under the Income Tax Act (Canada); or
+• Be a person with a disability and be in receipt of disability benefits.
+Residential Property Tax Increase Cancellation Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a cancellation of property tax increases.
+To qualify for a cancellation of a property tax increase for 2023 the applicant must:
+• Have a combined household income of $55,000 or less and
+• Have a residential assessment of $975,000 or less for 2022 and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a guaranteed income supplement under old age
+security act; if widowed, be in receipt of the spouse's allowance under the old age security
+act; or
+• Be a person with a disability and be in receipt of disability benefits.2023 City of Toronto Budget Summary39
+
+--- PDF page 40 of 159 ---
+
+City Finances Funding Sources
+City of Toronto Property Tax Levy (before Assessment Growth & Tax
+Increase)
+Figure 4: 2023 Municipal Property Tax Levy $4.908B
+The table below illustrates the 2023 taxes payable for the average household in Toronto with an
+assessed value of $695,268:
+Table 2: 2023 Taxes Payable for the Average Household
+Municipal Land Transfer Tax and Other Taxation
+The City of Toronto Act, 2006 provides the City with legislative authority to levy taxes other than
+property taxes. The Municipal Land Transfer Tax (MLTT) was implemented on February 1,
+2008, and Personal Vehicle Tax (PVT) on September 1, 2008. On December 16, 2010,
+however, City Council approved the termination of the City's Personal Vehicle Tax (PVT)
+effective January 1, 2011. On January 31, 2018, City Council approved a mandatory 4%
+Municipal Accommodation Tax for hotels and individuals offering short-term rentals.
+In 2023, budgeted gross MLTT revenues were $947 million (including transaction fees),
+unchanged from 2022 budgeted revenues.
+The chart that follows (Figure 5) illustrates how actual revenues from 2008-2022 compare with
+budgeted revenues for the same period. Budgeted revenues are also included for 2023.
+2023 Tax Rate 2023 Property Tax
+Municipal Taxes 0.513274 $3,5692023 City of Toronto Budget Summary40
