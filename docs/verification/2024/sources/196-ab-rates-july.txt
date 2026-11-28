@@ -1,0 +1,71 @@
+Title: Alberta Seniors Benefit thresholds rates and percentages July 2024
+URL: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/cc6667af-03e8-4d2a-826a-8348e50ddd80/download/scss-seniors-benefit-thresholds-rates-percentages-2024-07.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: a33f306db2863b3fe3e87fd07739d1e56bc574376394c098d68cc3e87fd09e7b
+Publication date modified: 2024-12-05
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+open.alberta.ca/publications/alberta-seniors-benefit-thresholds-rates-and-percentages
+©2024 Government of Alberta | July 1, 2024 | Seniors, Community and Social Services
+Classification: Public
+Alberta Seniors Benefit
+Thresholds, rates and percentages
+Alberta Seniors Benefit
+Provides a benefit to eligible seniors with low income to assist with living expenses.
+Period January 1, 2024 – June 30, 2024 July 1, 2024 – December 31, 2024
+Single Couple Single Couple
+Total income thresholds Threshold: $31,080 Threshold: $50,720 Threshold: $33,410 Threshold: $54,640
+Non-Deductible Income Amounts Threshold: $22,745 Threshold: $34,050 Threshold: $24,225 Threshold: $36,265
+Residence Type:
+Homeowner, Renter, Lodge
+Resident, Continuing care
+home
+Max benefit: $3,792
+Percentage: 16.60
+Max benefit: $5,687
+Percentage: 16.63
+Max benefit: $3,792
+Percentage: 15.58
+Max benefit: $5,687
+Percentage: 15.61
+Residence Type:
+Other
+Max benefit: $2,642
+Percentage: 11.58
+Max benefit: $5,282
+Percentage: 15.46
+Max benefit: $2,642
+Percentage: 10.87
+Max benefit: $5,282
+Percentage: 14.51
+• Maximum benefits are listed in annual amounts. To calculate the monthly Alberta Seniors Benefit: begin with the
+applicable Maximum Benefit subtract [income used to calculate benefits multiplied by applicable percentage] divide by 12.
+• Minimum Benefit: $10 per month | Negative Result: Not eligible for benefit
+Supplementary Accommodation Benefit
+Provides a benefit to eligible seniors with low income who entered a continuing care home after October 1, 2007.
+Period Effective January 1, 2024 Effective July 1, 2024
+Residence Type:
+Continuing care home
+Maximum benefit: $8,520
+Private room rate: $2,286
+Monthly disposable income: $357
+Maximum benefit: $8,520
+Private room rate: $2,366 (as of August 1, 2024)
+Monthly disposable income: $357
+• Maximum benefits are listed in annual amounts. To calculate the monthly Supplementary Accommodation Benefit:
+begin with the monthly continuing care home private room accommodation charge, add the monthly disposable
+income, subtract senior's previous year’s monthly total income (less any Supplementary Accommodation Benefit
+provided to the senior in that previous year). The difference is the senior's monthly benefit to a maximum of $710.
+• Minimum Benefit: $10 per month | Maximum Benefit: $710 per month Negative Result: Not eligible for benefit.
+Provides a benefit to eligible seniors with low income who resided in a continuing care home before October 1, 2007.
+Period Effective January 1, 2024 Effective July 1, 2024
+Residence Type:
+Continuing care home Maximum benefit: $18,504
+Percentage: 81.35
+Maximum benefit: $19,543
+Percentage: 80.67
+• Maximum benefits are listed in annual amounts.Superseded

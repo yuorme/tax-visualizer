@@ -1,0 +1,50 @@
+Title: Seniors, Community and Social Services annual report 2023–2024, printed page 16, separate 2023 affordability payments
+URL: https://open.alberta.ca/dataset/3a6b50d8-c1f2-4e9a-94ec-62f1e0a34e59/resource/552b6d31-c765-46b6-917a-10b24a7d97c4/download/scss-annual-report-2023-2024.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c2eb65d708d067465a29fabdd94e0ae8f771b0c31411d753732fa71ed681e372
+Publication date modified: 2024-06-25
+PDF pages: 18 of 128
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 128 ---
+
+Results Analysis
+16 Seniors, Community and Social Services | Annual Report 2023–2024
+1.1 Continue to address affordability concerns of seniors with low income and vulnerable
+Albertans.
+Providing targeted affordability supports
+Between January and June 2023, the Government of Alberta provided affordability payments to
+eligible Albertans to assist with the rising cost of living and inflation. Albertans receiving regular
+monthly benefits through Assured Income for the Severely Handicapped, Income Support, Persons
+with Developmental Disabilities and Alberta Seniors Benefit (ASB) programs automatically received
+a $100 monthly payment. Seniors with household incomes below $180,000 per year were also
+eligible to receive the affordability payments and an online portal was launched in January 2023 to
+accept applications from eligible seniors not already enrolled for the ASB. The affordability
+payments were not taxable and did not impact program eligibility or financial benefits.
+To ensure the program was accessible, Albertans were able to apply through multiple channels,
+including online or in-person at any registry office or Alberta Supports Contact Centre in the
+province. The Affordability Action Plan Information Line was established to support Albertans with
+questions or concerns.
+In 2023-24, Seniors, Community and Social Services provided $189.8 million in affordability
+payments.
+Affordability payment recipients and expenditures in 2023-24
+Program Number of
+recipients
+Total amount
+issued
+Assured Income for the Severely Handicapped 75,406 $22.2 million
+Income Support 51,972 $14.0 million
+Persons with Developmental Disabilities 1,101 $218,000
+Seniors 514,579 $153.4 million
+Total: $189.8 million
+Ensuring ongoing inflation relief
+Seniors, Community and Social Services provides financial support to low income and vulnerable
+Albertans in meeting their basic needs through social benefit programs. Albertans who rely on
+social benefits continue to be affected by the increased cost of living due to inflation.
+Effective January 1, 2024, Assured Income for the Severely Handicapped (AISH), Income Support,
+and Seniors benefit rates (Alberta Seniors Benefit, Supplementary Accommodation Benefit, and
+Special Needs Assistance for Seniors) were increased by 4.25 per cent to match the rate of inflation
+for 2023. This increase provides people who rely on these programs with additional financial
+support to meet their basic needs. By continuing to index these programs, vulnerable Albertans will
+have more resources to keep up with increased cost of living.
