@@ -1,0 +1,92 @@
+Title: BC Gov News
+URL: https://news.gov.bc.ca/releases/2020SDPR0041-001511
+Fetched: 2026-11-28
+SHA-256 of the original: 1a3c365f5b7d9aacba19c4c127e14bbce43e4cbb706878cb855f6663d90d61a5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to main content
+- Skip to footer
+
+Print
+
+### Social Development
+
+British Columbia News
+
+## Emergency support for vulnerable people during COVID-19 continues
+
+https://news.gov.bc.ca/22856
+Monday, August 17, 2020 7:30 AM
+
+### Share
+
+### UPDATE
+
+###### Victoria
+
+Monday, August 17, 2020 7:30 AM
+
+### Share
+
+### UPDATE
+
+#### Victoria
+
+Monday, August 17, 2020 7:30 AM
+
+### Media Contacts
+
+#### Ministry of Social Development and Poverty Reduction
+
+Media Relations
+778 974-5809
+
+### More from this Ministry
+
+- Factsheets
+- Ministry Website
+- Ministry Photos
+- Ministry Videos
+
+### Featured Topics
+
+- Payment dates
+- Services for people with disabilities
+- B.C. Poverty Reduction
+- Access services
+- Senior’s Supplement
+
+### Featured Services
+
+- WorkBC
+- My Self Serve
+- Income assistance
+
+The Province is extending the provincial temporary crisis supplement for people on income or disability assistance and low-income seniors during the COVID-19 pandemic.
+
+“As BC’s Restart Plan is creating signs of hope, low- or no-income people are still disproportionately affected by this pandemic,” said Shane Simpson, Minister of Social Development and Poverty Reduction. “Further extending the crisis supplement will help alleviate some of the continuing pressures people are facing while trying to keep themselves and their families healthy and safe.”
+
+For those who are not receiving federal benefits like the Canada Emergency Response Benefit, the Province’s temporary COVID-19 Crisis Supplement that has been provided since April will be extended for an additional four months.
+
+No action is required from people. The temporary $300 crisis supplement will continue to be automatically applied to cheques distributed Sept. 23, Oct. 21, Nov. 18 and Dec. 16. This supplement will also continue to be provided to low-income seniors receiving the B.C. Senior’s Supplement and income assistance and disability recipients residing in special care facilities.
+
+As well, the federal government recently announced a one-time $600 payment to recipients of federal disability benefits. These include Canada Pension Plan or Quebec Pension Plan disability benefits, disability supports provided by Veterans Affairs Canada and disability tax credit certificate holders. This federal benefit payment will be fully exempt for people currently receiving provincial assistance.
+
+This is in addition to the previously announced exemptions for people on income and disability assistance who may be receiving the Canada Emergency Response Benefit or Canada Emergency Student Benefit. The exemptions remain in effect for the duration of these federal programs.
+
+These measures are part of the B.C. government’s COVID-19 Action Plan to provide income supports, tax relief and direct funding for people, business and services.
+
+Learn More:
+
+For more information on supports for people on income or disability assistance, visit: https://www2.gov.bc.ca/gov/content/family-social-supports/income-assistance/on-assistance/covid
+
+For more information on the federal disability payment, visit: https://www.canada.ca/en/department-finance/economic-response-plan.html
+
+### Media Contacts
+
+#### Ministry of Social Development and Poverty Reduction
+
+Media Relations
+778 974-5809
+https://news.gov.bc.ca/22856

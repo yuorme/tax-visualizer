@@ -1,0 +1,171 @@
+Title: Vol. 64, No. 8 – B.C. Reg. 108/2021
+URL: https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v64n08_108-2021
+Fetched: 2026-11-28
+SHA-256 of the original: bd5be8640dcd3049bb1a4c2d5e2f5155eb5824d0998ea3971a9fa2a24f2c13e6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Copyright © Queen's Printer, Victoria, British Columbia, Canada | Licence Disclaimer
+
+Volume 64, No. 8 108/2021 | The British Columbia Gazette, Part II April 20, 2021
+
+B.C. Reg. 108/2021, deposited April 19, 2021, under the EMPLOYMENT AND ASSISTANCE ACT [section 35 (2)] and the EMPLOYMENT AND ASSISTANCE FOR PERSONS WITH DISABILITIES ACT [section 26 (2)]. Order in Council 246/2021, approved and ordered April 19, 2021.
+
+On the recommendation of the undersigned, the Lieutenant Governor, by and with the advice and consent of the Executive Council, orders that effective May 1, 2021,
+
+(a) the Employment and Assistance Regulation, B.C. Reg. 263/2002, is amended as set out in the attached Appendix 1, and
+
+(b) the Employment and Assistance for Persons with Disabilities Regulation, B.C. Reg. 265/2002, is amended as set out in the attached Appendix 2.
+
+— N. SIMONS, Minister of Social Development and Poverty Reduction; R. KAHLON, Presiding Member of the Executive Council.
+
+Appendix 1
+
+1 Section 1 (1) of the Employment and Assistance Regulation, B.C. Reg. 263/2002, is amended by adding the following definition:
+
+"Insurance Corporation of British Columbia" means the Insurance Corporation of British Columbia continued by section 2 (1) of the Insurance Corporation Act; .
+
+2 Section 11 (1) is amended by adding the following paragraph:
+
+(ggg) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act.
+
+3 Section 64 is repealed.
+
+4 Schedule A is amended
+
+(a) in items 1 to 40 of the table in section 2 (1) by repealing Column 3 and substituting the following as indicated:
+
+Item | Column 3 Amount of Support
+1 | $560.00
+2 | $607.92
+3 | $856.42
+4 | $700.58
+5 | $748.58
+6 | $997.08
+7 | $857.22
+8 | $946.22
+9 | $1 002.06
+10 | $1 250.56
+11 | $1 499.06
+12 | $951.06
+13 | $1 040.06
+14 | $1 096.06
+15 | $1 344.56
+16 | $1 593.06
+17 | $600.58
+18 | $648.58
+19 | $897.08
+20 | $610.00
+21 | $610.00
+22 | $657.92
+23 | $906.42
+24 | $657.92
+25 | $906.42
+26 | $610.00
+27 | $906.42
+28 | $657.92
+29 | $851.06
+30 | $801.06
+31 | $940.06
+32 | $890.06
+33 | $1 244.56
+34 | $1 194.56
+35 | $1 244.56
+36 | $1 194.56
+37 | $1 493.06
+38 | $1 443.06
+39 | $996.06
+40 | $946.06
+
+, and
+
+(b) in section 8 (1) (b) by striking out "95" and substituting "115".
+
+5 Section 1 (a) of Schedule B is amended by adding the following subparagraph:
+
+(lviii) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act, .
+
+6 Schedule D is amended
+
+(a) in section 6 by adding the following paragraph:
+
+(fff) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act. , and
+
+(b) in items 1 to 16 of Table 1 by repealing Column 3 and substituting the following as indicated:
+
+Item | Column 3 Amount of Support
+1 | $560.00
+2 | $607.92
+3 | $856.42
+4 | $700.58
+5 | $748.58
+6 | $997.08
+7 | $857.22
+8 | $946.22
+9 | $1 002.06
+10 | $1 250.56
+11 | $1 499.06
+12 | $951.06
+13 | $1 040.06
+14 | $1 096.06
+15 | $1 344.56
+16 | $1 593.06
+
+Appendix 2
+
+1 Section 1 (1) of the Employment and Assistance for Persons with Disabilities Regulation, B.C. Reg. 265/2002, is amended by adding the following definition:
+
+"Insurance Corporation of British Columbia" means the Insurance Corporation of British Columbia continued by section 2 (1) of the Insurance Corporation Act; .
+
+2 Section 10 (1) is amended by adding the following paragraph:
+
+(ggg) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act.
+
+3 The table in section 2 (1) of Schedule A is amended in items 1 to 21 by repealing Column 3 and substituting the following as indicated:
+
+Item | Column 3 Amount ($)
+1 | 983.42
+2 | 1 124.08
+3 | 1 377.56
+4 | 1 853.06
+5 | 1 626.06
+6 | 1 471.56
+7 | 1 947.06
+8 | 1 720.06
+9 | 1 024.08
+10 | 1 033.42
+11 | 1 033.42
+12 | 1 033.42
+13 | 1 260.42
+14 | 1 371.56
+15 | 1 371.56
+16 | 1 321.56
+17 | 1 620.06
+18 | 1 620.06
+19 | 1 570.06
+20 | 1 847.06
+21 | 1 797.06
+
+4 Section 1 (a) of Schedule B is amended by adding the following subparagraph:
+
+(lxii) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act, .
+
+5 Schedule D is amended
+
+(a) in section 6 by adding the following paragraph:
+
+(jjj) a rebate of all or part of a premium paid to the Insurance Corporation of British Columbia under the Insurance (Vehicle) Act and the plan operated under that Act. , and
+
+(b) in items 1 to 8 of Table 1 by repealing Column 3 and substituting the following as indicated:
+
+Item | Column 3 Amount of Support ($)
+1 | 983.42
+2 | 1 124.08
+3 | 1 377.56
+4 | 1 853.06
+5 | 1 626.06
+6 | 1 471.56
+7 | 1 947.06
+8 | 1 720.06
+
+Copyright © 2021: Queen's Printer, Victoria, British Columbia, Canada
