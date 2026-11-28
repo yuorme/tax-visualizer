@@ -1,0 +1,246 @@
+Title: The Income Tax Act, C.C.S.M. c. I10
+URL: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2022-06-30
+Fetched: 2026-11-28
+SHA-256 of the original: 2c0e40d557c264b2a2df3b787053e1be1a02bc8b006d338fa72fe5e2b7a778c3
+Publication date modified: 2026-11-28
+PDF pages: 104-106 of 339
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 104 of 339 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+Fertility Treatment Tax Credit Crédit d'impôt pour les traitements
+contre l'infertilité
+Fertility treatment tax credit
+5.13 For a taxation year ending after 2009, an
+individual's fertility treatment tax credit is the least of the
+following amounts:
+(a) $8,000.;
+(b) 40% of the total of all amounts each of which is
+a medical expense of the individual, or of the
+individual's spouse or common-law partner, as
+determined under subsection 118.2(2) of the federal
+Act that was incurred after September 2010, and was
+paid in the taxation year for
+(i) infertility treatment services (other than a
+procedure to reverse an elective sterilization
+procedure) provided to the individual or to the
+individual's spouse or common-law partner in
+Manitoba by a physician or by a clinic that
+provides those services in Manitoba, or
+(ii) medication prescribed by a physician in
+Manitoba in relation to infertility treatment
+services described in subclause (i), whether those
+services are provide inside or outside Manitoba;
+(c) nil, if a claim for a credit under this section for the
+taxation year is made by the individual's spouse or
+common-law partner.
+S.M. 2010, c. 29, s. 18; S.M. 2011, c. 41, s. 18.
+Crédit d'impôt pour les traitements contre l'infertilité
+5.13 Pour toute année d'imposition se terminant
+après 2009, le crédit d'impôt d'un particulier pour les
+traitements contre l'infertilité correspond au moins élevé
+des montants suivants :
+a) 8 000 $;
+b) 40 % du total des montants représentant chacun
+des frais médicaux du particulier ou de son conjoint
+ou conjoint de fait, déterminés en vertu du
+paragraphe 118.2(2) de la loi fédérale, qui ont été
+engagés après septembre 2010 et qui ont été payés au
+cours de l'année d'imposition :
+(i) pour des services de traitement contre
+l'infertilité — à l'exclusion d'une opération visant
+le rétablissement de la fécondité à la suite d'une
+opération de stérilisation élective — fournis au
+particulier ou à son conjoint ou conjoint de fait
+au Manitoba par un médecin ou par une clinique
+qui offre ces services dans la province,
+(ii) pour des médicaments prescrits par un
+médecin au Manitoba à l'égard des services de
+traitement contre l'infertilité visés au
+sous-alinéa (i), même si ces services sont fournis
+à l'extérieur de la province;(ii) pour des
+médicaments prescrits à l'égard des services visés
+au sous-alinéa (i);
+c) zéro, si le conjoint ou le conjoint de fait du
+particulier demande le crédit visé au présent article
+pour l'année d'imposition.
+L.M. 2010, c. 29, art. 18; L.M. 2011, c. 41, art.18.
+Seniors Economic Recovery Tax Credit
+(COVID-19)
+Crédit d'impôt pour le soutien financier
+des aînés (COVID-19)
+Eligibility for tax credit
+5.14(1) An individual is eligible for a seniors economic
+recovery tax credit for the 2020 taxation year if
+Admissibilité au crédit d'impôt
+5.14(1) Est admissible au crédit d'impôt pour le soutien
+financier des aînés pour l'année d'imposition 2020 le
+particulier :
+92
+Archived version
+Current from 1 June 2022 to 30 June 2022
+Version archivée
+À jour du 1er juin 2022 au 30 juin 2022
+
+--- PDF page 105 of 339 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(a) the individual is at least 64 years old on
+December 31, 2019; and
+(b) the individual is resident in Manitoba at the end
+of 2020 or on the date of their death in 2020.
+a) qui a au moins 64 ans le 31 décembre 2019;
+b) qui réside au Manitoba à la fin de l'année 2020 ou
+le jour de son décès en 2020.
+Seniors economic recovery tax credit
+5.14(2) The seniors economic recovery tax credit of an
+eligible individual for the 2020 taxation year is $200.
+Crédit d'impôt pour le soutien financier des aînés
+5.14(2) Le crédit d'impôt pour le soutien financier des
+aînés d'un particulier admissible est de 200 $ pour l'année
+d'imposition 2020.
+Tax credit claimable by spouse or common-law
+partner
+5.14(3) A person may claim, for the 2020 taxation
+year, the seniors economic recovery tax credit claimable
+by another individual who is eligible under subsection (1)
+if
+(a) the person is the spouse or common-law partner of
+the eligible individual
+(i) at the end of 2020, or
+(ii) immediately before the death of the eligible
+individual in 2020;
+(b) the person and the eligible individual were not
+living separate and apart at the end of 2020, or
+immediately before the death of the eligible
+individual in 2020, because of a breakdown of their
+marriage or common-law partnership;
+(c) the person is resident in Manitoba at the end
+of 2020; and
+(d) the tax credit was not claimed by the eligible
+individual and was not paid as an advance payment
+under subsection (4).
+Crédit demandé par le conjoint ou conjoint de fait
+5.14(3) Une personne peut demander, pour l'année
+d'imposition 2020, le crédit d'impôt pour le soutien
+financier des aînés d'un autre particulier admissible en
+vertu du paragraphe (1) lorsque les conditions qui suivent
+sont remplies :
+a) la personne est le conjoint ou conjoint de fait du
+particulier admissible à la fin de l'année 2020 ou
+immédiatement avant le décès du particulier
+admissible en 2020;
+b) la personne et le particulier admissible ne vivaient
+pas séparés à la fin de l'année 2020, ou
+immédiatement avant le décès du particulier
+admissible en 2020, pour cause d'échec de leur
+mariage ou de leur union de fait;
+c) la personne résidait au Manitoba à la fin de
+l'année 2020;
+d) le crédit n'a pas été demandé par le particulier
+admissible et n'a pas été versé sous forme de paiement
+anticipé en vertu du paragraphe (4).
+Advance payment in 2020
+5.14(4) A payment of $200 by the Minister of Finance
+for Manitoba in 2020 to an individual who
+(a) was at least 63 years of age on
+December 31, 2018;
+(b) was resident in Manitoba on December 31, 2018;
+and
+Paiement anticipé en 2020
+5.14(4) Tout paiement de 200 $ versé en 2020 par le
+ministre des Finances du Manitoba à un particulier qui,
+le 31 décembre 2018, avait au moins 63 ans et résidait
+au Manitoba et qui a produit une déclaration de revenus
+en vertu de la loi fédérale à l'égard de l'année
+d'imposition 2018 est réputé être un paiement anticipé du
+crédit d'impôt pour le soutien financier des aînés auquel
+le particulier pourrait avoir droit.
+93
+Archived version
+Current from 1 June 2022 to 30 June 2022
+Version archivée
+À jour du 1er juin 2022 au 30 juin 2022
+
+--- PDF page 106 of 339 ---
+
+Income Tax, C.C.S.M. c. I10
+Part I: Income Tax
+Impôt sur le revenu, c. I10 de la C.P.L.M.
+Partie I : Impôt sur le revenu
+(c) filed a return of income under the federal Act with
+respect to the 2018 taxation year;
+is deemed to be an advance payment of the seniors
+economic recovery tax credit to which the individual may
+be entitled.
+Advance payment to person not eligible
+5.14(5) If the Minister of Finance for Manitoba
+determines that a person who is not eligible for the tax
+credit under subsection (1) received an advance payment
+under subsection (4), the amount of the advance payment
+is recoverable from the person and is a debt due by the
+person to Her Majesty in right of Manitoba.
+S.M. 2020, c. 21, s. 23.
+Paiement anticipé à une personne non admissible au
+crédit
+5.14(5) Si le ministre des Finances du Manitoba
+détermine qu'une personne qui ne remplit pas les
+conditions d'admissibilité au crédit prévues au
+paragraphe (1) a reçu un paiement anticipé en vertu du
+paragraphe (4), le montant du paiement anticipé est alors
+recouvrable de la personne et constitue une créance de Sa
+Majesté du chef du Manitoba à son égard.
+L.M. 2020, c. 21, art. 23.
+Teaching Expense Tax Credit Crédit d'impôt pour frais d'enseignement
+Eligibility for tax credit
+5.15(1) For a taxation year after 2020, an individual is
+eligible for a teaching expense tax credit if the individual
+is entitled to a refundable credit under
+subsection 122.9(2) of the federal Act for the year.
+Admissibilité au crédit d'impôt pour frais
+d'enseignement
+5.15(1) Pour une année d'imposition postérieure
+à 2020, le particulier qui a droit à un crédit remboursable
+en vertu du paragraphe 122.9(2) de la loi fédérale pour
+l'année est admissible à un crédit d'impôt pour frais
+d'enseignement.
+Teaching expense tax credit
+5.15(2) The teaching expense tax credit of an eligible
+individual for a taxation year is the lesser of the
+following amounts:
+(a) $150;
+(b) 15% of the total of all amounts each of which is
+an eligible supplies expense of the individual, as
+determined under subsection 122.9(1) of the federal
+Act, that was incurred and paid for in the taxation
+year with respect to supplies used in Manitoba.
+S.M. 2021, c. 61, s. 8.
+Crédit d'impôt pour frais d'enseignement
+5.15(2) Pour une année d'imposition, le crédit d'impôt
+pour frais d'enseignement correspond au moins élevé des
+montants suivants :
+a) 150 $;
+b) 15 % du total des montants représentant chacun
+des dépenses admissibles, au sens du
+paragraphe 122.9(1) de la loi fédérale, qui ont été
+engagés et payés au cours de l'année d'imposition
+relativement à des fournitures scolaires utilisées
+au Manitoba.
+L.M. 2021, c. 61, art. 8.
+6 [Repealed]
+S.M. 2000, c. 39, s. 29.
+6 [Abrogé]
+L.M. 2000, c. 39, art. 29.
+94
+Archived version
+Current from 1 June 2022 to 30 June 2022
+Version archivée
+À jour du 1er juin 2022 au 30 juin 2022
