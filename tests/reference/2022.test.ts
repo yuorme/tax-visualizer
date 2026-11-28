@@ -164,3 +164,51 @@ test("2022 BC period minima and NWT age groups match published formulas", () => 
   near(nt(30_000, 3, 2), 2119, "separate age groups");
   near(nt(55_000, 3, 2), 1059.5, "published midpoint taper");
 });
+
+// Published rates and exact source locations: docs/verification/236-fuel-history/<code>.md.
+// AB history and Notices 44/45: 90 days at 13 cents, 183 at zero, 92 at 4.5 cents.
+// ON historical CSV/2022 cut Act: 181 days at 14.7 cents, 184 at 9 cents.
+// NL historical table/2022 c. 19: 152 days at 14.5 cents, 213 at 7.5 cents (June 2).
+test("2022 published gasoline rates in all 13 reference cities, excluding carbon and sales tax", () => {
+  const rates: Record<string, [number, number]> = {
+    BC: [0.085, 0.185],
+    AB: [(90 * 0.13 + 183 * 0 + 92 * 0.045) / 365, 0],
+    SK: [0.15, 0],
+    MB: [0.14, 0],
+    ON: [(181 * 0.147 + 184 * 0.09) / 365, 0],
+    QC: [0.192, 0.03],
+    NB: [0.1087, 0],
+    NS: [0.155, 0],
+    PE: [0.0847, 0],
+    NL: [(152 * 0.145 + 213 * 0.075) / 365, 0],
+    YT: [0.062, 0],
+    NT: [0.107, 0],
+    NU: [0.064, 0],
+  };
+  assert.equal(y.federal.fuelTax?.gasoline, 0.1, "Excise Tax Act Schedule I, 9(a): 10 cents/L");
+  assert.deepEqual(prov("AB").fuelTax?.gasoline, [
+    { from: "2022-01-01", rate: 0.13 },
+    { from: "2022-04-01", rate: 0 },
+    { from: "2022-10-01", rate: 0.045 },
+  ]);
+  assert.deepEqual(prov("ON").fuelTax?.gasoline, [
+    { from: "2022-01-01", rate: 0.147 },
+    { from: "2022-07-01", rate: 0.09 },
+  ]);
+  assert.deepEqual(prov("NL").fuelTax?.gasoline, [
+    { from: "2022-01-01", rate: 0.145 },
+    { from: "2022-06-02", rate: 0.075 },
+  ]);
+  for (const [code, [provincial, regional]] of Object.entries(rates)) {
+    const result = compute(y, prov(code), single(60_000, { driving: { km: 10_000, lPer100km: 10 } }));
+    assert.ok(result.fuel, code);
+    assert.equal(result.fuel.litres, 1000, code);
+    assert.equal(result.fuel.federal, 100, code);
+    assert.ok(Math.abs(result.fuel.perLitre.provincial - provincial) < 1e-12, code);
+    assert.ok(Math.abs(result.fuel.perLitre.regional - regional) < 1e-12, code);
+    near(result.fuel.provincial, 1000 * provincial, code);
+    near(result.fuel.regional, 1000 * regional, code);
+    near(result.fuel.total, 1000 * (0.1 + provincial + regional), code);
+    assert.equal(result.fuel.regionalName, code === "BC" ? "TransLink" : code === "QC" ? "ARTM" : null);
+  }
+});

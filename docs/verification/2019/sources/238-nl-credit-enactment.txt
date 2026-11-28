@@ -1,0 +1,51 @@
+Title: NL 2011 c24: child care credit enactment and commencement
+URL: https://www.assembly.nl.ca/Legislation/sr/Annualstatutes/2011/1124.chp.htm
+Fetched: 2026-11-28
+SHA-256 of the original: d1def294d6730996d5c8b1f43698245b2f1b71a3d909d3c26dc0ffc8cd8c1170
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+CHAPTER 24
+
+AN ACT TO AMEND THE INCOME TAX ACT, 2000
+
+(Assented to May 31, 2011)
+
+Analysis
+
+1. S.17.2 Added
+Child care credit
+
+2. S.23 Amdt.
+Ordering of credits
+
+3. Commencement
+
+Be it enacted by the Lieutenant-Governor and House of Assembly in Legislative Session convened, as follows:
+
+SNL2000 cI-1.1
+as amended
+
+1. The Income Tax Act, 2000 is amended by adding immediately after section 17.1 the following:
+
+Child care credit
+
+17.2 For the purpose of computing the tax payable under this Part for a taxation year, there may be deducted an amount determined by the formula:
+
+A x B
+
+where
+
+A is the appropriate percentage for the year; and
+
+B is an amount that is deducted in computing the taxpayers income for the year under section 63 of the federal Act.
+
+2. Subsection 23(2) of the Act is amended by adding immediately after paragraph (b.2) the following:
+
+(b.3) section 17.2;
+
+Commencement
+
+3. This Act is considered to have come into force on January 1, 2011.
+
+©Queen's Printer

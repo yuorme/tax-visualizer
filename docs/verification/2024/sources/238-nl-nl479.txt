@@ -1,0 +1,59 @@
+Title: CRA Form NL479 2024
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-tc/5001-tc-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1d1797aadfbe5680c9c5d53eb70473234ed4807558ba3fc6046854a640fb63c5
+Publication date modified: 2024-10-21
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Form NL479
+2024
+Protected B when completed
+Newfoundland and Labrador Credits
+You can claim these refundable tax credits even if you do not have to pay any tax. If they are more than the taxes you have
+to pay, you may get a refund for the difference.
+Complete the calculations that apply to you and attach a copy of this form to your paper return.
+For more information about these credits, including credit eligibility requirements, go to canada.ca/nl-tax-info.
+Physical activity tax credit
+If applicable, complete the following table and include all of your family's eligible physical activity expenses.
+Do not include your receipts but keep them in case you are asked to provide them later.
+If you need more space, attach an additional sheet of paper.
+Date of receipt Description of activity Name of family
+member
+Name of program
+or organization
+Amount paid
+(including all
+applicable
+taxes)
++
++
++
++
++
++
++
++
++
++
++
++
++
+1Total eligible expensesTotal amount paid from all receipts included in the table above =
+2Amount of assistance received or receivable included in the amount on line 1 –
+3Line 1 minus line 2 (maximum $2,000) =
+4Amount from line 3 being claimed by other eligible individuals –
+62000 5Physical activity expensesLine 3 minus line 4 =
+6Applicable rate ×
+7Physical activity tax creditLine 5 multiplied by the percentage from line 6 =
+Research and development tax credit (individuals)
+8Enter the tax credit amount from line 6 of your Form T1129. +
+9Newfoundland and Labrador credits
+Line 7 plus line 8
+Enter this amount on line 47900 of your return. =
+See the privacy notice on your return.
+5001-TC E (24) (Ce formulaire est disponible en français.) Page 1 of 1
+17.4%

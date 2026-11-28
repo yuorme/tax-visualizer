@@ -1,0 +1,56 @@
+Title: CRA 2019 T1 guide line 21400
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: dae1d2f430bdd3be4ce1d47b43eaf02cb2d5dbf62934b53e4a80385dfd0b66c3
+Publication date modified: 2020-05-07
+PDF pages: 26 of 55
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 26 of 55 ---
+
+26
+■ You contributed an amount to an RPP in an earlier year, for a period before 1990, and you have not fully deducted that
+amount
+Note
+If you made contributions to a pension plan in a foreign country, you may be able to deduct the contributions.
+To find out how much you can deduct, complete the applicable form referred to in line 20600 of this guide.
+Line 21000 – Deduction for elected split-pension amount
+Claim the amount you are transferring to your spouse or common-law partner if you both made a joint election to split your
+eligible pension income by completing Form T1032, Joint Election to Split Pension Income. For more information,
+see Line 11500 of this guide.
+Line 21200 – Annual union, professional, or like dues
+Claim the total of the following amounts related to your employment that you paid (or that were paid for you and reported
+as income) in the year:
+■ annual dues for membership in a trade union or an association of public servants
+■ professional board dues required under provincial or territorial law
+■ professional or malpractice liability insurance premiums or professional membership dues required to keep a
+professional status recognized by law
+■ parity or advisory committee (or similar body) dues required under provincial or territorial law
+For more information, see interpretation bulletins IT-103, Dues paid to a union or to a parity or advisory committee,
+and IT-158, Employees’ professional membership dues.
+Line 21400 – Child care expenses
+You or your spouse or common-law partner may have paid someone to look after your child so one of you could earn
+employment or self-employment income, go to school, or do research. The expenses are deductible only if at some time
+in 2019 the child was under 16 years of age or had an impairment in physical or mental functions.
+Line 21500 – Disability supports deduction
+Claim expenses you paid for personal attendant care and other disability supports expenses allowing you to go to school or
+earn certain income. This includes income from employment or self-employment and a grant you received for doing
+research.
+Note
+Only the person with the impairment in physical or mental functions can claim expenses for the disability supports
+deduction.
+Line 21700 – Business investment loss
+A business investment loss is a special type of capital loss and can occur, for example, when you dispose of shares or certain
+debts of a small business corporation. For more information, see Guide T4037, Capital Gains.
+If you have a tax shelter, see “Tax shelters” at the end of Step 2 – Total income of this guide.
+Line 21900 – Moving expenses
+Generally, you can claim moving expenses you paid in the year if both of the following apply:
+■ you moved to work or to run a business, or you moved to study courses as a full-time student enrolled in a
+post-secondary program at a university, a college, or another educational institution
+■ you moved at least 40 kilometres closer to your new work or school
+Line 22000 – Support payments made
+Report on line 21999 of your return the total of all deductible and non-deductible support payments you made in the year
+for a spouse or common-law partner, or for a child. If you are the payee, report any amounts that you repaid under a court
+order in the year. Claim on line 22000 of your return only the deductible amount. For more information, see Guide P102,
+Support Payments.

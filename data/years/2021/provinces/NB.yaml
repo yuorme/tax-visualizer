@@ -32,6 +32,14 @@ credits:
     program: nb-hst-credit
     params: {adult: 300, spouse: 300, child: 100, rate: 0.02, threshold: 35000}
 sources:
+  - label: "Gasoline fuel tax: NB gasoline refund application: historical gasoline tax rates"
+    url: https://www.pxw1.snb.ca/snb7001/e/1000/CSS-FOL-GMF-27E.pdf
+  - label: "Gasoline fuel tax: NB Finance gasoline and motive fuel retailer guide: rate effective April 1, 2020"
+    url: https://www2.gnb.ca/content/gnb/en/departments/finance/taxes/retailers_guide.html
+  - label: "Gasoline fuel tax: IEA Energy Prices and Taxes for OECD Countries 2019: Canada municipal fuel taxes"
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf
+  - label: "Gasoline fuel tax: NBEUB petroleum price questions: taxes and clean-fuel compliance costs"
+    url: https://nbeub.ca/petroleum-prices-questions-answers
   - {label: "CRA, NB428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-21e.pdf}
   - {label: "CRA, NB428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-d/5004-d-21e.pdf}
   - {label: "CRA, T4114-21: July 2021–June 2022 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2021/arc-cra/Rv1-36-2021-eng.pdf?download=1}
@@ -76,3 +84,5 @@ carbon:
     estimated: true
     method: Estimated 2021 Statistics Canada household natural gas (3.1727 GJ) and heating oil (5.0966 GJ), averaged across all households and held fixed across years. Calendar-day provincial and federal rates and heating exemptions apply; see carbon heating verification.
   rebates: []
+
+fuelTax: {gasoline: 0.1087}

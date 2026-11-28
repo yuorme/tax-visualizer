@@ -72,6 +72,12 @@ workersBenefit: # 2024 Schedule 6; [single, family] pairs; disability supplement
     coupleKids: [0.239, 3600, 19092.00836820084, 21456.77]
 
 sources:
+  - label: "Gasoline fuel tax: Excise Tax Act Schedule I: version 2012-06-29 to 2026-06-17"
+    url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-sched200398-20120629.html
+  - label: "Gasoline fuel tax: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement"
+    url: https://laws-lois.justice.gc.ca/PDF/tops/eng/E.pdf
+  - label: "Gasoline fuel tax: Finance Canada Budget Plan 1995: gasoline excise, printed pages 174 and 189"
+    url: https://budget.canada.ca/archives/budget95/binb/budget1995-eng.pdf
   - {label: "CRA, T4127 January 2024 (tax brackets, BPA, employment amount, indexation, abatement, payroll)", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/payroll-deductions-t4127-payroll-deductions-formulas/t4127-jan-119th-edition-effective-january-1-2024/t4127-jan-payroll-deductions-formulas-computer-programs.html"}
   - {label: "CRA, MP, DB, RRSP and other limits (2024 RRSP limit $31,560)", url: "https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"}
   - {label: "CRA, How contributions affect your RRSP deduction limit (18% of earned income)", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/contributions-affect-your-rrsp-prpp-deduction-limit.html"}
@@ -95,3 +101,6 @@ driving:
   efficiencySource: Natural Resources Canada's 2023 on-road average for gasoline cars and light trucks, weighted by how far each type is driven
   distanceSource: 2009 Canadian Vehicle Survey
   estimated: true
+
+fuelTax:
+  gasoline: 0.10

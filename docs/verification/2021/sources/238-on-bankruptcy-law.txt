@@ -1,0 +1,71 @@
+Title: 2ND SESSION, 42ND LEGISLATURE, ONTARIO
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2021/2021-12/b043ra_e_corr.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 198cf92e72736ea9eab80a27ca76e80c0cddd88991810ea2e4d67494dc11f735
+Publication date modified: 2021-12-10
+PDF pages: 48,52 of 52
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 48 of 52 ---
+
+40
+(ii) if the individual dies in the taxation year, at any time in the period that begins on the first day of the calendar year
+containing the taxation year and ends on the last day of the taxation year;
+(d) the individual is not resident in Ontario on the last day of the taxation year;
+(e) the individual is a bankrupt at any time in the calendar year containing the taxation year;
+(f) the individual’s tax return for the taxation year is filed on the individual’s behalf by a trustee in bankruptcy under
+paragraph 128 (2) (e) or (h) of the Federal Act; or
+(g) the individual is a trust referred to in subdivision k of Division B of Part I of the Federal Act.
+4 Subsection 21.1 (2) of the Act is repealed and the following substituted:
+Same
+(2) An individual is not an eligible individual for a taxation year if,
+(a) the individual is not resident in Ontario on the last day of the taxation year;
+(b) the individual is not resident in Canada,
+(i) at any time in the calendar year containing the taxation year, or
+(ii) if the individual dies in the taxation year, at any time in the period that begins on the first day of the calendar year
+containing the taxation year and ends on the last day of the taxation year;
+(c) the individual is a trust referred to in subdivision k of Division B of Part I of the Federal Act;
+(d) the individual’s tax payable under Part I of the Federal Act for the taxation year is determined under Division E.1 of that
+Part;
+(e) the individual is a bankrupt at any time in the calendar year containing the taxation year;
+(f) the individual’s tax return for the taxation year is filed on the individual’s behalf by a trustee in bankruptcy under
+paragraph 128 (2) (e) or (h) of the Federal Act; or
+(g) the individual was confined to a prison or similar institution for a period that includes December 31 of the previous
+taxation year and the first 179 days in the taxation year.
+5 (1) Subsection 84 (1) of the Act is amended by adding the following paragraph:
+14.5 The Ontario staycation tax credit under section 103.0.5.
+(2) Paragraph 1.4 of subsection 84 (2.1) of the Act is amended by striking out “and before January 1, 2022” at the end.
+(3) Subsection 84 (2.1) of the Act is amended by adding the following paragraph:
+1.5 The tax credit referred to in paragraph 14.5 of subsection (1), with respect to taxation years ending after December 31,
+2021 and before January 1, 2023.
+(4) Subsection 84 (3) of the Act is amended by striking out “15 and 16” in the portion before clause (a) and substituting
+“14.5, 15 and 16”.
+6 Section 102 of the Act is amended by adding the following subsection:
+Exception
+(5.1) Despite subsection (5), the amount of eligible contributions of an individual for a taxation year is deemed to be nil if the
+individual is a bankrupt at any time in the calendar year containing the taxation year.
+7 Subsection 103 (5) of the Act is amended by striking out “if the individual was a bankrupt at any time in the taxation
+year, unless the individual is granted an absolute discharge from bankruptcy before the end of the year” at the end and
+substituting “if the individual is a bankrupt at any time in the calendar year containing the taxation year”.
+8 (1) Subsection 103.0.1 (7) of the Act is amended by adding “For a taxation year ending before January 1, 2022” at the
+beginning.
+(2) Section 103.0.1 of the Act is amended by adding the following subsection:
+Same
+(7.1) The amount of “B” described in subsection (3) in respect of an individual for a taxation year that ends after December
+31, 2021 is deemed to be nil if the individual is a bankrupt in the calendar year containing the taxation year.
+9 Subsection 103.0.2 (4) of the Act is amended by striking out “if the individual was a bankrupt at any time in the year,
+unless the individual is granted an absolute discharge from bankruptcy before the end of the year” at the end and
+substituting “if the individual is a bankrupt at any time in the calendar year containing the taxation year”.
+
+--- PDF page 52 of 52 ---
+
+44
+xiv.v The Ontario staycation tax credit under section 103.0.5.
+Commencement
+15 (1) Subject to subsections (2) to (5), this Schedule comes into force on the day the Build Ontario Act (Budget
+Measures), 2021 receives Royal Assent.
+(2) Section 2 is deemed to have come into force on January 1, 2018.
+(3) Subsection 3 (3) and sections 4, 6, 7 and 9 come into force on January 1, 2022.
+(4) Subsections 10 (3) and 11 (3) are deemed to have come into force on January 1, 2021.
+(5) Section 13 is deemed to have come into force on July 1, 2011.
