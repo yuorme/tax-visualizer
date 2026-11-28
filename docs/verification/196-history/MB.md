@@ -163,6 +163,10 @@ PDF pp.40–42, independently explains the employment deduction and program-spec
 Junior s.1.1 freezes included family-member OAS benefits at **April 1, 2011 levels** in every researched year.
 The current engine explicitly excludes mixed OAS/junior families because that frozen-income calculation
 is unsupported; the historical back-fill must keep that limitation visible.
+Also, the regulation's junior eligibility is 55+ and ineligible for OAS benefits, without a blanket upper
+age of 65; the current engine limits its junior calculation to people below federal OAS minimum age.
+An older adult who is ineligible for OAS therefore remains outside that implemented path. This is a
+pre-existing coverage limit shared with 2025, not a historical parameter change that the YAML fixes.
 
 The benefit year is **April 1–March 31**, with quarters starting January/April/July/October. Junior ss.4(3)
 and 5(3), archived PDF pp.8–9, prescribe quarterly instalments beginning in the application quarter.
@@ -177,9 +181,10 @@ clause (w.1), excluding shelter assistance under Part 3 of M.R.404/88 R. Section
 Act's name in the exclusion for assistance recipients. Before July 5, the explicit (w.1) exclusion is absent;
 do not infer that any earlier assistance was countable where another exclusion already covered it.
 The six years can reuse `mb-55-plus` **for the presently supported inputs**, which do not identify this
-shelter assistance. If assistance recipients are brought into scope, the existing keys cannot express the
-dated exclusion: add a new rule program or explicit dated income-exclusion data and verify which assessments
-the amendment changes. Do not apply a blanket 2025 income definition backward or guess retroactive cash.
+shelter assistance. If assistance recipients are brought into scope, a **new program id is needed** for the
+different income-definition path: the existing keys cannot express the dated exclusion. Verify which
+assessments the amendment changes before choosing the 2024 payment-period treatment. Do not apply a blanket
+2025 income definition backward or guess retroactive cash.
 
 ### MB479 refundable personal credit: annual evidence
 
@@ -582,3 +587,13 @@ Before implementation, resolve the scope of the 2020/2022 one-offs, retain the s
 and historical reporting qualifications, and reconcile any required sub-cent worksheet endpoint behavior.
 The same known unsupported mixed OAS/junior, assistance, special-return and actual-receipt-history paths must
 not silently become claimed historical coverage. The golden-changing implementation remains separate.
+
+## Validation
+
+After merging `origin/main` (`c97348b`), Node 26 validation passed: `node scripts/check-docs.mjs`,
+`npm ci`, and `npm run check` (lint, typecheck, **4,765 tests**, build, browser smoke).
+The browser suite covered **62 pages, 391 states and 60 contrast scans**, including 375/430 px and
+light/dark mode. Chromium initially could not register its macOS process port inside the workspace sandbox;
+the complete check passed when rerun with the required process permissions.
+All **55 local evidence links** resolve, every pre-existing annual source-index row survives the merge,
+and the independent enacted-table comparison matched all **272 positive payment rows**.
