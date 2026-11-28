@@ -1,7 +1,9 @@
 # Self-employment engine, issue 14
 
-This branch implements ordinary net business profit for **2025 and 2026**, in all 13 provinces and territories.
-It is the engine half of #14; the stacked UI branch supplies controls, saved state and the versioned URL codec.
+Ordinary net business profit is implemented for **2019–2026**, in all 13 provinces and territories.
+The original #14 engine and UI covered 2025–2026; #237 adds the reviewed 2019–2024 payroll data and shared
+historical QPP policy. See the [historical arithmetic, golden map and coverage limits](237-history/README.md).
+The #14 UI supplies controls, saved state and the versioned URL codec.
 No existing golden fixture is changed. Omitted income preserves the previous results in every installed year.
 
 ## Person input contract
@@ -25,7 +27,9 @@ const person: Person = {
   Ages through 18 fail explicitly. With no birth information, ordinary full-year contributions apply.
   Retirement pensions remain separate income; these fields do not create pension benefits.
 - Mandatory cessation is verified separately for business income: CPP includes the 70th birthday month
-  and prorates annual profit and annual thresholds; QPP includes the entire year turning 72.
+  and prorates annual profit and annual thresholds; QPP includes the entire year turning 72 from 2024,
+  with no upper-age cessation before 2024. Historical age cases verify the payroll layer directly;
+  historical age-aware personal tax and retirement UI coverage remain separate work.
 - For mixed employment/business CPP, the existing `employeePayroll.cppElection` CPT30 applies to both
   sources, as Schedule 8 Part 1 explicitly says. Business profit is prorated by eligible months; employee
   earnings weights apply only to wages. Prior-year stops/restarts follow the existing CPT30 contract.

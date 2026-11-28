@@ -27,6 +27,29 @@ rrsp: {rate: 0.18, limit: 26500}
 # T4127 payroll caps/rates; ESDC's October–December 2019 table separates base and additional contributions.
 # CPP2/QPP2 do not exist yet: no second band and zero second additional rate.
 payroll:
+  # Reviewed #237 Schedule 8 and Quebec R/10; direct component rates, not rounded form ratios.
+  selfEmployment:
+    program: self-employment-payroll
+    params:
+      contributionShares: 2
+      baseCreditShare: 0.5
+      contributionStartAge: 18
+      cppStopAge: 70
+      qppStopAge: null # No upper-age cessation before 2024.
+      qpip: {rate: 0.00934, minimumIncome: 2000, deductionShare: 0.43683}
+      # Timing for explicit business inputs; employee-only historical coverage belongs to #239.
+      retirement:
+        cpp:
+          program: cpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 70
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+        qpp:
+          program: qpp-no-retirement-stop
+          params: {contributionStartAge: 18}
   cpp: {exempt: 3500, ympe: 57400, yampe: 57400, base: 0.0495, enh1: 0.0015, enh2: 0}
   qpp: {exempt: 3500, ympe: 57400, yampe: 57400, base: 0.054, enh1: 0.0015, enh2: 0}
   ei: {maxInsurable: 53100, rate: 0.0162, quebecRate: 0.0125}
@@ -72,6 +95,22 @@ workersBenefit: # Published 2019 Schedule 6; disability supplement excluded.
     coupleKids: [0.14, 3600, 16584, 18540]
 
 sources:
+  - label: "#237 2019: CPP business contributions and retirement timing: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-19e.pdf
+  - label: "#237 2019: CPP deductions and credit: T1 guide"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+  - label: "#237 2019: Federal contribution credit multiplier: T1 return"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-19e.pdf
+  - label: "#237 2019: QPP business contributions and federal deduction: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-19e.pdf
+  - label: "#237 2019: Business QPIP, shared ceiling and deduction: Schedule R"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.R-V(2019-12).pdf
+  - label: "#237 2019: Federal QPIP deduction and credit: Schedule 10"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-19e.pdf
+  - label: "#237 2019: Quebec QPP age rules and contribution deductions: TP-1 guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf
+  - label: "#237 2019: Quebec business QPP settlement and deductions"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.GR-V(2019-12).pdf
   - label: "Gasoline fuel tax: Excise Tax Act Schedule I: version 2012-06-29 to 2026-06-17"
     url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-sched200398-20120629.html
   - label: "Gasoline fuel tax: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement"

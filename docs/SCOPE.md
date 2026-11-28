@@ -13,13 +13,17 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   (and Yukon's), the CPP/EI credits, Quebec's deduction for workers and Ontario's LIFT credit; and is the working
   income for the Canada Workers Benefit (phase-in and secondary earner exemption), Quebec's work premium and the
   working-income parts of the Alberta Child and Family Benefit and New Brunswick's child benefit.
-- Self-employment (2025–2026, #14): optional net business profit per adult, after business expenses.
+- Self-employment (2019–2026, #14 and #237): optional net business profit per adult, after business expenses.
   Both CPP/QPP shares and second additional contributions share ceilings with employment. The employer base
   share and both enhanced shares are deducted; one base share earns a credit. No EI opt-in, employment amount,
   LIFT phase-in or territorial wage tax on profit. Quebec charges self-employed QPIP on the remaining insurable
   earnings ceiling, with its deduction and federal credit. Profit counts for CWB, Quebec's work premium,
   Quebec's worker deduction, AB/NB child working-income components, and the illustrative RRSP shortcut.
   Business is wholly in the compared province; losses and multi-province allocation are unsupported.
+  The first CPP/QPP enhancement phases in over 2019–2023; the second contribution band starts in 2024.
+  Before 2024 QPP has no upper-age cessation or retirement stop election; from 2024 its mandatory stop
+  follows the year turning 72. Historical business payroll timing is verified separately; age-aware personal
+  tax and the retirement UI retain their separate coverage limits below. Quebec HSF remains omitted before 2025.
   Unsupported years reject even an explicit zero; omitted inputs preserve historical results.
   Each adult enters profit in the existing Income tab; saved scenarios and versioned links retain it separately
   from employment. Empty means omitted; explicit zero stays zero. Malformed amounts are ignored on restore.
@@ -28,7 +32,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   The contribution tooltip uses the engine's credit/deduction breakdown; the ledger shows the business marginal.
   A positive-profit, zero-wage employee CPP election is retained but not applied, with a visible notice;
   ordinary business contributions and mandatory age limits apply. The history tooltip also states this limitation.
-  See the [input contract, evidence and golden map](verification/14-self-employment.md).
+  See the [input contract, evidence and golden map](verification/14-self-employment.md) and
+  [historical verification](verification/237-history/README.md).
 - Interest, rental and other income: taxed at the same rates and counted in net income and family net income for
   every benefit, credit, clawback and the Ontario Health Premium, but none of the employment-only treatment above,
   and no RRSP room. Legacy pensions in this field remain ordinary income. The 2025–2026 engine now accepts
@@ -229,8 +234,9 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   year turning 72. Turning 65 alone stops neither plan. QPP optional elections retain annual ceilings/exemption;
   the annual burden excludes excess withholding. EI/QPIP continue on employment income. One continuing employer,
   no disability/death or pension cancellation. New inputs fail explicitly in unsupported historical data;
-  legacy inputs remain available in every year. Business profit uses independently verified timing under #14:
-  CPP includes the 70th birthday month and prorates annual profit; QPP includes the whole year turning 72.
+  legacy inputs remain available in every year. Business payroll uses verified timing under #14 and #237:
+  CPP includes the 70th birthday month and prorates annual profit; QPP has no upper-age stop before 2024,
+  and includes the whole year turning 72 from 2024 onward.
   Mixed-earner CPT30 applies to both income sources, but RR-50 applies only to wages.
   Self-employed-only CPP elections and separate QPP business elections need effective-month inputs and remain
   unsupported. A positive-profit, zero-wage person cannot use an employee CPP election; the engine rejects it.
