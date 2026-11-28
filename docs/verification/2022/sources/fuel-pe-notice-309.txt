@@ -1,0 +1,59 @@
+Title: PEI Finance, Gasoline Tax Notice 309 (May 2022), ordinary rate unchanged
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/gtn_309_-cln_121-notice_carbon_levy_rates_2022.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: d4580e516af208554d2d98a5926c3c164f59e20d3124bab456978d06cf8bd46c
+Publication date modified: 2022-05-06
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CARBON
+LEVY
+NOTICE
+Department of Finance
+Taxation and
+Property Records
+PO Box 11500
+Charlottetown, PE
+Canada C1A 7M8
+Tel: (902) 368-4070
+Fax: (902) 368-6164
+CLN:121 May 2022
+GTN:309
+NOTICE
+Combined Carbon Levy and Gasoline Tax Rates
+GASOLINE, DIESEL, and AVIATION FUEL
+Effective 12:00 a.m. Monday, May 9, 2022, the Prince Edward Island carbon levy rates on
+gasoline, diesel and aviation fuels will be changed according to the following schedule. For
+additional carbon levy rates please see the web page at:
+https://www.princeedwardisland.ca/sites/default/files/publications/schedule_of_levy_rates_on
+_fossil_fuels.pdf
+Product
+Gasoline Tax Rate
+$ / litre for
+May 9, 2022
+(no change)
+Carbon Levy Rate
+$ / litre for
+May 9, 2022
+Combined
+Gasoline Tax and
+Carbon Levy Rate
+for May 9, 2022
+Gasoline $0.0847 $0.1105 $0.1952
+Diesel $0.1415 $0.1341 $0.2756
+Marked Gasoline $0.0000 $0.0642 $0.0642
+Marked Diesel $0.0000 $0.0736 $0.0736
+Aviation gasoline $0.0070 $0.1244 $0.1314
+Aviation jet / turbo fuel $0.0070 $0.1291 $0.1361
+Further information can be obtained by contacting:
+Taxation and Property Records Division
+P O Box 1150, Charlottetown, PE C1A 7M8
+Telephone: 902-368-4070; Fax: 902-368-6164
+Email: taxandland@gov.pe.ca
+Web site: www.princeedwardisland.ca
+This notice is prepared for information purposes only, and should not be considered a substitute for
+the statutes. Should there be any conflict between the contents of this notice and the statutes, the
+statutes shall prevail.

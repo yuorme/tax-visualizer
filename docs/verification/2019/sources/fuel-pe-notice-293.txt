@@ -1,0 +1,47 @@
+Title: PEI Finance, Gasoline Tax Notice 293 (December 2018)
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/gtn_293_gas_tax_refund_jan_2019.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 6f5d2d4fe05c8f2587c8ea6a1ea802bef734e0d0239b69e9d89ab93bc1d2cc3d
+Publication date modified: 2018-12-06
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Department of Finance
+Taxation and
+Property Records
+PO Box 1150
+Charlottetown, PE
+Canada C1A 7M8
+Tel: (902) 368-4070
+Fax: (902) 368-6164
+GTN:293 December 2018
+GASOLINE RETAILERS
+REFUND OF GASOLINE TAX ON GASOLINE
+INVENTORY ON-HAND
+Introduction:
+The purpose of this notice is to inform gasoline retailers that they may calculate and request
+a refund of gasoline tax paid on their gasoline inventory on-hand at the time of the gasoline
+tax decrease of January 1, 2019. The amount of the refund is based on the difference
+between the former and new gasoline tax rates, and the volume of tax-paid inventory on-
+hand at the close of business on December 31, 2018.
+Procedures:
+ Gasoline retailers may calculate the gasoline tax refund due on their tax-paid gasoline
+inventory on-hand at the time of the January 1, 2019 gasoline tax decrease.
+ A retailer’s tax-paid gasoline inventory on-hand at the time of the gasoline tax
+decrease includes all such inventory at the retailer’s place of business at the close of
+business on December 31, 2018.
+ The gasoline tax refund shall be reported on a “Retailer’s Gasoline Tax Refund” form.
+The form is attached, and is also available on the government website
+(www.princeedwardisland.pe.ca).
+ The “Retailer’s Gasoline Tax Refund” form must be filed by January 31, 2019.
+ All gasoline tax refunds will be issued by electronic funds transfer (EFT) only. Refund
+applicants should also include the attached “Vendor Registration Form” if they are not
+already setup to receive EFTs from the province.
+ The Department may perform random audits of gasoline retailers to ensure the
+accuracy of the volumes of tax-paid inventory reported as of the close of business on
+December 31, 2018.
+ The Department may review wholesaler sales records for a period before and after the
+gasoline tax decrease to ensure compliance with this policy.

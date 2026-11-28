@@ -1,0 +1,189 @@
+Title: Cities, Towns and Villages Act: municipal bylaw powers, budgets and service charges
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/593
+Fetched: 2026-11-27
+SHA-256 of the original: 86804e1a57a8d88b461f56f4b8825ed46f22dde8af71c62fad290f8d13b4b67f
+Publication date modified: 2018-09-01
+PDF pages: 52-53,75,88 of 110
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 52 of 110 ---
+
+Cities, Towns and Villages Act, Consolidation of Current to: 2018-09-01
+Criteria for consideration
+53.97. (1) In deciding whether to grant his or her approval of a proposal by a council or
+municipal corporation under sections 53.9, 53.91, and 53.93 to 53.96, the Minister shall
+consider all relevant factors.
+Specific considerations
+(2) Without restricting the general application of subsection (1), the Minister shall
+consider the possible effect of the carrying out of the proposal on
+(a) local economic development; and
+(b) existing and anticipated private sector business activity in the
+municipality.
+S.Nu. 2003,c.2,s.16; S.Nu. 2012,c.17,s.5(7)(o).
+PART III
+BY-LAWS
+GENERAL
+Limit on power to make by-laws
+54. (1) The power of a council to make by-laws is subject to all Acts and regulations
+of Nunavut and Canada unless an Act or regulation expressly states otherwise.
+Effect of inconsistency
+(2) Where a by-law is inconsistent with an Act or regulation, the by-law is of no
+effect to the extent of the inconsistency. S.Nu. 2003,c.2,s.17.
+Interpretation
+54.1. The power given to a council under section 54.2 to pass by-laws is stated in
+general terms:
+(a) to give broad authority to the council and to respect its right to
+govern the municipality in whatever way the council considers
+appropriate, within the jurisdiction given to it under this and other
+Acts; and
+(b) to enhance the ability of the council to respond to present and
+future issues in the municipality.
+S.Nu. 2003,c.2,s.18.
+Spheres of jurisdiction
+54.2. Subject to limitations on its powers in this or any other enactment, a council may
+pass by-laws for municipal purposes respecting the following matters:
+(a) the safety, health and welfare of people and the protection of
+people and property;
+(b) people, activities and things in, on or near a public place or place
+that is open to the public;
+(c) nuisances, including unsightly property;
+(d) local transportation systems;
+R.S.N.W.T. 1988,c.C-830
+
+--- PDF page 53 of 110 ---
+
+Cities, Towns and Villages Act, Consolidation of Current to: 2018-09-01
+(e) businesses, business activities and persons engaged in business;
+(f) programs, services, utilities and facilities provided by or on behalf
+of the municipality;
+(g) wild and domestic animals and activities in relation to them;
+(h) the enforcement of by-laws.
+S.Nu. 2003,c.2,s.18; S.Nu. 2012,c.17,s.5(9).
+Exercising by-law making powers
+54.3. Without restricting the general application of section 54.2, a council may in a by-
+law passed under this Part:
+(a) regulate or prohibit;
+(b) create offences;
+(c) provide that a person who is guilty of an offence under a by-law is
+liable on summary conviction to a fine in an amount specified in
+the by-law not exceeding
+(i) $2,000 for an individual, or
+(ii) $10,000 for a corporation,
+or to imprisonment in default of payment of a fine for a term not
+exceeding six months;
+(d) adopt by reference, in whole or in part, as of a set time or as
+amended from time to time, with any changes the council
+considers necessary or advisable, a code or standard made or
+recommended by the Government of Canada or a province or
+territory, or a recognized technical or professional organization,
+and require compliance with the code or standard;
+(e) deal with any development, activity, industry, business or thing in
+different ways, including dividing each of them into classes and
+dealing with each class in different ways;
+(f) establish fees or other charges for services, activities or things
+provided or done by the community or for the use of property
+under the ownership, direction, management or control of the
+municipal corporation;
+(g) provide for a system of licences, permits and approvals, including
+any or all of the following:
+(i) establishing fees that may be in the nature of a reasonable
+tax for the activity authorized or for the purpose of raising
+revenue,
+(ii) establishing higher fees for non-residents,
+(iii) prohibiting any development, activity, business or thing
+until a licence, permit or approval has been granted,
+(iv) providing that terms and conditions may be imposed on any
+licence, permit or approval, the nature of the terms and
+conditions and who may impose them,
+(v) providing for the duration of licences, permits and
+approvals and their suspension or cancellation for failure to
+comply with a term or condition, or the by-law, or for any
+other reason specified in the by-law; or
+R.S.N.W.T. 1988,c.C-831
+
+--- PDF page 75 of 110 ---
+
+Cities, Towns and Villages Act, Consolidation of Current to: 2018-09-01
+Limit on powers after election day
+134. (1) During the period commencing on election day and ending on the day the term
+of new council members begins, no council or council member shall
+(a) make a by-law or resolution that will result, directly or indirectly,
+in an expenditure not set out in the budget for the current fiscal
+year;
+(b) enter into a contract or obligation on behalf of the municipal
+corporation; or
+(c) appoint or dismiss any officer of the municipal corporation.
+Exception
+(2) Despite subsection (1), a council or council member may do those things
+referred to in subsection (1) where
+(a) it is in the public interest and is urgently required; or
+(b) it is authorized by a by-law made before the election day.
+S.Nu. 2012,c.17,s.5(9).
+Note: On April 1, 2019, subsection 134 is amended by striking "election day"
+wherever it appears and substituting "the 35th day before election day".
+See S.Nu. 2017,c.21,s.1(12).
+PART IV
+FINANCIAL AFFAIRS
+BUDGETS
+Fiscal year
+135. The fiscal year for a municipal corporation is the calendar year.
+Adoption of budget
+136. (1) Every council shall, by resolution, before each fiscal year, adopt a budget for
+the fiscal year.
+Content of budget
+(2) The budget must include estimates of
+(a) all expenditures to be incurred by the municipal corporation,
+including
+(i) payments in respect of debts,
+(ii) operating expenditures,
+(iii) capital expenditures, and
+(iv) grants;
+(b) all revenues to be received by the municipal corporation, including
+(i) charges for municipal services,
+(ii) property taxes, and
+(iii) grants and contributions;
+R.S.N.W.T. 1988,c.C-853
+
+--- PDF page 88 of 110 ---
+
+Cities, Towns and Villages Act, Consolidation of Current to: 2018-09-01
+INVESTMENTS
+Authorized investments
+168. A council may, by resolution, authorize the senior administrative officer to invest
+surplus money belonging to the municipal corporation in any of or any combination of
+the following:
+(a) securities issued or guaranteed by
+(i) the Government of Canada or an agency of the Government
+of Canada, or
+(ii) the government of a province or territory or the agency of
+the government of a province or territory;
+(b) securities, the payment of which is a charge on the Consolidated
+Revenue Fund of the Government of Canada or a province or
+territory of Canada;
+(c) securities of a municipal corporation in Canada;
+(d) securities of a Canadian municipal participation corporation;
+(e) securities issued or guaranteed by a bank, credit union or trust
+corporation;
+(f) securities that are insured by the Canada Deposit Insurance
+Corporation Act;
+(g) investments authorized by the Minister by regulation; and
+(h) units in pooled funds of all or any of the investments described in
+paragraphs (a) to (g).
+S.Nu. 2003,c.2,s.39.
+Pooled funds
+168.1. (1) A municipal corporation may, where authorized by a community agreement,
+form a pooled investment fund with another municipal corporation or with any entity
+approved by the Minister by regulation.
+Use of pooled funds
+(2) The money in a pooled investment fund may be used only to make
+investments authorized under section 168. S.Nu. 2003,c.2,s.40.
+Regulations
+168.2. The Minister may make regulations for the purpose of prescribing standards and
+guidelines for investments to be made by one or more municipal corporations.
+S.Nu. 2003,c.2,s.40.
+REVENUE
+Charges for municipal services
+169. A council may, by by-law, provide for the establishment, levy and collection of
+charges for services provided by the municipal corporation. S.N.W.T. 1997,c.5,s.2(20).
+R.S.N.W.T. 1988,c.C-866

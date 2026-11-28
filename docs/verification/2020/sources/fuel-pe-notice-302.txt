@@ -1,0 +1,44 @@
+Title: PEI Finance, Gasoline Tax Notice 302 (November 2019)
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/gtn_302_gas_tax_refund_jan_2020.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 681725a3182d54bc421cbe54bb1aad13e33b218fbc17baa50edd4cc91621152c
+Publication date modified: 2019-11-13
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Department of Finance
+Taxation and
+Property Records
+PO Box 1150
+Charlottetown, PE
+Canada C1A 7M8
+Tel: (902) 368-4070
+Fax: (902) 368-6164
+GTN:302 November 2019
+PETROLEUM RETAILERS
+REFUND OF GASOLINE TAX ON
+INVENTORY ON-HAND
+Introduction:
+The purpose of this notice is to inform petroleum retailers and wholesalers of changes in the
+provincial gasoline tax rates on January 1, 2020. Bill 58 amended the Gasoline Tax Act and
+provided for gasoline tax rates as shown below.
+Provincial Gasoline Tax Rates (per Litre)
+Fuel Product Effective January 1, 2019 Effective January 1, 2020
+Gasoline 9.68 cents 8.47 cents
+Diesel Oil 15.83 cents 14.15 cents
+Aviation Fuel 0.70 cents 0.70 cents
+Petroleum retailers will be able to request a refund of gasoline tax paid on their inventory on-
+hand at the time of the gasoline tax decrease on January 1, 2020. The amount of the refund
+will be based on the difference between the current and new gasoline tax rates, and the
+volume of tax-paid inventory on-hand at the close of business on December 31, 2019.
+ Petroleum retailers may calculate the gasoline tax refund due on their tax-paid
+inventory on-hand at the time of the January 1, 2020 gasoline tax decrease.
+ A retailer’s tax-paid inventory on-hand at the time of the gasoline tax decrease
+includes all such inventory at the retailer’s place of business at the close of business
+on December 31, 2019.
+ A “Retailer’s Gasoline Tax Refund” form will be provided to petroleum retailers. The
+form is also be available on the government website (www.princeedwardisland.pe.ca).
+ The “Retailer’s Gasoline Tax Refund” form must be filed by January 31, 2020.

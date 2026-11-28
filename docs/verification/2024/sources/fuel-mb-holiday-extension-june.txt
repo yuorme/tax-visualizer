@@ -1,0 +1,33 @@
+Title: Fuel Tax Rates Regulation, M.R. 45/2024, registered June 14, 2024
+URL: https://web2.gov.mb.ca/laws/regs/annual/2024/045.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 1888cc7096464fb8c29bf41fe03991a80cdeedf0290c59f8c38307e5c1b700c2
+Publication date modified: 2024-06-14
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+THE FUEL TAX ACT
+(C.C.S.M. c. F192)
+LOI DE LA TAXE SUR LES CARBURANTS
+(c. F192 de la C.P.L.M.)
+F u e l T a x R a te s R e g u l a tio n R è g l e m e n t s u r l e s ta u x d e ta x e s u r l e s
+c a r b u r a n ts
+Regulation 45/2024
+Registered June 14, 2024
+Règlement 45/2024
+Date d'enregistrement : le 14 juin 2024
+Tax holiday extended to September 30, 2024
+1 For the purpose of the definition "tax
+holiday" in section 1 of The Fuel Tax Act, the tax
+holiday is hereby extended to September 30, 2024.
+Prorogation de la période d'exonération
+jusqu'au 30 septembre 2024
+1 Pour l'application de la définition
+de « période d'exonération » figurant à l'article 1
+de la Loi de la taxe sur les carburants, la
+p é r i o d e d ' e x o n é r a t i o n e s t p r o r o g é e
+jusqu'au 30 septembre 2024.
+1

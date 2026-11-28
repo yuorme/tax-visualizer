@@ -1,0 +1,220 @@
+Title: 2021
+URL: https://www.yellowknife.ca/consolidated-2021-budget?download=
+Fetched: 2026-11-27
+SHA-256 of the original: ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad
+Publication date modified: 2021-03-11
+PDF pages: 14-15,22,25,44 of 197
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 14 of 197 ---
+
+7BUDGET 2 0 2 1
+READER’S GUIDE
+The difference between the City’s assets and its liabilities is referred to
+as its accumulated surplus, or net worth. When the City’s accumulated
+surplus is larger that it was the previous year, the financial statements
+consider that difference the surplus for that year. Most years the City
+records an annual surplus because investments in assets increase its
+net worth.
+Organizational Structure
+Yellowknife City Council is made up of one Mayor and eight Councilors
+who collectively represent the municipality at large. The Senior
+Administrative Officer is the link between Council and staff, where
+Council is responsible for governance and staff are responsible for
+operations.
+Mayor and Council are elected for four year terms. At the beginning
+of the term they adopt goals and objectives to create a framework for
+their decision making.
+City of Yellowknife staff are grouped into seven departments that
+reflect the overall nature of their responsibilities and contribution to the
+provision of City services and programs: Administration, Community
+Services, Corporate Services, Economic Development and Strategy,
+Planning and Development, Public Safety, and Public Works and
+Engineering. Each department, with the exception of Administration, is
+led by a Director, and these Directors report to the Senior Administrative
+Officer. Most departments are composed of multiple divisions to enable
+them to focus resources in specialized areas.
+Definitions
+Activity: A function that contributes to the specific services and
+programs provided by the organizational unit
+Assessed Value: A value placed on property for the purpose of
+allocating property taxes
+Budget: A financial plan that prescribes planned resource allocations
+for a future period, with a focus on where these resources come from
+and how they will be allocated to provide programs and services
+Budget Policy: A clear and sustainable framework for prudent
+financial management of the City’s resources
+Consumer Price Index (CPI): A statistical description of price levels
+provided by Statistics Canada and used as a measure of the increase
+in the cost of living (i.e. economic inflation)
+Debt Service: Money paid to reduce a financial obligation entered into
+by the City
+Deficit: When expenses (money out) are greater than revenue (money
+in) over the budgeted period
+Evergreen Strategy: A practice which aims to replace 25% of the
+City’s information technology infrastructure each year
+Expenditure: Money spent by the City on a particular project, program
+or service
+Fiscal Year: The 12 months which the year’s budget covers. In the
+City’s case, the Cities, Towns and Villages Act stipulates that this is the
+calendar year from January 1 to December 31
+Formula Funding: Money transferred to the City by the territorial
+government, according to a specific formula
+Full-time Equivalent Position (FTE): A part-time position expressed
+as the equivalent of a full-time position. For example, a casual
+Administrative Assistant who works three weeks full-time during a year
+would be equivalent to 0.06 of a fulltime position
+Gas Tax Refund Program: A federal program, administered through
+the GNWT, which provides a partial rebate on gasoline taxes to
+communities for environmentally friendly programs
+
+--- PDF page 15 of 197 ---
+
+8THE CITY OF YELLOWKNIFE
+READER’S GUIDE
+Generally Accepted Accounting Practices (GAAP): The uniform
+minimum standards for financial accounting and recording
+GNWT: The Government of the Northwest Territories (GNWT), the
+territorial government which governs the City through legislative acts
+and regulations
+GFOA: Government Finance Officers Association of the United
+States and Canada
+Infrastructure: Roads, buildings, water and sewer systems, parks,
+trails, and information technology hardware and software
+Levy: Property tax revenues that support government activities
+Mill Rate: The mechanism for allocating property taxes among
+property owners. Each property is assigned a mill rate which is
+multiplied by the Assessed Value to determine the amount of property
+tax to be paid for that property
+Object: A group of expenditures that is common across all
+organizational units
+Capital Expenditure: An investment that acquires or improves
+a major asset that provides a benefit for more than one year, and
+requires an expenditure of $50,000 or more
+User Charges: Fees paid by the user of a specific service provided by
+the City, such as water and sewer services or access to recreational
+facilities
+
+--- PDF page 22 of 197 ---
+
+15BUDGET 2021
+BUDGET SUMMARY
+Summary -All Funds 2019 2020 2020 2021 2022 2023
+Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+Taxation 30,762 31,387 31,330 32,196 35,747 36,255
+Government Grants 16,710 19,740 17,622 22,606 33,964 24,975
+User Charges 24,912 25,105 24,045 24,135 25,619 26,258
+Land Sales 3,190 2,306 1,250 2,492 2,607 2,224
+Investment Income 1,078 600 821 630 530 480
+Total Revenue 76,652 79,138 75,068 82,059 98,467 90,192
+Expenditures
+General Government 12,288 13,474 13,106 13,519 14,255 14,411
+Community Services 10,058 10,842 10,113 11,179 11,489 11,754
+Public Safety 8,260 8,760 10,813 8,754 9,115 9,333
+Planning & Development 1,504 1,699 1,547 1,770 1,890 1,959
+Public Works & Engineering 7,174 8,025 8,004 8,297 8,714 8,823
+Solid Waste Management Fund 2,984 2,801 2,799 2,989 3,091 3,169
+Water & Sewer Fund 7,049 8,161 7,920 8,034 8,303 8,538
+Service Connection Failure Assistance Fund 582 984 984 933 925 917
+Land Development Fund 150 404 298 892 1,124 1,289
+Capital Expenditures 11,163 19,012 18,224 15,501 36,204 36,138
+Amortization 15,377 14,943 14,242 15,558 15,849 15,738
+Carryforward Projects - 3,009 - 3,503 - -
+Total Expenditures 76,589 92,114 88,050 90,929 110,959 112,069
+Net Revenue (Expenditures) 63 (12,976) (12,982) (8,870) (12,492) (21,877)
+Debenture Proceeds - - - - - 6,000
+Debenture Interest (515) (463) (435) (409) (354) (360)
+Debt Principal Repayments (1,606) (1,658) (1,658) (1,711) (1,765) (1,890)
+Debenture Total (2,121) (2,121) (2,093) (2,120) (2,119) 3,750
+Change in Fund Balance
+Before Reallocation of Expenses Related to Investment in Tangible Capital Assets (2,058) (15,097) (15,075) (10,990) (14,611) (18,127)
+Reallocation of Expenses Related to Investment in Tangible Capital Assets 15,535 14,943 14,242 15,558 15,849 15,738
+Change in Fund Balance 13,477 (154) (833) 4,568 1,238 (2,389)
+Opening Balance 22,826 25,859 36,303 35,470 40,038 41,276
+Closing Balance 36,303 25,705 35,470 40,038 41,276 38,887
+
+--- PDF page 25 of 197 ---
+
+18
+BUDGET SUMMARY
+Schedule of Grants & Donations 2019 2020 2020 2021 2022 2023
+Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Government of Canada Grants
+Payments in Lieu of Municipal Taxes - 75 - - - -
+Gas Tax Agreement 2,036 1,722 2,630 6,351 11,499 7,983
+Clean Waste Water Agreement 1,196 - 197 - - -
+Build Canada Funding - 2,375 300 - 7,999 2,526
+Community Capacity Building Fund - 313 320 - - -
+Investing In Canada Infrastructure Program 1,463 2,756 1,500 1,350 2,100 2,100
+Disaster Mitigation & Adaption Fund - 750 135 750 750 750
+Destination Marketing Organization (CanNor) 3 - - - - -
+Canada Day Celebration (Canada Heritage) 25 25 25 25 25 25
+Indigenous Relations Advisor (INAC) 132 - 35 - - -
+Other Government of Canada Grants - - 326 100 100 100
+Total Federal Grants 4,855 8,016 5,468 8,576 22,473 13,484
+Government of Northwest Territories (GNWT) Grants
+MACA Formula Funding 7,828 7,828 7,828 7,829 7,828 7,828
+Community Public Infrastructure Funding 1,968 2,863 2,750 3,718 2,863 2,863
+Property Assessment 125 125 125 125 125 125
+Library Grant 105 105 105 105 105 105
+Sports & Recreation Grant 80 80 80 80 80 80
+Ground Ambulance & Highway Rescue 68 - - 37 37 37
+Water & Sewer Services 386 386 409 386 386 386
+Street Outreach (funding provided by Federal & Territorial Governments) 252 137 25 130 - -
+Installation of Hydrant for Sobering Centre 4 - - - - -
+CEP Transportation Initiative - - 109 - - -
+Economic Development 363 50 426 50 50 50
+Total GWNT Grants 11,179 11,574 11,857 12,460 11,474 11,474
+Other Contributions & Donations 676 150 297 10 17 17
+Total Grants & Donations 16,710 19,740 17,622 21,046 33,964 24,975 (1)
+Note:
+(1) The City of Yellowknife, by agreement with the Government of Canada, is the Community Entity that receives funding from the Government of Canada's
+Reaching Home Canada's Homelessness Strategy on behalf of the Yellowknife Community Advisory Board on Homelessness (CAB), as CAB members work
+toward realizing its Community Plan (Plan) on Homelessness. The grant total does not include Reaching Home's funding as Reaching Home has its own
+budget and audited schedule of Revenues and Expenditures for submission to the Government of Canada. From April 1, 2019 to March 31, 2020, the City
+received $1,216,770 from the Government of Canada which was used to fund sheltering agencies and other related expenses.
+THE CITY OF YELLOWKNIFE
+
+--- PDF page 44 of 197 ---
+
+37BUDGET 2021
+Fiscal Services Budget 2019 2020 2020 2021 2022 2023
+Actuals Budget Forecast Budget Budget Budget
+(000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+Taxation 30,762 31,387 31,330 32,196 35,747 36,255 (1)
+Taxes Allocated to Capital (1,491) - - (269) (1,300) (1,300) (2)
+Government Grants - 75 - 1,560 - -
+User Charges
+Power Distribution -Franchise Fee 1,077 1,045 1,045 1,077 1,077 1,077
+Tax Penalties 309 300 63 310 310 310
+Others 111 50 25 50 50 50
+Investment Income 996 500 655 450 350 300
+Total Revenue 31,764 33,357 33,118 35,374 36,234 36,692
+Expenditures (By Activity)
+Cash Management 374 186 164 174 180 188
+Valuation Allowance 170 280 280 280 280 280
+Total Expenditures 544 466 444 454 460 468
+Net Revenue (Expenditures) 31,220 32,891 32,674 34,920 35,774 36,224
+Interfund Transfers
+(To) From Water & Sewer Fund 1,243 1,255 1,255 1,145 1,174 1,203 (3)
+(To) From Solid Waste Management Fund 342 340 340 349 358 367 (3)
+(To) From Land Development Fund 193 377 377 379 389 398 (3)
+Total Interfund Transfers 1,778 1,972 1,972 1,873 1,921 1,968
+Change in Fund Balance 32,998 34,863 34,646 36,793 37,695 38,192
+Expenditure (by Object)
+General Services 154 186 162 174 180 188
+Others (Mainly Bad Debt) 390 280 282 280 280 280
+Total Expenditures (by Object) 544 466 444 454 460 468
+Note:
+(1) 2021 property taxes are based on 2020 assessed values. Growth in 2020 assessed values is based on a review of building permits to September 2020. Property
+taxation includes payments-in-lieu of taxes by the federal and territorial governments as well as Crown corporations. 2020 assessment growth was based
+on a 0.26% increase from property development. The increase in taxation is based on the assumption that the mill rate will increase by 2.5% in 2021,
+10.37% in 2022 and 0.54% in 2023.
+(2) Taxes allocated to the Capital Fund are used to pay principal and interest on general capital debts and to fund capital projects.
+(3) Salaries and overhead costs associated with administering other Funds are recovered by charging estimated administration fees.
+GENERAL FUND - Fiscal Services

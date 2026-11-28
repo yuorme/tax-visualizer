@@ -1,0 +1,48 @@
+Title: NL Finance, provincial motive fuel tax rate history (2019 onward)
+URL: https://www.gov.nl.ca/fin/tax-programs-incentives/business/gasolinetax/
+Fetched: 2026-11-27
+SHA-256 of the original: 610bcc77038d898aeea66f0f401361d802b7f3e08855ed721f80398d60f00333
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Gasoline Tax
+
+As announced on October 26, 2026, the Gasoline Tax Rate will decrease to zero for both gasoline and diesel fuel, effective December 1, 2026. This rate will remain in effect until March 31, 2027, at which time the tax rate will be adjusted quarterly based on the market price of crude oil, in accordance with section 51 of the Revenue Administration Act.
+
+Provincial Motive Fuel Tax Rates:
+
+Motive Fuel | Unit | Gasoline Tax Rates Effective Jan 1, 2019 to Nov 6, 2020 | Gasoline Tax Rates Effective Nov 7, 2020 to Jun 1, 2022 | Gasoline Tax Rates Effective Jun 2, 2022 to Nov 30, 2026 | Gasoline Tax Rates Effective Dec 1, 2026 to Mar 31, 2027
+Gasoline | $/litre | 0.165 | 0.145 | 0.075 | 0.000
+Diesel | $/litre | 0.165 | 0.165 | 0.095 | 0.000
+Auto propane | $/litre | 0.070 | 0.070 | 0.070 | 0.070
+Marine fuel | $/litre | 0.035 | 0.035 | 0.035 | 0.035
+Aviation fuel | $/litre | 0.025 | 0.025 | 0.025 | 0.025
+
+Exemptions
+
+Gasoline consumed in or by fishing, farming, logging, manufacturing and processing, transportation by boat, locomotives, generation of electricity and household fuels may be exempted from the tax.
+
+Persons exempted from the tax on gasoline may apply to the Department of Finance for a tax rebate. However, persons exempted from the tax on diesel purchases must apply to the Department prior to the purchase of exempt diesel for an exemption permit.
+
+- Gasoline Products Inventory Return (December 1, 2026)
+- Gasoline Products Inventory Return (June 2, 2022)
+- Gasoline Tax Rates and Inventory Return Bulletin
+- Gasoline/Carbon Products Inventory Return (November 7, 2020)
+- Gasoline/Carbon Product Tax Rates and Inventory Return Bulletin No. RAA-CARBON-002 (November 7, 2020)
+- Tax e-Filing
+- Application Forms to apply for a rebate of gasoline tax under the Revenue Administration Act
+
+- Gasoline Tax Exemption Permit (For Marked Diesel ONLY)
+- Application for a Rebate of Gasoline Tax under the Revenue Administration Act – Fishers/Farmers
+- Gasoline Tax Rebate Summary Sheet – Fishers/Farmers
+- Application for a Rebate of Gasoline Tax under the Revenue Administration Act – Towns
+- Gasoline Tax Rebate Summary Sheet – Towns
+
+- Tax Information Bulletins – Gasoline Tax
+- Listing of Registered Gas Wholesalers 2026
+
+See Forms and Applications for a more extensive list.
+
+For more information about corporate income taxes in Newfoundland and Labrador, please contact the Tax Administration Division.
+
+Adobe® Acrobat® Reader software can be used for viewing PDF documents. Download Acrobat® Reader for free.

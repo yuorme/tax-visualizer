@@ -1,0 +1,45 @@
+Title: Fuel Tax Rates Regulation amendment, M.R. 92/2024, registered September 27, 2024
+URL: https://web2.gov.mb.ca/laws/regs/annual/2024/092.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 18b71f9dfe637b30b1a1d0fbcf0037c70068fabe1ca915a73c6d55dfd4af388e
+Publication date modified: 2024-09-27
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+THE FUEL TAX ACT
+(C.C.S.M. c. F192)
+LOI DE LA TAXE SUR LES CARBURANTS
+(c. F192 de la C.P.L.M.)
+Fuel Tax Rates Regulation, amendment Règlement modifiant le Règlement sur les
+taux de taxe sur les carburants
+Regulation 92/2024
+Registered September 27, 2024
+Règlement 92/2024
+Date d'enregistrement : le 27 septembre 2024
+Manitoba Regulation 45/2024 amended
+1 The Fuel Tax Rates Regulation,
+Manitoba Regulation 45/2024, is amended by this
+regulation.
+Modification du R.M. 45/2024
+1 Le présent règlement modifie le
+Règlement sur les taux de taxe sur les
+carburants, R.M. 45/2024.
+2 Section 1 is replaced with the
+following:
+2 L'article 1 est remplacé par ce qui
+suit :
+Tax holiday extended to December 31, 2024
+1 For the purpose of the definition "tax
+holiday" in section 1 of The Fuel Tax Act, the tax
+holiday is hereby extended to December 31, 2024.
+Prorogation de la période d'exonération
+jusqu'au 31 décembre 2024
+1 Pour l'application de la définition
+de « période d'exonération » figurant à l'article 1
+de la Loi de la taxe sur les carburants,
+l a p é r i o d e d ' e x o n é r a t i o n e s t p r o r o g é e
+jusqu'au 31 décembre 2024.
+1

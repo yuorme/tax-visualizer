@@ -1,0 +1,48 @@
+Title: NWT Fiscal Review 2020-2021: Nunavut gasoline rate at February 20, 2020 (page 19)
+URL: https://www.fin.gov.nt.ca/sites/fin/files/resources/fiscal_review_2020_-_2021.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: a7f3df1fd2b43660147b9ca8f4f1dc1bb2d1bca0db7fb5d57f4a7457fa3bef37
+Publication date modified: 2020-02-24
+PDF pages: 20 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 20 of 20 ---
+
+ Fiscal Review 2020-2021 19
+Provincial/Territorial Tax Rates at February 20, 2020
+Combined Capital Tax
+Top Marginal on Financial
+Personal Income Retail Tobacco Payroll Institutions(f)
+Tax (a) Sales Tax Gasoline Diesel Gasoline Diesel Tax (d) Tax (e) Small Large
+(%) (%) (¢/litre) (¢/litre) (¢/litre) (¢/litre) ($/carton) (%) (%) (%) (%)
+Northwest Territories 47.05 - 10.7 9.1 4.70 5.50 60.80 2.00 4.0 11.5 -
+Nunavut 44.50 - 6.4 9.1 4.42 5.37 60.00 2.00 3.0 12.0 -
+Yukon 48.00 - 6.2 7.2 4.42 5.37 60.00 - 2.0 12.0 -
+British Columbia 53.50 7.0 14.5 15.0 8.89 10.23 59.00 1.95 2.0 12.0 -
+Alberta 48.00 - 13.0 13.0 4.42 5.37 55.00 - 2.0 10.0 -
+Saskatchewan 47.50 6.0 15.0 15.0 4.42 5.37 54.00 - 2.0 12.0 4.0
+Manitoba 50.40 7.0 14.0 14.0 4.42 5.37 60.00 2.15 0.0 12.0 6.0
+Ontario 53.53 8.0 14.7 14.3 4.42 5.37 36.95 1.95 3.2 11.5 1.25
+Quebec 53.31 9.975 19.2 20.2 - - 29.80 4.26 5.0 11.5 1.25
+New Brunswick 53.30 10.0 15.5 21.5 4.42 5.37 51.04 - 2.5 14.0 5.0
+Nova Scotia 54.00 10.0 15.5 15.4 - - 55.04 - 3.0 16.0 4.0
+Prince Edward Island 51.37 10.0 8.47 14.15 4.42 5.37 50.00 - 3.0 16.0 5.0
+Newfoundland & Labrador 51.30 10.0 16.5 16.5 4.42 5.37 49.00 2.00 3.0 15.0 6.0
+Weighted average(g) 52.47 7.4 15.5 15.8 3.91 4.67 42.84 2.09 3.1 11.7 1.42
+(f) Ontario and Quebec levy capital taxes on life insurance corporations. Saskatchewan and Manitoba also levy capital tax on provincial crown corporations.
+(a) Combined federal-provincial/territorial highest 2020 personal income tax rate and surtax.
+(e) Nunavut and the NWT levy payroll taxes on employees. Other provinces that levy payroll taxes provide exemptions for small business and/or rates that vary depending on payroll size.
+(g) Average weighted by provincial/territorial populations at July 1, 2019.
+(b) The NWT’s off-highway gasoline tax rate is 6.4 cents/litre. British Columbia fuel tax rates do not include surtaxes that apply only in Victoria and the Lower Mainland. Quebec fuel tax rates also
+vary regionally.
+(d) Manitoba and Saskatchewan apply provincial sales tax to tobacco product sales. Harmonized Sales Tax is applied to tobacco product sales in Ontario, New Brunswick, Prince Edward Island,
+Newfoundland & Labrador, and Nova Scotia. British Columbia and Quebec do not apply sales tax to tobacco products.
+(c) The federal backstop became effective April 1, 2019 in Manitoba, Ontario, Saskatchewan, and New Brunswick and July 1, 2019 in Nunavut and Yukon. Northwest Territories, British Columbia,
+Newfoundland & Labrador, and Prince Edward Island have provincially administered carbon taxes. Quebec and Nova Scotia have cap and trade systems. Alberta's carbon tax was repealed as of
+May 30, 2019 with the exception of the levy on large industrial emitters. The federal backstop became effective in Alberta on January 1, 2020. The NWT carbon tax came into effect September 1,
+2019.
+Corporate
+Fuel Tax (b) Income Tax
+Notes:
+Carbon Tax (c)
