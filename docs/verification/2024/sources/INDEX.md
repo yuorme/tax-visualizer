@@ -16,6 +16,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-nl-guide](238-nl-guide.txt) | untitled | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-24e.pdf | 2026-11-28 | `ed9eeb9df4afce30ffb7deeb7d8e921fc113dde3185da53504ed6f471c03463b` |
+| [238-nl-nl479](238-nl-nl479.txt) | CRA Form NL479 2024 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-tc/5001-tc-24e.pdf | 2026-11-28 | `1d1797aadfbe5680c9c5d53eb70473234ed4807558ba3fc6046854a640fb63c5` |
+| [238-nl-s2](238-nl-s2.txt) | CRA Schedule NL(S2) 2024: provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-24e.pdf | 2026-11-28 | `eef2a3d053eb6871dacf3081f64e8d00bafee8f54db64f5daf29379f83b9b74c` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-24e.pdf | 2026-11-28 | `5396efa2830c04e7a37cc53704297613120144d49d72536284301e85ddd0d276` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2024 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-24e.pdf | 2026-11-28 | `2f7b62e651c69a1f03a657e54afef16a7eae9de4fb27c01f723bec7807c2657f` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2024 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-24e.pdf | 2026-11-28 | `e90d288480ba47c17bea4a4aa8c215988b905bb5f8a5b0c1e1b9c28333fc135b` |

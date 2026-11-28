@@ -51,6 +51,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [238-nl-guide](238-nl-guide.txt) | 5001-pc-20e.pdf | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-20e.pdf | 2026-11-28 | `0d60ab043b64cc72cbb7b23dcee41dc4b1faec2caffb98a78bfb24754b7b032e` |
+| [238-nl-s2](238-nl-s2.txt) | CRA Schedule NL(S2) 2020: provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-20e.pdf | 2026-11-28 | `e2c36c61436c7ce63e663c61d721867cd1c1b7ffc6cc2cef3f5346beaf93ea32` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf | 2026-11-28 | `5d35ccf269fd76f1b34aef1dcce17d306f39988a9d80b3218550cfe938da9da7` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2020 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-20e.pdf | 2026-11-28 | `6da965aac37e3561252f47fafee38a48f2694a4d979acef5e7a46aed7e120944` |
 | [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2020 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-20e.pdf | 2026-11-28 | `8777ee006a7a9be409622161631bc95a591a4db2505dbb0b96520a4ff2188087` |

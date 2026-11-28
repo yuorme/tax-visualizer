@@ -12,6 +12,11 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [238-nl-credit-enactment](238-nl-credit-enactment.txt) | NL 2011 c24: child care credit enactment and commencement | https://www.assembly.nl.ca/Legislation/sr/Annualstatutes/2011/1124.chp.htm | 2026-11-28 | `d1def294d6730996d5c8b1f43698245b2f1b71a3d909d3c26dc0ffc8cd8c1170` |
+| [238-nl-guide](238-nl-guide.txt) | Completing your NL forms, T1G | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-19e.pdf | 2026-11-28 | `75e66453265d470a5727c4ec0014d339c7204a719146bfa46fe295dfa04d4020` |
+| [238-nl-income-tax-act](238-nl-income-tax-act.txt) | NL Income Tax Act, 2000; sections 17.2, 22 and 23 (current consolidation) | https://www.assembly.nl.ca/legislation/sr/statutes/i01-1.htm | 2026-11-28 | `5ecec7488216ffa88b8387cbc2f395de9f418805ac8b6ff6cee185bcd370e3a1` |
+| [238-nl-residency-amendment](238-nl-residency-amendment.txt) | NL 2019 c26: year-end residency restriction effective January 1, 2020 | https://www.assembly.nl.ca/Legislation/sr/Annualstatutes/2019/1926.chp.htm | 2026-11-28 | `d0737b73776e9fc3fe4d968fc1dfe7fb1f516f32ebd5ea5ff1c48bd34739e16a` |
+| [238-nl-s2](238-nl-s2.txt) | CRA Schedule NL(S2) 2019: provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-19e.pdf | 2026-11-28 | `93fe89787cb21bd9010fa04de4b0bc58061e58711b251a5769dd7753fc3f6112` |
 | [241-pe-act-young-child](241-pe-act-young-child.txt) | PEI Income Tax Act section 9(5): young-child start date and eligibility | https://www.princeedwardisland.ca/sites/default/files/legislation/i-01-income_tax_act.pdf | 2026-11-28 | `4b50ee73ca3e3d968b2db5e2806752b8a18c33775478f5e222e364ea0b089ede` |
 | [241-pe-guide](241-pe-guide.txt) | CRA 5002-PC Prince Edward Island 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-19e.pdf | 2026-11-28 | `48ee04e195f5d9b49b48babb3ca0a95c3d59419b3f0a6c2a3ce3bb3cde424c8a` |
 | [241-pe-s2](241-pe-s2.txt) | CRA PE(S2) 2019 provincial amounts transferred from spouse | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-19e.pdf | 2026-11-28 | `81c1f112480b03e5dd1968f22df95d8bb063cdad8eabdc615a82c5167f71c419` |
