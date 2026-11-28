@@ -1,0 +1,99 @@
+Title: Kings Printer Table of Regulations: SIP amendment and effective-date history
+URL: https://pubsaskdev.blob.core.windows.net/pubsask-prod/72454/S-Regulations.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 9c873be56102e6690146f78ce3f6908a1c49f11d82c7f34c1c93f3a26f5a1039
+Publication date modified: 2026-10-01
+PDF pages: 27-28 of 96
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 27 of 96 ---
+
+Prepared and distributed by the OFFICE OF THE KING’S PRINTER, under the authority of the KING’S PRINTER RELEASE NO. 60
+S TABLE OF REGULATIONS S-27
+Title (or description) Regulation
+Number
+Gazette
+Date Amendments Effective
+Date Consolidation
+Residential Rehabilitation Regulations - Repealed S-24 Reg 1 Nov 2/1984 Oct 25/1984 S-24 Reg 1
+Jly 25/2003 Repealed by c.S-24 Reg 8 Jly 9/2003
+Rural Housing Program Regulations - Repealed S-24 Reg 4 Nov 24/1989 Nov 16/1989 S-24 Reg 4
+Jly 25/2003 Repealed by c.S-24 Reg 8 Jly 9/2003
+Saskatchewan Housing Corporation Regulations S-24 Reg 8 Jly 25/2003 Jly 9/2003 S-24 Reg 8
+SASKATCHEWAN HUMAN RIGHTS CODE - Repealed
+General Regulations - Repealed SR 216/1979 Aug 10/1979 Jly 31/1979 SR 216/79
+Jly 13/2001 Repealed by c.S-24.1 Reg 1 Nov 15/2001
+Saskatchewan Human Rights Code Regulations - Repealed S-24.1 Reg 1 Jly 13/2001 Nov 15/2001 S-24.1 Reg 1
+Aug 24/2018 Repealed by c.S-24.2 Reg 1 Oct 1/2018
+SASKATCHEWAN HUMAN RIGHTS CODE, 2018/CODE DROITS DE LA PERSONNE DE LA SASKATCHEWAN DE 2018
+Saskatchewan Human Rights Regulations, 2018 S-24.2 Reg 1 Aug 24/2018 Oct 1/2018 S-24.2 Reg 1
+SASKATCHEWAN INCOME PLAN ACT
+Saskatchewan Income Plan Regulations - Repealed S-25.1 Reg 1 Dec 24/1986 Dec 18/1986 S-25.1 Reg 1
+Jne 5/1992 Repealed by c.S-25.1 Reg 2 Jne 1/1992
+Saskatchewan Income Plan Regulations, 1992 - Repealed S-25.1 Reg 2 Jne 5/1992 Jne 1/1992 S-25.1 Reg 2
+Mar 1/2002 Repealed by c.S-25.1 Reg 3 Feb 21/2002
+Seniors Income Plan Regulations* S-25.1 Reg 3 Mar 1/2002 Feb 21/2002 S-25.1 Reg 3
+Dec 19/2008 s.1 SR 118/2008 Jan 1/2009
+Jne 8/2012 s.2 SR 42/2012 Jly 1/2012
+Dec 19/2008 s.3 SR 118/2008 Jan 1/2009
+Jne 8/2012 s.3 SR 42/2012 Jly 1/2012
+Dec 19/2008 s.4 SR 118/2008 Jan 1/2009
+Jne 8/2012 s.4 SR 42/2012 Jly 1/2012
+Jne 7/2013 s.4 SR 37/2013 Jly 1/2013
+May 30/2014 s.4 SR 35/2014 Jly 1/2014
+Jne 5/2015 s.4 SR 53/2015 Jly 1/2015
+Jne 25/2021 s.4 SR 74/2021 Jly 1/2021
+Jly 8/2022 s.4 SR 53/2022 Jly 1/2022
+May 26/2023 s.4 SR 39/2023 Jly 1/2023
+Dec 19/2008 s.5 SR 118/2008(new) Jan 1/2009
+Jne 8/2012 s.5 SR 42/2012 Jly 1/2012
+
+--- PDF page 28 of 96 ---
+
+Prepared and distributed by the OFFICE OF THE KING’S PRINTER, under the authority of the KING’S PRINTER RELEASE NO. 60
+S TABLE OF REGULATIONS S-28
+Title (or description) Regulation
+Number
+Gazette
+Date Amendments Effective
+Date Consolidation
+Jne 7/2013 s.5 SR 37/2013 Jly 1/2013
+May 30/2014 s.5 SR 35/2014 Jly 1/2014
+Jne 5/2015 s.5 SR 53/2015 Jly 1/2015
+Jne 25/2021 s.5 SR 74/2021 Jly 1/2021
+Jly 8/2022 s.5 SR 53/2022 Jly 1/2022
+May 26/2023 s.5 SR 39/2023 Jly 1/2023
+Dec 19/2008 s.6 SR 118/2008 Jan 1/2009
+Jne 8/2012 s.6 SR 42/2012(new) Jly 1/2012
+Jne 25/2021 s.6 SR 74/2021(new) Jly 1/2021
+Nov 25/2005 s.7.1 SR 123/2005(new) Dec 1/2005
+Jan 20/2006 s.7.1 Errata, republication SR 123/2005 Dec 1/2005
+Dec 19/2008 s.7.1 SR 118/2008(rep) Jan 1/2009
+NOTE: *re: name change: formerly The Saskatchewan Income Plan
+Regulations, 2002. See SR 118/2008, s.3.
+SASKATCHEWAN INDIGENOUS INVESTMENT FINANCE CORPORATION ACT
+Saskatchewan Indigenous Investment Finance Corporation
+Regulations
+SR 16/2022 Apr 8/2022 May 18/2022 SR 16/2022
+SASKATCHEWAN INSURANCE ACT - REPEALED
+Designated Provincial Insurers Investment Exemption
+Regulations - Repealed
+S-26 Reg 7 Jne 27/1997 Jne 12/1997 S-26 Reg 7
+Oct 17/2003 Repealed by c.S-26 Reg 8 Oct 3/2003
+Medical Services Incorporated Exemption Regulations - Repealed S-26 Reg 3 Feb 28/1986 Feb 20/1986
+Oct 17/2003 Repealed by c.S-26 Reg 8 Oct 3/2003
+Regulation No. 3 - Life insurance on the assessment system -
+Repealed
+SR 574/68 Nov 5/1946 SR 574/68
+Oct 17/2003 Repealed by c.S-26 Reg 8 Oct 3/2003
+Saskatchewan Insurance Compensation Plan Regulations -
+Repealed
+S-26 Reg 4 Aug 19/1988 Aug 19/1988 S-26 Reg 4
+May 4/1990 Repealed by c.S-26 Reg 5 May 4/1990
+Saskatchewan Insurance Compensation Plan Regulations, 1990
+- Repealed
+S-26 Reg 5 May 4/1990 May 4/1990 S-26 Reg 5
+Jly 7/2017 Repealed by c.I-9.11 Reg 1 Jan 1/2020
+Saskatchewan Insurance Councils Regulations - Repealed S-26 Reg 2 Dec 20/1985 Dec 13/1985 S-26 Reg 2
+Jly 7/2017 Repealed by c.I-9.11 Reg 1 Jan 1/2020
