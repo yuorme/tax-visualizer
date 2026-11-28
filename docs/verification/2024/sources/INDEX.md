@@ -16,6 +16,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nt-budget-2024](fuel-nt-budget-2024.txt) | Budget Address | https://www.fin.gov.nt.ca/sites/fin/files/2024-25_budget_address_and_papers_final.pdf | 2026-11-27 | `8d578e991a9b3846ec34cba9abccd25591991f01a5980a705e66f7f88662b0e2` |
+| [fuel-nt-petroleum-tax-regulations](fuel-nt-petroleum-tax-regulations.txt) | Petroleum Products and Carbon Tax Regulations | https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/petroleum-products-carbon-tax/petroleum-products-carbon-tax.r1.pdf | 2026-11-27 | `bc8e97503c1766fbcebeb1bb3112ce5ea067d4402614a71bb765759cdcaa7d18` |
+| [fuel-nt-yellowknife-budget-2024](fuel-nt-yellowknife-budget-2024.txt) | 2024 | https://www.yellowknife.ca/consolidated-2024-budget?download= | 2026-11-27 | `cf7ecebed5311868fcc57724b7c699900367e6cdba40ca5f5af16924d80d3896` |
 | [fuel-ns-nrcan-local-tax-coverage](fuel-ns-nrcan-local-tax-coverage.txt) | NRCan Fuel Consumption Levies: municipalities levying gasoline tax (current corroboration) | https://prod-natural-resources.azure.cloud.nrcan-rncan.gc.ca/domestic-international-markets/fuel-consumption-levies-canada | 2026-11-27 | `ab41118955730064250504648c0aa808e3b63218dc884ae3ae370822ec5b20c5` |
 | [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 5, 2024, Zone 1 provincial tax | https://nsuarb.novascotia.ca/sites/default/files/gasprice_201.pdf | 2026-11-27 | `94d9966093283cb23760ad9cec013253112e5ff9f16193bf6d698c682fdbb1af` |
 | [fuel-pe-irac-pw24-052](fuel-pe-irac-pw24-052.txt) | IRAC Order PW24-052, December 27, 2024 dealer and consumer prices | https://irac.pe.ca/wp-content/uploads/PW24-052.pdf | 2026-11-27 | `bcc0d5d20f4f5cd7295715247f3201eb31278efb8aef842bb1233aa8a1236108` |

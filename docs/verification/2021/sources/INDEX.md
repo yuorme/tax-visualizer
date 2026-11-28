@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [fuel-nt-revenue-options-2021](fuel-nt-revenue-options-2021.txt) | BUDGET DIALOGUE 2021 | https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf | 2026-11-27 | `2a1e7f411baf1c307e7f7c686eb66510ad53052c819840fa065f70fdc48ab17a` |
+| [fuel-nt-yellowknife-budget-2021](fuel-nt-yellowknife-budget-2021.txt) | 2021 | https://www.yellowknife.ca/consolidated-2021-budget?download= | 2026-11-27 | `ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad` |
 | [fuel-ns-price-schedule-january](fuel-ns-price-schedule-january.txt) | NSUARB gasoline price schedule, January 1, 2021, Zone 1 provincial tax | https://nsuarb.novascotia.ca/sites/default/files/gasprice%20effective%20Jan%201%202021.pdf | 2026-11-27 | `8f5257f913aa54e2c24ccda70cfffd0822497cb224688654d0d8d0081b59ff33` |
 | [carbon-regional-2023-yt-heating-proxy](carbon-regional-2023-yt-heating-proxy.txt) | Yukon Financial Advisory Panel final report,2017 — heating-use proxy | https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf | See manual source note | `unavailable (manual evidence note)` |
 | [carbon-regional-2019-yt-law](carbon-regional-2019-yt-law.txt) | Yukon Bill33 Carbon Price Rebate Implementation Act — payment rules | https://yukonassembly.ca/sites/default/files/inline-files/34-2-Bill033-Carbon-Price-Rebate-Implementation-Act.pdf | See manual source note | `unavailable (manual evidence note)` |

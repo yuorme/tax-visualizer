@@ -1,0 +1,765 @@
+Title: Cities Towns and Villages Act
+URL: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/cities-towns-and-villages/cities-towns-and-villages.a.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 7c683d9b56bd612b7b7df63c480cabf6d0a537db2976ced5543616cc2a8980a2
+Publication date modified: 2023-05-01
+PDF pages: 1-2,47-48,51-52,60-61 of 97
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 97 ---
+
+CITIES, TOWNS AND VILLAGES ACT
+SNWT 2003,c.22
+In force April 1, 2004;
+SI-001-2004
+LOI SUR LES CITÉS, VILLES ET VILLAGES
+LTN-O 2003, ch. 22
+En vigueur le 1er avril 2004;
+TR-001-2004
+AMENDED BY
+SNWT 2004,c.7
+In force August 4, 2005
+SNWT 2004,c.11
+SNWT 2005,c.15
+SNWT 2011,c.3
+In force May 1, 2011;
+SI-003-2011
+SNWT 2011,c.7
+In force May 1, 2011;
+SI-002-2011
+SNWT 2011,c.8
+SNWT 2011,c.22
+In force October 1, 2013
+SI-002-2013
+SNWT 2018,c.14
+SNWT 2018,c.17
+In force November 30, 2018
+SI-013-2018
+SNWT 2018,c.13
+In force January 8, 2019
+SI-015-2018
+SNWT 2023,c.8
+In force April 1, 2023
+MODIFIÉE PAR
+LTN-O 2004, ch. 7
+En vigueur le 4 août 2005
+LTN-O 2004, ch. 1l
+LTN-O 2005, ch. 15
+LTN-O 2011, ch. 3
+En vigueur le 1er mai 2011;
+TR-003-2011
+LTN-O 2011, ch. 7
+En vigueur le 1er mai 2011;
+TR-002-2011
+LTN-O 2011, ch. 8
+LTN-O 2011, ch. 22
+En vigueur le 1er octobre 2013
+TR-002-2013
+LTN-O 2018, ch. 14
+LTN-O 2018, ch. 17
+En vigueur le 30 novembre 2018
+TR-013-2018
+LTN-O 2018, ch. 13
+En vigueur le 8 janvier 2019
+TR-015-2018
+LTN-O 2023, ch. 8
+En vigueur le 1er avril 2023
+
+--- PDF page 2 of 97 ---
+
+This consolidation is not an official statement of the
+law. It is an office consolidation prepared by
+Legislation Division, Department of Justice, for
+convenience only. The authoritative text of statutes can
+be ascertained from the Revised Statutes of the
+Northwest Territories, 1988 and the Annual Volumes of
+the Statutes of the Northwest Territories.
+Any Certified Bills not yet included in the Annual
+Volumes can be obtained through the Office of the
+Clerk of the Legislative Assembly.
+Certified Bills, copies of this consolidation and other
+G.N.W.T. legislation can be accessed online at
+https://www.justice.gov.nt.ca/en/browse/laws-and-leg
+islation/
+La présente codification administrative ne constitue pas
+le texte officiel de la loi; elle n’est établie qu’à titre
+documentaire par les Affaires législatives du ministère
+de la Justice. Seules les lois contenues dans les Lois
+révisées des Territoires du Nord-Ouest (1988) et dans
+les volumes annuels des Lois des Territoires du Nord-
+Ouest ont force de loi.
+Les projets de loi certifiés ne figurant pas dans les
+volumes annuels peuvent être obtenus en s’adressant au
+bureau du greffier de l’Assemblée législative.
+Les projets de loi certifiés, copies de la présente
+codification administrative et autres lois du G.T.N.-O.
+sont disponibles en ligne à l’adresse suivante :
+https://www.justice.gov.nt.ca/en/browse/laws-and-leg
+islation/
+
+--- PDF page 47 of 97 ---
+
+Conditions in
+specific bylaw
+powers
+(3) The general powers to make a bylaw under
+this section are subject to any conditions on a power to
+make a specific bylaw set out elsewhere in this Act or
+in any other enactment.
+(3) Les pouvoirs généraux conférés par le présent
+article relativement à la prise de règlements
+municipaux sont assujettis aux conditions qui
+s’appliquent au pouvoir de prendre un règlement
+municipal déterminé et qui sont prévues ailleurs dans
+la présente loi ou dans tout autre texte.
+Respect des
+conditions
+s’appliquant à
+la prise de
+règlements
+municipaux
+déterminés
+Effect of
+inconsistency (4) A bylaw that is inconsistent with an enactment
+of the Northwest Territories or Canada, is of no effect
+to the extent of the inconsistency. SNWT 2011,
+c.22,s.83(3).
+(4) Les dispositions des textes des Territoires du
+Nord-Ouest ou du Canada l’emportent sur les
+dispositions incompatibles des règlements municipaux.
+LTN-O 2011, ch. 22, art. 83(3).
+Incompat-
+ibilité
+Tourist Accommodation Tax
+SNWT 2018,c.14,s.2.
+Taxe sur l’hébergement touristique
+LTN-O 2018, ch. 14, art. 2.
+Definitions 70.1. (1) In this section and sections 70.2 to 70.4,
+"daily accommodation rate" means the rate of
+remuneration that a tourist accommodation facility
+charges a person for accommodation within a 24-hour
+period; (prix de l’hébergement quotidien)
+"tourist accommodation facility" means any premises
+where accommodation is provided for remuneration;
+(établissement d’hébergement touristique)
+"tourist accommodation tax" means a tourist
+accommodation tax imposed under subsection (2).
+(taxe sur l’hébergement touristique)
+70.1. (1) Les définitions qui suivent s’appliquent au
+présent article et aux articles 70.2 à 70.4.
+«établissement d’hébergement touristique» Tout local
+où l’hébergement est fourni moyennant rémunération.
+(tourist accommodation facility)
+«prix de l’hébergement quotidien» Prix qu’un
+établissement d’hébergement touristique exige pour
+l’hébergement au cours d’une période de 24 heures.
+(daily accommodation rate)
+«taxe sur l’hébergement touristique» Taxe sur
+l’hébergement touristique imposée en application du
+paragraphe (2). (tourist accommodation tax)
+Définitions
+Authority to
+make bylaw (2) Subject to this section, a council may, by
+means of a bylaw, impose a tourist accommodation tax
+upon a person who provides remuneration for
+accommodation at a tourist accommodation facility
+within the municipality.
+(2) Sous réserve du présent article, le conseil
+peut, par règlement municipal, imposer une taxe sur
+l’hébergement touristique à la personne qui verse une
+rémunération pour être hébergée dans un établissement
+d’hébergement touristique sur le territoire de la
+municipalité.
+Pouvoir de
+prendre des
+règlements
+municipaux
+What bylaw
+must state (3) A bylaw made under subsection (2) must state
+(a) the subject of the tax to be imposed;
+(b) the rate of tax or the amount payable,
+subject to subsection (4); and
+(c) the manner in which the tax is to be
+collected, including the designation of
+any persons or entities who are
+authorized to collect the tax as agents for
+the municipal corporation and any
+collection obligations of the persons or
+entities who are required to collect the
+tax.
+(3) Le règlement municipal pris en vertu du
+paragraphe (2) indique ce qui suit :
+a) l’objet de la taxe qui sera imposée;
+b) le taux de la taxe ou le montant à payer,
+sous réserve du paragraphe (4);
+c) le mode de perception de la taxe, y
+compris la désignation des personnes ou
+des entités qui sont autorisées à la
+percevoir à titre de mandataires de la
+municipalité et les obligations de
+perception de celles qui sont tenues de
+percevoir la taxe.
+Contenu
+du règlement
+municipal
+Maximum rate (4) A council shall not impose a tax under this
+section that exceeds 4% of the daily accommodation
+rate.
+(4) Le conseil n’impose pas de taxe en vertu du
+présent article qui dépasse 4 % du prix d’hébergement
+quotidien.
+Taux maximal
+31
+
+--- PDF page 48 of 97 ---
+
+Exclusions (5) A tourist accommodation tax must not be
+imposed under this section if
+(a) the accommodation is renumerated for
+more than 30 continuous days;
+(b) the daily accommodation rate is less than
+$20 per night; or
+(c) the subject of the tax is
+(i) the Government of the Northwest
+Territories,
+(ii) a public agency or an other
+reporting body as defined in
+subsection 1(1) of the Financial
+Administration Act,
+(iii) a person or his or her family, being
+accommodated as a result of
+medical travel,
+(iv) a person staying at a hospital or
+health care facility, or
+(v) any other class of prescribed
+persons or bodies.
+(5) La taxe sur l’hébergement touristique n’est pas
+imposée en vertu du présent article dans l’un ou l’autre
+des cas suivants :
+a) l’hébergement est rémunéré pour un séjour
+ininterrompu de plus de 30 jours;
+b) le prix d’hébergement quotidien est de
+moins de 20 $ la nuit;
+c) l’objet de la taxe est, selon le cas :
+(i) le gouvernement des Territoires du
+Nord-Ouest,
+(ii) un organisme public ou une autre
+entité comptable au sens du
+paragraphe 1(1) de la Loi sur la
+gestion des finances publiques,
+(iii) une personne ou sa famille, hébergée
+dans le cadre d’un voyage pour soins
+médicaux,
+(iv) une personne séjournant à l’hôpital
+ou dans un établissement de soins de
+santé,
+(v) toute autre catégorie de personnes ou
+d’organismes visés par règlement.
+Exclusions
+Other contents
+of bylaw (6) A bylaw made under subsection (2) may
+provide for
+(a) exemptions from the tax;
+(b) rebates of tax;
+(c) penalties for failing to comply with the
+bylaw;
+(d) interest on outstanding taxes or penalties;
+(e) the assessment of outstanding tax,
+penalties or interest;
+(f) audit and inspection powers;
+(g) the establishment and use of dispute
+resolution mechanisms;
+(h) the establishment and use of such
+enforcement measures as the municipal
+corporation considers appropriate, if an
+amount assessed for outstanding tax,
+penalties or interest remains unpaid after
+it is due; and
+(i) such other matters as the council
+considers appropriate.
+(6) Le règlement municipal pris en vertu du
+paragraphe (2) peut prévoir ce qui suit :
+a) des exonérations de la taxe;
+b) des allègements de la taxe;
+c) des pénalités en cas de défaut de se
+conformer au règlement municipal;
+d) des intérêts sur les taxes ou les pénalités
+impayées;
+e) l’établissement d’une cotisation pour la
+taxe, les pénalités ou les intérêts impayés;
+f) des pouvoirs de vérification et
+d’inspection;
+g) la mise en oeuvre et l’utilisation de
+modes alternatifs de règlement des
+conflits;
+h) la mise en oeuvre et l’utilisation des
+mesures d’exécution que la municipalité
+estime appropriées si un montant de la
+cotisation établie pour la taxe, les
+pénalités ou les intérêts impayés reste
+impayé après sa date d’échéance;
+i) les autres questions que le conseil estime
+appropriées.
+Contenu
+facultatif du
+règlement
+municipal
+Agreement (7) A municipal corporation may, subject to the
+regulations, enter into an agreement with another
+person
+(a) authorizing the collection of a tourist
+accommodation tax; and
+(7) La municipalité peut, sous réserve des
+règlements, conclure un accord avec une autre
+personne :
+a) d’une part, autorisant la perception d’une
+taxe sur l’hébergement touristique;
+Accord
+32
+
+--- PDF page 51 of 97 ---
+
+territory or a recognized technical or
+professional organization, and require
+compliance with the code or standard;
+(d) deal with any activity or thing in different
+ways, divide each of them into classes
+and deal with each class in different
+ways;
+(e) establish fees or other charges for
+products, programs, services, public
+utilities, infrastructure and facilities
+provided or done by the municipal
+corporation or for the use of property
+under the ownership, direction,
+management or control of the municipal
+corporation;
+(f) provide for a system of licences, permits
+or approvals, including
+(i) establishing fees that may be in the
+nature of a reasonable tax for the
+activity authorized or for the
+purpose of raising revenue,
+(ii) establishing higher fees for non-
+residents,
+(iii) prohibiting any activity or thing
+until a licence, permit or approval
+has been granted,
+(iv) providing that terms and conditions
+may be imposed on any licence,
+permit or approval, and specifying
+the nature of the terms and
+conditions and who may impose
+them,
+(v) setting out the conditions that must
+be met before a licence, permit or
+approval is granted or renewed, the
+nature of the conditions and who
+may impose them, and
+(vi) providing for the duration of
+licences, permits and approvals and
+for their suspension or cancellation
+for a failure to comply with a term
+or condition or the bylaw or for any
+other reason specified in the bylaw;
+(g) provide for a right of appeal and specify
+the body that is to decide the appeal and
+related matters, unless a right of appeal is
+already provided in an enactment;
+(h) provide for procedures, including
+inspections, for determining whether
+bylaws are being complied with; and
+(i) provide remedies for contraventions of
+bylaws.
+ou d’un autre territoire ou par un
+organisme technique ou professionnel
+reconnu, et exiger l’observation de ce
+code ou de cette norme;
+d) traiter les activités ou les autres choses de
+différentes manières, diviser chacune
+d’entre elles en catégories et traiter
+chaque catégorie de différentes façons;
+e) fixer des droits ou d’autres frais pour les
+produits, les programmes, les services
+publics et autres, les infrastructures et les
+installations que fournit ou qu’offre la
+municipalité ou pour l’utilisation de biens
+relevant d’elle;
+f) prévoir un système de licences, de permis
+ou d’autorisations et, notamment :
+(i) fixer des droits pouvant correspondre à
+une taxe raisonnable pour l’activité
+autorisée ou aux fins de l’obtention de
+recettes,
+(ii) fixer des droits plus élevés pour les non-
+résidents,
+(iii) interdire toute activité ou chose jusqu’à
+ce qu’ait été accordé une licence, un
+permis ou une autorisation,
+(iv) prévoir l’imposition de conditions
+relativement à une licence, à un permis
+ou à une autorisation, en préciser la
+nature et désigner la personne qui peut
+les imposer,
+(v) énoncer les conditions qui doivent être
+remplies avant qu’une licence, qu’un
+permis ou qu’une autorisation soit
+accordé ou renouvelé, en préciser la
+nature et désigner la personne qui peut
+les imposer,
+(vi) prévoir la période de validité des
+licences, des permis et des autorisations
+ainsi que leur suspension ou leur
+annulation en cas de défaut d’observation
+d’une condition ou d’une de ses
+dispositions ou pour tout autre motif qu’il
+précise;
+g) sauf si un droit d’appel est déjà prévu par
+un texte, prévoir un tel droit et désigner
+l’organisme qui doit trancher l’appel et
+les questions connexes;
+h) prévoir les mesures — y compris les
+inspections — permettant de déterminer
+si les règlements municipaux sont
+observés;
+35
+
+--- PDF page 52 of 97 ---
+
+i) prévoir des recours en cas de
+co nt r a ve nt i o n a u x rè gle me nts
+municipaux.
+Bylaw Procedures Formalités s’appliquant aux
+règlements municipaux
+Amending or
+repealing
+bylaw
+73. (1) Council may, by bylaw, amend or repeal a
+bylaw.
+73. (1) Le conseil peut, par règlement municipal,
+modifier ou abroger un autre règlement municipal.
+Modification
+ou abrogation
+des règlements
+municipaux
+Limit on
+amendment or
+repeal
+(2) The power of council to amend or repeal a
+bylaw is subject to the same conditions as the power to
+make the bylaw.
+(2) Le pouvoir de modifier ou d’abroger un
+règlement municipal est assujetti aux conditions
+rattachées à la prise d’un tel règlement.
+Restriction
+Readings of
+bylaws 74. (1) A bylaw must have three distinct and separate
+readings to be effective.
+74. (1) Les règlements municipaux doivent faire
+l’objet de trois lectures distinctes avant de prendre
+effet.
+Lecture des
+règlements
+municipaux
+Number of
+readings at
+meeting of
+council
+(2) A bylaw may not receive more than two
+readings at any one meeting of council, unless all
+council members are present and agree to give the
+bylaw third reading at the meeting.
+(2) Il est interdit au conseil de procéder à plus de
+deux lectures d’un règlement municipal lors d’une
+même séance, à moins que tous ses membres ne soient
+présents et qu’ils ne conviennent de procéder à la
+troisième lecture.
+Nombre de
+lectures lors
+d’une séance
+du conseil
+Requirement
+for written
+bylaw
+(3) A bylaw must be in writing before it may
+receive first reading.
+(3) Le conseil ne peut procéder à la première
+lecture d’un règlement municipal que si celui-ci revêt
+la forme écrite.
+Forme
+écrite
+Requirements
+for bylaws 75. (1) To be effective, a bylaw must
+(a) be in writing;
+(b) be under the corporate seal of the
+municipal corporation;
+(c) be signed by the mayor or other presiding
+council member; and
+(d) bear a certification by the senior
+administrative officer that the bylaw has
+been made in accordance with the
+requirements of this Act and the bylaws
+of the municipal corporation.
+75. (1) Pour prendre effet, les règlements municipaux
+doivent, à la fois :
+a) revêtir la forme écrite;
+b) porter le sceau de la municipalité;
+c) porter la signature du maire ou de tout
+autre membre du conseil assumant la
+présidence;
+d) porter une attestation du directeur général
+selon laquelle ils ont été pris en
+conformité avec les exigences énoncées
+dans la présente loi et dans les
+règlements de la municipalité.
+Exigences
+relatives aux
+règlements
+municipaux
+Date bylaw
+takes effect (2) Subject to this Act, a bylaw takes effect on the
+date it meets the requirements of subsection (1) or at
+such later date as may be specified in the bylaw.
+(2) Sous réserve des autres dispositions de la
+présente loi, les règlements municipaux entrent en
+vigueur à la date à laquelle ils remplissent les
+exigences énoncées au paragraphe (1) ou à toute date
+ultérieure qu’ils peuvent préciser.
+Date d’entrée
+en vigueur des
+règlements
+municipaux
+Proof (3) A copy of a bylaw under the corporate seal of
+the municipal corporation and certified by the senior
+administrative officer to be a true copy is admissible in
+evidence without further proof of validity.
+SNWT 2011,c.7,Sch.B,s.3.
+(3) Toute copie d’un règlement municipal portant
+le sceau de la municipalité et certifiée conforme par le
+directeur général est admissible en preuve sans qu’il
+soit nécessaire de fournir d’autres preuves de sa
+validité.
+Preuve
+36
+
+--- PDF page 60 of 97 ---
+
+Action on
+expiration of
+franchise
+(5) If a public utility franchise is not renewed, a
+municipal corporation may, with the approval of the
+Minister, purchase any or all of the rights under the
+franchise and any or all property used in connection
+with the franchise on terms agreed upon by the parties
+or, failing agreement, on terms determined by a sole
+arbitrator under the Arbitration Act.
+(5) En cas de non-renouvellement de la
+concession de service public, la municipalité peut,
+avec l’approbation du ministre, acheter en tout ou en
+partie les droits que confère la concession ainsi que les
+biens utilisés dans le cadre de celle-ci, aux conditions
+dont conviennent les parties ou, à défaut d’accord
+entre elles, aux conditions que fixe un arbitre unique
+nommé sous le régime de la Loi sur l’arbitrage.
+Mesures prises
+à l’expiration
+de la
+concession
+Limitations on Powers Restrictions relatives aux pouvoirs
+Prohibition on
+exemptions 92. Unless specifically authorized by an enactment, no
+municipal corporation may grant a specific person an
+exemption from
+(a) any tax, rate, rent or other charge payable
+to the municipal corporation; or
+(b) the application of a bylaw.
+92. À moins d’être expressément autorisée à le faire
+par un texte, la municipalité ne peut exempter une
+personne déterminée des impôts, des taxes, des tarifs,
+des loyers ou des autres frais qui lui sont payables ni
+soustraire cette personne à l’application d’un
+règlement municipal.
+Interdiction
+s’appliquant
+aux
+exemptions
+Limit on
+powers after
+election day
+93. (1) During the period commencing on election
+day and ending on the first day the term of new council
+members can begin, no council or council member may
+(a) make a resolution or bylaw that will
+result, directly or indirectly, in an
+expenditure not set out in the budget for
+the current fiscal year;
+(b) enter into a contract or obligation on
+behalf of the municipal corporation; or
+(c) appoint or dismiss any officer.
+93. (1) Au cours de la période commençant le jour du
+scrutin et se terminant le premier jour où le mandat des
+nouveaux membres du conseil peut commencer, il est
+interdit au conseil et à ses membres :
+a) d’adopter une résolution ou un règlement
+municipal qui entraînerait, directement
+ou indirectement, une dépense non
+prévue dans le budget de l’exercice en
+cours;
+b) de conclure un contrat ou de contracter
+une obligation au nom de la municipalité;
+c) de nommer ou de destituer un agent.
+Restrictions
+s’appliquant
+après le jour
+du scrutin
+Exception (2) Notwithstanding subsection (1), council and
+council members may do those things referred to in
+that subsection if
+(a) it is in the public interest and is urgently
+required; or
+(b) it is authorized by a bylaw made before
+the election day.
+SNWT 2011,c.7,Sch.B,s.6.
+(2) Par dérogation au paragraphe (1), le conseil et
+ses membres peuvent accomplir les actes mentionnés
+à ce paragraphe si l’intérêt public le commande et
+qu’il faille agir d’urgence ou si ces actes sont autorisés
+par un règlement municipal pris avant le jour du
+scrutin. LTN-O 2011, ch. 7, ann. B, art. 6.
+Exception
+PART 5
+FINANCIAL AFFAIRS
+PARTIE 5
+AFFAIRES FINANCIÈRES
+Budgets Budgets
+Fiscal year 94. The fiscal year for a municipal corporation is the
+calendar year.
+94. L’exercice de la municipalité correspond à l’année
+civile.
+Exercice
+Adoption of
+budget 95. (1) Council shall, before each fiscal year, adopt a
+budget for the fiscal year.
+95. (1) Avant chaque exercice, le conseil adopte un
+budget pour l’exercice.
+Adoption du
+budget
+Content of
+budget (2) The budget must include estimates of
+(a) all expenditures to be incurred by the
+municipal corporation, including
+(2) Le budget comprend des prévisions
+concernant :
+a) les dépenses que la municipalité doit
+Contenu du
+budget
+44
+
+--- PDF page 61 of 97 ---
+
+(i) payments in respect of debts,
+(ii) operating expenditures,
+(iii) capital expenditures, and
+(iv) grants;
+(b) all revenues to be received by the
+municipal corporation, including
+(i) fees and charges for services, public
+utilities and facilities, and
+(ii) grants and contributions;
+(c) any sum required to meet a deficit
+incurred by the municipal corporation in
+the preceding fiscal year; and
+(d) any taxes that may be collected by the
+municipal corporation and forwarded
+under the Property Assessment and
+Taxation Act or the Education Act.
+engager, y compris :
+(i) les paiements relatifs aux dettes,
+(ii) les dépenses de fonctionnement,
+(iii) les dépenses en immobilisations,
+(iv) les subventions;
+b) les recettes que la municipalité doit
+recevoir, y compris :
+(i) les frais afférents aux services, y
+compris les services publics, et aux
+installations,
+(ii) les subventions et les contributions;
+c) les sommes dont la municipalité a besoin
+pour combler un déficit enregistré au
+cours de l’exercice précédent;
+d) les impôts que la municipalité peut
+recevoir et transmettre sous le régime de
+la Loi sur l’évaluation et l’impôt fonciers
+ou de la Loi sur l’éducation.
+Guidelines (3) A municipal corporation must follow any
+guidelines issued by the Minister regarding the form
+and content of budgets.
+(3) La municipalité suit les directives que le
+ministre donne, le cas échéant, au sujet de la forme et
+du contenu des budgets.
+Directives
+Public
+access
+to budgets
+96. (1) A municipal corporation shall make a copy of
+the current budget available to the public.
+96. (1) La municipalité met à la disposition du public
+une copie du budget de l’exercice en cours.
+Examen du
+budget par le
+public
+Forwarding
+copy of budget (2) The senior administrative officer shall forward
+a copy of the budget to the Minister within 10 days
+after its adoption.
+(2) Le directeur général transmet une copie du
+budget au ministre dans les 10 jours suivant son
+adoption.
+Transmission
+d’une copie du
+budget
+Surplus 97. (1) A municipal corporation may save any surplus
+at the end of a fiscal year for use in future fiscal years.
+97. (1) La municipalité peut conserver tout excédent
+enregistré à la fin d’un exercice pour les besoins des
+exercices futurs.
+Excédent
+Deficit (2) A municipal corporation shall eliminate any
+deficit at the end of a fiscal year by the end of the next
+fiscal year, unless the deficit is authorized by its debt
+management plan.
+(2) Tout déficit de fin d’exercice est éliminé par
+la municipalité au plus tard à la fin de l’exercice
+suivant, à moins que le déficit ne soit autorisé par le
+plan de gestion de la dette.
+Déficit
+Expenditures and Disbursements Dépenses et déboursements
+Expenditure
+control 98. (1) No person shall, on behalf of the municipal
+corporation, incur an expenditure that is not included
+in, or is inconsistent with, the budget for the fiscal
+year.
+98. (1) Nul ne peut engager au nom de la
+municipalité une dépense qui n’est pas prévue dans le
+budget de l’exercice ou qui est incompatible avec ce
+budget.
+Contrôle des
+dépenses
+Exception (2) A person may incur an expenditure on behalf
+of the municipal corporation, notwithstanding that
+council has not yet adopted a budget or that the
+expenditure is not provided for in, or is inconsistent
+with, the budget if
+(a) the municipal corporation is legally
+obligated to incur the expenditure; or
+(2) Même si le conseil n’a pas encore adopté un
+budget ou même si une dépense déterminée n’est pas
+prévue dans le budget ou est incompatible avec celui-
+ci, une personne peut engager au nom de la
+municipalité cette dépense dans les cas suivants :
+a) la municipalité est légalement tenue de
+l’engager;
+Exception
+45

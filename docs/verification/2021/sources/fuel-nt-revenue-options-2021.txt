@@ -1,0 +1,41 @@
+Title: BUDGET DIALOGUE 2021
+URL: https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_dialogue_2021-_revenue_options.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: 2a1e7f411baf1c307e7f7c686eb66510ad53052c819840fa065f70fdc48ab17a
+Publication date modified: 2021-06-18
+PDF pages: 19 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 46 ---
+
+Budget Dialogue 2021 Revenue Options Page 13
+Other Taxes
+a. Fuel tax
+Fuel tax is levied on all fuels except propane, natural gas and heating fuel.
+Unlike most provinces where fuel tax exemptions or rebates are available for fuel used
+off-road, the NWT fuel tax is based on how the fuel is used regardless of where it is
+used. The NWT remains one of the few jurisdictions in Canada that taxes fuel used in
+production in addition to fuel used in transportation. The NWT on-highway gasoline
+tax is ad valorem (17 per cent of the prescribed retail price) and the tax rates for all
+other fuels except aviation fuel are a percentage of the on-highway gasoline tax rate.
+The aviation fuel tax rate is set at one cent per litre.
+The prescribed (set in regulations) retail on-highway gasoline price has not changed
+since 1997 and therefore the NWT fuel taxes have also not increased due to concerns
+about the impact of higher taxes on the territorial economy. NWT gasoline and motive
+diesel tax rates are comparable to those in other provinces and territories (Table 1).
+Current fuel tax rates are shown in Table 5.
+Table 5: NWT Fuel Tax Rates
+Factor4 Tax per litre
+On-Highway gasoline1 $0.107
+Off-Highway gasoline2 0.60 $0.064
+Motive diesel 0.85 $0.910
+Non-Motive diesel3 0.29 $0.031
+Railway diesel 1.07 $0.114
+Aviation $0.010
+1 The on-highway tax rate applies in communities served by the NWT highway system.
+2 The off-highway rate applies in communities not served by NWT all-weather roads.
+3 The non-motive tax rate applies to fuel used in stationary equipment such as power generation and pumps.
+4 Section 2(1) of the Petroleum Products and Carbon Tax Act sets tax rates for off-highway gasoline, motive
+diesel, non-motive diesel, and railway diesel as the on-highway gasoline tax rate times the factor shown. The
+aviation fuel tax rate is set at 1 cent per litre.
