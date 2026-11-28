@@ -1,0 +1,16 @@
+Title: NU Acts Table C p.134: relief amendment history (official web-reader evidence)
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/4632
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+PDF page 134 of 150, printed page 134, Table C; updated January 31, 2018.
+Under Senior Citizens and Disabled Persons Property Tax Relief, the section 4 row
+records that the replacement in S.Nu. 2006,c.12,s.4 never came into force and was
+repealed by S.Nu. 2010,c.27,s.4. The operative replacement is S.Nu. 2010,c.27,s.3.
+The 2017 amendment to section 1 is marked French-only.
+This table contradicts treating the 2006 future/deemed-exemption text printed in
+the older consolidation as a live or still-pending automatic full exemption.
+It does not set a recipient percentage or cap for any historical tax year.

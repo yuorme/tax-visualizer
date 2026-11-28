@@ -1,0 +1,15 @@
+Title: 2019 Workers Compensation amendment s.37 (official web-reader evidence)
+URL: https://www.nunavutlegislation.ca/in/file-download/download/public/2362
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Printed page 10, S.Nu. 2019,c.23, sections 37-38.
+Section 37 changes the workers-compensation limb of the property relief Act's
+disabled-person definition to include impairment as well as disability.
+It does not amend senior age, owner residence, the municipal bylaw authority,
+the general-area exemption authority or a recipient amount.
+Section 38 leaves commencement to an order; assent alone does not commence it.
+See the separate 2020 SI-001-2020 cache for the February 13, 2020 commencement.

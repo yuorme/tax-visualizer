@@ -1,0 +1,17 @@
+Title: NU renewal form revised June 2021 (official web-reader evidence)
+URL: https://www.gov.nu.ca/sites/default/files/documents/2025-11/senior_citizens_and_people_with_disabilities_property_tax_relief_scpdptr_renewal_application_1__3_.pdf
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Heading: revised June 2021, FIN-PROPERTY-SCPDPTREAPP-202106.
+Introductory paragraph: this simplified annual renewal is sent after a successful
+prior-year application because supporting documents have been retained.
+Part I: confirm continuing owner/part-owner status and at least 184 days' residence.
+Instructions instead use "more than 184 days per year". The difference at exactly
+184 days is unresolved; do not silently encode the stricter wording.
+The form requires GN approval. It gives no award percentage or dollar ceiling.
+The June 2021 revision label at a 2025 upload URL does not prove when simplified
+renewals began or that the residence test changed in June 2021.

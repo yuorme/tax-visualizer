@@ -1,0 +1,19 @@
+Title: NU relief application dated June 2021, French (official web-reader evidence)
+URL: https://www.gov.nu.ca/sites/default/files/documents/2022-11/final_application_form_-_senior_citizens_and_people_with_disabilities_property_tax_relief-FR.pdf
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Opening section, beside the contact block; document marked revised June 2021,
+FIN-PROPERTY-SCPDPTR-2021006. English translation of the official French summary:
+Relief is equivalent to the current-year property tax for seniors and people with
+disabilities who own their home wholly or partly and live there at least 184 days
+per year. An application is required every year to verify continuing eligibility.
+The original French text locates the award in the phrase:
+"équivalent à celui de l'année en cours".
+This is evidence of wording in a revision dated June 2021, held at a 2022 upload
+URL. It does not establish a legal start date or a change taking effect in June.
+Only the opening indexed extract was retrievable; page numbering and the complete
+French PDF were unavailable. Do not cite uninspected later sections of this copy.
