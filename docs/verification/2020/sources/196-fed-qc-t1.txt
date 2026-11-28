@@ -1,0 +1,68 @@
+Title: CRA 2020 Quebec-resident federal T1: Schedule 2 prior-credit subtotal
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: f2dc9537f809f5bdd02fbcd7abe71bfa07987f240edd960f421a44839e2a053a
+Publication date modified: 2021-01-18
+PDF pages: 6 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 8 ---
+
+Protected B when completed
+Part B – Federal non-refundable tax credits (continued)
+80Enter the subtotal amount from line 79 on the previous page.
+Base CPP or QPP contributions:
+30800 81
+through employment income
+(complete Schedule 8 or Form RC381, whichever applies) (maximum $2,980.80) + •
+31000 82
+on self-employment and other earnings
+(complete Schedule 8 or Form RC381, whichever applies) + •
+Employment insurance premiums:
+31200 83through employment (see line 31200 in the guide) (maximum $650.40) + •
+31217 84on self-employment and other eligible earnings (complete Schedule 13) + •
+31205 85
+Provincial parental insurance plan (PPIP) premiums paid
+(amount from box 55 of all T4 slips) (maximum $387.79) + •
+31210 86PPIP premiums payable on employment income (complete Schedule 10) + •
+31215 87PPIP premiums payable on self-employment income (complete Schedule 10) + •
+31220 88Volunteer firefighters' amount (go to canada.ca/lines-31220-31240) +
+31240 89Search and rescue volunteers' amount (go to canada.ca/lines-31220-31240) +
+31260 90
+Canada employment amount (enter $1,245 or the total of your employment income you reported
+on lines 1 and 2, whichever is less) +
+31270 91Home buyers' amount (go to canada.ca/line-31270) +
+31285 92
+Home accessibility expenses (go to canada.ca/line-31285)
+(complete the Worksheet for the return) (maximum $10,000) +
+31300 93Adoption expenses (go to canada.ca/line-31300) +
+31350 94Digital news subscription expenses (maximum $500) +
+31400 95Pension income amount (complete the Worksheet for the return) (maximum $2,000) +
+31600 96
+Disability amount (for self)
+(claim $8,576 or if you were under 18 years of age, complete the Worksheet for the return) +
+31800 97Disability amount transferred from a dependant (complete the Worksheet for the return) +
+31900 98Interest paid on your student loans (see Guide P105) +
+32300 99Your tuition, education, and textbook amounts (complete Schedule 11) +
+32400 100Tuition amount transferred from a child +
+32600 101Amounts transferred from your spouse or common-law partner (complete Schedule 2) +
+33099 102
+Medical expenses for self, spouse or common-law partner, and
+your dependent children born in 2003 or later
+103Enter $2,397 or 3% of line 51, whichever is less. –
+104Line 102 minus line 103 (if negative, enter "0") =
+33199 105
+Allowable amount of medical expenses for other dependants
+(complete the Worksheet for the return) +
+33200 106Add lines 104 and 105. =
+Ż +
+33500 107Add lines 80 to 101, and line 106. =
+108Federal non-refundable tax credit rate ×
+33800 109Multiply line 107 by line 108. =
+34900 110Donations and gifts (complete Schedule 9) +
+35000 111Total federal non-refundable tax credits
+Add lines 109 and 110.
+Enter this amount on line 115 on the next page. =
+5005-R E (20) Page 6 of 8
+15%
