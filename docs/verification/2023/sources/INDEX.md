@@ -15,6 +15,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nb-guide](241-nb-guide.txt) | CRA 5004-PC: New Brunswick tax information for 2023 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5004-pc/5004-pc-23e.pdf | 2026-11-28 | `b06438531fc4b73c519d9aac1a8e1e9b8c952ae0299db0223e6bdbf7f832bcce` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (23) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-23e.pdf | 2026-11-28 | `140604e8bc3324b638d220fb9cb72cecca21e711fb1affd3207d969ec0c9d4b4` |
 | [239-fed-s8](239-fed-s8.txt) | 2023 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-23e.pdf | 2026-11-28 | `0f7f07613ae78468643567d4bc8369de9fff6e3dbb0cd8a3e68762be459153d2` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2023 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-23e.pdf | 2026-11-28 | `d0c5eb3602b07aba94c9bd4b9ae48e2b9b966e297ed868a11b773cbf2383b6ab` |

@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-nb-guide](241-nb-guide.txt) | CRA 5004-PC: New Brunswick tax information for 2024 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5004-pc/5004-pc-24e.pdf | 2026-11-28 | `9bae82d9b6ab2cc88e1086270fc2bbe8973eb4c674076312481253e77793601c` |
 | [239-fed-cpp-annual-2024](239-fed-cpp-annual-2024.txt) | ESDC CPP annual report 2023 to 2024 | https://www.canada.ca/en/employment-social-development/programs/pensions/reports/annual-2024.html | 2026-11-28 | `cc05d21a9c3f6b8f5b1ac1fd02bc7df7aa76dcd1b9725f89778d783299517cca` |
 | [239-fed-cpt30](239-fed-cpt30.txt) | CPT30 E (24) CPP stop election and revocation | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/cpt30/cpt30-24e.pdf | 2026-11-28 | `b9e9c35f8eed2684e609d6f7a41834311e5acfc7dcd4316f84cdb4cf3a828ffa` |
 | [239-fed-s8](239-fed-s8.txt) | 2024 Schedule 8 CPP Contributions and Overpayment | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-24e.pdf | 2026-11-28 | `128594ce13b522ec8109ee6e91d861294febdc88d9a5e984434e28e963822b0a` |
