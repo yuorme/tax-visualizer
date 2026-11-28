@@ -1,0 +1,154 @@
+Title: ESDC CPP and OAS stats book 2022, published quarterly maxima and top-ups
+URL: https://publications.gc.ca/collections/collection_2022/edsc-esdc/Em9-7-2022-eng.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 87d6fd90d2e694d6f9f1fa4cc96ca16fd05b624a6c03b09a12e2dad978673196
+Publication date modified: 2023-03-08
+PDF pages: 83-84 of 158
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 83 of 158 ---
+
+TABLE 26.G OLD AGE SECURITY BENEFITS - MAXIMUM MONTHLY RATES
+TABLEAU 26.G PRESTATIONS DE LA SÉCURITÉ DE LA VIEILLESSE - TAUX MENSUELS MAXIMAUX
+Old Age Security Indexation
+Year Month Pension (OAS) Rate
+Année Mois Supplement Equivalent Extended and
+for the Survivor Survivor
+Taux
+Supplément Prolongée et d'indexation
+pour le survivant Survivant
+Maximum Maximum Maximum Maximum
+Basic OAS Top-Up amount1 Top-Up amount1 Top-Up amount1 Top-Up Amount amount1
+Montant de Prestation Montant Prestation Montant Prestation Montant Prestation Montant
+base de la SV complémentaire maximal1 complémentaire maximal1 complémentaire maximal1 complémentaire Montant maximal1
+$ $ $ $ $ $ $ $ $ %
+2018 Jan.\Jan. 586.66 135.71 876.23 38.47 527.48 38.47 1,114.14 135.71 605.71 1,328.08 0.2
+April\Avril 589.59 136.39 880.61 38.66 530.12 38.66 1,119.71 136.39 608.74 1,334.72 0.5
+July\Juil. 596.67 138.03 891.18 39.12 536.48 39.12 1,133.15 138.03 616.04 1,350.74 1.2
+Oct.\Oct. 600.85 139.00 897.42 39.39 540.23 39.39 1,141.08 139.00 620.35 1,360.20 0.7
+2019 Jan.\Jan. 601.45 139.14 898.32 39.43 540.77 39.43 1,142.22 139.14 620.97 1,361.56 0.1
+April\Avril 601.45 139.14 898.32 39.43 540.77 39.43 1,142.22 139.14 620.97 1,361.56 0.0
+July\Juil. 607.46 140.53 907.30 39.82 546.17 39.82 1,153.63 140.53 627.18 1,375.17 1.0
+Oct.\Oct. 613.53 141.94 916.38 40.22 551.63 40.22 1,165.16 141.94 633.45 1,388.92 1.0
+2020 Jan.\Jan. 613.53 141.94 916.38 40.22 551.63 40.22 1,165.16 141.94 633.45 1,388.92 0.0
+April\Avril 613.53 141.94 916.38 40.22 551.63 40.22 1,165.16 141.94 633.45 1,388.92 0.0
+July\Juil. 613.53 141.94 916.38 40.22 551.63 40.22 1,165.16 141.94 633.45 1,388.92 0.0
+Oct.\Oct. 614.14 142.08 917.29 40.26 552.18 40.26 1,166.32 142.08 634.08 1,390.30 0.1
+2021 Jan.\Jan. 615.37 142.36 919.12 40.34 553.28 40.34 1,168.65 142.36 635.35 1,393.08 0.2
+April\Avril 618.45 143.07 923.71 40.54 556.04 40.54 1,174.49 143.07 638.53 1,400.05 0.5
+July\Juil. 626.49 144.93 935.72 41.07 563.27 41.07 1,189.76 144.93 646.83 1,418.25 1.3
+Oct.\Oct. 635.26 146.96 948.82 41.64 571.15 41.64 1,206.41 146.96 655.89 1,438.11 1.4
+2022 Jan.\Jan. 642.25 148.58 959.26 42.10 577.43 42.10 1,219.68 148.58 663.10 1,453.93 1.1
+April\Avril 648.67 150.07 968.86 42.52 583.20 42.52 1,231.87 150.07 669.73 1,468.47 1.0
+(1) The maximum amount includes the new top-ups for the GIS and the Allowances effective July 1, 2011. (1) Le montant maximal inclut les nouvelles prestations complémentaires au SRG et aux Allocations entrées en vigueur le 1er juillet 2011.
+(1) (1) (1)
+Guaranteed Income Supplement (GIS) Allowance (ALW) Allowance for the Survivor (ALS)
+Supplément de revenu garanti (SRG) Allocation (ALC) Allocation au Survivant (ALS)
+No Spouse or Common-law partner,
+Spouse or Common-law partner of
+someone who does not receive an
+OAS pension
+Spouse or Common-law partner of
+someone who receives an OAS
+pension or an Allowance
+Spouse or Common-law partner of
+someone who receives the GIS
+Pension de la
+sécurité de la
+vieillesse (SV)
+Sans époux ou conjoint de fait,
+Époux ou conjoint de fait d'une
+personne qui ne reçoit pas de
+pension de la SV
+Époux ou conjoint de fait d'une
+personne qui reçoit une pension de la
+SV ou une Allocation
+Époux ou conjoint de fait d'une
+personne qui reçoit le SRG
+OAS Historical
+Seniors and Pensions Policy Secretariat
+Employment and Social Development Canada
+Fall 2022
+Secrétariat des politiques sur les aînés et les pensions
+Emploi et Développement social Canada
+Automne 2022
+
+--- PDF page 84 of 158 ---
+
+TABLE 26.H OLD AGE SECURITY BENEFITS - MAXIMUM MONTHLY RATES
+TABLEAU 26.H PRESTATIONS DE LA SÉCURITÉ DE LA VIEILLESSE - TAUX MENSUELS MAXIMAUX
+Old Age Security Old Age Security Indexation
+Year Month Pension (OAS) Pension (OAS) Rate
+(2)
+Année Mois Supplement Equivalent Extended and
+for the Survivor Survivor
+Taux
+Supplément Prolongée et d'indexation
+pour le survivant Survivant
+Maximum Maximum Maximum Maximum
+Old Age Security Pension Old Age Security Pension Top-Up amount1 Top-Up amount1 Top-Up amount1 Top-Up Amount amount1
+(age 65 to 74) (age 75 and over)
+Pension de la sécurité de la vieillesse Pension de la sécurité de la vieillesse Prestation Montant Prestation Montant Prestation Montant Prestation Montant
+(à l'âge de 65 ans à 74 ans) (à l'âge de 75 ans et plus) complémentaire maximal1 complémentaire maximal1 complémentaire maximal1 complémentaire Montant maximal1
+$ $ $ $ $ $ $ $ $ $ %
+2022 July\Juil. 666.83 733.51 154.27 995.99 43.71 599.53 43.71 1,266.36 154.27 688.48 1,509.58 2.8
+Oct.\Oct. 685.50 754.05 158.59 1,023.88 44.93 616.31 44.93 1,301.81 158.59 707.76 1,551.85 2.8
+2023 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2024 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2025 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2026 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2027 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+2028 Jan.\Jan.
+April\Avril
+July\Juil.
+Oct.\Oct.
+(1) The maximum amount includes the new top-ups for the GIS and the Allowances effective July 1, 2011. (1) Le montant maximal inclut les nouvelles prestations complémentaires au SRG et aux Allocations entrées en vigueur le 1er juillet 2011.
+(2) Starting in July 2022, the OAS pension for seniors aged 75 and over increased by 10%. (2) A partir de juillet 2022, la pension de la SV a augmenté de 10% pour les aînés agés de 75 ans et plus.
+(1) (1) (1)
+Pension de la sécurité de la
+vieillesse (SV)
+No Spouse or Common-law
+partner, Spouse or Common-law
+partner of someone who does not
+receive an OAS pension
+Spouse or Common-law partner of
+someone who receives an OAS
+pension or an Allowance
+Spouse or Common-law partner of
+someone who receives the GIS
+Pension de la sécurité de la
+vieillesse (SV)
+Sans époux ou conjoint de fait,
+Époux ou conjoint de fait d'une
+personne qui ne reçoit pas de
+pension de la SV
+Époux ou conjoint de fait d'une
+personne qui reçoit une pension de la
+SV ou une Allocation
+Époux ou conjoint de fait d'une
+personne qui reçoit le SRG
+Guaranteed Income Supplement (GIS) Allowance (ALW) Allowance for the Survivor (ALS)
+Supplément de revenu garanti (SRG) Allocation (ALC) Allocation au Survivant (ALS)
+OAS Historical
+Seniors and Pensions Policy Secretariat
+Employment and Social Development Canada
+Fall 2022
+Secrétariat des politiques sur les aînés et les pensions
+Emploi et Développement social Canada
+Automne 2022
