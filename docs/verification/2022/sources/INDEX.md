@@ -21,6 +21,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-bc-guide](196-bc-guide.txt) | 5010-PC(E) 33 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-22e.pdf | 2026-11-28 | `e72a19dfe75077ac7e46932a1d54e7c7a6f442b14b468d20729ab8b9c6f90092` |
+| [196-bc-s2](196-bc-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-s2/5010-s2-22e.pdf | 2026-11-28 | `c17c16147e4037667401974bfd5205bb7bdf37016dba34b660a3c783f2dc03c6` |
+| [196-bc-supplement-january](196-bc-supplement-january.txt) | This webpage was last updated: January 1, 2022 | https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/policies-for-government/bc-employment-assistance-policy-procedure-manual/archived-rate-tables/seniorssupplementratetable_20220101.pdf | 2026-11-28 | `f246080d35913c528bac3acb3010c8c0e909fd39ad0161c4e494a08187ac54ed` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2022 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-22e.pdf | 2026-11-28 | `817a6576817204340e744a867673a2af8ca451b17e8650d196276873c78884e1` |
 | [238-qc-guide](238-qc-guide.txt) | 2022 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.G-V(2022-12).pdf | 2026-11-28 | `f172808325935bc1a873292076c84e6b291318483f99144bd1fe5e5757dd638c` |
 | [238-qc-schedule-c](238-qc-schedule-c.txt) | Schedule C – Tax Credit for Childcare Expenses | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D.C-V(2022-12).pdf | 2026-11-28 | `a50579471374cc4efafe67771c061786dad4f11fef7caabe30eab4425a58ebc5` |

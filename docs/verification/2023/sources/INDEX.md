@@ -15,6 +15,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-bc-guide](196-bc-guide.txt) | 5010-PC(E) 1 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-23e.pdf | 2026-11-28 | `881a4ba5efce0989949b100c219d91180d79807562c31836bc1125d80cde74e3` |
+| [196-bc-s2](196-bc-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5010-s2/5010-s2-23e.pdf | 2026-11-28 | `0c485ec3497745a906280fd869cc74bf2f4ccd59afec96e17022cf479ae0ff00` |
+| [196-bc-supplement-april](196-bc-supplement-april.txt) | This webpage was last updated: April 1, 2023 | https://www2.gov.bc.ca/assets/gov/british-columbians-our-governments/policies-for-government/bc-employment-assistance-policy-procedure-manual/archived-rate-tables/seniors_supplement_rate_table_-_april_2023.pdf | 2026-11-28 | `351da3f94dbedd1128a863075dab2fc12afad4e48a447ce7b03c4042034fdc97` |
 | [238-fed-t1-line21400](238-fed-t1-line21400.txt) | CRA 2023 T1 guide line 21400 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf | 2026-11-28 | `7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa` |
 | [238-fed-t778](238-fed-t778.txt) | CRA T778 2023 Child Care Expenses Deduction | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-23e.pdf | 2026-11-28 | `5d89cecdce1327474ff9c2507cfbeedc0756ae6f3728c1bd40642bc1644288e8` |
 | [238-qc-guide](238-qc-guide.txt) | 2023 TP-1 guide: childcare expenses, line 455 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf | 2026-11-28 | `1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d` |
