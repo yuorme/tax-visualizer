@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
+import { ElectionBound as Bound, electionChoice, electionRange } from "../src/engine/election-bounds.ts";
 import { quebecPensionElectionsAreSeparable } from "../src/engine/household.ts";
 import {
   blank,
@@ -222,31 +223,56 @@ test("production optimizer matches every cent across a small property cliff", ()
 });
 
 test("joint elections search every direction and refine a different federal/provincial optimum", () => {
-  const result = minimizeJointPensionElections([500, 500], [500, 500], [-1.23, 2.17], (f, q) => ({
-    value: Math.abs(f + 1.23) + Math.abs(q - 2.17),
-    coordinates: [f, q],
-    result: [f, q],
-  }));
+  const abs = (v: Bound) => v.max(v.times(-1));
+  const result = minimizeJointPensionElections(
+    [500, 500],
+    [500, 500],
+    (f, q) => abs(f.plus(1.23)).plus(abs(q.minus(2.17))),
+    (f, q) => ({ value: Math.abs(f + 1.23) + Math.abs(q - 2.17), coordinates: [f, q], result: [f, q] }),
+  );
   assert.equal(result.federal, -1.23);
   assert.equal(result.provincial, 2.17);
 });
 
-test("joint refinement can improve a mesh point when neither axis move helps on its own", () => {
-  const chosen = minimizeJointPensionElections([10000, 0], [10000, 0], [], (f, q) => ({
-    value: 1000 * (f - q) ** 2 + Math.abs(f - 42.5),
-    coordinates: [],
-    result: undefined,
-  }));
+test("the joint minimum can require both axes to move together", () => {
+  const chosen = minimizeJointPensionElections(
+    [10000, 0],
+    [10000, 0],
+    (f, q) => {
+      const d = f.minus(q);
+      const absolute = f.minus(42.5);
+      const lo = d.low <= 0 && d.high >= 0 ? 0 : Math.min(d.low ** 2, d.high ** 2);
+      return electionRange(lo, Math.max(d.low ** 2, d.high ** 2))
+        .times(1000)
+        .plus(absolute.max(absolute.times(-1)));
+    },
+    (f, q) => ({ value: 1000 * (f - q) ** 2 + Math.abs(f - 42.5), coordinates: [], result: undefined }),
+  );
   assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [42.5, 42.5, 0]);
 });
 
 test("a small Quebec joint search exhausts the cent lattice, including isolated interior points", () => {
-  const chosen = minimizeJointPensionElections([60, 40], [7, 3], [], (f, q) => ({
-    value: f === 0.59 && q === 0.05 ? -100 : 0,
-    coordinates: [],
-    result: undefined,
-  }));
+  const chosen = minimizeJointPensionElections(
+    [60, 40],
+    [7, 3],
+    () => new Bound(-100),
+    (f, q) => ({
+      value: f === 0.59 && q === 0.05 ? -100 : 0,
+      coordinates: [],
+      result: undefined,
+    }),
+  );
   assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [0.59, 0.05, -100]);
+});
+
+test("a collapsed Quebec axis still exhausts a small cent domain", () => {
+  const chosen = minimizeJointPensionElections(
+    [2000, 0],
+    [0, 0],
+    () => new Bound(-100),
+    f => ({ value: f === 12.34 ? -100 : 0, coordinates: [], result: undefined }),
+  );
+  assert.deepEqual([chosen.federal, chosen.provincial, chosen.sample.value], [12.34, 0, -100]);
 });
 
 test("both Quebec half-caps floor odd cents, including explicit elections", () => {
@@ -283,6 +309,14 @@ test("Manitoba junior benefit includes the exact lower edge of the couple's next
     const result = householdAtPensionElection(y, p, hh, { federal });
     assert.deepEqual(result.breakdown.provincialSupplements?.payments[0].recipients, [678.4, 0]);
   }
+  // Redistribute 21¢ into the donor's CPP. The family's income and band are identical.
+  hh.people[0].cppQpp = 0.21;
+  hh.people[1].oth = 3553.04;
+  for (const result of [0, 0.01, 0.02, 5458.1]
+    .map(federal => householdAtPensionElection(y, p, hh, { federal }))
+    .concat(household(y, p, hh))) {
+    assert.deepEqual(result.breakdown.provincialSupplements?.payments[0].recipients, [678.4, 0]);
+  }
 });
 
 test("Quebec jointly optimizes the audit household at the provincial FTC limit", () => {
@@ -306,12 +340,43 @@ test("Quebec jointly optimizes the audit household at the provincial FTC limit",
   }
 });
 
+test("Quebec reaches the review minimum across federal and Schedule Q tax floors", () => {
+  const y = years[1];
+  const p = province(y, "QC");
+  const c = fixture.cases.find(c => c.id === "2026-QC-review-joint-zero-tax");
+  assert.ok(c);
+  const hh = input(c.household.people, { ...fixture.defaults, ...c.household } as Partial<Household>);
+  const prior = householdAtPensionElection(y, p, hh, { federal: 28039.3, provincial: 19087.9 });
+  const baseline = householdAtPensionElection(y, p, hh, { federal: 0 });
+  assert.ok(Math.abs(prior.netTotal - 1755.879) < 1e-8);
+  assert.ok(Math.abs(baseline.netTotal - 7676.55) < 1e-8);
+  const computed = compute(y, p, hh);
+  assert.equal(computed.breakdown.pensionSplit?.federal.amount, 28144.57);
+  assert.equal(computed.breakdown.pensionSplit?.provincial?.amount, 19000);
+  assert.ok(Math.abs(computed.netTotal - 1755) < 1e-8);
+  // Audit the cent neighbours independently of the bound or the candidate order.
+  let best = Infinity;
+  let count = 0;
+  for (let f = 2814427; f <= 2814487; f++) {
+    for (let q = 1899950; q <= 1900050; q++) {
+      const total = householdAtPensionElection(y, p, hh, { federal: f / 100, provincial: q / 100 }).netTotal;
+      best = Math.min(best, total);
+      if (Math.abs(total - 1755) < 1e-8) count++;
+    }
+  }
+  assert.equal(count, 1);
+  assert.ok(Math.abs(computed.netTotal - best) < 1e-8);
+});
+
 test("an unavailable Quebec axis still searches the other axis's narrow benefit cliff", () => {
   for (const federalOnly of [true, false]) {
     const result = minimizeJointPensionElections(
       federalOnly ? [1000000, 0] : [0, 0],
       federalOnly ? [0, 0] : [1000000, 0],
-      [1234.56],
+      (f, q) => {
+        const amount = federalOnly ? f : q;
+        return electionChoice(amount.minus(1234.56), amount.times(-1), amount.times(-1).plus(10000));
+      },
       (f, q) => {
         const amount = federalOnly ? f : q;
         return { value: amount <= 1234.56 ? -amount : 10000 - amount, coordinates: [amount], result: amount };
@@ -321,13 +386,22 @@ test("an unavailable Quebec axis still searches the other axis's narrow benefit 
   }
 });
 
-test("joint critical boundaries find an exact-tie election on an otherwise flat mesh", () => {
-  const chosen = minimizeJointPensionElections([1000000, 0], [1000000, 0], [1234.56], (f, q) => ({
-    value: Math.abs(f - 1234.56) < 1e-8 ? -100 : 0,
-    coordinates: [f, q],
-    criticalCoordinates: [0],
-    result: [f, q],
-  }));
+test("joint bounds retain an exact-tie election on an otherwise flat surface", () => {
+  const chosen = minimizeJointPensionElections(
+    [1000000, 0],
+    [1000000, 0],
+    f =>
+      electionChoice(
+        f.minus(1234.56 + 1e-8),
+        electionChoice(f.minus(1234.56 - 1e-8), new Bound(0), new Bound(-100)),
+        new Bound(0),
+      ),
+    (f, q) => ({
+      value: Math.abs(f - 1234.56) < 1e-8 ? -100 : 0,
+      coordinates: [f, q],
+      result: [f, q],
+    }),
+  );
   assert.equal(chosen.federal, 1234.56);
   assert.equal(chosen.sample.value, -100);
 });

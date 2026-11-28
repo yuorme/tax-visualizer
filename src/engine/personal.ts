@@ -251,8 +251,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
   const provincialFtcIncome = Math.max(0, provincialUnfloored - otherPaymentsDeduction);
   const provincialShare = provincialFtcIncome > 0 ? x.fd / provincialFtcIncome : 0;
   // T2036 line 5 also caps the credit at tax otherwise payable when foreign income exceeds net income.
-  const provincialFtcCapacity = Math.min(provPre * provincialShare, provPre);
-  const pFtc = Math.min(wh - fFtc, provincialFtcCapacity);
+  const pFtc = Math.min(wh - fFtc, provPre * provincialShare, provPre);
   // NB/NL/NS apply reductions after FTC. Allocation changes the amount, never the form's order.
   const afterForeign = lowRule?.order === "after-foreign-tax-credit";
   if (afterForeign) lowRed = Math.min(provPre - pFtc, lowFull);
@@ -372,7 +371,6 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
       rrspRoom: rrspRoom(fed, x),
       quebecAbatement: fedBasic * (1 - k), // the share of basic federal tax that Quebec residents don't pay federally
       ftc, // foreign tax credit, federal and provincial
-      provincialFtcCapacity,
       whUncredited: wh - ftc, // foreign tax withheld that no credit gives back
     },
   };

@@ -863,6 +863,8 @@ function render() {
 async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
+  $("ded-label").textContent = people.length === 2 ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
+  $("ded-total").textContent = money(deductionsOf(me()));
   renderPortfolio();
   retirement.sync();
   senior.sync();
@@ -1076,9 +1078,7 @@ async function renderPage(revision: number) {
     ? `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`
     : `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} rate on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`;
   $("income-label").textContent = two ? `${active ? "Partner's" : "Your"} employment income` : "Employment income";
-  $("ded-label").textContent = two ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
   const rm = H.r.me.breakdown.rrspRoom;
-  $("ded-total").textContent = money(deductionsOf(x));
   $("max-rrsp").textContent = `Use estimate ${money(rm)}`;
   $("max-rrsp").setAttribute("aria-pressed", String(rm > 0 && x.rrsp === rm));
   $("other-title").textContent = two ? `${active ? "Partner's" : "Your"} other income` : "Other income";

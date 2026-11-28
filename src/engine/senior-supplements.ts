@@ -171,6 +171,7 @@ export function seniorCashSupplementsOf(
         }
         // The junior component has a bespoke cash-income definition. Mixed OAS/junior families need
         // the unsupported April 2011 frozen-pension adjustment and are deliberately left out.
+        // A couple's transfers cancel before the family-income floor and the inclusive band comparison.
         if (!people.some(x => x.oas || x.gis || x.allowance)) {
           const incomes = people.map(x => {
             const pay = payrollDetailsOf(fed, p, x).pay;
@@ -179,7 +180,6 @@ export function seniorCashSupplementsOf(
               (x.selfEmployment ?? 0) +
               (x.oth ?? 0) +
               retirementCashOf(x) +
-              (x.pensionElection?.federal ?? 0) +
               (x.cppQpp ?? 0) +
               x.cg +
               x.ed +

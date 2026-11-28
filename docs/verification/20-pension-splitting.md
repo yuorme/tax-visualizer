@@ -77,15 +77,11 @@ from their sourced widths/offsets; Manitoba's OAS offset is applied before looki
 Every sampled minimum is refined with integer golden-section steps and an exhaustive final cent interval.
 The whole objective is not assumed convex. Foreign-tax-credit ratios are evaluated rather than linearized.
 
-Quebec scores every pair on the joint 50-interval mesh, including both legal endpoints and zero on each axis.
-When the product contains at most 2,601 legal cent pairs, the search scores every legal cent pair. An axis
-without eligible income is fixed at zero and the remaining axis uses the scalar search. Connected flat minima
-share one bounded scalar pass per axis. Critical boundaries are also tested on mesh edges when all sampled
-costs tie. These include individual-income ties, credit exhaustion, Quebec retirement caps, family benefit
-thresholds and the provincial foreign-credit limit after federal credit. Progressively finer Cartesian
-neighbourhoods around the best candidate allow both elections to change in the same step down to cents.
-When federal repayment, foreign-credit and federal benefit or childcare interactions cannot affect Quebec
-results, the two axes are separable and each is searched once. The mesh stores scores and coordinates.
+Quebec searches the complete legal cent domain with affine bounds on the household objective. It discards
+an election region only when its lower bound rules out an improvement. Domains of up to 2,601 cent pairs
+are scored exhaustively, including when one election is fixed at zero. When federal recovery, foreign-credit
+and federal benefit or childcare interactions leave Schedule Q independent, the same method searches two
+one-dimensional domains. The search keeps zero as the initial feasible election on each objective.
 
 Grid spacing alone does not locate the optimum: tax-credit exhaustion, inclusive property cliffs and
 Quebec's retirement-cap boundary are resolved separately to cents. Tests compare the production search
@@ -354,7 +350,7 @@ The calculation client cancels unfinished work before returning a cached answer;
 still share their promise. The exact `7777 → 12345 → 7777` regression requires immediate termination, no new
 worker for the cache return, and the cached 7777 result. This round changes no engine code, data or goldens.
 
-## Issue #262 joint elections and worker failure
+## Issue #262 initial joint search and worker failure
 
 The [post-merge audit](https://github.com/yuorme/tax-visualizer/pull/242#issuecomment-7237271319) found a
 local minimum where the former alternating refinement stopped. The new search retains the minimum over
@@ -488,3 +484,100 @@ The newest input stays saved and the next successful render restores the results
 forces a worker error between the audit's $102 and $7,777 inputs, verifies that the prior $82,102
 comparison is absent from the accessibility tree, checks an obsolete failure while a newer request
 is pending, and waits for the recovered $89,777 comparison.
+
+## Issue #262 review round 1
+
+[The review](https://github.com/yuorme/tax-visualizer/pull/263#issuecomment-7237731654) found a second
+joint election missed by the mesh. The replacement searches the legal integer-cent domain using
+branch and bound. For each rectangle it retains an enclosure `c + a·x + b·y ± e` with independent
+normalized coordinates `x, y ∈ [−1, 1]`. Shared coefficients cancel opposed spouse transfers. Addition and
+scaling maintain the enclosure. The intersection with ordinary interval bounds tightens the resulting
+range without discarding any feasible value.
+
+For a clamp with uncertain sign, `max(v, 0)` on `[l, h]`, where `l < 0 < h`, differs from the
+line `h·v/(h−l)` by a value in `[0, −l·h/(h−l)]`. This includes bracket, credit and recovery
+boundaries at any angle to the election axes. A discontinuous rule admits both branches when its
+comparison straddles the cutoff. Banded GIS uses every applicable band across the tested-income
+interval through the same month/category calculation as the ledger. Cent-rounded Quebec senior
+assistance is constant when both interval endpoints round alike. Otherwise the rounding term
+lies within half a cent.
+
+Foreign tax credits use ratios. Their limits are bounded as
+`basicFederal × foreign / max(taxableFederal, foreign / abatementFactor)` and
+`basicQuebec × foreign / max(provincialFtcIncome, foreign)`. These denominators are positive on
+returns with foreign withholding. For an enclosed numerator `n` and denominator `d`, the identity
+`n/d = q₀ + (n−q₀d)/d₀ + (n−q₀d)(1/d − 1/d₀)` bounds the remainder using the two intervals,
+with `q₀ = n₀/d₀`. Household withholding in excess of these limits is
+`max(0, withholding − federalCapacity − provincialCapacity)`, which stays nonnegative even
+across a binding limit. The bound sums basic tax before adding the unused withholding, preserving
+the cancellation between returns in tax plateaus.
+
+Every split partitions its parent into two disjoint integer-cent rectangles. An improved candidate
+must either be explicitly scored by the ledger or lie in a rectangle that has yet to be eliminated.
+The lower bound `c − |a| − |b| − e`, tightened by interval arithmetic, can eliminate a rectangle
+only when it cannot contain a better result than the best feasible cent pair seen so far. Otherwise
+subdivision reaches singleton pairs, which the ledger scores directly. The stopping argument
+applies to the full cent lattice and does not require convexity or a fixed mesh. The search uses
+the project's floating-point comparison tolerance and keeps both branches if a reconstructed
+interval endpoint lies within roundoff of a cutoff.
+
+The enclosure assumes the configured Quebec rule shapes, nonnegative foreign dividends and
+withholding, and finite income within the engine's cent arithmetic. The Quebec Schedule B rate
+must equal the first provincial bracket rate for the algebraic line 431 simplification. Payroll
+and employment income are constant across elections. The tests assert the supported provincial
+program inventory and that the rates and transfer rule permit that simplification. They also
+compare singleton objectives and rectangle bounds against the full ledger across OAS, GIS,
+allowance, credit limits, childcare, property relief and Schedule F cases in both years. The original
+22,801-pair OAS brute-force test and the review's 6,171-pair brute-force check use the ledger alone.
+A 2,001-pair synthetic case covers the collapsed-axis shortcut.
+
+### Review household
+
+The 2026 couple uses $62,000 RPP, $10,000 foreign dividends and a $43,000 RRSP deduction on the
+first return, and $10,000 other income and a $38,144.57 RRSP deduction on the second. Personal and
+refundable credits are disabled. Before elections the signed net incomes are $29,000 and
+−$28,144.57. No split gives abated federal basic tax of `.1169 × 29,000 = 3,390.10`,
+Quebec basic tax of `.14 × 29,000 = 4,060` and Schedule F of `150 + .01 × (72,000 − 64,355) = 226.45`.
+The donor credits all $1,500 withheld, producing **$7,676.55**.
+
+For every legal Schedule Q transfer the donor owes at least $150 in Schedule F. With a transfer
+under $19,000, their Quebec basic tax exceeds the $1,400 foreign-credit capacity by at least
+14¢ per dollar short, while reducing the spouse's contribution by at most 1¢ per dollar.
+With a transfer over $19,000, the spouse's Schedule F alone exceeds $105. At $19,000 Quebec tax
+before foreign credit is $1,400. The federal election must reach
+`29,000 − 100 / .1169 = 28,144.568006…` to leave at least that amount of the $1,500 withheld.
+The spouse starts to owe federal tax above $28,144.57. The only cent between those bounds is
+**$28,144.57**, giving no remaining income tax, **$255** in Schedule F and **$1,500** withheld.
+The complete objective is **$1,755.00**, down from $1,755.879 at $28,039.30 federal and $19,087.90
+Schedule Q. Both engine entry points match the independent calculation.
+
+### Accessible deductions and Manitoba cutoff
+
+The disclosure's accessible name includes its input-derived deduction total even when results are
+hidden. The total and label now update before dispatching the worker. The browser asserts that the
+accessible name switches from $1,234 to $7,777 during the calculation and stays current after the
+forced failure.
+
+For the Manitoba junior benefit, redistributing 21¢ from the younger spouse's other income to
+the recipient's CPP gives `10,925.96 + .21 + 3,553.04 = 14,479.21`. The spouses' signed pension
+transfers sum to zero before the floor. Adding them separately had put a two-cent transfer a
+binary bit below the cutoff. The inputs now omit both transfers from the family-income comparison.
+The $678.40 payment holds at zero, at one and two cents, at the larger explicit election and
+under automatic splitting.
+
+The review household adds one 2026 Quebec golden with five assertions. Existing golden
+expectations in both years remain identical.
+
+### Review runtime
+
+Median of three alternating wall-time runs per revision on the same M1 Pro with Node 26.
+The first three profiles run across all provinces. The last two use Quebec alone. Compute
+includes marginal counterfactuals. Times are in milliseconds.
+
+| Household | Compute at ab9f044 | Compute after review | Household at ab9f044 | Household after review |
+| --- | ---: | ---: | ---: | ---: |
+| Small pension | 4,175 | 2,980 | 514 | 388 |
+| Sizing study | 2,760 | 2,147 | 346 | 272 |
+| OAS recovery | 5,518 | 3,081 | 799 | 441 |
+| Original audit, Quebec | 3,879 | 24 | 528 | 3 |
+| Review household, Quebec | 15,579 | 132 | 2,039 | 16 |

@@ -1,4 +1,5 @@
 import type { Federal } from "../data/schema.ts";
+import { ElectionBound } from "./election-bounds.ts";
 import { validateSeniorInputs } from "./senior-credits.ts";
 import { type Person, type Province, retirementCashOf } from "./types.ts";
 
@@ -108,13 +109,11 @@ export interface ElectionSample<T> {
   coordinateObjectives?: number[];
   coordinates: number[];
   coordinateThresholds?: number[][];
-  criticalCoordinates?: number[]; // joint-mesh edges to inspect even when every sampled cost ties
   result: T;
 }
 
 /** Numerical settings are search precision, not tax parameters. Elections are searched in integer cents. */
 const GRID_INTERVALS = 100;
-const JOINT_GRID_INTERVALS = 50;
 const REFINE_CENTS = 10;
 const roundoff = (a: number, b: number) => Number.EPSILON * Math.max(1, Math.abs(a), Math.abs(b)) * 32;
 const objectiveIndices = (sample: ElectionSample<unknown>) =>
@@ -176,7 +175,7 @@ export function pensionBenefitBands(fed: Federal, p: Province) {
 
 type BoundarySample = Pick<
   ElectionSample<unknown>,
-  "coordinates" | "coordinateThresholds" | "criticalCoordinates" | "coordinateValue" | "coordinateObjectives"
+  "coordinates" | "coordinateThresholds" | "coordinateValue" | "coordinateObjectives"
 >;
 
 function pensionBoundaries(
@@ -185,13 +184,10 @@ function pensionBoundaries(
   at: (n: number, objective?: number) => BoundarySample,
   thresholds: number[],
   accept: (n: number, objective?: number) => void,
-  criticalOnly = false,
 ) {
   const initial = at(left);
   const final = at(right);
-  const indices =
-    criticalOnly && initial.criticalCoordinates ? initial.criticalCoordinates : initial.coordinates.map((_, i) => i);
-  for (const j of indices) {
+  for (let j = 0; j < initial.coordinates.length; j++) {
     const a = coordinate(initial, j),
       b = coordinate(final, j),
       owner = initial.coordinateObjectives?.[j];
@@ -316,167 +312,106 @@ export function minimizePensionElection<T>(
   return answer();
 }
 
-/** Exhaust the Cartesian grid of legal Quebec elections before searching cent-scale boundaries and basins. */
+/** Search the closed integer-cent box. Only an objective lower bound can discard a box. */
 export function minimizeJointPensionElections<T>(
   federalBounds: number[],
   provincialBounds: number[],
-  thresholds: number[],
+  bound: (federal: ElectionBound, provincial: ElectionBound) => ElectionBound,
   evaluate: (federal: number, provincial: number) => ElectionSample<T>,
+  roundoffScale = 1,
 ) {
-  if (federalBounds.every(n => n === 0)) {
-    const best = minimizePensionElection(provincialBounds, thresholds, n => evaluate(0, n));
-    const choices = best.choices.map(c => ({ federal: 0, provincial: c.amount, sample: c.sample }));
-    return { ...choices[0], choices };
-  }
-  if (provincialBounds.every(n => n === 0)) {
-    const best = minimizePensionElection(federalBounds, thresholds, n => evaluate(n, 0));
-    const choices = best.choices.map(c => ({ federal: c.amount, provincial: 0, sample: c.sample }));
-    return { ...choices[0], choices };
-  }
-  const axis = (bounds: number[]) => {
-    const values = new Set([0, -bounds[1], bounds[0]]);
-    for (let i = 1; i < JOINT_GRID_INTERVALS; i++)
-      values.add(Math.round(-bounds[1] + ((bounds[0] + bounds[1]) * i) / JOINT_GRID_INTERVALS));
-    return [...values].sort((a, b) => a - b);
-  };
-  const fs = axis(federalBounds);
-  const qs = axis(provincialBounds);
-  const initial = evaluate(0, 0);
-  const choices = objectiveIndices(initial).map(() => ({ federal: 0, provincial: 0, sample: initial }));
-  const consider = (next: ElectionSample<T>, f: number, q: number, objective?: number) => {
-    const indices = objective === undefined ? objectiveIndices(next) : [objective];
-    for (const i of indices) {
-      const value = score(next, i),
-        best = score(choices[i].sample, i);
-      if (value < best - roundoff(value, best)) choices[i] = { federal: f / 100, provincial: q / 100, sample: next };
+  type Box = [fLow: number, fHigh: number, qLow: number, qHigh: number];
+  type Region = { box: Box; cost: ElectionBound };
+  const initial: Box = [0 - federalBounds[1], federalBounds[0], 0 - provincialBounds[1], provincialBounds[0]];
+  let best = { federal: 0, provincial: 0, sample: evaluate(0, 0) };
+  const seen = new Set<string>();
+  const scoreAt = (f: number, q: number, leaf = false) => {
+    const key = `${f},${q}`;
+    if (seen.has(key)) return;
+    const federal = f / 100;
+    const provincial = q / 100;
+    if (!leaf) {
+      const prediction = bound(new ElectionBound(federal), new ElectionBound(provincial));
+      if (prediction.low > best.sample.value + roundoff(prediction.low, roundoffScale)) return;
     }
+    seen.add(key);
+    const sample = evaluate(federal, provincial);
+    if (sample.value < best.sample.value - roundoff(sample.value, best.sample.value))
+      best = { federal, provincial, sample };
   };
-  const inspect = (f: number, q: number, objective?: number) => {
-    const next = evaluate(f / 100, q / 100);
-    consider(next, f, q, objective);
-    return next;
+  const region = (box: Box): Region => {
+    const [f0, f1, q0, q1] = box;
+    return {
+      box,
+      cost: bound(
+        new ElectionBound((f0 + f1) / 200, (f1 - f0) / 200),
+        new ElectionBound((q0 + q1) / 200, 0, (q1 - q0) / 200),
+      ),
+    };
   };
-  const fSpan = federalBounds[0] + federalBounds[1];
-  const qSpan = provincialBounds[0] + provincialBounds[1];
-  if ((fSpan + 1) * (qSpan + 1) <= (JOINT_GRID_INTERVALS + 1) ** 2) {
-    for (let f = -federalBounds[1]; f <= federalBounds[0]; f++)
-      for (let q = -provincialBounds[1]; q <= provincialBounds[0]; q++) inspect(f, q);
-    return { ...choices[0], choices };
+  if ((initial[1] - initial[0] + 1) * (initial[3] - initial[2] + 1) <= 2601) {
+    for (let f = initial[0]; f <= initial[1]; f++) for (let q = initial[2]; q <= initial[3]; q++) scoreAt(f, q, true);
+    return best;
   }
-  // Retain coordinates rather than the full Cartesian product of household ledgers.
-  const mesh = fs.map(f => qs.map(q => inspect(f, q)));
-  const edge = (federalAxis: boolean, i: number, j: number) => {
-    const left = federalAxis ? fs[i - 1] : qs[j - 1],
-      right = federalAxis ? fs[i] : qs[j];
-    const points = new Map<number, ElectionSample<T>>([
-      [left, federalAxis ? mesh[i - 1][j] : mesh[i][j - 1]],
-      [right, mesh[i][j]],
-    ]);
-    const at = (n: number, objective?: number) => {
-      const key = Math.max(left, Math.min(right, Math.round(n)));
-      let point = points.get(key);
-      if (!point) {
-        point = federalAxis ? inspect(key, qs[j], objective) : inspect(fs[i], key, objective);
-        points.set(key, point);
-      } else consider(point, federalAxis ? key : fs[i], federalAxis ? qs[j] : key, objective);
-      return point;
-    };
-    pensionBoundaries(
-      left,
-      right,
-      at,
-      thresholds,
-      (n, owner) => {
-        for (const d of [-1, 0, 1]) at(n + d, owner);
-      },
-      true,
-    );
-  };
-  for (let i = 0; i < fs.length; i++)
-    for (let j = 0; j < qs.length; j++) {
-      if (i) edge(true, i, j);
-      if (j) edge(false, i, j);
+  // Best-first traversal avoids spending time certifying a mediocre basin with the wrong incumbent.
+  const pending: Region[] = [];
+  const push = (item: Region) => {
+    let index = pending.length;
+    pending.push(item);
+    while (index > 0) {
+      const parent = (index - 1) >>> 1;
+      if (pending[parent].cost.low <= item.cost.low) break;
+      pending[index] = pending[parent];
+      index = parent;
     }
-  const refine = (objective: number, startQ: number, fRange: [number, number], qRange: [number, number]) => {
-    const owned = initial.coordinates
-      .map((_, i) => i)
-      .filter(i => !initial.coordinateObjectives || initial.coordinateObjectives[i] === objective);
-    const allThresholds = initial.coordinateThresholds;
-    const coordinateThresholds = allThresholds && owned.map(i => allThresholds[i]);
-    const objectiveSample = (federal: number, provincial: number) => {
-      const sample = evaluate(federal, provincial);
-      return {
-        value: score(sample, objective),
-        coordinates: owned.map(i => coordinate(sample, i)),
-        coordinateThresholds,
-        result: sample.result,
-      };
-    };
-    const f = minimizePensionElection(federalBounds, thresholds, n => objectiveSample(n, startQ), fRange).amount;
-    const q = minimizePensionElection(provincialBounds, thresholds, n => objectiveSample(f, n), qRange).amount;
-    inspect(cents(f), cents(q), objective);
+    pending[index] = item;
   };
-  for (let objective = 0; objective < choices.length; objective++) {
-    const values = mesh.map(row => row.map(s => score(s, objective)));
-    const localMinimum = (i: number, j: number) => {
-      const value = values[i]?.[j];
-      if (value === undefined) return false;
-      const neighbours = [values[i - 1]?.[j], values[i + 1]?.[j], values[i][j - 1], values[i][j + 1]].filter(
-        v => v !== undefined,
-      );
-      return (
-        !neighbours.some(v => value > v + roundoff(v, value)) &&
-        !neighbours.every(v => Math.abs(value - v) <= roundoff(value, v))
-      );
-    };
-    const visited = new Set<string>();
-    for (let i = 0; i < fs.length; i++)
-      for (let j = 0; j < qs.length; j++) {
-        const value = values[i][j];
-        if (visited.has(`${i},${j}`) || !localMinimum(i, j)) continue;
-        // Refine one connected flat basin once, retaining the union of its neighbouring cells.
-        let fLow = i,
-          fHigh = i,
-          qLow = j,
-          qHigh = j;
-        const pending = [[i, j]];
-        while (pending.length) {
-          const cell = pending.pop();
-          if (!cell) break;
-          const [fi, qi] = cell;
-          const key = `${fi},${qi}`;
-          if (visited.has(key) || !localMinimum(fi, qi)) continue;
-          const other = values[fi][qi];
-          if (Math.abs(value - other) > roundoff(value, other)) continue;
-          visited.add(key);
-          fLow = Math.min(fLow, fi);
-          fHigh = Math.max(fHigh, fi);
-          qLow = Math.min(qLow, qi);
-          qHigh = Math.max(qHigh, qi);
-          pending.push([fi - 1, qi], [fi + 1, qi], [fi, qi - 1], [fi, qi + 1]);
-        }
-        const fRange: [number, number] = [fs[Math.max(0, fLow - 1)], fs[Math.min(fs.length - 1, fHigh + 1)]];
-        const qRange: [number, number] = [qs[Math.max(0, qLow - 1)], qs[Math.min(qs.length - 1, qHigh + 1)]];
-        refine(objective, qs[j] / 100, fRange, qRange);
+  const pop = () => {
+    const first = pending[0];
+    const last = pending.pop();
+    if (last && pending.length) {
+      let index = 0;
+      while (index * 2 + 1 < pending.length) {
+        let child = index * 2 + 1;
+        if (child + 1 < pending.length && pending[child + 1].cost.low < pending[child].cost.low) child++;
+        if (last.cost.low <= pending[child].cost.low) break;
+        pending[index] = pending[child];
+        index = child;
       }
-    // Polish with full 2-D stencils down to cents. Near an oblique boundary both elections may need to move.
-    let fStep = Math.ceil(fSpan / JOINT_GRID_INTERVALS);
-    let qStep = Math.ceil(qSpan / JOINT_GRID_INTERVALS);
-    while (fStep > 1 || qStep > 1) {
-      fStep = Math.max(1, Math.ceil(fStep / 4));
-      qStep = Math.max(1, Math.ceil(qStep / 4));
-      const { federal, provincial } = choices[objective];
-      const f0 = cents(federal);
-      const q0 = cents(provincial);
-      for (const df of [-3, -2, -1, 0, 1, 2, 3]) {
-        const f = Math.max(-federalBounds[1], Math.min(federalBounds[0], f0 + df * fStep));
-        for (const dq of [-3, -2, -1, 0, 1, 2, 3]) {
-          if (df === 0 && dq === 0) continue;
-          const q = Math.max(-provincialBounds[1], Math.min(provincialBounds[0], q0 + dq * qStep));
-          inspect(f, q, objective);
-        }
-      }
+      pending[index] = last;
+    }
+    return first;
+  };
+  push(region(initial));
+  while (pending.length) {
+    const { box, cost } = pop();
+    const [f0, f1, q0, q1] = box;
+    if (f0 === f1 && q0 === q1) {
+      scoreAt(f0, q0, true);
+      continue;
+    }
+    const allowance = roundoff(cost.center, roundoffScale);
+    if (cost.low >= best.sample.value - allowance) continue;
+    scoreAt(cost.x > 0 ? f0 : f1, cost.y > 0 ? q0 : q1);
+    if (cost.low >= best.sample.value - allowance) continue;
+    const midF = Math.floor((f0 + f1) / 2);
+    const midQ = Math.floor((q0 + q1) / 2);
+    scoreAt(midF, midQ);
+    if (cost.low >= best.sample.value - allowance) continue;
+    const federal = f0 < f1 ? [region([f0, midF, q0, q1]), region([midF + 1, f1, q0, q1])] : [];
+    const provincial = q0 < q1 ? [region([f0, f1, q0, midQ]), region([f0, f1, midQ + 1, q1])] : [];
+    const quality = (regions: Region[]) => regions.reduce((sum, { cost }) => sum + cost.low - cost.error, 0);
+    const advantage = quality(federal) - quality(provincial);
+    const children =
+      !provincial.length ||
+      (federal.length > 0 && (advantage > allowance || (Math.abs(advantage) <= allowance && f1 - f0 >= q1 - q0)))
+        ? federal
+        : provincial;
+    for (const child of children) {
+      const [fa, fb, qa, qb] = child.box;
+      if (fa === fb && qa === qb) scoreAt(fa, qa, true);
+      else if (child.cost.low < best.sample.value + roundoff(child.cost.center, roundoffScale)) push(child);
     }
   }
-  return { ...choices[0], choices };
+  return best;
 }

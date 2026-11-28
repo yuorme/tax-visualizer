@@ -846,6 +846,31 @@
       }
     },
     {
+      "id": "2026-QC-review-joint-zero-tax",
+      "year": 2026,
+      "province": "QC",
+      "household": {
+        "whRate": 0.15,
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "fd": 10000,
+            "rrsp": 43000,
+            "retirementIncome": [{ "type": "rppLifetime", "amount": 62000 }]
+          },
+          { "age": 68, "birthMonth": 1, "oth": 10000, "rrsp": 38144.57 }
+        ]
+      },
+      "expected": {
+        "netTotal": 1755,
+        "breakdown.pensionSplit.federal.amount": 28144.57,
+        "breakdown.pensionSplit.provincial.amount": 19000,
+        "breakdown.healthServicesFund": 255,
+        "wh": 1500
+      }
+    },
+    {
       "id": "2026-ON-property-cliff",
       "year": 2026,
       "province": "ON",

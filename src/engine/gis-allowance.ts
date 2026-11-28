@@ -139,6 +139,31 @@ export function gisAllowanceOf(
   const q = fed.gisAllowance?.params;
   if (!q) throw new UnsupportedGisAllowanceError(fed.year);
   const incomes = people.map((x, i) => gisIncomeOf(fed, p, x, claims[i], excessDividendCredits[i]));
+  const tested = people.map((_, i) =>
+    Math.max(0, couple ? incomes.reduce((s, x) => s + x.income, 0) : incomes[i].income),
+  );
+  const adults = gisPayments(fed, people, couple, tested);
+  return {
+    incomes,
+    adults,
+    total: sumMoney(adults.flatMap(x => [x.gis, x.allowance])),
+    incomeYearAssumption: "current-year-proxy" as const,
+  };
+}
+
+/** Use the same quarter/category rules when the couple's tested income is already known. */
+export function coupleGisPayments(fed: Federal, people: Person[], tested: number) {
+  return gisPayments(
+    fed,
+    people,
+    true,
+    people.map(() => tested),
+  ).map(x => sumMoney([x.gis, x.allowance]));
+}
+
+function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: number[]) {
+  const q = fed.gisAllowance?.params;
+  if (!q) throw new UnsupportedGisAllowanceError(fed.year);
   const oas = people.map(x => publicPensionReceipts(fed, x).monthly);
   const adults = people.map(() => ({
     gis: 0,
@@ -156,7 +181,7 @@ export function gisAllowanceOf(
   for (let month = 1; month <= 12; month++) {
     const rows = people.map((_, i) => ({
       category: null as GisCategory | null,
-      income: Math.max(0, couple ? incomes.reduce((s, x) => s + x.income, 0) : incomes[i].income),
+      income: tested[i],
       gis: 0,
       allowance: 0,
       protection: 0,
@@ -187,10 +212,5 @@ export function gisAllowanceOf(
     x.gis = sumMoney(x.monthly.map(m => m.gis));
     x.allowance = sumMoney(x.monthly.map(m => m.allowance));
   });
-  return {
-    incomes,
-    adults,
-    total: sumMoney(adults.flatMap(x => [x.gis, x.allowance])),
-    incomeYearAssumption: "current-year-proxy" as const,
-  };
+  return adults;
 }
