@@ -1,0 +1,152 @@
+Title: Legislation Act 2020: Senior Citizens Benefits Act administrative amendments
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/5092
+Fetched: 2026-11-28
+SHA-256 of the original: 02a32e4a994aeb046920c4cb4801f184261af254c9cb91495de3e0812a2aadb0
+Publication date modified: 2020-11-23
+PDF pages: 65-66,74 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 65 of 86 ---
+
+Legislation Act
+65 S.Nu. 2020,c.15
+Hamlets Act Section 212
+Home Owners Property Tax Rebate Act Section 15
+Hospital Insurance and Health and Social
+Services Administration Act
+Subsection 28(1)
+Insurance Act Section 38, subsection 156(8),
+section 211.15, subsection 220(1) and
+sections 238 and 272
+Intercountry Adoption (Hague
+Convention) Act
+Section 10
+Interjurisdictional Support Orders Act Subsections 43(1) to (3) and section 44
+International Commercial Arbitration Act Section 12
+International Interests in Mobile Aircraft
+Equipment Act
+Subsection 11(1)
+Intestate Succession Act Section 14
+Judicature Act Section 82
+Jury Act Section 34, including paragraph (j)
+Labour Standards Act Section 65
+Land Titles Act Section 195
+Library Act Section 6
+Licensed Practical Nurses Act Section 31
+Liquor Act Section 11, subsection 49(5), section 54
+and subsections 70(1) and (2)
+Marriage Act Section 57
+Mechanics Lien Act Subsection 33(1)
+Medical Care Act Section 30
+Medical Profession Act,
+R.S.N.W.T. 1988,c.M-9
+Section 51
+Mental Health Act,
+R.S.N.W.T. 1988,c.M-10
+Section 63
+Midwifery Profession Act Section 56
+Mine Health and Safety Act Section 45 and subsection 46(1)
+Miners Lien Act Section 15
+Nunavut Teachers' Association Act Section 31
+Optometry Act Section 16
+Partnership Act Section 109
+Payroll Tax Act, 1993 Subsection 70(1)
+Pawnbrokers and Second-Hand Dealers
+Act
+Section 18
+Personal Property Security Act Subsection 71(1)
+Pesticide Act Section 10
+Pharmacy Act Section 27 and subsection 28(1)
+Planning Act Sections 54 and 55
+Powers of Attorney Act Section 28
+Property Assessment and Taxation Act Section 14, subsection 117(1) and
+section 137
+
+--- PDF page 66 of 86 ---
+
+Legislation Act
+66 S.Nu. 2020,c.15
+Public Health Act,
+R.S.N.W.T. 1988,c.P-12
+Subsection 25(2)
+Public Highways Act Section 30
+Public Inquiries Act Section 12
+Public Trustee Act Subsections 39(1) and (2)
+Qulliq Energy Corporation Act Section 54
+Real Estate Agents' Licensing Act Section 78
+Reciprocal Enforcement of Judgments
+(Canada-U.K) Act
+Section 9
+Residential Tenancies Act Section 92
+Risk Capital Investment Tax Credits Act Subsection 74(1) and section 85
+Seizures Act Section 45
+Senior Citizens Benefits Act Subsection 9(1)
+Settlement of International Investment
+Disputes Act
+Section 12
+Settlements Act Section 90
+Statistics Act Section 24, including paragraph (b)
+Student Financial Assistance Act Subsection 10(1)
+Summary Conviction Procedures Act Subsections 11(2) and 11(7) and
+section 12
+Territorial Parks Act Section 15
+Traffic Safety Act Section 349 and subsection 350(1)
+Transportation of Dangerous Goods
+Act, 1990
+Section 63 and subsection 64(1)
+Tourism Act Subsections 4(1) and (3) and 14(1) to (5)
+Unlawful Property Forfeiture Act Section 42
+Veterinary Profession Act Section 12
+Victims of Crime Act Section 20
+Vital Statistics Act Subsection 60(1)
+Workers' Compensation Act Section 169
+Young Offenders Act Section 95
+(4) Subsection 17(1) of the All-terrain Vehicles Act is amended by replacing
+"Commissioner, on the request of the elected body representing a regulated area and on
+the recommendation of the Minister," with "Minister, on the request of the elected body
+representing a regulated area,".
+(5) Section 2 of the Archives Act is amended by replacing "or order of a court
+or the Commissioner" with ", order of a court or the regulations".
+(6) Section 6 of the Area Development Act is amended by replacing "On the
+recommendation of the Minister, the Commissioner" with "The Minister".
+(7) Subsection 50(6) of the Boilers and Pressure Vessels Act is amended by
+replacing "Commissioner" with "Nunavut Court of Justice".
+
+--- PDF page 74 of 86 ---
+
+Legislation Act
+74 S.Nu. 2020,c.15
+(70) Section 7 of the Senior Citizens Benefits Act is amended by deleting "and
+the Commissioner".
+(71) Section 32 of the Societies Act is amended by replacing "On the
+recommendation of the Minister, the Commissioner" with "The Minister".
+(72) Section 12 of the Student Financial Assistance Act is amended by
+replacing "Commissioner may, on the recommendation of the Minister," with "Minister
+may".
+(73) Subsection 14(1) of the Student Financial Assistance Act is amended by
+replacing "On the recommendation of the Minister, the Commissioner may make
+regulations that the Commissioner " with "The Minister may make regulations that the
+Minister".
+(74) Subsection 56(1) of the Technical Standards and Safety Act is amended
+by
+(a) replacing "The Commissioner upon the recommendation of the
+Minister" with "The Minister";
+(b) deleting the colon preceeding paragraph (a); and
+(c) adding "and" at the end of paragraph (s).
+(75) Subsection 57(1) of the Technical Standards and Safety Act is amended
+by
+(a) replacing "The Commissioner may make regulations upon the
+recommendation of the Minister:" with "The Minister may make
+regulations"; and
+(b) adding "and" at the end of paragraph (a).
+(76) Subsection 6(3) of the Territorial Parks Act is amended by deleting "and
+the Commissioner".
+(77) Section 29 of the Tobacco Tax Act is amended by replacing "On the
+recommendation of the Minister, the Commissioner" with "The Minister"
+(78) Subsection 328(2) of the Traffic Safety Act is amended by deleting "and
+the Commissioner".
+(79) Subsection 39(2) of the Transportation of Dangerous Goods Act, 1990 is
+amended by deleting "and the Commissioner".
+(80) Subsection 40(2) of the Transportation of Dangerous Goods Act, 1990 is
+amended by replacing "a recommendation to the Commissioner" with "regulations".

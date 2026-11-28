@@ -16,6 +16,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [196-nu-scsb-program](196-nu-scsb-program.txt) | Nunavut Senior Citizen Supplementary Benefit: current administrative rules | https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb | 2026-11-28 | `unavailable (HTTP 403; official browser text)` |
 | [196-pe-sii-july-2024](196-pe-sii-july-2024.txt) | Increased funding to help Island seniors stay independent in their homes | https://web.archive.org/web/20240907041311id_/https://www.princeedwardisland.ca/en/news/increased-funding-to-help-island-seniors-stay-independent-in-their-homes | 2026-11-28 | `405bbce8569dd52fb0f8ba709ac31fb923c688e2c49b244381166ea534c15de6` |
 | [196-nl-indexation-2025](196-nl-indexation-2025.txt) | NEWFOUNDLAND AND LABRADOR REGULATION 36/25 | https://www.assembly.nl.ca/legislation/sr/annualregs/2025/nr250036.htm | 2026-11-28 | `8d2c798a03b9c29fc0e00ad8a2f697211c218f58a931a5f33752aafc8c485906` |
 | [196-on-budget](196-on-budget.txt) | Chapter 1, Section B: Working for You | https://budget.ontario.ca/2024/chapter-1b.html | 2026-11-28 | `5646b1b815f07eefc5c8cf6d335e62453888be60154a0046ba00b0371306a846` |

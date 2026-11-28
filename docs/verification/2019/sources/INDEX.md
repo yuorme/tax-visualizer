@@ -12,6 +12,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [196-nu-rate-increase-2015](196-nu-rate-increase-2015.txt) | Nunavut SCSB increase effective April 1 2015 | https://www.gov.nu.ca/en/newsroom/changes-senior-citizen-supplementary-benefit-2015-04-08 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
+| [196-nu-t5007](196-nu-t5007.txt) | Nunavut T5007 Tax Slips: reporting even when no slip is issued | https://www.gov.nu.ca/en/newsroom/t5007-tax-slips-2019-02-11-0 | 2026-11-28 | `unavailable (HTTP 403; official indexed search extract)` |
 | [196-pe-sii-2019-20-report](196-pe-sii-2019-20-report.txt) | PEI Social Development and Housing annual report 2019-2020, SII inventory | https://www.princeedwardisland.ca/sites/default/files/publications/2019-20_sdh_annual_report_web.pdf | 2026-11-28 | `68b4077e5fdffed4bbeebe081bbf0cc2faeecde502a87bb2f296a2750014f65a` |
 | [196-nl-supplement-act-2016](196-nl-supplement-act-2016.txt) | Statutes of Newfoundland and Labrador 2016 Chapter 18 | https://www.assembly.nl.ca/legislation/sr/annualstatutes/2016/1618.chp.htm | 2026-11-28 | `46e6a7bb737773083299806835e0a638a87d72bd643114b5e2d476ec26f83cbd` |
 | [196-nl-supplement-original](196-nl-supplement-original.txt) | NEWFOUNDLAND AND LABRADOR REGULATION 32/16 | https://www.assembly.nl.ca/legislation/sr/annualregs/2016/nr160032.htm | 2026-11-28 | `6090675e3a502ff0edcc675fe866935aef4b5630657430b67e91d2a38420ad60` |
