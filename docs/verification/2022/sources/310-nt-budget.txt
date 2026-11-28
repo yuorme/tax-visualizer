@@ -1,0 +1,41 @@
+Title: 2022
+URL: https://www.yellowknife.ca/consolidated-2022-budget?download=
+Fetched: 2026-11-28
+SHA-256 of the original: 9b512045991d33081c76b0e27e30da033328daa22e5198d444d3b516a1aa0886
+Publication date modified: 2022-04-25
+PDF pages: 33 of 182
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 33 of 182 ---
+
+BUDGET 2022 25
+GENERAL FUND – Mayor & Council
+Mayor and Council Budget 2020 2021 2021 2022 2023 2024
+Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+User Charges 2 ‐ 1 ‐ ‐ ‐ (1)
+Total Revenue 2 ‐ 1 ‐ ‐ ‐
+Expenditures (by Activity)
+Community Assistance 611 710 678 702 753 779
+Public Inquiry & Communication 183 214 205 211 226 235
+Strategic Planning 123 141 134 140 149 155
+Legislation & Governance 307 351 337 352 376 390
+Total Expenditures (By Activity) 1,224 1,416 1,354 1,405 1,504 1,559
+Net Revenue (Expenditures) (1,222) (1,416) (1,353) (1,405) (1,504) (1,559)
+Expenditures (By Object)
+Wages & Benefits 448 470 470 475 483 492
+General Services 33 108 75 63 114 117 (2)
+Materials 80 87 68 101 111 121 (3)
+Others 663 751 741 766 796 829 (4)
+Total Expenditures (By Object) 1,224 1,416 1,354 1,405 1,504 1,559
+Note:
+(1) Revenues are from flag sales.
+(2) Public relations and governance strategy work.
+(3) Travel, meeting expenses, memberships, and subscriptions.
+(4) Community Grants and Tax Relief. City Council may make grants for purposes that, in the opinion of Council, will benefit the residents of the municipality.
+During budget deliberations Council sets the total dollar amount of grants to be given out during the year; specific allocations are recommended during
+the grant review process and approved by Council early each year. Property tax relief is provided for eligible senior and disabled property owners (to a
+maximum of $2,000 per year) on equal cost‐sharing basis with the GNWT. The total amount of all grants made by the City must not exceed 2% of the
+previous year's unrestricted revenues.

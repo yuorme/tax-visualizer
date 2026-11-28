@@ -1,0 +1,14 @@
+Title: NU policy directory: January 2023 to January 2027 (official web-reader evidence)
+URL: https://www.gov.nu.ca/en/policies?page=0
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Policy table, Community Services row for Senior Citizens and People with
+Disabilities Property Tax Relief Policy: created January 1, 2023; sunset
+January 31, 2027. The linked document is media/7005 and the PDF already cached
+under issue 22. This establishes the listed policy period, not the program's
+initial creation date. Earlier municipal program operation is separately documented
+in 2019 Hansard and 2020-2023 grants-and-contributions reporting.

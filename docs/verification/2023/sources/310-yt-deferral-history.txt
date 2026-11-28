@@ -1,0 +1,20 @@
+Title: Yukon Table of Public Statutes S: Seniors Property Tax Deferment Act history
+URL: https://laws.yukon.ca/cms/index.php?catid=95&id=260%3Atable-of-public-statutes-s&view=article
+Fetched: 2026-11-28
+Evidence: Factual paraphrase of the official table read with the web reader.
+SHA-256 of the original: unavailable (npm run fetch-source returned HTTP 403)
+================================================================================
+
+Location: Seniors Property Tax Deferment Act entry, between Seniors Income
+Supplement Act and Sexual Orientation and Gender Identity Protection Act.
+
+The table identifies the Act as RSY 2002, chapter 203. It lists section 1 amended
+by SY 2009 c.21 s.9 and SY 2015 c.12 s.115(1); subsection 2(1) amended by
+SY 2015 c.12 s.115(2); and paragraphs 6(3)(b) and 13(a) amended by SY 2015 c.5
+s.25, in force June 27, 2016. No 2019-2025 amendment is listed. Sections 6(2),
+11, 12 and 14 are not listed as amended.
+
+The cached seprtade.pdf is the original RSY 2002 text, despite its 2023 archive
+date. Use it only for the unchanged debt/interest provisions, read with this
+history; it is not an updated consolidation of the 2009/2015 administrative text.
+This is a paraphrase, not the original page bytes or an original-file hash.

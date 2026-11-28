@@ -1,0 +1,54 @@
+Title: 2021
+URL: https://www.yellowknife.ca/consolidated-2021-budget?download=
+Fetched: 2026-11-28
+SHA-256 of the original: ead4fed29843b1b4df07a430921387992992a545b489915adfb244b664e1dbad
+Publication date modified: 2021-03-11
+PDF pages: 32-33 of 197
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 32 of 197 ---
+
+25BUDGET 2021
+GENERAL FUND - Mayor & Council
+Mayor and Council Budget 2019 2020 2020 2021 2022 2023
+Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Revenue
+User Charges 2 - 1 - - - (1)
+Total Revenue 2 - 1 - - -
+Expenditures (by Activity)
+Community Assistance 659 698 691 709 744 765
+Public Inquiry & Communication 197 210 207 213 222 229
+Strategic Planning 131 139 139 141 147 152
+Legislation & Governance 328 347 241 351 372 382
+Total Expenditures (By Activity) 1,315 1,394 1,278 1,414 1,485 1,528
+Net Revenue (Expenditures) (1,313) (1,394) (1,277) (1,414) (1,485) (1,528)
+Expenditures (By Object)
+Wages & Benefits 419 462 455 470 479 488
+General Services 114 103 112 108 111 111 (2)
+Materials 74 115 97 87 118 121 (3)
+Others 708 714 614 749 777 808 (4)
+Total Expenditures (By Object) 1,315 1,394 1,278 1,414 1,485 1,528
+Note:
+(1) Revenues are from flag sales.
+(2) Public relationship and governance strategy.
+(3) Travel, meeting expenses, memberships, and subscriptions.
+(4) During the annual budget deliberations City Council determines the total dollar amount of grants to be given out during the fiscal year. These special
+grants will only be granted if the funding is available after the budget is adopted. City Council may make grants for purposes that, in the opinion of
+Council, will benefit the residents of the municipality. Property tax rebates for seniors and disabled tax payers are provided on equal cost-sharing basis
+with the GNWT to a maximum of $2,000 per year. The amount of all grants made by City Council must not exceed 2% of total budgeted expenditures.
+GENERAL FUND - Mayor & Council
+
+--- PDF page 33 of 197 ---
+
+26 THE CITY OF YELLOWKNIFE
+GENERAL FUND - Mayor & Council
+Grants Budget 2019 2020 2020 2021 2022 2023
+Actuals Budget Forecast Budget Budget Budget
+($000's) ($000's) ($000's) ($000's) ($000's) ($000's) Note
+Senior Citizens/Disabled Tax Rebate 243 246 246 281 309 340
+Multi-Year Funding 253 317 273 317 317 317
+Sponsorship Grants 87 74 36 74 74 74
+Community Services Grants 125 77 59 77 77 77
+Total Grants 708 714 614 749 777 808
