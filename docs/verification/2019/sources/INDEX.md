@@ -156,6 +156,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [rule-t4114](rule-t4114.txt) | untitled | https://publications.gc.ca/collections/collection_2019/arc-cra/Rv1-36-2019-eng.pdf?download=1 | 2026-11-02 | `71823ca91df934f391fce8bbe1e1701a7681ccaa028ce2b50c1b64403720b856` |
 | [qc-guide-line-431](qc-guide-line-431.txt) | 2019 TP-1 guide: spouse credit transfer (line 431) | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-05 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
 | [qc-solidarity-guide](qc-solidarity-guide.txt) | Guide - Income Tax Return 2019 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf | 2026-11-04 | `975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742` |
+| [fuel-qc-artm-budget-2019](fuel-qc-artm-budget-2019.txt) | ARTM Budget 2019: gasoline tax, page 17 | https://www.artm.quebec/wp-content/uploads/2018/12/Budget-2019.pdf | 2026-11-27 | `eb49182ac54e4d3d6bbcd80295686e79cfd3feec94ccbbd3e48240b8ec27f820` |
+| [fuel-qc-rq-regional-rates](fuel-qc-rq-regional-rates.txt) | Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015 | https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf | 2026-11-27 | `930ee78ba97bdb9fdd078129082010454a5962e847672f40ba2a5669c26b4824` |
 
 ## Provincial collection audit
 

@@ -163,6 +163,7 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 | [rule-pe428](rule-pe428.txt) | PE428 2023 surtax after dividend credits | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-23e.pdf | 2026-11-02 | `5e3f13d79b6c0cb853c181a50e71f291a12986d7d536a8011064672a21c2c7b7` |
 | [qc-guide-line-431](qc-guide-line-431.txt) | 2023 TP-1 guide: spouse credit transfer (line 431) | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf | 2026-11-05 | `1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d` |
 | [qc-solidarity-guide](qc-solidarity-guide.txt) | GUIDE – INCOME TAX RETURN – 2023 | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf | 2026-11-04 | `1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d` |
+| [fuel-qc-artm-budget-2023](fuel-qc-artm-budget-2023.txt) | ARTM Budget 2023: gasoline tax, printed page 16 | https://www.artm.quebec/wp-content/uploads/2023/08/2415_ARTM_Budget_2023_WEB_HD_correction_aout_2023.pdf | 2026-11-27 | `777e5b79fab9c8956bb4a2ac3fffa4b0537421b8b35d91ce34ed732decb9a6ed` |
 
 Regional carbon notes marked "manual" paraphrase official sources whose direct downloads were blocked or incomplete.
 Their headers disclose retrieval limits; a navigation-shell hash is not a hash of the underlying publication.
