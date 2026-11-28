@@ -842,7 +842,14 @@ const propertyReliefProgram = z.discriminatedUnion("program", [
   ),
   reliefProgram(
     "ns-senior-property-rebate",
-    z.object({ seniorAge: z.number().int(), allowanceAge: z.number().int(), rate, maximum: amount }),
+    z.object({
+      seniorAge: z.number().int(),
+      gisAgeYearOffset: z.number().int().nonnegative(),
+      allowanceAge: z.number().int(),
+      rate,
+      minimum: amount,
+      maximum: amount,
+    }),
   ),
   reliefProgram(
     "stjohns-senior-property-reduction",
