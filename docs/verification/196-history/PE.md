@@ -102,6 +102,14 @@ are BPA and CPP/QPP/EI/QPIP credit bases; the 2019 form lists contributions indi
 Tuition/disability entries in the paper schedule remain outside this research's supported senior-input contract.
 The 2019-to-2020 renumbering requires no new senior-credit program ID.
 
+There is also an existing tax-table precision dependency: C19 page 2 and C20 page 1 print bracket carry-forward
+tax of $3,134.00 and $7,548.00. Continuous calculation from the published brackets gives $3,134.432 and
+$7,548.362; C21 instead prints $3,134.43 and $7,548.36. S2 above the first bracket references that year's
+form tax. Keep this whole-dollar versus continuous-tax distinction explicit in paper-form comparisons;
+it is not a new senior-credit program, and this research does not change existing tax or golden baselines.
+For the supported senior-only transferable pool, donors above the first bracket already have enough capacity
+to consume their age/pension bases, so this distinction does not create a positive unused senior transfer.
+
 Age, pension and transferred bases reduce non-refundable tax **before the existing PE surtax** in 2019–2023:
 see C19 pages 2–3, lines 50–59; C20 page 3, lines 54–62; C21–C23 page 3, lines 58–66.
 C24 page 3 has no surtax. This is an existing provincial-tax dependency, not an additional senior program.
