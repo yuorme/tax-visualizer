@@ -1,0 +1,420 @@
+Title: TransLink bylaws: Motor Fuel Tax current enactments
+URL: https://www.translink.ca/about-us/about-translink/bylaws
+Fetched: 2026-11-27
+SHA-256 of the original: 6d065d43b161b83c1ec7075a46d3cc8f1da6b32517bee7e51c267341361ba3bf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Bylaws
+
+Within the confines of the South Coast British Columbia Transportation Authority Act (SCBCTA Act), TransLink has the right to "make bylaws, and may recommend regulations ... required for the regional transportation system." This page lists the bylaws TransLink has passed.
+
+To view a bylaw with all the amendments incorporated, view the Consolidated Bylaw. In a consolidated bylaw, the original bylaw (or “parent” bylaw) is updated to include all the amendments to that bylaw.
+
+To view individual amendments to a particular bylaw, view the Amending Bylaws (if applicable).
+
+### Development Cost Charges
+
+### Current Bylaw:
+
+Bylaw Number: 159-2025, Effective: Jan 1, 2026
+
+Bylaw Number: 155-2024, Effective: Jan 1, 2025 [REPEALED, except as set out in Section 6 of Development Cost Charge Bylaw Number 159-2025]
+
+### Historical Documents:
+
+Bylaw Number: 124-2018, Effective: Jan. 15, 2019 [REPEALED]
+
+Bylaw Number: 143-2021, Effective: Jan. 1, 2022 [REPEALED]
+
+Bylaw Number: 151-2023, Effective: Jan. 1, 2024 [REPEALED]
+
+### Development Cost Charges - Waiver or Reduction for Not-for-Profit Rental Housing
+
+### Current Bylaw:
+
+Bylaw Number: 125-2018, Effective: December 6, 2018
+
+### Fare Collection
+
+### Current Bylaw:
+
+Bylaw Number: 498-2012, Effective: Sept. 4, 2012
+
+### Freedom of Information
+
+### Current Bylaw:
+
+Bylaw Number: 156-2024
+
+### Historical Documents:
+
+Bylaw Number: 6-1999, Effective: March 29, 1999 [REPEALED]
+
+Bylaw Number: 11-1999, Effective: June 23, 1999 [REPEALED]
+
+Bylaw Number: 20-2001, Effective: Sept. 14, 2001 [REPEALED]
+
+Bylaw Number: 31-2003, Effective: Nov. 21, 2003 [REPEALED]
+
+Bylaw Number: 133-2020, Effective: March 26, 2020 [REPEALED]
+
+### Golden Ears Bridge
+
+### Consolidated Bylaw:
+
+Unofficial Consolidated Bylaw
+
+### Parent Bylaw:
+
+Bylaw Number: 96-2014, Effective: Aug. 27, 2014
+
+### Amending Bylaw:
+
+Bylaw Number: 117-2017, Effective Sept. 1, 2017
+
+### Historical Documents:
+
+Bylaw Number: 40-2005, Effective: July 20, 2005 [REPEALED]
+
+Bylaw Number: 57-2009, Effective: July 16, 2009 [REPEALED]
+
+Bylaw Number: 73-2011, Effective: March 31, 2011 [REPEALED]
+
+### Major Road Network
+
+### Current Bylaw:
+
+Bylaw Number: 128-2018, Effective: Dec, 2018
+
+### Historical Documents:
+
+Bylaw Number: 1-1998, Effective: Dec. 11, 1998 [REPEALED]
+
+Bylaw Number: 2-1999, Effective: March 24, 1999 [REPEALED]
+
+Bylaw Number: 7-1999, Effective: March, 29, 1999 [REPEALED]
+
+Bylaw Number: 26-2002, Effective: Dec. 11, 2002 [REPEALED]
+
+Bylaw Number: 34-2004, Effective: March 23, 2004 [REPEALED]
+
+Bylaw Number: 39-2005, Effective: May 20, 2005 [REPEALED]
+
+Bylaw Number: 54-2008, Effective: May 29, 2008 [REPEALED]
+
+Bylaw Number: 59-2009, Effective: Oct. 9, 2009 [REPEALED]
+
+Bylaw Number: 64-2010, Effective: March 24, 2010 [REPEALED]
+
+Bylaw Number: 68-2010, Effective: June 3, 2010 [REPEALED]
+
+Bylaw Number: 69-2010, Effective: Oct. 15, 2010 [REPEALED]
+
+Bylaw Number: 79-2012, Effective: May 2, 2012 [REPEALED]
+
+Bylaw Number: 80-2012, Effective: July 13, 2012 [REPEALED]
+
+Bylaw Number: 88-2013, Effective: Oct. 30, 2013 [REPEALED]
+
+Bylaw Number: 95-2014, Effective: July 18, 2014 [REPEALED]
+
+Bylaw Number: 97-2014, Effective: Oct. 31, 2014 [REPEALED]
+
+Bylaw Number: 100-2015, Effective: March 30, 2015 [REPEALED]
+
+Bylaw Number: 104-2015, Effective: Dec. 9, 2015 [REPEALED]
+
+Bylaw Number: 105-2016, Effective: March 30, 2016 [REPEALED]
+
+Bylaw Number: 123-2018, Effective: Dec. 6, 2018 [REPEALED]
+
+### Motor Fuel Tax
+
+### Current Bylaws:
+
+Bylaw Number: 60-2009, Effective: Jan. 1, 2010
+
+Bylaw Number: 76-2011, Effective: April 1, 2012
+
+Bylaw Number: 132-2019, Effective: July 1, 2019
+
+### Parking Rights Tax
+
+### Parent Bylaw:
+
+Bylaw Number: 161-2025, Effective: August 1, 2025
+
+### Historical Documents:
+
+Bylaw Number: 61-2009, Effective: Jan. 1, 2010 [REPEALED]
+
+Bylaw Number: 127-2018, Effective: July 1, 2019 [REPEALED]
+
+### Power Levy
+
+### Current Bylaw:
+
+Bylaw Number: 17-2001, Effective: March 31, 2001
+
+### Historical Documents:
+
+Bylaw Number: 4-1999, Effective: April 1, 1999 [no longer current]
+
+Bylaw Number: 9-1999, Effective: April 18, 1999 [no longer current]
+
+Bylaw Number: 13-2000, Effective: March 27, 2000 [no longer current]
+
+### Property Tax
+
+### Current Bylaw:
+
+Bylaw Number: 163-2026, Effective: Jan. 1, 2026
+
+### Historical Documents:
+
+Bylaw Number: 5-1999, Effective: April 1, 1999 [no longer current]
+
+Bylaw Number: 10-1999, Effective: April 28, 1999 [no longer current]
+
+Bylaw Number: 14-2000, Effective: March 27, 2000 [no longer current]
+
+Bylaw Number: 18-2001, Effective: March 31, 2001 [no longer current]
+
+Bylaw Number: 21-2001, Effective: Jan. 1, 2002 [no longer current]
+
+Bylaw Number: 27-2003, Effective: March 5, 2003 [no longer current]
+
+Bylaw Number: 32-2003, Effective: Jan. 1, 2004 [no longer current]
+
+Bylaw Number: 33-2003, Effective: Jan. 1, 2005 [no longer current]
+
+Bylaw Number: 35-2004, Effective: Jan. 1, 2004 [no longer current]
+
+Bylaw Number: 44-2005, Effective: Jan. 1, 2006 [no longer current]
+
+Bylaw Number: 48-2006, Effective: Jan. 1, 2006 [no longer current]
+
+Bylaw Number: 50-2007, Effective: Jan. 1, 2007 [no longer current]
+
+Bylaw Number: 52-2008, Effective: Jan. 1, 2008 [no longer current]
+
+Bylaw Number: 55-2009, Effective: Jan. 1, 2009 [no longer current]
+
+Bylaw Number: 65-2010, Effective: Jan. 1, 2010 [no longer current]
+
+Bylaw Number: 71-2011, Effective: Jan. 1, 2011 [no longer current]
+
+Bylaw Number: 77-2012, Effective: Jan. 1, 2012 [no longer current]
+
+Bylaw Number: 83-2013, Effective: Jan. 1, 2013 [no longer current]
+
+Bylaw Number: 93-2014, Effective: Jan. 1, 2014 [no longer current]
+
+Bylaw Number: 98-2015, Effective: Jan. 1, 2015 [no longer current]
+
+Bylaw Number: 106-2016, Effective: Jan. 1, 2016 [no longer current]
+
+Bylaw Number: 115-2017, Effective: Jan. 1, 2017 [no longer current]
+
+Bylaw Number: 117-2018, Effective: Jan. 1, 2018 [no longer current]
+
+Bylaw Number: 129-2019, Effective: Jan. 1, 2019 [no longer current]
+
+Bylaw Number: 135-2020, Effective: Jan. 1, 2020 [no longer current]
+
+Bylaw Number: 137-2021, Effective: Jan. 1, 2021 [no longer current]
+
+Bylaw Number: 144-2022, Effective: Jan. 1, 2022 [no longer current]
+
+Bylaw Number: 149-2023, Effective: Jan. 1, 2023 [no longer current]
+
+Bylaw Number: 152-2024, Effective: Jan. 1, 2024 [no longer current]
+
+Bylaw Number: 157-2025, Effective: Jan. 1, 2025 [no longer current]
+
+### Replacement Tax
+
+### Current Bylaw:
+
+Bylaw Number: 164-2026, Effective: Jan. 1, 2026
+
+### Historical Documents:
+
+Bylaw Number: 53-2008, Effective: Jan. 1, 2008 [no longer current]
+
+Bylaw Number: 56-2009, Effective: Jan. 1, 2009 [no longer current]
+
+Bylaw Number: 66-2010, Effective: Jan. 1, 2010 [no longer current]
+
+Bylaw Number: 72-2011, Effective: Jan. 1, 2011 [no longer current]
+
+Bylaw Number: 78-2012, Effective: Jan. 1, 2012 [no longer current]
+
+Bylaw Number: 85-2013, Effective: Jan. 1, 2013 [no longer current]
+
+Bylaw Number: 94-2014, Effective: Jan. 1, 2014 [no longer current]
+
+Bylaw Number: 99-2015, Effective: Jan. 1, 2015 [no longer current]
+
+Bylaw Number: 107-2016, Effective: Jan. 1, 2016 [no longer current]
+
+Bylaw Number: 116-2017, Effective: Jan. 1, 2017 [no longer current]
+
+Bylaw Number: 118-2018, Effective: Jan. 1, 2018 [no longer current]
+
+Bylaw Number: 130-2019, Effective: Jan. 1, 2019 [no longer current]
+
+Bylaw Number: 136-2020, Effective: Jan. 1, 2020 [no longer current]
+
+Bylaw Number: 138-2021, Effective: Jan. 1, 2021 [no longer current]
+
+Bylaw Number: 145-2022, Effective: Jan. 1, 2022 [no longer current]
+
+Bylaw Number: 150-2023, Effective: Jan. 1, 2023 [no longer current]
+
+Bylaw Number: 153-2024, Effective: Jan. 1, 2024 [no longer current]
+
+Bylaw Number: 158-2025, Effective: Jan. 1, 2025 [no longer current]
+
+### Transit Tariff
+
+### Consolidated Bylaw:
+
+Unofficial Consolidated Bylaw, Effective: July 1, 2026
+
+### Parent Bylaw:
+
+Bylaw Number: 140-2021, Effective: Oct. 1, 2021
+
+### Amending Bylaws:
+
+Bylaw Number: 142-2021, Effective: Oct. 1, 2021
+
+Bylaw Number: 146-2022, Effective: July 1, 2022
+
+Bylaw Number: 147-2022, Effective: September 1, 2022
+
+Bylaw Number: 148-2023, Effective: July 1, 2023
+
+Bylaw Number: 154-2024, Effective: July 1, 2024
+
+Bylaw Number: 160-2025, Effective: July 1, 2025
+
+Bylaw Number: 162-2026, Effective: July 1, 2026
+
+### Historical Documents:
+
+Bylaw Number: 3-1999, Effective: April 1, 1999 [REPEALED]
+
+Bylaw Number: 8-1999, Effective: April 28, 1999 [REPEALED]
+
+Bylaw Number: 12-2000, Effective: June 1, 2000 [REPEALED]
+
+Bylaw Number: 15-2000, Effective: March 16, 2001 [REPEALED]
+
+Bylaw Number: 16-2000, Effective: Jan. 1, 2001 [REPEALED]
+
+Bylaw Number: 19-2001, Effective: Oct. 1, 2001 [REPEALED]
+
+Bylaw Number: 22-2001, Effective: April 1, 2002 [REPEALED]
+
+Bylaw Number: 23-2002, Effective: March 25, 2002 [REPEALED]
+
+Bylaw Number: 24-2002, Effective: April 19, 2002 [REPEALED]
+
+Bylaw Number: 25-2002, Effective: June 27, 2002 [REPEALED]
+
+Bylaw Number: 28-2003, Effective: May 23, 2003 [REPEALED]
+
+Bylaw Number: 29-2003, Effective: July 23, 2003 [REPEALED]
+
+Bylaw Number: 30-2003, Effective: July 23, 2003 [REPEALED]
+
+Bylaw Number: 36-2004, Effective: June 18, 2004 [REPEALED]
+
+Bylaw Number: 37-2004, Effective: Jan. 1, 2005 [REPEALED]
+
+Bylaw Number: 41-2005, Effective: July 20, 2005 [REPEALED]
+
+Bylaw Number: 42-2005, Effective: July 20, 2005 [REPEALED]
+
+Bylaw Number: 43-2005, Effective: Sept. 21, 2005 [REPEALED]
+
+Bylaw Number: 51-2007, Effective: Jan. 1, 2008 [REPEALED]
+
+Bylaw Number: 58-2009, Effective: Sept. 7, 2009 [REPEALED]
+
+Bylaw Number: 62-2010, Effective: Jan. 18, 2010 [REPEALED]
+
+Bylaw Number: 63-2010, Effective: April 1, 2010 [REPEALED]
+
+Bylaw Number: 67-2010, Effective: April 1, 2010 [REPEALED]
+
+Bylaw Number: 70-2010, Effective: Jan. 1, 2011 [REPEALED]
+
+Bylaw Number: 74-2011, Effective: Aug. 1, 2011 [REPEALED]
+
+Bylaw Number: 75-2011, Effective: Jan. 1, 2012 [REPEALED]
+
+Bylaw Number: 81-2012, Effective: Jan. 1, 2013 [REPEALED]
+
+Bylaw Number: 82-2013, Effective: April 1, 2013 [REPEALED]
+
+Bylaw Number: 84-2013, Effective: July 1, 2013 [REPEALED]
+
+Bylaw Number: 86-2013, Effective: July 24, 2013 [REPEALED]
+
+Bylaw Number: 87-2013, Effective: Nov. 1, 2013 [REPEALED]
+
+Bylaw Number: 89-2013, Effective: Nov. 1, 2013 [REPEALED]
+
+Bylaw Number: 90-2013, Effective: Jan. 1, 2014 [REPEALED]
+
+Bylaw Number: 91-2013, Effective: Jan. 1, 2014 [REPEALED]
+
+Bylaw Number: 92-2014, Effective: Jan. 1, 2014 [REPEALED]
+
+Bylaw Number: 101-2015, Effective: June 8, 2015 [REPEALED]
+
+Bylaw Number: 102-2015, Effective: Oct. 5, 2015 [REPEALED]
+
+Bylaw Number: 103-2015, Effective: Aug. 28, 2015 [REPEALED]
+
+Bylaw Number: 108-2016, Effective: March, 11 2016 [REPEALED]
+
+Bylaw Number: 109-2016, Effective: April 4, 2016 [REPEALED]
+
+Bylaw Number: 111-2016, Effective: Sept. 1, 2016 [REPEALED]
+
+Bylaw Number: 112-2016, Effective: Dec. 2, 2016 [REPEALED]
+
+Bylaw Number: 113-2017, Effective: March 30, 2017 [REPEALED]
+
+Bylaw Number: 114-2017 Effective: July 1, 2017 [REPEALED]
+
+Bylaw Number: 121-2018 Effective: May 22, 2018 [REPEALED]
+
+Bylaw Number: 122-2018, Effective: July 1, 2018 [REPEALED]
+
+Bylaw Number: 126-2019 Effective: January 1, 2019 [REPEALED]
+
+Bylaw Number: 131-2019, Effective: July 1, 2019 [REPEALED]
+
+Bylaw Number: 139-2019, Effective: July 1, 2021 [REPEALED]
+
+Bylaw Number: 141-2019 Effective: Sept. 1, 2021 [REPEALED]
+
+Bylaw Number: 142-2021 Effective: Oct. 1, 2021 [REPEALED]
+
+Bylaw Number: 146-2022, Effective: July 1, 2022 [REPEALED]
+
+Bylaw Number: 147-2022, Effective: Sept. 1, 2022 [REPEALED]
+
+Bylaw Number: 148-2023, Effective: July 1, 2023 [REPEALED]
+
+Bylaw Number: 154-2024, Effective: July 1, 2024 [REPEALED]
+
+Bylaw Number: 160-2025, Effective: July 1, 2025 [REPEALED]
+
+### Related Documents
