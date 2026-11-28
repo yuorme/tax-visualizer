@@ -21,6 +21,9 @@ spouseAmount:
     max: 8481
     threshold: 848
     supplement: {max: 3000, rate: 0.06, threshold: 25000}
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: none}
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: false, order: after-foreign-tax-credit}
 childAmount: {perChild: 1200, ages: under6}
 lowIncomeReduction:
   program: family-low-income-reduction
@@ -40,6 +43,10 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - label: "CRA, NS return guide for 2020: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-20e.pdf
+  - label: "CRA, NS Schedule 2 for 2020: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-20e.pdf
   - label: "Gasoline fuel tax: Nova Scotia Revenue Act Regulations: gasoline rate and amendment history"
     url: https://novascotia.ca/just/regulations/regs/revregs.htm
   - label: "Gasoline fuel tax: Halifax Tax Reform Committee: municipal fuel-tax authority, May 2008, page 10"
