@@ -1015,7 +1015,7 @@ widths; its 35.4% marginal rate and all unrelated legacy cells stay locked.
 **Evidence and rule mapping.** No research was performed. Entered figures were checked in the cached Yukon Act,
 Yellowknife By-law 4207 and 2026 guide, and NWT Act; production source lists point to those official publications.
 The [territorial inventory](22-property-tax-relief/territories.md) supplies the cases and Nunavut disposition.
-The new `tests/golden/features/property-relief-territories.json` has **81 separate hand-calculated cases**, each
+The new `tests/golden/features/property-relief-territories.json` has **86 separate hand-calculated cases**, each
 with its derivation; its NU cases assert only status and null amounts.
 
 | Rule path or material boundary | Separate golden cases / targeted tests |
@@ -1037,3 +1037,16 @@ receipt, dropping NT's territorial match, or adding a second full territorial ex
 every added tooltip, missing and unknown facts, net fields, survivor and co-owner choices, and link/device reloads.
 They run at 375 px, 430 px and desktop in light and dark, checking tooltip fit and no sideways scroll. Coverage text
 now includes the territories and expressly retains Nunavut's unresolved status. The known-failure list stays empty.
+
+**PR #235 Astra review follow-up.** Five additional `yt-age-65-survivor-*` golden cases prove age-based eligibility
+is independent of survivor deeming. At age 65 on $3,000 eligible tax, Act section 2(3) independently gives
+`min(500, 0.75 × 3,000) = 500`. The survivor route's missing deceased-grant evidence, missing remarriage status,
+or both unknown cannot make that entitlement Incomplete. A deceased spouse who received no senior grant, or a
+survivor who remarried, likewise cannot reduce an independently eligible senior's grant to the ordinary $450.
+Each new case records this calculation; all 81 existing cases and all existing golden expectations remain unchanged.
+
+The unmodified engine passes all 91 targeted territory tests. In a temporary copy, removing only `!senior` from
+`if (!senior && f.yukonSurvivor === true)` fails exactly the five new cases: three become Incomplete and two
+return $450 instead of $500. The other 86 tests still pass under that mutant. The temporary copy was deleted;
+repository production code was never modified. Existing baseline changes remain the original 36 Yukon cases /
+215 numeric cells; this follow-up adds no baseline changes, new rules or coverage years.

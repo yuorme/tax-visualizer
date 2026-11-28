@@ -1024,6 +1024,97 @@
       },
       "expect": 0,
       "calc": "An explicit zero owner bill establishes ownership, but no tax means no grant."
+    },
+    {
+      "id": "yt-age-65-survivor-unknown",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true
+        }
+      },
+      "expect": 500,
+      "calc": "Age 65 independently qualifies: min(500, 75% × 3000) = 500. Unknown survivor facts cannot make that age-based entitlement incomplete."
+    },
+    {
+      "id": "yt-age-65-survivor-missing-deceased-grant",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonRemarried": false
+        }
+      },
+      "expect": 500,
+      "calc": "Age 65 independently qualifies: min(500, 75% × 3000) = 500. Missing evidence of the deceased's grant is irrelevant to the age-based schedule."
+    },
+    {
+      "id": "yt-age-65-survivor-missing-remarriage",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true
+        }
+      },
+      "expect": 500,
+      "calc": "Age 65 independently qualifies: min(500, 75% × 3000) = 500. Unknown remarriage status cannot make the age-based entitlement incomplete."
+    },
+    {
+      "id": "yt-age-65-survivor-no-deceased-grant",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": false,
+          "yukonRemarried": false
+        }
+      },
+      "expect": 500,
+      "calc": "Age 65 independently qualifies: min(500, 75% × 3000) = 500. The deceased's lack of a senior grant defeats only survivor deeming, not age-based eligibility."
+    },
+    {
+      "id": "yt-age-65-survivor-remarried",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true,
+          "yukonRemarried": true
+        }
+      },
+      "expect": 500,
+      "calc": "Age 65 independently qualifies: min(500, 75% × 3000) = 500. Remarriage defeats only survivor deeming and cannot reduce the age-based grant to the ordinary 450."
     }
   ]
 }
