@@ -1,0 +1,46 @@
+Title: ARTM Budget 2019: gasoline tax, page 17
+URL: https://www.artm.quebec/wp-content/uploads/2018/12/Budget-2019.pdf
+Fetched: 2026-11-27
+SHA-256 of the original: eb49182ac54e4d3d6bbcd80295686e79cfd3feec94ccbbd3e48240b8ec27f820
+Publication date modified: 2018-12-12
+PDF pages: 17 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 24 ---
+
+• Budget 2019
+17
+Droit d’immatriculation
+Pour chaque véhicule de promenade de moins de 3 000 kg immatriculé sur son territoire, l’Autorité
+reçoit un droit d’immatriculation de 30 $. Ces revenus sont estimés à 61,4 M$ en 2018 et 62,7 M$ en 2019.
+Taxe sur l’essence
+Pour chaque litre d’essence vendu sur son territoire, l’Autorité reçoit 0,03 $ de taxe dédiée. Ces revenus
+sont estimés à 97,0 M$ en 2018 et 96,6 M$ en 2019, décroissance de 0,4% liée à la diminution de la
+consommation d’essence par véhicule.
+Soutien gouvernemental prévu au Budget 2017-2018 du
+gouvernement du Québec
+Le budget 2017-2018 du gouvernement du Québec prévoit un soutien financier à l’Autorité de 399 M$
+sur cinq ans. Le montant pour l’année 2019 s’élève à 99 M$.
+Cet engagement du gouvernement du Québec en soutien au transport collectif permet à l’Autorité
+de mettre en œuvre les mesures transitoires prévues dans sa Politique de financement et de limiter
+les contributions municipales à un plafond de 30 % de l’ensemble des dépenses de la région.
+Autres revenus
+REVENUS AUTONOMES
+La Politique de financement prévoit que les revenus autonomes d’un service sont, jusqu’à concurrence
+d’un montant fixé dans l’entente avec chaque OPTC, utilisés pour réduire le déficit dudit service et
+ses équipements associés. Les OPTC conservent les revenus autonomes qui excèdent cet objectif.
+Ce modèle de partage des recettes des revenus autonomes permet d’atteindre des objectifs d’équité
+à l’échelle régionale, tout en demeurant incitatif pour les OPTC.
+Les revenus autonomes de l’Autorité proviennent, entre autres, d’activités connexes aux services
+réguliers de transport collectif et représentent une somme de près de 66,8 M$ pour l’année 2019. Parmi
+les activités connexes générant des revenus, on compte notamment :
+› les services nolisés;
+› la publicité dans le métro, les trains, les autobus et les abribus;
+› la location d’espaces commerciaux associés aux services et aux équipements de transport collectif;
+› les activités de formation et de consultation.
+SERVICES HORS TERRITOIRE
+Afin d’assurer la continuité des services de transport collectif pour les territoires situés à l’extérieur de
+celui qui est sous la responsabilité de l’Autorité, des ententes ont été conclues avec les municipalités
+qui sont toutefois desservies par le Réseau de transport métropolitain (exo). Les revenus de ces ententes
+généreront près de 7,4 M$ pour l’année 2019.
