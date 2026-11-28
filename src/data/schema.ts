@@ -202,7 +202,14 @@ const employeeRetirementParams = z.object({
 // Shared with employee payroll: before 2024 QPP had neither an age ceiling nor a retirement stop election.
 const qppRetirement = z.union([
   program("qpp-employee-retirement", employeeRetirementParams),
-  program("qpp-no-retirement-stop", z.object({ contributionStartAge: z.number().int().nonnegative() })),
+  program(
+    "qpp-no-retirement-stop",
+    z.object({
+      contributionStartAge: z.number().int().nonnegative(),
+      // Validate future calendar-dated elections without applying them to this program's wages.
+      futureElection: program("qpp-employee-retirement", employeeRetirementParams).optional(),
+    }),
+  ),
 ]);
 const selfEmploymentRetirement = z.object({
   cpp: program("cpp-employee-retirement", employeeRetirementParams),
@@ -311,7 +318,7 @@ export const federalSchema = z.object({
     employeeRetirement: z
       .object({
         cpp: program("cpp-employee-retirement", employeeRetirementParams),
-        qpp: program("qpp-employee-retirement", employeeRetirementParams),
+        qpp: qppRetirement,
       })
       .optional(),
     ei: z.object({ maxInsurable: amount, rate, quebecRate: rate }),

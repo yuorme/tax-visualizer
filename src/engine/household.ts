@@ -508,7 +508,9 @@ function calculateHousehold(
   // A second adult with no income entered is treated as a spouse with no income
   const ppl = peopleIn.length === 1 && adults >= 2 ? [peopleIn[0], blank(0)] : peopleIn;
   validateGisAllowance(fed, ppl);
-  const seniorsActive = useBpa && ppl.some(hasSeniorInputs);
+  // Payroll age alone must not replace historical credits with an unavailable senior-credit program.
+  const seniorsActive =
+    useBpa && fed.seniorCredits !== undefined && p.seniorCredits !== undefined && ppl.some(hasSeniorInputs);
   const couple = ppl.length === 2 && spouse;
   // TP-1 line 431 transfers unused credits at any age; it needs no senior-program parameters.
   const quebecTransferActive = useBpa && qc && couple;

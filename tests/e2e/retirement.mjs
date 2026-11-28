@@ -14,9 +14,6 @@ const NEWEST = Math.max(...listYears());
 const supported = listYears()
   .sort((a, b) => a - b)
   .filter(y => loadYear(y).federal.payroll.employeeRetirement);
-const unsupported = listYears()
-  .sort((a, b) => a - b)
-  .filter(y => !supported.includes(y));
 
 async function load(p, state = {}) {
   await p.evaluate(
@@ -271,24 +268,17 @@ export const RETIREMENT_STEPS = [
     },
   ],
   [
-    "retirement: an unsupported selected year says so and is otherwise the ordinary result",
+    "retirement: historical selected years apply retirement payroll and retain birth inputs",
     async p => {
-      await load(p, { year: unsupported[0] });
-      const ordinary = await shownRate(p, "ON");
-      await load(p, { year: unsupported[0], retirement: [{ birthYear: 1955, birthMonth: 6 }] });
-      assert.equal(await shownRate(p, "ON"), ordinary);
-      const gate = await p.textContent("#retirement-gate");
-      assert.equal(await p.locator("#retirement-gate").isVisible(), true);
-      assert.ok(gate.includes(`${supported.join(" and ")} only`), gate);
-      assert.ok(gate.includes(`these ${unsupported[0]} results use ordinary CPP/QPP`), gate);
-      await open(p);
-      assert.equal(await p.textContent("#retirement-sum"), `not applied in ${unsupported[0]}`);
-      assert.match(await p.textContent("#retirement-status"), /has no retirement-age payroll rules/);
-      assert.equal((await saved(p)).retirement[0].birthYear, 1955, "inputs are retained, not dropped");
-      await p.selectOption("#tax-year", String(NEWEST));
-      await settle(p);
-      assert.equal(await p.locator("#retirement-gate").isVisible(), false);
-      assert.equal(await p.textContent("#retirement-sum"), `age ${NEWEST - 1955} in ${NEWEST}`);
+      for (const year of supported.filter(year => year < 2025)) {
+        await load(p, { year, retirement: [{ birthYear: year - 70, birthMonth: 6 }] });
+        await open(p);
+        assert.equal(await p.locator("#retirement-gate").isVisible(), false);
+        assert.equal(await p.textContent("#retirement-sum"), `age 70 in ${year}`);
+        assert.match(await p.textContent("#retirement-status"), /CPP applies to 6 of 12 months/);
+        assert.equal(await shownRate(p, "ON"), expectedRate(year, "ON", { ...blank(100000), age: 70, birthMonth: 6 }));
+        assert.equal((await saved(p)).retirement[0].birthYear, year - 70);
+      }
     },
   ],
   [
@@ -306,7 +296,7 @@ export const RETIREMENT_STEPS = [
     },
   ],
   [
-    "retirement: history leaves out unsupported years and gives each row its own age",
+    "retirement: history includes historical payroll years and gives each row its own age",
     async p => {
       await load(p, { retirement: [{ birthYear: 1955, birthMonth: 6 }], historyOpen: true, historyMode: "nominal" });
       assert.equal(await p.locator("#history-view").isVisible(), true);
@@ -325,12 +315,11 @@ export const RETIREMENT_STEPS = [
         return [String(year), money(r.income), money(r.tax), rate(r.rate)];
       });
       assert.deepEqual(await historyRows(p), expected);
-      assert.match(await p.textContent("#history-basis"), /retirement-age payroll years only/);
+      assert.doesNotMatch(await p.textContent("#history-basis"), /retirement-age payroll years only/);
       const tip = await historyTip(p);
-      assert.ok(tip.includes(`only for ${supported.join(" and ")}`), tip);
-      assert.ok(tip.includes("are left out"), tip);
+      assert.doesNotMatch(tip, /retirement-age CPP\/QPP is modelled only/);
       assert.match(tip, /each person's age in that year/);
-      assert.doesNotMatch(tip, /modelled only from/, "shown rows all have those programs");
+      assert.match(tip, /modelled only from/, "historical rows explain other programs' partial coverage");
       await p.click("#history-real");
       await settle(p);
       const real = await historyRows(p);
@@ -353,7 +342,7 @@ export const RETIREMENT_STEPS = [
         (await historyRows(p)).map(row => row[0]),
         [String(NEWEST)],
       );
-      assert.ok((await historyTip(p)).includes(`${NEWEST - 1} left out`));
+      assert.ok((await historyTip(p)).includes(`${supported[0]}–${NEWEST - 1} left out`));
       await p.click("#history-real");
       await settle(p);
       assert.match(await p.textContent("#history-rows"), /No year in this view covers/);
@@ -470,9 +459,9 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
     { contrast: true },
   ],
   [
-    "layout: the unsupported-year notice fits beside the results",
+    "layout: the contribution-entry notice fits beside the results",
     async p => {
-      await load(p, { year: unsupported[0], retirement: [{ birthYear: 1955, birthMonth: 6 }] });
+      await load(p, { retirement: [{ birthYear: NEWEST - 18, birthMonth: 6 }] });
       assert.equal(await p.locator("#retirement-gate").isVisible(), true);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
