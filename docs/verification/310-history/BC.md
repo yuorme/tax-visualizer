@@ -435,6 +435,14 @@ There are no outstanding numerical-source gaps. No new grant formula or amount p
 ## Validation
 
 Research-only ownership is limited to this note, new `310-bc-` extracts, and their annual index rows.
-Validation results are recorded in the research PR after running the Markdown check, dependency installation
-and complete application checks requested in the brief. The implementer must add independent targeted tests
-and separate historical golden cases; these example calculations do not authorize recapturing baselines.
+Merged `origin/main` before the final checks. Under Node 26, `node scripts/check-docs.mjs`, `npm ci`,
+`npm run format` (no fixes) and `npm run check` passed: 4,968 tests, build, and browser smoke coverage of
+62 pages, 391 states and 60 contrast scans at desktop/430/375 in light/dark. The first sandboxed check passed
+through build but could not launch Chromium (`bootstrap_check_in ... Permission denied`); the full rerun with
+browser-launch permission passed. `check-scope.mjs origin/main HEAD` reports `docs_only=false` for the text caches.
+
+All six YAML blocks parse and match the production key structure, with only the sourced annual threshold
+varying in the parameters. Every note link resolves. An index audit confirms all existing index lines remain
+byte-for-byte in their original order; only the 20 new BC rows were added. The final Markdown and whitespace
+checks passed. The implementer must add independent targeted tests and separate historical golden cases;
+these example calculations do not authorize recapturing baselines.
