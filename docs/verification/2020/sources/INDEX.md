@@ -51,6 +51,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-bc-hog-regulation](310-bc-hog-regulation.txt) | Home Owner Grant Regulation - 100_2002 - 2020-01-01 | https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/100_2002_pit_2020_01_01 | 2026-11-28 | `baa04a5e00a17f4a82755e2bd1d5208b4b81192b6abb4c5727e6d4ae0340bdd1` |
+| [310-bc-hog-release](310-bc-hog-release.txt) | BC Gov News | https://news.gov.bc.ca/releases/2019FIN0133-002479 | 2026-11-28 | `2476c6c7bced75851ad6ca544fd1208abf5a062ecc69663613a6daaba2419161` |
 | [196-pe-sii-2020-21-report](196-pe-sii-2020-21-report.txt) | PEI Social Development and Housing annual report 2020-2021, SII review and inventory | https://www.princeedwardisland.ca/sites/default/files/publications/20-21_annual_report_compiled_webfile.pdf | 2026-11-28 | `6ecb5be558bbbc69ef02b7577225ee7b41f43f5dd4d937cc63b370c86849f81f` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 188, Economic and Fiscal Update Act, 2020 | https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-188 | 2026-11-28 | `25baa3632b398dc80d4597aac70240d2967bfdbfed1b596d5826e92182ad5dc8` |
 | [196-on-gains-q1](196-on-gains-q1.txt) | Ontario GAINS 2020-01-01 to 2020-03-31, all ages / 65-74 | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/eab9822d-9a72-4a00-aa4d-9fcdbec82002/download/gains-benefit-rates-en.xlsx | 2026-11-28 | `d7e540e0c88c08e4a89e6cc9c39d4bf50fd793bc6e3eae73b1497862af29126a` |

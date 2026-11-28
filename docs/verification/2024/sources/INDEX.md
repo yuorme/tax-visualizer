@@ -16,6 +16,9 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-bc-hog-2025-continuity](310-bc-hog-2025-continuity.txt) | BC Gov News | https://news.gov.bc.ca/releases/2024FIN0056-001688 | 2026-11-28 | `810e0f820300e36be4630369ed11749010036610764679ac5faa38244cdd80f6` |
+| [310-bc-hog-regulation](310-bc-hog-regulation.txt) | Home Owner Grant Regulation | https://www.bclaws.gov.bc.ca/civix/document/id/loo110/loo110/100_2002 | 2026-11-28 | `a247ac3c2104e544dadc0128118585fb5283c0425ed4c7cccb5ac2240ac6cdd5` |
+| [310-bc-hog-release](310-bc-hog-release.txt) | BC Gov News | https://news.gov.bc.ca/releases/2023FIN0075-002026 | 2026-11-28 | `f35b20f01b83c659acf26e9508cabb8906a098346bc2def45321b06f1802bd5b` |
 | [196-pe-sii-july-2024](196-pe-sii-july-2024.txt) | Increased funding to help Island seniors stay independent in their homes | https://web.archive.org/web/20240907041311id_/https://www.princeedwardisland.ca/en/news/increased-funding-to-help-island-seniors-stay-independent-in-their-homes | 2026-11-28 | `405bbce8569dd52fb0f8ba709ac31fb923c688e2c49b244381166ea534c15de6` |
 | [196-on-budget](196-on-budget.txt) | Chapter 1, Section B: Working for You | https://budget.ontario.ca/2024/chapter-1b.html | 2026-11-28 | `5646b1b815f07eefc5c8cf6d335e62453888be60154a0046ba00b0371306a846` |
 | [196-on-gains-expansion-act](196-on-gains-expansion-act.txt) | Bill 85, Building a Strong Ontario Act (Budget Measures), 2023 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-85 | 2026-11-28 | `2997a745d6e18937bf7555e987e0225f0078f66edb11ec633bdead9699bb28d5` |

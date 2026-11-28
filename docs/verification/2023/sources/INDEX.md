@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [310-bc-hog-regulation](310-bc-hog-regulation.txt) | Home Owner Grant Regulation - 100_2002 - 2023-01-01 | https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/100_2002_pit_2023_01_01 | 2026-11-28 | `b0c865f12b5e75cf8e02bb0717636ebee073aa93d3d49a0f5018e82a4c2ad47b` |
+| [310-bc-hog-release](310-bc-hog-release.txt) | BC Gov News | https://news.gov.bc.ca/releases/2022FIN0090-001942 | 2026-11-28 | `be8f39ec8ec5be47d9933f380eeaf7a49e39748d3761f7c3379919963f3b3327` |
 | [196-pe-sii-budget-2023](196-pe-sii-budget-2023.txt) | PEI 2023 Budget Address, published senior credit changes and SII proposal | https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf | 2026-11-28 | `efafd78dfb65db06f12396eb58fa3171ccc05fd1dd9cc43008ad3c6771da4c33` |
 | [196-on-double-act](196-on-double-act.txt) | Bill 36, Progress on the Plan to Build Act (Budget Measures), 2022 | https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-36 | 2026-11-28 | `7ca4e18aabbb0608063c8c6d2fa5d75b2ff0657bcc1f426d990257a310e5ef90` |
 | [196-on-gains-q1-75](196-on-gains-q1-75.txt) | Ontario GAINS 2023-01-01 to 2023-03-31, 75+ | https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/174ad7b7-6788-4106-be6e-fe7c709ed0a5/download/gains_rate_tables_75_jan_1_to_march_31_2023.xlsx | 2026-11-28 | `d284d4e0b4fd10938566f7a41069d92f1f7a31677b957302f81d374a80464d08` |

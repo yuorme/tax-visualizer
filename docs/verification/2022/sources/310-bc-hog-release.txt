@@ -1,0 +1,118 @@
+Title: BC Gov News
+URL: https://news.gov.bc.ca/releases/2022FIN0001-000004
+Fetched: 2026-11-28
+SHA-256 of the original: c45315849930f55cec591292b637c79ceef8f84e0dfe1c7994e98a8f15bb21f2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to main content
+- Skip to footer
+
+Print
+
+### Finance
+
+British Columbia News
+
+## Home Owner Grant helps people with property taxes
+
+https://news.gov.bc.ca/26040
+Wednesday, January 5, 2022 10:30 AM
+
+### Translations
+
+繁體中文
+
+Français
+
+ਪੰਜਾਬੀ
+
+### Share
+
+### Information Bulletin
+
+###### Victoria
+
+Wednesday, January 5, 2022 10:30 AM
+
+### Translations
+
+繁體中文
+
+Français
+
+ਪੰਜਾਬੀ
+
+### Share
+
+### Information Bulletin
+
+#### Victoria
+
+Wednesday, January 5, 2022 10:30 AM
+
+### Media Contacts
+
+#### Media Relations
+
+Ministry of Finance
+250 882-6696
+
+### More from this Ministry
+
+- Factsheets
+- Ministry Website
+- Ministry Photos
+- Ministry Videos
+
+### Featured Topics
+
+- BC Budget
+- Speculation and Vacancy Tax
+- Home Owner Grant
+- BC Assessment
+- Public Accounts
+
+### Featured Services
+
+- eTaxBC online services
+- Provincial Sales Tax Exemptions
+- Personal tax credits
+
+B.C.’s Home Owner Grant threshold is set at $1.975 million for 2022, ensuring 92% of residential properties are covered by the grant that lowers the amount of property taxes people pay on their principal residence.
+
+Homeowners in Metro Vancouver and the Fraser Valley and Capital Regional districts may be eligible for as much as $570 for the basic Home Owner Grant and as much as $845 for homeowners 65 or older and for people who have a disability or live with a relative who has a disability.
+
+The grant for homeowners in northern or rural areas (outside Metro Vancouver and the Fraser Valley and Capital Regional districts) is as much as $770 or as much as $1,045 for seniors or people who have a disability.
+
+The grant is reduced by $5 for every $1,000 of assessed value above the threshold. Low-income seniors, veterans and people with disabilities who lose some or all of their grant due to the high value of their homes can apply separately for a low-income grant supplement that can replace any grant amount lost due to the threshold.
+
+The fastest and easiest way to apply for the Home Owner Grant is on the B.C. government website. In 2021, 92% of applications were made securely online or through interactive voice recognition. People can also check online for their application status. Homeowners with more complex situations can get help over the phone at 1 800 663-7867 or at a ServiceBC Centre.
+
+The best time to apply for the grant is in May after people have received both their BC Assessment notice and their municipal property tax notice. Assessment roll and jurisdiction numbers are needed to apply.
+
+Homeowners may also be eligible for property tax deferment if they are 55 or older or are financially supporting a dependent child.
+
+Learn More:
+
+To find out more about the B.C. Home Owner Grant: www.gov.bc.ca/homeownergrant
+
+To find out about property tax deferment, visit: www.gov.bc.ca/propertytaxdeferment
+
+### Media Contacts
+
+#### Media Relations
+
+Ministry of Finance
+250 882-6696
+
+#### Translations
+
+2022.01.05 _Home_Owner_Grant_Chinese(traditional).pdf
+
+2022.01.05_Home Owner Grant_French.pdf
+
+2022.01.05_Home_Owner_Grant_Punjabi.pdf
+
+SHOW TRANSLATIONS
+https://news.gov.bc.ca/26040
