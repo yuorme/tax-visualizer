@@ -1,4 +1,5 @@
 import type { Federal, Province } from "../data/schema.ts";
+import { pensionInputMemo } from "./pension-input-memo.ts";
 import type { PersonResult } from "./personal.ts";
 import { type Person, retirementCashOf } from "./types.ts";
 
@@ -16,6 +17,8 @@ export const hasSeniorInputs = (x: Person) => x.age !== undefined || x.retiremen
 /** Validate even when personal credits are disabled: receipts must never disappear from income. */
 export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | null) {
   if (!hasSeniorInputs(x)) return;
+  const memo = pensionInputMemo(fed, x, p ?? null);
+  if (memo?.seniorInputsValid) return;
   if (!fed.seniorCredits || (p && !p.seniorCredits)) throw new UnsupportedSeniorCreditsError(fed.year);
   if (x.age !== undefined && (!Number.isSafeInteger(x.age) || x.age < 0))
     throw new RangeError("Age must be a whole, nonnegative year-end age");
@@ -38,6 +41,7 @@ export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | nul
       throw new RangeError("RRIF and RRSP annuity eligibility requires age or eligible survivor status");
   }
   if (!Number.isFinite(retirementCashOf(x))) throw new RangeError("Retirement income total must be finite");
+  if (memo) memo.seniorInputsValid = true;
 }
 
 export function seniorBases(fed: Federal, p: Province, x: Person, net: number, enabled: boolean) {
