@@ -12,6 +12,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2019 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf | 2026-11-28 | `98e96f1d821fd9405dae93eb25ecc362b4260d15b202555ae482e40c5c2952ba` |
+| [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred From Your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-19e.pdf | 2026-11-28 | `f0a30ee19d88082d04e4888f9adb29b4e0892bbe0b73c298bacdf2440988b1ff` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2019 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-19e.pdf | 2026-11-28 | `c43e673842cb678b8e4a883105157693ccbd3d8f4a1d6a5bac6e4c6ec3923d5a` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2019 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-19e.pdf | 2026-11-28 | `f62022c6dba44dc8da4c72568183765d23a54770e31e327714013d15c1167653` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2019 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.R-V(2019-12).pdf | 2026-11-28 | `0ada477659114697795f97dc530a7a4a634ce3daafc249a794375b7dbfc8eed9` |

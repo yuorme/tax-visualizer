@@ -21,6 +21,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [241-ns-guide](241-ns-guide.txt) | CRA 5003-PC Nova Scotia 2022 information guide | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-22e.pdf | 2026-11-28 | `80479ecc118d9068047e2c0503e8ab71aaac4259aeb11b08b6ee96e547bae3ba` |
+| [241-ns-s2](241-ns-s2.txt) | Provincial Amounts Transferred from your Spouse or Common-Law Partner | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-22e.pdf | 2026-11-28 | `d628b2ca104fe40a2328967552b936cae3bb215057126f69c0016aee1994d728` |
 | [237-qc-federal-s8](237-qc-federal-s8.txt) | 2022 Quebec federal Schedule 8: QPP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-22e.pdf | 2026-11-28 | `100c064592cb5b582956cbfe7e07ed09e75ea499080e5f83f62f45b912ef895d` |
 | [237-qc-schedule-10](237-qc-schedule-10.txt) | 2022 Schedule 10: QPIP deduction and credit | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-22e.pdf | 2026-11-28 | `ef410d8efc0c7792cd19153299284a0f8ae38dc5a94cf643d3ebeb70841614dc` |
 | [237-qc-schedule-r](237-qc-schedule-r.txt) | 2022 Schedule R: QPIP premiums and deduction | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D.R-V(2022-12).pdf | 2026-11-28 | `782071215c5887aa7a3bf38cb11cbf73f091e715991c4e408a7e4d73d2f284b8` |
