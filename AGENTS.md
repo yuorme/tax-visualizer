@@ -103,8 +103,9 @@ is split into stacked branches (engine first), or goes to whoever owns most of i
 
 ### Models and effort
 The orchestrator classes each issue, sets the model and effort from this table on every dispatch, and records both
-in the brief; frontmatter and tool defaults are only fallbacks. Resolve Codex names using this sole ID mapping:
-Standard: Claude `sonnet`/Sol; Strong: Claude `opus`/Astra. `codex -m` IDs: Sol=`gpt-6.1-sol`, Astra=`gpt-6-astra`.
+in the brief; frontmatter and tool defaults are only fallbacks. Standard: Claude `sonnet`/Sol; Strong: Claude
+`opus`/Astra. Always use each family's newest version: the Claude aliases resolve to it, and for `codex -m` take the
+highest-numbered `gpt-<version>-sol` or `-astra` slug in `~/.codex/models_cache.json`. Record the exact ID used.
 
 | Class | Examples | Coder | Reviewer |
 | --- | --- | --- | --- |
