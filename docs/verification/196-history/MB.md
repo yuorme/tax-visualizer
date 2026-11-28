@@ -597,3 +597,6 @@ light/dark mode. Chromium initially could not register its macOS process port in
 the complete check passed when rerun with the required process permissions.
 All **55 local evidence links** resolve, every pre-existing annual source-index row survives the merge,
 and the independent enacted-table comparison matched all **272 positive payment rows**.
+`main` then advanced with #241; its `d42772b` update was merged before pushing. Dependencies and
+documentation validation were rerun after that final merge. The full browser result above is from the
+preceding `c97348b` integration; the final PR's CI validates the updated upstream combination.
