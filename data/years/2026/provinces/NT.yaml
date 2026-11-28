@@ -13,6 +13,13 @@ spouseAmount: {max: 18198, threshold: 0}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
 propertyTax: {rate: 0.0100, city: "Yellowknife (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+propertyRelief:
+  - program: nwt-yellowknife-senior-property-relief
+    name: Yellowknife seniors' property tax relief
+    scope: municipal
+    # Principal residence and sole ownership assumed; co-ownership control overrides the ownership assumption.
+    estimated: true
+    params: {seniorAge: 65, municipalRate: 0.5, municipalMaximum: 1000, territorialMatch: 1}
 fuelTax: {gasoline: 0.107}   # $ per litre
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 236.6 million
 # vehicle-km ÷ 21,424 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
@@ -30,6 +37,9 @@ childBenefit:
     fullUpTo: 30000
     endsAt: 80000
 sources:
+  - {label: "Yellowknife By-law 4207, s.8 (half the eligible bill, municipal cap)", url: "https://www.yellowknife.ca/sites/default/files/bylaws/6d2daf6e-ba0b-46ea-9077-ca152d7c1b47.pdf"}
+  - {label: "NWT Senior Citizens and Disabled Persons Property Tax Relief Act, ss.1–3 (age, co-owners, equal territorial payment)", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-and-disabled-persons-property-tax-relief/senior-citizens-and-disabled-persons-property-tax-relief.a.pdf"}
+  - {label: "Yellowknife 2026 Property Tax Guide, p.5 (combined annual relief)", url: "https://www.yellowknife.ca/2026-property-tax-guide"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
   - label: Applications for 2025 low-income seniors’ benefit now available

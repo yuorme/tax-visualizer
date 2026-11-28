@@ -1,5 +1,6 @@
 // Preserve PR #90's original feature snapshots separately from the locked shared scenario universe.
-// The fixture was migrated byte-for-value from 9ab632a, not recaptured from the reconciled engine.
+// Migrated from 9ab632a, with independently verified result corrections recorded in the verification notes (#226).
+// Original inputs stay unchanged; expectations are never recaptured from the engine.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";

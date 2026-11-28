@@ -21,6 +21,22 @@ const finite = (value: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): value i
   typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
 const latest = (context: ScenarioContext) => Math.max(...context.years);
 
+export const TERRITORIAL_RELIEF_OPTIONS: Record<string, readonly string[]> = {
+  yukonResidence: ["jan1", "days", "unknown"],
+  yukonTaxStatus: ["paid", "deferred", "unpaid", "unknown"],
+  yukonSurvivor: ["none", "confirmed", "unknown"],
+  nwtOwnership: ["sole", "eligible", "ineligible", "unknown"],
+};
+export const territorialReliefDefaults = (): Record<string, string> =>
+  Object.fromEntries(Object.entries(TERRITORIAL_RELIEF_OPTIONS).map(([key, options]) => [key, options[0]]));
+export const normalizeTerritorialRelief = (input: unknown): Record<string, string> => {
+  const result = territorialReliefDefaults();
+  if (record(input))
+    for (const [key, options] of Object.entries(TERRITORIAL_RELIEF_OPTIONS))
+      if (typeof input[key] === "string" && options.includes(input[key])) result[key] = input[key];
+  return result;
+};
+
 /** Defaults are a versioned contract; the year is always retained so new data years cannot change a shared result. */
 export function scenarioDefaults(context: ScenarioContext, year = latest(context)): State {
   return {
@@ -58,6 +74,8 @@ export function scenarioDefaults(context: ScenarioContext, year = latest(context
     schoolTax: null,
     bcNorthernRural: false,
     stjohnsSurvivorAllowance: false,
+    territorialRelief: territorialReliefDefaults(),
+    yukonResidenceDays: null,
     // Toronto and Quebec relief facts (#224); null is not stated.
     torontoPriorLevy: null,
     torontoCarryover: null,
@@ -127,10 +145,12 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
   for (const [key, values] of Object.entries(enums)) if (values.includes(input[key])) result[key] = input[key];
   for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural", "stjohnsSurvivorAllowance"])
     if (typeof input[key] === "boolean") result[key] = input[key];
+  result.territorialRelief = normalizeTerritorialRelief(input.territorialRelief);
   for (const key of [
     "homeValue",
     "propertyTaxBill",
     "schoolTax",
+    "yukonResidenceDays",
     "torontoPriorLevy",
     "torontoCarryover",
     "qcOwnershipYears",

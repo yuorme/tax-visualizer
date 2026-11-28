@@ -22,7 +22,12 @@ import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
 import { PORTFOLIO_RESPONSIVE_STEPS, PORTFOLIO_STEPS } from "./portfolio.mjs";
-import { checkAtlanticRelief, checkOntarioQuebecRelief, checkPropertyRelief } from "./property-relief.mjs";
+import {
+  checkAtlanticRelief,
+  checkOntarioQuebecRelief,
+  checkPropertyRelief,
+  checkTerritorialRelief,
+} from "./property-relief.mjs";
 import { PUBLIC_PENSION_RESPONSIVE_STEPS, PUBLIC_PENSION_STEPS } from "./public-pensions.mjs";
 import { checkQuebecHealthFund } from "./qc-health-fund.mjs";
 import { checkQuebecSpouseSavings } from "./qc-line-431.mjs";
@@ -1046,6 +1051,7 @@ for (const width of [1000, 430, 375]) {
           checkOntarioQuebecRelief,
         ],
         ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
+        ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
       ],
     });
     check(`${width}px ${colorScheme}, property relief`, width, propertyRelief);
@@ -1161,6 +1167,12 @@ for (const width of [1000, 430, 375]) {
       const bc = t.cols.find(col => col[0] === "col-BC");
       assert.deepEqual(bc, ["col-BC", `21.1${suffix}`, `36.8${suffix}`]);
       bc[1] = `20.7${suffix}`;
+      // #226: Yukon tax is 750,000 × 1% = 7,500, so min(450, 50% × 7,500) = 450 ordinary grant.
+      // On the unchanged $143,000 cash base, that reduces the net rate by 0.314685 points: 23.6% → 23.3%.
+      // The marginal rate and every unrelated legacy chart cell remain locked.
+      const yt = t.cols.find(col => col[0] === "col-YT");
+      assert.deepEqual(yt, ["col-YT", `23.6${suffix}`, `35.4${suffix}`]);
+      yt[1] = `23.3${suffix}`;
       const grant = [
         ["cost your household $11,815 more", "cost your household $12,385 more"],
         [

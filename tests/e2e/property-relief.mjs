@@ -3,8 +3,149 @@
 // shown as text (never $0), and saved state across a reload. checkOntarioQuebecRelief adds #224's Ontario seniors, Toronto
 // and Quebec rows: the seven tooltips, the inputs, the senior credit replacing the ordinary one, and saved state.
 // checkAtlanticRelief adds #225's qualified awards, Survivor receipt and municipal net-bill controls.
+// checkTerritorialRelief adds #226's Yukon, Yellowknife and unresolved Nunavut paths.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+
+/** #226: territorial schedules, explicit unknowns, unresolved NU awards, net bills and persistence. */
+export async function checkTerritorialRelief(p) {
+  const yt = "Yukon home owners' grant";
+  const nt = "Yellowknife seniors' property tax relief";
+  const nu = "Nunavut senior property tax relief (Iqaluit and general area)";
+  await seed(p, { home: "YT", homeValue: 300000, ...senior(65, 30000) });
+  assert.equal(await amountOf(p, yt), "$500");
+  await expectTip(p, "#relief-tip-years", "2026 only", "Nunavut", "not modelled");
+  await expectTip(p, "#relief-tip-yukon", "50%", "75%", "$75", "OAS receipt", "territory-wide");
+  await expectTip(p, "#relief-tip-yukon-residence", "January 1", "184 days", "183 days", "Successive-home", "Unknown");
+  await expectTip(p, "#relief-tip-yukon-payment", "not in default", "$2,500", "Incomplete");
+  await expectTip(p, "#relief-tip-yukon-survivor", "actually received", "not remarried", "widowed", "Incomplete");
+  await p.selectOption("#yukonResidence", "days");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "Incomplete");
+  await type(p, "#yukon-residence-days", "183");
+  assert.equal(await amountOf(p, yt), undefined, "183 days alone cannot qualify");
+  await type(p, "#yukon-residence-days", "184");
+  assert.equal(await amountOf(p, yt), "$500");
+  await p.selectOption("#yukonTaxStatus", "unknown");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "Incomplete");
+  await p.selectOption("#yukonTaxStatus", "deferred");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "$500", "deferral adds no forgiveness beyond the grant");
+  await type(p, "#property-tax-bill", "2550");
+  await p.selectOption("#property-bill-basis", "net");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "Incomplete");
+  await expectTip(
+    p,
+    "#relief-tip-yukon-applied",
+    "whole home owners' grant",
+    "$50 extra",
+    "blank leaves it Incomplete",
+  );
+  const ytApplied = "#relief-applied-yukon-home-owners-grant";
+  await type(p, ytApplied, "450");
+  assert.equal(await amountOf(p, yt), "$50", "only the senior increment remains");
+  for (const storageOnly of [false, true]) {
+    if (storageOnly) await p.evaluate(() => history.replaceState(null, "", location.pathname));
+    await p.reload();
+    await settle(p);
+    await openHome(p);
+    assert.equal(await p.inputValue(ytApplied), "450");
+    assert.equal(await p.inputValue("#yukonResidence"), "days");
+    assert.equal(await p.inputValue("#yukon-residence-days"), "184");
+    assert.equal(await p.inputValue("#yukonTaxStatus"), "deferred");
+    assert.equal(await p.inputValue("#property-bill-basis"), "net");
+    assert.equal(await amountOf(p, yt), "$50");
+  }
+  await seed(p, { home: "YT", homeValue: 300000, ...senior(60, 30000) });
+  assert.equal(await amountOf(p, yt), "$450");
+  await p.selectOption("#yukonSurvivor", "unknown");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "Incomplete");
+  await p.selectOption("#yukonSurvivor", "confirmed");
+  await settle(p);
+  assert.equal(await amountOf(p, yt), "$500");
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#yukonSurvivor"), "confirmed");
+  assert.equal(await amountOf(p, yt), "$500");
+  await noSideScroll(p, "Yukon saved survivor");
+
+  await seed(p, { home: "NT", homeValue: 300000, ...senior(65, 30000) });
+  assert.equal(await amountOf(p, nt), "$2,000");
+  await expectTip(
+    p,
+    "#relief-tip-yellowknife",
+    "equal territorial payment",
+    "$1,200",
+    "default reference-city bill",
+    "Other NWT",
+  );
+  await expectTip(
+    p,
+    "#relief-tip-yellowknife-owners",
+    "sole owner",
+    "Every co-owner",
+    "no general income taper",
+    "Incomplete",
+  );
+  await p.selectOption("#nwtOwnership", "unknown");
+  await settle(p);
+  assert.equal(await amountOf(p, nt), "Incomplete");
+  await p.selectOption("#nwtOwnership", "eligible");
+  await settle(p);
+  assert.equal(await amountOf(p, nt), "$2,000");
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue("#nwtOwnership"), "eligible");
+  await type(p, "#property-tax-bill", "1000");
+  await p.selectOption("#property-bill-basis", "net");
+  await expectTip(
+    p,
+    "#relief-tip-yellowknife-applied",
+    "combined municipal and territorial",
+    "no automatic",
+    "separate grant",
+  );
+  const ntApplied = "#relief-applied-nwt-yellowknife-senior-property-relief";
+  await type(p, ntApplied, "2000");
+  assert.equal(await amountOf(p, nt), "Default city bill only");
+  await p.evaluate(() => history.replaceState(null, "", location.pathname));
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.inputValue(ntApplied), "2,000");
+  assert.equal(await p.inputValue("#property-bill-basis"), "net");
+  await noSideScroll(p, "Yellowknife net reload");
+
+  await seed(p, { home: "NU", homeValue: 300000, ...senior(65, 30000) });
+  await expectTip(
+    p,
+    "#relief-tip-nunavut",
+    "excluding Iqaluit",
+    "both remain not modelled",
+    "No dollar award",
+    "NWT's cap is not used",
+  );
+  assert.equal(await amountOf(p, nu), "Not modelled", "Iqaluit shows status, never an award");
+  await type(p, "#property-tax-bill", "3000");
+  assert.equal(await amountOf(p, nu), "Not modelled", "general-area custom bill has the same unresolved status");
+  assert.equal(await p.locator("#property-bill-basis").isVisible(), false, "no invented Nunavut grant field");
+  for (const home of ["YT", "NT", "NU"]) {
+    await p.selectOption("#home", home);
+    await p.selectOption("#tax-year", "2025");
+    await settle(p);
+    await expectTip(p, "#relief-tip-years", "2026 only");
+    for (const name of [yt, nt, nu]) assert.equal(await amountOf(p, name), undefined);
+    await noSideScroll(p, `${home} 2025 coverage`);
+  }
+  await p.selectOption("#tax-year", "2026");
+  await p.selectOption("#home", "ON");
+  await settle(p);
+}
 
 const type = async (p, selector, value) => {
   await p.fill(selector, value);

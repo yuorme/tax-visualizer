@@ -950,3 +950,90 @@ $2,500–$3,500 tax band, so the 2025/26 exemption is `1,300 × 100% = 1,300`; i
 bind. Applying today's assessment/GIS gate to `precedingAward` fails this metadata assertion ($0 instead of $1,300).
 Each mutant was run separately and then removed; all five tests pass with the original engine restored. Production
 code, all 81 feature golden cases and all existing golden files remain unchanged by this follow-up.
+
+## Slice 6 (#226): territories, completing #22
+
+**Coverage is 2026 only.** Yukon declares one `yukon-home-owners-grant` for its ordinary and senior schedules.
+NT declares one municipal `nwt-yellowknife-senior-property-relief`, including the territorial match. NU declares
+`property-relief-not-modelled`: its reason and label explicitly cover both the Iqaluit municipal route and the
+territorial general-area route excluding Iqaluit. One declaration covers both unresolved awards without duplicate
+program ids; municipal gating cannot hide the general-area status on a custom bill. Neither has a dollar expectation.
+No 2025 file changes, year checks, or awards for other NT communities were added. Back-fill belongs to #232.
+
+**Assumptions and unknowns.** Like the earlier slices, regular claims assume registered ownership and an eligible
+owner-occupied residence. Yukon defaults to normal residence from January 1 through application and paid eligible
+taxes; Yellowknife defaults to a sole senior owner who ordinarily resides in the home. These eligibility approximations
+are marked `estimated: true`, independently of the published schedules. The page names the assumptions and lets
+households override them. The completed-year Yukon route requires stated qualifying days: 183 fails, 184 qualifies,
+and a missing day count is Incomplete. The January-1 route independently qualifies even before 184 days. Successive
+homes require the Act's conditions; where the household cannot confirm those, Unknown leaves relief Incomplete.
+Paid taxes or an explicitly eligible non-defaulted seniors' deferral satisfy payment; unknown payment is Incomplete,
+and unpaid taxes without the agreement do not qualify. Entered eligible taxes exclude the charges listed in the Act.
+
+The survivor route is a separate attestation: the deceased spouse actually received the senior grant and the survivor
+has not remarried. Missing either necessary fact leaves that route Incomplete; a known disqualification uses the
+ordinary age-based schedule. Being widowed alone, an OAS election or OAS receipt cannot enable it. At 65 the ordinary
+senior route needs no survivor facts or OAS condition. Yellowknife's co-owner choice requires every co-owner to be
+a senior, an eligible person with disabilities or a dependant; unverified co-owners leave relief Incomplete. Notices
+of assessment can establish dependency; there is no general income taper. Disability claimant routes are not modelled.
+The regional facts structurally extend the shared facts, like the Atlantic receipt input; history preserves days
+and eligibility choices without dollar scaling. No engine types or household/credits integration changes were needed.
+
+**Arithmetic and accounting.** Yukon ordinary entitlement is the least of $450 and half the eligible levy, additionally
+limited below $200 tax to `max(0, tax − 100)`. The senior override is `min(500, 0.75 × tax)`, with no ordinary floor.
+At tax $100/$150/$200/$400/$600/$3,000, ordinary grants are $0/$50/$100/$200/$300/$450; senior grants are
+$75/$112.50/$150/$300/$450/$500. Tests cover cents adjacent to the low-bill and cap boundaries. Neither formula
+has an income test. Gross $3,000, ordinary-net $2,550 with $450 already applied, and senior-net $2,500 with $500
+already applied all end at $2,500 tax. One id prevents granting the increment twice. Small-bill net cases independently
+restore $600 and $100 gross levies. Unknown reflected amounts stay Incomplete, while explicit zero is valid.
+A deferral changes payment timing only: $3,000 less the $500 grant still leaves $2,500 debt, with no extra forgiveness.
+
+Yellowknife computes `min(tax, 2 × min(0.5 × tax, 1,000))`: $1,200/$2,000/$3,000 tax gives
+$1,200/$2,000/$2,000 combined relief. The match is inside this one path. Only the default reference-city estimate
+qualifies; custom bills and rate overrides have no automatic city award. A $1,000 net bill stating $2,000 actual
+combined relief restores $3,000 gross without subtracting another award. Household tests check the resulting total
+against the eligible default bill, not just an isolated grant amount.
+
+**Existing golden changes: 2026, Yukon only, 36 cases and 215 numeric cells**, plus 36 new credit labels.
+The main `2026.json` changes 35 cases / 209 numeric cells; `other-income-original.json` changes one owner case /
+six numeric cells. Every affected levy is above the ordinary cap boundary and gets exactly $450: refund and benefits
+rise $450, total and net total fall $450, the average is recomputed from the unchanged cash base, and one $450
+credit is appended. One zero-cash main case retains a zero average. No marginal-rate cells move and no cell combines
+two new rule changes. Existing NT cases lack senior ages, so none move; all other provinces, years, original inputs,
+tolerances and existing feature goldens remain unchanged. No unexplained changes were accepted.
+
+Examples of total tax before/after are $101,335.198 → $100,885.198, $13,400.2293 → $12,950.2293 and
+$52,552.2553 → $52,102.2553 in the main fixture, and $32,602.1353 → $32,152.1353 in the original other-income
+fixture. Temporary scripts derived the expected updates from old fixtures and original inputs, without calculating
+expectations through the engine. The complete modified fixtures were checked against engine results before writing.
+The other-income fixture retains its original carbon/fuel context and all 2025 expectations.
+The browser's legacy owner scenario also needs the ordinary grant correction: $750,000 at 1% gives $7,500 tax,
+so the grant is $450. On its unchanged $143,000 cash base this removes 0.314685 percentage points, changing the
+displayed Yukon net rate from 23.6% to 23.3%. The obsolete chart cell is asserted before replacement at all three
+widths; its 35.4% marginal rate and all unrelated legacy cells stay locked.
+
+**Evidence and rule mapping.** No research was performed. Entered figures were checked in the cached Yukon Act,
+Yellowknife By-law 4207 and 2026 guide, and NWT Act; production source lists point to those official publications.
+The [territorial inventory](22-property-tax-relief/territories.md) supplies the cases and Nunavut disposition.
+The new `tests/golden/features/property-relief-territories.json` has **81 separate hand-calculated cases**, each
+with its derivation; its NU cases assert only status and null amounts.
+
+| Rule path or material boundary | Separate golden cases / targeted tests |
+| --- | --- |
+| Yukon ordinary/senior rates, age 64/65, low bills, cap boundaries and cents | `yt-64-*`, `yt-65-*`, `yt-*-before-rounded-cap` |
+| January-1 route independent of completed-year days, 183/184, missing/unknown | `yt-jan1-short`, `yt-days-*`, `yt-residence-unknown` |
+| Paid, eligible deferred, unpaid and unknown taxes | `yt-tax-*`; no additional deferral forgiveness |
+| Actual deceased grant, remarriage and missing survivor facts | `yt-survivor-*`; no OAS condition |
+| Gross, ordinary-net, fully-net, explicit zero and missing reflected grants | `yt-net-*`, `yt-custom-gross`; household burden parity |
+| Renter, absent age, second represented senior, no income taper | `yt-renter`, `yt-missing-age`, `yt-second-senior`, `yt-high-income` |
+| NT match and cap, $1,200/$2,000/$3,000 and adjacent cents | `nt-levy-*`; wrong-reading test rejects half-only or full extra exemption |
+| Age, co-owners, renter, absent age, second senior, no income taper | `nt-age-*`, `nt-coowners-*`, `nt-renter`, `nt-missing-age`, `nt-second-senior` |
+| City gate, gross/net actual reflected relief and rate override | `nt-custom-*`, `nt-rate-override`; household accounting test |
+| Both unresolved NU paths remain Not modelled, never a zero award or NT cap | `nu-iqaluit-default`, `nu-general-area-*`; page status checks |
+| Saved inputs, old-save gross meaning, 2026-only and credits switch | scenario codec, household and browser tests |
+
+The plausible-wrong-reading test explicitly rejects sharing Yukon's ordinary $100 floor with seniors, requiring OAS
+receipt, dropping NT's territorial match, or adding a second full territorial exemption. Browser assertions cover
+every added tooltip, missing and unknown facts, net fields, survivor and co-owner choices, and link/device reloads.
+They run at 375 px, 430 px and desktop in light and dark, checking tooltip fit and no sideways scroll. Coverage text
+now includes the territories and expressly retains Nunavut's unresolved status. The known-failure list stays empty.

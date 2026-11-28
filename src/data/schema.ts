@@ -800,6 +800,19 @@ const halifaxTable = z.object({
 const propertyReliefProgram = z.discriminatedUnion("program", [
   reliefProgram("property-relief-not-modelled", z.object({ reason: z.string().min(1) })),
   reliefProgram(
+    "yukon-home-owners-grant",
+    z.object({
+      seniorAge: z.number().int(),
+      residenceDays: z.number().int(),
+      ordinary: z.object({ rate, maximum: amount, lowBillBelow: amount, minimumRemaining: amount }),
+      senior: z.object({ rate, maximum: amount }),
+    }),
+  ),
+  reliefProgram(
+    "nwt-yellowknife-senior-property-relief",
+    z.object({ seniorAge: z.number().int(), municipalRate: rate, municipalMaximum: amount, territorialMatch: rate }),
+  ),
+  reliefProgram(
     "halifax-low-income-property-exemption",
     z.object({ assessmentLimit: amount, current: halifaxTable, preceding: halifaxTable }),
   ),

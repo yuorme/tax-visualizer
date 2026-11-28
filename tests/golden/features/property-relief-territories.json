@@ -1,0 +1,1029 @@
+{
+  "description": "Hand calculations from the cached territory evidence; 2026 only. See docs/verification/22-property-tax-relief.md, Slice 6.",
+  "cases": [
+    {
+      "id": "yt-64-0",
+      "province": "YT",
+      "input": {
+        "levy": 0,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 0,
+      "calc": "Ordinary: lesser of 450 and half of 0, also taxes minus 100 below 200, floored at zero; cents rounded = 0."
+    },
+    {
+      "id": "yt-65-0",
+      "province": "YT",
+      "input": {
+        "levy": 0,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 0,
+      "calc": "Senior override: lesser of 500 and three quarters of 0, with no ordinary floor; cents rounded = 0."
+    },
+    {
+      "id": "yt-64-50",
+      "province": "YT",
+      "input": {
+        "levy": 50,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 0,
+      "calc": "Ordinary: lesser of 450 and half of 50, also taxes minus 100 below 200, floored at zero; cents rounded = 0."
+    },
+    {
+      "id": "yt-65-50",
+      "province": "YT",
+      "input": {
+        "levy": 50,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 37.5,
+      "calc": "Senior override: lesser of 500 and three quarters of 50, with no ordinary floor; cents rounded = 37.5."
+    },
+    {
+      "id": "yt-64-100",
+      "province": "YT",
+      "input": {
+        "levy": 100,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 0,
+      "calc": "Ordinary: lesser of 450 and half of 100, also taxes minus 100 below 200, floored at zero; cents rounded = 0."
+    },
+    {
+      "id": "yt-65-100",
+      "province": "YT",
+      "input": {
+        "levy": 100,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 75,
+      "calc": "Senior override: lesser of 500 and three quarters of 100, with no ordinary floor; cents rounded = 75."
+    },
+    {
+      "id": "yt-64-100.01",
+      "province": "YT",
+      "input": {
+        "levy": 100.01,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 0.01,
+      "calc": "Ordinary: lesser of 450 and half of 100.01, also taxes minus 100 below 200, floored at zero; cents rounded = 0.01."
+    },
+    {
+      "id": "yt-65-100.01",
+      "province": "YT",
+      "input": {
+        "levy": 100.01,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 75.01,
+      "calc": "Senior override: lesser of 500 and three quarters of 100.01, with no ordinary floor; cents rounded = 75.01."
+    },
+    {
+      "id": "yt-64-150",
+      "province": "YT",
+      "input": {
+        "levy": 150,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 50,
+      "calc": "Ordinary: lesser of 450 and half of 150, also taxes minus 100 below 200, floored at zero; cents rounded = 50."
+    },
+    {
+      "id": "yt-65-150",
+      "province": "YT",
+      "input": {
+        "levy": 150,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 112.5,
+      "calc": "Senior override: lesser of 500 and three quarters of 150, with no ordinary floor; cents rounded = 112.5."
+    },
+    {
+      "id": "yt-64-199.99",
+      "province": "YT",
+      "input": {
+        "levy": 199.99,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 99.99,
+      "calc": "Ordinary: lesser of 450 and half of 199.99, also taxes minus 100 below 200, floored at zero; cents rounded = 99.99."
+    },
+    {
+      "id": "yt-65-199.99",
+      "province": "YT",
+      "input": {
+        "levy": 199.99,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 149.99,
+      "calc": "Senior override: lesser of 500 and three quarters of 199.99, with no ordinary floor; cents rounded = 149.99."
+    },
+    {
+      "id": "yt-64-200",
+      "province": "YT",
+      "input": {
+        "levy": 200,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 100,
+      "calc": "Ordinary: lesser of 450 and half of 200, also taxes minus 100 below 200, floored at zero; cents rounded = 100."
+    },
+    {
+      "id": "yt-65-200",
+      "province": "YT",
+      "input": {
+        "levy": 200,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 150,
+      "calc": "Senior override: lesser of 500 and three quarters of 200, with no ordinary floor; cents rounded = 150."
+    },
+    {
+      "id": "yt-64-400",
+      "province": "YT",
+      "input": {
+        "levy": 400,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 200,
+      "calc": "Ordinary: lesser of 450 and half of 400, also taxes minus 100 below 200, floored at zero; cents rounded = 200."
+    },
+    {
+      "id": "yt-65-400",
+      "province": "YT",
+      "input": {
+        "levy": 400,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 300,
+      "calc": "Senior override: lesser of 500 and three quarters of 400, with no ordinary floor; cents rounded = 300."
+    },
+    {
+      "id": "yt-64-600",
+      "province": "YT",
+      "input": {
+        "levy": 600,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 300,
+      "calc": "Ordinary: lesser of 450 and half of 600, also taxes minus 100 below 200, floored at zero; cents rounded = 300."
+    },
+    {
+      "id": "yt-65-600",
+      "province": "YT",
+      "input": {
+        "levy": 600,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 450,
+      "calc": "Senior override: lesser of 500 and three quarters of 600, with no ordinary floor; cents rounded = 450."
+    },
+    {
+      "id": "yt-64-666.66",
+      "province": "YT",
+      "input": {
+        "levy": 666.66,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 333.33,
+      "calc": "Ordinary: lesser of 450 and half of 666.66, also taxes minus 100 below 200, floored at zero; cents rounded = 333.33."
+    },
+    {
+      "id": "yt-65-666.66",
+      "province": "YT",
+      "input": {
+        "levy": 666.66,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "Senior override: lesser of 500 and three quarters of 666.66, with no ordinary floor; cents rounded = 500."
+    },
+    {
+      "id": "yt-64-666.67",
+      "province": "YT",
+      "input": {
+        "levy": 666.67,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 333.34,
+      "calc": "Ordinary: lesser of 450 and half of 666.67, also taxes minus 100 below 200, floored at zero; cents rounded = 333.34."
+    },
+    {
+      "id": "yt-65-666.67",
+      "province": "YT",
+      "input": {
+        "levy": 666.67,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "Senior override: lesser of 500 and three quarters of 666.67, with no ordinary floor; cents rounded = 500."
+    },
+    {
+      "id": "yt-64-899.99",
+      "province": "YT",
+      "input": {
+        "levy": 899.99,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 450,
+      "calc": "Ordinary: lesser of 450 and half of 899.99, also taxes minus 100 below 200, floored at zero; cents rounded = 450."
+    },
+    {
+      "id": "yt-65-899.99",
+      "province": "YT",
+      "input": {
+        "levy": 899.99,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "Senior override: lesser of 500 and three quarters of 899.99, with no ordinary floor; cents rounded = 500."
+    },
+    {
+      "id": "yt-64-900",
+      "province": "YT",
+      "input": {
+        "levy": 900,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 450,
+      "calc": "Ordinary: lesser of 450 and half of 900, also taxes minus 100 below 200, floored at zero; cents rounded = 450."
+    },
+    {
+      "id": "yt-65-900",
+      "province": "YT",
+      "input": {
+        "levy": 900,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "Senior override: lesser of 500 and three quarters of 900, with no ordinary floor; cents rounded = 500."
+    },
+    {
+      "id": "yt-64-3000",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 450,
+      "calc": "Ordinary: lesser of 450 and half of 3000, also taxes minus 100 below 200, floored at zero; cents rounded = 450."
+    },
+    {
+      "id": "yt-65-3000",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "people": [
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "Senior override: lesser of 500 and three quarters of 3000, with no ordinary floor; cents rounded = 500."
+    },
+    {
+      "id": "yt-jan1-short",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "jan1",
+          "yukonResidenceDays": 30
+        }
+      },
+      "expect": 500,
+      "calc": "Jan-1-through-application route qualifies separately; no 184-day minimum."
+    },
+    {
+      "id": "yt-days-183",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "days",
+          "yukonResidenceDays": 183
+        }
+      },
+      "expect": 0,
+      "calc": "Only completed-year route: 183 is below 184."
+    },
+    {
+      "id": "yt-days-184",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "days",
+          "yukonResidenceDays": 184
+        }
+      },
+      "expect": 500,
+      "calc": "Completed-year route: 184 qualifies; min(500,2250)=500."
+    },
+    {
+      "id": "yt-days-missing",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "days"
+        }
+      },
+      "expect": "incomplete",
+      "calc": "No completed-year days supplied; do not guess."
+    },
+    {
+      "id": "yt-residence-unknown",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "unknown"
+        }
+      },
+      "expect": "incomplete",
+      "calc": "Unverified residence cannot qualify."
+    },
+    {
+      "id": "yt-tax-paid",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "paid"
+        }
+      },
+      "expect": 500,
+      "calc": "Paid eligible taxes satisfy payment condition."
+    },
+    {
+      "id": "yt-tax-deferred",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "deferred"
+        }
+      },
+      "expect": 500,
+      "calc": "Non-defaulted eligible senior agreement satisfies payment, but does not forgive another 2500."
+    },
+    {
+      "id": "yt-tax-unpaid",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "unpaid"
+        }
+      },
+      "expect": 0,
+      "calc": "Neither paid nor eligible deferral: no grant."
+    },
+    {
+      "id": "yt-tax-unknown",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "unknown"
+        }
+      },
+      "expect": "incomplete",
+      "calc": "Unknown payment is not paid."
+    },
+    {
+      "id": "yt-survivor-confirmed",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true,
+          "yukonRemarried": false
+        }
+      },
+      "expect": 500,
+      "calc": "Deceased received senior grant and no remarriage: senior schedule below 65."
+    },
+    {
+      "id": "yt-survivor-no-deceased-grant",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": false,
+          "yukonRemarried": false
+        }
+      },
+      "expect": 450,
+      "calc": "Widowed without actual deceased senior grant: ordinary schedule."
+    },
+    {
+      "id": "yt-survivor-remarried",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true,
+          "yukonRemarried": true
+        }
+      },
+      "expect": 450,
+      "calc": "Remarriage defeats survivor deeming, leaving ordinary grant."
+    },
+    {
+      "id": "yt-survivor-missing-grant",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonRemarried": false
+        }
+      },
+      "expect": "incomplete",
+      "calc": "No evidence of deceased senior grant."
+    },
+    {
+      "id": "yt-survivor-missing-remarriage",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true
+        }
+      },
+      "expect": "incomplete",
+      "calc": "No evidence of no remarriage."
+    },
+    {
+      "id": "yt-survivor-generic-widowed",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {
+          "yukonSurvivor": true
+        }
+      },
+      "expect": "incomplete",
+      "calc": "A widow flag alone never selects a schedule."
+    },
+    {
+      "id": "yt-survivor-no-claim",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 60,
+            "oas": false
+          }
+        ],
+        "facts": {}
+      },
+      "expect": 450,
+      "calc": "No survivor attestation: ordinary age-60 grant."
+    },
+    {
+      "id": "yt-renter",
+      "province": "YT",
+      "input": {
+        "homeValue": 0
+      },
+      "expect": 0,
+      "calc": "No owner residence, no grant."
+    },
+    {
+      "id": "yt-missing-age",
+      "province": "YT",
+      "input": {
+        "people": [{}]
+      },
+      "expect": 450,
+      "calc": "Absent senior age cannot invent a senior election; ordinary assumed owner qualifies."
+    },
+    {
+      "id": "yt-second-senior",
+      "province": "YT",
+      "input": {
+        "people": [
+          {
+            "age": 40
+          },
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 500,
+      "calc": "A qualifying senior in either represented position selects the senior grant."
+    },
+    {
+      "id": "yt-high-income",
+      "province": "YT",
+      "input": {
+        "income": 1000000
+      },
+      "expect": 500,
+      "calc": "There is no income taper."
+    },
+    {
+      "id": "yt-net-ordinary",
+      "province": "YT",
+      "input": {
+        "levy": 2550,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 450
+        }
+      },
+      "expect": 500,
+      "calc": "Gross 2550+450=3000; 500 total minus 450 reflected leaves 50."
+    },
+    {
+      "id": "yt-net-full",
+      "province": "YT",
+      "input": {
+        "levy": 2500,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 500
+        }
+      },
+      "expect": 500,
+      "calc": "Gross 2500+500=3000; no further grant."
+    },
+    {
+      "id": "yt-net-zero",
+      "province": "YT",
+      "input": {
+        "levy": 3000,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 0
+        }
+      },
+      "expect": 500,
+      "calc": "Explicit zero reflected: 500 still due."
+    },
+    {
+      "id": "yt-net-missing",
+      "province": "YT",
+      "input": {
+        "levy": 2500,
+        "supplied": true,
+        "basis": "net"
+      },
+      "expect": "incomplete",
+      "calc": "Unknown reflected grant prevents gross levy reconstruction."
+    },
+    {
+      "id": "yt-custom-gross",
+      "province": "YT",
+      "input": {
+        "supplied": true
+      },
+      "expect": 500,
+      "calc": "Territory-wide grant applies to custom gross eligible tax."
+    },
+    {
+      "id": "yt-rate-override",
+      "province": "YT",
+      "input": {
+        "rateOverride": true
+      },
+      "expect": 500,
+      "calc": "Territory-wide grant is not city gated."
+    },
+    {
+      "id": "nt-levy-0",
+      "province": "NT",
+      "input": {
+        "levy": 0
+      },
+      "expect": 0,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 0: 0."
+    },
+    {
+      "id": "nt-levy-1200",
+      "province": "NT",
+      "input": {
+        "levy": 1200
+      },
+      "expect": 1200,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 1200: 1200."
+    },
+    {
+      "id": "nt-levy-1999.99",
+      "province": "NT",
+      "input": {
+        "levy": 1999.99
+      },
+      "expect": 1999.99,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 1999.99: 1999.99."
+    },
+    {
+      "id": "nt-levy-2000",
+      "province": "NT",
+      "input": {
+        "levy": 2000
+      },
+      "expect": 2000,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 2000: 2000."
+    },
+    {
+      "id": "nt-levy-2000.01",
+      "province": "NT",
+      "input": {
+        "levy": 2000.01
+      },
+      "expect": 2000,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 2000.01: 2000."
+    },
+    {
+      "id": "nt-levy-3000",
+      "province": "NT",
+      "input": {
+        "levy": 3000
+      },
+      "expect": 2000,
+      "calc": "One city half-bill exemption capped at 1000 plus equal match, capped by eligible bill 3000: 2000."
+    },
+    {
+      "id": "nt-age-64",
+      "province": "NT",
+      "input": {
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 0,
+      "calc": "64 is below the age-65 gate."
+    },
+    {
+      "id": "nt-age-65",
+      "province": "NT",
+      "input": {
+        "people": [
+          {
+            "age": 65,
+            "oas": false
+          }
+        ]
+      },
+      "expect": 2000,
+      "calc": "Age 65 in the tax period, no OAS condition."
+    },
+    {
+      "id": "nt-missing-age",
+      "province": "NT",
+      "input": {
+        "people": [{}]
+      },
+      "expect": 0,
+      "calc": "Unknown age cannot invent senior eligibility."
+    },
+    {
+      "id": "nt-second-senior",
+      "province": "NT",
+      "input": {
+        "people": [
+          {
+            "age": 40
+          },
+          {
+            "age": 65
+          }
+        ]
+      },
+      "expect": 2000,
+      "calc": "Sole qualifying senior claimant can be the second represented person."
+    },
+    {
+      "id": "nt-coowners-eligible",
+      "province": "NT",
+      "input": {
+        "facts": {
+          "nwtOwnership": "eligible"
+        }
+      },
+      "expect": 2000,
+      "calc": "All co-owners seniors, disabled or dependants."
+    },
+    {
+      "id": "nt-coowners-ineligible",
+      "province": "NT",
+      "input": {
+        "facts": {
+          "nwtOwnership": "ineligible"
+        }
+      },
+      "expect": 0,
+      "calc": "An unsupported co-owner prevents award."
+    },
+    {
+      "id": "nt-coowners-unknown",
+      "province": "NT",
+      "input": {
+        "facts": {
+          "nwtOwnership": "unknown"
+        }
+      },
+      "expect": "incomplete",
+      "calc": "Dependency/co-owner evidence missing, never guessed."
+    },
+    {
+      "id": "nt-high-income",
+      "province": "NT",
+      "input": {
+        "income": 1000000
+      },
+      "expect": 2000,
+      "calc": "No general income taper."
+    },
+    {
+      "id": "nt-renter",
+      "province": "NT",
+      "input": {
+        "homeValue": 0
+      },
+      "expect": 0,
+      "calc": "An owner-occupier is required."
+    },
+    {
+      "id": "nt-custom-gross",
+      "province": "NT",
+      "input": {
+        "supplied": true
+      },
+      "expect": "city-bill-required",
+      "calc": "Custom province bill has no city identity."
+    },
+    {
+      "id": "nt-rate-override",
+      "province": "NT",
+      "input": {
+        "rateOverride": true
+      },
+      "expect": "city-bill-required",
+      "calc": "Custom rate has no reference-city identity."
+    },
+    {
+      "id": "nt-custom-net",
+      "province": "NT",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "nwt-yellowknife-senior-property-relief": 2000
+        }
+      },
+      "expect": "city-bill-required",
+      "calc": "Actual combined relief is already in net bill; no new automatic city award."
+    },
+    {
+      "id": "nu-iqaluit-default",
+      "province": "NU",
+      "input": {},
+      "expect": "not-modelled",
+      "calc": "Both distinct award paths remain unresolved: explicit status only, no dollar expectation or imported cap."
+    },
+    {
+      "id": "nu-general-area-custom",
+      "province": "NU",
+      "input": {
+        "supplied": true
+      },
+      "expect": "not-modelled",
+      "calc": "Both distinct award paths remain unresolved: explicit status only, no dollar expectation or imported cap."
+    },
+    {
+      "id": "nu-general-area-net",
+      "province": "NU",
+      "input": {
+        "supplied": true,
+        "basis": "net"
+      },
+      "expect": "not-modelled",
+      "calc": "Both distinct award paths remain unresolved: explicit status only, no dollar expectation or imported cap."
+    },
+    {
+      "id": "yt-senior-before-rounded-cap",
+      "province": "YT",
+      "input": {
+        "levy": 666.65
+      },
+      "expect": 499.99,
+      "calc": "666.65 × 75% = 499.9875, rounded to 499.99 just below the senior maximum."
+    },
+    {
+      "id": "yt-ordinary-before-rounded-cap",
+      "province": "YT",
+      "input": {
+        "levy": 899.98,
+        "people": [
+          {
+            "age": 64
+          }
+        ]
+      },
+      "expect": 449.99,
+      "calc": "899.98 × 50% = 449.99, just below the ordinary maximum."
+    },
+    {
+      "id": "yt-net-600-ordinary",
+      "province": "YT",
+      "input": {
+        "levy": 300,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 300
+        }
+      },
+      "expect": 450,
+      "calc": "300 net + 300 ordinary grant = 600 gross; senior 450, only 150 remaining."
+    },
+    {
+      "id": "yt-net-600-full",
+      "province": "YT",
+      "input": {
+        "levy": 150,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 450
+        }
+      },
+      "expect": 450,
+      "calc": "150 net + 450 senior grant = 600 gross; nothing counted twice."
+    },
+    {
+      "id": "yt-net-100-full",
+      "province": "YT",
+      "input": {
+        "levy": 25,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 75
+        }
+      },
+      "expect": 75,
+      "calc": "25 net + 75 senior grant = 100 gross; no ordinary floor and nothing more due."
+    },
+    {
+      "id": "yt-zero-owner-bill",
+      "province": "YT",
+      "input": {
+        "levy": 0,
+        "homeValue": 0,
+        "supplied": true
+      },
+      "expect": 0,
+      "calc": "An explicit zero owner bill establishes ownership, but no tax means no grant."
+    }
+  ]
+}

@@ -80,7 +80,7 @@ export interface PropertyReliefInput {
   /** Amount of each existing credit program (the province's `credits` entries, by program id) already counted for this
    *  household, so a replacement or overlapping relief can net it out. Zero when the credit is absent. */
   existingCredits: Readonly<Record<string, number>>;
-  facts?: AtlanticPropertyReliefFacts; // structurally extends the shared facts; see the regional receipt below
+  facts?: TerritorialPropertyReliefFacts; // structurally extends the shared facts; see regional facts below
 }
 
 /** Regional facts extend the shared input structurally. A typed value is accepted by Household.propertyReliefFacts;
@@ -90,10 +90,23 @@ export interface AtlanticPropertyReliefFacts extends PropertyReliefFacts {
   stjohnsSurvivorAllowance?: boolean; // an owner aged 60-64 receives Allowance for the Survivor; ordinary Allowance is distinct
 }
 
+/** Regular owner-occupier claims assume January-1 residence, paid eligible taxes and sole ownership, like the earlier
+ *  slices' principal-residence assumptions. Explicit exceptions override those estimates; unknown facts never qualify.
+ *  Survivor eligibility is a separate attestation, never inferred from age, OAS receipt or a generic widowed flag. */
+export interface TerritorialPropertyReliefFacts extends AtlanticPropertyReliefFacts {
+  yukonResidence?: "jan1" | "days" | "unknown";
+  yukonResidenceDays?: number;
+  yukonTaxStatus?: "paid" | "deferred" | "unpaid" | "unknown";
+  yukonSurvivor?: boolean;
+  yukonDeceasedReceivedSeniorGrant?: boolean;
+  yukonRemarried?: boolean;
+  nwtOwnership?: "sole" | "eligible" | "ineligible" | "unknown";
+}
+
 /** What a handler sees: the household, the bill facts, the gross levy, the existing credits already counted and the
  *  relief lines already evaluated (the rules' data order). */
 export interface ReliefContext extends Omit<PropertyReliefInput, "bill" | "facts"> {
-  facts: AtlanticPropertyReliefFacts;
+  facts: TerritorialPropertyReliefFacts;
   basis: BillBasis;
   reflected: number; // this program's amount the bill already reflects; zero on a gross bill
   applied: Readonly<Record<string, number>>; // every program's reflected amount the household stated; empty on a gross bill
@@ -204,6 +217,43 @@ export const usesSeniorOeptc = (
 ) => (couple || kids === 0) && people.some(x => agedAtPriorYearEnd(x, q.ageAtPriorYearEnd));
 
 const BUILT_IN: BuiltIn = {
+  "yukon-home-owners-grant": (rule, ctx) => {
+    if (!ctx.owner) return noRelief;
+    const q = rule.params;
+    const f = ctx.facts;
+    if (f.yukonResidence === "unknown") return incomplete("Yukon needs a qualifying residence period");
+    if (f.yukonResidence === "days") {
+      if (!validAmount(f.yukonResidenceDays)) return incomplete("Yukon needs the days of qualifying normal residence");
+      if (f.yukonResidenceDays < q.residenceDays) return noRelief;
+    }
+    if (f.yukonTaxStatus === "unknown") return incomplete("Yukon needs paid taxes or a non-defaulted senior deferral");
+    if (f.yukonTaxStatus === "unpaid") return noRelief;
+    let senior = ctx.people.some(x => isSenior(x, q.seniorAge));
+    if (!senior && f.yukonSurvivor === true) {
+      if (f.yukonRemarried === true || f.yukonDeceasedReceivedSeniorGrant === false) senior = false;
+      else if (f.yukonRemarried === undefined || f.yukonDeceasedReceivedSeniorGrant === undefined)
+        return incomplete("Yukon's survivor schedule needs the deceased's actual senior grant and no remarriage");
+      else senior = true;
+    }
+    // Section 2(3) overrides the ordinary subsection entirely, including its low-bill minimum.
+    const schedule = senior ? q.senior : q.ordinary;
+    const ordinaryFloor =
+      !senior && ctx.grossLevy < q.ordinary.lowBillBelow
+        ? Math.max(0, ctx.grossLevy - q.ordinary.minimumRemaining)
+        : ctx.grossLevy;
+    return {
+      status: "modelled",
+      entitled: money(Math.min(schedule.maximum, ctx.grossLevy * schedule.rate, ordinaryFloor)),
+    };
+  },
+  "nwt-yellowknife-senior-property-relief": (rule, ctx) => {
+    const q = rule.params;
+    if (!ctx.owner || !ctx.people.some(x => isSenior(x, q.seniorAge))) return noRelief;
+    if (ctx.facts.nwtOwnership === "unknown") return incomplete("Yellowknife needs qualifying co-ownership");
+    if (ctx.facts.nwtOwnership === "ineligible") return noRelief;
+    const city = Math.min(ctx.grossLevy * q.municipalRate, q.municipalMaximum);
+    return { status: "modelled", entitled: money(Math.min(ctx.grossLevy, city * (1 + q.territorialMatch))) };
+  },
   "halifax-low-income-property-exemption": (rule, ctx) => {
     if (!ctx.owner) return noRelief;
     const income = ctx.totalIncomes?.reduce((sum, n) => sum + Math.max(0, n), 0);
