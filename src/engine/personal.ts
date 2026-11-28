@@ -76,7 +76,16 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
   // TP-1 line 250 imports federal line 23500, including when federal childcare changes recovery.
   const provincialUnfloored = qc
     ? netIncomeTotal(
-        netIncomeParts(fed, p, x, 0, incomeParts.oasRecovery, ctx.netFederalSupplements, ctx.provincialAssistance),
+        netIncomeParts(
+          fed,
+          p,
+          x,
+          0,
+          incomeParts.oasRecovery,
+          ctx.netFederalSupplements,
+          ctx.provincialAssistance,
+          "provincial",
+        ),
       )
     : netIncomeTotal(incomeParts);
   const provincialNet = Math.max(0, provincialUnfloored);

@@ -215,6 +215,7 @@ export function healthPremium(p: Province, ti: number): number {
 /** The pieces of net income: each kind of income as it's counted (the taxable share of net capital gains,
  *  dividends grossed up), and the deductions taken off. */
 export interface NetIncomeParts {
+  splitPension?: number; // incoming line 11600 / Quebec 123; outgoing election is included in ded
   provincialAssistance?: number;
   netFederalSupplements?: number; // line 14600, included in net income; line 25000 removes it from taxable
   oas?: number;
@@ -248,6 +249,7 @@ export function netIncomeParts(
   recoveryOverride?: number,
   netFederalSupplements?: number,
   provincialAssistance?: number,
+  jurisdiction: "federal" | "provincial" = "federal",
 ): NetIncomeParts {
   const inv = fed.investment;
   const { pay, selfEmployment: self } = payrollDetailsOf(fed, p, x);
@@ -265,6 +267,9 @@ export function netIncomeParts(
     ded: deductionsOf(x) + childcareDeduction + (self ? self.employerBaseDeduction + self.qpipDeduction : 0),
     enh: pay.enh,
   };
+  const split = x.pensionElection?.[jurisdiction] ?? 0;
+  if (split > 0) parts.splitPension = split;
+  else if (split < 0) parts.ded -= split;
   if (x.cppQpp !== undefined) parts.cppQpp = receipts.cppQpp;
   if (netFederalSupplements !== undefined) parts.netFederalSupplements = netFederalSupplements;
   // Line 14500 is Part I income for ITA 180.2; line 25000 is a later taxable-income deduction.
@@ -285,6 +290,7 @@ export function netIncomeTotal(n: NetIncomeParts): number {
     (n.selfEmployment ?? 0) +
     (n.oth ?? 0) +
     (n.retirementIncome ?? 0) +
+    (n.splitPension ?? 0) +
     n.cg +
     n.ed +
     n.nd +

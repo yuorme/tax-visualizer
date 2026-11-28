@@ -204,6 +204,7 @@ const qcCwbRow = z.tuple([rate, amount, amount, amount]);
 
 export const federalSchema = z.object({
   year: z.number().int(),
+  pensionSplitting: program("t1032-pension-election", z.object({ maximumShare: rate })).optional(),
   gisAllowance: program(
     "gis-allowance-income-bands",
     z.object({
@@ -931,6 +932,10 @@ export const provinceSchema = z
     territory: z.literal(true).optional(),
     order: z.number().int().min(0),
     system: z.literal("quebec").optional(),
+    pensionSplitting: program(
+      "quebec-schedule-q-election",
+      z.object({ maximumShare: rate, minimumTransferorAge: amount.int() }),
+    ).optional(),
     seniorCredits: z.union([craSeniorCredits, quebecSeniorCredits]).optional(),
     seniorSupplements: z.array(seniorSupplement.and(z.object({ reporting: supplementReporting }))).optional(),
     brackets,

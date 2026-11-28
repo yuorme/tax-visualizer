@@ -8,6 +8,7 @@ import {
   compute,
   type Household,
   household,
+  householdAtPensionElection,
   type Person,
   UnsupportedSeniorCreditsError,
 } from "../src/engine/index.ts";
@@ -171,7 +172,7 @@ test("S2 uses prior employment bases, not final tax, spouse credits, dividends o
     { ord: 20000, age: 65, birthMonth: 6, retirementIncome: [{ type: "rppLifetime", amount: 2000 }] },
     { oth: 80000 },
   ]);
-  const donor = household(y, p, h).list[0];
+  const donor = householdAtPensionElection(y, p, h, { federal: 0 }).list[0];
   const transfer = seniorTransfer(donor, p, 0.145);
   const capacity = donor.ti - 16129 - (1471 + donor.pay.base + donor.pay.ei);
   assert.ok(Math.abs(transfer.federal - (9028 + 2000 - capacity)) < 1e-8);

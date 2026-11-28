@@ -2,6 +2,11 @@ code: QC
 name: Quebec
 order: 8
 system: quebec     # Quebec runs its own income tax, QPP and QPIP
+# Continuing Schedule Q rules pending the final 2026 filing form.
+pensionSplitting:
+  program: quebec-schedule-q-election
+  estimated: true
+  params: {maximumShare: 0.5, minimumTransferorAge: 65}
 brackets:
   - [54345, 0.14]
   - [108680, 0.19]
@@ -72,6 +77,8 @@ childcareCredit:
     annualSevere: 17145
     rates: [[25305, 0.78], [44620, 0.75], [46270, 0.74], [47935, 0.73], [49565, 0.72], [51225, 0.71], [122290, 0.7], [.inf, 0.67]]
 sources:
+  - label: "Revenu Quebec Schedule Q 2025: continuing election rules pending 2026 form"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.Q-V%282025-12%29.pdf
   - {label: "Revenu Quebec TP-1029.TM-V 2025-11: Grant for seniors to offset a municipal tax increase (2026 grant, 2025 return)", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2025-11).pdf"}
   - {label: "Revenu Quebec, Grant for seniors to offset a municipal tax increase (eligibility)", url: "https://www.revenuquebec.ca/en/citizens/tax-credits/grant-for-seniors-to-offset-a-municipal-tax-increase/"}
   - {label: "Municipal Taxation Act ss.210.7-210.14, as enacted by the 2017 Act (assessment formula and co-owner claims)", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2017A/102873.pdf"}

@@ -8376,8 +8376,8 @@
         "under6": 1
       },
       "expected": {
-        "list.0.breakdown.childTransfer.base": 7195,
-        "list.0.breakdown.seniorCredits.provincialTransfer": 8813,
+        "list.0.breakdown.childTransfer.base": 7695,
+        "list.0.breakdown.seniorCredits.provincialTransfer": 8313,
         "list.1.kidAmt": 7704,
         "cash": 100000
       }
@@ -8408,8 +8408,8 @@
         "under6": 1
       },
       "expected": {
-        "list.1.breakdown.childTransfer.base": 7195,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 8813,
+        "list.1.breakdown.childTransfer.base": 7695,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 8313,
         "list.0.kidAmt": 7704,
         "cash": 100000
       }
@@ -8707,8 +8707,8 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.federalTransfer": 7937.75,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 41.75,
-        "list.0.ti": 21835.0,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 279.75,
+        "list.0.ti": 21597,
         "cash": 102000
       }
     },
@@ -9101,8 +9101,8 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.federalTransfer": 8468.75,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 434.75,
-        "list.0.ti": 21835.0,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 638.75,
+        "list.0.ti": 21631,
         "cash": 102000
       }
     },
@@ -9184,7 +9184,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 508
+        "list.0.breakdown.seniorCredits.provincialTransfer": 1508
       }
     },
     {
@@ -9400,7 +9400,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 8304
+        "list.0.breakdown.seniorCredits.provincialTransfer": 8813
       }
     },
     {
@@ -9590,7 +9590,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 508
+        "list.0.breakdown.seniorCredits.provincialTransfer": 1508
       }
     },
     {

@@ -68,12 +68,29 @@ GIS/Allowance, provincial cash supplements, refundable credits, childcare and pr
 and the gross property bill are constant for a given province and election. Include zero explicitly and
 retain it on a tie; a chosen result must never be worse than the evaluated no-election household.
 
-The search must handle non-convex tax reductions, rounded payments and benefit cliffs. It will combine a
-global grid with data-derived income/credit breakpoints and cent-level refinement, evaluating both sides
-of discontinuities. A single equalizing transfer, tax-only objective or an unconstrained local minimizer
-would not meet the issue. Quebec requires a joint search over the independent federal and provincial
-elections, rather than optimizing the two tax subtotals in isolation. Final numerical resolution, search
-coverage, differential checks and measured runtime are recorded below with the implementation results.
+Elections use integer cents, with the legal cap rounded down, never up. The scalar search exhausts a
+100-interval global mesh over the legal range, including both directions, then adds income/credit roots
+from the year's data. It tests the boundary and adjacent cents. Coordinates include individual taxable/net
+income, family income before/after floors, gross return income, pension caps, credit exhaustion and the
+Manitoba spouse-age switch. Repeating GIS/Allowance and GAINS bands and Ontario CARE steps are expanded
+from their sourced widths/offsets; Manitoba's OAS offset is applied before looking for its table edges.
+Every sampled minimum is refined with integer golden-section steps and an exhaustive final cent interval.
+The whole objective is not assumed convex. Foreign-tax-credit ratios are evaluated rather than linearized.
+
+Quebec uses a joint 50-interval mesh on each axis before refining each connected minimum basin. Conditional
+scalar refinements include the same data breakpoints and repeat until the election stabilizes or a tied
+state repeats. Connected flat minima are refined together; this avoids repeatedly exploring the same flat
+return. Zero remains a candidate throughout. When federal repayments, foreign-credit capacity and federal
+benefit/childcare interactions cannot change provincial results, the two axes are separable and each is
+searched once. An OAS recovery deduction or foreign-credit interaction instead triggers the joint search.
+The full ledgers have a bounded evaluation cache; the Cartesian product is not retained in memory.
+
+Grid spacing alone does not locate the optimum: tax-credit exhaustion, inclusive property cliffs and
+Quebec's retirement-cap boundary are resolved separately to cents. Tests compare the production search
+against every cent across an actual property cliff and all 22,801 federal/provincial cent pairs for a
+Quebec OAS-recovery household. Additional analytic non-convex cases exercise a narrow inclusive cliff,
+both directions and different federal/provincial optima. Future rule programs with new decision surfaces
+must add their boundary coordinates alongside targeted and golden coverage.
 
 ## Alberta #147 re-sizing
 
@@ -90,3 +107,56 @@ and $53.593391 in 2026; the effective-rate/gap bounds remain 0.080822 and 0.0838
 They are below the 0.1-point scope rule. A freely chosen unrelated capital loss has the same disclosed
 denominator sensitivity as #147 and is not new evidence of materiality. No Alberta supplement data is added.
 Implementation checks will exercise the actual selected Alberta election as well as this invariant bound.
+
+## Existing golden changes: independent checks
+
+Legacy `tests/golden/2025.json` and `2026.json` contain no typed eligible couple pensions and do not change.
+Only `features/senior-credits.json` and `features/senior-audit.json` change: 13 existing cases, 27 numeric
+assertions. There are no input, tolerance, assertion-count or unrelated baseline changes.
+
+| Year | Province | Cases | Numeric assertions changed | Reason |
+| --- | --- | ---: | ---: | --- |
+| 2025 | MB | 3 | 7 | Pension transfer and spouse-age family-benefit interaction |
+| 2025 | ON | 1 | 2 | Small election before the provincial pension-credit cap starts falling |
+| 2025 | SK | 3 | 5 | Shared child/senior pool and spouse credit after income transfer |
+| 2025 | QC | 1 | 2 | Federal repayment deduction and provincial household pool |
+| 2026 | MB | 3 | 7 | Same continuing Manitoba rules |
+| 2026 | ON | 1 | 2 | Indexed Ontario pension cap |
+| 2026 | QC | 1 | 2 | Indexed Quebec pool, same repayment interaction |
+
+All thirteen cases have eligible couple pensions and lower complete household totals. Nothing changes in
+2019–2024, in the other provinces' existing cases, or in single/no-eligible-income cases. These aggregate
+counts concern existing expected assertions, not a recapture of engine snapshots.
+
+Independent arithmetic uses the already cached annual return/worksheet sources in the #138 and #206 notes:
+
+- Manitoba's $20,000/$21,000 and $19,508/$21,000 couples each elect $1,000 of the $3,000 RPP. Retained
+  pension still supplies the donor's full federal $2,000 and Manitoba $1,000 caps. Manitoba S2 prior capacity
+  falls $1,000, giving recipient transfers $1,508 and $2,000. Unused age, rather than only unused pension,
+  now supplies the spouse-age family base $2,065. Recipient family benefit rises from $18.90 to
+  `$18.90 + (2,065 − .09 × 1,000) × .108 = $232.20`. Additional usable pension relief is $108;
+  combined saving is `$108 + $213.30 = $321.30`, in either year. Both federal returns remain at zero.
+  These cases combine two effects of the same election: S2 and the spouse-age family benefit.
+- Manitoba's $80,000/$20,000 couple instead moves $1,000 toward the higher earner. Their new own pension
+  credit plus released S2 base saves `$2,000 × .108 = $216`, against $127.50 additional Manitoba bracket
+  tax. Federal net cost is `$1,000 × (.205 − .145) = $60` in 2025, or $65 in 2026. Net savings are
+  **$28.50/$23.50**; the donor's tax stays zero. Transfer base is $1,508 instead of $508.
+- Saskatchewan's same $80,000/$20,000 couple has prior capacity $509 before, zero afterwards. Released
+  base $509 plus new own pension $1,000 saves `$1,509 × .105 = $158.445`; the spouse amount also rises
+  $1,000, saving $105. Additional provincial bracket tax is $125 and federal net cost $60. Household saving
+  is **$78.445**; senior transfer is $8,813 instead of $8,304.
+- The two order-reversed Saskatchewan child-pool cases elect $500. Child transfer rises $500 and senior
+  transfer falls $500, preserving the shared pool. Own recipient pension and spouse bases each add $500.
+  Saving is `$1,000 × .105 − $500 × (.125 + .205 − .145) = $12.50` in either input order.
+- Ontario's employed pension donor keeps its own provincial cap by moving exactly `$2,000 − $1,762 = $238`
+  in 2025, or `$2,000 − $1,796 = $204` in 2026. Prior taxable income $21,835 falls to $21,597/$21,631.
+  S2 transfer rises dollar for dollar to $279.75/$638.75. Two provincial credit increments at .0505 offset
+  .0915 bracket tax, saving `.0095s`. Federal bracket/credit cost is `.06s`/`.065s`, while the donor's Ontario
+  Health Premium falls `.06s`. Complete savings are **$2.261/$0.918**; moving past these caps is worse.
+- Quebec's existing recovery couples elect the maximum federal $1,500, reducing repayment by
+  `$1,500 × .15 = $225`: $981.90 → $756.90 and $701.55 → $476.55. Less federal recovery deduction raises
+  combined Quebec line 275 income $225. The household pool therefore falls `$225 × .1875 = $42.1875`:
+  $3,515.48125 → $3,473.29375 and $3,927.103125 → $3,884.915625. The independent provincial elections are
+  `$3,000 − $3,470 / 1.25 = $224` and `$3,000 − $3,541 / 1.25 = $167.20`: the last dollar retaining both
+  Quebec retirement caps while reducing Schedule F income. These cases combine the federal repayment
+  deduction with the Quebec pool; copying the federal election would lose retirement credit.

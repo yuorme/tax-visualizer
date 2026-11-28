@@ -7,7 +7,16 @@ export { creditsOf } from "./credits.ts";
 export { type FuelTax, fuelTaxOf, type RatePeriod, ratePeriods, yearAverage } from "./fuel.ts";
 export { gisAllowanceOf, gisIncomeOf, gisMonthly, UnsupportedGisAllowanceError } from "./gis-allowance.ts";
 export { householdPremiumOf } from "./health-premiums.ts";
-export { type Claim, compute, computeAll, hasInv, household, propertyRate, type Result } from "./household.ts";
+export {
+  type Claim,
+  compute,
+  computeAll,
+  hasInv,
+  household,
+  householdAtPensionElection,
+  propertyRate,
+  type Result,
+} from "./household.ts";
 export {
   deductionsOf,
   healthPremium,
@@ -18,6 +27,7 @@ export {
   payrollOf,
   rrspRoom,
 } from "./payroll.ts";
+export type { PensionElection, PensionSplitResult } from "./pension-splitting.ts";
 export { type PersonResult, personTax, provincialBpa } from "./personal.ts";
 export {
   type BillBasis,

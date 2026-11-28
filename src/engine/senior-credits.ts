@@ -63,7 +63,8 @@ export function seniorBases(fed: Federal, p: Province, x: Person, net: number, e
       )
     : 0;
   const federalAge = enabled && f ? ageBase(f.age) : 0;
-  const federalPension = enabled && f ? Math.min(f.pension.params.maximum, eligible) : 0;
+  const electedEligible = Math.max(0, eligible + (x.pensionElection?.federalCredit ?? 0));
+  const federalPension = enabled && f ? Math.min(f.pension.params.maximum, electedEligible) : 0;
   const cra = q && !("program" in q) ? q : undefined;
   const provincialAge = enabled && cra ? (cra.age.program === "federal-age-copy" ? federalAge : ageBase(cra.age)) : 0;
   const provincialPension = enabled && cra ? Math.min(cra.pension.params.maximum, federalPension) : 0;
@@ -76,8 +77,8 @@ export function seniorBases(fed: Federal, p: Province, x: Person, net: number, e
     provincialAge,
     provincialPension,
     supplementary,
-    eligibleFederal: eligible,
-    eligibleQuebec: retirementCashOf(x),
+    eligibleFederal: electedEligible,
+    eligibleQuebec: retirementCashOf(x) + (x.pensionElection?.provincial ?? 0),
   };
 }
 
@@ -118,7 +119,10 @@ export function quebecSeniorPool(p: Province, people: Person[], nets: number[], 
       (sum, x) =>
         sum +
         (x.age !== undefined && x.age >= q.minimumAge ? q.ageAmount : 0) +
-        Math.min(q.retirementMaximum, q.retirementMultiplier * retirementCashOf(x)),
+        Math.min(
+          q.retirementMaximum,
+          q.retirementMultiplier * (retirementCashOf(x) + (x.pensionElection?.provincial ?? 0)),
+        ),
       0,
     );
   return Math.max(0, base - q.reductionRate * Math.max(0, nets.reduce((sum, n) => sum + n, 0) - q.familyThreshold));

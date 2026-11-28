@@ -1,0 +1,267 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import test from "node:test";
+import { loadYear } from "../src/data/load.ts";
+import { blank, type Household, household, householdAtPensionElection, type Person } from "../src/engine/index.ts";
+import {
+  eligibleSplitIncome,
+  minimizeJointPensionElections,
+  minimizePensionElection,
+  type PensionElection,
+  pensionElectionPeople,
+} from "../src/engine/pension-splitting.ts";
+
+const years = [loadYear(2025), loadYear(2026)];
+const input = (people: Partial<Person>[], extra: Partial<Household> = {}): Household => ({
+  active: 0,
+  spouse: true,
+  adults: people.length,
+  kids: 0,
+  under6: 0,
+  useBpa: true,
+  useCredits: false,
+  whRate: 0,
+  homeValue: 0,
+  rent: 0,
+  monthlySpending: 0,
+  ...extra,
+  people: people.map(x => ({ ...blank(0), ...x })),
+});
+const senior = (amount: number, age = 68): Partial<Person> => ({
+  age,
+  birthMonth: 1,
+  retirementIncome: [{ type: "rppLifetime", amount }],
+});
+const province = (y: (typeof years)[number], code: string) => {
+  const p = y.provinces.find(p => p.code === code);
+  assert.ok(p);
+  return p;
+};
+
+const fixture: {
+  defaults: Omit<Household, "people">;
+  cases: {
+    id: string;
+    year: number;
+    province: string;
+    household: Omit<Partial<Household>, "people"> & { people: Partial<Person>[] };
+    election?: PensionElection;
+    expected: Record<string, number>;
+  }[];
+} = JSON.parse(fs.readFileSync(new URL("./golden/features/pension-splitting.json", import.meta.url), "utf8"));
+for (const c of fixture.cases)
+  test(`pension splitting golden: ${c.id}`, () => {
+    const y = years.find(y => y.year === c.year);
+    assert.ok(y);
+    const p = province(y, c.province);
+    const hh = input(c.household.people, { ...fixture.defaults, ...c.household } as Partial<Household>);
+    const r = c.election ? householdAtPensionElection(y, p, hh, c.election) : household(y, p, hh);
+    for (const [path, expected] of Object.entries(c.expected)) {
+      let value: unknown = r;
+      for (const key of path.split(".")) {
+        assert.ok(value && typeof value === "object" && key in value, path);
+        value = (value as Record<string, unknown>)[key];
+      }
+      assert.equal(typeof value, "number");
+      assert.ok(Math.abs((value as number) - expected) < 1e-8, `${c.id}: ${path}: ${value} != ${expected}`);
+    }
+  });
+
+for (const y of years) {
+  test(`${y.year}: eligible receipts at both age boundaries, exclusions and survivor exception`, () => {
+    for (const age of [64, 65]) {
+      const x = {
+        ...blank(0),
+        age,
+        birthMonth: 1,
+        oth: 9000,
+        cppQpp: 8000,
+        oas: true,
+        retirementIncome: [
+          { type: "rppLifetime" as const, amount: 1000 },
+          { type: "rrif" as const, amount: 2000 },
+          { type: "rrspAnnuity" as const, amount: 3000 },
+          { type: "rrspWithdrawal" as const, amount: 4000 },
+          { type: "rrif" as const, amount: 500, survivorEligible: true },
+        ],
+      };
+      assert.equal(eligibleSplitIncome(y.federal, x), age === 64 ? 1500 : 6500);
+    }
+  });
+
+  test(`${y.year}: younger recipient credit uses its qualifying subset cap, not pro-rata RRIF`, () => {
+    const people = input([
+      {
+        ...senior(1000, 65),
+        retirementIncome: [
+          { type: "rppLifetime", amount: 1000 },
+          { type: "rrif", amount: 9000 },
+        ],
+      },
+      { age: 64, birthMonth: 1 },
+    ]).people;
+    const p = province(y, "BC");
+    const elected = pensionElectionPeople(y.federal, p, people, { federal: 2000 });
+    assert.equal(elected[0].pensionElection?.federalCredit, -2000);
+    assert.equal(elected[1].pensionElection?.federalCredit, 500);
+    const older = pensionElectionPeople(y.federal, p, [people[0], { ...people[1], age: 65 }], { federal: 2000 });
+    assert.equal(older[1].pensionElection?.federalCredit, 2000);
+    const survivor = pensionElectionPeople(
+      y.federal,
+      p,
+      [{ ...people[0], retirementIncome: [{ type: "rrif", amount: 10000, survivorEligible: true }] }, people[1]],
+      { federal: 2000 },
+    );
+    assert.equal(survivor[1].pensionElection?.federalCredit, 2000);
+    assert.equal(elected[0].retirementIncome, people[0].retirementIncome, "cash receipt stays with its payee");
+  });
+
+  test(`${y.year}: zero and both directions never lose against no election across all provinces`, () => {
+    const households = [
+      input([{ oth: 50000 }, { oth: 10000 }]),
+      input([senior(40000), { age: 64, birthMonth: 1 }]),
+      input([senior(5000), { ...senior(20000), oth: 70000 }], { useCredits: true, homeValue: 300000 }),
+      input(
+        [
+          { ...senior(12000), oas: true, gis: true },
+          { ...senior(2000, 62), allowance: true },
+        ],
+        { useCredits: true },
+      ),
+    ];
+    for (const p of y.provinces)
+      for (const hh of households) {
+        const baseline = householdAtPensionElection(y, p, hh, { federal: 0 });
+        const optimized = household(y, p, hh);
+        assert.ok(optimized.netTotal <= baseline.netTotal, `${p.code}: optimized result cannot exceed no split`);
+        assert.equal(optimized.cash, baseline.cash, `${p.code}: cash is conserved`);
+        assert.equal(optimized.wh, baseline.wh);
+        const split = optimized.breakdown.pensionSplit;
+        if (split) {
+          assert.ok(split.federal.share <= 0.5);
+          assert.ok(!split.provincial || split.provincial.share <= 0.5);
+        }
+      }
+  });
+}
+
+test("Quebec's election includes ordinary withdrawals and requires an older transferor", () => {
+  const y = years[1];
+  const p = province(y, "QC");
+  const hh = input([{ ...senior(20000, 64), oth: 200000 }, {}], { useBpa: false });
+  const under65 = household(y, p, hh).breakdown.pensionSplit;
+  assert.ok(under65 && under65.federal.amount > 0);
+  assert.equal(under65.provincial?.amount, 0);
+  hh.people[0] = { ...hh.people[0], age: 65, retirementIncome: [{ type: "rrspWithdrawal", amount: 20000 }] };
+  const ordinary = household(y, p, hh).breakdown.pensionSplit;
+  assert.equal(ordinary?.federal.amount, 0);
+  assert.equal(ordinary?.provincial?.amount, 10000);
+});
+
+test("the search includes inclusive cliffs narrower than its global mesh", () => {
+  const chosen = minimizePensionElection([1000000, 0], [1234.56], amount => ({
+    value: amount <= 1234.56 ? -amount : 10000 - amount,
+    coordinates: [amount],
+    result: amount,
+  }));
+  assert.equal(chosen.amount, 1234.56);
+});
+
+test("all-cent differential oracle for a small election with a non-convex step", () => {
+  const evaluate = (amount: number) => ({
+    value: Math.abs(amount - 2.17) + (amount > 1.83 && amount <= 1.97 ? -5 : 0),
+    coordinates: [amount],
+    result: amount,
+  });
+  const chosen = minimizePensionElection([300, 100], [1.83, 1.97, 2.17], evaluate);
+  const oracle = Array.from({ length: 401 }, (_, i) => (i - 100) / 100)
+    .map(evaluate)
+    .sort((a, b) => a.value - b.value)[0];
+  assert.equal(chosen.sample.value, oracle.value);
+});
+
+test("property relief cliff beats the tax-only optimum and its inclusive boundary is exact", () => {
+  const c = fixture.cases.find(c => c.id === "2026-ON-property-cliff");
+  assert.ok(c);
+  const y = years[1],
+    p = province(y, "ON");
+  const hh = input(c.household.people, { ...fixture.defaults, ...c.household } as Partial<Household>);
+  const best = household(y, p, hh);
+  const taxOnly = household(y, p, { ...hh, useCredits: false });
+  assert.ok((taxOnly.breakdown.pensionSplit?.federal.amount ?? 0) > 4000);
+  const across = householdAtPensionElection(y, p, hh, { federal: 4000.01 });
+  assert.ok(across.netTotal > best.netTotal + 3799.99);
+});
+
+test("production optimizer matches every cent across a small property cliff", () => {
+  const y = years[1],
+    p = province(y, "ON");
+  const hh = input(
+    [
+      { ...senior(6, 70), oth: 61992 },
+      { age: 64, birthMonth: 1 },
+    ],
+    { useBpa: false, useCredits: true, homeValue: 500000, propertyReliefFacts: { ON: { torontoPriorYearLevy: 0 } } },
+  );
+  const r = household(y, p, hh);
+  const oracle = Array.from(
+    { length: 301 },
+    (_, i) => householdAtPensionElection(y, p, hh, { federal: i / 100 }).netTotal,
+  );
+  assert.ok(Math.abs(r.netTotal - Math.min(...oracle)) < 1e-8);
+  assert.equal(r.breakdown.pensionSplit?.federal.amount, 2);
+});
+
+test("joint elections search every direction and refine a different federal/provincial optimum", () => {
+  const result = minimizeJointPensionElections([500, 500], [500, 500], [-1.23, 2.17], (f, q) => ({
+    value: Math.abs(f + 1.23) + Math.abs(q - 2.17),
+    coordinates: [f, q],
+    result: [f, q],
+  }));
+  assert.equal(result.federal, -1.23);
+  assert.equal(result.provincial, 2.17);
+});
+
+test("Alberta's actual OAS and split bases respect #147's independently derived bound", () => {
+  for (const y of years) {
+    const p = province(y, "AB"),
+      pension = y.year === 2025 ? 1719 : 1753;
+    const hh = input([
+      { ...senior(pension, 66), ord: 71300, oas: true, rrsp: 9814 },
+      { ...senior(pension, 66), oas: true, rrsp: pension },
+    ]);
+    const result = household(y, p, hh);
+    const usable = result.list.reduce((sum, r) => {
+      const c = r.breakdown.seniorCredits;
+      const base =
+        r.pAmt +
+        r.pSpFull / 0.08 +
+        r.pay.base +
+        r.pay.ei +
+        c.provincialAge +
+        c.provincialPension +
+        c.provincialTransfer;
+      return sum + Math.min(r.prov, 0.25 * Math.max(0, 0.08 * base - (y.year === 2025 ? 4800 : 4896)));
+    }, 0);
+    assert.equal(usable, 0, "the original sizing household loses supplement capacity with full OAS");
+    assert.ok(result.breakdown.pensionSplit);
+  }
+});
+
+test("Quebec joint optimizer matches a complete cent grid with OAS recovery", () => {
+  const y = years[1],
+    p = province(y, "QC");
+  const hh = input(
+    [
+      { ...senior(2, 66), oth: 100000, oas: true },
+      { ...senior(1, 65), oth: 15000 },
+    ],
+    { useCredits: true },
+  );
+  const result = household(y, p, hh);
+  let best = Infinity;
+  for (let f = -50; f <= 100; f++)
+    for (let q = -50; q <= 100; q++)
+      best = Math.min(best, householdAtPensionElection(y, p, hh, { federal: f / 100, provincial: q / 100 }).netTotal);
+  assert.ok(Math.abs(result.netTotal - best) < 1e-8);
+});
