@@ -99,6 +99,20 @@ export interface Household {
 }
 
 export interface PropertyReliefFacts {
+  /** Historical MB: actual EPTC advance, including on a gross bill; absent is unknown, never assumed zero. */
+  mbEptcAdvance?: number;
+  /** MB full-year owner/due-date eligibility is assumed; explicit exceptions override it. */
+  mbEligibleDays?: number;
+  mbEligibleAtDueDate?: boolean;
+  /** NS 2019–2020: federal GIS/Allowance receipt or eligibility in January, separately attested. */
+  nsJanuaryBenefit?: boolean;
+  /** Toronto 2019 excludes a property with a non-resident co-owner. Omitted assumes resident owners. */
+  torontoNonResidentOwner?: boolean;
+  /** Confirms all co-operative grant conditions: qualifying agreement, year of principal residence,
+   * one applicant and the co-operative's prior taxes/utilities paid. Absent does not opt in. */
+  torontoCoopEligible?: boolean;
+  /** QC: actual preceding roll end, required when a legacy carryover could exceed its statutory cap. */
+  qcPrecedingRollEnd?: number;
   /** An owner receives Allowance for the Survivor; separate from Person.allowance (ordinary spousal Allowance).
    *  Attests receipt for property relief only; the federal Survivor Allowance cash benefit is not calculated. */
   survivorAllowance?: boolean;

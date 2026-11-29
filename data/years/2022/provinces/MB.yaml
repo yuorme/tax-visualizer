@@ -29,6 +29,61 @@ credits:
     program: mb-school-tax-credits
     params: {schoolTaxShare: 0.5192575406032482, schoolRebateRate: 0.375, educationCreditMax: 437.5, renterMax: 525}
     estimated: true
+# Historical relief: docs/verification/310-history/MB.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: mb-education-property-senior-school-tax
+    name: Education property tax credit
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      ordinary: 437.5
+      seniorMax: 687.5
+      topUpMax: 250
+      rate: 0.00625
+      schoolTaxFactor: 0.625
+      rentShare: 0
+      reference:
+        assessmentPortion: 0.45
+        schoolMills: 14.547
+      daysInYear: 365
+  - program: mb-school-tax-percentage-rebate
+    name: School tax percentage rebate
+    scope: provincial
+    estimated: true
+    params:
+      rate: 0.375
+      onBill: false
+  - program: mb-senior-school-tax-rebate-due-date
+    name: Seniors school tax rebate
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      max: 293.75
+      rate: 0.0125
+      threshold: 40000
+      schoolTaxFactor: 0.625
+  - program: mb-homeowners-school-tax-assistance-eligible-tax
+    name: School tax credit for homeowners aged 55+
+    scope: provincial
+    estimated: true
+    params:
+      claimantAge: 55
+      maximum: 175
+      rate: 0.02
+      threshold: 15000
+      schoolTaxFactor: 0.625
+  - program: mb-renters-affordability-senior
+    name: Renters tax credit
+    scope: provincial
+    params:
+      seniorAge: 65
+      ordinary: 525
+      seniorMax: 825
+      topUpMax: 300
+      rate: 0.0075
 sources:
   - label: "2022 MB senior credits — 196-mb-guide"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-22e.pdf
@@ -65,6 +120,12 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2022/03/climate-action-incentive-payment-amounts-for-2022-23.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: Applicable Percentage (Education Property and School Tax Credits) Re"
+    url: https://web2.gov.mb.ca/laws/regs/annual/2022/045.pdf
+  - label: "Property relief: The Income Tax Act, C.C.S.M. c. I10"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2023-04-02
+  - label: "Property relief: S.M. 2022, c. 45"
+    url: https://web2.gov.mb.ca/laws/statutes/2022/c04522e.php
 driving:
   distance: 15000
   estimated: true

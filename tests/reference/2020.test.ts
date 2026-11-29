@@ -168,15 +168,7 @@ test("2020 BC separate-age periods and MB rental percentage match official publi
   near(bc(0, 3, 2), 2880, "mixed ages");
   near(bc(125000, 1, 1), 82.5, "only young-child program remains");
   near(bc(150000, 5, 2), 420, "only opportunity benefit remains");
-  const mb = creditsOf(y.federal, prov("MB"), {
-    famNet: 0,
-    famEmp: 0,
-    couple: false,
-    kids: 0,
-    ppl: [blank(0)],
-    propTax: 0,
-    rent: 1000,
-  });
+  const mb = compute(y, prov("MB"), single(0, { rent: 1000 / 12 })).credits;
   near(mb.find(([name]) => name === "Education property tax credit")?.[1] ?? NaN, 200, "20% of annual rent");
   const nb = compute(y, prov("NB"), single(0, { useBpa: false, people: [{ ...blank(0), fd: 10000 }] }));
   near(nb.list[0].pr.tax, 968, "NB2020 lowest9.68% bracket");

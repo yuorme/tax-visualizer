@@ -109,7 +109,7 @@ for (const c of fixture.cases)
     assert.equal(new Set(names).size, names.length, "no credit appears twice");
   });
 
-test("BC and Manitoba 2026 declare the programs; Alberta and Saskatchewan have none, and 2024 has none anywhere", () => {
+test("BC and Manitoba 2026 declare the programs; Alberta and Saskatchewan have none, and historical years declare their own programs", () => {
   assert.deepEqual(
     province("BC").propertyRelief?.map(r => r.program),
     ["bc-home-owner-grant", "bc-low-income-grant-supplement"],
@@ -119,7 +119,8 @@ test("BC and Manitoba 2026 declare the programs; Alberta and Saskatchewan have n
     ["mb-homeowners-school-tax-credit", "mb-senior-school-tax-rebate", "mb-renters-affordability-senior"],
   );
   for (const code of ["AB", "SK"]) assert.equal(province(code).propertyRelief, undefined, code);
-  for (const p of loadYear(2024).provinces) assert.equal(p.propertyRelief, undefined, `2024 ${p.code}`);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
 });
 
 test("the credits switch turns the western relief off with the other credits", () => {

@@ -195,6 +195,7 @@ let homeValue = 0,
   propertyTaxBill: number | null = null,
   propertyBillBasis: "gross" | "net" = "gross", // old saves have none: gross, the bill's original meaning (#227)
   propertyReliefApplied: Record<string, number> = {}, // net bills: relief on the bill, by program id (home province)
+  historicalRelief: Record<string, string | number> = {},
   schoolTax: number | null = null, // Manitoba: school tax on the bill, or null to estimate it where possible
   bcNorthernRural = false,
   survivorAllowance = false,
@@ -237,6 +238,10 @@ const hasProgram = (id: string) => reliefPrograms().some(r => r.program === id);
 const BILL_RELIEF = [
   "bc-home-owner-grant",
   "mb-homeowners-school-tax-credit",
+  "mb-education-property-senior-occupancy",
+  "mb-education-property-senior-school-tax",
+  "mb-school-tax-percentage-rebate",
+  "toronto-property-tax-increase-cancellation-pre2020-ownership",
   "toronto-property-tax-increase-cancellation",
   "halifax-low-income-property-exemption",
   "stjohns-senior-property-reduction",
@@ -252,12 +257,16 @@ const BILL_RELIEF_BLANK_IS_ZERO = [
   "stjohns-senior-property-reduction",
 ];
 const netBill = () => hasPropertyBill() && propertyBillBasis === "net" && reliefPrograms().length > 0;
+const reliefCanBeOnBill = (id: string) =>
+  BILL_RELIEF.includes(id) &&
+  (id !== "mb-school-tax-percentage-rebate" ||
+    reliefPrograms().some(r => r.program === "mb-school-tax-percentage-rebate" && r.params.onBill));
 /** Amount already on a net bill for each program; a bill line left blank is omitted, so its relief is incomplete,
  *  except one that may be left blank. */
 const appliedAmounts = () =>
   Object.fromEntries(
     reliefPrograms().flatMap(r =>
-      BILL_RELIEF.includes(r.program)
+      reliefCanBeOnBill(r.program)
         ? r.program in propertyReliefApplied
           ? [[r.program, propertyReliefApplied[r.program]]]
           : BILL_RELIEF_BLANK_IS_ZERO.includes(r.program)
@@ -266,15 +275,116 @@ const appliedAmounts = () =>
         : [[r.program, 0]],
     ),
   );
+const HISTORY_RELIEF_FIELDS = [
+  {
+    key: "mbEptcAdvance",
+    program: "mb-homeowners-school-tax-assistance-table",
+    label: "Manitoba education credit advance",
+    numeric: true,
+    tip: "Enter the actual education property tax credit advance, including when your bill is gross. Zero means no advance; blank leaves the age-based school credit incomplete. A net bill uses the advance stated as already on that bill.",
+  },
+  {
+    key: "mbEligibleDays",
+    program: "mb-education-property-senior-school-tax",
+    label: "Manitoba eligible owner days",
+    numeric: true,
+    tip: "Leave blank for the full-year owner estimate. Otherwise enter qualifying ownership and residence days; the annual education credit ceiling is prorated before comparison with school tax.",
+  },
+  {
+    key: "mbEligibleAtDueDate",
+    program: "mb-senior-school-tax-rebate-due-date",
+    label: "Manitoba tax due date eligibility",
+    numeric: false,
+    tip: "The historical senior school rebate assumes the qualifying owner was liable for tax and occupied the principal residence at the local municipal tax due date. Choose No for an exception. The full-year household estimate does not model sale dates or estate claims.",
+  },
+  {
+    key: "nsJanuaryBenefit",
+    program: "ns-senior-property-rebate-january",
+    label: "NS January benefit eligibility",
+    numeric: false,
+    tip: "Confirm GIS or Allowance receipt or eligibility in January of the selected benefit year. Annual entitlement alone does not establish this historical condition. The applicant must also meet the preceding-year senior age test.",
+  },
+  {
+    key: "torontoNonResidentOwner",
+    program: "toronto-property-tax-increase-cancellation-pre2020-ownership",
+    label: "Toronto non-resident co-owner",
+    numeric: false,
+    tip: "The historical estimate assumes resident owners. A non-resident co-owner disqualifies the property under the older ownership rule. Other ownership duration and alternate income-document elections remain outside this household estimate.",
+  },
+  {
+    key: "torontoCoopEligible",
+    program: "toronto-co-operative-housing-property-tax-grant",
+    label: "Toronto co-operative grant eligibility",
+    numeric: false,
+    tip: "Confirm a qualifying non-profit co-operative occupancy agreement, principal residence for at least one year before October 31, one applicant per unit, and the co-operative's prior taxes and utilities paid in full. Income is the gross income of agreement occupants and spouses. Other co-ownership buildings are excluded; custom bills receive no automatic city award.",
+  },
+  {
+    key: "qcPrecedingRollEnd",
+    program: "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+    label: "Quebec preceding roll final year",
+    numeric: true,
+    tip: "Enter the actual final calendar year of the preceding assessment roll. The legacy cap applies only to a roll ending in 2016. A missing year leaves a carryover above the cap incomplete; later roll awards are not universally capped.",
+  },
+] as const;
+const historicalBillPrograms = [
+  "mb-education-property-senior-occupancy",
+  "mb-education-property-senior-school-tax",
+  "mb-school-tax-percentage-rebate",
+  "toronto-property-tax-increase-cancellation-pre2020-ownership",
+];
+$("relief-history-fields").innerHTML =
+  HISTORY_RELIEF_FIELDS.map(
+    f =>
+      `<div class="field" id="history-relief-${f.key}-field" hidden><div class="lbl-row"><label class="lbl" for="history-relief-${f.key}">${f.label}</label><button type="button" class="info" data-tip="${f.tip}" aria-label="About ${f.label}">i</button></div>${f.numeric ? `<input id="history-relief-${f.key}" class="wh-select" inputmode="decimal" placeholder="Optional">` : `<select id="history-relief-${f.key}" class="wh-select"><option value="unknown">Not stated</option><option value="yes">Yes</option><option value="no">No</option></select>`}</div>`,
+  ).join("") +
+  historicalBillPrograms
+    .map(
+      id =>
+        `<div class="field" id="relief-applied-${id}-field" hidden><div class="lbl-row"><label class="lbl" for="relief-applied-${id}">${id.startsWith("mb-education") ? "Education credit advance on your bill" : id.startsWith("mb-school") ? "Percentage school rebate on your bill" : "Toronto cancellation on your bill"}</label><button type="button" class="info" data-tip="Enter the amount already deducted on this net bill, or zero if none. The school portion must also be net of these deductions. Cheques paid separately are not amounts reflected on the bill." aria-label="About relief already on the bill">i</button></div><div class="money md"><span>$</span><input id="relief-applied-${id}" inputmode="decimal" placeholder="Required"><span class="per">a year</span></div></div>`,
+    )
+    .join("");
+$("rent-body").appendChild($("history-relief-torontoCoopEligible-field"));
+for (const f of HISTORY_RELIEF_FIELDS)
+  $(`history-relief-${f.key}`).addEventListener(f.numeric ? "input" : "change", event => {
+    const value = (event.target as HTMLInputElement).value;
+    if (f.numeric) {
+      const parsed = Number(value.replaceAll(",", ""));
+      if (value.trim() && Number.isFinite(parsed) && parsed >= 0) historicalRelief[f.key] = parsed;
+      else delete historicalRelief[f.key];
+    } else if (value === "yes" || value === "no") historicalRelief[f.key] = value;
+    else delete historicalRelief[f.key];
+    render();
+  });
+
 /** Toronto's cancellation applies to the default reference-city bill only, so its inputs matter only there. */
 const torontoInputs = () =>
-  hasProgram("toronto-property-tax-increase-cancellation") && !hasPropertyBill() && propOverride == null;
+  (hasProgram("toronto-property-tax-increase-cancellation") ||
+    hasProgram("toronto-property-tax-increase-cancellation-pre2020-ownership")) &&
+  !hasPropertyBill() &&
+  propOverride == null;
 const reliefFacts = () => {
-  const qc = hasProgram("qc-senior-municipal-tax-increase-grant");
+  const qc =
+    hasProgram("qc-senior-municipal-tax-increase-grant") ||
+    hasProgram("qc-senior-municipal-tax-increase-grant-legacy-carryover");
   const yt = hasProgram("yukon-home-owners-grant");
   const facts: TerritorialPropertyReliefFacts = {
+    ...Object.fromEntries(
+      HISTORY_RELIEF_FIELDS.filter(f => hasProgram(f.program)).flatMap<[string, number | boolean]>(f => {
+        const value = historicalRelief[f.key];
+        return typeof value === "number"
+          ? [[f.key, value]]
+          : value === "yes" || value === "no"
+            ? [[f.key, value === "yes"]]
+            : [];
+      }),
+    ),
     ...(hasProgram("bc-home-owner-grant") ? { bcNorthernRural } : {}),
-    ...(hasProgram("mb-homeowners-school-tax-credit") && schoolTax !== null ? { schoolTax } : {}),
+    ...((hasProgram("mb-homeowners-school-tax-credit") ||
+      hasProgram("mb-education-property-senior-occupancy") ||
+      hasProgram("mb-education-property-senior-school-tax")) &&
+    schoolTax !== null
+      ? { schoolTax }
+      : {}),
     ...(torontoInputs() && torontoPriorLevy !== null ? { torontoPriorYearLevy: torontoPriorLevy } : {}),
     ...(torontoInputs() && torontoCarryover !== null ? { torontoCarryover } : {}),
     ...(qc && qcOwnershipYears !== null ? { qcOwnershipYears } : {}),
@@ -298,7 +408,24 @@ const reliefFacts = () => {
       : {}),
   };
   // Receipt is a household fact: comparison provinces must see the same attestation as the home province.
-  return { NS: { survivorAllowance }, NL: { survivorAllowance }, [home]: facts };
+  const historical = Object.fromEntries(
+    HISTORY_RELIEF_FIELDS.flatMap<[string, number | boolean]>(f => {
+      const value = historicalRelief[f.key];
+      return typeof value === "number"
+        ? [[f.key, value]]
+        : value === "yes" || value === "no"
+          ? [[f.key, value === "yes"]]
+          : [];
+    }),
+  );
+  return {
+    MB: historical,
+    QC: historical,
+    ON: { ...historical, survivorAllowance },
+    NS: { ...historical, survivorAllowance },
+    NL: { survivorAllowance },
+    [home]: { ...historical, ...facts },
+  };
 };
 /** The relief inputs that are one typed number each (Toronto and Quebec, #224), by input id; null is not stated. */
 const RELIEF_NUMBERS = {
@@ -433,6 +560,13 @@ try {
     if (s.bcNorthernRural === true) bcNorthernRural = true;
     survivorAllowance = normalizeSurvivorAllowance(s);
     territorialRelief = normalizeTerritorialRelief(s.territorialRelief);
+    if (s.historicalRelief && typeof s.historicalRelief === "object") {
+      for (const f of HISTORY_RELIEF_FIELDS) {
+        const value = (s.historicalRelief as Record<string, unknown>)[f.key];
+        if (f.numeric ? isNum(value) && Number.isFinite(value) && value >= 0 : value === "yes" || value === "no")
+          historicalRelief[f.key] = value as string | number;
+      }
+    }
     const amount = (v: unknown) => (isNum(v) && Number.isFinite(v) && v >= 0 ? v : null);
     yukonResidenceDays = amount(s.yukonResidenceDays);
     torontoPriorLevy = amount(s.torontoPriorLevy);
@@ -494,6 +628,7 @@ function scenarioState() {
     propertyBillBasis,
     propertyReliefApplied,
     schoolTax,
+    historicalRelief,
     bcNorthernRural,
     survivorAllowance,
     territorialRelief,
@@ -812,16 +947,26 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   show("relief-yukon-days-field", yt && territorialRelief.yukonResidence === "days");
   show("relief-basis-field", programs && bill);
   show("relief-bc-field", hasProgram("bc-home-owner-grant"));
-  show("relief-school-field", hasProgram("mb-homeowners-school-tax-credit"));
+  show(
+    "relief-school-field",
+    hasProgram("mb-homeowners-school-tax-credit") ||
+      hasProgram("mb-education-property-senior-occupancy") ||
+      hasProgram("mb-education-property-senior-school-tax"),
+  );
   show("relief-ontario-wrap", hasProgram("ontario-senior-homeowners-property-grant"));
-  show("relief-ns-wrap", hasProgram("ns-senior-property-rebate"));
+  show("relief-ns-wrap", hasProgram("ns-senior-property-rebate") || hasProgram("ns-senior-property-rebate-january"));
   show("relief-halifax-wrap", hasProgram("halifax-low-income-property-exemption"));
   show("relief-stjohns-wrap", hasProgram("stjohns-senior-property-reduction"));
   show(
     "relief-survivor-field",
     hasProgram("ns-senior-property-rebate") ||
+      (hasProgram("toronto-co-operative-housing-property-tax-grant") && tenure === "rent") ||
       (hasProgram("stjohns-senior-property-reduction") && !bill && propOverride == null),
   );
+  const survivorParent =
+    hasProgram("toronto-co-operative-housing-property-tax-grant") && tenure === "rent" ? $("rent-body") : $("relief");
+  if ($("relief-survivor-field").parentElement !== survivorParent)
+    survivorParent.appendChild($("relief-survivor-field"));
   $<HTMLInputElement>("survivor-allowance").checked = survivorAllowance;
   const halifax = relief?.lines.find(l => l.program === "halifax-low-income-property-exemption");
   const halifaxRule = byCode(home)?.d.propertyRelief?.find(r => r.program === "halifax-low-income-property-exemption");
@@ -845,23 +990,42 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   show("relief-toronto-prior-field", torontoInputs());
   show("relief-toronto-carryover-field", torontoInputs());
   for (const f of ["years", "potential", "preceding", "others"])
-    show(`relief-qc-${f}-field`, hasProgram("qc-senior-municipal-tax-increase-grant"));
-  const toronto = byCode(home)?.d.propertyRelief?.find(r => r.program === "toronto-property-tax-increase-cancellation");
+    show(
+      `relief-qc-${f}-field`,
+      hasProgram("qc-senior-municipal-tax-increase-grant") ||
+        hasProgram("qc-senior-municipal-tax-increase-grant-legacy-carryover"),
+    );
+  const toronto = byCode(home)?.d.propertyRelief?.find(
+    r =>
+      r.program === "toronto-property-tax-increase-cancellation" ||
+      r.program === "toronto-property-tax-increase-cancellation-pre2020-ownership",
+  );
   if (toronto) {
     const q = toronto.params;
     $("relief-tip-toronto-prior").dataset.tip =
       `Toronto cancels a low-income senior's property tax increase on the default reference-city bill only. Leave blank to estimate a first-time claimant's increase from the City's ${rateFmt(q.firstTimeIncreaseRate)} rate increase. Enter last year's bill to use the real increase. The City tests combined gross income of ${money(q.incomeLimit)} or less and an assessment of ${money(q.assessmentLimit)} or less; home value stands in for the assessment.`;
   }
-  const quebec = byCode(home)?.d.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
+  const quebec = byCode(home)?.d.propertyRelief?.find(
+    r =>
+      r.program === "qc-senior-municipal-tax-increase-grant" ||
+      r.program === "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+  );
   if (quebec) {
     const q = quebec.params;
     $("relief-tip-qc-years").dataset.tip =
       `Quebec's grant to offset a municipal tax increase needs ${q.ageAtPriorYearEnd} or over and ${q.ownershipYears} consecutive years of ownership at December 31 of the year before the bill (a spouse's earlier ownership counts), and family income of ${money(q.familyIncomeLimit)} or less (line 275, both spouses). This year's income and age stand in for the previous year's, so the grant is an estimate. Without the years it shows as incomplete.`;
   }
-  for (const id of BILL_RELIEF) show(`relief-applied-${id}-field`, net && hasProgram(id));
-  $("relief-tip-years").dataset.tip = byCode(home)?.d.propertyRelief?.length
-    ? "Property-tax relief is modelled for 2025 and 2026 only across the covered provinces and territories. Nunavut's separate Iqaluit and general-area awards remain not modelled. Other tax years show none, so their results exclude it."
-    : `Property-tax relief is modelled for 2025 and 2026 only. ${YEAR} results do not include these programs; they apply in 2025 and 2026 where available.`;
+  for (const id of BILL_RELIEF) show(`relief-applied-${id}-field`, net && hasProgram(id) && reliefCanBeOnBill(id));
+  for (const f of HISTORY_RELIEF_FIELDS) {
+    show(`history-relief-${f.key}-field`, hasProgram(f.program));
+    const input = $<HTMLInputElement | HTMLSelectElement>(`history-relief-${f.key}`);
+    if (document.activeElement !== input) input.value = String(historicalRelief[f.key] ?? (f.numeric ? "" : "unknown"));
+  }
+  if (hasProgram("ns-senior-property-rebate-january"))
+    $("relief-tip-ns").dataset.tip =
+      `NS's ${YEAR} rebate uses paid ${YEAR - 1} residential tax after municipal exemptions. The applicant must have been 65 in the preceding year and eligible for GIS or Allowance in January. Confirm January eligibility separately; annual GIS receipt alone cannot establish it. The prior Halifax exemption is used for a default-city bill. It is paid separately, never on the tax bill.`;
+  $("relief-tip-years").dataset.tip =
+    "Property-tax relief covers 2019–2026 where a program existed. Alberta has no historical program in 2019–2024. Nunavut's separate Iqaluit and general-area awards remain not modelled. Historical Manitoba credits use their statutory formulas; missing advance or January eligibility facts leave the affected relief incomplete. Co-operative housing relief is available for Toronto in 2024 with confirmed eligibility.";
   const set = (id: string, value: string) => {
     const el = $<HTMLInputElement>(id);
     if (document.activeElement !== el) el.value = value;
@@ -2399,6 +2563,7 @@ homeSel.addEventListener("change", () => {
   propertyTaxBill = null;
   propertyBillBasis = "gross";
   propertyReliefApplied = {};
+  historicalRelief = {};
   schoolTax = null;
   bcNorthernRural = false;
   territorialRelief = territorialReliefDefaults();

@@ -29,6 +29,61 @@ credits:
     program: mb-school-tax-credits
     params: {schoolTaxShare: 0.5120844207420855, schoolRebateRate: 0.5, educationCreditMax: 350, renterMax: 525}
     estimated: true
+# Historical relief: docs/verification/310-history/MB.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: mb-education-property-senior-school-tax
+    name: Education property tax credit
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      ordinary: 350
+      seniorMax: 550
+      topUpMax: 200
+      rate: 0.005
+      schoolTaxFactor: 0.5
+      rentShare: 0
+      reference:
+        assessmentPortion: 0.45
+        schoolMills: 13.539
+      daysInYear: 365
+  - program: mb-school-tax-percentage-rebate
+    name: School tax percentage rebate
+    scope: provincial
+    estimated: true
+    params:
+      rate: 0.5
+      onBill: false
+  - program: mb-senior-school-tax-rebate-due-date
+    name: Seniors school tax rebate
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      max: 235
+      rate: 0.01
+      threshold: 40000
+      schoolTaxFactor: 0.5
+  - program: mb-homeowners-school-tax-assistance-eligible-tax
+    name: School tax credit for homeowners aged 55+
+    scope: provincial
+    estimated: true
+    params:
+      claimantAge: 55
+      maximum: 175
+      rate: 0.02
+      threshold: 15000
+      schoolTaxFactor: 0.5
+  - program: mb-renters-affordability-senior
+    name: Renters tax credit
+    scope: provincial
+    params:
+      seniorAge: 65
+      ordinary: 525
+      seniorMax: 825
+      topUpMax: 300
+      rate: 0.0075
 sources:
   - label: "2023 MB senior credits — 196-mb-guide"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-23e.pdf
@@ -67,6 +122,10 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: BULLETIN NO"
+    url: https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2023budget.pdf
+  - label: "Property relief: The Income Tax Act, C.C.S.M. c. I10"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2023-04-02
 driving:
   distance: 15000
   estimated: true

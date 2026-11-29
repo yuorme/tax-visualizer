@@ -299,6 +299,39 @@ test("property relief inputs round-trip, and a link without them restores a gros
   assert.equal(scenarioHash({ ...scenarioDefaults(context), propertyBillBasis: "gross" }, context), "#s=1&year=2026");
 });
 
+test("historical relief facts round-trip without inventing unknown eligibility", () => {
+  const state = {
+    ...scenarioDefaults(context),
+    historicalRelief: {
+      mbEptcAdvance: 0,
+      mbEligibleDays: 183,
+      qcPrecedingRollEnd: 2016,
+      nsJanuaryBenefit: "yes",
+      mbEligibleAtDueDate: "no",
+      torontoNonResidentOwner: "no",
+      torontoCoopEligible: "yes",
+    },
+  };
+  assert.deepEqual(readScenario(scenarioHash(state, context), context), state);
+  assert.deepEqual(
+    normalizeScenario(
+      {
+        historicalRelief: {
+          mbEptcAdvance: -1,
+          mbEligibleDays: Infinity,
+          qcPrecedingRollEnd: "2016",
+          nsJanuaryBenefit: true,
+          torontoCoopEligible: "unknown",
+          extra: 1,
+        },
+      },
+      context,
+    ).historicalRelief,
+    {},
+  );
+  assert.deepEqual(readScenario("#s=1&year=2026", context)?.historicalRelief, {});
+});
+
 test("damaged property relief fields fall back field by field", () => {
   const bad = (field: string, value: unknown) =>
     readScenario(`#s=1&${field}=${encodeURIComponent(JSON.stringify(value))}`, context);

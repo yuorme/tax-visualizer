@@ -99,7 +99,8 @@ test("Atlantic programs exist in 2026; NB and PE declare no placeholder", () => 
     [[J, "municipal"]],
   );
   for (const code of ["NB", "PE"]) assert.equal(province(code).propertyRelief, undefined);
-  for (const p of loadYear(2024).provinces) assert.equal(p.propertyRelief, undefined);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
 });
 
 test("plausible wrong readings fail: current Halifax exemption cannot reduce the prior bill, nor both maxima apply", () => {

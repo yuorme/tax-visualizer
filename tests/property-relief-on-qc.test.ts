@@ -115,7 +115,7 @@ const SENIOR = "ontario-energy-property-tax-credit-senior-overlap";
 const TORONTO = "toronto-property-tax-increase-cancellation";
 const creditOf = (r: ReturnType<typeof householdOf>, name: string) => r.credits.find(([n]) => n === name)?.[1];
 
-test("Ontario 2026 declares the senior programs, Quebec its grant; 2024 has none anywhere", () => {
+test("Ontario 2026 declares the senior programs, Quebec its grant; historical years declare their own programs", () => {
   assert.deepEqual(
     province("ON").propertyRelief?.map(r => r.program),
     [GRANT, SENIOR, TORONTO],
@@ -124,7 +124,8 @@ test("Ontario 2026 declares the senior programs, Quebec its grant; 2024 has none
     province("QC").propertyRelief?.map(r => [r.program, r.scope]),
     [["qc-senior-municipal-tax-increase-grant", "provincial"]],
   );
-  for (const p of loadYear(2024).provinces) assert.equal(p.propertyRelief, undefined, `2024 ${p.code}`);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
 });
 
 test("a senior household has one OEPTC line (the senior schedule), never the ordinary and the senior credit", () => {

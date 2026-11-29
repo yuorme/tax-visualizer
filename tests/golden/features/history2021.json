@@ -131,7 +131,7 @@
         "useCredits": true
       },
       "expected": {
-        "credits": [["Renters tax credit", 180], ["Climate Action Incentive / Canada Carbon Rebate", 360]]
+        "credits": [["Climate Action Incentive / Canada Carbon Rebate", 360], ["Education property tax credit", 180]]
       }
     },
     {
@@ -148,7 +148,7 @@
         "useCredits": true
       },
       "expected": {
-        "credits": [["Renters tax credit", 525], ["Climate Action Incentive / Canada Carbon Rebate", 360]]
+        "credits": [["Climate Action Incentive / Canada Carbon Rebate", 360], ["Education property tax credit", 525]]
       }
     },
     {
@@ -165,7 +165,7 @@
         "useCredits": true
       },
       "expected": {
-        "credits": [["Renters tax credit", 525], ["Climate Action Incentive / Canada Carbon Rebate", 360]]
+        "credits": [["Climate Action Incentive / Canada Carbon Rebate", 360], ["Education property tax credit", 525]]
       }
     },
     {

@@ -8,6 +8,7 @@ export type HistoryMode = "real" | "nominal";
  *  ownership) do not. */
 const RELIEF_FACT_DOLLARS = [
   "schoolTax",
+  "mbEptcAdvance",
   "torontoPriorYearLevy",
   "torontoCarryover",
   "qcPotentialGrant",
