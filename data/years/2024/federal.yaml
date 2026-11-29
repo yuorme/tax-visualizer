@@ -27,6 +27,11 @@ investment:
 # CRA registered-plan limits: the RRSP column, not the money-purchase ($32,490) column.
 rrsp: {rate: 0.18, limit: 31560}
 
+# T1032, step 2: one joint election, up to half the eligible pension income (not indexed).
+pensionSplitting:
+  program: t1032-pension-election
+  params: {maximumShare: 0.5}
+
 # T4127 tables 8.4–8.10. 2024 is the first year of second additional CPP/QPP contributions (CPP2/QPP2).
 payroll:
   # Reviewed #237 Schedule 8 and Quebec R/10; direct component rates, not rounded form ratios.
@@ -188,6 +193,8 @@ sources:
     url: https://publications.gc.ca/collections/collection_2024/edsc-esdc/SG3-3-2024-4.pdf
   - label: "#203: OAS Act, historical income and eligibility rules through September 2025"
     url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20220623/P1TT3xt3.html
+  - label: "CRA 2024 T1032, eligible pension income, maximum share and recipient credit"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-24e.pdf
   - label: "OAS Act: eligibility, commencement and age-75 timing"
     url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
   - label: "OAS Act: eligibility, commencement and age-75 timing"

@@ -186,11 +186,17 @@ export function gisAllowanceOf(
   };
 }
 
-/** Use the same quarter/category rules when the couple's tested income is already known. */
-export function coupleGisPayments(fed: Federal, people: Person[], tested: number) {
-  return gisPayments(fed, people, true, () => people.map(() => tested)).map(x =>
-    sumMoney([x.gis, x.allowance, x.oneTimeTaxFree]),
-  );
+/** Search bounds use one tested income per payment period. Keep tax-free transfers separate from the
+ * recurring supplements that enter net income and recovery, including when only part of the year is bounded. */
+export function coupleGisPayments(fed: Federal, people: Person[], tested: number, fromMonth = 1, throughMonth = 12) {
+  const eligibilityMonth = fed.gisAllowanceOneTimePayment?.params.eligibilityMonth;
+  return gisPayments(fed, people, true, () => people.map(() => tested)).map(x => ({
+    supplements: sumMoney(x.monthly.slice(fromMonth - 1, throughMonth).flatMap(m => [m.gis, m.allowance])),
+    oneTimeTaxFree:
+      eligibilityMonth !== undefined && eligibilityMonth >= fromMonth && eligibilityMonth <= throughMonth
+        ? x.oneTimeTaxFree
+        : 0,
+  }));
 }
 
 function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: (month: number) => number[]) {

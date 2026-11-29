@@ -1,0 +1,733 @@
+{
+  "source": "Independent cent-by-cent arithmetic in docs/verification/203-history/splitting.py",
+  "defaults": {
+    "active": 0,
+    "adults": 2,
+    "spouse": true,
+    "kids": 0,
+    "under6": 0,
+    "useBpa": true,
+    "useCredits": false,
+    "whRate": 0,
+    "homeValue": 0,
+    "rent": 0,
+    "monthlySpending": 0,
+    "childcare": {
+      "mode": "automatic",
+      "children": [
+        {
+          "age": 19,
+          "infirm": true,
+          "expenses": 1200
+        }
+      ],
+      "earnedIncome": [0, 8000]
+    }
+  },
+  "cases": [
+    {
+      "id": "2019-ON-splitting-changes-gis",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6061.32,
+        "breakdown.gisAllowance.adults.1.allowance": 6204.99,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 9540.9,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 9540.9,
+        "benefits": 12266.31,
+        "payroll": 359.1,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 635.67
+      },
+      "optimum": -11907.21,
+      "baselineNet": -11271.54,
+      "firstOptimalElection": -1060.8,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2019-QC-splitting-changes-gis",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6061.32,
+        "breakdown.gisAllowance.adults.1.allowance": 6204.99,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 9550.25,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 9550.25,
+        "benefits": 12266.31,
+        "payroll": 391.83,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 635.67
+      },
+      "optimum": -11874.48,
+      "baselineNet": -11238.81,
+      "firstOptimalElection": -1060.8,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2020-ON-splitting-changes-gis",
+      "year": 2020,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6211.89,
+        "breakdown.gisAllowance.adults.1.allowance": 7510.08,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 500.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 9537.35,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6718.675,
+        "benefits": 14721.97,
+        "payroll": 362.65,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 927.18
+      },
+      "optimum": -14359.32,
+      "baselineNet": -13432.14,
+      "firstOptimalElection": -1011.16,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2020-QC-splitting-changes-gis",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6211.89,
+        "breakdown.gisAllowance.adults.1.allowance": 7492.08,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 500.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 9547.5,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6723.75,
+        "benefits": 14703.97,
+        "payroll": 392.02,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 927.18
+      },
+      "optimum": -14311.95,
+      "baselineNet": -13384.77,
+      "firstOptimalElection": -1011.16,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2021-ON-splitting-changes-gis",
+      "year": 2021,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6395.22,
+        "breakdown.gisAllowance.adults.1.allowance": 8877.93,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6714.175,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6714.175,
+        "benefits": 15273.15,
+        "payroll": 371.65,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -14901.5,
+      "baselineNet": -13713.5,
+      "firstOptimalElection": -945.4,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2021-QC-splitting-changes-gis",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6395.22,
+        "breakdown.gisAllowance.adults.1.allowance": 8841.93,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6720.05,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6720.05,
+        "benefits": 15237.15,
+        "payroll": 399.42,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -14837.73,
+      "baselineNet": -13649.73,
+      "firstOptimalElection": -945.4,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2022-ON-splitting-changes-gis",
+      "year": 2022,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6793.41,
+        "breakdown.gisAllowance.adults.1.allowance": 9719.16,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6708.55,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6708.55,
+        "benefits": 16512.57,
+        "payroll": 382.9,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -16129.67,
+      "baselineNet": -14941.67,
+      "firstOptimalElection": -718.26,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2022-QC-splitting-changes-gis",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 6793.41,
+        "breakdown.gisAllowance.adults.1.allowance": 9719.16,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6713.625,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6713.625,
+        "benefits": 16512.57,
+        "payroll": 412.27,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -16100.3,
+      "baselineNet": -14912.3,
+      "firstOptimalElection": -718.26,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2023-ON-splitting-changes-gis",
+      "year": 2023,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 7175.25,
+        "breakdown.gisAllowance.adults.1.allowance": 10525.77,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6700.925,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6700.925,
+        "benefits": 17701.02,
+        "payroll": 398.15,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -17302.87,
+      "baselineNet": -16114.87,
+      "firstOptimalElection": -500.25,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2023-QC-splitting-changes-gis",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 7175.25,
+        "breakdown.gisAllowance.adults.1.allowance": 10525.77,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6705.2,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6705.2,
+        "benefits": 17701.02,
+        "payroll": 429.12,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -17271.9,
+      "baselineNet": -16083.9,
+      "firstOptimalElection": -500.25,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2024-ON-splitting-changes-gis",
+      "year": 2024,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 7412.31,
+        "breakdown.gisAllowance.adults.1.allowance": 11026.35,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6699.725,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6699.725,
+        "benefits": 18438.66,
+        "payroll": 400.55,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -18038.11,
+      "baselineNet": -16850.11,
+      "firstOptimalElection": -368.49,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2024-QC-splitting-changes-gis",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 2600
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 7412.31,
+        "breakdown.gisAllowance.adults.1.allowance": 11026.35,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 6703.2,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 6703.2,
+        "benefits": 18438.66,
+        "payroll": 433.12,
+        "fed": 0,
+        "prov": 0,
+        "breakdown.pensionSplit.saving": 1188.0
+      },
+      "optimum": -18005.54,
+      "baselineNet": -16817.54,
+      "firstOptimalElection": -368.49,
+      "bruteForceElections": 200001
+    },
+    {
+      "id": "2020-ON-june-payment-election-0",
+      "year": 2020,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 15400
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 15000
+              }
+            ]
+          }
+        ]
+      },
+      "election": {
+        "federal": 0,
+        "provincial": 0
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 2529.6,
+        "breakdown.gisAllowance.adults.1.allowance": 339.99,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 34537.35,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 31718.675,
+        "benefits": 3369.59
+      }
+    },
+    {
+      "id": "2020-ON-june-payment-election--200",
+      "year": 2020,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 15400
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 15000
+              }
+            ]
+          }
+        ]
+      },
+      "election": {
+        "federal": -200,
+        "provincial": 0
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 2545.14,
+        "breakdown.gisAllowance.adults.1.allowance": 624.45,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 500.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 33337.35,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 30518.675,
+        "benefits": 4169.59
+      }
+    },
+    {
+      "id": "2020-QC-june-payment-election-0",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 15400
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 15000
+              }
+            ]
+          }
+        ]
+      },
+      "election": {
+        "federal": 0,
+        "provincial": 0
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 2529.6,
+        "breakdown.gisAllowance.adults.1.allowance": 339.99,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 34547.5,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 31723.75,
+        "benefits": 3369.59
+      }
+    },
+    {
+      "id": "2020-QC-june-payment-election--200",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 70,
+            "birthMonth": 6,
+            "oas": true,
+            "gis": true,
+            "oth": 15400
+          },
+          {
+            "age": 62,
+            "birthMonth": 6,
+            "allowance": true,
+            "ord": 8000,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 15000
+              }
+            ]
+          }
+        ]
+      },
+      "election": {
+        "federal": -200,
+        "provincial": 0
+      },
+      "expected": {
+        "breakdown.gisAllowance.adults.0.gis": 2545.14,
+        "breakdown.gisAllowance.adults.1.allowance": 624.45,
+        "breakdown.gisAllowance.adults.0.oneTimeTaxFree": 200.0,
+        "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 500.0,
+        "breakdown.gisAllowance.adults.0.monthly.0.income": 33347.5,
+        "breakdown.gisAllowance.adults.0.monthly.6.income": 30523.75,
+        "benefits": 4169.59
+      }
+    }
+  ]
+}

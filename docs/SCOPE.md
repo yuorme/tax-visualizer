@@ -45,7 +45,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   subject: OAS, taxable support receipts and other Schedule F exclusions entered there cannot be identified.
   RRSP, FHSA and federal childcare deductions do not reduce this base. Unclassified other deductions are not
   subtracted; eligible carrying charges and deductible support need separate classification and remain
-  unsupported. The 2025–2026 provincial pension election adjusts this base separately from the federal one.
+  unsupported. The 2019–2026 provincial pension election adjusts this base separately from the federal one.
   Business payroll deductions are classified separately:
   Schedule R line 26 and Work Chart 445 / Schedule U business deductions reduce the business-inclusive base.
   Ignoring an eligible claim can overstate this contribution; leaving
@@ -119,7 +119,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   Typed retained domestic receipts are RPP lifetime pensions, RRIF/LIF, RRSP annuities and ordinary RRSP withdrawals.
   Only RRIF/annuity inputs accept eligible-survivor status. Historical credits use final filing rules.
   NS uses independently floored net-income and taxable-income age components in 2019–2024. Quebec converts
-  its pool at 15% through 2022 and 14% from 2023. Pension splitting remains 2025–2026 (#258 owns back-fill).
+  its pool at 15% through 2022 and 14% from 2023. Pension splitting also covers 2019–2026 (#258).
   Published 2026 amounts use provisional 2025 filing formulas.
   Living-alone eligibility keeps the existing one-adult dwelling assumption; adult-student single-parent additions,
   rollovers, special/foreign pension slips, partial-year residence and Schedule B transfer deductions remain
@@ -173,7 +173,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   See [verification and rule coverage](verification/18-oas-cpp.md) and
   [historical calculations](verification/199-history/README.md).
 
-- Automatic pension income splitting, **2025–2026, all thirteen jurisdictions** (#20): couples with typed
+- Automatic pension income splitting, **2019–2026, all thirteen jurisdictions** (#20, #258): couples with typed
   eligible pension receipts get a separate election for each province, with zero and both transfer directions
   considered. The objective includes every modelled benefit, OAS recovery, supplement and property relief;
   results never exceed the no-election result. Federal RPP lifetime pensions qualify at any age; RRIF/LIF
@@ -184,7 +184,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   is outside the annual-liability model. The ledger identifies the household transfer, direction and share,
   including Quebec's separate election, with eligibility and coverage in tooltips. No new input or saved-state
   field is needed. Alberta's supplemental-credit re-sizing remains below the scope threshold.
-  See [sources, search design, calculations and runtime](verification/20-pension-splitting.md).
+  See [sources, search design, calculations and runtime](verification/20-pension-splitting.md) and
+  [historical forms and calculations](verification/258-pension-splitting-history.md).
 
 - GIS and the spouse's Allowance, **2019–2026, all thirteen jurisdictions** (#19, #203): explicit
   per-adult `gis` and `allowance` opt-ins preserve all existing scenarios when omitted. GIS requires actual
@@ -223,7 +224,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   The 2022 GIS replacement grant, typed pandemic receipts and their special income exclusions, administrative
   payment extensions and arrears are excluded. A visible notice on affected 2020–2023 selected results and
   history identifies omitted temporary payments and provincial top-ups, explicitly naming the replacement grant.
-  Automatic pension splitting (#20) is included below; historical back-fill remains separate.
+  Automatic pension splitting (#20, #258) also covers 2019–2026, including these benefits.
   See [income definitions, sources, calculations and coverage](verification/19-gis-allowance.md).
   Historical sources, independent calculations and golden coverage:
   [#203 verification](verification/203-history/README.md).
@@ -274,7 +275,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   CPP/QPP for that person and says so beside the results. When any person has retirement inputs, the
   historical view leaves out those years, and says which in its tooltip. Real mode needs published annual
   CPI as well. Age/pension credits, typed retirement income and OAS/CPP receipts also cover 2019–2026
-  (#196, #199); GIS, supplements and pension splitting retain their separate coverage limits.
+  (#196, #199), as does pension splitting (#258); GIS and supplements retain their separate coverage limits.
   #17 omits unset retirement fields: `age: null` activates the path and throws, and any
   supplied valid age is accepted for historical payroll even at zero pay. Childcare's nullable drafts cannot
   be passed through as adult ages.
@@ -409,7 +410,7 @@ built.
 - OAS with recovery tax and the 10% increase at 75, plus CPP/QPP retirement income: implemented for
   2019–2026 above, including page controls. GIS and the Allowance are also implemented for 2019–2026 above,
   including page controls (#203).
-- Pension income splitting: implemented for 2025–2026 below; historical back-fill remains separate.
+- Pension income splitting: implemented for 2019–2026 above (#20, #258).
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
   Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2025–2026 above, except Yukon
   and PEI; historical back-fill remains separate.

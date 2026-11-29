@@ -1,7 +1,7 @@
 # #203: GIS and the Allowance, 2019–2024
 
 Coder: Codex Sol (`gpt-6.1-sol`), effort `xhigh`; class: Normal. Initially stacked on #335 (#199 OAS history),
-which merged during validation. Its final tree at `c568ea6` is identical to `origin/main` at `b41ef79`.
+which merged during initial validation. The follow-up integrates #336 (#258) from `origin/main` at `0c7a222`.
 Coverage is now 2019–2026 in all thirteen jurisdictions, under the existing full-resident, timely-application,
 stable-marital-status and current-income-proxy contract. This note describes the final #203 implementation;
 [FED.md](FED.md) retains the research, exact legislative locations and the full quarterly parameter ledger.
@@ -29,8 +29,8 @@ The tax-free amount is reported per adult as `oneTimeTaxFree` and included once 
 `HouseholdTaxTerms.gisAllowance` cash term. Recurring adult GIS/Allowance alone enters net income, the
 other-payments deduction and OAS recovery. Thus the one-time transfer cannot enlarge taxable income,
 recovery income/cap or another program's income base. The ledger distinguishes the payment. No new input
-or cache key is needed. The three pension-splitting files reserved for #258 are untouched; historical
-splitting remains outside this branch's data coverage. #258's integration must retain the two 2020 income profiles.
+or new household field is needed. Historical pension splitting now includes these benefits; the integration
+below preserves the two 2020 profiles and separates the tax-free transfer in Quebec's bounds.
 
 ## Independent arithmetic and golden policy
 
@@ -99,5 +99,63 @@ Responsive checks run at 375, 430 and desktop widths in light/dark modes, includ
 
 Validation commands: Node 26 `npm ci`, `npm run format`, targeted GIS tests, independent verification above,
 `npm run check`, `npm run compare -- origin/main`, and `npm run year-diff` for 2019–2024.
-The parent remote branch was deleted after #335 merged; comparison therefore uses its identical merged tree.
-Final outcomes are recorded in the draft PR. The orchestrator owns the independent review.
+The original parent branch was deleted after #335 merged. The integration comparison uses `origin/main`
+at `0c7a222`, including #336.
+Final outcomes are recorded in the PR. The orchestrator owns the independent review.
+
+## Integration with #258 / PR #336
+
+The merge retains both programs and source lists in each federal file and both features' SCOPE coverage.
+The exact ledger objective is already `householdNetTax`, whose registered `gisAllowance` term includes
+recurring GIS/Allowance and the 2020 tax-free payment in every supported year. Two search assumptions needed changes:
+
+- `pensionBenefitCoordinates` now registers each income profile, rather than January alone. In 2020 it
+  exposes both January–June and July–December tested-income surfaces to the ordinary provincial search.
+- Quebec's certified objective now builds separate income bases for each profile. It bounds each period's
+  recurring amounts and June transfer separately, adds recurring amounts to net income/recovery, and adds
+  both to the registered cash term. The period key also separates the local band-payment cache.
+  The transfer must never enter taxable/net income or the recovery cap merely because it enters net tax.
+
+`PensionSearchCache` already serializes the entire federal/provincial rules and every non-consumption household
+input, preserving optional false/undefined and both adults. No production whitelist or extra key is needed.
+The new cache tests change each adult's GIS/OAS/Allowance flags, dates, income types, deductions and payroll,
+and each numerical leaf of GIS, dated income profiles, the 2020 transfer and OAS rules independently.
+Existing childcare, credit-switch and household-relationship invalidation tests also remain enabled.
+
+The additive `gis-pension-history.json` contains **16 cases / 160 numeric assertions**: two optimization cases
+per year (ON and QC, 2019–2024), plus four 2020 explicit elections crossing June Allowance-transfer eligibility.
+Every original #203 fixture and every existing baseline remains unchanged. `splitting.py` independently
+enumerates all **200,001 legal cent elections** for each of the twelve optimization cases, without importing
+the engine or application YAML. A separate test evaluates all 200,001 actual ledger elections for the 2020
+Quebec specimen and requires the automatic result to be within $1 of both brute force and the independent optimum.
+
+The specimen has a 70-year-old with full OAS/GIS and 2,600 other income, plus a 62-year-old Allowance spouse
+with 8,000 wages and 4,000 lifetime RPP. Care costs are 1,200 for an infirm 19-year-old dependant, with
+verified earned income `[0,8000]`. T778 permits the deduction for the infirm dependant; their age avoids CCB
+and provincial child-benefit amounts. Personal credits are on, refundable credits off. Age/pension credits
+leave income tax zero throughout the legal election range; payroll and GIS/Allowance determine the optimum.
+The younger adult's earned-income cap is `8000×2/3 > 1200`; the older adult's is zero. A split from the
+younger adult reverses the proxy claimant, making the 1,200 deduction available to the GIS income test.
+Pension cash stays with its original payee. The Quebec donor is below Schedule Q's transferor age, so
+its provincial election is necessarily zero, while the federal election remains available.
+
+For 2020, the younger adult's federal proxy net is `12000 − 4500×.003 = 11986.50`; the older adult's is
+`7364.19 + 2600 = 9964.19`. T778 switches strictly after `(11986.50−9964.19)/2 = 1011.155`, so the first
+optimal cent election is −1,011.16. In Ontario, CPP is `4500×.0525 = 236.25` and EI is `8000×.0158 = 126.40`.
+Before care, January income is `8000−236.25−126.40−3500+4000+2600 = 10737.35`; July income is
+`(7637.35−5000)/2+4000+2600 = 7918.675`. After care these become **9,537.35 and 6,718.675**.
+Published quarterly bands give GIS 6,211.89 and Allowance 7,510.08. Add GIS's 200, Allowance's 500 and
+OAS's separate 300: benefits 14,721.97, net tax `362.65−14721.97 = −14359.32`. No split gives −13,432.14;
+splitting improves the full objective by **927.18**, entirely through changed GIS/Allowance receipts.
+
+In Quebec, QPP is `4500×.057 = 256.50`, EI is `8000×.012 = 96`, and QPIP is `8000×.00494 = 39.52`.
+January/July tested incomes after care are 9,547.50 / 6,723.75. That July income crosses one more pension
+reduction step than Ontario: Allowance is 18 lower annually. With payroll 392.02, optimum net tax is
+**−14,311.95**, also a 927.18 saving. Sources are each year's cached `federal-t4127.txt` and
+`federal-pension-components.txt`, the #258 T1032/Schedule Q publications, and the FED.md quarterly ledger.
+
+The separate 2020 cliff uses RPP 15,000 and other income 15,400. At zero election, June Allowance is zero;
+at −200, the changed proxy claimant reduces tested income by 1,200 and creates a **500** tax-free payment.
+Point and interval checks require Quebec's bound to enclose those full ledger values, with the payment
+outside recurring net income. All twelve golden automatic results are compared to their independently
+enumerated optimum; both monthly profiles, annual receipts, baseline and savings are pinned separately.

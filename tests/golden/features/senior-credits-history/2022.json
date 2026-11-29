@@ -880,7 +880,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.federalTransfer": 1,
-        "list.1.breakdown.seniorCredits.federalApplied": 0.15
+        "list.1.breakdown.seniorCredits.federalApplied": 58.95
       }
     },
     {
@@ -908,7 +908,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.federalTransfer": 1,
-        "list.0.breakdown.seniorCredits.federalApplied": 0.15
+        "list.0.breakdown.seniorCredits.federalApplied": 58.95
       }
     },
     {
@@ -936,7 +936,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.federalTransfer": 0,
-        "list.1.breakdown.seniorCredits.federalApplied": 0
+        "list.1.breakdown.seniorCredits.federalApplied": 58.8
       }
     },
     {
@@ -964,7 +964,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.federalTransfer": 0,
-        "list.0.breakdown.seniorCredits.federalApplied": 0
+        "list.0.breakdown.seniorCredits.federalApplied": 58.8
       }
     },
     {
@@ -992,7 +992,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.federalTransfer": 0,
-        "list.1.breakdown.seniorCredits.federalApplied": 0
+        "list.1.breakdown.seniorCredits.federalApplied": 58.8
       }
     },
     {
@@ -1020,7 +1020,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.federalTransfer": 0,
-        "list.0.breakdown.seniorCredits.federalApplied": 0
+        "list.0.breakdown.seniorCredits.federalApplied": 58.8
       }
     },
     {
@@ -2742,7 +2742,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.provincialTransfer": 7047,
-        "list.1.breakdown.seniorCredits.provincialApplied": 704.7
+        "list.1.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2770,7 +2770,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.provincialTransfer": 7047,
-        "list.0.breakdown.seniorCredits.provincialApplied": 704.7
+        "list.0.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2798,7 +2798,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.provincialTransfer": 7047,
-        "list.1.breakdown.seniorCredits.provincialApplied": 704.7
+        "list.1.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2826,7 +2826,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.provincialTransfer": 7047,
-        "list.0.breakdown.seniorCredits.provincialApplied": 704.7
+        "list.0.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2853,8 +2853,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 7046,
-        "list.1.breakdown.seniorCredits.provincialApplied": 704.6
+        "list.1.breakdown.seniorCredits.provincialTransfer": 7047,
+        "list.1.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2881,8 +2881,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 7046,
-        "list.0.breakdown.seniorCredits.provincialApplied": 704.6
+        "list.0.breakdown.seniorCredits.provincialTransfer": 7047,
+        "list.0.breakdown.seniorCredits.provincialApplied": 743.9
       }
     },
     {
@@ -2909,8 +2909,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 1,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.1
+        "list.1.breakdown.seniorCredits.provincialTransfer": 393,
+        "list.1.breakdown.seniorCredits.provincialApplied": 78.5
       }
     },
     {
@@ -2937,8 +2937,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 1,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.1
+        "list.0.breakdown.seniorCredits.provincialTransfer": 393,
+        "list.0.breakdown.seniorCredits.provincialApplied": 78.5
       }
     },
     {
@@ -2965,8 +2965,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 392,
+        "list.1.breakdown.seniorCredits.provincialApplied": 78.4
       }
     },
     {
@@ -2993,8 +2993,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 392,
+        "list.0.breakdown.seniorCredits.provincialApplied": 78.4
       }
     },
     {
@@ -3021,8 +3021,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 391,
+        "list.1.breakdown.seniorCredits.provincialApplied": 78.3
       }
     },
     {
@@ -3049,8 +3049,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 391,
+        "list.0.breakdown.seniorCredits.provincialApplied": 78.3
       }
     },
     {
@@ -3758,7 +3758,7 @@
         "under6": 1
       },
       "expected": {
-        "list.1.breakdown.childTransfer.base": 1,
+        "list.1.breakdown.childTransfer.base": 393,
         "list.1.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
@@ -3788,7 +3788,7 @@
         "under6": 1
       },
       "expected": {
-        "list.1.breakdown.childTransfer.base": 0,
+        "list.1.breakdown.childTransfer.base": 392,
         "list.1.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
@@ -3818,8 +3818,8 @@
         "under6": 1
       },
       "expected": {
-        "list.1.breakdown.childTransfer.base": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 7396
+        "list.1.breakdown.childTransfer.base": 391,
+        "list.1.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
     {
@@ -3849,7 +3849,7 @@
       },
       "expected": {
         "list.1.breakdown.childTransfer.base": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 1
+        "list.1.breakdown.seniorCredits.provincialTransfer": 393
       }
     },
     {
@@ -3879,7 +3879,7 @@
       },
       "expected": {
         "list.1.breakdown.childTransfer.base": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 392
       }
     },
     {
@@ -3909,7 +3909,7 @@
       },
       "expected": {
         "list.1.breakdown.childTransfer.base": 0,
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 391
       }
     },
     {
@@ -3938,7 +3938,7 @@
         "under6": 1
       },
       "expected": {
-        "list.0.breakdown.childTransfer.base": 1,
+        "list.0.breakdown.childTransfer.base": 393,
         "list.0.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
@@ -3968,7 +3968,7 @@
         "under6": 1
       },
       "expected": {
-        "list.0.breakdown.childTransfer.base": 0,
+        "list.0.breakdown.childTransfer.base": 392,
         "list.0.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
@@ -3998,8 +3998,8 @@
         "under6": 1
       },
       "expected": {
-        "list.0.breakdown.childTransfer.base": 0,
-        "list.0.breakdown.seniorCredits.provincialTransfer": 7396
+        "list.0.breakdown.childTransfer.base": 391,
+        "list.0.breakdown.seniorCredits.provincialTransfer": 7397
       }
     },
     {
@@ -4029,7 +4029,7 @@
       },
       "expected": {
         "list.0.breakdown.childTransfer.base": 0,
-        "list.0.breakdown.seniorCredits.provincialTransfer": 1
+        "list.0.breakdown.seniorCredits.provincialTransfer": 393
       }
     },
     {
@@ -4059,7 +4059,7 @@
       },
       "expected": {
         "list.0.breakdown.childTransfer.base": 0,
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 392
       }
     },
     {
@@ -4089,7 +4089,7 @@
       },
       "expected": {
         "list.0.breakdown.childTransfer.base": 0,
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 391
       }
     },
     {
@@ -4117,7 +4117,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.provincialTransfer": 7397,
-        "list.1.breakdown.seniorCredits.provincialApplied": 776.685
+        "list.1.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4145,7 +4145,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.provincialTransfer": 7397,
-        "list.0.breakdown.seniorCredits.provincialApplied": 776.685
+        "list.0.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4173,7 +4173,7 @@
       },
       "expected": {
         "list.1.breakdown.seniorCredits.provincialTransfer": 7397,
-        "list.1.breakdown.seniorCredits.provincialApplied": 776.685
+        "list.1.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4201,7 +4201,7 @@
       },
       "expected": {
         "list.0.breakdown.seniorCredits.provincialTransfer": 7397,
-        "list.0.breakdown.seniorCredits.provincialApplied": 776.685
+        "list.0.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4228,8 +4228,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 7396,
-        "list.1.breakdown.seniorCredits.provincialApplied": 776.58
+        "list.1.breakdown.seniorCredits.provincialTransfer": 7397,
+        "list.1.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4256,8 +4256,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 7396,
-        "list.0.breakdown.seniorCredits.provincialApplied": 776.58
+        "list.0.breakdown.seniorCredits.provincialTransfer": 7397,
+        "list.0.breakdown.seniorCredits.provincialApplied": 817.845
       }
     },
     {
@@ -4284,8 +4284,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 1,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.105
+        "list.1.breakdown.seniorCredits.provincialTransfer": 393,
+        "list.1.breakdown.seniorCredits.provincialApplied": 82.425
       }
     },
     {
@@ -4312,8 +4312,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 1,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.105
+        "list.0.breakdown.seniorCredits.provincialTransfer": 393,
+        "list.0.breakdown.seniorCredits.provincialApplied": 82.425
       }
     },
     {
@@ -4340,8 +4340,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 392,
+        "list.1.breakdown.seniorCredits.provincialApplied": 82.32
       }
     },
     {
@@ -4368,8 +4368,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 392,
+        "list.0.breakdown.seniorCredits.provincialApplied": 82.32
       }
     },
     {
@@ -4396,8 +4396,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0
+        "list.1.breakdown.seniorCredits.provincialTransfer": 391,
+        "list.1.breakdown.seniorCredits.provincialApplied": 82.215
       }
     },
     {
@@ -4424,8 +4424,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0
+        "list.0.breakdown.seniorCredits.provincialTransfer": 391,
+        "list.0.breakdown.seniorCredits.provincialApplied": 82.215
       }
     },
     {
@@ -5193,7 +5193,7 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.0.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5223,7 +5223,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.0.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.1.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5253,7 +5253,7 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.0.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5283,7 +5283,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.0.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.1.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -7084,9 +7084,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.6125,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3919,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7115,9 +7115,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.425,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3637,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7146,9 +7146,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.2375,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3356,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7270,9 +7270,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.6,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.39,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {
@@ -7301,9 +7301,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.4125,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.3619,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {
@@ -7332,9 +7332,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.225,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.3337,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {
@@ -7456,9 +7456,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.6125,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3919,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7487,9 +7487,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.425,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3637,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7518,9 +7518,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 1982.2375,
+        "list.1.breakdown.seniorCredits.provincialApplied": 297.3356,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2059.341
       }
     },
     {
@@ -7642,9 +7642,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.6,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.39,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {
@@ -7673,9 +7673,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.4125,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.3619,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {
@@ -7704,9 +7704,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1821.45
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 1982.225,
+        "list.0.breakdown.seniorCredits.provincialApplied": 297.3338,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2059.3395
       }
     },
     {

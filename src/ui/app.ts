@@ -64,6 +64,7 @@ import {
   retirementSummary,
   retirementYears,
   withRetirement,
+  yearList,
 } from "./retirement.ts";
 import { retirementEditor } from "./retirement-editor.ts";
 import {
@@ -1672,13 +1673,12 @@ function ledgerView({ p, r }: Row) {
     const coverage = Object.values(years)
       .filter(y => y.federal.pensionSplitting)
       .map(y => y.year)
-      .sort()
-      .join("–");
+      .sort((a, b) => a - b);
     const cap = pct(F.pensionSplitting?.params.maximumShare ?? 0, 0);
     const quebec = qc
       ? `Quebec elects separately: its transferor must be ${qc.params.minimumTransferorAge} or older, and its eligible retirement income includes ordinary RRSP withdrawals. `
       : "";
-    const text = `Chosen automatically for ${p.n} to minimise the household's total tax after every modelled benefit, clawback, supplement and property relief. Coverage: ${coverage}. Federal eligible income is RPP lifetime pension at any age, and RRIF/LIF or RRSP annuity income from age ${age} (or eligible survivor receipts before ${age}). OAS, CPP/QPP and ordinary RRSP withdrawals are excluded federally. The recipient's pension credit has its own age and income rules. ${quebec}At most ${cap} of eligible income can be transferred in either election. The pension cash stays with its original recipient.`;
+    const text = `Chosen automatically for ${p.n} to minimise the household's total tax after every modelled benefit, clawback, supplement and property relief. Coverage: ${yearList(coverage)}. Federal eligible income is RPP lifetime pension at any age, and RRIF/LIF or RRSP annuity income from age ${age} (or eligible survivor receipts before ${age}). OAS, CPP/QPP and ordinary RRSP withdrawals are excluded federally. The recipient's pension credit has its own age and income rules. ${quebec}At most ${cap} of eligible income can be transferred in either election. The pension cash stays with its original recipient.`;
     return `<table class="public-pension-ledger pension-split-ledger"><caption>${provincial ? "Quebec" : "Federal"} pension split${comparisonInfo(`${provincial ? "Quebec" : "Federal"} automatic pension split`, text)}</caption><tbody><tr><td>Chosen household transfer</td><td class="r">${amount}</td></tr></tbody></table>`;
   };
   const fRows = present([

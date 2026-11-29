@@ -8,13 +8,13 @@ export const PENSION_SPLIT_RESPONSIVE_STEPS = [
     "layout: automatic federal and Quebec pension splits and both tooltips fit",
     async p => {
       await load(p, {
-        year: 2026,
+        year: 2019,
         home: "ON",
         adults: 2,
         spouse: true,
         retirement: [
-          { birthYear: 1958, birthMonth: 1 },
-          { birthYear: 1958, birthMonth: 1 },
+          { birthYear: 1951, birthMonth: 1 },
+          { birthYear: 1951, birthMonth: 1 },
         ],
         people: [
           { ord: 0, oth: 80000, retirementIncome: [{ type: "rppLifetime", amount: 2000 }] },
@@ -31,7 +31,7 @@ export const PENSION_SPLIT_RESPONSIVE_STEPS = [
           const text = await tip(p, `[data-comparison-note="${election} automatic pension split"]`);
           assert.match(text, /automatically.*minimise the household's total tax/);
           assert.match(text, /benefit, clawback, supplement and property relief/);
-          assert.match(text, /2025–2026/);
+          assert.match(text, /2019–2026/);
           assert.match(text, /RPP lifetime pension at any age/);
           assert.match(text, /RRIF\/LIF or RRSP annuity income from age 65/);
           assert.match(text, /eligible survivor receipts before 65/);
