@@ -27,6 +27,15 @@ childBenefit:
   params: {perChild: 346.92, threshold: 21999, rateOneChild: 0.03, rateMoreChildren: 0.05}
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
+# Historical relief: docs/verification/310-history/NU.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: property-relief-not-modelled
+    name: Nunavut senior property tax relief (Iqaluit and general area)
+    scope: provincial
+    params:
+      reason: Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit existed,
+        but their complete historical award rules are not established.
 sources:
   - label: "Seniors supplements: Microsoft Word - Senior Citizens Benefits Act, Consolidation of"
     url: https://www.nunavutlegislation.ca/en/file-download/download/public/176
@@ -105,6 +114,22 @@ sources:
     url: https://www.iti.gov.nt.ca/fr/file/1216
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: CGS grants and contributions results 2023-2024: Iqaluit senior tax relief"
+    url: https://www.assembly.nu.ca/sites/default/files/2025-06/TD-410-6%282%29-EN-Grants%20and%20Contributions%20Report%202023-24.pdf
+  - label: "Property relief: NU policy directory: January 2023 to January 2027 (official web-reader evidence)"
+    url: https://www.gov.nu.ca/en/policies?page=0
+  - label: "Property relief: NU property relief Act: later-amendment list (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/senior-citizens-and-disabled-persons-property-tax-relief-act-consolidation
+  - label: "Property relief: NU Acts Table C p.134: relief amendment history (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/4632
+  - label: "Property relief: 2019 Workers Compensation amendment s.37 (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/in/file-download/download/public/2362
+  - label: "Property relief: Iqaluit November 2018 posting: territorial general-area relief form"
+    url: https://iqaluit.ca/content/property-tax-relief-senior-citizens-and-disabled-persons
+  - label: "Property relief: March 1 2019 Nunavut Hansard p.2481: Iqaluit sets senior tax relief"
+    url: https://assembly.nu.ca/sites/default/files/20190301_Hansard.pdf
+  - label: "Property relief: Aging With Dignity: 2024 NU Elders and Seniors Strategy, printed p.18"
+    url: https://www.assembly.nu.ca/sites/default/files/2024-03/EIA%20Elder%20Strategy%20EN%20FINAL_print.pdf
 driving:
   distance: 6800
   estimated: true

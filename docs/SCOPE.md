@@ -307,13 +307,15 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 - Sales tax (GST/HST/PST/QST/RST) on monthly taxable spending, estimated from household size and adjustable.
 - Property tax for owners: home value × the typical rate in each province's largest city, or, in the home
   province only, the household's own annual bill if entered. The bill also feeds property-based credits there.
-- Property-tax relief, tax years 2025–2026 (#223, #232): BC's ordinary and senior Home Owner Grant (home value
+- Property-tax relief, tax years 2019–2026 (#223, #232, #310): BC's ordinary and senior Home Owner Grant (home value
   stands in for the assessed value) and the low-income grant supplement (current income proxies the prior year's, as in
   #21); Manitoba's homeowners credit on school tax, the seniors' school tax rebate and the renters credit's senior
   formula, which replace the old whole credit. Manitoba needs the bill's school tax, which is estimated for the
-  default-city bill only. Earlier years keep their old results. See
+  default-city bill only. Historical Manitoba uses EPTC, the due-date senior rebate and age-55 assistance,
+  with statutory advance and residual ordering; HATC is absent before 2025. Separate renters credit starts in 2022. See
   [rules, sources and limits](verification/22-property-tax-relief.md).
-- Property-tax relief for Ontario, Toronto and Quebec, tax years 2025–2026 (#224, #232): Ontario's senior homeowners'
+- Property-tax relief for Ontario, Toronto and Quebec, tax years 2019–2026 (#224, #232, #310): Ontario's senior
+  homeowners'
   property tax grant and the senior schedule of the energy and property tax credit (net of the grant overlap),
   which replaces the ordinary credit for a household with someone 64 at the prior year end; Toronto's cancellation
   of a low-income senior's tax increase, on the default reference-city bill only, from a first-time estimate unless last
@@ -322,7 +324,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   what co-owners claim. The page asks for those figures, each with a tooltip; Quebec's stay incomplete until given.
   Prior-year income and tax are proxied by this year's. The Toronto disability route is not modelled.
 
-- Atlantic property-tax relief, tax years 2025–2026 (#225, #232): NS's rebate on preceding-year paid residential tax
+- Atlantic property-tax relief, tax years 2019–2026 (#225, #232, #310): NS's rebate on preceding-year paid residential
+  tax
   after municipal relief; Halifax's broader low-income exemption, using distinct current and preceding tables;
   and St. John's 25% senior reduction. Municipal awards apply only to default reference-city bills. Halifax low-bill
   awards remain qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program;
@@ -332,13 +335,20 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   One confirmed Survivor Allowance receipt attestation serves NS and St. John's at ages 60–64 (#328), separately
   from ordinary spousal Allowance. Old saved states and URLs migrate; the federal Survivor cash benefit is not computed.
 
-- Territorial property-tax relief, tax years 2025–2026 (#226, #232): Yukon's ordinary and senior home owners'
+- Territorial property-tax relief, tax years 2019–2026 (#226, #232, #310): Yukon's ordinary and senior home owners'
   grant, including the senior low-bill override and confirmed survivor route; Yellowknife's combined municipal and
   territorial senior relief on the default reference-city bill only. Regular residence, paid eligible taxes and sole
   ownership are stated estimates, with controls for exceptions and unknown conditions. Missing special facts leave
   relief incomplete. Gross and net Yukon bills reconcile under one grant id. Nunavut's separate Iqaluit and general-area
   awards remain explicitly not modelled, without an inferred dollar award. Repayable deferrals forgive no tax.
-  Earlier-year relief back-fill is tracked in #310; the shared Halifax program supports uncapped historical tables.
+  Historical relief is verified for 2019–2024 (#310); see [rules, calculations and
+  limits](verification/310-history/README.md).
+  Halifax is uncapped in every historical year. NS 2019–2020 requires January federal benefit eligibility and
+  preceding-year age, separately from the 2021+ Allowance route. Quebec 2019 caps carryover only for a preceding roll
+  ending in 2016. Toronto's 2019 estimate excludes a non-resident co-owner; 2024 adds the separate co-operative grant
+  with confirmed agreement, residence and account conditions. Alberta has no program in these historical years.
+  Ordinary full-year claimant assumptions, prior-year proxies, missing January/advance facts, municipal scope,
+  Manitoba Rent Assist/social-assistance and Toronto income-document/ownership-date limits remain explicit.
 
 **Fuel tax on gasoline**
 - Federal excise, provincial or territorial fuel tax and the regional transit tax of each province's reference

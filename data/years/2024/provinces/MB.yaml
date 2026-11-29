@@ -29,6 +29,61 @@ credits:
     program: mb-school-tax-credits
     params: {schoolTaxShare: 0.5105930650245583, schoolRebateRate: 0.5, educationCreditMax: 350, renterMax: 525}
     estimated: true
+# Historical relief: docs/verification/310-history/MB.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: mb-education-property-senior-school-tax
+    name: Education property tax credit
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      ordinary: 350
+      seniorMax: 550
+      topUpMax: 200
+      rate: 0.005
+      schoolTaxFactor: 0.5
+      rentShare: 0
+      reference:
+        assessmentPortion: 0.45
+        schoolMills: 13.93
+      daysInYear: 366
+  - program: mb-school-tax-percentage-rebate
+    name: School tax percentage rebate
+    scope: provincial
+    estimated: true
+    params:
+      rate: 0.5
+      onBill: true
+  - program: mb-senior-school-tax-rebate-due-date
+    name: Seniors school tax rebate
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      max: 235
+      rate: 0.01
+      threshold: 40000
+      schoolTaxFactor: 0.5
+  - program: mb-homeowners-school-tax-assistance-eligible-tax
+    name: School tax credit for homeowners aged 55+
+    scope: provincial
+    estimated: true
+    params:
+      claimantAge: 55
+      maximum: 175
+      rate: 0.02
+      threshold: 15000
+      schoolTaxFactor: 0.5
+  - program: mb-renters-affordability-senior
+    name: Renters tax credit
+    scope: provincial
+    params:
+      seniorAge: 65
+      ordinary: 525
+      seniorMax: 825
+      topUpMax: 300
+      rate: 0.0075
 sources:
   - label: "Seniors supplements: Income Supplement for Persons Eligible for Old Age Security Benefits, (55 PLUS) Regulation, amendment, M.R. 128/2008"
     url: https://web2.gov.mb.ca/laws/regs/annual/2008/128.pdf
@@ -113,6 +168,10 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: The Budget Implementation and Tax Statutes Amendment Act, 2024"
+    url: https://web2.gov.mb.ca/laws/statutes/2024/pdf/c03524.pdf
+  - label: "Property relief: The Income Tax Act, C.C.S.M. c. I10"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2024-12-31
 driving:
   distance: 15000
   estimated: true

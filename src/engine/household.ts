@@ -213,12 +213,21 @@ function optimizeQuebecPension(
   baseline: HouseholdResult,
 ): PensionElection {
   // Determine the constant grant entitlement with the Quebec income gate open. Its gate is bounded separately.
-  const grant = p.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
+  const grant = p.propertyRelief?.find(
+    r =>
+      r.program === "qc-senior-municipal-tax-increase-grant" ||
+      r.program === "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+  );
+  const openGrant = grant && structuredClone(grant);
+  if (openGrant) openGrant.params.familyIncomeLimit = Infinity;
   const grantAmount =
-    grant && hh.useCredits && hh.propertyReliefFacts?.[p.code]
+    openGrant && hh.useCredits && hh.propertyReliefFacts?.[p.code]
       ? (householdAtPensionElection(
           y,
-          { ...p, propertyRelief: [{ ...grant, params: { ...grant.params, familyIncomeLimit: Infinity } }] },
+          {
+            ...p,
+            propertyRelief: [openGrant],
+          },
           hh,
           { federal: 0 },
           people,

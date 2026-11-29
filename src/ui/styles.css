@@ -2144,6 +2144,7 @@ footer a {
 .cred-list .state {
   font-style: italic;
 }
+#rent-body .field[hidden],
 .relief-grid [hidden],
 .relief-grid[hidden] {
   display: none;

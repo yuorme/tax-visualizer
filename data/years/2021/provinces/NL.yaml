@@ -39,6 +39,17 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 
+# Historical relief: docs/verification/310-history/NL.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      survivorAge: 60
+      rate: 0.25
 sources:
   - label: "Seniors supplements: NEWFOUNDLAND AND LABRADOR REGULATION 32/16"
     url: https://www.assembly.nl.ca/legislation/sr/annualregs/2016/nr160032.htm
@@ -107,6 +118,14 @@ sources:
     url: https://www.assembly.nl.ca/business/electronicdocuments/PUBAnnualReport2023-24.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: St. Johns December 7 2020 minutes adopting 2021 tax resolutions"
+    url: https://pub-stjohns.escribemeetings.com/Meeting.aspx?Id=98dd1316-f37c-45aa-a637-7e6a89ac4915&Agenda=PostMinutes&lang=English
+  - label: "Property relief: St. Johns senior citizens tax reduction, official city page archived October 20 2021"
+    url: https://web.archive.org/web/20211020003405id_/http://stjohns.ca/living-st-johns/your-property/taxation/senior-citizens-tax-reduction
+  - label: "Property relief: St. Johns 2020 notice automatically extending senior citizen tax reduction into 2021"
+    url: https://web.archive.org/web/20201025052235id_/http://www.stjohns.ca/media-release/senior-citizen-tax-reduction-automatically-extended
+  - label: "Property relief: St. Johns 2019 tax resolutions, residential rate and seniors reduction"
+    url: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
 driving:
   distance: 15100
   estimated: true

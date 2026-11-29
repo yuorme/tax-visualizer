@@ -141,7 +141,13 @@ for (const year of listYears()) {
     );
     assert.deepEqual(
       p.propertyRelief?.map(r => r.program) ?? [],
-      p.propertyRelief ? ["qc-senior-municipal-tax-increase-grant"] : [],
+      p.propertyRelief
+        ? [
+            year === 2019
+              ? "qc-senior-municipal-tax-increase-grant-legacy-carryover"
+              : "qc-senior-municipal-tax-increase-grant",
+          ]
+        : [],
     );
     assert.deepEqual(p.seniorSupplements?.map(r => [r.program, r.reporting.kind]) ?? [], [
       ["qc-senior-assistance", "none"],

@@ -209,7 +209,247 @@ export const usesSeniorOeptc = (
   kids: number,
 ) => (couple || kids === 0) && people.some(x => agedAtPriorYearEnd(x, q.ageAtPriorYearEnd));
 
+function nsPaidTaxRebate(q: { minimum: number; maximum: number; rate: number }, ctx: ReliefContext): ReliefOutcome {
+  if (ctx.reflected > 0) return incomplete(`the NS rebate is paid separately: ${NEVER_ON_BILL}`);
+  const municipal = earlierLine(ctx, "halifax-low-income-property-exemption");
+  // The 2026 provincial benefit refunds 2025 taxes: use the preceding fiscal-year exemption, even if the CURRENT
+  // city's low-bill award is unresolved. A custom net bill instead retains the actual municipal amount it reflects.
+  const priorExemption = ctx.defaultCity
+    ? municipal?.eligible.precedingAward
+    : (ctx.applied["halifax-low-income-property-exemption"] ?? 0);
+  if (priorExemption === undefined || priorExemption === null)
+    return incomplete("the prior paid residential tax after municipal exemptions is unknown");
+  const paidTax = Math.max(0, ctx.grossLevy - priorExemption);
+  return {
+    status: "modelled",
+    entitled: money(Math.max(q.minimum, Math.min(q.maximum, q.rate * paidTax))),
+    eligible: { priorPaidTax: paidTax, priorMunicipalExemption: priorExemption },
+  };
+}
+function torontoCancellation(
+  rule: Extract<
+    SchemaRule,
+    {
+      program:
+        | "toronto-property-tax-increase-cancellation"
+        | "toronto-property-tax-increase-cancellation-pre2020-ownership";
+    }
+  >,
+  ctx: ReliefContext,
+): ReliefOutcome {
+  const q = rule.params;
+  const senior = ctx.people.some(x => (x.age ?? 0) >= q.seniorAge || ((x.age ?? 0) >= q.allowanceAge && x.allowance));
+  if (!ctx.owner || !senior) return noRelief;
+  if (!ctx.totalIncomes) return incomplete("the household's total (gross) income is not given");
+  const income = ctx.totalIncomes.reduce((sum, n) => sum + Math.max(0, n), 0);
+  if (income > q.incomeLimit || ctx.homeValue > q.assessmentLimit) return noRelief;
+  const prior = ctx.facts.torontoPriorYearLevy;
+  const increase =
+    typeof prior === "number" && Number.isFinite(prior) && prior >= 0
+      ? Math.max(0, ctx.grossLevy - prior)
+      : (ctx.grossLevy * q.firstTimeIncreaseRate) / (1 + q.firstTimeIncreaseRate);
+  const carried = ctx.facts.torontoCarryover;
+  const carryover = typeof carried === "number" && Number.isFinite(carried) && carried >= 0 ? carried : 0;
+  const total = increase + carryover;
+  return {
+    status: "modelled",
+    entitled: total < q.minimum ? 0 : Math.min(ctx.grossLevy, total),
+    eligible: { increase, carryover, totalIncome: income, assessedValue: ctx.homeValue },
+  };
+}
+function quebecMunicipalGrant(
+  rule: Extract<
+    SchemaRule,
+    { program: "qc-senior-municipal-tax-increase-grant" | "qc-senior-municipal-tax-increase-grant-legacy-carryover" }
+  >,
+  ctx: ReliefContext,
+): ReliefOutcome {
+  const q = rule.params;
+  if (ctx.reflected > 0) return incomplete(`the grant is claimed on the income tax return: ${NEVER_ON_BILL}`);
+  if (!ctx.owner || !ctx.people.some(x => agedAtPriorYearEnd(x, q.ageAtPriorYearEnd))) return noRelief;
+  if (ctx.provincialFamNet > q.familyIncomeLimit) return noRelief;
+  const known = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
+  const { qcOwnershipYears: years, qcPotentialGrant: potential, qcPrecedingRollGrant: preceding } = ctx.facts;
+  if (!known(years)) return incomplete("the years of consecutive ownership are not given");
+  if (years < q.ownershipYears) return noRelief;
+  if (!known(potential)) return incomplete("the municipality's potential grant for this roll year is not given");
+  if (!known(preceding)) return incomplete("the preceding roll's final-year grant is not given (0 if none)");
+  const others = known(ctx.facts.qcOtherClaims) ? ctx.facts.qcOtherClaims : 0;
+  let carryover = preceding;
+  if ("legacyRollEnd" in q && preceding > q.legacyCarryoverMaximum) {
+    if (!validAmount(ctx.facts.qcPrecedingRollEnd))
+      return incomplete("the preceding roll final year is needed for the legacy carryover cap");
+    if (ctx.facts.qcPrecedingRollEnd === q.legacyRollEnd) carryover = q.legacyCarryoverMaximum;
+  }
+  const whole = Math.round(Math.min(q.newRollMaximum, potential) + carryover);
+  return {
+    status: "modelled",
+    entitled: Math.max(0, whole - others),
+    eligible: { wholeProperty: whole, otherClaims: others, familyIncome: ctx.provincialFamNet },
+  };
+}
+// Historical MB uses one EPTC line, including its advance; the separate percentage rebate is restored only once.
+const historicalMbEducationLine = (ctx: ReliefContext) =>
+  ctx.earlier.find(
+    l =>
+      l.program === "mb-education-property-senior-occupancy" || l.program === "mb-education-property-senior-school-tax",
+  );
+
+function historicalMbEducation(
+  rule: Extract<
+    SchemaRule,
+    { program: "mb-education-property-senior-occupancy" | "mb-education-property-senior-school-tax" }
+  >,
+  ctx: ReliefContext,
+): ReliefOutcome {
+  const q = rule.params;
+  if (!ctx.owner && !(q.rentShare > 0 && ctx.renter)) return noRelief;
+  let school = 0;
+  if (ctx.owner) {
+    if (validAmount(ctx.facts.schoolTax)) {
+      school =
+        ctx.facts.schoolTax +
+        (ctx.basis === "net"
+          ? ctx.reflected + (q.schoolTaxFactor < 1 ? (ctx.applied["mb-school-tax-percentage-rebate"] ?? 0) : 0)
+          : 0);
+    } else if (ctx.defaultCity)
+      school = Math.min(
+        ctx.grossLevy,
+        (ctx.homeValue * q.reference.assessmentPortion * q.reference.schoolMills) / 1000,
+      );
+    else return incomplete("the bill's eligible school tax is not given");
+    if (school > ctx.grossLevy + 0.005) return incomplete("school tax exceeds the gross property bill");
+  }
+  const occupancy = school + q.rentShare * ctx.rent;
+  const ceiling = ctx.people.some(x => isSenior(x, q.seniorAge))
+    ? q.seniorMax - Math.min(q.topUpMax, q.rate * flooredIncome(ctx))
+    : q.ordinary;
+  const days = "daysInYear" in q ? q.daysInYear : undefined;
+  const fraction = days === undefined ? 1 : Math.min(1, Math.max(0, ctx.facts.mbEligibleDays ?? days) / days);
+  return {
+    status: "modelled",
+    entitled: Math.min(ceiling * fraction, q.schoolTaxFactor * occupancy),
+    eligible: { schoolTax: school, occupancyCost: occupancy, scaledOccupancy: q.schoolTaxFactor * occupancy },
+  };
+}
+
+function historicalMbAssistance(
+  rule: Extract<
+    SchemaRule,
+    {
+      program:
+        | "mb-homeowners-school-tax-assistance-table"
+        | "mb-homeowners-school-tax-assistance-occupancy"
+        | "mb-homeowners-school-tax-assistance-eligible-tax";
+    }
+  >,
+  ctx: ReliefContext,
+): ReliefOutcome {
+  const q = rule.params;
+  if (!ctx.owner || !ctx.people.some(x => isSenior(x, q.claimantAge))) return noRelief;
+  if (ctx.reflected > 0) return incomplete(`school tax assistance is claimed on the return: ${NEVER_ON_BILL}`);
+  const income = flooredIncome(ctx);
+  let incomeAmount = Math.max(0, q.maximum - q.rate * Math.max(0, income - q.threshold));
+  if ("tableStep" in q) {
+    const table = Math.max(
+      0,
+      q.maximum - q.tableReduction * Math.floor(Math.max(0, income - q.threshold) / q.tableStep),
+    );
+    incomeAmount = Math.max(incomeAmount, table); // statutory election: use the more favourable published method
+  }
+  if (incomeAmount === 0) return noRelief;
+  const education = historicalMbEducationLine(ctx);
+  const rebate = earlierLine(ctx, "mb-senior-school-tax-rebate-due-date");
+  const school = education?.eligible.schoolTax;
+  if (
+    education?.status !== "modelled" ||
+    education.entitled === null ||
+    school == null ||
+    rebate?.status !== "modelled" ||
+    rebate.entitled === null
+  )
+    return incomplete("the EPTC, senior rebate or eligible school tax is unknown");
+  let entitled: number;
+  if ("tableStep" in q) {
+    const advance = ctx.basis === "net" ? ctx.applied[education.program] : ctx.facts.mbEptcAdvance;
+    if (!validAmount(advance)) return incomplete("the actual EPTC advance is needed (0 if none)");
+    const returnCredit = Math.max(0, education.entitled - advance);
+    entitled = Math.min(
+      incomeAmount,
+      Math.max(0, school - q.schoolTaxFloor - rebate.entitled),
+      Math.max(0, (education.eligible.occupancyCost ?? 0) - returnCredit),
+    );
+  } else if ("schoolTaxFactor" in q) {
+    // Income Tax Amendment Act 2022 s.12(2): factor OUTSIDE the minimum, unlike the administrative form.
+    entitled = q.schoolTaxFactor * Math.min(incomeAmount, Math.max(0, school - education.entitled - rebate.entitled));
+  } else
+    entitled = Math.min(
+      incomeAmount,
+      Math.max(0, (education.eligible.scaledOccupancy ?? 0) - education.entitled - rebate.entitled),
+    );
+  return { status: "modelled", entitled };
+}
+
 const BUILT_IN: BuiltIn = {
+  "mb-education-property-senior-occupancy": historicalMbEducation,
+  "mb-education-property-senior-school-tax": historicalMbEducation,
+  "mb-school-tax-percentage-rebate": (rule, ctx) => {
+    if (!ctx.owner) return noRelief;
+    if (!rule.params.onBill && ctx.reflected > 0)
+      return incomplete(`the percentage rebate was paid separately: ${NEVER_ON_BILL}`);
+    const education = historicalMbEducationLine(ctx);
+    const school = education?.eligible.schoolTax;
+    if (school == null) return incomplete("the gross eligible school tax is unknown");
+    return { status: "modelled", entitled: rule.params.rate * school, eligible: { schoolTax: school } };
+  },
+  "mb-senior-school-tax-rebate-due-date": (rule, ctx) => {
+    const q = rule.params;
+    if (!ctx.owner || ctx.facts.mbEligibleAtDueDate === false || !ctx.people.some(x => isSenior(x, q.seniorAge)))
+      return noRelief;
+    if (ctx.reflected > 0) return incomplete(`the senior rebate is claimed on the return: ${NEVER_ON_BILL}`);
+    const education = historicalMbEducationLine(ctx);
+    const school = education?.eligible.schoolTax;
+    if (education?.status !== "modelled" || education.entitled === null || school == null)
+      return incomplete("the historical EPTC or school tax is unknown");
+    const remaining = Math.max(0, q.schoolTaxFactor * school - education.entitled);
+    return {
+      status: "modelled",
+      entitled: Math.max(0, Math.min(q.max, remaining) - q.rate * Math.max(0, flooredIncome(ctx) - q.threshold)),
+      eligible: { remainingSchoolTax: remaining },
+    };
+  },
+  "mb-homeowners-school-tax-assistance-table": historicalMbAssistance,
+  "mb-homeowners-school-tax-assistance-occupancy": historicalMbAssistance,
+  "mb-homeowners-school-tax-assistance-eligible-tax": historicalMbAssistance,
+  "ns-senior-property-rebate-january": (rule, ctx) => {
+    if (!ctx.owner || !ctx.people.some(x => isSenior(x, rule.params.seniorAge + rule.params.gisAgeYearOffset)))
+      return noRelief;
+    if (ctx.facts.nsJanuaryBenefit === false) return noRelief;
+    if (ctx.facts.nsJanuaryBenefit !== true)
+      return incomplete("the January GIS/Allowance eligibility is not confirmed");
+    return nsPaidTaxRebate(rule.params, ctx);
+  },
+  "qc-senior-municipal-tax-increase-grant-legacy-carryover": quebecMunicipalGrant,
+  "toronto-property-tax-increase-cancellation-pre2020-ownership": (rule, ctx) =>
+    ctx.facts.torontoNonResidentOwner ? noRelief : torontoCancellation(rule, ctx),
+  "toronto-co-operative-housing-property-tax-grant": (rule, ctx) => {
+    const q = rule.params;
+    if (!ctx.renter || ctx.facts.torontoCoopEligible !== true) return noRelief;
+    if (ctx.reflected > 0) return incomplete(`the co-operative grant is paid to the member: ${NEVER_ON_BILL}`);
+    const senior = ctx.people.some(
+      (x, i) =>
+        isSenior(x, q.seniorAge) ||
+        (isSenior(x, q.allowanceAge) &&
+          ((ctx.federalBenefits?.[i]?.allowance ?? 0) > 0 || ctx.facts.survivorAllowance === true)),
+    );
+    if (!senior) return noRelief;
+    if (!ctx.totalIncomes || (ctx.adults ?? ctx.people.length) > ctx.people.length)
+      return incomplete("the co-operative grant needs gross income of all agreement occupants and spouses");
+    return {
+      status: "modelled",
+      entitled: ctx.totalIncomes.reduce((s, n) => s + Math.max(0, n), 0) <= q.incomeLimit ? q.amount : 0,
+    };
+  },
   "yukon-home-owners-grant": (rule, ctx) => {
     if (!ctx.owner) return noRelief;
     const q = rule.params;
@@ -272,7 +512,7 @@ const BUILT_IN: BuiltIn = {
     if (tableAward !== orderAward)
       return {
         status: "incomplete",
-        reason: `qualified 2026/27 award: guide $${tableAward.toFixed(2)} versus AO10 $${orderAward.toFixed(2)}; minimum-payable conflict unresolved`,
+        reason: `qualified award: guide $${tableAward.toFixed(2)} versus AO10 $${orderAward.toFixed(2)}; minimum-payable conflict unresolved`,
         eligible,
       };
     return { status: "modelled", entitled: orderAward, eligible };
@@ -288,20 +528,7 @@ const BUILT_IN: BuiltIn = {
     );
     // Age is recorded at program-year end; GIS applicants must already meet the age test in the rebate year.
     if (!ctx.owner || (!receivesGis(ctx, q.seniorAge + q.gisAgeYearOffset) && !allowance)) return noRelief;
-    const municipal = earlierLine(ctx, "halifax-low-income-property-exemption");
-    // The 2026 provincial benefit refunds 2025 taxes: use the preceding fiscal-year exemption, even if the CURRENT
-    // city's low-bill award is unresolved. A custom net bill instead retains the actual municipal amount it reflects.
-    const priorExemption = ctx.defaultCity
-      ? municipal?.eligible.precedingAward
-      : (ctx.applied["halifax-low-income-property-exemption"] ?? 0);
-    if (priorExemption === undefined || priorExemption === null)
-      return incomplete("the prior paid residential tax after municipal exemptions is unknown");
-    const paidTax = Math.max(0, ctx.grossLevy - priorExemption);
-    return {
-      status: "modelled",
-      entitled: money(Math.max(q.minimum, Math.min(q.maximum, q.rate * paidTax))),
-      eligible: { priorPaidTax: paidTax, priorMunicipalExemption: priorExemption },
-    };
+    return nsPaidTaxRebate(q, ctx);
   },
   "stjohns-senior-property-reduction": (rule, ctx) => {
     const q = rule.params;
@@ -423,52 +650,14 @@ const BUILT_IN: BuiltIn = {
   // increase is this year's levy less last year's when the household states it; otherwise it is a first-time claimant's
   // estimate, levy x r / (1 + r) at the City's rate increase r (the 2026 budget's $4,252 average bill gives $91.53), with
   // no earlier increases. Home value stands in for the assessed value. No disability route and no construction exclusion.
-  "toronto-property-tax-increase-cancellation": (rule, ctx) => {
-    const q = rule.params;
-    const senior = ctx.people.some(x => (x.age ?? 0) >= q.seniorAge || ((x.age ?? 0) >= q.allowanceAge && x.allowance));
-    if (!ctx.owner || !senior) return noRelief;
-    if (!ctx.totalIncomes) return incomplete("the household's total (gross) income is not given");
-    const income = ctx.totalIncomes.reduce((sum, n) => sum + Math.max(0, n), 0);
-    if (income > q.incomeLimit || ctx.homeValue > q.assessmentLimit) return noRelief;
-    const prior = ctx.facts.torontoPriorYearLevy;
-    const increase =
-      typeof prior === "number" && Number.isFinite(prior) && prior >= 0
-        ? Math.max(0, ctx.grossLevy - prior)
-        : (ctx.grossLevy * q.firstTimeIncreaseRate) / (1 + q.firstTimeIncreaseRate);
-    const carried = ctx.facts.torontoCarryover;
-    const carryover = typeof carried === "number" && Number.isFinite(carried) && carried >= 0 ? carried : 0;
-    const total = increase + carryover;
-    return {
-      status: "modelled",
-      entitled: total < q.minimum ? 0 : Math.min(ctx.grossLevy, total),
-      eligible: { increase, carryover, totalIncome: income, assessedValue: ctx.homeValue },
-    };
-  },
+  "toronto-property-tax-increase-cancellation": torontoCancellation,
   // Grant for seniors to offset a municipal tax increase (TP-1029.TM-V, 2025-11, lines 41-46). A claimant is 65 at the prior
   // year end, has owned the home 15 consecutive years, lives in it, and has family line 275 income of at most the limit. The
   // whole-property grant is the municipality's potential amount (at most $500) plus the preceding roll's final-year awards,
   // rounded to whole dollars, and the claimant's share is that less what other co-owners claim: never the whole each. The
   // potential amount is consumed as stated; the roll-averaging system that produces it is not reproduced. A provincial
   // grant: a custom bill can receive it. It is claimed on the return, not on the tax bill.
-  "qc-senior-municipal-tax-increase-grant": (rule, ctx) => {
-    const q = rule.params;
-    if (ctx.reflected > 0) return incomplete(`the grant is claimed on the income tax return: ${NEVER_ON_BILL}`);
-    if (!ctx.owner || !ctx.people.some(x => agedAtPriorYearEnd(x, q.ageAtPriorYearEnd))) return noRelief;
-    if (ctx.provincialFamNet > q.familyIncomeLimit) return noRelief;
-    const known = (n: unknown): n is number => typeof n === "number" && Number.isFinite(n) && n >= 0;
-    const { qcOwnershipYears: years, qcPotentialGrant: potential, qcPrecedingRollGrant: preceding } = ctx.facts;
-    if (!known(years)) return incomplete("the years of consecutive ownership are not given");
-    if (years < q.ownershipYears) return noRelief;
-    if (!known(potential)) return incomplete("the municipality's potential grant for this roll year is not given");
-    if (!known(preceding)) return incomplete("the preceding roll's final-year grant is not given (0 if none)");
-    const others = known(ctx.facts.qcOtherClaims) ? ctx.facts.qcOtherClaims : 0;
-    const whole = Math.round(Math.min(q.newRollMaximum, potential) + preceding);
-    return {
-      status: "modelled",
-      entitled: Math.max(0, whole - others),
-      eligible: { wholeProperty: whole, otherClaims: others, familyIncome: ctx.provincialFamNet },
-    };
-  },
+  "qc-senior-municipal-tax-increase-grant": quebecMunicipalGrant,
   // Income Tax Act (Manitoba) s.5.3-5.6: the credit is capped by gross eligible SCHOOL tax, not the whole bill. A
   // household states the school tax (net of the advance on a net bill, which is restored here). With no figure only
   // the default-city bill has an estimate (the reference division's school mills on the home value); any other bill

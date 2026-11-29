@@ -23,6 +23,24 @@ childBenefit:
   name: Yukon Child Benefit
   program: per-child-reduced
   params: {perChild: 820, threshold: 35000, rateOneChild: 0.025, rateMoreChildren: 0.05}
+# Historical relief: docs/verification/310-history/YT.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: yukon-home-owners-grant
+    name: Yukon home owners' grant
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      residenceDays: 184
+      ordinary:
+        rate: 0.5
+        maximum: 450
+        lowBillBelow: 200
+        minimumRemaining: 100
+      senior:
+        rate: 0.75
+        maximum: 500
 sources:
   - label: "2021 YT senior credits — 196-yt-guide"
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2021/yukon/5011-pc/information-residents-yukon.html
@@ -55,6 +73,27 @@ sources:
     url: https://yukon.ca/sites/yukon.ca/files/fin/fin-yukon-financial-advisory-panel-final-report-2017.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: Yukon Home Owners Grant application, revision December 2019 (official PDF archived August
+      3, 2023)"
+    url: https://web.archive.org/web/20230803130229id_/https://yukon.ca/sites/yukon.ca/files/cs/cs-forms/cs-home-owners-grant.pdf
+  - label: "Property relief: Apply for Home Owners Grant (official page archived 2021)"
+    url: https://web.archive.org/web/20210603193647id_/https://yukon.ca/en/housing-and-property/property-tax-and-assessments/apply-home-owners-grant
+  - label: "Property relief: SY 2009 c.21 s.6: Home Owners Grant Act administrative amendment"
+    url: https://web.archive.org/web/20211018193516id_/https://laws.yukon.ca/cms/images/LEGISLATION/acts/mistlaam09_2.pdf
+  - label: "Property relief: Yukon Home Owners Grant Act, RSY 2002 c.110 (official PDF archived October 11, 2021)"
+    url: https://web.archive.org/web/20211011113134id_/https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0110/2002-0110.pdf
+  - label: "Property relief: Yukon Table of Public Statutes H: Home Owners Grant Act history"
+    url: https://laws.yukon.ca/cms/index.php?catid=95&id=249%3Atable-of-public-statutes-h&view=article
+  - label: "Property relief: Apply for Home Owners Grant (official page archived 2019)"
+    url: https://web.archive.org/web/20190618172719id_/https://yukon.ca/en/housing-and-property/property-tax-and-assessments/apply-home-owners-grant
+  - label: "Property relief: Yukon Home Owners Grant Regulation, OIC 2013/13: image-only application form"
+    url: https://web.archive.org/web/20140331084528id_/http://www.gov.yk.ca/legislation/regs/oic2013_013.pdf
+  - label: "Property relief: Whitehorse Seniors Property Tax Deferment Bylaw 99-44 and agreement (adopted July 12, 1999)"
+    url: https://www.whitehorse.ca/wp-content/uploads/2026/04/Seniors-Property-Tax-Bylaw-and-Form.pdf
+  - label: "Property relief: Yukon April 15, 2024 rural affordability release: Home Owners Grant schedule"
+    url: https://web.archive.org/web/20240416013725id_/https://yukon.ca/en/news/yukon-government-making-life-more-affordable-rural-yukoners
+  - label: "Property relief: Apply for Home Owners Grant (official page archived 2024)"
+    url: https://web.archive.org/web/20240516144117id_/https://yukon.ca/en/housing-and-property/property-tax-and-assessments/apply-home-owners-grant
 driving:
   distance: 13200
   estimated: true

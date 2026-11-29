@@ -42,6 +42,84 @@ credits:
   - name: Nova Scotia affordable living tax credit
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
+# Historical relief: docs/verification/310-history/NS.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+# 2019 AO10 order floors are reconstructed from its formula; conflicting low bills remain incomplete.
+propertyRelief:
+  - program: halifax-low-income-property-exemption
+    name: Halifax property tax exemption (2020/21)
+    scope: municipal
+    estimated: true
+    params:
+      assessmentLimit: null
+      current:
+        bands:
+          - through: 23000
+            share: 1
+            tableFloor: 120
+            orderFloor: 120
+          - through: 26000
+            share: 0.8
+            tableFloor: 250
+            orderFloor: 250
+          - through: 29000
+            share: 0.6
+            tableFloor: 280
+            orderFloor: 280
+          - through: 32000
+            share: 0.4
+            tableFloor: 310
+            orderFloor: 310
+          - through: 35000
+            share: 0.2
+            tableFloor: 340
+            orderFloor: 340
+        taxBands:
+          - through: 1900
+            maximum: 850
+          - through: 2900
+            maximum: 950
+          - through: .inf
+            maximum: 1050
+      preceding:
+        bands:
+          - through: 22000
+            share: 1
+            tableFloor: 110
+            orderFloor: 110
+          - through: 25000
+            share: 0.8
+            tableFloor: 230
+            orderFloor: 240
+          - through: 28000
+            share: 0.6
+            tableFloor: 260
+            orderFloor: 270
+          - through: 31000
+            share: 0.4
+            tableFloor: 290
+            orderFloor: 300
+          - through: 34000
+            share: 0.2
+            tableFloor: 320
+            orderFloor: 330
+        taxBands:
+          - through: 1800
+            maximum: 800
+          - through: 2800
+            maximum: 900
+          - through: .inf
+            maximum: 1000
+  - program: ns-senior-property-rebate-january
+    name: Nova Scotia seniors' property tax rebate (2020)
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      gisAgeYearOffset: 1
+      rate: 0.5
+      minimum: 15
+      maximum: 800
 sources:
   - label: "Seniors supplements: NS Reg 263/2011, original GIS tax refund regulations, effective January 1, 2010"
     url: https://novascotia.ca/just/regulations/rg2/2011/au2611.pdf
@@ -82,6 +160,10 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: Affordable Access Program – Information Guide 1"
+    url: https://www.halifax.ca/sites/default/files/documents/about-halifax/Affordable%20Access%20Information%20Guide.pdf
+  - label: "Property relief: HALIFAX DISTRICT 2 COUNCILLOR’S COMMUNIQUE"
+    url: https://cdn.halifax.ca/sites/default/files/documents/city-hall/districts-councillors/00316_Newsletter%23268_Hendsbee_DEC2020final.pdf
 driving:
   distance: 17400
   estimated: true

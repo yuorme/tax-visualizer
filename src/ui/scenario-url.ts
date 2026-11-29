@@ -77,6 +77,7 @@ export function scenarioDefaults(context: ScenarioContext, year = latest(context
     // Property-tax relief (#227). Absent in saves from before: a gross bill with nothing reflected.
     propertyBillBasis: "gross",
     propertyReliefApplied: {},
+    historicalRelief: {},
     schoolTax: null,
     bcNorthernRural: false,
     survivorAllowance: false,
@@ -153,6 +154,15 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     if (typeof input[key] === "boolean") result[key] = input[key];
   result.survivorAllowance = normalizeSurvivorAllowance(input);
   result.territorialRelief = normalizeTerritorialRelief(input.territorialRelief);
+  if (record(input.historicalRelief)) {
+    const facts: Record<string, string | number> = {};
+    for (const key of ["mbEptcAdvance", "mbEligibleDays", "qcPrecedingRollEnd"])
+      if (finite(input.historicalRelief[key])) facts[key] = input.historicalRelief[key];
+    for (const key of ["mbEligibleAtDueDate", "nsJanuaryBenefit", "torontoNonResidentOwner", "torontoCoopEligible"])
+      if (input.historicalRelief[key] === "yes" || input.historicalRelief[key] === "no")
+        facts[key] = input.historicalRelief[key];
+    result.historicalRelief = facts;
+  }
   for (const key of [
     "homeValue",
     "propertyTaxBill",

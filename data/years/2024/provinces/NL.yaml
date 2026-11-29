@@ -43,6 +43,17 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 
+# Historical relief: docs/verification/310-history/NL.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      survivorAge: 60
+      rate: 0.25
 sources:
   - label: "Seniors supplements: NEWFOUNDLAND AND LABRADOR REGULATION 32/16"
     url: https://www.assembly.nl.ca/legislation/sr/annualregs/2016/nr160032.htm
@@ -110,6 +121,13 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: St. Johns December 12 2023 minutes adopting 2024 tax resolutions"
+    url: https://pub-stjohns.escribemeetings.com/Meeting.aspx?Id=d588ad40-8359-4682-9de3-92b8b88847b7&Agenda=PostMinutes&lang=English
+  - label: "Property relief: NL Guide to Programs and Services for Individuals and Families, 2024, financial and
+      housing sections"
+    url: https://www.gov.nl.ca/sswb/files/Guide-to-Programs-Services-2024.pdf
+  - label: "Property relief: St. Johns 2019 tax resolutions, residential rate and seniors reduction"
+    url: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
 driving:
   distance: 15100
   estimated: true

@@ -48,6 +48,51 @@ childcareCredit:
   # ON479-A: each income step or part thereof reduces the credit rate.
   params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
 
+# Historical relief: docs/verification/310-history/ON.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: Ontario senior homeowners' property tax grant
+    program: ontario-senior-homeowners-property-grant
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 64
+      maximum: 500
+      rate: 0.0333
+      threshold:
+        single: 35000
+        couple: 45000
+      cutoff:
+        single: 50000
+        couple: 60000
+      minimum:
+        amount: 25
+        payableAbove: 0.5
+  - name: Ontario energy and property tax credit
+    program: ontario-energy-property-tax-credit-senior-overlap
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 64
+      rentShare: 0.2
+      energyMax: 265
+      propertyBase: 564
+      propertyRate: 0.1
+      propertyMax: 531
+      rate: 0.02
+      thresholdSingle: 33169
+      thresholdFamily: 39803
+  - name: Toronto property tax increase cancellation
+    program: toronto-property-tax-increase-cancellation
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      allowanceAge: 60
+      incomeLimit: 55000
+      assessmentLimit: 975000
+      minimum: 10
+      firstTimeIncreaseRate: 0.07
 sources:
   - label: "Seniors supplements: Ontario Guaranteed Annual Income Act, RSO1990 cO17, official Word download"
     url: https://www.ontario.ca/laws/docs/90o17_e.doc
@@ -185,6 +230,22 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: 2023 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or
+      common law seniors who have or do not have children"
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2023-ontario-energy-property-tax-credit-oeptc-calculation-sheet-married-common-law-seniors-who-have-do-not-have-children.html
+  - label: "Property relief: 2023 Ontario energy and property tax credit (OEPTC) -"
+    url: https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc23_clc_ss-eng.pdf
+  - label: "Property relief: Application for the 2023 Ontario Trillium Benefit and Ontario Senior Homeowners' Property
+      Tax Grant"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-22e.pdf
+  - label: "Property relief: Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2023"
+    url: https://budget.ontario.ca/2023/fallstatement/provisions.html
+  - label: "Property relief: Taxation Act, 2007: Ontario property relief excerpts, v58"
+    url: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/07t11/v58
+  - label: "Property relief: 2023 City of Toronto Budget Summary"
+    url: https://www.toronto.ca/wp-content/uploads/2023/05/95f8-2023-City-of-Toronto-Budget-Summary.pdf
+  - label: "Property relief: By-law 170-2023"
+    url: https://www.toronto.ca/legdocs/bylaws/2023/law0170.pdf
 driving:
   distance: 16200
   estimated: true

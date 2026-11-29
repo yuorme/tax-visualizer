@@ -90,7 +90,8 @@ test("territorial programs are declared in 2026, with one combined id for each m
     province("NU").propertyRelief?.map(r => r.program),
     ["property-relief-not-modelled"],
   );
-  for (const p of loadYear(2024).provinces) assert.equal(p.propertyRelief, undefined);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
 });
 

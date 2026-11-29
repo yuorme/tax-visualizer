@@ -1,0 +1,1627 @@
+{
+  "note": "Independent arithmetic from docs/verification/310-history; no engine output capture. Defaults: age70, income35000, gross levy4000, homeValue300000, GIS1. Annual rent in this handler fixture.",
+  "cases": [
+    {
+      "id": "2022-bc-age-64",
+      "province": "BC",
+      "input": {
+        "age": 64
+      },
+      "expect": {
+        "bc-home-owner-grant": 570,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "Age selects 570; no assessment reduction."
+    },
+    {
+      "id": "2022-bc-age-65",
+      "province": "BC",
+      "input": {
+        "age": 65
+      },
+      "expect": {
+        "bc-home-owner-grant": 845,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "Age selects 845; no assessment reduction."
+    },
+    {
+      "id": "2022-bc-rural",
+      "province": "BC",
+      "input": {
+        "facts": {
+          "bcNorthernRural": true
+        }
+      },
+      "expect": {
+        "bc-home-owner-grant": 1045
+      },
+      "calc": "Rural senior schedule 1045."
+    },
+    {
+      "id": "2022-bc-value--1",
+      "province": "BC",
+      "input": {
+        "homeValue": 1974999,
+        "income": 50000
+      },
+      "expect": {
+        "bc-home-owner-grant": 845.0,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "845 minus 5 per 1000 above 1975000; high income excludes supplement."
+    },
+    {
+      "id": "2022-bc-value-0",
+      "province": "BC",
+      "input": {
+        "homeValue": 1975000,
+        "income": 50000
+      },
+      "expect": {
+        "bc-home-owner-grant": 845.0,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "845 minus 5 per 1000 above 1975000; high income excludes supplement."
+    },
+    {
+      "id": "2022-bc-value-1000",
+      "province": "BC",
+      "input": {
+        "homeValue": 1976000,
+        "income": 50000
+      },
+      "expect": {
+        "bc-home-owner-grant": 840.0,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "845 minus 5 per 1000 above 1975000; high income excludes supplement."
+    },
+    {
+      "id": "2022-bc-value-169000",
+      "province": "BC",
+      "input": {
+        "homeValue": 2144000,
+        "income": 50000
+      },
+      "expect": {
+        "bc-home-owner-grant": 0,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "845 minus 5 per 1000 above 1975000; high income excludes supplement."
+    },
+    {
+      "id": "2022-bc-supplement-33000",
+      "province": "BC",
+      "input": {
+        "homeValue": 1995000,
+        "income": 33000
+      },
+      "expect": {
+        "bc-home-owner-grant": 745,
+        "bc-low-income-grant-supplement": 100
+      },
+      "calc": "Reduction 100; one senior deduction 3000; full through 30000, half through 32000 adjusted income."
+    },
+    {
+      "id": "2022-bc-supplement-33001",
+      "province": "BC",
+      "input": {
+        "homeValue": 1995000,
+        "income": 33001
+      },
+      "expect": {
+        "bc-home-owner-grant": 745,
+        "bc-low-income-grant-supplement": 50.0
+      },
+      "calc": "Reduction 100; one senior deduction 3000; full through 30000, half through 32000 adjusted income."
+    },
+    {
+      "id": "2022-bc-supplement-35000",
+      "province": "BC",
+      "input": {
+        "homeValue": 1995000,
+        "income": 35000
+      },
+      "expect": {
+        "bc-home-owner-grant": 745,
+        "bc-low-income-grant-supplement": 50.0
+      },
+      "calc": "Reduction 100; one senior deduction 3000; full through 30000, half through 32000 adjusted income."
+    },
+    {
+      "id": "2022-bc-supplement-35001",
+      "province": "BC",
+      "input": {
+        "homeValue": 1995000,
+        "income": 35001
+      },
+      "expect": {
+        "bc-home-owner-grant": 745,
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "Reduction 100; one senior deduction 3000; full through 30000, half through 32000 adjusted income."
+    },
+    {
+      "id": "2022-bc-supplement-min-4000",
+      "province": "BC",
+      "input": {
+        "homeValue": 1979000,
+        "income": 30000
+      },
+      "expect": {
+        "bc-low-income-grant-supplement": 0
+      },
+      "calc": "5 per 1000; separate supplement pays nothing below 25."
+    },
+    {
+      "id": "2022-bc-supplement-min-5000",
+      "province": "BC",
+      "input": {
+        "homeValue": 1980000,
+        "income": 30000
+      },
+      "expect": {
+        "bc-low-income-grant-supplement": 25
+      },
+      "calc": "5 per 1000; separate supplement pays nothing below 25."
+    },
+    {
+      "id": "2022-bc-bill-100",
+      "province": "BC",
+      "input": {
+        "levy": 100
+      },
+      "expect": {
+        "bc-home-owner-grant": 0
+      },
+      "calc": "Senior schedule limited by tax less 100."
+    },
+    {
+      "id": "2022-bc-bill-120",
+      "province": "BC",
+      "input": {
+        "levy": 120
+      },
+      "expect": {
+        "bc-home-owner-grant": 20
+      },
+      "calc": "Senior schedule limited by tax less 100."
+    },
+    {
+      "id": "2022-bc-bill-1000",
+      "province": "BC",
+      "input": {
+        "levy": 1000
+      },
+      "expect": {
+        "bc-home-owner-grant": 845
+      },
+      "calc": "Senior schedule limited by tax less 100."
+    },
+    {
+      "id": "2022-bc-net",
+      "province": "BC",
+      "input": {
+        "levy": 3430,
+        "basis": "net",
+        "applied": {
+          "bc-home-owner-grant": 570,
+          "bc-low-income-grant-supplement": 0
+        }
+      },
+      "expect": {
+        "bc-home-owner-grant": [845, 275]
+      },
+      "calc": "Gross levy 4000; 845 entitlement less the 570 advance leaves 275."
+    },
+    {
+      "id": "2022-bc-unknown-assessment",
+      "province": "BC",
+      "input": {
+        "homeValue": 0,
+        "supplied": true
+      },
+      "expect": {
+        "bc-home-owner-grant": "incomplete"
+      },
+      "calc": "A custom bill alone cannot determine the assessment taper."
+    },
+    {
+      "id": "2022-mb-age-income-54-0",
+      "province": "MB",
+      "input": {
+        "age": 54,
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-55-0",
+      "province": "MB",
+      "input": {
+        "age": 55,
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-64-0",
+      "province": "MB",
+      "input": {
+        "age": 64,
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-65-0",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 687.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 293.75,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-65-35000",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 35000,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 468.75,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 293.75,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-65-40000",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 40000,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 293.75,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-65-40001",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 40001,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 293.7375,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-age-income-65-63500",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 63500,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "EPTC=min(q*T,q*(1100-min(400,.01*I))) for seniors, q*700 otherwise. Rebate=min(q*470,q*T-E) less q*.02*(I-40000). Age-55 statutory residual is separate."
+    },
+    {
+      "id": "2022-mb-school-income-15050",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 15050,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 108.75
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-school-income-15100",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 15100,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 108.125
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-school-income-23749",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 23749,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.012500000000006395
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-school-income-23750",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 23750,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-school-income-23799",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 23799,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-school-income-23800",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 23800,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 0.0
+      },
+      "calc": "2019/20 elect higher of continuous income formula and official 100-dollar bands; later continuous formula. No rounding of income."
+    },
+    {
+      "id": "2022-mb-residual-100-0",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 0,
+        "facts": {
+          "schoolTax": 100,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 62.5,
+        "mb-school-tax-percentage-rebate": 37.5,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 23.4375
+      },
+      "calc": "At T=750: pre-2021 statutory residual subtracts E minus actual advance; 2022+ q sits outside the minimum, unlike the form."
+    },
+    {
+      "id": "2022-mb-residual-750-0",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 0,
+        "facts": {
+          "schoolTax": 750,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 281.25,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "At T=750: pre-2021 statutory residual subtracts E minus actual advance; 2022+ q sits outside the minimum, unlike the form."
+    },
+    {
+      "id": "2022-mb-residual-1100-0",
+      "province": "MB",
+      "input": {
+        "age": 60,
+        "income": 0,
+        "facts": {
+          "schoolTax": 1100,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 437.5,
+        "mb-school-tax-percentage-rebate": 412.5,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "At T=750: pre-2021 statutory residual subtracts E minus actual advance; 2022+ q sits outside the minimum, unlike the form."
+    },
+    {
+      "id": "2022-mb-half-year",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEligibleDays": 182.5
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 343.75,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 293.75,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "Prorate the monetary ceiling to half-year before comparing with scaled school tax."
+    },
+    {
+      "id": "2022-mb-due-date-fails",
+      "province": "MB",
+      "input": {
+        "income": 0,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0,
+          "mbEligibleAtDueDate": false
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 687.5,
+        "mb-school-tax-percentage-rebate": 750.0,
+        "mb-senior-school-tax-rebate-due-date": 0,
+        "mb-homeowners-school-tax-assistance-eligible-tax": 109.375
+      },
+      "calc": "Only the senior rebate is excluded by a failed tax-due-date condition."
+    },
+    {
+      "id": "2022-mb-school-unknown",
+      "province": "MB",
+      "input": {
+        "supplied": true
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": "incomplete",
+        "mb-school-tax-percentage-rebate": "incomplete",
+        "mb-senior-school-tax-rebate-due-date": "incomplete"
+      },
+      "calc": "A custom whole bill cannot supply its school-tax component."
+    },
+    {
+      "id": "2022-mb-school-too-large",
+      "province": "MB",
+      "input": {
+        "facts": {
+          "schoolTax": 5000
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": "incomplete"
+      },
+      "calc": "School tax cannot exceed gross whole-property tax."
+    },
+    {
+      "id": "2022-mb-renter-64-0-12000",
+      "province": "MB",
+      "input": {
+        "age": 64,
+        "income": 0,
+        "homeValue": 0,
+        "rent": 12000,
+        "levy": 0
+      },
+      "expect": {
+        "mb-renters-affordability-senior": 525,
+        "mb-education-property-senior-school-tax": 0
+      },
+      "calc": "Before 2022 use scaled 20% rent occupancy cost. From 2022 separate annual renters credit, capped by rent and with senior top-up taper from zero income."
+    },
+    {
+      "id": "2022-mb-renter-65-0-12000",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 0,
+        "homeValue": 0,
+        "rent": 12000,
+        "levy": 0
+      },
+      "expect": {
+        "mb-renters-affordability-senior": 825.0,
+        "mb-education-property-senior-school-tax": 0
+      },
+      "calc": "Before 2022 use scaled 20% rent occupancy cost. From 2022 separate annual renters credit, capped by rent and with senior top-up taper from zero income."
+    },
+    {
+      "id": "2022-mb-renter-65-35000-12000",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 35000,
+        "homeValue": 0,
+        "rent": 12000,
+        "levy": 0
+      },
+      "expect": {
+        "mb-renters-affordability-senior": 562.5,
+        "mb-education-property-senior-school-tax": 0
+      },
+      "calc": "Before 2022 use scaled 20% rent occupancy cost. From 2022 separate annual renters credit, capped by rent and with senior top-up taper from zero income."
+    },
+    {
+      "id": "2022-mb-renter-65-40000-12000",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 40000,
+        "homeValue": 0,
+        "rent": 12000,
+        "levy": 0
+      },
+      "expect": {
+        "mb-renters-affordability-senior": 525.0,
+        "mb-education-property-senior-school-tax": 0
+      },
+      "calc": "Before 2022 use scaled 20% rent occupancy cost. From 2022 separate annual renters credit, capped by rent and with senior top-up taper from zero income."
+    },
+    {
+      "id": "2022-mb-renter-65-0-100",
+      "province": "MB",
+      "input": {
+        "age": 65,
+        "income": 0,
+        "homeValue": 0,
+        "rent": 100,
+        "levy": 0
+      },
+      "expect": {
+        "mb-renters-affordability-senior": 100,
+        "mb-education-property-senior-school-tax": 0
+      },
+      "calc": "Before 2022 use scaled 20% rent occupancy cost. From 2022 separate annual renters credit, capped by rent and with senior top-up taper from zero income."
+    },
+    {
+      "id": "2022-on-age-64",
+      "province": "ON",
+      "input": {
+        "age": 64,
+        "income": 0
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 0,
+        "ontario-energy-property-tax-credit-senior-overlap": 0
+      },
+      "calc": "Prior-year age64 maps to current age65; 4000 occupancy gives energy cap+base+400, no overlap."
+    },
+    {
+      "id": "2022-on-age-65",
+      "province": "ON",
+      "input": {
+        "age": 65,
+        "income": 0
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 500,
+        "ontario-energy-property-tax-credit-senior-overlap": 1178
+      },
+      "calc": "Prior-year age64 maps to current age65; 4000 occupancy gives energy cap+base+400, no overlap."
+    },
+    {
+      "id": "2022-on-small-grant-0.5",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "levy": 0.5
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 0,
+        "ontario-energy-property-tax-credit-senior-overlap": 1.0
+      },
+      "calc": "OSHPTG pays zero at/below .50, at least25 above; OEPTC subtracts the exact statutory grant overlap."
+    },
+    {
+      "id": "2022-on-small-grant-0.51",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "levy": 0.51
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 25,
+        "ontario-energy-property-tax-credit-senior-overlap": 0
+      },
+      "calc": "OSHPTG pays zero at/below .50, at least25 above; OEPTC subtracts the exact statutory grant overlap."
+    },
+    {
+      "id": "2022-on-small-grant-20",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "levy": 20
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 25,
+        "ontario-energy-property-tax-credit-senior-overlap": 15
+      },
+      "calc": "OSHPTG pays zero at/below .50, at least25 above; OEPTC subtracts the exact statutory grant overlap."
+    },
+    {
+      "id": "2022-on-small-grant-500",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "levy": 500
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 500,
+        "ontario-energy-property-tax-credit-senior-overlap": 249
+      },
+      "calc": "OSHPTG pays zero at/below .50, at least25 above; OEPTC subtracts the exact statutory grant overlap."
+    },
+    {
+      "id": "2022-on-cutoff-49999",
+      "province": "ON",
+      "input": {
+        "income": 49999
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 25
+      },
+      "calc": "Hard cutoff at50000, minimum25 just below after income reduction."
+    },
+    {
+      "id": "2022-on-cutoff-50000",
+      "province": "ON",
+      "input": {
+        "income": 50000
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 0
+      },
+      "calc": "Hard cutoff at50000, minimum25 just below after income reduction."
+    },
+    {
+      "id": "2022-on-senior-renter",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "homeValue": 0,
+        "rent": 12000,
+        "levy": 0
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 0,
+        "ontario-energy-property-tax-credit-senior-overlap": 1018
+      },
+      "calc": "Rent occupancy=.2*12000=2400; no homeowner grant."
+    },
+    {
+      "id": "2022-on-parent-ordinary",
+      "province": "ON",
+      "input": {
+        "kids": 1,
+        "income": 0
+      },
+      "expect": {
+        "ontario-energy-property-tax-credit-senior-overlap": 0
+      },
+      "calc": "Single parent uses the ordinary credit, not the senior replacement."
+    },
+    {
+      "id": "2022-toronto-income-46305",
+      "province": "ON",
+      "input": {
+        "income": 46305,
+        "facts": {
+          "torontoPriorYearLevy": 3900,
+          "torontoCarryover": 50
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": 150
+      },
+      "calc": "Gross income ceiling inclusive; increase100 plus approved carryover50."
+    },
+    {
+      "id": "2022-toronto-income-46306",
+      "province": "ON",
+      "input": {
+        "income": 46306,
+        "facts": {
+          "torontoPriorYearLevy": 3900,
+          "torontoCarryover": 50
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": 0
+      },
+      "calc": "Gross income ceiling inclusive; increase100 plus approved carryover50."
+    },
+    {
+      "id": "2022-toronto-custom",
+      "province": "ON",
+      "input": {
+        "supplied": true
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": "city-bill-required"
+      },
+      "calc": "Custom bills cannot identify Toronto."
+    },
+    {
+      "id": "2022-toronto-minimum-below",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "facts": {
+          "torontoPriorYearLevy": 3990.01
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": 0
+      },
+      "calc": "Increase9.99 fails the10 minimum."
+    },
+    {
+      "id": "2022-toronto-minimum-at",
+      "province": "ON",
+      "input": {
+        "income": 0,
+        "facts": {
+          "torontoPriorYearLevy": 3990
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": 10
+      },
+      "calc": "Increase10 qualifies."
+    },
+    {
+      "id": "2022-qc-gates-65-15-0",
+      "province": "QC",
+      "input": {
+        "age": 65,
+        "income": 0,
+        "facts": {
+          "qcOwnershipYears": 15,
+          "qcPotentialGrant": 500,
+          "qcPrecedingRollGrant": 120
+        }
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": 0
+      },
+      "calc": "Prior-year age65,15 years ownership and inclusive family line275 ceiling.500+120=620."
+    },
+    {
+      "id": "2022-qc-gates-66-14-0",
+      "province": "QC",
+      "input": {
+        "age": 66,
+        "income": 0,
+        "facts": {
+          "qcOwnershipYears": 14,
+          "qcPotentialGrant": 500,
+          "qcPrecedingRollGrant": 120
+        }
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": 0
+      },
+      "calc": "Prior-year age65,15 years ownership and inclusive family line275 ceiling.500+120=620."
+    },
+    {
+      "id": "2022-qc-gates-66-15-54700",
+      "province": "QC",
+      "input": {
+        "age": 66,
+        "income": 54700,
+        "facts": {
+          "qcOwnershipYears": 15,
+          "qcPotentialGrant": 500,
+          "qcPrecedingRollGrant": 120
+        }
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": 620
+      },
+      "calc": "Prior-year age65,15 years ownership and inclusive family line275 ceiling.500+120=620."
+    },
+    {
+      "id": "2022-qc-gates-66-15-54701",
+      "province": "QC",
+      "input": {
+        "age": 66,
+        "income": 54701,
+        "facts": {
+          "qcOwnershipYears": 15,
+          "qcPotentialGrant": 500,
+          "qcPrecedingRollGrant": 120
+        }
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": 0
+      },
+      "calc": "Prior-year age65,15 years ownership and inclusive family line275 ceiling.500+120=620."
+    },
+    {
+      "id": "2022-qc-coowners",
+      "province": "QC",
+      "input": {
+        "facts": {
+          "qcOwnershipYears": 15,
+          "qcPotentialGrant": 700,
+          "qcPrecedingRollGrant": 120,
+          "qcOtherClaims": 320
+        }
+      },
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": 300
+      },
+      "calc": "New potential capped500; plus120 carryover minus320 other owners=300."
+    },
+    {
+      "id": "2022-qc-missing-facts",
+      "province": "QC",
+      "input": {},
+      "expect": {
+        "qc-senior-municipal-tax-increase-grant": "incomplete"
+      },
+      "calc": "No ownership duration or municipal award is guessed."
+    },
+    {
+      "id": "2022-ns-age-benefit-65-1-1",
+      "province": "NS",
+      "input": {
+        "age": 65,
+        "gis": 1,
+        "facts": {
+          "nsJanuaryBenefit": true
+        },
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "Custom bill4000 has no municipal deduction. GIS applicant must already be65 in rebate year; 2019/20 require confirmed January benefit eligibility."
+    },
+    {
+      "id": "2022-ns-age-benefit-66-1-1",
+      "province": "NS",
+      "input": {
+        "age": 66,
+        "gis": 1,
+        "facts": {
+          "nsJanuaryBenefit": true
+        },
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Custom bill4000 has no municipal deduction. GIS applicant must already be65 in rebate year; 2019/20 require confirmed January benefit eligibility."
+    },
+    {
+      "id": "2022-ns-age-benefit-70-0-1",
+      "province": "NS",
+      "input": {
+        "age": 70,
+        "gis": 0,
+        "facts": {
+          "nsJanuaryBenefit": false
+        },
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "Custom bill4000 has no municipal deduction. GIS applicant must already be65 in rebate year; 2019/20 require confirmed January benefit eligibility."
+    },
+    {
+      "id": "2022-ns-age-benefit-70-1-0",
+      "province": "NS",
+      "input": {
+        "age": 70,
+        "gis": 1,
+        "facts": {},
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Custom bill4000 has no municipal deduction. GIS applicant must already be65 in rebate year; 2019/20 require confirmed January benefit eligibility."
+    },
+    {
+      "id": "2022-ns-paid-tax-20",
+      "province": "NS",
+      "input": {
+        "levy": 20,
+        "supplied": true,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 15
+      },
+      "calc": "max(15,min(800,.5*paid tax)); custom bill has no automatic Halifax exemption."
+    },
+    {
+      "id": "2022-ns-paid-tax-1600",
+      "province": "NS",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "max(15,min(800,.5*paid tax)); custom bill has no automatic Halifax exemption."
+    },
+    {
+      "id": "2022-ns-paid-tax-2000",
+      "province": "NS",
+      "input": {
+        "levy": 2000,
+        "supplied": true,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "max(15,min(800,.5*paid tax)); custom bill has no automatic Halifax exemption."
+    },
+    {
+      "id": "2022-ns-survivor",
+      "province": "NS",
+      "input": {
+        "age": 62,
+        "gis": 0,
+        "facts": {
+          "survivorAllowance": true,
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "2019/20 general preceding-year age condition excludes age62; survivor Allowance route available from2021."
+    },
+    {
+      "id": "2022-ns-ordered-prior-bill",
+      "province": "NS",
+      "input": {
+        "levy": 1830,
+        "income": 20000,
+        "facts": {
+          "nsJanuaryBenefit": true
+        }
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1000,
+        "ns-senior-property-rebate": 490.0
+      },
+      "calc": "Independent annual guide example: current city table award and distinct preceding table award; halve tax after preceding exemption."
+    },
+    {
+      "id": "2022-halifax-no-cap",
+      "province": "NS",
+      "input": {
+        "homeValue": 1500000,
+        "income": 20000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      },
+      "calc": "No historical assessment cap; highest tax band and full income share."
+    },
+    {
+      "id": "2022-halifax-other-adult",
+      "province": "NS",
+      "input": {
+        "adults": 2
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete"
+      },
+      "calc": "All adult residents income must be represented."
+    },
+    {
+      "id": "2022-yt-schedule-64-100",
+      "province": "YT",
+      "input": {
+        "age": 64,
+        "levy": 100
+      },
+      "expect": {
+        "yukon-home-owners-grant": 0
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-schedule-64-150",
+      "province": "YT",
+      "input": {
+        "age": 64,
+        "levy": 150
+      },
+      "expect": {
+        "yukon-home-owners-grant": 50
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-schedule-64-200",
+      "province": "YT",
+      "input": {
+        "age": 64,
+        "levy": 200
+      },
+      "expect": {
+        "yukon-home-owners-grant": 100
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-schedule-65-100",
+      "province": "YT",
+      "input": {
+        "age": 65,
+        "levy": 100
+      },
+      "expect": {
+        "yukon-home-owners-grant": 75
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-schedule-65-600",
+      "province": "YT",
+      "input": {
+        "age": 65,
+        "levy": 600
+      },
+      "expect": {
+        "yukon-home-owners-grant": 450
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-schedule-65-900",
+      "province": "YT",
+      "input": {
+        "age": 65,
+        "levy": 900
+      },
+      "expect": {
+        "yukon-home-owners-grant": 500
+      },
+      "calc": "Ordinary min(450,.5*T), below200 additionally T-100; senior min(500,.75*T) overrides ordinary floor."
+    },
+    {
+      "id": "2022-yt-days-183",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "days",
+          "yukonResidenceDays": 183
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": 0
+      },
+      "calc": "Day-count residence requires184 days; separate January1 route unchanged."
+    },
+    {
+      "id": "2022-yt-days-184",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonResidence": "days",
+          "yukonResidenceDays": 184
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": 500
+      },
+      "calc": "Day-count residence requires184 days; separate January1 route unchanged."
+    },
+    {
+      "id": "2022-yt-survivor",
+      "province": "YT",
+      "input": {
+        "age": 60,
+        "facts": {
+          "yukonSurvivor": true,
+          "yukonDeceasedReceivedSeniorGrant": true,
+          "yukonRemarried": false
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": 500
+      },
+      "calc": "Confirmed under65 survivor of actual senior grant recipient, no remarriage, uses replacement senior schedule."
+    },
+    {
+      "id": "2022-yt-net",
+      "province": "YT",
+      "input": {
+        "levy": 2550,
+        "basis": "net",
+        "applied": {
+          "yukon-home-owners-grant": 450
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": [500, 50]
+      },
+      "calc": "Gross3000; only50 remains after450 ordinary grant on bill."
+    },
+    {
+      "id": "2022-nt-match-64-3000",
+      "province": "NT",
+      "input": {
+        "age": 64,
+        "levy": 3000
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": 0
+      },
+      "calc": "City min(.5*T,1000) plus equal territorial match, capped by tax."
+    },
+    {
+      "id": "2022-nt-match-65-1200",
+      "province": "NT",
+      "input": {
+        "age": 65,
+        "levy": 1200
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": 1200
+      },
+      "calc": "City min(.5*T,1000) plus equal territorial match, capped by tax."
+    },
+    {
+      "id": "2022-nt-match-65-3000",
+      "province": "NT",
+      "input": {
+        "age": 65,
+        "levy": 3000
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": 2000
+      },
+      "calc": "City min(.5*T,1000) plus equal territorial match, capped by tax."
+    },
+    {
+      "id": "2022-nt-unknown-ownership",
+      "province": "NT",
+      "input": {
+        "facts": {
+          "nwtOwnership": "unknown"
+        }
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": "incomplete"
+      },
+      "calc": "Unknown co-ownership does not qualify automatically."
+    },
+    {
+      "id": "2022-nt-custom",
+      "province": "NT",
+      "input": {
+        "supplied": true
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": "city-bill-required"
+      },
+      "calc": "No automatic municipal award on custom bill."
+    },
+    {
+      "id": "2022-nl-gis",
+      "province": "NL",
+      "input": {
+        "levy": 3000
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 750
+      },
+      "calc": "Actual GIS receipt and age65; .25*3000=750."
+    },
+    {
+      "id": "2022-nl-no-gis",
+      "province": "NL",
+      "input": {
+        "gis": 0
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      },
+      "calc": "Opt-in or age alone is not receipt."
+    },
+    {
+      "id": "2022-nl-survivor",
+      "province": "NL",
+      "input": {
+        "age": 60,
+        "gis": 0,
+        "facts": {
+          "survivorAllowance": true
+        }
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 1000
+      },
+      "calc": "Confirmed Survivor Allowance qualifies at60; .25*4000=1000."
+    },
+    {
+      "id": "2022-nl-ordinary-allowance",
+      "province": "NL",
+      "input": {
+        "age": 60,
+        "gis": 0,
+        "allowance": 1
+      },
+      "expect": {
+        "stjohns-senior-property-reduction": 0
+      },
+      "calc": "Ordinary spousal Allowance is not the Survivor route."
+    },
+    {
+      "id": "2022-nu-unresolved",
+      "province": "NU",
+      "input": {},
+      "expect": {
+        "property-relief-not-modelled": "not-modelled"
+      },
+      "calc": "Separate Iqaluit/general-area awards unresolved; no invented dollar grant."
+    },
+    {
+      "id": "2022-mb-older-spouse",
+      "province": "MB",
+      "input": {
+        "ages": [54, 65],
+        "income": 35000,
+        "facts": {
+          "schoolTax": 2000,
+          "mbEptcAdvance": 0
+        }
+      },
+      "expect": {
+        "mb-education-property-senior-school-tax": 468.75,
+        "mb-senior-school-tax-rebate-due-date": 293.75
+      },
+      "calc": "Older eligible spouse is the claimant; EPTC=q*(1100-350), senior rebate=q*470. One award per household."
+    },
+    {
+      "id": "2022-on-older-spouse-with-child",
+      "province": "ON",
+      "input": {
+        "ages": [64, 65],
+        "income": 45000,
+        "kids": 1
+      },
+      "expect": {
+        "ontario-senior-homeowners-property-grant": 500,
+        "ontario-energy-property-tax-credit-senior-overlap": 1025.46
+      },
+      "calc": "A couple uses the family senior OEPTC threshold even with a child; older spouse supplies age. At45000 OSHPTG is500; large bill prevents overlap."
+    },
+    {
+      "id": "2022-halifax-income-band-0-0",
+      "province": "NS",
+      "input": {
+        "income": 29000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      },
+      "calc": "Published annual band boundary29000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-0-1",
+      "province": "NS",
+      "input": {
+        "income": 29001
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960.0
+      },
+      "calc": "Published annual band boundary29000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-1-0",
+      "province": "NS",
+      "input": {
+        "income": 32500
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960.0
+      },
+      "calc": "Published annual band boundary32500 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-1-1",
+      "province": "NS",
+      "input": {
+        "income": 32501
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 720.0
+      },
+      "calc": "Published annual band boundary32500 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-2-0",
+      "province": "NS",
+      "input": {
+        "income": 36000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 720.0
+      },
+      "calc": "Published annual band boundary36000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-2-1",
+      "province": "NS",
+      "input": {
+        "income": 36001
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 480.0
+      },
+      "calc": "Published annual band boundary36000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-3-0",
+      "province": "NS",
+      "input": {
+        "income": 39500
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 480.0
+      },
+      "calc": "Published annual band boundary39500 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-3-1",
+      "province": "NS",
+      "input": {
+        "income": 39501
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 240.0
+      },
+      "calc": "Published annual band boundary39500 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-4-0",
+      "province": "NS",
+      "input": {
+        "income": 43000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 240.0
+      },
+      "calc": "Published annual band boundary43000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-income-band-4-1",
+      "province": "NS",
+      "input": {
+        "income": 43001
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Published annual band boundary43000 is inclusive; next dollar moves to next share of highest tax-band cap1200."
+    },
+    {
+      "id": "2022-halifax-tax-band-0-0",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 1900
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1000
+      },
+      "calc": "Tax-band endpoint inclusive; at low income the full maximum is payable without reaching a remaining-tax floor."
+    },
+    {
+      "id": "2022-halifax-tax-band-0-1",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 1901
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1100
+      },
+      "calc": "Tax-band endpoint inclusive; at low income the full maximum is payable without reaching a remaining-tax floor."
+    },
+    {
+      "id": "2022-halifax-tax-band-1-0",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 2900
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1100
+      },
+      "calc": "Tax-band endpoint inclusive; at low income the full maximum is payable without reaching a remaining-tax floor."
+    },
+    {
+      "id": "2022-halifax-tax-band-1-1",
+      "province": "NS",
+      "input": {
+        "income": 20000,
+        "levy": 2901
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      },
+      "calc": "Tax-band endpoint inclusive; at low income the full maximum is payable without reaching a remaining-tax floor."
+    },
+    {
+      "id": "2022-yt-unknown-payment",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "unknown"
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": "incomplete"
+      },
+      "calc": "Unknown paid-tax or valid-deferral status cannot establish grant eligibility."
+    },
+    {
+      "id": "2022-yt-unpaid",
+      "province": "YT",
+      "input": {
+        "facts": {
+          "yukonTaxStatus": "unpaid"
+        }
+      },
+      "expect": {
+        "yukon-home-owners-grant": 0
+      },
+      "calc": "No grant for unpaid eligible tax without a valid senior deferral."
+    },
+    {
+      "id": "2022-nt-ineligible-coowner",
+      "province": "NT",
+      "input": {
+        "facts": {
+          "nwtOwnership": "ineligible"
+        }
+      },
+      "expect": {
+        "nwt-yellowknife-senior-property-relief": 0
+      },
+      "calc": "Explicit ineligible co-owner defeats the estimated sole-owner route."
+    }
+  ]
+}

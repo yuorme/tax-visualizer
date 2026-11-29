@@ -30,6 +30,46 @@ credits:
     program: mb-school-tax-credits-rent-share
     params: {schoolTaxShare: 0.5327180903244559, schoolRebateRate: 0, educationCreditMax: 700, renterMax: 700, renterShare: 0.2}
     estimated: true
+# Historical relief: docs/verification/310-history/MB.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: mb-education-property-senior-occupancy
+    name: Education property tax credit
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      ordinary: 700
+      seniorMax: 1100
+      topUpMax: 400
+      rate: 0.01
+      schoolTaxFactor: 1
+      rentShare: 0.2
+      reference:
+        assessmentPortion: 0.45
+        schoolMills: 14.662
+  - program: mb-senior-school-tax-rebate-due-date
+    name: Seniors school tax rebate
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      max: 470
+      rate: 0.02
+      threshold: 40000
+      schoolTaxFactor: 1
+  - program: mb-homeowners-school-tax-assistance-table
+    name: School tax credit for homeowners aged 55+
+    scope: provincial
+    estimated: true
+    params:
+      claimantAge: 55
+      maximum: 175
+      rate: 0.02
+      threshold: 15000
+      schoolTaxFloor: 160
+      tableStep: 100
+      tableReduction: 2
 sources:
   - label: "Seniors supplements: Income Supplement for Persons Eligible for Old Age Security Benefits, (55 PLUS) Regulation, amendment, M.R. 128/2008"
     url: https://web2.gov.mb.ca/laws/regs/annual/2008/128.pdf
@@ -103,6 +143,10 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2019/12/government-announces-climate-action-incentive-payment-amounts-for-2020.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: 5007-PC(E) 37"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-20e.pdf
+  - label: "Property relief: The Income Tax Act, C.C.S.M. c. I10"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2021-03-30
 driving:
   distance: 15000
   estimated: true

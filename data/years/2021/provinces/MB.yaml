@@ -30,6 +30,50 @@ credits:
     program: mb-school-tax-credits-rent-share
     params: {schoolTaxShare: 0.5256271626297578, schoolRebateRate: 0.25, educationCreditMax: 525, renterMax: 525, renterShare: 0.15}
     estimated: true
+# Historical relief: docs/verification/310-history/MB.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: mb-education-property-senior-occupancy
+    name: Education property tax credit
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      ordinary: 525
+      seniorMax: 825
+      topUpMax: 300
+      rate: 0.0075
+      schoolTaxFactor: 0.75
+      rentShare: 0.2
+      reference:
+        assessmentPortion: 0.45
+        schoolMills: 14.583
+  - program: mb-school-tax-percentage-rebate
+    name: School tax percentage rebate
+    scope: provincial
+    estimated: true
+    params:
+      rate: 0.25
+      onBill: false
+  - program: mb-senior-school-tax-rebate-due-date
+    name: Seniors school tax rebate
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      max: 352.5
+      rate: 0.015
+      threshold: 40000
+      schoolTaxFactor: 0.75
+  - program: mb-homeowners-school-tax-assistance-occupancy
+    name: School tax credit for homeowners aged 55+
+    scope: provincial
+    estimated: true
+    params:
+      claimantAge: 55
+      maximum: 131.25
+      rate: 0.015
+      threshold: 15000
 sources:
   - label: "Seniors supplements: Income Supplement for Persons Eligible for Old Age Security Benefits, (55 PLUS) Regulation, amendment, M.R. 128/2008"
     url: https://web2.gov.mb.ca/laws/regs/annual/2008/128.pdf
@@ -105,6 +149,12 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2020/12/climate-action-incentive-payment-amounts-for-2021.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: The Income Tax Act, C.C.S.M. c. I10"
+    url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2022-03-31
+  - label: "Property relief: S.M. 2021, c. 55"
+    url: https://web2.gov.mb.ca/laws/statutes/2021/c05521e.php
+  - label: "Property relief: School Tax Reduction (2021) Regulation, M.R. 27/2021"
+    url: https://web2.gov.mb.ca/laws/regs/annual/2021/027.pdf
 driving:
   distance: 15000
   estimated: true
