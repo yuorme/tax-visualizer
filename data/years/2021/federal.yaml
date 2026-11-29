@@ -128,6 +128,34 @@ childcare:
     benefitChildUnder: 18
     benefitYoungUnder: 6
 
+# Full resident GIS and spouse Allowance; published monthly rates, current-income proxy.
+gisAllowance:
+  program: gis-allowance-income-bands
+  estimated: false
+  params:
+    allowanceMinimumAge: 60 # not indexed
+    allowanceEndAge: 65 # not indexed
+    effectiveMonthOffset: 1 # not indexed
+    earningsExemption: 5000 # not indexed
+    partialExemptionRange: 10000 # not indexed
+    partialExemptionRate: 0.5
+    excessDividendCreditMultiplier: 3 # not indexed
+    singleIncomeStep: 24 # not indexed
+    coupleIncomeStep: 48 # not indexed
+    singleTopUpThreshold: 2000 # not indexed
+    coupleTopUpThreshold: 4000 # not indexed
+    singleTopUpStep: 48 # not indexed
+    coupleTopUpStep: 96 # not indexed
+    monthlyReduction: 1 # not indexed
+    pensionRounding: 4 # not indexed
+    allowancePensionRounding: 3 # not indexed
+    allowanceReduction: 3 # not indexed
+    quarterly:
+      - {singleMaximum: 919.12, coupleMaximum: 553.28, singleTopUp: 142.36, coupleTopUp: 40.34}
+      - {singleMaximum: 923.71, coupleMaximum: 556.04, singleTopUp: 143.07, coupleTopUp: 40.54}
+      - {singleMaximum: 935.72, coupleMaximum: 563.27, singleTopUp: 144.93, coupleTopUp: 41.07}
+      - {singleMaximum: 948.82, coupleMaximum: 571.15, singleTopUp: 146.96, coupleTopUp: 41.64}
+
 # ESDC quarterly OAS tables; CRA resident worksheet and income guide.
 publicPensions:
   program: oas-current-year-recovery
@@ -153,6 +181,18 @@ publicPensionOneTimePayments:
 
 
 sources:
+  - label: "#203: ESDC CPP and OAS stats book 2021, GIS/Allowance calculation guidance"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/Em9-7-2021-eng.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, January–March 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-1.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, April–June 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-2.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, July–September 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-3.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, October–December 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-4.pdf
+  - label: "#203: Old Age Security Act, version June 29 2021–March 2 2022"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20210629/P1TT3xt3.html
   - label: "OAS Act: eligibility, commencement and age-75 timing"
     url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
   - label: "OAS Act: eligibility, commencement and age-75 timing"

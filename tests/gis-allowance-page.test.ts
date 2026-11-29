@@ -80,11 +80,13 @@ test("malformed opt-ins are ignored by both migration paths", () => {
 });
 
 test("unsupported years strip even false; incomplete dates exclude true flags without changing saved drafts", () => {
+  const unsupported = loadYear(2019);
+  delete unsupported.federal.gisAllowance;
   for (const value of [true, false]) {
     const person = { ...blank(0), gis: value, allowance: value };
-    assert.deepEqual(withSeniorIncome(person, loadYear(2024)), blank(0));
-    assert.match(seniorBenefitGate([person], loadYear(2024), [2025, 2026]), /2025 and 2026 only.*2024 results exclude/);
-    for (const year of [2025, 2026]) {
+    assert.deepEqual(withSeniorIncome(person, unsupported), blank(0));
+    assert.match(seniorBenefitGate([person], unsupported, [2020, 2021]), /2020 and 2021 only.*2019 results exclude/);
+    for (const year of context.years) {
       for (const partial of [{}, { birthYear: 1950 }, { birthMonth: 6 }]) {
         const draft = withRetirement(person, normalizeRetirement(partial), loadYear(year));
         assert.deepEqual(withSeniorIncome(draft, loadYear(year)), value ? blank(0) : person);

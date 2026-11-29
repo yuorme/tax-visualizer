@@ -38,18 +38,39 @@ export function validateGisAllowance(fed: Federal, people: Person[]) {
   }
 }
 
-/** ISP3026 blocks 1–9, current income standing in for the two historical income years.
- * Payroll is deducted BEFORE applying each adult's combined employment/business exemption. OAS and
+/** Current income stands in for the two historical income years. The historical program selects by
+ * payment month: employment-only before the switch, combined earnings after payroll thereafter. OAS and
  * supplements are excluded; taxable dividends/gains, CPP/QPP and private retirement receipts are included.
  * The caller supplies the proxy year's childcare claim, not a deduction inferred from the benefit itself. */
-export function gisIncomeOf(fed: Federal, p: Province, x: Person, childcare = 0, excessDividendCredit = 0) {
-  const q = fed.gisAllowance?.params;
-  if (!q) throw new UnsupportedGisAllowanceError(fed.year);
+export function gisIncomeOf(
+  fed: Federal,
+  p: Province,
+  x: Person,
+  childcare = 0,
+  excessDividendCredit = 0,
+  paymentMonth = 1,
+) {
+  const rule = fed.gisAllowance;
+  if (!rule) throw new UnsupportedGisAllowanceError(fed.year);
+  if (!Number.isInteger(paymentMonth) || paymentMonth < 1 || paymentMonth > 12)
+    throw new RangeError("GIS income requires a payment month from 1 to 12");
+  const q = rule.params;
+  const earnings =
+    rule.program === "gis-allowance-historical-income-bands"
+      ? rule.params.incomeRules.findLast(r => r.fromMonth <= paymentMonth)
+      : rule.params;
+  if (!earnings) throw new RangeError("GIS income rules do not cover the payment month");
+  const employmentOnly = "earnings" in earnings && earnings.earnings === "employment-only";
   const { pay, selfEmployment: self } = payrollDetailsOf(fed, p, x);
-  const working = Math.max(0, x.ord + (x.selfEmployment ?? 0) - pay.base - pay.enh - pay.ei);
-  const earningsExemption =
-    Math.min(working, q.earningsExemption) +
-    Math.min(q.partialExemptionRange, Math.max(0, working - q.earningsExemption)) * q.partialExemptionRate;
+  const netWorking = x.ord + (x.selfEmployment ?? 0) - pay.base - pay.enh - pay.ei;
+  // The old Act deducts payroll separately, even when wages are fully exempt. Preserve that negative
+  // balance until the household income test, rather than losing it to an intermediate zero floor.
+  const working = employmentOnly ? netWorking : Math.max(0, netWorking);
+  const earningsExemption = employmentOnly
+    ? Math.min(Math.max(0, x.ord), earnings.earningsExemption)
+    : Math.min(working, earnings.earningsExemption) +
+      Math.min(earnings.partialExemptionRange, Math.max(0, working - earnings.earningsExemption)) *
+        earnings.partialExemptionRate;
   const other =
     (x.oth ?? 0) +
     (x.cppQpp ?? 0) +
@@ -136,38 +157,50 @@ export function gisAllowanceOf(
 ) {
   validateGisAllowance(fed, people);
   if (!people.some(x => x.gis || x.allowance)) return undefined;
-  const q = fed.gisAllowance?.params;
-  if (!q) throw new UnsupportedGisAllowanceError(fed.year);
-  const incomes = people.map((x, i) => gisIncomeOf(fed, p, x, claims[i], excessDividendCredits[i]));
-  const tested = people.map((_, i) =>
-    Math.max(0, couple ? incomes.reduce((s, x) => s + x.income, 0) : incomes[i].income),
+  const rule = fed.gisAllowance;
+  if (!rule) throw new UnsupportedGisAllowanceError(fed.year);
+  const periods = (
+    rule.program === "gis-allowance-historical-income-bands" ? rule.params.incomeRules : [{ fromMonth: 1 }]
+  ).map(({ fromMonth }) => {
+    const incomes = people.map((x, i) => gisIncomeOf(fed, p, x, claims[i], excessDividendCredits[i], fromMonth));
+    return {
+      fromMonth,
+      incomes,
+      tested: people.map((_, i) => Math.max(0, couple ? incomes.reduce((s, x) => s + x.income, 0) : incomes[i].income)),
+    };
+  });
+  const adults = gisPayments(
+    fed,
+    people,
+    couple,
+    month => (periods.findLast(r => r.fromMonth <= month) ?? periods[0]).tested,
   );
-  const adults = gisPayments(fed, people, couple, tested);
   return {
-    incomes,
+    incomes: periods[0].incomes,
+    ...(rule.program === "gis-allowance-historical-income-bands"
+      ? { incomePeriods: periods.map(({ fromMonth, incomes }) => ({ fromMonth, incomes })) }
+      : {}),
     adults,
-    total: sumMoney(adults.flatMap(x => [x.gis, x.allowance])),
+    total: sumMoney(adults.flatMap(x => [x.gis, x.allowance, x.oneTimeTaxFree])),
     incomeYearAssumption: "current-year-proxy" as const,
   };
 }
 
 /** Use the same quarter/category rules when the couple's tested income is already known. */
 export function coupleGisPayments(fed: Federal, people: Person[], tested: number) {
-  return gisPayments(
-    fed,
-    people,
-    true,
-    people.map(() => tested),
-  ).map(x => sumMoney([x.gis, x.allowance]));
+  return gisPayments(fed, people, true, () => people.map(() => tested)).map(x =>
+    sumMoney([x.gis, x.allowance, x.oneTimeTaxFree]),
+  );
 }
 
-function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: number[]) {
+function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: (month: number) => number[]) {
   const q = fed.gisAllowance?.params;
   if (!q) throw new UnsupportedGisAllowanceError(fed.year);
   const oas = people.map(x => publicPensionReceipts(fed, x).monthly);
   const adults = people.map(() => ({
     gis: 0,
     allowance: 0,
+    oneTimeTaxFree: 0,
     monthly: [] as {
       category: GisCategory | null;
       income: number;
@@ -179,9 +212,10 @@ function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: nu
   const reached = (x: Person, age: number, month: number) =>
     x.age !== undefined && (x.age > age || (x.age === age && month >= (x.birthMonth ?? 0) + q.effectiveMonthOffset));
   for (let month = 1; month <= 12; month++) {
+    const monthlyIncome = tested(month);
     const rows = people.map((_, i) => ({
       category: null as GisCategory | null,
-      income: tested[i],
+      income: monthlyIncome[i],
       gis: 0,
       allowance: 0,
       protection: 0,
@@ -211,6 +245,13 @@ function gisPayments(fed: Federal, people: Person[], couple: boolean, tested: nu
   adults.forEach(x => {
     x.gis = sumMoney(x.monthly.map(m => m.gis));
     x.allowance = sumMoney(x.monthly.map(m => m.allowance));
+    const payment = fed.gisAllowanceOneTimePayment?.params;
+    if (payment) {
+      const eligible = x.monthly[payment.eligibilityMonth - 1];
+      // OAS's separate payment supplies the rest of a GIS pensioner's total. Neither transfer enters
+      // net income, the other-payments deduction, recovery cap, or later GIS income tests.
+      x.oneTimeTaxFree = eligible.gis > 0 ? payment.gisAmount : eligible.allowance > 0 ? payment.allowanceAmount : 0;
+    }
   });
   return adults;
 }

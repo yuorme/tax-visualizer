@@ -32,6 +32,9 @@ async function ledger(p, year, people, active = 0, extra = {}) {
     for (const [label, amount] of [
       ["Gross GIS benefit", benefit.gis],
       ["Gross Allowance benefit", benefit.allowance],
+      ...(benefit.oneTimeTaxFree
+        ? [["Tax-free GIS / Allowance one-time payment (in benefits)", benefit.oneTimeTaxFree]]
+        : []),
       ["Federal net income (includes benefits)", details.netIncomeTotal],
       ["Provincial net income (includes benefits)", details.provincialNetIncome],
       ["Other-payments deduction from taxable income", -details.otherPaymentsDeduction],
@@ -323,7 +326,7 @@ export const GIS_ALLOWANCE_STEPS = [
     },
   ],
   [
-    "GIS: selected older year excludes drafts and both history modes show only covered years",
+    "GIS: historical selected years and both history modes cover 2019–2026 with retained opt-ins",
     async p => {
       for (const person of [
         { ...blank(0), gis: false },
@@ -332,14 +335,14 @@ export const GIS_ALLOWANCE_STEPS = [
       ]) {
         const retirement = person.gis ? [{ birthYear: 1950, birthMonth: 6 }] : [];
         await load(p, { year: 2024, people: [person], retirement });
-        assert.match(await p.textContent("#senior-benefit-gate"), /2025 and 2026 only.*2024 results exclude/);
-        await chart(p, 2024, [{ ...blank(0), ...(person.gis ? { age: 74, birthMonth: 6, oas: true } : {}) }]);
+        assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
+        await chart(p, 2024, [{ ...person, ...(person.gis ? { age: 74, birthMonth: 6 } : {}) }]);
         assert.deepEqual((await saved(p)).people, [person]);
         await p.click("#view-history");
         for (const mode of ["nominal", "real"]) {
           await p.click(`#history-${mode}`);
           await settle(p);
-          const expected = [2025, 2026]
+          const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
             .flatMap(
               year =>
                 historyComparison(
@@ -355,7 +358,7 @@ export const GIS_ALLOWANCE_STEPS = [
               return [String(row.year), money(r.income), signed(r.tax), rate(r.rate)];
             });
           assert.deepEqual(await rows(p), expected);
-          assert.match(await p.textContent("#history-basis"), /GIS and Allowance: 2025 and 2026 only/);
+          assert.match(await p.textContent("#history-basis"), /GIS and Allowance: 2019–2026 only/);
           const text = await tip(p, "#history-info");
           assert.match(text, /earlier years are left out, not complete senior-tax comparisons/);
           assert.match(text, /income-year proxy/);
@@ -370,6 +373,40 @@ export const GIS_ALLOWANCE_STEPS = [
 
 export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
   [
+    "GIS history: quarterly awards, June payment and excluded replacement grant reach the page",
+    async p => {
+      for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+        const people = [adult(70, { oas: true, gis: true }), adult(64, { allowance: true })];
+        await scenario(p, year, people);
+        await chart(p, year, people);
+        await ledger(p, year, people);
+        if (year === 2020) {
+          const line = p.locator(".senior-benefit-ledger tr").filter({ hasText: "Tax-free GIS / Allowance" });
+          assert.equal(await line.locator("td").last().textContent(), "$200");
+          await p.click('#people [data-i="1"]');
+          await ledger(p, year, people, 1);
+          assert.equal(await line.locator("td").last().textContent(), "$500");
+        }
+        if (year >= 2020 && year <= 2023) {
+          assert.equal(await p.locator("#public-pension-gate").isVisible(), true);
+          assert.match(await p.textContent("#public-pension-gate"), /2022 GIS replacement grant/);
+        }
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      await p.click("#view-history");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        assert.equal(await p.locator("#history-public-pension-gate").isVisible(), true);
+        assert.match(await p.textContent("#history-public-pension-gate"), /2022 GIS replacement grant/);
+        assert.match(await p.textContent("#history-basis"), /GIS and Allowance: 2019–2026 only/);
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      await load(p);
+    },
+    { contrast: true },
+  ],
+  [
     "layout: GIS and Allowance controls, assumptions, ledgers and older-year notice fit",
     async p => {
       const people = [adult(76, { oas: true, gis: true }), adult(62, { allowance: true })];
@@ -379,7 +416,7 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
         [
           "seniorBenefits",
           [
-            /2025 and 2026 only/,
+            /2019–2026 only/,
             /GIS requires Full resident OAS to be entered/,
             /single category/,
             /spouse receiving OAS, the Allowance or neither/,
@@ -391,7 +428,7 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
         [
           "seniorBenefitTiming",
           [
-            /2025 and 2026 only/,
+            /2019–2026 only/,
             /prior-year income/,
             /GIS requires Full resident OAS to be entered/,
             /both historical income years/,
@@ -440,7 +477,7 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
       await p.click("#remove-partner");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
       await p.selectOption("#tax-year", "2024");
-      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), true);
+      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },

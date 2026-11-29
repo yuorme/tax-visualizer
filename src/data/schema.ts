@@ -232,33 +232,57 @@ const selfEmploymentRetirement = z.object({
 });
 const cwbRegion = z.object({ max: pair, rate, floor: pair, threshold: pair, phaseOut: ratePair });
 const qcCwbRow = z.tuple([rate, amount, amount, amount]);
+const gisEarningsParams = z.object({
+  earningsExemption: amount,
+  partialExemptionRange: amount,
+  partialExemptionRate: rate,
+});
+const gisBandParams = z.object({
+  allowanceMinimumAge: amount.int(),
+  allowanceEndAge: amount.int(),
+  effectiveMonthOffset: amount.int(),
+  excessDividendCreditMultiplier: amount,
+  singleIncomeStep: z.number().positive(),
+  coupleIncomeStep: z.number().positive(),
+  singleTopUpThreshold: amount,
+  coupleTopUpThreshold: amount,
+  singleTopUpStep: z.number().positive(),
+  coupleTopUpStep: z.number().positive(),
+  monthlyReduction: z.number().positive(),
+  pensionRounding: z.number().positive(),
+  allowancePensionRounding: z.number().positive(),
+  allowanceReduction: z.number().positive(),
+  quarterly: z
+    .array(z.object({ singleMaximum: amount, coupleMaximum: amount, singleTopUp: amount, coupleTopUp: amount }))
+    .length(4),
+});
+const gisIncomeRules = z
+  .array(
+    gisEarningsParams.extend({
+      fromMonth: z.number().int().min(1).max(12),
+      earnings: z.enum(["employment-only", "combined-after-payroll"]),
+    }),
+  )
+  .refine(
+    rules => rules[0]?.fromMonth === 1 && rules.every((r, i) => i === 0 || r.fromMonth > rules[i - 1].fromMonth),
+    "GIS income rules must start in January and increase by payment month",
+  );
 
 export const federalSchema = z.object({
   year: z.number().int(),
   pensionSplitting: program("t1032-pension-election", z.object({ maximumShare: rate })).optional(),
-  gisAllowance: program(
-    "gis-allowance-income-bands",
+  gisAllowance: z
+    .union([
+      program("gis-allowance-income-bands", gisBandParams.extend(gisEarningsParams.shape)),
+      program("gis-allowance-historical-income-bands", gisBandParams.extend({ incomeRules: gisIncomeRules })),
+    ])
+    .optional(),
+  gisAllowanceOneTimePayment: program(
+    "gis-allowance-june-tax-free-payment",
     z.object({
-      allowanceMinimumAge: amount.int(),
-      allowanceEndAge: amount.int(),
-      effectiveMonthOffset: amount.int(),
-      earningsExemption: amount,
-      partialExemptionRange: amount,
-      partialExemptionRate: rate,
-      excessDividendCreditMultiplier: amount,
-      singleIncomeStep: z.number().positive(),
-      coupleIncomeStep: z.number().positive(),
-      singleTopUpThreshold: amount,
-      coupleTopUpThreshold: amount,
-      singleTopUpStep: z.number().positive(),
-      coupleTopUpStep: z.number().positive(),
-      monthlyReduction: z.number().positive(),
-      pensionRounding: z.number().positive(),
-      allowancePensionRounding: z.number().positive(),
-      allowanceReduction: z.number().positive(),
-      quarterly: z
-        .array(z.object({ singleMaximum: amount, coupleMaximum: amount, singleTopUp: amount, coupleTopUp: amount }))
-        .length(4),
+      eligibilityMonth: z.number().int().min(1).max(12),
+      gisAmount: amount,
+      allowanceAmount: amount,
     }),
   ).optional(),
   publicPensions: program(

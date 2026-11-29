@@ -62,7 +62,7 @@ export function normalizePublicPensions(value: { oas?: unknown; cppQpp?: unknown
 export function publicPensionExclusionNotice(displayedYears: number[]) {
   const affected = displayedYears.filter(year => year >= 2020 && year <= 2023);
   return affected.length
-    ? `These ${yearList(affected)} senior results exclude other temporary senior payments and provincial top-ups. The separate 2020 OAS payment and 2021 older-seniors grant are included when eligible. CRB repayment is not modelled.`
+    ? `These ${yearList(affected)} senior results exclude other temporary senior payments and provincial top-ups, including the 2022 GIS replacement grant. The separate 2020 OAS and GIS/Allowance payments and 2021 older-seniors grant are included when eligible. CRB repayment is not modelled.`
     : "";
 }
 

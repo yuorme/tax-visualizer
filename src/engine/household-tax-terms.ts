@@ -8,6 +8,8 @@ export interface HouseholdTaxTerms<Amount> {
   federalChildBenefit: Amount;
   provincialChildBenefit: Amount;
   refundableCredits: Amount;
+  // Recurring GIS/Allowance plus their June-eligibility tax-free payment. Only recurring amounts feed
+  // net income/recovery; historical payments have no pension-election path in the supported data.
   gisAllowance: Amount;
   provincialCashSupplements: Amount;
   publicPensionTaxFreePayments: Amount;

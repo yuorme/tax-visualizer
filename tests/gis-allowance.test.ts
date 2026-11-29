@@ -87,6 +87,7 @@ test("GIS/Allowance validate explicit opt-ins, dates and unsupported years", () 
   ])
     assert.throws(() => run(x as Person), RangeError);
   const old = loadYear(2024);
+  delete old.federal.gisAllowance;
   for (const x of [{ gis: false }, { allowance: false }, { gis: true }])
     assert.throws(() => household(old, old.provinces[0], input([x])), UnsupportedGisAllowanceError);
 });

@@ -168,7 +168,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   The tax-free payment is a cash benefit, outside net/taxable income and the repayment cap. The ledger identifies
   both. Do not also enter the grant in Other income. CRB repayments remain unsupported in 2020–2021.
   A visible notice on 2020–2023 OAS results identifies excluded temporary senior payments and provincial top-ups.
-  The GIS/Allowance one-time payment belongs to #203 and is not implemented by #199.
+  The separate GIS/Allowance payment is implemented by #203 below, without duplicating the OAS portion.
   GIS (#19), splitting (#20) and seniors' supplements (#21) are covered elsewhere.
   See [verification and rule coverage](verification/18-oas-cpp.md) and
   [historical calculations](verification/199-history/README.md).
@@ -186,7 +186,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   field is needed. Alberta's supplemental-credit re-sizing remains below the scope threshold.
   See [sources, search design, calculations and runtime](verification/20-pension-splitting.md).
 
-- GIS and the spouse's Allowance, **2025–2026, all thirteen jurisdictions** (#19): explicit
+- GIS and the spouse's Allowance, **2019–2026, all thirteen jurisdictions** (#19, #203): explicit
   per-adult `gis` and `allowance` opt-ins preserve all existing scenarios when omitted. GIS requires actual
   modelled OAS receipts; OAS off means zero GIS. Single (including separated/divorced/widowed) and married or
   common-law categories distinguish a spouse receiving OAS, the Allowance, or neither. The Allowance starts
@@ -195,8 +195,11 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   Full Canadian residence, entitlement and timely application are assumed. Partial residency, sponsorship,
   involuntary separation, changes of marital status, arrears and Allowance for the Survivor are unsupported.
   Current income stands in for both historical income years used by the July–June payment periods.
-  GIS-test income excludes OAS and supplements, deducts full CPP/QPP and EI before each adult's earnings
-  exemption, and includes CPP/QPP pensions, private pensions, taxable gains and grossed-up dividends.
+  GIS-test income excludes OAS and supplements and includes CPP/QPP pensions, private pensions, taxable gains
+  and grossed-up dividends. Through June 2020, the $3,500 employment-only exemption and full CPP/QPP/EI
+  deductions are separate; business income receives no earnings exemption. From July 2020, combined earnings
+  after payroll receive the $5,000 exemption plus half the next $10,000. The historical program selects this
+  rule by payment month, processing the same entered receipts under both rules in 2020.
   The statutory excess dividend-credit adjustment and supported ordinary/RRSP/FHSA/childcare deductions apply.
   Proxy deductions and dividend credits are calculated before this year's new supplements; current T778
   claimant selection then includes the calculated supplements. This is an explicit single-year approximation.
@@ -212,10 +215,18 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   The ledger shows each adult’s gross benefits, net income, taxable-income deduction and supplement recovery;
   comparison rows and chart tooltips identify the household benefits netted against tax once. Benefits remain
   outside the chart’s income denominator and apply even with the credit switches off. No benefit is computed in UI.
-  Selected older years exclude both fields, including explicit false, with a coverage notice. Both history modes
-  omit unsupported years and state 2025–2026 coverage, including when only a false opt-in is stored without age.
+  Both history modes cover all installed years, including explicit false without age; unsupported data still
+  excludes both fields with a coverage notice. A separate June-eligibility program adds the 2020 tax-free
+  payment: $200 for GIS alongside the separate $300 OAS payment ($500 total), or $500 for Allowance.
+  June receipts use the same current-income proxy; July-only eligibility does not qualify. The transfer is
+  netted against tax once and appears in the ledger, outside net/taxable income and the recovery cap.
+  The 2022 GIS replacement grant, typed pandemic receipts and their special income exclusions, administrative
+  payment extensions and arrears are excluded. A visible notice on affected 2020–2023 selected results and
+  history identifies omitted temporary payments and provincial top-ups, explicitly naming the replacement grant.
   Automatic pension splitting (#20) is included below; historical back-fill remains separate.
   See [income definitions, sources, calculations and coverage](verification/19-gis-allowance.md).
+  Historical sources, independent calculations and golden coverage:
+  [#203 verification](verification/203-history/README.md).
 
 - Provincial and territorial seniors' supplements, **2025–2026** (#21): BC Senior's Supplement, Alberta Seniors
   Benefit, Saskatchewan Seniors Income Plan, Manitoba 55 PLUS and its refundable credit senior addition, Ontario
@@ -396,8 +407,8 @@ points. Individual provincial and territorial programs beyond the ones it measur
 built.
 - Federal and provincial age amounts and pension income credit: implemented for 2019–2026 above (#17, #196).
 - OAS with recovery tax and the 10% increase at 75, plus CPP/QPP retirement income: implemented for
-  2019–2026 above, including page controls. GIS and the Allowance are also implemented for 2025–2026 above,
-  including page controls; historical back-fill remains separate.
+  2019–2026 above, including page controls. GIS and the Allowance are also implemented for 2019–2026 above,
+  including page controls (#203).
 - Pension income splitting: implemented for 2025–2026 below; historical back-fill remains separate.
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
   Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2025–2026 above, except Yukon
@@ -428,7 +439,8 @@ For now:
   credits matter for seniors but depend on what each household spends; size them with the 0.1-point rule if
   they come up again.
 - One-time government payments, such as the June 2026 GST/HST credit top-up (50% of the 2025-26 credit). The
-  exceptions are the 2020 OAS payment and 2021 older-seniors grant described above; other one-time support is excluded.
+  exceptions are the 2020 OAS and GIS/Allowance payments and 2021 older-seniors grant described above;
+  other one-time support, including the 2022 GIS replacement grant, is excluded.
 - Smaller programs: Manitoba's child benefit for very low incomes, Newfoundland and Labrador's prenatal–early
   childhood supplement, Nunavut's territorial workers' supplement, the Workers Benefit disability supplement,
   the Northern Ontario energy credit, Quebec's northern-village supplement.

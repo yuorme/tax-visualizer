@@ -1,10 +1,23 @@
 # Issue #19: GIS and the spouse's Allowance
 
-Coverage: **2025 and 2026, all thirteen provinces and territories**. This implements the engine and page halves of #19
+Coverage: **2019–2026, all thirteen provinces and territories**. This implements the engine and page halves of #19
 and its sizing refinements, following [#18](18-oas-cpp.md). The page half now adds controls, tooltips, URL codec
 and saved-state migration on top of the engine merged in PR #202.
-Pension splitting (#20) and provincial senior supplements (#21)
-are excluded. Earlier tax years are not implemented. Existing golden files are unchanged.
+Pension splitting (#20) and provincial senior supplements (#21) have their own coverage limits.
+The [#203 historical implementation](203-history/README.md) extends the data, income rules and page gate to
+2019–2024 with separate additive golden fixtures; existing golden files are unchanged. The detailed #19
+calculations below describe the original 2025/2026 implementation, with historical differences documented there.
+
+Through June 2020, the historical program applies an employment-only $3,500 exemption, with payroll deducted
+separately and business earnings receiving no exemption. From July 2020 it uses the combined employment/business
+exemption after payroll ($5,000 plus half the next $10,000). The payment month chooses the rule, even though
+the same entered annual receipts stand in for both historical income years. Historical top-ups are directly
+published (`estimated: false`), while the original 2025/2026 components retain their derivation markers.
+
+The separate 2020 payment uses June GIS/Allowance eligibility under that proxy: GIS adds $200 to #199's $300
+OAS payment, for $500 total; Allowance pays $500. It is tax-free cash outside net/taxable income, the
+other-payments deduction and the recovery cap. The 2022 replacement grant and pandemic-specific income inputs
+are excluded. The shared visible notice identifies the grant on affected selected-year and History results.
 
 ## Input and payment contract
 
@@ -389,8 +402,9 @@ Equivalence is established independently of test survival:
   to pre-DTC tax; either it is fully used (excess zero), or tax after DTC is zero (`fedBasic = 0`).
 - `low-income-legacy-unreachable`: only the one-line call at `personal.ts:199` changes. Every 2025/2026
   province with a low-income reduction supplies `claimants.lowIncomeReduction`, so these years always use
-  the multi-line call. Older years cannot enable GIS; net and taxable bases remain equal there. The
-  reachable own-income and family-income calls were mutated separately and both failed.
+  the multi-line call. At the time of that audit, older years could not enable GIS and net/taxable bases
+  remained equal there; #203's historical coverage now supersedes that limit. The reachable own-income
+  and family-income calls were mutated separately and both failed.
 
 The complete per-mutant outcomes follow. IDs identify the single substitution; locations name its source
 statement. Killed means a numerical or required-field assertion failed, not that the test process crashed.
@@ -566,9 +580,9 @@ new migration/codec tests, this note and SCOPE. Engine, schema, data and golden 
 - Separate tooltips cover eligibility, income-year/birthday/quarterly timing and accounting. They explain that
   gross benefits reduce net tax once, remain outside the income denominator, affect other net-income-tested programs
   and do not depend on the credit switches. They also warn against duplicating benefits in Other income.
-- Selected older years strip even explicit false before the engine, retain drafts and show the coverage notice.
-  Nominal and real history omit unsupported years and describe coverage and the income-year proxy. Existing
-  scenarios without the new fields retain their previous calculations and historical rows.
+- All installed years now pass explicit true/false to the engine under #203; unsupported data still strips
+  the fields, retains drafts and shows the coverage notice. Nominal and real history cover 2019–2026 and
+  describe the income-year proxy. Scenarios without these fields retain their previous calculations and rows.
 
 `tests/gis-allowance-page.test.ts` covers both fields’ omission/false/true combinations for both adults, malformed
 values, pre-#19 URLs and saves, date completion and unsupported years. `tests/e2e/gis-allowance.mjs` is registered
