@@ -29,22 +29,6 @@
             <button type="button" id="view-provinces" aria-pressed="true">Across provinces</button>
             <button type="button" id="view-history" aria-pressed="false">Over time</button>
           </fieldset>
-          <div class="plot-menu">
-            <details id="chart-key"><summary>Chart options</summary>
-              <div class="key-body">
-
-
-                <fieldset class="seg" aria-label="Show as">
-                  <button type="button" id="m-pct" aria-pressed="true">% of income</button>
-                  <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
-                </fieldset>
-                <fieldset class="seg" aria-label="Sort">
-                  <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
-                  <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
-                </fieldset>
-              </div>
-            </details>
-          </div>
         </div>
         <section id="history-view" aria-label="Tax over time" hidden>
           <div id="history-home"></div>
@@ -83,26 +67,41 @@
                 <div class="prov-control"><img id="home-flag" class="province-flag" alt="" width="72" height="52"><select id="home" class="prov-select"></select></div>
               </div><strong id="home-score"></strong>
             </div>
-            <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest" aria-label="Comparison destination"></select><strong id="dest-score"></strong>
+            <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest"></select><strong id="dest-score"></strong>
             </div>
           </div>
           <div class="cc-scroll">
             <div class="plot-tools"><span id="plot-caption"></span>
+              <div class="plot-menu">
+                <details id="chart-key"><summary>Chart options</summary>
+                  <div class="key-body">
+                    <fieldset class="seg" aria-label="Show as">
+                      <button type="button" id="m-pct" aria-pressed="true">% of income</button>
+                      <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
+                    </fieldset>
+                    <fieldset class="seg" aria-label="Sort">
+                      <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
+                      <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
+                    </fieldset>
+                    <button type="button" id="chart-history" class="linkbtn">Compare over time</button>
+                  </div>
+                </details>
+              </div>
+              <span id="pin-scores"></span>
               <label class="breakdown-option"><input id="show-composition" type="checkbox">Tax breakdown</label>
             </div>
-            <div id="pin-scores"></div>
             <p id="credit-notice" hidden></p>
-          <div class="legend">
-            <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
-            <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
-            <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
-            <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
-            <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
-            <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
-            <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
-            <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
-            <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
-          </div>
+            <div class="legend">
+              <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
+              <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
+              <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
+              <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
+              <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
+              <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
+              <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
+              <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
+              <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
+            </div>
             <div class="cc">
               <div class="cc-y" id="cc-y" aria-hidden="true">
               </div>
@@ -130,7 +129,7 @@
               <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button>
               </div>
               <details id="deductions" class="deductions">
-                <summary aria-labelledby="ded-label ded-total ded-edit"><span id="ded-total">$0</span><span id="ded-edit">Edit</span></summary>
+                <summary><span id="ded-total">$0</span> <span id="ded-edit">Edit<span class="sr-only"> deductions</span></span></summary>
                 <div class="ded-fields">
                   <div class="field">
                     <div class="lbl-row"><label class="lbl" for="rrsp">RRSP claimed</label><button type="button" class="info" data-note="rrsp" aria-label="About RRSP deductions">i</button>

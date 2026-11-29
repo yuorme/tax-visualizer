@@ -93,6 +93,7 @@ import {
 import { publicPensionEditor, seniorEditor } from "./senior-editor.ts";
 import {
   hasPublicPensions,
+  needsReceiptAge,
   normalizePublicPensions,
   normalizeReceipts,
   publicPensionGate,
@@ -810,67 +811,134 @@ function creditExceptions() {
   return [!useBpa && "Personal amounts off", !useCredits && "Refundable credits off"].filter(Boolean).join(" · ");
 }
 
-function refinements(): Record<Tab, string[]> {
-  const income: string[] = [];
-  const retirement: string[] = [];
-  for (const [i, person] of people.entries()) {
-    const owner = people.length > 1 ? `${NAMES[i]} · ` : "";
-    if (deductionsOf(person)) income.push(`${owner}deductions`);
-    if (person.oth) income.push(`${owner}other income`);
-    if ([person.cg, person.ed, person.nd, person.fd].some(Boolean)) income.push(`${owner}investment income`);
-    if (portfolioOf(i)?.view === "portfolio") income.push(`${owner}portfolio`);
-    const entry = retirementOf(i);
-    if (entry && RETIREMENT_DATES.some(key => entry[key].year !== null || entry[key].month !== null))
-      retirement.push(`${owner}pension dates`);
-    if (entry?.weights) retirement.push(`${owner}monthly pay`);
-  }
-  if (whRate !== TREATY_WH) income.push("foreign withholding");
-  const family = [];
-  if (kids > 0 && (care.state.monthly !== 0 || care.state.children.slice(0, kids).some(child => child.age !== null)))
-    family.push("childcare or detailed ages");
-  if (!useBpa) family.push("personal amounts off");
-  if (!useCredits) family.push("refundable credits off");
-  const housing = [];
-  if (propertyTaxBill !== null) housing.push("actual tax bill");
-  if (propOverride !== null) housing.push("municipal rate");
-  if (
-    propertyBillBasis === "net" ||
-    schoolTax !== null ||
-    bcNorthernRural ||
-    survivorAllowance ||
-    Object.keys(propertyReliefApplied).length ||
-    Object.keys(historicalRelief).length ||
-    Object.values(RELIEF_NUMBERS).some(field => field.get() !== null) ||
-    Object.entries(territorialReliefDefaults()).some(([key, value]) => territorialRelief[key] !== value)
-  )
-    housing.push("property relief");
-
-  return { income, retirement, family, home: housing, driving: effOverride !== null ? ["fuel efficiency"] : [] };
+interface SavedField {
+  id: string;
+  label: string;
+  owner?: number;
 }
+// Scenario values determine membership. The DOM supplies the same label the editor displays.
+function refinements() {
+  const fields: Record<Tab, SavedField[]> = { income: [], retirement: [], family: [], home: [], driving: [] };
+  function add(topic: Tab, id: string, name?: string, owner?: number) {
+    const field = document.getElementById(id);
+    const label =
+      name ||
+      (field instanceof HTMLInputElement || field instanceof HTMLSelectElement
+        ? field.labels?.[0]?.textContent?.trim()
+        : "");
+    if (label)
+      fields[topic].push({
+        id,
+        owner,
+        label: owner !== undefined && people.length > 1 ? `${NAMES[owner]} · ${label}` : label,
+      });
+  }
+  for (const [i, person] of people.entries()) {
+    if (portfolioOf(i)?.view === "portfolio") add("income", "pf-value", "Portfolio value and mix", i);
+    else {
+      if (person.nd) add("income", "nd", "Non-eligible dividends", i);
+      if (person.fd) add("income", "fd", "Foreign dividends", i);
+    }
+    const entry = retirementOf(i);
+    if (!entry) continue;
+    for (const key of RETIREMENT_DATES)
+      if (entry[key].year !== null || entry[key].month !== null)
+        add("retirement", `ret-${key}-month`, $(`ret-${key}-label`).textContent, i);
+    if (entry.weights) add("retirement", "ret-weight-0", "Monthly pay timing", i);
+  }
+  if (whRate !== TREATY_WH) add("income", "wh", "Tax withheld abroad");
+  if (kids && care.enabled) {
+    for (const [i, child] of care.state.children.slice(0, kids).entries()) {
+      const name = `Child ${i + 1} · `;
+      if (child.disabilityTaxCredit) add("family", `care-dtc-${i}`, `${name}disability tax credit eligibility`);
+      if (child.infirm) add("family", `care-infirm-${i}`, `${name}infirmity`);
+      if (child.qcEligibleExpenses !== null) add("family", `care-qc-${i}`, `${name}Quebec-eligible expenses`);
+      if (child.qcSevereImpairment) add("family", `care-severe-${i}`, `${name}Quebec severe impairment`);
+    }
+    if (care.state.mode === "manual") add("family", "care-mode", "Verified manual claims");
+    else
+      for (const i of care.state.earningsOverridden.keys())
+        if (care.state.earningsOverridden[i]) add("family", `care-earnings-${i}`, `${NAMES[i]} · eligible earnings`);
+  }
+  if (propertyTaxBill !== null) add("home", "property-tax-bill");
+  if (propOverride !== null) add("home", "pr-rate");
+  if (propertyBillBasis === "net") add("home", "property-bill-basis");
+  if (schoolTax !== null) add("home", "school-tax");
+  if (bcNorthernRural) add("home", "bc-region");
+  if (survivorAllowance) add("home", "survivor-allowance");
+  for (const key of Object.keys(propertyReliefApplied)) add("home", `relief-applied-${key}`);
+  for (const key of Object.keys(historicalRelief)) add("home", `history-relief-${key}`);
+  for (const [id, field] of Object.entries(RELIEF_NUMBERS)) if (field.get() !== null) add("home", id);
+  for (const [id, value] of Object.entries(territorialReliefDefaults()))
+    if (territorialRelief[id] !== value) add("home", id);
+  if (effOverride !== null) add("driving", "eff");
+  return fields;
+}
+const hints: Record<Tab, string> = {
+  income: "Advanced includes portfolio entry, foreign dividends and withholding.",
+  retirement: "Advanced includes CPP/QPP elections and monthly pay timing.",
+  family: "Advanced includes childcare eligibility and verified claims.",
+  home: "Advanced includes your property tax bill and relief.",
+  driving: "Advanced lets you enter your vehicle’s fuel efficiency.",
+};
+function canReveal(field: SavedField) {
+  if (field.owner !== undefined && field.owner !== active) return true;
+  const el = document.getElementById(field.id);
+  return Boolean(el && !el.closest("[hidden]"));
+}
+let revealField: SavedField | undefined;
 function showTab() {
   const custom = refinements();
   const advanced = levels.get(tab) ?? custom[tab].length > 0;
   levels.set(tab, advanced);
+  $(`panel-${tab}`).classList.toggle("basic", !advanced);
+  let hiddenFields: SavedField[] = [];
   for (const t of TABS) {
+    const selected = t === tab;
     const button = $(`tab-${t}`);
-    button.setAttribute("aria-expanded", String(tab === t));
+    button.setAttribute("aria-expanded", String(selected));
+    $(`panel-${t}`).hidden = !selected;
+    const hidden = selected
+      ? custom[t].filter(field => {
+          const el = document.getElementById(field.id);
+          return (
+            (field.owner !== undefined && field.owner !== active) ||
+            !el?.checkVisibility() ||
+            !!el.closest("details:not([open])")
+          );
+        })
+      : custom[t];
     const marker = qs(button, ".custom-marker");
-    marker.hidden = !custom[t].length;
-    $(`panel-${t}`).hidden = tab !== t;
+    marker.hidden = hidden.length === 0;
+    if (selected) hiddenFields = hidden;
   }
   $("editor-title").textContent = topics[tab];
   $("basic-level").setAttribute("aria-pressed", String(!advanced));
   $("advanced-level").setAttribute("aria-pressed", String(advanced));
-  $(`panel-${tab}`).classList.toggle("basic", !advanced);
-  const hints = {
-    income: "Advanced includes portfolio entry, foreign dividends and withholding.",
-    retirement: "Advanced includes CPP/QPP elections and monthly pay timing.",
-    family: "Advanced includes childcare eligibility and verified claims.",
-    home: "Advanced includes your property tax bill and relief.",
-    driving: "Advanced lets you enter your vehicle’s fuel efficiency.",
-  };
-  $("topic-hint").textContent = custom[tab].length ? `Custom settings · ${custom[tab].join(", ")}` : hints[tab];
+  revealField = hiddenFields.find(canReveal);
+  $("show-setting").hidden = !revealField;
+  $("show-setting").setAttribute("aria-label", revealField ? `Show ${revealField.label}` : "Show saved setting");
+  $("topic-hint").textContent = hiddenFields.length
+    ? `Saved · ${hiddenFields.map(f => f.label).join(", ")}`
+    : hints[tab];
 }
+$("show-setting").addEventListener("click", () => {
+  const field = revealField;
+  if (!field) return;
+  levels.set(tab, true);
+  if (field.owner !== undefined && field.owner !== active) {
+    active = field.owner;
+    syncAll();
+    render();
+  }
+  const el = document.getElementById(field.id);
+  for (let details = el?.closest("details"); details; details = details.parentElement?.closest("details"))
+    details.open = true;
+  showTab();
+  if (el?.checkVisibility()) el.focus();
+  else $("advanced-level").focus();
+});
+$("panel-family").addEventListener("toggle", () => showTab(), true);
 $("tabbar").addEventListener("click", e => {
   const t = closest(e.target, "[data-tab]")?.dataset.tab;
   if (!isTab(t)) return;
@@ -1009,6 +1077,11 @@ composition.addEventListener("change", () => render());
 const chartOptions = $<HTMLDetailsElement>("chart-key");
 document.addEventListener("click", e => {
   if (e.target instanceof Node && !chartOptions.contains(e.target)) chartOptions.open = false;
+});
+$("chart-history").addEventListener("click", () => {
+  chartOptions.open = false;
+  $("view-history").click();
+  $("view-history").focus();
 });
 chartOptions.addEventListener("keydown", e => {
   if (e.key === "Escape") {
@@ -1337,7 +1410,7 @@ async function renderPage(revision: number) {
     net.style.height = `${(Math.abs(val(r)) / span) * 100}%`;
     const description = `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
     const inspect = qs(el, ".code");
-    inspect.setAttribute("aria-label", description);
+    inspect.setAttribute("aria-label", `${p.c}${p.qc ? "†" : ""} · ${description}`);
     segTips.set(inspect, description);
     segTips.set(net, description);
     let last: Seg = "f";
@@ -1495,17 +1568,26 @@ async function renderPage(revision: number) {
   $("dest-score").textContent = benchmark(rowFor(res, dest).r);
   $("pin-scores").textContent = `${home} ${benchmark(H.r)} · ${dest} ${benchmark(rowFor(res, dest).r)}`;
   const exclusions = creditExceptions();
+  const noticeAnchor = historyOpen ? $("history-home") : qs($("results"), ".plot-tools");
+  if (noticeAnchor.nextElementSibling !== $("credit-notice")) noticeAnchor.after($("credit-notice"));
   $("credit-notice").textContent = exclusions;
   $("credit-notice").hidden = !exclusions;
   $("credit-summary").textContent = exclusions || "Included";
-  $("tab-income-sum").textContent = "Business & investments";
+  const sources = enginePeople()
+    .flatMap(p => [p.selfEmployment, p.oth, p.cg, p.ed, p.nd, p.fd])
+    .filter(Boolean).length;
+  $("tab-income-sum").textContent = sources
+    ? `${sources} source${sources === 1 ? "" : "s"} entered`
+    : "Business & investments";
   const retiree = people.some(
     (person, i) =>
       retirementOf(i) || hasPublicPensions(person) || hasSeniorBenefits(person) || person.retirementIncome?.length,
   );
   const incomplete = people.findIndex((person, i) => {
     const entry = retirementOf(i);
-    return (entry || person.oas || person.gis || person.allowance) && !retirementActive(entry);
+    return (
+      (entry || person.oas || person.gis || person.allowance || needsReceiptAge(person)) && !retirementActive(entry)
+    );
   });
   const birth = retirementOf(incomplete);
   const missing = birth?.birthYear

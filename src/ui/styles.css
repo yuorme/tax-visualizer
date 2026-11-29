@@ -2817,13 +2817,14 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   margin-bottom: 14px;
 }
 .result-tools .comparison-view,
-.result-tools .plot-menu {
+.plot-tools .plot-menu {
   margin: 0;
 }
-.result-tools .plot-menu {
+.plot-tools .plot-menu {
+  margin-left: auto;
   position: static;
 }
-.result-tools .key-body {
+.plot-tools .key-body {
   top: calc(100% + 4px);
   left: auto;
   right: 0;
@@ -2853,6 +2854,7 @@ button.code {
   font-family: inherit;
 }
 .plot-tools {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -2926,4 +2928,28 @@ button.code {
   #tabbar:has(#tab-driving[hidden]) button {
     grid-column: span 3;
   }
+}
+
+@media (max-width: 859px) {
+  .plot-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+  }
+  .plot-tools .plot-menu,
+  .plot-tools .breakdown-option {
+    justify-self: end;
+  }
+}
+
+#chart-history {
+  margin-top: 12px;
+}
+.cmp-sel,
+.cmp-sel .prov-control {
+  min-width: 0;
+  max-width: 100%;
+}
+.results .cc-scroll {
+  overflow: visible;
 }
