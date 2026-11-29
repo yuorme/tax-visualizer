@@ -1,0 +1,840 @@
+
+> tax-visualizer@0.1.0 year-diff
+> node --import tsx scripts/year-diff.ts 2025
+
+## Data diff: 2025 against 2024
+
+530 values changed from 2024 to 2025 (86 over 15%), 683 amounts suspiciously unchanged, 19 added, 35 removed, 5 replaced. 111 unchanged values opted out.
+
+### Suspiciously unchanged (683)
+
+Amounts, thresholds and bracket limits that are the same in both years. If one is meant to stay put, say so with a `# not indexed` comment on its line (or `bracketsFrozenSince` for bracket limits).
+
+| File | In | Unchanged values |
+|---|---|---|
+| federal | `publicPensions.params` | `minimumAge` 65, `increasedAge` 75, `effectiveMonthOffset` 1 |
+| federal | `childcare.params` | `youngUnder` 7, `eligibleThrough` 16, `annualYoung` 8000, `annualOther` 5000, `annualDisability` 11000, `earnedNumerator` 2, `earnedDenominator` 3, `benefitChildUnder` 18, `benefitYoungUnder` 6 |
+| federal | `payroll.selfEmployment.params` | `contributionShares` 2, `contributionStartAge` 18, `cppStopAge` 70, `qppStopAge` 72 |
+| federal | `payroll.selfEmployment.params.qpip` | `minimumIncome` 2000 |
+| federal | `payroll.employeeRetirement.cpp.params` | `contributionStartAge` 18, `electionFromAge` 65, `mandatoryStopAge` 70, `electionEffectiveMonthOffset` 1, `restartAfterCalendarYears` 1 |
+| federal | `payroll.employeeRetirement.qpp.params` | `contributionStartAge` 18, `electionFromAge` 65, `mandatoryStopAge` 72, `electionEffectiveMonthOffset` 1, `restartAfterCalendarYears` 1, `electionsFromYear` 2024 |
+| federal | `payroll.cpp` | `exempt` 3500 |
+| federal | `payroll.qpp` | `exempt` 3500 |
+| federal | `workersBenefit.standard` | `floor[0]` 3000, `floor[1]` 3000 |
+| federal | `workersBenefit.regional.AB` | `floor[0]` 2760, `floor[1]` 2760 |
+| federal | `workersBenefit.regional.NU` | `floor[0]` 6000, `floor[1]` 6000 |
+| federal | `workersBenefit.quebec` | `single[1]` 2400, `couple[1]` 3600, `parent[1]` 2400, `coupleKids[1]` 3600 |
+| federal | `driving` | `efficiency` 9 |
+| federal | `seniorCredits.age.params` | `minimumAge` 65 |
+| federal | `seniorCredits.pension.params` | `minimumRrifAge` 65, `maximum` 2000 |
+| AB | `driving` | `distance` 16100 |
+| AB | `seniorCredits.age.params` | `minimumAge` 65 |
+| AB | `seniorSupplements[ab-seniors-benefit].params` | `minimumAge` 65, `employmentExemption` 3600, `minimum` 10, `precision` 4 |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods` | `[0].from` 1, `[1].from` 7 |
+| BC | `childBenefit.params` | `singleParent` 500 |
+| BC | `credits[bc-renters-tax-credit].params` | `max` 400 |
+| BC | `driving` | `distance` 12900 |
+| BC | `seniorCredits.age.params` | `minimumAge` 65 |
+| BC | `seniorCredits.pension.params` | `maximum` 1000 |
+| BC | `seniorSupplements[bc-senior-supplement].params` | `single` 99.3, `couple` 110.25, `allowance` 99.83, `allowanceProtection` 100, `minimum` 1 |
+| BC | `seniorSupplements[bc-senior-supplement].reporting` | `exemptThrough` 500 |
+| MB | `spouseAmount` | `max` 9134 |
+| MB | `driving` | `distance` 15000 |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments` | `[1].adult` 150, `[1].spouse` 75, `[1].child` 37.5, `[1].firstChild` 75 |
+| MB | `seniorCredits.age.params` | `minimumAge` 65, `maximum` 3728, `threshold` 27749 |
+| MB | `seniorCredits.pension.params` | `maximum` 1000 |
+| MB | `seniorCredits.familyBenefit.params` | `minimumAge` 65, `own` 2065, `spouse` 2065 |
+| MB | `seniorSupplements[mb-55-plus].params` | `minimumAge` 55, `single[0][1]` 161.8, `single[1][0]` 24, `single[1][1]` 157.5, `single[2][0]` 48, `single[2][1]` 153.1, `single[3][0]` 72, `single[3][1]` 148.8, `single[4][0]` 96, `single[4][1]` 144.4, `single[5][0]` 120, `single[5][1]` 140.1, `single[6][0]` 144, `single[6][1]` 135.7, `single[7][0]` 168, `single[7][1]` 131.4, `single[8][0]` 192, `single[8][1]` 127, `single[9][0]` 216, `single[9][1]` 122.7, `single[10][0]` 240, `single[10][1]` 118.3, `single[11][0]` 264, `single[11][1]` 114, `single[12][0]` 288, `single[12][1]` 109.6, `single[13][0]` 312, `single[13][1]` 105.3, `single[14][0]` 336, `single[14][1]` 100.9, `single[15][0]` 360, `single[15][1]` 96.6, `single[16][0]` 384, `single[16][1]` 92.2, `single[17][0]` 408, `single[17][1]` 87.9, `single[18][0]` 432, `single[18][1]` 83.5, `single[19][0]` 456, `single[19][1]` 79.2, `single[20][0]` 480, `single[20][1]` 74.8, `single[21][0]` 504, `single[21][1]` 70.5, `single[22][0]` 528, `single[22][1]` 66.1, `single[23][0]` 552, `single[23][1]` 61.8, `single[24][0]` 576, `single[24][1]` 57.4, `single[25][0]` 600, `single[25][1]` 53.1, `single[26][0]` 624, `single[26][1]` 48.7, `single[27][0]` 648, `single[27][1]` 44.4, `single[28][0]` 672, `single[28][1]` 40, `single[29][0]` 696, `single[29][1]` 35.7, `single[30][0]` 720, `single[30][1]` 31.3, `single[31][0]` 744, `single[31][1]` 27, `single[32][0]` 768, `single[32][1]` 22.6, `single[33][0]` 792, `single[33][1]` 18.3, `single[34][0]` 816, `single[34][1]` 13.9, `single[35][0]` 840, `couple[0][1]` 173.9, `couple[1][0]` 48, `couple[1][1]` 169.6, `couple[2][0]` 96, `couple[2][1]` 165.2, `couple[3][0]` 144, `couple[3][1]` 160.9, `couple[4][0]` 192, `couple[4][1]` 156.5, `couple[5][0]` 240, `couple[5][1]` 152.2, `couple[6][0]` 288, `couple[6][1]` 147.8, `couple[7][0]` 336, `couple[7][1]` 143.5, `couple[8][0]` 384, `couple[8][1]` 139.1, `couple[9][0]` 432, `couple[9][1]` 134.8, `couple[10][0]` 480, `couple[10][1]` 130.4, `couple[11][0]` 528, `couple[11][1]` 126.1, `couple[12][0]` 576, `couple[12][1]` 121.7, `couple[13][0]` 624, `couple[13][1]` 117.4, `couple[14][0]` 672, `couple[14][1]` 113, `couple[15][0]` 720, `couple[15][1]` 108.7, `couple[16][0]` 768, `couple[16][1]` 104.3, `couple[17][0]` 816, `couple[17][1]` 100, `couple[18][0]` 864, `couple[18][1]` 95.6, `couple[19][0]` 912, `couple[19][1]` 91.3, `couple[20][0]` 960, `couple[20][1]` 86.9, `couple[21][0]` 1008, `couple[21][1]` 82.6, `couple[22][0]` 1056, `couple[22][1]` 78.2, `couple[23][0]` 1104, `couple[23][1]` 73.9, `couple[24][0]` 1152, `couple[24][1]` 69.5, `couple[25][0]` 1200, `couple[25][1]` 65.2, `couple[26][0]` 1248, `couple[26][1]` 60.8, `couple[27][0]` 1296, `couple[27][1]` 56.5, `couple[28][0]` 1344, `couple[28][1]` 52.1, `couple[29][0]` 1392, `couple[29][1]` 47.8, `couple[30][0]` 1440, `couple[30][1]` 43.4, `couple[31][0]` 1488, `couple[31][1]` 39.1, `couple[32][0]` 1536, `couple[32][1]` 34.7, `couple[33][0]` 1584, `couple[33][1]` 30.4, `couple[34][0]` 1632, `couple[34][1]` 26, `couple[35][0]` 1680, `couple[35][1]` 21.7, `couple[36][0]` 1728, `couple[36][1]` 17.3, `couple[37][0]` 1776, `couple[37][1]` 13, `couple[38][0]` 1824, `neither[0][1]` 161.8, `neither[1][0]` 48, `neither[1][1]` 148.8, `neither[2][0]` 96, `neither[2][1]` 135.7, `neither[3][0]` 144, `neither[3][1]` 122.7, `neither[4][0]` 192, `neither[4][1]` 109.6, `neither[5][0]` 240, `neither[5][1]` 96.6, `neither[6][0]` 288, `neither[6][1]` 83.5, `neither[7][0]` 336, `neither[7][1]` 70.5, `neither[8][0]` 384, `neither[8][1]` 57.4, `neither[9][0]` 432, `neither[9][1]` 44.4, `neither[10][0]` 480, `neither[10][1]` 31.3, `neither[11][0]` 528, `neither[11][1]` 18.3, `neither[12][0]` 576, `allowance[0][1]` 173.9, `allowance[1][0]` 48, `allowance[1][1]` 171.7, `allowance[2][0]` 96, `allowance[2][1]` 169.5, `allowance[3][0]` 144, `allowance[3][1]` 167.3, `allowance[4][0]` 192, `allowance[4][1]` 165.2, `allowance[5][0]` 240, `allowance[5][1]` 163, `allowance[6][0]` 288, `allowance[6][1]` 160.8, `allowance[7][0]` 336, `allowance[7][1]` 158.6, `allowance[8][0]` 384, `allowance[8][1]` 156.5, `allowance[9][0]` 432, `allowance[9][1]` 154.3, `allowance[10][0]` 480, `allowance[10][1]` 152.1, `allowance[11][0]` 528, `allowance[11][1]` 149.9, `allowance[12][0]` 576, `allowance[12][1]` 147.8, `allowance[13][0]` 624, `allowance[13][1]` 145.6, `allowance[14][0]` 672, `allowance[14][1]` 143.4, `allowance[15][0]` 720, `allowance[15][1]` 141.2, `allowance[16][0]` 768, `allowance[16][1]` 139.1, `allowance[17][0]` 816, `allowance[17][1]` 136.9, `allowance[18][0]` 864, `allowance[18][1]` 134.7, `allowance[19][0]` 912, `allowance[19][1]` 132.5, `allowance[20][0]` 960, `allowance[20][1]` 130.4, `allowance[21][0]` 1008, `allowance[21][1]` 128.2, `allowance[22][0]` 1056, `allowance[22][1]` 126, `allowance[23][0]` 1104, `allowance[23][1]` 123.8, `allowance[24][0]` 1152, `allowance[24][1]` 121.7, `allowance[25][0]` 1200, `allowance[25][1]` 119.5, `allowance[26][0]` 1248, `allowance[26][1]` 117.3, `allowance[27][0]` 1296, `allowance[27][1]` 115.1, `allowance[28][0]` 1344, `allowance[28][1]` 113, `allowance[29][0]` 1392, `allowance[29][1]` 110.8, `allowance[30][0]` 1440, `allowance[30][1]` 108.6, `allowance[31][0]` 1488, `allowance[31][1]` 106.4, `allowance[32][0]` 1536, `allowance[32][1]` 104.3, `allowance[33][0]` 1584, `allowance[33][1]` 102.1, `allowance[34][0]` 1632, `allowance[34][1]` 99.9, `allowance[35][0]` 1680, `allowance[35][1]` 97.7, `allowance[36][0]` 1728, `allowance[36][1]` 95.6, `allowance[37][0]` 1776, `allowance[37][1]` 93.4, `allowance[38][0]` 1824, `allowance[38][1]` 91.2, `allowance[39][0]` 1872, `allowance[39][1]` 89, `allowance[40][0]` 1920, `allowance[40][1]` 86.9, `allowance[41][0]` 1968, `allowance[41][1]` 84.7, `allowance[42][0]` 2016, `allowance[42][1]` 82.5, `allowance[43][0]` 2064, `allowance[43][1]` 80.3, `allowance[44][0]` 2112, `allowance[44][1]` 78.2, `allowance[45][0]` 2160, `allowance[45][1]` 76, `allowance[46][0]` 2208, `allowance[46][1]` 73.8, `allowance[47][0]` 2256, `allowance[47][1]` 71.6, `allowance[48][0]` 2304, `allowance[48][1]` 69.5, `allowance[49][0]` 2352, `allowance[49][1]` 67.3, `allowance[50][0]` 2400, `allowance[50][1]` 65.1, `allowance[51][0]` 2448, `allowance[51][1]` 62.9, `allowance[52][0]` 2496, `allowance[52][1]` 60.8, `allowance[53][0]` 2544, `allowance[53][1]` 58.6, `allowance[54][0]` 2592, `allowance[54][1]` 56.4, `allowance[55][0]` 2640, `allowance[55][1]` 54.2, `allowance[56][0]` 2688, `allowance[56][1]` 52.1, `allowance[57][0]` 2736, `allowance[57][1]` 49.9, `allowance[58][0]` 2784, `allowance[58][1]` 47.7, `allowance[59][0]` 2832, `allowance[59][1]` 45.5, `allowance[60][0]` 2880, `allowance[60][1]` 43.4, `allowance[61][0]` 2928, `allowance[61][1]` 41.2, `allowance[62][0]` 2976, `allowance[62][1]` 39, `allowance[63][0]` 3024, `allowance[63][1]` 36.8, `allowance[64][0]` 3072, `allowance[64][1]` 34.7, `allowance[65][0]` 3120, `allowance[65][1]` 32.5, `allowance[66][0]` 3168, `allowance[66][1]` 30.3, `allowance[67][0]` 3216, `allowance[67][1]` 28.1, `allowance[68][0]` 3264, `allowance[68][1]` 26, `allowance[69][0]` 3312, `allowance[69][1]` 23.8, `allowance[70][0]` 3360, `allowance[70][1]` 21.6, `allowance[71][0]` 3408, `allowance[71][1]` 19.4, `allowance[72][0]` 3456, `allowance[72][1]` 17.3, `allowance[73][0]` 3504, `allowance[73][1]` 15.1, `allowance[74][0]` 3552, `allowance[74][1]` 12.9, `allowance[75][0]` 3600, `allowance[75][1]` 10.7, `allowance[76][0]` 3648, `offsetRounding` 4, `offsetExtra` 47.99, `juniorSingle[0][1]` 647.2, `juniorSingle[1][0]` 8930.41, `juniorSingle[1][1]` 630, `juniorSingle[2][0]` 8954.41, `juniorSingle[2][1]` 612.4, `juniorSingle[3][0]` 8978.41, `juniorSingle[3][1]` 595.2, `juniorSingle[4][0]` 9002.41, `juniorSingle[4][1]` 577.6, `juniorSingle[5][0]` 9026.41, `juniorSingle[5][1]` 560.4, `juniorSingle[6][0]` 9050.41, `juniorSingle[6][1]` 542.8, `juniorSingle[7][0]` 9074.41, `juniorSingle[7][1]` 525.6, `juniorSingle[8][0]` 9098.41, `juniorSingle[8][1]` 508, `juniorSingle[9][0]` 9122.41, `juniorSingle[9][1]` 490.8, `juniorSingle[10][0]` 9146.41, `juniorSingle[10][1]` 473.2, `juniorSingle[11][0]` 9170.41, `juniorSingle[11][1]` 456, `juniorSingle[12][0]` 9194.41, `juniorSingle[12][1]` 438.4, `juniorSingle[13][0]` 9218.41, `juniorSingle[13][1]` 421.2, `juniorSingle[14][0]` 9242.41, `juniorSingle[14][1]` 403.6, `juniorSingle[15][0]` 9266.41, `juniorSingle[15][1]` 386.4, `juniorSingle[16][0]` 9290.41, `juniorSingle[16][1]` 368.8, `juniorSingle[17][0]` 9314.41, `juniorSingle[17][1]` 351.6, `juniorSingle[18][0]` 9338.41, `juniorSingle[18][1]` 334, `juniorSingle[19][0]` 9362.41, `juniorSingle[19][1]` 316.8, `juniorSingle[20][0]` 9386.41, `juniorSingle[20][1]` 299.2, `juniorSingle[21][0]` 9410.41, `juniorSingle[21][1]` 282, `juniorSingle[22][0]` 9434.41, `juniorSingle[22][1]` 264.4, `juniorSingle[23][0]` 9458.41, `juniorSingle[23][1]` 247.2, `juniorSingle[24][0]` 9482.41, `juniorSingle[24][1]` 229.6, `juniorSingle[25][0]` 9506.41, `juniorSingle[25][1]` 212.4, `juniorSingle[26][0]` 9530.41, `juniorSingle[26][1]` 194.8, `juniorSingle[27][0]` 9554.41, `juniorSingle[27][1]` 177.6, `juniorSingle[28][0]` 9578.41, `juniorSingle[28][1]` 160, `juniorSingle[29][0]` 9602.41, `juniorSingle[29][1]` 142.8, `juniorSingle[30][0]` 9626.41, `juniorSingle[30][1]` 125.2, `juniorSingle[31][0]` 9650.41, `juniorSingle[31][1]` 108, `juniorSingle[32][0]` 9674.41, `juniorSingle[32][1]` 90.4, `juniorSingle[33][0]` 9698.41, `juniorSingle[33][1]` 73.2, `juniorSingle[34][0]` 9722.41, `juniorSingle[34][1]` 55.6, `juniorSingle[35][0]` 9746.41, `juniorCouple[0][1]` 695.6, `juniorCouple[1][0]` 14479.21, `juniorCouple[1][1]` 678.4, `juniorCouple[2][0]` 14527.21, `juniorCouple[2][1]` 660.8, `juniorCouple[3][0]` 14575.21, `juniorCouple[3][1]` 643.6, `juniorCouple[4][0]` 14623.21, `juniorCouple[4][1]` 626, `juniorCouple[5][0]` 14671.21, `juniorCouple[5][1]` 608.8, `juniorCouple[6][0]` 14719.21, `juniorCouple[6][1]` 591.2, `juniorCouple[7][0]` 14767.21, `juniorCouple[7][1]` 574, `juniorCouple[8][0]` 14815.21, `juniorCouple[8][1]` 556.4, `juniorCouple[9][0]` 14863.21, `juniorCouple[9][1]` 539.2, `juniorCouple[10][0]` 14911.21, `juniorCouple[10][1]` 521.6, `juniorCouple[11][0]` 14959.21, `juniorCouple[11][1]` 504.4, `juniorCouple[12][0]` 15007.21, `juniorCouple[12][1]` 486.8, `juniorCouple[13][0]` 15055.21, `juniorCouple[13][1]` 469.6, `juniorCouple[14][0]` 15103.21, `juniorCouple[14][1]` 452, `juniorCouple[15][0]` 15151.21, `juniorCouple[15][1]` 434.8, `juniorCouple[16][0]` 15199.21, `juniorCouple[16][1]` 417.2, `juniorCouple[17][0]` 15247.21, `juniorCouple[17][1]` 400, `juniorCouple[18][0]` 15295.21, `juniorCouple[18][1]` 382.4, `juniorCouple[19][0]` 15343.21, `juniorCouple[19][1]` 365.2, `juniorCouple[20][0]` 15391.21, `juniorCouple[20][1]` 347.6, `juniorCouple[21][0]` 15439.21, `juniorCouple[21][1]` 330.4, `juniorCouple[22][0]` 15487.21, `juniorCouple[22][1]` 312.8, `juniorCouple[23][0]` 15535.21, `juniorCouple[23][1]` 295.6, `juniorCouple[24][0]` 15583.21, `juniorCouple[24][1]` 278, `juniorCouple[25][0]` 15631.21, `juniorCouple[25][1]` 260.8, `juniorCouple[26][0]` 15679.21, `juniorCouple[26][1]` 243.2, `juniorCouple[27][0]` 15727.21, `juniorCouple[27][1]` 226, `juniorCouple[28][0]` 15775.21, `juniorCouple[28][1]` 208.4, `juniorCouple[29][0]` 15823.21, `juniorCouple[29][1]` 191.2, `juniorCouple[30][0]` 15871.21, `juniorCouple[30][1]` 173.6, `juniorCouple[31][0]` 15919.21, `juniorCouple[31][1]` 156.4, `juniorCouple[32][0]` 15967.21, `juniorCouple[32][1]` 138.8, `juniorCouple[33][0]` 16015.21, `juniorCouple[33][1]` 121.6, `juniorCouple[34][0]` 16063.21, `juniorCouple[34][1]` 104, `juniorCouple[35][0]` 16111.21, `juniorCouple[35][1]` 86.8, `juniorCouple[36][0]` 16159.21, `juniorCouple[36][1]` 69.2, `juniorCouple[37][0]` 16207.21, `juniorCouple[37][1]` 52, `juniorCouple[38][0]` 16255.21, `employmentExpenseMax` 500 |
+| MB | `seniorSupplements[mb-senior-personal-credit].params` | `minimumAge` 65, `adult` 195, `senior` 113, `dependant` 195, `child` 26, `childThrough` 18 |
+| NB | `childBenefit.params` | `perChild` 250, `threshold` 20000 |
+| NB | `childBenefit.params.workingIncomeSupplement` | `floor` 3750, `max` 250, `threshold` 20921 |
+| NB | `credits[nb-hst-credit].params` | `adult` 300, `spouse` 300, `child` 100, `threshold` 35000 |
+| NB | `driving` | `distance` 16100 |
+| NB | `seniorCredits.age.params` | `minimumAge` 65 |
+| NB | `seniorCredits.pension.params` | `maximum` 1000 |
+| NL | `credits[nl-income-supplement].params` | `base` 254, `extraMax` 266, `extraFrom` 15000, `couple` 69, `child` 231, `threshold` 40000 |
+| NL | `driving` | `distance` 15100 |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments` | `[1].adult` 149, `[1].spouse` 74.5, `[1].child` 37.25, `[1].firstChild` 74.5 |
+| NL | `seniorCredits.age.params` | `minimumAge` 65 |
+| NL | `seniorCredits.pension.params` | `maximum` 1000 |
+| NL | `seniorSupplements[nl-seniors-benefit].params` | `firstHalfAge` 66, `secondHalfAge` 65, `smallPayment` 10 |
+| NL | `seniorSupplements[nl-seniors-benefit].params.schedules` | `[0].maximum` 1516, `[0].threshold` 29402, `[0].ordinaryBase` 254, `[0].ordinaryExtra` 266, `[0].ordinaryExtraFrom` 15000, `[0].ordinarySpouse` 69, `[0].ordinaryChild` 231, `[0].ordinaryThreshold` 40000, `[1].ordinaryBase` 254, `[1].ordinaryExtra` 266, `[1].ordinaryExtraFrom` 15000, `[1].ordinarySpouse` 69, `[1].ordinaryChild` 231, `[1].ordinaryThreshold` 40000 |
+| NS | `childAmount` | `perChild` 1200 |
+| NS | `childBenefit.params` | `fullBelow` 26000, `partialBelow` 34000 |
+| NS | `credits[ns-affordable-living-tax-credit].params` | `base` 255, `child` 60, `threshold` 30000 |
+| NS | `driving` | `distance` 17400 |
+| NS | `seniorCredits.pension.params` | `maximum` 1173 |
+| NS | `seniorCredits.ageTaxCredit.params` | `minimumAge` 65, `threshold` 24000, `amount` 1000 |
+| NS | `seniorSupplements[ns-gis-tax-refund].params` | `minimumAge` 65, `minimum` 50, `maximum` 10000 |
+| NT | `driving` | `distance` 11000 |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments` | `[0].adult` 110.25, `[0].spouse` 110.25, `[1].adult` 110.25, `[1].spouse` 110.25 |
+| NT | `seniorCredits.age.params` | `minimumAge` 65 |
+| NT | `seniorCredits.pension.params` | `maximum` 1000 |
+| NT | `seniorSupplements[territorial-senior-supplement].params` | `monthly` 196 |
+| NU | `childAmount` | `perChild` 1200 |
+| NU | `childBenefit.params` | `perChild` 348, `threshold` 22065 |
+| NU | `driving` | `distance` 6800 |
+| NU | `seniorCredits.age.params` | `minimumAge` 65 |
+| NU | `seniorCredits.pension.params` | `maximum` 2000 |
+| NU | `seniorSupplements[territorial-senior-supplement].params` | `monthly` 300 |
+| ON | `brackets` | `[2].limit` 150000, `[3].limit` 220000 |
+| ON | `childcareCredit.params` | `fullThrough` 20000, `steps[0][0]` 40000, `steps[0][1]` 2500, `steps[1][0]` 60000, `steps[1][1]` 5000, `steps[2][0]` 150000, `steps[2][1]` 3600 |
+| ON | `driving` | `distance` 16200 |
+| ON | `seniorCredits.age.params` | `minimumAge` 65 |
+| PE | `brackets` | `[2].limit` 105000, `[3].limit` 140000 |
+| PE | `childAmount` | `perChild` 1200 |
+| PE | `lowIncomeReduction.params` | `individual` 350, `spouse` 350, `child` 300 |
+| PE | `childBenefit.params` | `bands[0][0]` 45000, `bands[1][0]` 80000 |
+| PE | `credits[pei-sales-tax-credit].params` | `individual` 110, `spouseOrDependant` 55, `supplementFrom` 30000, `supplementMax` 55, `threshold` 50000 |
+| PE | `driving` | `distance` 15100 |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments` | `[1].adult` 110, `[1].spouse` 55, `[1].child` 27.5, `[1].firstChild` 55 |
+| PE | `seniorCredits.age.params` | `minimumAge` 65 |
+| PE | `seniorCredits.pension.params` | `maximum` 1000 |
+| PE | `seniorCredits.lowIncomeSenior.params` | `minimumAge` 65, `amount` 250 |
+| QC | `credits[quebec-work-premium].params` | `single[1]` 2400, `couple[1]` 3600, `parent[1]` 2400, `coupleKids[1]` 3600 |
+| QC | `childcareCredit.params` | `youngUnder` 7, `eligibleThrough` 16 |
+| QC | `driving` | `distance` 14800 |
+| QC | `seniorCredits.params` | `minimumAge` 65, `retirementMultiplier` 1.25 |
+| QC | `seniorSupplements[qc-senior-assistance].params` | `minimumAge` 70, `maximum` 2000 |
+| SK | `driving` | `distance` 15300 |
+| SK | `seniorCredits.age.params` | `minimumAge` 65 |
+| SK | `seniorCredits.pension.params` | `maximum` 1000 |
+| SK | `seniorCredits.supplementary.params` | `minimumAge` 65 |
+| SK | `seniorSupplements[sk-seniors-income-plan].params` | `single` 360, `couple` 325, `minimum` 15, `singleMultiplier` 1.9, `coupleMultiplier` 2.1, `neitherMultiplier` 6.55, `allowanceDivisor` 3 |
+| YT | `brackets` | `[3].limit` 500000 |
+| YT | `driving` | `distance` 13200 |
+| YT | `seniorCredits.pension.params` | `maximum` 2000 |
+
+### Large changes, over 15% (86)
+
+| File | Field | 2024 | 2025 | Change |
+|---|---|--:|--:|--:|
+| federal | `indexation` | 0.047 | 0.027 | -42.6% |
+| AB | `brackets[0].limit` | 148269 | 60000 | -59.5% |
+| AB | `brackets[0].rate` | 0.1 | 0.08 | -20.0% |
+| AB | `brackets[1].rate` | 0.12 | 0.1 | -16.7% |
+| AB | `brackets[2].limit` | 237230 | 181481 | -23.5% |
+| AB | `brackets[3].limit` | 355845 | 241974 | -32.0% |
+| AB | `brackets[4].limit` | .inf | 362961 | n/a |
+| AB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| AB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| AB | `carbon.heating.amount` | 384.52 | 99.45 | -74.1% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 193 | 225 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 96.5 | 112.5 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 48.25 | 56.25 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 96.5 | 112.5 | +16.6% |
+| BC | `childBenefit.params.max[0]` | 2188 | 1750 | -20.0% |
+| BC | `childBenefit.params.max[1]` | 1375 | 1100 | -20.0% |
+| BC | `childBenefit.params.max[2]` | 1125 | 900 | -20.0% |
+| BC | `childBenefit.params.min[0]` | 969 | 775 | -20.0% |
+| BC | `childBenefit.params.min[1]` | 937 | 750 | -20.0% |
+| BC | `childBenefit.params.min[2]` | 906 | 725 | -20.0% |
+| BC | `childBenefit.params.threshold` | 35902 | 29526 | -17.8% |
+| BC | `childBenefit.params.minThreshold` | 114887 | 94483 | -17.8% |
+| BC | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| BC | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| BC | `carbon.heating.amount` | 185.6 | 48 | -74.1% |
+| MB | `fuelTax.gasoline` | 0 | 0.125 | n/a |
+| MB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| MB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| MB | `carbon.heating.amount` | 192.43 | 49.77 | -74.1% |
+| NB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NB | `carbon.heating.amount` | 12.39 | 3.2 | -74.2% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 95 | 165 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 47.5 | 82.5 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 23.75 | 41.25 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 47.5 | 82.5 | +73.7% |
+| NB | `seniorSupplements[nb-low-income-seniors-benefit].params.annual` | 400 | 616 | +54.0% |
+| NL | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NL | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NS | `dividendTaxCredit.nonEligible` | 0.0299 | 0.015 | -49.8% |
+| NS | `propertyTax.rate` | 0.0111 | 0.0061 | -45.0% |
+| NS | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NS | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NS | `carbon.heating.amount` | 15.28 | 3.95 | -74.1% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 124 | 103 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 62 | 51.5 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 31 | 25.75 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 62 | 51.5 | -16.9% |
+| NT | `carbon.heating.amount` | 103.97 | 0 | -100.0% |
+| NT | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NT | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NU | `propertyTax.rate` | 0.02033 | 0.01 | -50.8% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 77 | 25 | -67.5% |
+| NU | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NU | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| ON | `propertyRelief[toronto-property-tax-increase-cancellation].params.firstTimeIncreaseRate` | 0.095 | 0.069 | -27.4% |
+| ON | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| ON | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| ON | `carbon.heating.amount` | 227.57 | 58.86 | -74.1% |
+| PE | `childBenefit.params.bands[0][1]` | 180 | 360 | +100.0% |
+| PE | `childBenefit.params.bands[1][1]` | 120 | 240 | +100.0% |
+| PE | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| PE | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| PE | `seniorCredits.age.params.maximum` | 5595 | 6510 | +16.4% |
+| QC | `propertyTax.rate` | 0.007043 | 0.009 | +27.8% |
+| SK | `propertyTax.rate` | 0.010716096728 | 0.0134 | +25.0% |
+| SK | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| SK | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| SK | `seniorCredits.supplementary.params.amount` | 1487 | 2028 | +36.4% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 93 | 77.5 | -16.7% |
+| YT | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| YT | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+
+### Added, removed and replaced (59)
+
+| File | Field | | Value |
+|---|---|---|---|
+| federal | `payroll.selfEmployment.params.retirement` | removed | {cpp: {program: cpp-employee-retirement, params: {contributionStartAge: 18, ele… |
+| federal | `workersBenefit.estimated` | removed | true |
+| federal | `workersBenefit.estimationNote` | removed | "Quebec's income-at-maximum thresholds are derived from the published Schedule … |
+| AB | `brackets[5]` | added | [.inf, 0.15] |
+| AB | `propertyTax.estimated` | added | true |
+| AB | `fuelTax.gasoline` | replaced | [{from: 2024-01-01, rate: 0.09}, {from: 2024-04-01, rate: 0… → 0.13 |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 225, spouse: 112.5, child: 56.25, firstChild: 112.5, … |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 225, spouse: 112.5, child: 56.25, firstChild: 112.5, … |
+| BC | `propertyTax.estimated` | added | true |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 126, spouse: 63, child: 31.5, firstChild: 63, thresho… |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 126, spouse: 63, child: 31.5, firstChild: 63, thresho… |
+| MB | `bracketsFrozenSince` | added | 2025 |
+| MB | `basicPersonalAmount` | replaced | 15780 → {max: 15780, min: 0, from: 200000, to: 400000} |
+| MB | `credits[mb-affordability-credits]` | added | {name: Homeowners affordability tax credit, nameRenter: Renters affordability t… |
+| MB | `credits[mb-school-tax-credits]` | removed | {name: School tax rebate and education property tax credit, nameRenter: Renters… |
+| MB | `propertyRelief[mb-homeowners-school-tax-credit]` | added | {name: Homeowners affordability tax credit, program: mb-homeowners-school-tax-c… |
+| MB | `propertyRelief[mb-senior-school-tax-rebate]` | added | {name: Seniors school tax rebate, program: mb-senior-school-tax-rebate, scope: … |
+| MB | `propertyRelief[mb-education-property-senior-school-tax]` | removed | {program: mb-education-property-senior-school-tax, name: Education property tax… |
+| MB | `propertyRelief[mb-school-tax-percentage-rebate]` | removed | {program: mb-school-tax-percentage-rebate, name: School tax percentage rebate, … |
+| MB | `propertyRelief[mb-senior-school-tax-rebate-due-date]` | removed | {program: mb-senior-school-tax-rebate-due-date, name: Seniors school tax rebate… |
+| MB | `propertyRelief[mb-homeowners-school-tax-assistance-eligible-tax]` | removed | {program: mb-homeowners-school-tax-assistance-eligible-tax, name: "School tax c… |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 150, spouse: 75, child: 37.5, firstChild: 75, thresho… |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 150, spouse: 75, child: 37.5, firstChild: 75, thresho… |
+| NB | `propertyTax.estimated` | added | true |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 95, spouse: 47.5, child: 23.75, firstChild: 47.5, thr… |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 95, spouse: 47.5, child: 23.75, firstChild: 47.5, thr… |
+| NL | `propertyTax.estimated` | added | true |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 149, spouse: 74.5, child: 37.25, firstChild: 74.5, th… |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 149, spouse: 74.5, child: 37.25, firstChild: 74.5, th… |
+| NS | `basicPersonalAmount` | replaced | {max: 11481, min: 8481, from: 25000, to: 75000} → 11744 |
+| NS | `spouseAmount` | replaced | {program: nova-scotia-spouse-amount, params: {max: 8481, th… → {max: 11744, threshold: 874} |
+| NS | `propertyTax.estimated` | added | true |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 103, spouse: 51.5, child: 25.75, firstChild: 51.5, th… |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 103, spouse: 51.5, child: 25.75, firstChild: 51.5, th… |
+| NS | `seniorCredits.age` | replaced | {program: age-net-and-taxable-income, params: {minimumAge: … → {program: age-net-income, params: {minimumAge: 65, maximum:… |
+| NS | `seniorSupplements[ns-gis-tax-refund].estimated` | added | true |
+| NT | `propertyTax.estimated` | added | true |
+| NT | `propertyTax.rough` | added | true |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 110.25, spouse: 110.25, child: 126.25, firstChild: 12… |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 110.25, spouse: 110.25, child: 126.25, firstChild: 12… |
+| NU | `propertyTax.rough` | added | true |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-05, adult: 25, spouse: 25, child: 25, firstChild: 25, threshold:… |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 25, spouse: 25, child: 25, firstChild: 25, threshold:… |
+| NU | `seniorSupplements[territorial-senior-supplement].estimated` | added | true |
+| ON | `propertyTax.estimated` | added | true |
+| ON | `propertyRelief[toronto-co-operative-housing-property-tax-grant]` | removed | {program: toronto-co-operative-housing-property-tax-grant, name: Toronto co-ope… |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 140, spouse: 70, child: 35, firstChild: 70, threshold… |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 140, spouse: 70, child: 35, firstChild: 70, threshold… |
+| ON | `seniorSupplements[on-gains]` | added | {program: on-gains, name: Ontario GAINS, params: {reduction: 0.5, singleStep: 2… |
+| ON | `seniorSupplements[on-gains-quarterly-reduction]` | removed | {program: on-gains-quarterly-reduction, name: Ontario GAINS, params: {singleSte… |
+| PE | `childBenefit.estimated` | removed | true |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 110, spouse: 55, child: 27.5, firstChild: 55, thresho… |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 110, spouse: 55, child: 27.5, firstChild: 55, thresho… |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 188, spouse: 94, child: 47, firstChild: 94, threshold… |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 188, spouse: 94, child: 47, firstChild: 94, threshold… |
+| YT | `propertyTax.estimated` | added | true |
+| YT | `propertyTax.rough` | added | true |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[2]` | removed | {date: 2024-07-01, adult: 77.5, spouse: 77.5, child: 77.5, firstChild: 77.5, th… |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[3]` | removed | {date: 2024-10-01, adult: 77.5, spouse: 77.5, child: 77.5, firstChild: 77.5, th… |
+
+<details><summary>All 530 changed values</summary>
+
+| File | Field | 2024 | 2025 | Change |
+|---|---|--:|--:|--:|
+| federal | `gisAllowance.estimated` | false | true |  |
+| federal | `gisAllowance.params.quarterly[0].singleMaximum` | 1065.47 | 1086.88 | +2.0% |
+| federal | `gisAllowance.params.quarterly[0].coupleMaximum` | 641.35 | 654.23 | +2.0% |
+| federal | `gisAllowance.params.quarterly[0].singleTopUp` | 165.04 | 168.36 | +2.0% |
+| federal | `gisAllowance.params.quarterly[0].coupleTopUp` | 46.76 | 47.7 | +2.0% |
+| federal | `gisAllowance.params.quarterly[1].singleMaximum` | 1065.47 | 1086.88 | +2.0% |
+| federal | `gisAllowance.params.quarterly[1].coupleMaximum` | 641.35 | 654.23 | +2.0% |
+| federal | `gisAllowance.params.quarterly[1].singleTopUp` | 165.04 | 168.36 | +2.0% |
+| federal | `gisAllowance.params.quarterly[1].coupleTopUp` | 46.76 | 47.7 | +2.0% |
+| federal | `gisAllowance.params.quarterly[2].singleMaximum` | 1072.93 | 1097.75 | +2.3% |
+| federal | `gisAllowance.params.quarterly[2].coupleMaximum` | 645.84 | 660.78 | +2.3% |
+| federal | `gisAllowance.params.quarterly[2].singleTopUp` | 166.2 | 170.04 | +2.3% |
+| federal | `gisAllowance.params.quarterly[2].coupleTopUp` | 47.09 | 48.18 | +2.3% |
+| federal | `gisAllowance.params.quarterly[3].singleMaximum` | 1086.88 | 1105.43 | +1.7% |
+| federal | `gisAllowance.params.quarterly[3].coupleMaximum` | 654.23 | 665.41 | +1.7% |
+| federal | `gisAllowance.params.quarterly[3].singleTopUp` | 168.36 | 171.23 | +1.7% |
+| federal | `gisAllowance.params.quarterly[3].coupleTopUp` | 47.7 | 48.52 | +1.7% |
+| federal | `publicPensions.params.quarterlyMonthly[0][0]` | 713.34 | 727.67 | +2.0% |
+| federal | `publicPensions.params.quarterlyMonthly[0][1]` | 784.67 | 800.44 | +2.0% |
+| federal | `publicPensions.params.quarterlyMonthly[1][0]` | 713.34 | 727.67 | +2.0% |
+| federal | `publicPensions.params.quarterlyMonthly[1][1]` | 784.67 | 800.44 | +2.0% |
+| federal | `publicPensions.params.quarterlyMonthly[2][0]` | 718.33 | 734.95 | +2.3% |
+| federal | `publicPensions.params.quarterlyMonthly[2][1]` | 790.16 | 808.45 | +2.3% |
+| federal | `publicPensions.params.quarterlyMonthly[3][0]` | 727.67 | 740.09 | +1.7% |
+| federal | `publicPensions.params.quarterlyMonthly[3][1]` | 800.44 | 814.1 | +1.7% |
+| federal | `publicPensions.params.recoveryThreshold` | 90997 | 93454 | +2.7% |
+| federal | `brackets[0].limit` | 55867 | 57375 | +2.7% |
+| federal | `brackets[0].rate` | 0.15 | 0.145 | -3.3% |
+| federal | `brackets[1].limit` | 111733 | 114750 | +2.7% |
+| federal | `brackets[2].limit` | 173205 | 177882 | +2.7% |
+| federal | `brackets[3].limit` | 246752 | 253414 | +2.7% |
+| federal | `basicPersonalAmount.max` | 15705 | 16129 | +2.7% |
+| federal | `basicPersonalAmount.min` | 14156 | 14538 | +2.7% |
+| federal | `basicPersonalAmount.from` | 173205 | 177882 | +2.7% |
+| federal | `basicPersonalAmount.to` | 246752 | 253414 | +2.7% |
+| federal | `employmentAmount` | 1433 | 1471 | +2.7% |
+| federal | `indexation` | 0.047 | 0.027 | -42.6% |
+| federal | `rrsp.limit` | 31560 | 32490 | +2.9% |
+| federal | `payroll.cpp.ympe` | 68500 | 71300 | +4.1% |
+| federal | `payroll.cpp.yampe` | 73200 | 81200 | +10.9% |
+| federal | `payroll.qpp.ympe` | 68500 | 71300 | +4.1% |
+| federal | `payroll.qpp.yampe` | 73200 | 81200 | +10.9% |
+| federal | `payroll.ei.maxInsurable` | 63200 | 65700 | +4.0% |
+| federal | `payroll.ei.rate` | 0.0166 | 0.0164 | -1.2% |
+| federal | `payroll.ei.quebecRate` | 0.0132 | 0.0131 | -0.8% |
+| federal | `payroll.qpip.maxInsurable` | 94000 | 98000 | +4.3% |
+| federal | `childBenefit.perChildUnder6` | 7787 | 7997 | +2.7% |
+| federal | `childBenefit.perChild6to17` | 6570 | 6748 | +2.7% |
+| federal | `childBenefit.threshold1` | 36502 | 37487 | +2.7% |
+| federal | `childBenefit.threshold2` | 79087 | 81222 | +2.7% |
+| federal | `childBenefit.fixed2[1]` | 2981 | 3061 | +2.7% |
+| federal | `childBenefit.fixed2[2]` | 5749 | 5904 | +2.7% |
+| federal | `childBenefit.fixed2[3]` | 8091 | 8310 | +2.7% |
+| federal | `childBenefit.fixed2[4]` | 9795 | 10059 | +2.7% |
+| federal | `groceriesBenefit.adult` | 340 | 349 | +2.6% |
+| federal | `groceriesBenefit.spouseOrFirstChild` | 340 | 349 | +2.6% |
+| federal | `groceriesBenefit.child` | 179 | 184 | +2.8% |
+| federal | `groceriesBenefit.singleSupplement.max` | 179 | 184 | +2.8% |
+| federal | `groceriesBenefit.singleSupplement.from` | 11039 | 11337 | +2.7% |
+| federal | `groceriesBenefit.phaseOut.from` | 44324 | 45521 | +2.7% |
+| federal | `workersBenefit.standard.max[0]` | 1590 | 1633 | +2.7% |
+| federal | `workersBenefit.standard.max[1]` | 2739 | 2813 | +2.7% |
+| federal | `workersBenefit.standard.threshold[0]` | 26149 | 26855 | +2.7% |
+| federal | `workersBenefit.standard.threshold[1]` | 29833 | 30639 | +2.7% |
+| federal | `workersBenefit.secondaryEarnerExemption` | 15955 | 16386 | +2.7% |
+| federal | `workersBenefit.regional.AB.max[0]` | 1704 | 1750 | +2.7% |
+| federal | `workersBenefit.regional.AB.max[1]` | 2551 | 2619 | +2.7% |
+| federal | `workersBenefit.regional.AB.threshold[0]` | 25472 | 26159 | +2.7% |
+| federal | `workersBenefit.regional.AB.threshold[1]` | 31911 | 32772 | +2.7% |
+| federal | `workersBenefit.regional.NU.max[0]` | 1578 | 1621 | +2.7% |
+| federal | `workersBenefit.regional.NU.max[1]` | 2371 | 2435 | +2.7% |
+| federal | `workersBenefit.regional.NU.threshold[0]` | 26127 | 26832 | +2.7% |
+| federal | `workersBenefit.regional.NU.threshold[1]` | 35957 | 36927 | +2.7% |
+| federal | `workersBenefit.quebec.single[2]` | 12333.994638069706 | 12620 | +2.3% |
+| federal | `workersBenefit.quebec.single[3]` | 13829.82 | 14170.05 | +2.5% |
+| federal | `workersBenefit.quebec.couple[2]` | 19092.010723860592 | 19534 | +2.3% |
+| federal | `workersBenefit.quebec.couple[3]` | 21257.44 | 21787.19 | +2.5% |
+| federal | `workersBenefit.quebec.parent[2]` | 12334 | 12620 | +2.3% |
+| federal | `workersBenefit.quebec.parent[3]` | 13981.83 | 14341.56 | +2.6% |
+| federal | `workersBenefit.quebec.coupleKids[2]` | 19092.00836820084 | 19534 | +2.3% |
+| federal | `workersBenefit.quebec.coupleKids[3]` | 21456.77 | 22007.75 | +2.6% |
+| federal | `seniorCredits.age.params.maximum` | 8790 | 9028 | +2.7% |
+| federal | `seniorCredits.age.params.threshold` | 44325 | 45522 | +2.7% |
+| AB | `brackets[0].limit` | 148269 | 60000 | -59.5% |
+| AB | `brackets[0].rate` | 0.1 | 0.08 | -20.0% |
+| AB | `brackets[1].limit` | 177922 | 151234 | -15.0% |
+| AB | `brackets[1].rate` | 0.12 | 0.1 | -16.7% |
+| AB | `brackets[2].limit` | 237230 | 181481 | -23.5% |
+| AB | `brackets[2].rate` | 0.13 | 0.12 | -7.7% |
+| AB | `brackets[3].limit` | 355845 | 241974 | -32.0% |
+| AB | `brackets[3].rate` | 0.14 | 0.13 | -7.1% |
+| AB | `brackets[4].limit` | .inf | 362961 | n/a |
+| AB | `brackets[4].rate` | 0.15 | 0.14 | -6.7% |
+| AB | `basicPersonalAmount` | 21885 | 22323 | +2.0% |
+| AB | `spouseAmount.max` | 21885 | 22323 | +2.0% |
+| AB | `propertyTax.rate` | 0.0064861 | 0.0066 | +1.8% |
+| AB | `childBenefit.params.base[0]` | 1469 | 1499 | +2.0% |
+| AB | `childBenefit.params.base[1]` | 2204 | 2248 | +2.0% |
+| AB | `childBenefit.params.base[2]` | 2939 | 2997 | +2.0% |
+| AB | `childBenefit.params.base[3]` | 3674 | 3746 | +2.0% |
+| AB | `childBenefit.params.baseThreshold` | 27024 | 27565 | +2.0% |
+| AB | `childBenefit.params.working[0]` | 752 | 767 | +2.0% |
+| AB | `childBenefit.params.working[1]` | 1437 | 1465 | +1.9% |
+| AB | `childBenefit.params.working[2]` | 1847 | 1883 | +1.9% |
+| AB | `childBenefit.params.working[3]` | 1982 | 2021 | +2.0% |
+| AB | `childBenefit.params.workingThreshold` | 45285 | 46191 | +2.0% |
+| AB | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| AB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| AB | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| AB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| AB | `carbon.heating.amount` | 384.52 | 99.45 | -74.1% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 193 | 225 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 96.5 | 112.5 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 48.25 | 56.25 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 96.5 | 112.5 | +16.6% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 225 | 228 | +1.3% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 112.5 | 114 | +1.3% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 56.25 | 57 | +1.3% |
+| AB | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 112.5 | 114 | +1.3% |
+| AB | `seniorCredits.age.params.maximum` | 6099 | 6221 | +2.0% |
+| AB | `seniorCredits.age.params.threshold` | 45400 | 46308 | +2.0% |
+| AB | `seniorCredits.pension.params.maximum` | 1685 | 1719 | +2.0% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[0].single` | 3792 | 3868 | +2.0% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[0].couple` | 5687 | 5801 | +2.0% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[0].singleRate` | 0.166 | 0.1589 | -4.3% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[0].coupleRate` | 0.1663 | 0.1592 | -4.3% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[1].single` | 3792 | 3868 | +2.0% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[1].couple` | 5687 | 5801 | +2.0% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[1].singleRate` | 0.1558 | 0.1522 | -2.3% |
+| AB | `seniorSupplements[ab-seniors-benefit].params.periods[1].coupleRate` | 0.1561 | 0.1524 | -2.4% |
+| BC | `brackets[0].limit` | 47937 | 49279 | +2.8% |
+| BC | `brackets[1].limit` | 95875 | 98560 | +2.8% |
+| BC | `brackets[2].limit` | 110076 | 113158 | +2.8% |
+| BC | `brackets[3].limit` | 133664 | 137407 | +2.8% |
+| BC | `brackets[4].limit` | 181232 | 186306 | +2.8% |
+| BC | `brackets[5].limit` | 252752 | 259829 | +2.8% |
+| BC | `basicPersonalAmount` | 12580 | 12932 | +2.8% |
+| BC | `spouseAmount.max` | 10772 | 11073 | +2.8% |
+| BC | `spouseAmount.threshold` | 1078 | 1108 | +2.8% |
+| BC | `bcTaxReduction.max` | 547 | 562 | +2.7% |
+| BC | `bcTaxReduction.threshold` | 24338 | 25020 | +2.8% |
+| BC | `propertyTax.rate` | 0.00296818 | 0.003 | +1.1% |
+| BC | `childBenefit.params.max[0]` | 2188 | 1750 | -20.0% |
+| BC | `childBenefit.params.max[1]` | 1375 | 1100 | -20.0% |
+| BC | `childBenefit.params.max[2]` | 1125 | 900 | -20.0% |
+| BC | `childBenefit.params.min[0]` | 969 | 775 | -20.0% |
+| BC | `childBenefit.params.min[1]` | 937 | 750 | -20.0% |
+| BC | `childBenefit.params.min[2]` | 906 | 725 | -20.0% |
+| BC | `childBenefit.params.threshold` | 35902 | 29526 | -17.8% |
+| BC | `childBenefit.params.minThreshold` | 114887 | 94483 | -17.8% |
+| BC | `credits[bc-renters-tax-credit].params.threshold` | 63000 | 64764 | +2.8% |
+| BC | `propertyRelief[bc-home-owner-grant].params.valueThreshold` | 2150000 | 2175000 | +1.2% |
+| BC | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| BC | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| BC | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| BC | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| BC | `carbon.heating.amount` | 185.6 | 48 | -74.1% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 111.75 | 126 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 55.875 | 63 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 27.875 | 31.5 | +13.0% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 55.875 | 63 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].threshold[0]` | 39115 | 41071 | +5.0% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[0].threshold[1]` | 50170 | 57288 | +14.2% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 111.75 | 126 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 55.875 | 63 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 27.875 | 31.5 | +13.0% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 55.875 | 63 | +12.8% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].threshold[0]` | 39115 | 41071 | +5.0% |
+| BC | `carbon.rebates[carbon-rebate-payments].params.payments[1].threshold[1]` | 50170 | 57288 | +14.2% |
+| BC | `seniorCredits.age.params.maximum` | 5641 | 5799 | +2.8% |
+| BC | `seniorCredits.age.params.threshold` | 41993 | 43169 | +2.8% |
+| MB | `propertyTax.rate` | 0.0122769 | 0.0138 | +12.4% |
+| MB | `fuelTax.gasoline` | 0 | 0.125 | n/a |
+| MB | `propertyRelief[mb-renters-affordability-senior].name` | Renters tax credit | Renters affordability tax credit |  |
+| MB | `propertyRelief[mb-renters-affordability-senior].params.ordinary` | 525 | 575 | +9.5% |
+| MB | `propertyRelief[mb-renters-affordability-senior].params.seniorMax` | 825 | 903.57 | +9.5% |
+| MB | `propertyRelief[mb-renters-affordability-senior].params.topUpMax` | 300 | 328.57 | +9.5% |
+| MB | `propertyRelief[mb-renters-affordability-senior].params.rate` | 0.0075 | 0.008214 | +9.5% |
+| MB | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| MB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| MB | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| MB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| MB | `carbon.heating.amount` | 192.43 | 49.77 | -74.1% |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 132 | 150 | +13.6% |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 66 | 75 | +13.6% |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 33 | 37.5 | +13.6% |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 66 | 75 | +13.6% |
+| MB | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| NB | `brackets[0].limit` | 49958 | 51306 | +2.7% |
+| NB | `brackets[1].limit` | 99916 | 102614 | +2.7% |
+| NB | `brackets[2].limit` | 185064 | 190060 | +2.7% |
+| NB | `basicPersonalAmount` | 13044 | 13396 | +2.7% |
+| NB | `spouseAmount.max` | 10223 | 10499 | +2.7% |
+| NB | `spouseAmount.threshold` | 1023 | 1051 | +2.7% |
+| NB | `lowIncomeReduction.params.amount` | 781 | 802 | +2.7% |
+| NB | `lowIncomeReduction.params.threshold` | 21343 | 21920 | +2.7% |
+| NB | `propertyTax.rate` | 0.014231 | 0.0136 | -4.4% |
+| NB | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| NB | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NB | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| NB | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NB | `carbon.heating.amount` | 12.39 | 3.2 | -74.2% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 92 | 95 | +3.3% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 46 | 47.5 | +3.3% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 23 | 23.75 | +3.3% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 46 | 47.5 | +3.3% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 95 | 165 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 47.5 | 82.5 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 23.75 | 41.25 | +73.7% |
+| NB | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 47.5 | 82.5 | +73.7% |
+| NB | `seniorCredits.age.params.maximum` | 5878 | 6037 | +2.7% |
+| NB | `seniorCredits.age.params.threshold` | 43763 | 44945 | +2.7% |
+| NB | `seniorSupplements[nb-low-income-seniors-benefit].params.annual` | 400 | 616 | +54.0% |
+| NL | `brackets[0].limit` | 43198 | 44192 | +2.3% |
+| NL | `brackets[1].limit` | 86395 | 88382 | +2.3% |
+| NL | `brackets[2].limit` | 154244 | 157792 | +2.3% |
+| NL | `brackets[3].limit` | 215943 | 220910 | +2.3% |
+| NL | `brackets[4].limit` | 275870 | 282214 | +2.3% |
+| NL | `brackets[5].limit` | 551739 | 564429 | +2.3% |
+| NL | `brackets[6].limit` | 1103478 | 1128858 | +2.3% |
+| NL | `basicPersonalAmount` | 10818 | 11067 | +2.3% |
+| NL | `spouseAmount.max` | 8840 | 9043 | +2.3% |
+| NL | `spouseAmount.threshold` | 885 | 905 | +2.3% |
+| NL | `lowIncomeReduction.params.individual` | 974 | 997 | +2.4% |
+| NL | `lowIncomeReduction.params.family` | 544 | 557 | +2.4% |
+| NL | `lowIncomeReduction.params.thresholdIndividual` | 23390 | 23928 | +2.3% |
+| NL | `lowIncomeReduction.params.thresholdFamily` | 39551 | 40460 | +2.3% |
+| NL | `childBenefit.params.perChild[0]` | 1825.92 | 1868 | +2.3% |
+| NL | `childBenefit.params.perChild[1]` | 1935.96 | 1980 | +2.3% |
+| NL | `childBenefit.params.perChild[2]` | 2079 | 2127 | +2.3% |
+| NL | `childBenefit.params.perChild[3]` | 2233.92 | 2285 | +2.3% |
+| NL | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| NL | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NL | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| NL | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 164 | 149 | -9.1% |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 82 | 74.5 | -9.1% |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 41 | 37.25 | -9.1% |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 82 | 74.5 | -9.1% |
+| NL | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| NL | `seniorCredits.age.params.maximum` | 6905 | 7064 | +2.3% |
+| NL | `seniorCredits.age.params.threshold` | 37842 | 38712 | +2.3% |
+| NL | `seniorSupplements[nl-seniors-benefit].params.schedules[1].maximum` | 1516 | 1551 | +2.3% |
+| NL | `seniorSupplements[nl-seniors-benefit].params.schedules[1].threshold` | 29402 | 30078 | +2.3% |
+| NS | `brackets[0].limit` | 29590 | 30507 | +3.1% |
+| NS | `brackets[1].limit` | 59180 | 61015 | +3.1% |
+| NS | `brackets[2].limit` | 93000 | 95883 | +3.1% |
+| NS | `brackets[3].limit` | 150000 | 154650 | +3.1% |
+| NS | `dividendTaxCredit.nonEligible` | 0.0299 | 0.015 | -49.8% |
+| NS | `salesTax.rate` | 0.15 | 0.1425 | -5.0% |
+| NS | `salesTax.label` | 15% HST | 14% HST (15% before April 1) |  |
+| NS | `propertyTax.rate` | 0.0111 | 0.0061 | -45.0% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].name` | Halifax property tax exemption (2024/25) | Halifax property tax exemption (2025/26) |  |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[0].through` | 32000 | 33000 | +3.1% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[0].tableFloor` | 160 | 170 | +6.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[0].orderFloor` | 160 | 170 | +6.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[1].through` | 36000 | 37000 | +2.8% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[1].tableFloor` | 340 | 350 | +2.9% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[1].orderFloor` | 340 | 350 | +2.9% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[2].through` | 40000 | 41000 | +2.5% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[2].tableFloor` | 380 | 390 | +2.6% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[2].orderFloor` | 380 | 390 | +2.6% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[3].through` | 44000 | 45000 | +2.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[3].tableFloor` | 420 | 430 | +2.4% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[3].orderFloor` | 420 | 430 | +2.4% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[4].through` | 48000 | 49000 | +2.1% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[4].tableFloor` | 460 | 470 | +2.2% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands[4].orderFloor` | 460 | 470 | +2.2% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.taxBands[0].through` | 2300 | 2500 | +8.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.taxBands[0].maximum` | 1100 | 1200 | +9.1% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.taxBands[1].through` | 3300 | 3500 | +6.1% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.taxBands[1].maximum` | 1200 | 1300 | +8.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.taxBands[2].maximum` | 1300 | 1400 | +7.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[0].through` | 30000 | 32000 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[0].tableFloor` | 150 | 160 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[0].orderFloor` | 150 | 160 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[1].through` | 33750 | 36000 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[1].tableFloor` | 320 | 340 | +6.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[1].orderFloor` | 320 | 340 | +6.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[2].through` | 37500 | 40000 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[2].tableFloor` | 360 | 380 | +5.6% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[2].orderFloor` | 360 | 380 | +5.6% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[3].through` | 41250 | 44000 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[3].tableFloor` | 390 | 420 | +7.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[3].orderFloor` | 390 | 420 | +7.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[4].through` | 45000 | 48000 | +6.7% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[4].tableFloor` | 430 | 460 | +7.0% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands[4].orderFloor` | 430 | 460 | +7.0% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.taxBands[0].through` | 2100 | 2300 | +9.5% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.taxBands[0].maximum` | 1050 | 1100 | +4.8% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.taxBands[1].through` | 3100 | 3300 | +6.5% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.taxBands[1].maximum` | 1150 | 1200 | +4.3% |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.taxBands[2].maximum` | 1250 | 1300 | +4.0% |
+| NS | `propertyRelief[ns-senior-property-rebate].name` | "Nova Scotia seniors' property tax reba… | "Nova Scotia seniors' property tax reba… |  |
+| NS | `childBenefit.params.perChild` | 1525 | 1524.96 | -0.0% |
+| NS | `childBenefit.params.partialOtherChildren` | 762.5 | 762.48 | -0.0% |
+| NS | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| NS | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NS | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| NS | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NS | `carbon.heating.amount` | 15.28 | 3.95 | -74.1% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 124 | 103 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 62 | 51.5 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 31 | 25.75 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 62 | 51.5 | -16.9% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 103 | 110 | +6.8% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 51.5 | 55 | +6.8% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 25.75 | 27.5 | +6.8% |
+| NS | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 51.5 | 55 | +6.8% |
+| NT | `brackets[0].limit` | 50597 | 51964 | +2.7% |
+| NT | `brackets[1].limit` | 101198 | 103930 | +2.7% |
+| NT | `brackets[2].limit` | 164525 | 168967 | +2.7% |
+| NT | `basicPersonalAmount` | 17373 | 17842 | +2.7% |
+| NT | `spouseAmount.max` | 17373 | 17842 | +2.7% |
+| NT | `propertyTax.rate` | 0.00956 | 0.01 | +4.6% |
+| NT | `propertyTax.city` | Yellowknife | Yellowknife (est.) |  |
+| NT | `carbon.heating.amount` | 103.97 | 0 | -100.0% |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 123.25 | 126.25 | +2.4% |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 123.25 | 126.25 | +2.4% |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 123.25 | 126.25 | +2.4% |
+| NT | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 123.25 | 126.25 | +2.4% |
+| NT | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| NT | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NT | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| NT | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NT | `seniorCredits.age.params.maximum` | 8498 | 8727 | +2.7% |
+| NT | `seniorCredits.age.params.threshold` | 44325 | 45522 | +2.7% |
+| NU | `brackets[0].limit` | 53268 | 54707 | +2.7% |
+| NU | `brackets[1].limit` | 106537 | 109413 | +2.7% |
+| NU | `brackets[2].limit` | 173205 | 177881 | +2.7% |
+| NU | `basicPersonalAmount` | 18767 | 19274 | +2.7% |
+| NU | `spouseAmount.max` | 18767 | 19274 | +2.7% |
+| NU | `propertyTax.rate` | 0.02033 | 0.01 | -50.8% |
+| NU | `propertyTax.city` | Iqaluit | Iqaluit (est.) |  |
+| NU | `childBenefit.rateSource` | "Nunavut Anti-Poverty Secretariat commi… | its 2026 Bill 4 (no 2025 source gives t… |  |
+| NU | `propertyRelief[property-relief-not-modelled].params.reason` | Both the separate Iqaluit municipal rou… | "Both the separate Iqaluit municipal ro… |  |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-04 |  |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 77 | 25 | -67.5% |
+| NU | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 77 | 25 | -67.5% |
+| NU | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| NU | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| NU | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| NU | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| NU | `seniorCredits.age.params.maximum` | 11980 | 12303 | +2.7% |
+| NU | `seniorCredits.age.params.threshold` | 44325 | 45522 | +2.7% |
+| ON | `brackets[0].limit` | 51446 | 52886 | +2.8% |
+| ON | `brackets[1].limit` | 102894 | 105775 | +2.8% |
+| ON | `basicPersonalAmount` | 12399 | 12747 | +2.8% |
+| ON | `spouseAmount.max` | 10528 | 10823 | +2.8% |
+| ON | `spouseAmount.threshold` | 1053 | 1082 | +2.8% |
+| ON | `surtax[0][0]` | 5554 | 5710 | +2.8% |
+| ON | `surtax[1][0]` | 7108 | 7307 | +2.8% |
+| ON | `ontarioTaxReduction.base` | 286 | 294 | +2.8% |
+| ON | `ontarioTaxReduction.perChild` | 529 | 544 | +2.8% |
+| ON | `propertyTax.rate` | 0.00715289 | 0.0076 | +6.3% |
+| ON | `childBenefit.params.perChild` | 1680 | 1726.92 | +2.8% |
+| ON | `childBenefit.params.threshold` | 25646 | 26364 | +2.8% |
+| ON | `credits[ontario-sales-tax-credit].params.perPerson` | 360 | 371 | +3.1% |
+| ON | `credits[ontario-sales-tax-credit].params.thresholdSingle` | 27729 | 28506 | +2.8% |
+| ON | `credits[ontario-sales-tax-credit].params.thresholdFamily` | 34661 | 35632 | +2.8% |
+| ON | `credits[ontario-energy-property-tax-credit].params.energyMax` | 277 | 285 | +2.9% |
+| ON | `credits[ontario-energy-property-tax-credit].params.propertyBase` | 69 | 71 | +2.9% |
+| ON | `credits[ontario-energy-property-tax-credit].params.propertyMax` | 902 | 927 | +2.8% |
+| ON | `credits[ontario-energy-property-tax-credit].params.thresholdSingle` | 27729 | 28506 | +2.8% |
+| ON | `credits[ontario-energy-property-tax-credit].params.thresholdFamily` | 34661 | 35632 | +2.8% |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params.energyMax` | 277 | 285 | +2.9% |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params.propertyBase` | 589 | 606 | +2.9% |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params.propertyMax` | 555 | 570 | +2.7% |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params.thresholdSingle` | 34661 | 35632 | +2.8% |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params.thresholdFamily` | 41594 | 42758 | +2.8% |
+| ON | `propertyRelief[toronto-property-tax-increase-cancellation].params.incomeLimit` | 57112 | 60000 | +5.1% |
+| ON | `propertyRelief[toronto-property-tax-increase-cancellation].params.firstTimeIncreaseRate` | 0.095 | 0.069 | -27.4% |
+| ON | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| ON | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| ON | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| ON | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| ON | `carbon.heating.amount` | 227.57 | 58.86 | -74.1% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 122 | 140 | +14.8% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 61 | 70 | +14.8% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 30.5 | 35 | +14.8% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 61 | 70 | +14.8% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 140 | 151 | +7.9% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 70 | 75.5 | +7.9% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 35 | 37.75 | +7.9% |
+| ON | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 70 | 75.5 | +7.9% |
+| ON | `seniorCredits.age.params.maximum` | 6054 | 6223 | +2.8% |
+| ON | `seniorCredits.age.params.threshold` | 45068 | 46330 | +2.8% |
+| ON | `seniorCredits.pension.params.maximum` | 1714 | 1762 | +2.8% |
+| PE | `brackets[0].limit` | 32656 | 33328 | +2.1% |
+| PE | `brackets[0].rate` | 0.0965 | 0.095 | -1.6% |
+| PE | `brackets[1].limit` | 64313 | 64656 | +0.5% |
+| PE | `brackets[1].rate` | 0.1363 | 0.1347 | -1.2% |
+| PE | `brackets[2].rate` | 0.1665 | 0.166 | -0.3% |
+| PE | `brackets[3].rate` | 0.18 | 0.1762 | -2.1% |
+| PE | `brackets[4].rate` | 0.1875 | 0.19 | +1.3% |
+| PE | `basicPersonalAmount` | 13500 | 14650 | +8.5% |
+| PE | `spouseAmount.max` | 11466 | 12443 | +8.5% |
+| PE | `spouseAmount.threshold` | 1147 | 1244 | +8.5% |
+| PE | `lowIncomeReduction.params.threshold` | 21500 | 22650 | +5.3% |
+| PE | `childBenefit.params.bands[0][1]` | 180 | 360 | +100.0% |
+| PE | `childBenefit.params.bands[1][1]` | 120 | 240 | +100.0% |
+| PE | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| PE | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| PE | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| PE | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 120 | 110 | -8.3% |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 60 | 55 | -8.3% |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 30 | 27.5 | -8.3% |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 60 | 55 | -8.3% |
+| PE | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| PE | `seniorCredits.age.params.maximum` | 5595 | 6510 | +16.4% |
+| PE | `seniorCredits.age.params.threshold` | 33740 | 36600 | +8.5% |
+| QC | `brackets[0].limit` | 51780 | 53255 | +2.8% |
+| QC | `brackets[1].limit` | 103545 | 106495 | +2.8% |
+| QC | `brackets[2].limit` | 126000 | 129590 | +2.8% |
+| QC | `basicPersonalAmount` | 18056 | 18571 | +2.9% |
+| QC | `healthServicesFund.params.threshold` | 17630 | 18130 | +2.8% |
+| QC | `healthServicesFund.params.upperThreshold` | 61315 | 63060 | +2.8% |
+| QC | `quebec.workerDeduction.max` | 1380 | 1420 | +2.9% |
+| QC | `quebec.livingAlone.max` | 2069 | 2128 | +2.9% |
+| QC | `quebec.livingAlone.threshold` | 40925 | 42090 | +2.8% |
+| QC | `propertyTax.rate` | 0.007043 | 0.009 | +27.8% |
+| QC | `propertyTax.note` | school tax is billed separately | school tax may be extra |  |
+| QC | `childBenefit.params.max` | 2923 | 3006 | +2.8% |
+| QC | `childBenefit.params.maxSingleParent` | 1026 | 1055 | +2.8% |
+| QC | `childBenefit.params.min` | 1163 | 1196 | +2.8% |
+| QC | `childBenefit.params.minSingleParent` | 409 | 421 | +2.9% |
+| QC | `childBenefit.params.thresholdSingle` | 42136 | 43280 | +2.7% |
+| QC | `childBenefit.params.thresholdCouple` | 57822 | 59369 | +2.7% |
+| QC | `childBenefit.params.schoolSupplies` | 121 | 124 | +2.5% |
+| QC | `credits[quebec-solidarity-tax-credit].params.qstAdult` | 346 | 356 | +2.9% |
+| QC | `credits[quebec-solidarity-tax-credit].params.qstSpouse` | 346 | 356 | +2.9% |
+| QC | `credits[quebec-solidarity-tax-credit].params.qstAlone` | 164 | 169 | +3.0% |
+| QC | `credits[quebec-solidarity-tax-credit].params.housingCouple` | 863 | 888 | +2.9% |
+| QC | `credits[quebec-solidarity-tax-credit].params.housingSingle` | 711 | 731 | +2.8% |
+| QC | `credits[quebec-solidarity-tax-credit].params.child` | 151 | 155 | +2.6% |
+| QC | `credits[quebec-solidarity-tax-credit].params.threshold` | 41150 | 42325 | +2.9% |
+| QC | `credits[quebec-work-premium].params.single[2]` | 12334 | 12620 | +2.3% |
+| QC | `credits[quebec-work-premium].params.couple[2]` | 19092 | 19534 | +2.3% |
+| QC | `credits[quebec-work-premium].params.parent[2]` | 12334 | 12620 | +2.3% |
+| QC | `credits[quebec-work-premium].params.coupleKids[2]` | 19092 | 19534 | +2.3% |
+| QC | `childcareCredit.params.annualYoung` | 11935 | 12275 | +2.8% |
+| QC | `childcareCredit.params.annualOther` | 6010 | 6180 | +2.8% |
+| QC | `childcareCredit.params.annualSevere` | 16335 | 16800 | +2.8% |
+| QC | `childcareCredit.params.rates[0][0]` | 24110 | 24795 | +2.8% |
+| QC | `childcareCredit.params.rates[1][0]` | 42515 | 43725 | +2.8% |
+| QC | `childcareCredit.params.rates[2][0]` | 44085 | 45340 | +2.8% |
+| QC | `childcareCredit.params.rates[3][0]` | 45670 | 46970 | +2.8% |
+| QC | `childcareCredit.params.rates[4][0]` | 47225 | 48570 | +2.8% |
+| QC | `childcareCredit.params.rates[5][0]` | 48805 | 50195 | +2.8% |
+| QC | `childcareCredit.params.rates[6][0]` | 116515 | 119835 | +2.8% |
+| QC | `propertyRelief[qc-senior-municipal-tax-increase-grant].params.familyIncomeLimit` | 61200 | 62900 | +2.8% |
+| QC | `seniorCredits.params.ageAmount` | 3798 | 3906 | +2.8% |
+| QC | `seniorCredits.params.retirementMaximum` | 3374 | 3470 | +2.8% |
+| QC | `seniorCredits.params.livingAlone` | 2069 | 2128 | +2.9% |
+| QC | `seniorCredits.params.familyThreshold` | 40925 | 42090 | +2.8% |
+| QC | `seniorSupplements[qc-senior-assistance].params.singleThreshold` | 27065 | 27835 | +2.8% |
+| QC | `seniorSupplements[qc-senior-assistance].params.coupleThreshold` | 44015 | 45270 | +2.9% |
+| QC | `seniorSupplements[qc-senior-assistance].params.rate` | 0.0531 | 0.054 | +1.7% |
+| SK | `brackets[0].limit` | 52057 | 53463 | +2.7% |
+| SK | `brackets[1].limit` | 148734 | 152750 | +2.7% |
+| SK | `basicPersonalAmount` | 18491 | 19491 | +5.4% |
+| SK | `spouseAmount.max` | 18491 | 19491 | +5.4% |
+| SK | `spouseAmount.threshold` | 1850 | 1949 | +5.4% |
+| SK | `childAmount.perChild` | 7015 | 7704 | +9.8% |
+| SK | `propertyTax.rate` | 0.010716096728 | 0.0134 | +25.0% |
+| SK | `credits[sk-low-income-tax-credit].params.adult` | 398 | 429 | +7.8% |
+| SK | `credits[sk-low-income-tax-credit].params.spouse` | 398 | 429 | +7.8% |
+| SK | `credits[sk-low-income-tax-credit].params.child` | 157 | 169 | +7.6% |
+| SK | `credits[sk-low-income-tax-credit].params.rate` | 0.02750043356539405 | 0.02884 | +4.9% |
+| SK | `credits[sk-low-income-tax-credit].params.threshold` | 37584 | 38588 | +2.7% |
+| SK | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| SK | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| SK | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| SK | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 170 | 188 | +10.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 85 | 94 | +10.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 42.5 | 47 | +10.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 85 | 94 | +10.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 188 | 206 | +9.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 94 | 103 | +9.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 47 | 51.5 | +9.6% |
+| SK | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 94 | 103 | +9.6% |
+| SK | `seniorCredits.age.params.maximum` | 5633 | 5785 | +2.7% |
+| SK | `seniorCredits.age.params.threshold` | 41933 | 43066 | +2.7% |
+| SK | `seniorCredits.supplementary.params.amount` | 1487 | 2028 | +36.4% |
+| YT | `brackets[0].limit` | 55867 | 57375 | +2.7% |
+| YT | `brackets[1].limit` | 111733 | 114750 | +2.7% |
+| YT | `brackets[2].limit` | 173205 | 177882 | +2.7% |
+| YT | `propertyTax.rate` | 0.01076 | 0.01 | -7.1% |
+| YT | `propertyTax.city` | Whitehorse | Whitehorse (est.) |  |
+| YT | `childBenefit.params.perChild` | 918 | 936.96 | +2.1% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].child` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].firstChild` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].date` | 2024-04-01 | 2025-04-01 |  |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].adult` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].spouse` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].child` | 93 | 77.5 | -16.7% |
+| YT | `carbon.rebates[carbon-rebate-payments].params.payments[1].firstChild` | 93 | 77.5 | -16.7% |
+| YT | `carbon.gasoline[0].from` | 2024-01-01 | 2025-01-01 |  |
+| YT | `carbon.gasoline[0].rate` | 0.1431 | 0.1761 | +23.1% |
+| YT | `carbon.gasoline[1].from` | 2024-04-01 | 2025-04-01 |  |
+| YT | `carbon.gasoline[1].rate` | 0.1761 | 0 | -100.0% |
+
+</details>
+
+<details><summary>111 unchanged values opted out</summary>
+
+| File | In | Unchanged values | Why |
+|---|---|---|---|
+| federal | `gisAllowance.params` | `allowanceMinimumAge` 60, `allowanceEndAge` 65, `effectiveMonthOffset` 1, `earningsExemption` 5000, `partialExemptionRange` 10000, `excessDividendCreditMultiplier` 3, `singleIncomeStep` 24, `coupleIncomeStep` 48, `singleTopUpThreshold` 2000, `coupleTopUpThreshold` 4000, `singleTopUpStep` 48, `coupleTopUpStep` 96, `monthlyReduction` 1, `pensionRounding` 4, `allowancePensionRounding` 3, `allowanceReduction` 3 | not indexed comment |
+| AB | `childBenefit.params` | `workingFloor` 2760, `minAnnual` 10 | not indexed comment |
+| BC | `propertyRelief[bc-home-owner-grant].params` | `seniorAge` 65 | not indexed comment |
+| BC | `propertyRelief[bc-home-owner-grant].params.standard` | `ordinary` 570, `senior` 845 | not indexed comment |
+| BC | `propertyRelief[bc-home-owner-grant].params.northernRural` | `ordinary` 770, `senior` 1045 | not indexed comment |
+| BC | `propertyRelief[bc-home-owner-grant].params.minimumRemaining` | `ordinary` 350, `senior` 100 | not indexed comment |
+| BC | `propertyRelief[bc-home-owner-grant].params` | `reductionPerThousand` 5 | not indexed comment |
+| BC | `propertyRelief[bc-low-income-grant-supplement].params` | `seniorAge` 65, `fullIncomeLimit` 30000, `halfIncomeLimit` 32000, `minimumPayable` 25 | not indexed comment |
+| BC | `propertyRelief[bc-low-income-grant-supplement].params.deductions` | `partner` 3000, `perSenior` 3000, `perChild` 3000 | not indexed comment |
+| MB | `brackets` | `[0].limit` 47000, `[1].limit` 100000 | bracketsFrozenSince: 2025 |
+| MB | `familyTaxBenefit.params` | `basic` 2065, `dependant` 2065, `child` 2752, `childThrough` 18 | not indexed comment |
+| MB | `propertyRelief[mb-renters-affordability-senior].params` | `seniorAge` 65 | not indexed comment |
+| NL | `childBenefit.params` | `threshold` 17397 | not indexed comment |
+| NL | `propertyRelief[stjohns-senior-property-reduction].params` | `seniorAge` 65, `survivorAge` 60 | not indexed comment |
+| NS | `lowIncomeReduction.params` | `individual` 300, `spouse` 300, `child` 165, `threshold` 15000 | not indexed comment |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.current.bands` | `[0].share` 1 | not indexed comment |
+| NS | `propertyRelief[halifax-low-income-property-exemption].params.preceding.bands` | `[0].share` 1 | not indexed comment |
+| NS | `propertyRelief[ns-senior-property-rebate].params` | `seniorAge` 65, `gisAgeYearOffset` 1, `allowanceAge` 60, `minimum` 15, `maximum` 800 | not indexed comment |
+| NT | `childBenefit.params` | `under6[1]` 815, `under6[2]` 1467, `under6[3]` 1997, `under6[4]` 2445, `under6More` 367, `over6[1]` 652, `over6[2]` 1174, `over6[3]` 1597, `over6[4]` 1956, `over6More` 293, `fullUpTo` 30000, `endsAt` 80000 | not indexed comment |
+| NT | `propertyRelief[nwt-yellowknife-senior-property-relief].params` | `seniorAge` 65, `municipalMaximum` 1000, `territorialMatch` 1 | not indexed comment |
+| ON | `lift` | `max` 875, `threshold` 32500, `familyThreshold` 65000 | not indexed comment |
+| ON | `payroll` | `healthPremium[0][0]` 200000, `healthPremium[0][1]` 750, `healthPremium[0][3]` 900, `healthPremium[1][0]` 72000, `healthPremium[1][1]` 600, `healthPremium[1][3]` 750, `healthPremium[2][0]` 48000, `healthPremium[2][1]` 450, `healthPremium[2][3]` 600, `healthPremium[3][0]` 36000, `healthPremium[3][1]` 300, `healthPremium[3][3]` 450, `healthPremium[4][0]` 20000, `healthPremium[4][3]` 300 | not indexed comment |
+| ON | `propertyRelief[ontario-senior-homeowners-property-grant].params` | `ageAtPriorYearEnd` 64, `maximum` 500 | not indexed comment |
+| ON | `propertyRelief[ontario-senior-homeowners-property-grant].params.minimum` | `amount` 25 | not indexed comment |
+| ON | `propertyRelief[ontario-senior-homeowners-property-grant].params.threshold` | `single` 35000, `couple` 45000 | not indexed comment |
+| ON | `propertyRelief[ontario-senior-homeowners-property-grant].params.cutoff` | `single` 50000, `couple` 60000 | not indexed comment |
+| ON | `propertyRelief[ontario-energy-property-tax-credit-senior-overlap].params` | `ageAtPriorYearEnd` 64 | not indexed comment |
+| ON | `propertyRelief[toronto-property-tax-increase-cancellation].params` | `seniorAge` 65, `allowanceAge` 60, `assessmentLimit` 975000, `minimum` 10 | not indexed comment |
+| QC | `pensionSplitting.params` | `minimumTransferorAge` 65 | not indexed comment |
+| QC | `healthServicesFund.params` | `firstCap` 150, `max` 1000 | not indexed comment |
+| QC | `propertyRelief[qc-senior-municipal-tax-increase-grant].params` | `ageAtPriorYearEnd` 65, `ownershipYears` 15, `newRollMaximum` 500 | not indexed comment |
+| YT | `childBenefit.params` | `threshold` 35000 | not indexed comment |
+| YT | `propertyRelief[yukon-home-owners-grant].params` | `seniorAge` 65, `residenceDays` 184 | not indexed comment |
+| YT | `propertyRelief[yukon-home-owners-grant].params.ordinary` | `maximum` 450, `lowBillBelow` 200, `minimumRemaining` 100 | not indexed comment |
+| YT | `propertyRelief[yukon-home-owners-grant].params.senior` | `maximum` 500 | not indexed comment |
+
+</details>

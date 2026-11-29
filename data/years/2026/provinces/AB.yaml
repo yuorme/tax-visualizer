@@ -31,10 +31,10 @@ childBenefit:
     baseThreshold: 28116
     working: [782, 1494, 1920, 2061]
     workingRate: 0.15
-    workingFloor: 2760
+    workingFloor: 2760   # not indexed (Alberta Personal Income Tax Act, s. 44.2(2))
     workingThreshold: 47115
     workingPhaseOut: [0.034, 0.0649, 0.0834, 0.0895]
-    minAnnual: 10                      # positive combined annual entitlement below $10 is raised to $10
+    minAnnual: 10   # not indexed (Alberta Personal Income Tax Act, s. 30.2(4), fixed positive annual minimum)
 sources:
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}

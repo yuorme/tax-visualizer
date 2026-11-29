@@ -27,6 +27,7 @@ driving: {distance: 11000, estimated: true}
 childBenefit:
   name: NWT Child Benefit
   program: nwt-child-benefit-age-groups
+  # Not indexed for July 2026 to June 2027 (NWT Finance annual table and CRA T4114-26).
   params:
     # Exact annual amounts from NWT Finance; count each age group separately.
     # T4114-26 confirms continuity for July 2026 to June 2027; apply to current-year income.

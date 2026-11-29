@@ -1,0 +1,91 @@
+Title: NL Income Support Policy Manual, July 2025 child benefit rates
+URL: https://www.gov.nl.ca/sswb/policymanual/files/policymanual-pdf-is-other-child-benefit.pdf
+Fetched: 2026-11-29
+SHA-256 of the original: f5b972c07d7934bc9028885d6dcf0939b85d39680664b14d0dbfe9ab3a878777
+Publication date modified: 2025-07-03
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Income and Employment Support
+Policy and Procedure Manual
+Chapter 10: Information on Other Related Income Support Programs
+(iii) Newfoundland and Labrador Child Benefit
+Intent: To provide a basic overview of the Newfoundland and Labrador
+Child Benefit (NLCB).
+Act:
+(if applicable)
+N/A
+Regulations: N/A
+Overview:
+(if applicable)
+• The NLCB is an indexed child benefit financed by the
+Government of Newfoundland and Labrador to assist low-
+income families, including families receiving Income Support
+benefits, to help raise their children.
+• The NLCB was developed by the Department through
+funding from the Income Support Program to cover the cost.
+• There is no separate application for the NLCB. It is delivered
+by the Canada Revenue Agency (CRA) as part of the
+Canada Child Benefit (CCB) around the 20th of each month.
+• If a family’s income is below the income threshold and the
+family is residing in Newfoundland and Labrador, the family
+will automatically receive the NLCB.
+• Families are to notify the Canada Revenue Agency (CRA) of
+any changes in the family status and the addition or reduction
+of the number of children in the household.
+• Families with family “adjusted net income” i.e. line 236 less
+than $17,397 will receive the maximum NLCB, while families
+with adjusted net income between $17,397 and $28,990 will
+receive a reduced benefit.
+• Families with “adjusted net income” i.e., line 236 greater
+than $28,990 are not entitled to receive the NLCB.
+• The NLCB cannot be garnished; however, families can
+voluntarily use these benefits to pay off an outstanding debt
+to the Canada Revenue Agency.
+• In the case of an overpayment of the NLCB, the rate of
+recovery is 50% of the monthly NLCB.
+• Families eligible for at least $1.00 of NLCB who have a child
+under the age five are also automatically entitled to receive
+
+--- PDF page 2 of 3 ---
+
+Income and Employment Support
+Policy and Procedure Manual
+the Prenatal – Early Childhood Nutrition Supplement
+(PECNS) of $150 per month.
+• The table below illustrates the maximum amounts an eligible
+family can receive for the NLCB for the current year based on
+the number of children in the family:
+Newfoundland and Labrador Child Benefit
+(NLCB)
+Monthly Maximum Rates
+July 2025
+Number of children NLCB Amount*
+1 child $155.67
+2 children $320.67
+3 children $497.92
+4 children $668.33
+5 children $878.75
+6 children $1,069.17
+7 children $1,259.58
+*An additional amount of $150 per month (Prenatal - Early
+Childhood Nutrition Supplement) is added to the NLCB for
+each child under 5 years of age.
+Note: Benefit amounts may vary slightly due to different
+monthly rounding amounts.
+• For information regarding the Canada Child Benefit please
+see Canada Child Benefit.
+• For information on the Child Benefit Adjustment, please see
+Child Benefit Adjustment.
+Policy: N/A
+Procedure: N/A
+
+--- PDF page 3 of 3 ---
+
+Income and Employment Support
+Policy and Procedure Manual
+Authority Level: N/A
+Date revised: July 03, 2025

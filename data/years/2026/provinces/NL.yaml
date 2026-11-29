@@ -20,7 +20,7 @@ claimants:
 lowIncomeReduction:
   program: nl-low-income-reduction
   params: {individual: 842, family: 563, rate: 0.16, thresholdIndividual: 24191, thresholdFamily: 40905}
-  estimated: true   # family threshold is 2025's indexed by 2%
+  estimated: true   # thresholds are the 2025 NL428 amounts indexed by 1.1%, rounded to whole dollars
 salesTax: {rate: 0.15, label: "15% HST"}
 propertyTax: {rate: 0.0091, city: "St. John's"}
 propertyRelief:
@@ -44,9 +44,13 @@ fuelTax:
 driving: {distance: 15100, estimated: true}
 childBenefit:
   name: NL Child Benefit
-  program: nl-child-benefit
-  params: {perChild: [1888, 2002, 2150, 2310], fullUpTo: 20397, endsAt: 38193}   # 1st, 2nd, 3rd, each later child
-  estimated: true   # straight-line taper between the published start and end incomes
+  program: nl-child-benefit-reduction
+  # NLR 16/26 raises the threshold and replaces the reduction rates on July 1, 2026.
+  params:
+    perChild: [1888, 2002, 2150, 2310]   # 1st, 2nd, 3rd, each later child
+    threshold: 20397
+    rate: [0.1061, 0.2186, 0.3394]
+    additionalRate: 0.1298
 credits:
   - name: NL income supplement
     program: nl-income-supplement
@@ -57,6 +61,10 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 sources:
+  - {label: "NLR 16/26, ss. 1–2 (child-benefit taper from July 2026)", url: "https://www.assembly.nl.ca/legislation/sr/annualregs/2026/nr260016.htm"}
+  - {label: "Government of Newfoundland and Labrador, annual child-benefit maxima from July 2026", url: "https://www.gov.nl.ca/sswb/income-support/child/"}
+  - {label: "NLR 18/26, s. 3 (2025 and 2026 low-income tax reduction amounts)", url: "https://www.assembly.nl.ca/Legislation/sr/regulations/rc260018.htm"}
+  - {label: "CRA T4032NL July 2026, Newfoundland and Labrador indexing for 2026 (1.1%)", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nl-july/t4032nl-july-general-information.html"}
   - {label: "St. John's, 2026 tax rates and seniors' 25% reduction (water charged separately)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/tax-rates/"}
   - {label: "St. John's, seniors' tax reductions (GIS or Allowance for the Survivor)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"}
   - {label: "Amounts that are not reported or taxed", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html"}
