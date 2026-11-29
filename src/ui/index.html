@@ -117,38 +117,15 @@
       </section>
       <section class="control" aria-label="Scenario inputs">
         <div class="scenario-head"><h2>Your scenario</h2></div>
-        <fieldset class="tabbar" id="tabbar" aria-label="Scenario topics">
-          <button type="button" id="tab-income" data-tab="income" aria-expanded="false" aria-controls="panel-income"><b id="tab-income-name">Income</b><span class="custom-marker" hidden>Custom</span><small id="tab-income-sum"></small></button>
-          <button type="button" id="tab-retirement" data-tab="retirement" aria-expanded="false" aria-controls="panel-retirement"><b id="tab-retirement-name">Retirement</b><span class="custom-marker" hidden>Custom</span><small id="tab-retirement-sum"></small></button>
-          <button type="button" id="tab-family" data-tab="family" aria-expanded="false" aria-controls="panel-family"><b id="tab-family-name">Household</b><span class="custom-marker" hidden>Custom</span><small id="tab-family-sum"></small></button>
-          <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home &amp; car</b><span class="custom-marker" hidden>Custom</span><small id="tab-home-sum"></small></button>
-        </fieldset>
-        <div class="editor-head"><h3 id="editor-title">Income</h3>
-          <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
-          </fieldset>
-        </div>
-        <p id="topic-note"></p>
         <fieldset class="people" id="people" aria-label="Household members">
         </fieldset>
-        <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
+        <div class="quick-pay">
           <div class="field">
-            <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions under Income → Advanced. Net business profit goes in Self-employment income in the Income tab. Interest and rental income go under Income → Advanced. Enter domestic pensions and withdrawals in Retirement." aria-label="About employment income">i</button>
+            <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions under Deductions. Net business profit goes in Self-employment income under Other income. Interest and rental income go under Other income. Enter domestic pensions and withdrawals in Retirement." aria-label="About employment income">i</button>
             </div>
             <div class="money"><span>$</span><input id="income" inputmode="numeric" autocomplete="off" value="75,000"><span class="per">a year</span>
             </div>
           </div>
-          <div class="inc-slider">
-            <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
-            <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true">
-            </div>
-          </div>
-          <div class="field business-income">
-            <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button>
-            </div>
-            <div class="money md"><span>$</span><input id="self-employment" inputmode="decimal" autocomplete="off" placeholder="0"><span class="per">a year</span>
-            </div>
-          </div>
-          <div class="advanced-fields">
             <div class="field ded">
               <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button>
               </div>
@@ -177,6 +154,31 @@
                 </div>
               </details>
             </div>
+          <div class="inc-slider">
+            <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
+            <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true">
+            </div>
+          </div>
+        </div>
+        <fieldset class="tabbar" id="tabbar" aria-label="Scenario topics">
+          <button type="button" id="tab-income" data-tab="income" aria-expanded="false" aria-controls="panel-income"><b id="tab-income-name">Other income</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-income-sum"></small></button>
+          <button type="button" id="tab-retirement" data-tab="retirement" aria-expanded="false" aria-controls="panel-retirement"><b id="tab-retirement-name">Retirement</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-retirement-sum"></small></button>
+          <button type="button" id="tab-family" data-tab="family" aria-expanded="false" aria-controls="panel-family"><b id="tab-family-name">Household</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-family-sum"></small></button>
+          <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-home-sum"></small></button>
+          <button type="button" id="tab-driving" data-tab="driving" aria-expanded="false" aria-controls="panel-driving"><b id="tab-driving-name">Driving</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-driving-sum"></small></button>
+        </fieldset>
+        <div class="editor-head"><h3 id="editor-title">Income</h3>
+          <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
+          </fieldset>
+        </div>
+        <div id="topic-note"><span id="topic-hint"></span> <button type="button" class="linkbtn" id="show-setting" hidden>Show</button></div>
+        <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
+          <div class="field business-income">
+            <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button>
+            </div>
+            <div class="money md"><span>$</span><input id="self-employment" inputmode="decimal" autocomplete="off" placeholder="0"><span class="per">a year</span>
+            </div>
+          </div>
             <div class="panel-head"><b class="panel-title" id="other-title">Other income</b><button type="button" class="info" data-note="otherIncome" aria-label="About other income">i</button><span class="panel-sum" id="other-sum">none added</span>
             </div>
             <div class="invest-grid one">
@@ -194,14 +196,14 @@
             </div>
             <div class="panel-head"><b class="panel-title" id="invest-title">Investment income</b><button type="button" class="info" data-tip="Capital gains and dividends from investments held in a non-registered (taxable) account. In Manual, interest goes under Other income above. In Portfolio, bond interest comes from the portfolio, so leave it out of Other income. Income inside a TFSA isn't taxed at all, and taxable domestic RRSP/RRIF receipts go under Retirement income. CRA taxes investment income to whoever supplied the money, regardless of whose name is on the account." aria-label="About investment income">i</button><span class="panel-sum">Non-registered accounts · <span id="invest-sum">none added</span></span>
             </div>
-            <div class="sub-row">
+            <div class="sub-row advanced-fields">
               <fieldset class="seg" aria-label="How to enter investment income">
                 <button type="button" id="invest-view-manual" data-invest-view="manual" aria-pressed="true">Manual</button>
                 <button type="button" id="invest-view-portfolio" data-invest-view="portfolio" aria-pressed="false">Portfolio</button>
               </fieldset>
               <button type="button" class="info" data-note="portfolioView" aria-label="About manual and portfolio entry">i</button>
             </div>
-            <div class="pf-body" id="pf-body" hidden>
+            <div class="advanced-fields pf-body" id="pf-body" hidden>
               <div class="field">
                 <div class="lbl-row"><label class="lbl" for="pf-value">Portfolio value</label><button type="button" class="info" data-note="portfolioValue" aria-label="About portfolio value">i</button>
                 </div>
@@ -253,7 +255,7 @@
                 <div class="scale" data-for="ed-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true">
                 </div>
               </div>
-              <div class="field manual-only">
+              <div class="field advanced-fields manual-only">
                 <div class="lbl-row"><label class="lbl" for="nd">Non-eligible dividends</label><button type="button" class="info" data-note="nonEligibleDividends" aria-label="About non-eligible dividends">i</button>
                 </div>
                 <div class="money sm"><span>$</span><input id="nd" class="inv" inputmode="numeric" autocomplete="off" value="0">
@@ -262,7 +264,7 @@
                 <div class="scale" data-for="nd-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true">
                 </div>
               </div>
-              <div class="field">
+              <div class="field advanced-fields">
                 <div class="lbl-row manual-only"><label class="lbl" for="fd">Foreign dividends</label><button type="button" class="info" data-note="foreignDividends" aria-label="About foreign dividends">i</button>
                 </div>
                 <div class="money sm manual-only"><span>$</span><input id="fd" class="inv" inputmode="numeric" autocomplete="off" value="0">
@@ -275,7 +277,6 @@
                 </div>
               </div>
             </div>
-          </div>
         </section>
         <section class="tab-panel" id="panel-retirement" aria-labelledby="tab-retirement-name" hidden>
           <div id="retirement-details">
@@ -367,7 +368,7 @@
             </div>
             <div id="senior-rows">
             </div>
-            <button type="button" class="linkbtn" id="senior-add">Add receipt</button>
+            <button type="button" class="linkbtn" id="senior-add">Add pension or RRIF income</button>
           </div>
         </section>
         <section class="tab-panel" id="panel-family" aria-labelledby="tab-family-name" hidden>
@@ -404,7 +405,6 @@
               <div class="scale" data-for="spend-range" data-ticks="0,2000,4000,6000,8000,10000" aria-hidden="true">
               </div>
             </div>
-            <div class="advanced-fields">
               <div class="field care-monthly" id="childcare-costs" hidden>
                 <div class="lbl-row"><label class="lbl" for="childcare-monthly">Childcare costs</label><button type="button" class="info" id="childcare-info" data-tip="Average monthly eligible childcare costs across the whole year, after fee subsidies and reimbursements. Do not subtract advance tax-credit payments. These costs are separate from taxable household spending." aria-label="About childcare costs">i</button>
                 </div>
@@ -416,6 +416,7 @@
                 <div id="childcare-fields">
                 </div>
               </details>
+              <details id="credit-settings" class="care-details"><summary>Tax credits · <span id="credit-summary">Included</span></summary>
               <div class="switch-wrap">
                 <label class="switch" for="bpa-toggle">
                   <input type="checkbox" id="bpa-toggle" checked>
@@ -434,7 +435,7 @@
                 </label>
                 <table class="cred-list" id="cred-list"></table>
               </div>
-            </div>
+              </details>
           </div>
         </section>
         <section class="tab-panel" id="panel-home" aria-labelledby="tab-home-name" hidden>
@@ -633,6 +634,8 @@
               </div>
             </div>
           </div>
+        </section>
+        <section class="tab-panel" id="panel-driving" aria-labelledby="tab-driving-name" hidden>
           <div id="driving-fields">
             <div class="panel-head"><b class="panel-title" id="driving-tax-title">Fuel tax</b><button type="button" class="info" data-note="fuel" aria-label="About gasoline taxes">i</button><span class="panel-sum" id="fuel-sum">none</span>
             </div>

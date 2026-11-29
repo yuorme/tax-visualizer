@@ -169,7 +169,7 @@ type Metric = "pct" | "usd";
 type Sort = "rate" | "geo";
 type View = "home" | "dest";
 /** The tabs under the basic inputs; each opens one panel (#tabbar, #panel-<tab>). */
-const TABS = ["income", "retirement", "family", "home"] as const;
+const TABS = ["income", "retirement", "family", "home", "driving"] as const;
 type Tab = (typeof TABS)[number];
 const isTab = (t: unknown): t is Tab => TABS.some(x => x === t);
 /** Own: the home value is used (property tax). Rent: the rent is used (rent-based credits). */
@@ -589,8 +589,8 @@ try {
     if (isTab(s.tab)) tab = s.tab;
     else if (s.tab === "credits" || s.credOpen === true) {
       tab = "family";
-      levels.set(tab, true);
-    } else if (s.tab === "driving" || s.propOpen === true) tab = "home";
+      $<HTMLDetailsElement>("credit-settings").open = true;
+    } else if (s.propOpen === true) tab = "home";
     if (s.metric === "usd") metric = "usd";
     const adjustment = s.spendingAdjustment ?? s.frug;
     if (isNum(adjustment) && adjustment >= -100 && adjustment <= 1000000) spendingAdjustment = adjustment;
@@ -598,7 +598,8 @@ try {
   }
 } catch {}
 if (dest === home) dest = home === "AB" ? "BC" : "AB";
-$("driving-fields").hidden = !DRIVING;
+$("tab-driving").hidden = !DRIVING;
+if (!DRIVING && tab === "driving") tab = "home";
 function scenarioState() {
   return {
     v: 3,
@@ -728,7 +729,8 @@ yearSelect.addEventListener("change", () => {
   P = provinceViews();
   DRIVING = F.driving != null;
   TREATY_WH = F.investment.foreignWithholding.usTreaty;
-  $("driving-fields").hidden = !DRIVING;
+  $("tab-driving").hidden = !DRIVING;
+  if (!DRIVING && tab === "driving") tab = "home";
   $("tip").hidden = true;
   renderYearNotes();
   showTab();
@@ -773,7 +775,8 @@ colsEl.addEventListener("focusin", event => {
 });
 colsEl.addEventListener("keydown", event => {
   const buttons = [...colsEl.querySelectorAll<HTMLButtonElement>("button.code")];
-  const index = buttons.findIndex(button => button === event.target);
+  if (!(event.target instanceof HTMLButtonElement)) return;
+  const index = buttons.indexOf(event.target);
   if (index < 0) return;
   const positions: Record<string, number> = {
     ArrowLeft: (index + buttons.length - 1) % buttons.length,
@@ -796,10 +799,11 @@ function axisMax(top: number) {
 
 // Level is a reading preference. Shared values determine the starting level for each topic.
 const topics = {
-  income: "Income",
+  income: "Other income",
   retirement: "Retirement",
   family: "Household",
-  home: "Home & car",
+  home: "Home",
+  driving: "Driving",
 } as const;
 
 function creditExceptions() {
@@ -840,8 +844,8 @@ function refinements(): Record<Tab, string[]> {
     Object.entries(territorialReliefDefaults()).some(([key, value]) => territorialRelief[key] !== value)
   )
     housing.push("property relief");
-  if (effOverride !== null) housing.push("fuel efficiency");
-  return { income, retirement, family, home: housing };
+
+  return { income, retirement, family, home: housing, driving: effOverride !== null ? ["fuel efficiency"] : [] };
 }
 function showTab() {
   const custom = refinements();
@@ -854,20 +858,18 @@ function showTab() {
     marker.hidden = !custom[t].length;
     $(`panel-${t}`).hidden = tab !== t;
   }
-  $("people").hidden = tab !== "income" && tab !== "retirement";
   $("editor-title").textContent = topics[tab];
   $("basic-level").setAttribute("aria-pressed", String(!advanced));
   $("advanced-level").setAttribute("aria-pressed", String(advanced));
   $(`panel-${tab}`).classList.toggle("basic", !advanced);
   const hints = {
-    income: "Advanced includes deductions, investments and other income.",
+    income: "Advanced includes portfolio entry, foreign dividends and withholding.",
     retirement: "Advanced includes CPP/QPP elections and monthly pay timing.",
-    family: "Personal amounts and refundable credits are included. Adjust credits and childcare in Advanced.",
-    home: DRIVING
-      ? `Using local property rates and ${effText(effNow())} ${drivingUnits === "us" ? "US mpg" : "L/100 km"} for driving. Refine in Advanced.`
-      : "Advanced includes your property tax bill and relief.",
+    family: "Advanced includes childcare eligibility and verified claims.",
+    home: "Advanced includes your property tax bill and relief.",
+    driving: "Advanced lets you enter your vehicle’s fuel efficiency.",
   };
-  $("topic-note").textContent = custom[tab].length ? `Custom settings · ${custom[tab].join(", ")}` : hints[tab];
+  $("topic-hint").textContent = custom[tab].length ? `Custom settings · ${custom[tab].join(", ")}` : hints[tab];
 }
 $("tabbar").addEventListener("click", e => {
   const t = closest(e.target, "[data-tab]")?.dataset.tab;
@@ -1495,14 +1497,31 @@ async function renderPage(revision: number) {
   const exclusions = creditExceptions();
   $("credit-notice").textContent = exclusions;
   $("credit-notice").hidden = !exclusions;
-  $("tab-income-sum").textContent = `${money(totalInc)} total`;
+  $("credit-summary").textContent = exclusions || "Included";
+  $("tab-income-sum").textContent = "Business & investments";
   const retiree = people.some(
     (person, i) =>
       retirementOf(i) || hasPublicPensions(person) || hasSeniorBenefits(person) || person.retirementIncome?.length,
   );
-  $("tab-retirement-sum").textContent = retiree ? "Details entered" : "Age & pensions";
+  const incomplete = people.findIndex((person, i) => {
+    const entry = retirementOf(i);
+    return (entry || person.oas || person.gis || person.allowance) && !retirementActive(entry);
+  });
+  const birth = retirementOf(incomplete);
+  const missing = birth?.birthYear
+    ? "Birth month needed"
+    : birth?.birthMonth
+      ? "Birth year needed"
+      : "Birth date needed";
+  $("tab-retirement-sum").textContent =
+    incomplete < 0
+      ? retiree
+        ? "Details entered"
+        : "Age & pensions"
+      : `${people.length > 1 ? `${NAMES[incomplete]} · ` : ""}${missing}`;
   const children = kids ? ` + ${kids} ${kids === 1 ? "child" : "children"}` : "";
-  $("tab-family-sum").textContent = `${adults} adult${adults === 1 ? "" : "s"}${children} · ${kMoney(effSpend())}/mo`;
+  $("tab-family-sum").textContent =
+    `${adults} adult${adults === 1 ? "" : "s"}${children} · ${kMoney(effSpend())}/mo${exclusions ? ` · ${exclusions}` : ""}`;
   const housing =
     tenure === "rent"
       ? `${kMoney(rent)}/mo rent`
@@ -1511,7 +1530,8 @@ async function renderPage(revision: number) {
         : hasPropertyBill()
           ? "Tax bill"
           : "Home unset";
-  $("tab-home-sum").textContent = DRIVING ? `${housing} · ${kmText(kmNow())}` : housing;
+  $("tab-home-sum").textContent = housing;
+  if (DRIVING) $("tab-driving-sum").textContent = kmText(kmNow());
   if (DRIVING) renderDriving(H);
   $("m-pct").setAttribute("aria-pressed", String(metric === "pct"));
   $("m-usd").setAttribute("aria-pressed", String(metric === "usd"));

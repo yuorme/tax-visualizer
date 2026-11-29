@@ -2888,3 +2888,42 @@ button.code {
     font-size: 12px;
   }
 }
+
+.quick-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 8px;
+}
+.quick-pay > :where(.field) {
+  min-width: 0;
+}
+.quick-pay .inc-slider,
+.quick-pay .ded:has(details[open]) {
+  grid-column: 1 / -1;
+}
+#credit-settings {
+  border-top: 1px solid var(--rule);
+}
+#credit-settings > summary {
+  padding-block: 10px;
+  cursor: pointer;
+}
+#credit-settings .cred-body {
+  margin-top: 8px;
+}
+.tab-panel.basic :is(.care-exceptions, .care-quebec, .care-adjustments) {
+  display: none;
+}
+@container editor (min-width: 300px) {
+  #tabbar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  #tabbar button {
+    grid-column: span 2;
+  }
+  #tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2),
+  #tabbar:has(#tab-driving[hidden]) button {
+    grid-column: span 3;
+  }
+}
