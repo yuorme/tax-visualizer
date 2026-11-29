@@ -33,7 +33,7 @@ AB's rounding, recipient minimum and earlier loss floors; SK's basic-only federa
 MB's terminal bands, timing, negative-offset floor and reporting classification; NB's prior-age/current-rate
 eligibility proxy; NL's instalment rounding; ON 2019's reconstruction; and NU 2020's continuity assumption.
 The BC proxy does not reproduce the historical notification wait or arrears. Full residence, application,
-co-residence and ordinary independent living remain assumed. Property-relief files are unchanged.
+co-residence and ordinary independent living remain assumed. Property-relief data matches merged #339.
 
 ## Dated formulas
 
@@ -105,7 +105,7 @@ and July commencement dates from [NLR 32/16](../2019/sources/196-nl-supplement-o
 [Act s.34(10)–(12)](../2019/sources/196-nl-supplement-act-2016.txt). It uses Python Decimal arithmetic,
 without reading application YAML or engine output. Its separate additive `nl-children.json` fixture has
 **70 cases and 210 expected numeric cells per year**, 140 cases total. Existing fixtures remain unchanged;
-the full additive supplement matrix now contains **27,538 cases**.
+the additive supplement matrix at that review correction contained **27,538 cases**.
 
 The new cases cover one/two children, single/couple households, one/two eligible seniors and ages 65/66.
 Each layout tests $35,000 and adjacent cents around each half's combined quarterly $10 boundary. For
@@ -130,7 +130,62 @@ failure. It now reports **1/1 killed**, specifically `$1,418.27 != $1,408.27`, a
 `finally`. This reproduces and kills the reviewer's reachable surviving mutation. The independent fixture
 can be rechecked with `python3 docs/verification/220-history/nl-children.py`.
 
-The **six existing `tests/golden/2019.json`–`2024.json` remain byte-identical**. No fixture inputs,
+### Integration with property relief (#339)
+
+Merged `origin/main` at `bd15753` into this branch in `d86176f`, without conflicts. A structural audit of
+all 78 historical provincial files confirms that every property-relief block and unrelated field matches
+`origin/main`, every supplement block matches the pre-merge `2ae7966`, and both parents' sources survive.
+The eight year-wide goldens, six property-history fixtures and shared `history2021.json` match #339 byte
+for byte. The six GIS, six OAS, six supplement fixtures, NL child fixture and GIS/pension fixture retain
+the supplement branch's expectations. **No pre-existing combined case or expectation needed correction.**
+
+[calculate-combined.mjs](calculate-combined.mjs) generates 47 separate combined cases with 282 expected
+numeric cells, using the existing independent supplement oracle and reviewed #310 formulas. It reads
+neither engine code nor application YAML. The new fixture is `combined-property.json`; it adds 7/6/8/7/7/12
+cases in 2019/2020/2021/2022/2023/2024 respectively. By jurisdiction: BC 2, MB 2, NS 37, NL 2 and NT 4.
+The complete additive supplement matrix now contains **27,585 cases**. NS ordinary tax uses its published
+[NS428](../2024/sources/rule-ns428-2024.txt) 8.79% first rate and $300-per-adult family reduction, tapered
+at 5% above $15,000; personal credits are disabled in these integration cases to expose the GIS refund.
+Federal OAS/GIS receipts come from [#203's quarterly published ledger](../203-history/FED.md).
+
+The complete household path checks component amounts, reported income, actual GIS receipt, one credit
+entry per property line and the registered tax total. Removing property relief leaves GIS and family net
+income unchanged. Turning refundable credits off preserves GIS and provincial cash. Single/couple paths
+and explicit GIS opt-outs/zero entitlement distinguish the federal receipt from the opt-in flag. NS's
+2019–2020 January attestation is separate: confirmed January eligibility can still yield $800 even when
+the annual GIS opt-in is off. Explicit January ineligibility yields zero; missing confirmation remains
+Incomplete. Later years use calculated annual receipt. This preserves [#310's timing decision](../310-history/NS.md).
+
+Independent combined calculations:
+
+- 2021 BC couple: each receives `3 × 60.25 + 9 × 110.25 = 1,173`; combined cash is $2,346. The
+  [standard senior property grant](../310-history/BC.md) is one $845 household award, giving $3,191.
+- 2024 NT couple: `2 × 12 × 196 = 4,704` cash, plus one
+  [Yellowknife exemption and match](../310-history/NT.md), `2 × min(.5 × levy, 1000) = 2,000`.
+  Combined assistance is $6,704. Removing GIS removes the cash, while age-based property relief remains.
+- For a zero-private-income 2022 NL senior, OAS $7,929.75 plus GIS $11,843.97 gives AFNI $19,773.72.
+  The ordinary halves are `220 + .046 × 4773.72 = 439.59112` and
+  `242 + .0506 × 4773.72 = 483.550232`. Their average plus senior $1,378.50, less the existing
+  $483.550232 ordinary entry, gives the $1,356.52 calendar correction. Separately, the
+  [St. John's discount](../310-history/NL.md) is `300000 × .0083 × .25 = 622.50`; their subtotal is
+  $1,979.02. In 2023 the ordinary correction is −$12.50, so senior $1,480 gives $1,467.50 plus $622.50.
+- 2024 MB single: OAS $8,618.04 + GIS $12,872.25 + 55 PLUS `4 × 161.80 = 647.20` gives AFNI
+  $22,137.49. The senior personal credit is `195 + 113 − .01 × 22137.49 = 86.6251`, paid $86.63.
+  Under [#310's statutory formulas](../310-history/MB.md), a $4,000 gross bill/$2,000 school tax gives
+  EPTC `550 − .005 × 22137.49 = 439.31255`, percentage rebate $1,000, senior rebate $235 and
+  assistance `.5 × (175 − .02 × (22137.49 − 15000)) = 16.1251`: paid property relief $1,690.44.
+  Without supplements, AFNI is $21,490.29 and property relief is $1,700.15. Thus the net gain is
+  `647.20 + 86.63 − 9.71 = 724.12`; the remaining credits and tax are unchanged at these incomes.
+  A net bill $2,650/school $650 with $350 EPTC and $1,000 rebate already applied leaves $340.44 relief.
+  Its full household burden equals the gross-bill case, proving neither advance is restored twice.
+
+History previously disclosed Nunavut's property exclusion only in Home. It now places unresolved property
+coverage beside the supplement notice for the displayed years when an owner's refundable credits are on.
+The joint browser case checks both nominal and real modes, independent credit switching, clearing the
+property notice for NL, and restoring it for NU at 375/430/desktop in light/dark. No property formula changed.
+
+Relative to merged #339, the **six existing `tests/golden/2019.json`–`2024.json` remain byte-identical**.
+No fixture inputs,
 assertion tolerances or cases are removed. Required changes affect only the historical GIS/OAS integration
 feature goldens. [reconcile.mjs](reconcile.mjs) starts from immutable `70d04f2` fixtures and independently
 adds the sourced provincial amounts. It changes only numeric assertions and preserves all unrelated text.

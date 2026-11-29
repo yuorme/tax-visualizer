@@ -83,6 +83,18 @@ export function renderHistory(
   const info = document.getElementById("history-info");
   const publicPensionNotice = document.getElementById("history-public-pension-gate");
   if (!title || !body || !basis || !info || !publicPensionNotice) throw new Error("Missing history view");
+  const unmodelledReliefYears = comparison.rows
+    .filter(row => {
+      const input = inputFor(years[row.year]);
+      return (
+        input.useCredits &&
+        (input.homeValue > 0 || input.propertyTaxBills?.[home] !== undefined) &&
+        years[row.year].provinces
+          .find(p => p.code === home)
+          ?.propertyRelief?.some(rule => rule.program === "property-relief-not-modelled")
+      );
+    })
+    .map(row => row.year);
   publicPensionNotice.textContent = [
     publicPensionExclusionNotice(
       comparison.rows.filter(row => inputFor(years[row.year]).people.some(person => person.oas)).map(row => row.year),
@@ -92,6 +104,9 @@ export function renderHistory(
         .filter(row => inputFor(years[row.year]).people.some(person => person.gis || person.allowance))
         .map(row => years[row.year]),
     ),
+    unmodelledReliefYears.length
+      ? `${name}'s property-tax relief is not modelled for ${yearList(unmodelledReliefYears)}; results exclude it.`
+      : "",
   ]
     .filter(Boolean)
     .join(" ");

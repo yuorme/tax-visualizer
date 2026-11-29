@@ -217,6 +217,41 @@ export const SENIOR_SUPPLEMENT_STEPS = [
 
 export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
   [
+    "history: supplement and property-relief omissions appear together and follow the credit switch",
+    async p => {
+      await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "NU", homeValue: 300000 });
+      await p.click("#view-history");
+      const notice = p.locator("#history-public-pension-gate");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const lastYear = await p.locator("#history-rows tr").last().getAttribute("data-year");
+        assert.equal(await notice.isVisible(), true);
+        assert.match(await notice.textContent(), /Nunavut \(2021\)/);
+        assert.match(
+          await notice.textContent(),
+          new RegExp(`Nunavut's property-tax relief is not modelled for 2019–${lastYear}; results exclude it`),
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      await p.click("#tab-credits");
+      await p.click('label[for="cred-toggle"]');
+      await settle(p);
+      assert.equal(await p.isChecked("#cred-toggle"), false);
+      assert.match(await notice.textContent(), /Nunavut \(2021\)/);
+      assert.doesNotMatch(await notice.textContent(), /property-tax relief/);
+      await p.click('label[for="cred-toggle"]');
+      await p.selectOption("#home", "NL");
+      await settle(p);
+      assert.doesNotMatch(await notice.textContent(), /property-tax relief is not modelled/);
+      await p.selectOption("#home", "NU");
+      await settle(p);
+      assert.match(await notice.textContent(), /Nunavut's property-tax relief is not modelled/);
+    },
+    { contrast: true },
+  ],
+  [
     "history: PEI's omitted assessed seniors program is visible in both income modes",
     async p => {
       await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "PE" });
