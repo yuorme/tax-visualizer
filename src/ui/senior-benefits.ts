@@ -15,19 +15,23 @@ export const seniorSupplementYears = (years: YearData[]) =>
     .sort((a, b) => a - b);
 const missingDate = (person: Person) => person.age === undefined || person.birthMonth === undefined;
 
-/** Missing researched schedules are coverage gaps, never zero entitlements. */
+/** Historical omissions include missing schedules and assessed service programs outside scope. */
 export function seniorSupplementCoverageNotice(years: YearData[]) {
   const omitted = new Map<string, number[]>();
+  let peiOmitted = false;
   for (const year of years.filter(y => y.year <= 2024))
     for (const province of year.provinces)
-      if (!province.seniorSupplements && province.code !== "PE")
+      if (!province.seniorSupplements) {
         omitted.set(province.name, [...(omitted.get(province.name) ?? []), year.year]);
+        if (province.code === "PE") peiOmitted = true;
+      }
   const gaps = [...omitted].map(([name, years]) => `${name} (${yearList(years)})`);
   const notice = gaps.length
     ? `Provincial seniors' supplements are not modelled for ${gaps.join(" and ")}; results exclude them.`
     : "";
   return [
     notice,
+    peiOmitted ? "PEI's assessed Seniors Independence Initiative is outside this model's scope." : "",
     years.some(y => y.year === 2024)
       ? "The 2024 results exclude provincial temporary and one-time top-ups, including New Brunswick's affordability payments."
       : "",

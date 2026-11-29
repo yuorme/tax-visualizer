@@ -21,10 +21,20 @@ interface Fixture {
     ages: number[];
     income: number;
     couple: boolean;
+    kids?: number;
     liabilities: number[];
     expected: number;
   }[];
 }
+type NlChildCase = Fixture["credits"][number] & {
+  year: number;
+  kids: number;
+  expectedOrdinary: number;
+  expectedTotal: number;
+};
+const nlChildren: { cases: NlChildCase[] } = JSON.parse(
+  fs.readFileSync(new URL("./golden/features/senior-supplements-history/nl-children.json", import.meta.url), "utf8"),
+);
 const years = [2019, 2020, 2021, 2022, 2023, 2024].map(loadYear);
 const near = (a: number, b: number, id: string) => assert.ok(Math.abs(a - b) < 1e-8, `${id}: ${a} != ${b}`);
 const input = (people: Partial<Person>[], extra: Partial<Household> = {}): Household => ({
@@ -129,12 +139,12 @@ for (const y of years) {
     ]);
     const gis = gisAllowanceOf(y.federal, y.provinces[0], hh.people, true, [0, 0]);
     assert.ok(gis);
-    for (const c of fixture.credits) {
+    for (const c of [...fixture.credits, ...nlChildren.cases.filter(c => c.year === y.year)]) {
       const p = y.provinces.find(p => p.code === c.code);
       assert.ok(p);
       const credits = seniorRefundableCreditsOf(
         p,
-        { kids: 0 },
+        { kids: c.kids ?? 0 },
         c.ages.map(age => ({ ...blank(0), age })),
         c.couple,
         c.ages.map((_, i) => (i === 0 ? c.income : 0)),
@@ -162,6 +172,8 @@ test("historical coverage omits Yukon, PEI and only Nunavut's unresolved transit
         `${y.year} ${p.code}`,
       );
   assert.match(seniorSupplementCoverageNotice(years), /Yukon \(2019–2024\).*Nunavut \(2021\)/);
+  assert.match(seniorSupplementCoverageNotice(years), /Prince Edward Island \(2019–2024\)/);
+  assert.match(seniorSupplementCoverageNotice(years), /PEI's assessed Seniors Independence Initiative.*outside.*scope/);
   assert.match(seniorSupplementCoverageNotice(years), /2024 results exclude provincial temporary and one-time top-ups/);
 });
 
@@ -264,5 +276,28 @@ test("Newfoundland calendar reconciliation fixes both ordinary halves only for e
     }
     const hh = input([{ age: 64, birthMonth: 6, oth: 35000 }], { useCredits: true });
     assert.deepEqual(household(y, p, hh).credits, household(y, { ...p, seniorSupplements: undefined }, hh).credits);
+  }
+});
+
+test("NL calendar children: independent ordinary and combined payments include small-payment boundaries", () => {
+  assert.equal(new Set(nlChildren.cases.map(c => c.id)).size, nlChildren.cases.length);
+  assert.deepEqual(new Set(nlChildren.cases.map(c => c.year)), new Set([2022, 2023]));
+  for (const c of nlChildren.cases) {
+    const y = years.find(y => y.year === c.year);
+    const p = y?.provinces.find(p => p.code === "NL");
+    assert.ok(y && p);
+    const hh = input(
+      c.ages.map((age, i) => ({ age, birthMonth: 6, oth: i === 0 ? c.income : 0 })),
+      {
+        kids: c.kids,
+        useCredits: true,
+      },
+    );
+    const result = household(y, p, hh);
+    const ordinary = result.credits.find(([name]) => name === "NL income supplement")?.[1] ?? 0;
+    const senior = result.credits.find(([name]) => name === "Newfoundland and Labrador Seniors' Benefit")?.[1] ?? 0;
+    near(ordinary + senior, c.expectedTotal, `${c.id}: combined`);
+    near(ordinary, c.expectedOrdinary, `${c.id}: ordinary`);
+    near(senior, c.expected, `${c.id}: calendar correction`);
   }
 });

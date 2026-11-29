@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money } from "../../src/ui/notes.ts";
+import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
 
@@ -215,6 +216,27 @@ export const SENIOR_SUPPLEMENT_STEPS = [
 ];
 
 export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
+  [
+    "history: PEI's omitted assessed seniors program is visible in both income modes",
+    async p => {
+      await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "PE" });
+      await p.click("#view-history");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const notice = p.locator("#history-public-pension-gate");
+        assert.equal(await notice.isVisible(), true);
+        assert.match(await notice.textContent(), /Prince Edward Island \(2019–2024\)/);
+        assert.match(
+          await notice.textContent(),
+          /PEI's assessed Seniors Independence Initiative is outside this model's scope/,
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+    },
+    { contrast: true },
+  ],
   [
     "layout: provincial seniors' supplements row, ledger and tooltips fit",
     async p => {

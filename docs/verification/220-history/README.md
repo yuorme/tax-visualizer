@@ -91,6 +91,45 @@ one/two eligible seniors and family thresholds, MB senior addition, NS's zero/$5
 NL's ages 64/65/66, income zeros, July transitions and combined $10 instalment boundary. Tests also verify
 reportable income, recipient cash, unchanged GIS, non-duplication in household benefits and cache invalidation.
 
+### PR #338 review corrections (2026-11-29)
+
+PEI now appears in the selected-year and History coverage notice for 2019–2024. The notice names its
+assessed Seniors Independence Initiative as outside scope; no automatic cash program or zero entitlement
+is inferred. A persistent browser regression checks the visible status notice in nominal and real History
+at 375, 430 and desktop widths in light and dark, including horizontal overflow and contrast checks.
+
+[nl-children.py](nl-children.py) independently transcribes the ordinary child/spouse amounts, senior rates
+and July commencement dates from [NLR 32/16](../2019/sources/196-nl-supplement-original.txt),
+[NLR 26/22](../2022/sources/rule-nl-supplement-2022.txt) and
+[NLR 34/23](../2022/sources/rule-nl-supplement-2023.txt), with small-payment timing from
+[Act s.34(10)–(12)](../2019/sources/196-nl-supplement-act-2016.txt). It uses Python Decimal arithmetic,
+without reading application YAML or engine output. Its separate additive `nl-children.json` fixture has
+**70 cases and 210 expected numeric cells per year**, 140 cases total. Existing fixtures remain unchanged;
+the full additive supplement matrix now contains **27,538 cases**.
+
+The new cases cover one/two children, single/couple households, one/two eligible seniors and ages 65/66.
+Each layout tests $35,000 and adjacent cents around each half's combined quarterly $10 boundary. For
+non-cent cutoffs, the last cent below and first above are included; exact cent boundaries also test equality.
+Each case asserts the ordinary credit, calendar correction and their sum, through both the credit helper
+and the complete household path. The legacy ordinary credit retains its unrounded precision; the calendar
+correction rounds once to cents. Thus some boundary totals retain fractions of a cent, as before.
+
+For age 66, one child and $35,000:
+
+- 2022 ordinary calendar cash is `(650 + 715) / 2 = 682.50`, senior cash is `725.7732`, and the total is
+  **$1,408.27** after cent rounding. The legacy ordinary entry is $715 and its calendar correction is $693.27.
+- 2023 ordinary calendar cash is `(715 + 751) / 2 = 733`, senior cash is `827.2732`, and the total is
+  **$1,560.27**. The legacy ordinary entry is $751 and its calendar correction is $809.27.
+- At $47,500 in 2022, the July annual combined award is exactly $40: its two calendar instalments total
+  $20. At $47,500.01 the $39.9991 annual award is paid entirely in July. The analogous 2023 boundary is
+  $47,900. January/April boundaries are tested separately, including awards paid in the preceding July.
+
+`fnm exec --using=26 node docs/verification/220-history/mutate-nl-children.mjs` first verifies the new
+household test passes, then removes only the calendar program's child component and requires an assertion
+failure. It now reports **1/1 killed**, specifically `$1,418.27 != $1,408.27`, and restores the source in
+`finally`. This reproduces and kills the reviewer's reachable surviving mutation. The independent fixture
+can be rechecked with `python3 docs/verification/220-history/nl-children.py`.
+
 The **six existing `tests/golden/2019.json`–`2024.json` remain byte-identical**. No fixture inputs,
 assertion tolerances or cases are removed. Required changes affect only the historical GIS/OAS integration
 feature goldens. [reconcile.mjs](reconcile.mjs) starts from immutable `70d04f2` fixtures and independently

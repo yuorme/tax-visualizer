@@ -247,7 +247,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   not read as no support. Not modelled: Yukon's Seniors Income Supplement, PEI's assessed Seniors Independence
   Initiative, the Coastal Labrador supplement, survivors and people in care. Housing and care programs (property
   tax grants, utility grants, assessed service grants) are in #216. Nunavut's 2021 transition is not modelled;
-  the page identifies that gap and Yukon's missing schedules beside selected-year and History results.
+  the page identifies that gap, Yukon's missing schedules and PEI's excluded assessed service program beside
+  selected-year and History results.
   Historical BC and SK changes use monthly periods; Ontario's 2020 and 2024 GAINS reductions vary by quarter.
   NL's 2022–2023 joint senior/ordinary payment reconciles calendar halves for eligible senior households;
   non-senior households retain the ordinary benefit-year approximation. Provincial additional temporary and
