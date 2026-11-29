@@ -955,6 +955,14 @@ const propertyReliefPrograms = z
   .array(propertyReliefProgram)
   .refine(list => new Set(list.map(r => r.program)).size === list.length, "property relief program ids must be unique");
 
+const healthServicesFundParams = z.object({
+  threshold: amount,
+  upperThreshold: amount,
+  rate,
+  firstCap: amount,
+  max: amount,
+});
+
 export const provinceSchema = z
   .object({
     code: z.string().length(2),
@@ -1017,10 +1025,12 @@ export const provinceSchema = z
       .extend({ claimant: z.literal("higher-net-income"), tie: z.literal("household-minimum") })
       .optional(),
     childcareCredit: childcareCredit.optional(),
-    healthServicesFund: program(
-      "qc-health-services-fund",
-      z.object({ threshold: amount, upperThreshold: amount, rate, firstCap: amount, max: amount }),
-    ).optional(),
+    healthServicesFund: z
+      .union([
+        program("qc-health-services-fund", healthServicesFundParams),
+        program("qc-health-services-fund-line-248", healthServicesFundParams),
+      ])
+      .optional(),
     surtax: z.array(z.tuple([amount, rate])).optional(),
     postDividendSurtax: program("pei-surtax", z.object({ threshold: amount, rate })).optional(),
     householdPremium: program(

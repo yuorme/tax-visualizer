@@ -1,0 +1,4914 @@
+{
+  "description": "Independent historical Schedule F arithmetic; docs/verification/240-history/README.md.",
+  "defaults": {
+    "active": 0,
+    "spouse": true,
+    "adults": 1,
+    "kids": 0,
+    "under6": 0,
+    "useBpa": false,
+    "whRate": 0,
+    "useCredits": false,
+    "homeValue": 0,
+    "rent": 0,
+    "monthlySpending": 0
+  },
+  "cases": [
+    {
+      "id": "2019-threshold-below",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 14914
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 14914.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-threshold-at",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 14915
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 14915.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-threshold-above",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 14916
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 14916.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-first-cap-below",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 29914
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29914.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-first-cap-at",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 29915
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29915.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-first-cap-above",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 29916
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29916.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-upper-threshold-below",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 51854
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 51854.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-upper-threshold-at",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 51855
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 51855.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-upper-threshold-above",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 51856
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 51856.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-overall-cap-below",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 136854
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 136854.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-overall-cap-at",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 136855
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 136855.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-overall-cap-above",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 136856
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 136856.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-eligible-dividend-cash",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 100.85
+    },
+    {
+      "id": "2019-noneligible-dividend-cash",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 100.85
+    },
+    {
+      "id": "2019-foreign-dividend-cash",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 100.85
+    },
+    {
+      "id": "2019-taxable-capital-gain",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 100.85
+    },
+    {
+      "id": "2019-capital-loss-cannot-offset",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-unlisted-deductions",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 100.85
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-two-people",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 100.85,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 100.85,
+        "breakdown.healthServicesFund": 201.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-two-person-caps",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-employee-enhancement",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ord": 57400,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [80.85],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 19919.15,
+        "list.0.breakdown.healthServicesFund.contribution": 50.0415,
+        "breakdown.healthServicesFund": 50.0415
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-deduction-floors-base",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ord": 57400,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [80.85],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-explicit-zero-profit",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ord": 57400,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [80.85],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 19919.15,
+        "list.0.breakdown.healthServicesFund.contribution": 50.0415,
+        "breakdown.healthServicesFund": 50.0415
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099592
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-business-75000",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [3378.299415],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 71621.7006,
+        "list.0.breakdown.healthServicesFund.contribution": 347.667,
+        "breakdown.healthServicesFund": 347.667
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099592
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-mixed-first-band",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1231.349844],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18768.6502,
+        "list.0.breakdown.healthServicesFund.contribution": 38.5365,
+        "breakdown.healthServicesFund": 38.5365
+      },
+      "marginal": {
+        "ord": -1.5e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0093892
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-mixed-employee-ceiling",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "ord": 57400,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [121.649922],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29878.3501,
+        "list.0.breakdown.healthServicesFund.contribution": 149.6335,
+        "breakdown.healthServicesFund": 149.6335
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.00366499,
+        "cg": 0.00366499,
+        "ed": 0.00366499,
+        "nd": 0.00366499,
+        "fd": 0.00366499,
+        "selfEmployment": 0.00366499
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-business-qpip-ceiling",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 86500
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [3384.4194033],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 83115.5806,
+        "list.0.breakdown.healthServicesFund.contribution": 462.6058,
+        "breakdown.healthServicesFund": 462.6058
+      },
+      "marginal": {
+        "ord": 4.08e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-retired-legacy-pension",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [32.25],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 24967.75,
+        "list.0.breakdown.healthServicesFund.contribution": 100.5275,
+        "breakdown.healthServicesFund": 100.5275
+      },
+      "marginal": {
+        "ord": -1.5e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2019-retired-business-and-pension",
+      "year": 2019,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1632.899766],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 48367.1002,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-threshold-below",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 15169
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15169.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-threshold-at",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 15170
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15170.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-threshold-above",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 15171
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15171.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-first-cap-below",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 30169
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30169.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-first-cap-at",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 30170
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30170.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-first-cap-above",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 30171
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30171.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-upper-threshold-below",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 52744
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 52744.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-upper-threshold-at",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 52745
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 52745.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-upper-threshold-above",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 52746
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 52746.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-overall-cap-below",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 137744
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 137744.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-overall-cap-at",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 137745
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 137745.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-overall-cap-above",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 137746
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 137746.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-eligible-dividend-cash",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 98.3
+    },
+    {
+      "id": "2020-noneligible-dividend-cash",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 98.3
+    },
+    {
+      "id": "2020-foreign-dividend-cash",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 98.3
+    },
+    {
+      "id": "2020-taxable-capital-gain",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 98.3
+    },
+    {
+      "id": "2020-capital-loss-cannot-offset",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-unlisted-deductions",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-two-people",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 196.6
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-two-person-caps",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-employee-enhancement",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ord": 58700,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 48.3,
+        "breakdown.healthServicesFund": 48.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-deduction-floors-base",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ord": 58700,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 1.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-explicit-zero-profit",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ord": 58700,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 48.3,
+        "breakdown.healthServicesFund": 48.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-business-75000",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [3600.00156],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 71399.9984,
+        "list.0.breakdown.healthServicesFund.contribution": 336.55,
+        "breakdown.healthServicesFund": 336.55
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-mixed-first-band",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1276.800416],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18723.1996,
+        "list.0.breakdown.healthServicesFund.contribution": 35.532,
+        "breakdown.healthServicesFund": 35.532
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0093616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-mixed-employee-ceiling",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "ord": 58700,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [38.400208],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29961.5998,
+        "list.0.breakdown.healthServicesFund.contribution": 147.916,
+        "breakdown.healthServicesFund": 147.916
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-business-qpip-ceiling",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 88500
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [3613.4416328],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 84886.5584,
+        "list.0.breakdown.healthServicesFund.contribution": 471.4156,
+        "breakdown.healthServicesFund": 471.4156
+      },
+      "marginal": {
+        "ord": 3.84e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-retired-legacy-pension",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 98.3,
+        "breakdown.healthServicesFund": 98.3
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2020-retired-business-and-pension",
+      "year": 2020,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1705.200624],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 48294.7994,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-threshold-below",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 15359
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15359.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-threshold-at",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 15360
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15360.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-threshold-above",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 15361
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15361.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-first-cap-below",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 30359
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30359.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-first-cap-at",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 30360
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30360.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-first-cap-above",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 30361
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30361.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-upper-threshold-below",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 53409
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 53409.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-upper-threshold-at",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 53410
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 53410.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-upper-threshold-above",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 53411
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 53411.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-overall-cap-below",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 138409
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 138409.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-overall-cap-at",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 138410
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 138410.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-overall-cap-above",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 138411
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 138411.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-eligible-dividend-cash",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 96.4
+    },
+    {
+      "id": "2021-noneligible-dividend-cash",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 96.4
+    },
+    {
+      "id": "2021-foreign-dividend-cash",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 96.4
+    },
+    {
+      "id": "2021-taxable-capital-gain",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 96.4
+    },
+    {
+      "id": "2021-capital-loss-cannot-offset",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-unlisted-deductions",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-two-people",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 192.8
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-two-person-caps",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-employee-enhancement",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ord": 61600,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 46.4,
+        "breakdown.healthServicesFund": 46.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-deduction-floors-base",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ord": 61600,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 1.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-explicit-zero-profit",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ord": 61600,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 46.4,
+        "breakdown.healthServicesFund": 46.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-business-75000",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [4006.40156],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 70993.5984,
+        "list.0.breakdown.healthServicesFund.contribution": 325.836,
+        "breakdown.healthServicesFund": 325.836
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-mixed-first-band",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1356.800416],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18643.1996,
+        "list.0.breakdown.healthServicesFund.contribution": 32.832,
+        "breakdown.healthServicesFund": 32.832
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0093216
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-mixed-employee-ceiling",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "ord": 61600,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [38.400208],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29961.5998,
+        "list.0.breakdown.healthServicesFund.contribution": 146.016,
+        "breakdown.healthServicesFund": 146.016
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-business-qpip-ceiling",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 93500
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [4039.0417368],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 89460.9583,
+        "list.0.breakdown.healthServicesFund.contribution": 510.5096,
+        "breakdown.healthServicesFund": 510.5096
+      },
+      "marginal": {
+        "ord": 3.84e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-retired-legacy-pension",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 96.4,
+        "breakdown.healthServicesFund": 96.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2021-retired-business-and-pension",
+      "year": 2021,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1811.200624],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 48188.7994,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-threshold-below",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 15764
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15764.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-threshold-at",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 15765
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15765.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-threshold-above",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 15766
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 15766.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-first-cap-below",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 30764
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30764.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-first-cap-at",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 30765
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30765.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-first-cap-above",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 30766
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 30766.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-upper-threshold-below",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 54819
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 54819.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-upper-threshold-at",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 54820
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 54820.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-upper-threshold-above",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 54821
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 54821.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-overall-cap-below",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 139819
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 139819.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-overall-cap-at",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 139820
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 139820.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-overall-cap-above",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 139821
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 139821.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-eligible-dividend-cash",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 92.35
+    },
+    {
+      "id": "2022-noneligible-dividend-cash",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 92.35
+    },
+    {
+      "id": "2022-foreign-dividend-cash",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 92.35
+    },
+    {
+      "id": "2022-taxable-capital-gain",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 92.35
+    },
+    {
+      "id": "2022-capital-loss-cannot-offset",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-unlisted-deductions",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-two-people",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 184.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-two-person-caps",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-employee-enhancement",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ord": 64900,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 42.35,
+        "breakdown.healthServicesFund": 42.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-deduction-floors-base",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ord": 64900,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 1.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-explicit-zero-profit",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ord": 64900,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 42.35,
+        "breakdown.healthServicesFund": 42.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-business-75000",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [4524.60156],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 70475.3984,
+        "list.0.breakdown.healthServicesFund.contribution": 306.554,
+        "breakdown.healthServicesFund": 306.554
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-mixed-first-band",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1456.800416],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18543.1996,
+        "list.0.breakdown.healthServicesFund.contribution": 27.782,
+        "breakdown.healthServicesFund": 27.782
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0092716
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-mixed-employee-ceiling",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "ord": 64900,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [38.400208],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29961.5998,
+        "list.0.breakdown.healthServicesFund.contribution": 141.966,
+        "breakdown.healthServicesFund": 141.966
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-business-qpip-ceiling",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 98000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [4574.5218304],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 93425.4782,
+        "list.0.breakdown.healthServicesFund.contribution": 536.0548,
+        "breakdown.healthServicesFund": 536.0548
+      },
+      "marginal": {
+        "ord": 3.84e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-retired-legacy-pension",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 92.35,
+        "breakdown.healthServicesFund": 92.35
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2022-retired-business-and-pension",
+      "year": 2022,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1943.700624],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 48056.2994,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-threshold-below",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 16779
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 16779.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-threshold-at",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 16780
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 16780.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-threshold-above",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 16781
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 16781.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-first-cap-below",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 31779
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 31779.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-first-cap-at",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 31780
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 31780.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-first-cap-above",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 31781
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 31781.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-upper-threshold-below",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 58349
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 58349.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-upper-threshold-at",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 58350
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 58350.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-upper-threshold-above",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 58351
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 58351.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-overall-cap-below",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 143349
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 143349.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-overall-cap-at",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 143350
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 143350.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-overall-cap-above",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 143351
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 143351.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-eligible-dividend-cash",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 82.2
+    },
+    {
+      "id": "2023-noneligible-dividend-cash",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 82.2
+    },
+    {
+      "id": "2023-foreign-dividend-cash",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 82.2
+    },
+    {
+      "id": "2023-taxable-capital-gain",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 82.2
+    },
+    {
+      "id": "2023-capital-loss-cannot-offset",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-unlisted-deductions",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-two-people",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 164.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-two-person-caps",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-employee-enhancement",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ord": 66600,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 32.2,
+        "breakdown.healthServicesFund": 32.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-deduction-floors-base",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ord": 66600,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 1.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-explicit-zero-profit",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ord": 66600,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 32.2,
+        "breakdown.healthServicesFund": 32.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-business-75000",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [4957.40156],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 70042.5984,
+        "list.0.breakdown.healthServicesFund.contribution": 266.926,
+        "breakdown.healthServicesFund": 266.926
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-mixed-first-band",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1556.800416],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18443.1996,
+        "list.0.breakdown.healthServicesFund.contribution": 16.632,
+        "breakdown.healthServicesFund": 16.632
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0092216
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-mixed-employee-ceiling",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "ord": 66600,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [38.400208],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29961.5998,
+        "list.0.breakdown.healthServicesFund.contribution": 131.816,
+        "breakdown.healthServicesFund": 131.816
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-business-qpip-ceiling",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 101000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [5018.8418928],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 95981.1581,
+        "list.0.breakdown.healthServicesFund.contribution": 526.3116,
+        "breakdown.healthServicesFund": 526.3116
+      },
+      "marginal": {
+        "ord": 3.84e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-retired-legacy-pension",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 82.2,
+        "breakdown.healthServicesFund": 82.2
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2023-retired-business-and-pension",
+      "year": 2023,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [2076.200624],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 47923.7994,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-threshold-below",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 17629
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 17629.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-threshold-at",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 17630
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 17630.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-threshold-above",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 17631
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 17631.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.01,
+        "breakdown.healthServicesFund": 0.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-first-cap-below",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 32629
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 32629.0,
+        "list.0.breakdown.healthServicesFund.contribution": 149.99,
+        "breakdown.healthServicesFund": 149.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-first-cap-at",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 32630
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 32630.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-first-cap-above",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 32631
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 32631.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-upper-threshold-below",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 61314
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 61314.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0099,
+        "cg": 0.0049,
+        "ed": 0.0099,
+        "nd": 0.0099,
+        "fd": 0.0099
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-upper-threshold-at",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 61315
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 61315.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-upper-threshold-above",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 61316
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 61316.0,
+        "list.0.breakdown.healthServicesFund.contribution": 150.01,
+        "breakdown.healthServicesFund": 150.01
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-overall-cap-below",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 146314
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 146314.0,
+        "list.0.breakdown.healthServicesFund.contribution": 999.99,
+        "breakdown.healthServicesFund": 999.99
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0001,
+        "cg": 0.0001,
+        "ed": 0.0001,
+        "nd": 0.0001,
+        "fd": 0.0001
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-overall-cap-at",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 146315
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 146315.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-overall-cap-above",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 146316
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 146316.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 1000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-eligible-dividend-cash",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ed": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 73.7
+    },
+    {
+      "id": "2024-noneligible-dividend-cash",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "nd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 73.7
+    },
+    {
+      "id": "2024-foreign-dividend-cash",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "fd": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 73.7
+    },
+    {
+      "id": "2024-taxable-capital-gain",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "cg": 50000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 73.7
+    },
+    {
+      "id": "2024-capital-loss-cannot-offset",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "cg": -10000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.0,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-unlisted-deductions",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 25000,
+            "rrsp": 5000,
+            "fhsa": 3000,
+            "ded": 2000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-two-people",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 25000
+          },
+          {
+            "oth": 25000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "list.1.breakdown.healthServicesFund.income": 25000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 147.4
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-two-person-caps",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "oth": 200000
+          },
+          {
+            "oth": 200000
+          }
+        ],
+        "adults": 2
+      },
+      "deductions": [0.0, 0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 200000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 1000.0,
+        "list.1.breakdown.healthServicesFund.income": 200000.0,
+        "list.1.breakdown.healthServicesFund.contribution": 1000.0,
+        "breakdown.healthServicesFund": 2000.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-employee-enhancement",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ord": 68500,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 23.7,
+        "breakdown.healthServicesFund": 23.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-deduction-floors-base",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ord": 68500,
+            "oth": 1
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 1.0,
+        "list.0.breakdown.healthServicesFund.contribution": 0.0,
+        "breakdown.healthServicesFund": 0.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-explicit-zero-profit",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ord": 68500,
+            "oth": 20000,
+            "selfEmployment": 0
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 20000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 23.7,
+        "breakdown.healthServicesFund": 23.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0091616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-business-75000",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 75000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [5474.00156],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 69525.9984,
+        "list.0.breakdown.healthServicesFund.contribution": 232.11,
+        "breakdown.healthServicesFund": 232.11
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-mixed-first-band",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ord": 10000,
+            "selfEmployment": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [1556.800416],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 18443.1996,
+        "list.0.breakdown.healthServicesFund.contribution": 8.132,
+        "breakdown.healthServicesFund": 8.132
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0092216
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-mixed-employee-ceiling",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "ord": 68500,
+            "selfEmployment": 10000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [414.400208],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 29585.5998,
+        "list.0.breakdown.healthServicesFund.contribution": 119.556,
+        "breakdown.healthServicesFund": 119.556
+      },
+      "marginal": {
+        "ord": 0.0008,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.0099616
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-business-qpip-ceiling",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "selfEmployment": 104000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [5546.9619552],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 98453.038,
+        "list.0.breakdown.healthServicesFund.contribution": 521.3804,
+        "breakdown.healthServicesFund": 521.3804
+      },
+      "marginal": {
+        "ord": 3.84e-5,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01,
+        "selfEmployment": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-retired-legacy-pension",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "ord": 25000,
+            "oth": 25000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [0.0],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 25000.0,
+        "list.0.breakdown.healthServicesFund.contribution": 73.7,
+        "breakdown.healthServicesFund": 73.7
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.01,
+        "cg": 0.005,
+        "ed": 0.01,
+        "nd": 0.01,
+        "fd": 0.01
+      },
+      "investmentContribution": 0.0
+    },
+    {
+      "id": "2024-retired-business-and-pension",
+      "year": 2024,
+      "household": {
+        "people": [
+          {
+            "age": 73,
+            "birthMonth": 6,
+            "selfEmployment": 30000,
+            "oth": 20000
+          }
+        ],
+        "adults": 1
+      },
+      "deductions": [115.200624],
+      "expected": {
+        "list.0.breakdown.healthServicesFund.income": 49884.7994,
+        "list.0.breakdown.healthServicesFund.contribution": 150.0,
+        "breakdown.healthServicesFund": 150.0
+      },
+      "marginal": {
+        "ord": 0.0,
+        "oth": 0.0,
+        "cg": 0.0,
+        "ed": 0.0,
+        "nd": 0.0,
+        "fd": 0.0,
+        "selfEmployment": 0.0
+      },
+      "investmentContribution": 0.0
+    }
+  ]
+}

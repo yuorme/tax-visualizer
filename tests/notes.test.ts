@@ -19,7 +19,8 @@ for (const year of listYears())
   test(`${year}: Health Services Fund notes follow the installed program`, () => {
     const y = loadYear(year);
     const tips = tooltips(y);
-    const active = year >= 2025;
+    const rule = y.provinces.find(p => p.code === "QC")?.healthServicesFund;
+    const active = !!rule;
     assert.equal(tips.otherIncome.includes("contribution on non-employment income is not modelled"), !active);
     assert.equal(tips.otherIncome.includes("calculated separately for each person"), active);
     assert.equal(tips.otherDeductions.includes("do not reduce Quebec's Health Services Fund"), active);
@@ -29,8 +30,9 @@ for (const year of listYears())
       assert.match(tips.otherIncome, /RRSP, FHSA and childcare deductions do not reduce it/);
       assert.match(tips.otherIncome, /OAS and taxable support receipts are excluded/);
       assert.equal(tips.otherIncome.includes("caps and income rules provisionally continue"), year === 2026);
-      assert.ok(tips.otherIncome.includes(year === 2025 ? "$18,130" : "$18,500"));
-      assert.ok(tips.otherIncome.includes(year === 2025 ? "$63,060" : "$64,355"));
+      assert.ok(tips.otherIncome.includes(`$${rule.params.threshold.toLocaleString("en-CA")}`));
+      assert.ok(tips.otherIncome.includes(`$${rule.params.upperThreshold.toLocaleString("en-CA")}`));
+      assert.equal(tips.otherIncome.includes("TP-1 line 248 also deducts employee enhanced QPP"), year === 2019);
     }
   });
 

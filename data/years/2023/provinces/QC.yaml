@@ -16,6 +16,12 @@ brackets:
 basicPersonalAmount: 17183
 dividendTaxCredit: {eligible: 0.117, nonEligible: 0.0342}
 spouseAmount: transfer
+healthServicesFund:
+  name: Quebec Health Services Fund
+  program: qc-health-services-fund
+  # 2023 Schedule F Part B lines 77–82, both columns and maxima.
+  # The $150 and $1,000 caps are not indexed.
+  params: {threshold: 16780, upperThreshold: 58350, rate: 0.01, firstCap: 150, max: 1000}
 quebec:
   workerDeduction: {rate: 0.06, max: 1315}
   livingAlone: {max: 1969, rate: 0.1875, threshold: 38945}
@@ -38,6 +44,14 @@ credits:
       parent: [0.3, 2400, 11842]
       coupleKids: [0.25, 3600, 18338]
 sources:
+  - label: "Revenu Québec, 2023 Schedule F, Parts A/B: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.F-V(2023-12).pdf
+  - label: "Revenu Québec, 2023 TP-1 guide, line 446 and payroll deductions: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+  - label: "Revenu Québec, 2023 Schedule R, line 26: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.R-V(2023-12).pdf
+  - label: "Revenu Québec, 2023 Work Charts 248/445: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.GR-V(2023-12).pdf
   - label: "Gasoline fuel tax: Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015"
     url: https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf
   - label: "Gasoline fuel tax: Finances Québec: regular gasoline tax 19.2 cents since April 1, 2013"
