@@ -29,6 +29,11 @@ investment:
 # CRA registered-plan limits, RRSP column (not the $31,560 money-purchase column).
 rrsp: {rate: 0.18, limit: 30780}
 
+# T1032, step 2: one joint election, up to half the eligible pension income (not indexed).
+pensionSplitting:
+  program: t1032-pension-election
+  params: {maximumShare: 0.5}
+
 # T4127 tables 8.3–8.7. Second additional CPP/QPP starts in 2024: zero enh2 and no second earnings band.
 payroll:
   # Reviewed #237 Schedule 8 and Quebec R/10; direct component rates, not rounded form ratios.
@@ -147,6 +152,8 @@ publicPensions:
     recoveryRate: 0.15
 
 sources:
+  - label: "CRA 2023 T1032, eligible pension income, maximum share and recipient credit"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-23e.pdf
   - label: "OAS Act: eligibility, commencement and age-75 timing"
     url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
   - label: "OAS Act: eligibility, commencement and age-75 timing"

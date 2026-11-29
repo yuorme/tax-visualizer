@@ -9,6 +9,10 @@ code: QC
 name: Quebec
 order: 8
 system: quebec
+# Schedule Q: separate election; the donor turns 65 by December 31 (not indexed).
+pensionSplitting:
+  program: quebec-schedule-q-election
+  params: {maximumShare: 0.5, minimumTransferorAge: 65}
 brackets:
   - [44545, 0.15]
   - [89080, 0.2]
@@ -88,6 +92,8 @@ childcareCredit:
       - [.inf, 0.26]
 
 sources:
+  - label: "Revenu Québec 2020 Schedule Q, transferor age, line 122 base and maximum share"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.Q-V(2020-12).pdf
   - label: "2020 QC senior credits — 196-qc-cra-guide"
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/quebec.html
   - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.C-V(2020-12).pdf"}

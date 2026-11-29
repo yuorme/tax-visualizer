@@ -1,6 +1,7 @@
 # Automatic pension income splitting (#20)
 
-Coverage: 2025–2026. Research checked 2026-11-27. Historical back-fill needs a separate History issue after merge.
+Coverage: 2019–2026. Initial 2025–2026 research checked 2026-11-27; historical forms checked 2026-11-28.
+The [#258 verification](258-pension-splitting-history.md) records annual evidence, calculations and regression coverage.
 
 This implements the pension-splitting portion of [the #135 sizing study](16-seniors-sizing.md#pension-splitting),
 after [public pensions](18-oas-cpp.md), [senior credit classification](138-senior-credit-rules.md) and the
@@ -122,8 +123,8 @@ assertions. There are no input, tolerance, assertion-count or unrelated baseline
 | 2026 | ON | 1 | 2 | Indexed Ontario pension cap |
 | 2026 | QC | 1 | 2 | Indexed Quebec pool, same repayment interaction |
 
-All thirteen cases have eligible couple pensions and lower complete household totals. Nothing changes in
-2019–2024, in the other provinces' existing cases, or in single/no-eligible-income cases. These aggregate
+All thirteen cases have eligible couple pensions and lower complete household totals. At the original #20, nothing
+changed in 2019–2024, in the other provinces' existing cases, or in single/no-eligible-income cases. These aggregate
 counts concern existing expected assertions, not a recapture of engine snapshots.
 
 Independent arithmetic uses the already cached annual return/worksheet sources in the #138 and #206 notes:

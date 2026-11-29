@@ -4228,8 +4228,8 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.provincialTransfer": 7246,
-        "list.1.breakdown.seniorCredits.provincialApplied": 760.83
+        "list.1.breakdown.seniorCredits.provincialTransfer": 7247,
+        "list.1.breakdown.seniorCredits.provincialApplied": 761.04
       }
     },
     {
@@ -4256,8 +4256,8 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.provincialTransfer": 7246,
-        "list.0.breakdown.seniorCredits.provincialApplied": 760.83
+        "list.0.breakdown.seniorCredits.provincialTransfer": 7247,
+        "list.0.breakdown.seniorCredits.provincialApplied": 761.04
       }
     },
     {
@@ -5193,7 +5193,7 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.0.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5223,7 +5223,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.0.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.1.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5253,7 +5253,7 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.1.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.0.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -5283,7 +5283,7 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.familyAgeBase": 0,
+        "list.0.breakdown.seniorCredits.familyAgeBase": 2065,
         "list.1.breakdown.seniorCredits.familyAgeBase": 2065
       }
     },
@@ -7084,9 +7084,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.7375,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.1106,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7115,9 +7115,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.55,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.0825,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7146,9 +7146,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.3625,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.0544,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7270,9 +7270,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.725,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.1087,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {
@@ -7301,9 +7301,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.5375,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.0806,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {
@@ -7332,9 +7332,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.35,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.0525,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {
@@ -7456,9 +7456,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.7375,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.1106,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7487,9 +7487,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.55,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.0825,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7518,9 +7518,9 @@
         "adults": 2
       },
       "expected": {
-        "list.1.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.1.breakdown.seniorCredits.provincialApplied": 0,
-        "list.1.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.1.breakdown.seniorCredits.quebecPoolBase": 2060.3625,
+        "list.1.breakdown.seniorCredits.provincialApplied": 309.0544,
+        "list.1.breakdown.seniorCredits.quebecTransfer": 2006.466
       }
     },
     {
@@ -7642,9 +7642,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0.1875,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0.0281,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.725,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.1088,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {
@@ -7673,9 +7673,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.5375,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.0806,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {
@@ -7704,9 +7704,9 @@
         "adults": 2
       },
       "expected": {
-        "list.0.breakdown.seniorCredits.quebecPoolBase": 0,
-        "list.0.breakdown.seniorCredits.provincialApplied": 0,
-        "list.0.breakdown.seniorCredits.quebecTransfer": 1759.2
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2060.35,
+        "list.0.breakdown.seniorCredits.provincialApplied": 309.0525,
+        "list.0.breakdown.seniorCredits.quebecTransfer": 2006.4645
       }
     },
     {

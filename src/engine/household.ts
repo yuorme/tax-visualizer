@@ -322,6 +322,42 @@ function pensionHouseholds(
   });
 }
 
+/** Decision surfaces from income tables need their expanded edges, not just literal YAML values. */
+export function pensionBenefitCoordinates(
+  y: YearData,
+  p: Province,
+  people: Person[],
+  result: HouseholdResult,
+  bands: ReturnType<typeof pensionBenefitBands> | undefined,
+  thresholds: number[],
+) {
+  const boundaries: { value: number; thresholds: number[] }[] = [];
+  const gis = result.breakdown.gisAllowance;
+  if (bands && gis) {
+    const income = gis.adults[0].monthly[0].income;
+    boundaries.push({ value: income, thresholds: bands.gis });
+    const manitoba = p.seniorSupplements?.find(rule => rule.program === "mb-55-plus");
+    if (manitoba?.program === "mb-55-plus") {
+      const q = manitoba.params;
+      for (const [oas] of y.federal.publicPensions?.params.quarterlyMonthly ?? [])
+        boundaries.push({
+          value: income - Math.ceil(oas / q.offsetRounding) * q.offsetRounding * 12 - q.offsetExtra,
+          thresholds,
+        });
+    }
+  }
+  if (
+    bands &&
+    (p.childcareCredit?.program === "ontario-care" || p.childcareCredit?.program === "ontario-care-enhanced")
+  )
+    boundaries.push({ value: result.breakdown.childcareCredit?.income ?? 0, thresholds: bands.care });
+  for (const rule of p.seniorSupplements ?? []) {
+    const payment = result.breakdown.provincialSupplements?.payments.find(payment => payment.program === rule.program);
+    for (let i = 0; i < people.length; i++) boundaries.push({ value: payment?.recipients[i] ?? 0, thresholds: [0] });
+  }
+  return boundaries;
+}
+
 function searchOtherPensions(
   y: YearData,
   p: Province,
@@ -394,33 +430,7 @@ function searchOtherPensions(
         (result.list[0].breakdown.netFederalSupplements ?? 0) +
         (result.list[1].breakdown.netFederalSupplements ?? 0),
     );
-    const benefitBoundaries: { value: number; thresholds: number[] }[] = [];
-    const gis = result.breakdown.gisAllowance;
-    if (bands && gis) {
-      const income = gis.adults[0].monthly[0].income;
-      benefitBoundaries.push({ value: income, thresholds: bands.gis });
-      const manitoba = p.seniorSupplements?.find(rule => rule.program === "mb-55-plus");
-      if (manitoba?.program === "mb-55-plus") {
-        const q = manitoba.params;
-        for (const [oas] of y.federal.publicPensions?.params.quarterlyMonthly ?? [])
-          benefitBoundaries.push({
-            value: income - Math.ceil(oas / q.offsetRounding) * q.offsetRounding * 12 - q.offsetExtra,
-            thresholds,
-          });
-      }
-    }
-    if (
-      bands &&
-      (p.childcareCredit?.program === "ontario-care" || p.childcareCredit?.program === "ontario-care-enhanced")
-    )
-      benefitBoundaries.push({ value: result.breakdown.childcareCredit?.income ?? 0, thresholds: bands.care });
-    for (const rule of p.seniorSupplements ?? []) {
-      const payment = result.breakdown.provincialSupplements?.payments.find(
-        payment => payment.program === rule.program,
-      );
-      for (let i = 0; i < people.length; i++)
-        benefitBoundaries.push({ value: payment?.recipients[i] ?? 0, thresholds: [0] });
-    }
+    const benefitBoundaries = pensionBenefitCoordinates(y, p, people, result, bands, thresholds);
     return {
       value: result.netTotal,
       result: undefined,

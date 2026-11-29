@@ -77,7 +77,7 @@ for (const c of fixture.cases)
     }
   });
 
-for (const y of years) {
+for (const y of [...[2019, 2020, 2021, 2022, 2023, 2024].map(loadYear), ...years]) {
   test(`${y.year}: eligible receipts at both age boundaries, exclusions and survivor exception`, () => {
     for (const age of [64, 65]) {
       const x = {
@@ -131,13 +131,17 @@ for (const y of years) {
       input([{ oth: 50000 }, { oth: 10000 }]),
       input([senior(40000), { age: 64, birthMonth: 1 }]),
       input([senior(5000), { ...senior(20000), oth: 70000 }], { useCredits: true, homeValue: 300000 }),
-      input(
-        [
-          { ...senior(12000), oas: true, gis: true },
-          { ...senior(2000, 62), allowance: true },
-        ],
-        { useCredits: true },
-      ),
+      ...(y.federal.gisAllowance
+        ? [
+            input(
+              [
+                { ...senior(12000), oas: true, gis: true },
+                { ...senior(2000, 62), allowance: true },
+              ],
+              { useCredits: true },
+            ),
+          ]
+        : []),
     ];
     for (const p of y.provinces)
       for (const hh of households) {

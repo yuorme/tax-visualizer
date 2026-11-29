@@ -119,16 +119,22 @@ for (const year of listYears()) {
       "quebec",
       "salesTax",
       "seniorCredits",
-      "seniorSupplements",
+      ...(year >= 2025 ? ["seniorSupplements"] : []),
       "sources",
       "spouseAmount",
       "system",
     ]);
     assert.equal(typeof p.basicPersonalAmount, "number");
     assert.equal(p.spouseAmount, "transfer");
-    assert.equal(p.childBenefit?.program, "quebec-family-allowance");
+    assert.equal(
+      p.childBenefit?.program,
+      year === 2019 ? "quebec-family-allowance-by-child" : "quebec-family-allowance",
+    );
     assert.equal(p.childcareCredit?.program, "quebec-childcare");
-    assert.equal(p.healthServicesFund?.program, "qc-health-services-fund");
+    assert.equal(
+      p.healthServicesFund?.program,
+      year === 2019 ? "qc-health-services-fund-line-248" : "qc-health-services-fund",
+    );
     assert.deepEqual(
       p.credits?.map(r => r.program),
       ["quebec-solidarity-tax-credit", "quebec-work-premium"],
@@ -138,8 +144,8 @@ for (const year of listYears()) {
       p.propertyRelief ? ["qc-senior-municipal-tax-increase-grant"] : [],
     );
     assert.deepEqual(
-      p.seniorSupplements?.map(r => [r.program, r.reporting.kind]),
-      [["qc-senior-assistance", "none"]],
+      p.seniorSupplements?.map(r => [r.program, r.reporting.kind]) ?? [],
+      year >= 2025 ? [["qc-senior-assistance", "none"]] : [],
     );
     assert.ok(p.seniorCredits && "program" in p.seniorCredits);
     assert.equal(p.seniorCredits.program, "quebec-age-living-alone-retirement-pool");
@@ -181,6 +187,12 @@ for (const year of listYears()) {
       }),
     ];
     for (const hh of cases) {
+      if (!y.federal.gisAllowance) {
+        for (const x of hh.people) {
+          delete x.gis;
+          delete x.allowance;
+        }
+      }
       const zero = householdAtPensionElection(y, p, hh, { federal: 0 });
       const limits = pensionElectionBounds(y.federal, p, hh.people);
       const grant = p.propertyRelief && hh.propertyReliefFacts ? 200 : 0;
@@ -201,10 +213,13 @@ for (const year of listYears()) {
           const provincial = Math.round((q + qNext) * 50) / 100;
           const expected: number = householdAtPensionElection(y, p, hh, { federal, provincial }).netTotal;
           const point = objective(new Bound(federal), new Bound(provincial));
-          assert.ok(
-            Math.abs(point.center - expected) < 1e-8,
-            `${federal},${provincial}: ${point.center} != ${expected}`,
-          );
+          if (year >= 2025)
+            assert.ok(
+              Math.abs(point.center - expected) < 1e-8,
+              `${federal},${provincial}: ${point.center} != ${expected}`,
+            );
+          // Historical points can straddle a childcare table edge after outward rounding. Their
+          // midpoint need not equal either ledger branch; require the raw enclosure below.
           assert.ok(
             region.low <= expected && region.high >= expected,
             `${year}: ${expected} outside [${region.low}, ${region.high}]`,
@@ -218,11 +233,9 @@ for (const year of listYears()) {
   });
 }
 
-test("one-time pension terms stay inside Quebec election bounds before historical splitting is enabled", () => {
+test("one-time pension terms stay inside historical Quebec election bounds", () => {
   for (const historicalYear of [2020, 2021]) {
-    // Exercise the new programs with supported search rules; #258 owns historical splitting.
-    const y = structuredClone(loadYear(2025));
-    y.federal.publicPensionOneTimePayments = loadYear(historicalYear).federal.publicPensionOneTimePayments;
+    const y = loadYear(historicalYear);
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const hh = input([
@@ -280,6 +293,36 @@ function checkCentLattice(year: number, hh: Household, expectedPairs?: number) {
   assert.ok(root.low <= min && root.high >= max, `[${min}, ${max}] outside [${root.low}, ${root.high}]`);
   return { automatic, baseline, min, pairs };
 }
+
+test("2019–2024 Quebec searches stay within one dollar on each annual cent lattice", () => {
+  for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+    checkCentLattice(
+      year,
+      input([
+        includesRetirement(0.3, 76, { oas: true, cppQpp: 12000, fd: 10000, rrsp: 43000, oth: 50000 }),
+        includesRetirement(0.3, 68, { rrsp: 38144.57, oth: 10000 }),
+      ]),
+      961,
+    );
+    checkCentLattice(
+      year,
+      input(
+        [
+          includesRetirement(0.4, 68, { ord: 45000, oth: 899, ed: 800, cppQpp: 10000 }),
+          includesRetirement(0.2, 65, { ord: 13000, rrsp: 14000 }),
+        ],
+        {
+          childcare: {
+            mode: "automatic",
+            children: [{ age: 4, expenses: 4356, qcEligibleExpenses: 3290 }],
+            earnedIncome: [9555, 0],
+          },
+        },
+      ),
+      961,
+    );
+  }
+});
 
 test("2025–26 Quebec totals are within one dollar of brute force on seeded small election domains", t => {
   let seed = 16203248;

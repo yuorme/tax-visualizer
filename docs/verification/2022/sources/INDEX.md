@@ -21,6 +21,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2022-12/TP-1.D.Q-V(2022-12).pdf | 2026-11-28 | `15c214a7856ce5ea3f7b0d4d159b8282b7d31c1856ad99ce6ad8ecf989722f2c` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income for 2022 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-22e.pdf | 2026-11-28 | `b9a5c696d783996baa1b27e625d3118803a6197787f798c2da3f0d3062f11177` |
 | [310-mb-applicable-percentage-regulation](310-mb-applicable-percentage-regulation.txt) | Applicable Percentage (Education Property and School Tax Credits) Re | https://web2.gov.mb.ca/laws/regs/annual/2022/045.pdf | 2026-11-28 | `336410fdc9a6c2cd92bef72ff97b17469f7615f488f4da61bc3369e0d9c1fff0` |
 | [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2023-04-02 | 2026-11-28 | `d2800686e4a50fc221a77ff40e18729c00b71e54eb14e85010c6aaeb24ec912f` |
 | [310-mb-renter-credit-amendment](310-mb-renter-credit-amendment.txt) | S.M. 2022, c. 45 | https://web2.gov.mb.ca/laws/statutes/2022/c04522e.php | 2026-11-28 | `f63d21861a5e46d2f74c0c6e0baebc5628c6fbe557113350e5ca097c5e980e08` |
