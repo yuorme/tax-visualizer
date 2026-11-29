@@ -30,7 +30,7 @@ interface Case {
     applied?: Record<string, number>;
     facts?: TerritorialPropertyReliefFacts;
   };
-  expect: Record<string, number | [number, number] | "incomplete" | "city-bill-required" | "not-modelled">;
+  expect: Record<string, number | [number, number] | "absent" | "incomplete" | "city-bill-required" | "not-modelled">;
 }
 const years = Array.from({ length: 6 }, (_, i) => loadYear(2019 + i));
 for (const year of years) {
@@ -49,6 +49,13 @@ for (const year of years) {
         ?.propertyRelief?.some(r => r.program === "mb-school-tax-percentage-rebate"),
       year.year >= 2021,
       "percentage school rebate did not exist before 2021",
+    );
+    assert.equal(
+      year.provinces
+        .find(p => p.code === "ON")
+        ?.propertyRelief?.some(r => r.program === "toronto-co-operative-housing-property-tax-grant"),
+      year.year === 2024,
+      "Toronto's co-operative grant starts in 2024, not in 2019–2023",
     );
   });
   for (const c of fixture.cases)
@@ -82,6 +89,10 @@ for (const year of years) {
       });
       for (const [id, expected] of Object.entries(c.expect)) {
         const line = r.lines.find(l => l.program === id);
+        if (expected === "absent") {
+          assert.equal(line, undefined, c.calc);
+          continue;
+        }
         assert.ok(line, id);
         if (typeof expected === "string")
           assert.deepEqual([line.status, line.entitled, line.remaining], [expected, null, null], c.calc);
@@ -117,6 +128,35 @@ function input(): Household {
     monthlySpending: 0,
   };
 }
+
+test("an otherwise eligible Toronto co-operative renter receives no grant in 2023 and $50 in 2024", () => {
+  const h: Household = {
+    ...input(),
+    people: [{ ...blank(0), oth: 35000, age: 70, birthMonth: 6 }],
+    homeValue: 0,
+    rent: 1000,
+    propertyReliefFacts: { ON: { torontoCoopEligible: true } },
+  };
+  for (const [year, expected] of [
+    [2023, 0],
+    [2024, 50],
+  ] as const) {
+    const y = years.find(y => y.year === year);
+    const p = y?.provinces.find(p => p.code === "ON");
+    assert.ok(y && p);
+    const result = household(y, p, h);
+    const grant = result.breakdown.propertyRelief?.lines.find(
+      r => r.program === "toronto-co-operative-housing-property-tax-grant",
+    );
+    // Article 13 starts January 1, 2024: no 2023 award. In 2024 this age-70 member has confirmed
+    // agreement/residence/account facts and gross income 35,000 < 57,112, so the flat grant is 50.
+    assert.equal(grant?.remaining ?? 0, expected);
+    assert.equal(
+      result.credits.find(([name]) => name === "Toronto co-operative housing property tax grant")?.[1] ?? 0,
+      expected,
+    );
+  }
+});
 
 for (const y of years)
   test(`${y.year} actual federal GIS gates St. John's relief and NS keeps its historical timing`, () => {

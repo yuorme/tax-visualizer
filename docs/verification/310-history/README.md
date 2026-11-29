@@ -69,11 +69,21 @@ Toronto's older cancellation path excludes a non-resident co-owner. Its separate
 renter with confirmed agreement, occupancy, single-claim and paid-account facts; it is $50 at gross income
 $57,112 and zero at $57,113 in 2024. It has no owner assessment cap or increase formula. Custom bills remain gated.
 
+The introduction boundary uses the same otherwise-eligible renter in 2023 and 2024: age 70, annual rent $12,000,
+gross income $35,000 and confirmed agreement/residence/account conditions. Article 13 starts January 1, 2024
+([enactment evidence](ON.md#separate-toronto-grant-from-2024-new-program-required)), so the 2023 program is absent
+and pays $0; the 2024 flat grant is $50. Golden and household-ledger checks assert both outcomes, while annual
+coverage assertions require the program to be absent throughout 2019–2023. A scratch mutation copying the 2024
+entry into 2023 fails all three checks: annual declaration, independent golden and household boundary.
+The mutation restores the source file byte-for-byte. Browser regressions exercise unsupported-year and province
+changes for the co-operative field after moving it into the rent panel, including returning to eligible Ontario 2024.
+
 ## Golden policy and coverage
 
-The six new `tests/golden/features/property-relief-history/<year>.json` files contain 704 independent cases
-with arithmetic in every `calc` field. The test runner exercises these expectations through the relief evaluator, while separate
-household tests check credit replacement, actual federal benefit integration, pension-search facts and rule edits.
+The six new `tests/golden/features/property-relief-history/<year>.json` files contain 706 independent cases
+with arithmetic in every `calc` field. The test runner exercises these expectations through the relief evaluator,
+while separate household tests check credit replacement, actual federal benefit integration, pension-search facts
+and rule edits.
 The Quebec legacy grant uses the existing registered property refunds in `household-tax-terms.ts` and the Quebec
 income-gate bound; no extra unbounded benefit is introduced. Pension cache keys already include the full rules
 and household facts. Historical dollar scaling includes the EPTC advance; roll years and eligibility flags do not scale.
@@ -85,7 +95,10 @@ also evaluated all next-$100 income counterfactuals and the investment-free coun
 refund, benefit, net-total, average, marginal, investment-tax and credit-ledger changes were admitted; all personal
 tax, payroll, family-income, gross-tax and unrelated fields were required to remain equal. No capture command ran.
 
-Changed existing baseline cases/cells, by year and province (scalar/string leaves, including ledger moves):
+Changed existing baseline cases/cells, by year and province (including ledger moves):
+
+The cell metric counts changed scalar/string leaves within existing structures, but counts each newly added credit
+array as one subtree. The table totals 5,370 under that convention, versus 5,971 true scalar/string leaves.
 
 | Year | BC | MB | NS | YT |
 | --- | --- | --- | --- | --- |

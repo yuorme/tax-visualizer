@@ -713,6 +713,39 @@ export async function checkHistoricalRelief(p) {
   await settle(p);
   assert.equal(await p.inputValue("#history-relief-torontoCoopEligible"), "yes");
   await noSideScroll(p, "historical Toronto co-operative grant");
+  const coopField = p.locator("#history-relief-torontoCoopEligible-field");
+  const coopSelector = p.locator("#history-relief-torontoCoopEligible");
+  for (const year of [2023, 2019, 2020, 2021, 2022, 2025, 2026]) {
+    await p.selectOption("#tax-year", String(year));
+    await settle(p);
+    assert.equal(await coopField.evaluate(el => el.hidden), true, `${year}: no co-operative program`);
+    assert.equal(await coopSelector.isVisible(), false, `${year}: unsupported-year selector is hidden`);
+    assert.equal(await amountOf(p, "Toronto co-operative housing property tax grant"), undefined);
+    await noSideScroll(p, `${year}: hidden co-operative field`);
+  }
+  await p.selectOption("#tax-year", "2024");
+  await settle(p);
+  assert.equal(await coopSelector.isVisible(), true, "2024: selector returns");
+  assert.equal(await amountOf(p, "Toronto co-operative housing property tax grant"), "$50");
+  for (const code of ["BC", "AB", "SK", "MB", "QC", "NB", "NS", "PE", "NL", "YT", "NT", "NU"]) {
+    await p.selectOption("#home", code);
+    await settle(p);
+    assert.equal(await coopField.evaluate(el => el.hidden), true, `${code}: no co-operative program`);
+    assert.equal(await coopSelector.isVisible(), false, `${code}: unsupported-province selector is hidden`);
+    assert.equal(await amountOf(p, "Toronto co-operative housing property tax grant"), undefined);
+    await noSideScroll(p, `${code}: hidden co-operative field`);
+  }
+  await p.selectOption("#home", "ON");
+  await settle(p);
+  assert.equal(await coopSelector.isVisible(), true, "Ontario 2024: selector returns");
+  assert.equal(
+    await p.inputValue("#history-relief-torontoCoopEligible"),
+    "unknown",
+    "province changes clear eligibility",
+  );
+  await p.selectOption("#history-relief-torontoCoopEligible", "yes");
+  await settle(p);
+  assert.equal(await amountOf(p, "Toronto co-operative housing property tax grant"), "$50");
   await seed(p, { year: 2024, home: "ON", homeValue: 0, ...senior(62, 0, 2024) });
   await p.click('[data-tenure="rent"]');
   await type(p, "#rent", "1200");

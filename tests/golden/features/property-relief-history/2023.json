@@ -1622,6 +1622,26 @@
         "nwt-yellowknife-senior-property-relief": 0
       },
       "calc": "Explicit ineligible co-owner defeats the estimated sole-owner route."
+    },
+    {
+      "id": "2023-toronto-coop-introduction-boundary",
+      "province": "ON",
+      "input": {
+        "age": 70,
+        "income": 35000,
+        "homeValue": 0,
+        "levy": 0,
+        "rent": 12000,
+        "gis": 0,
+        "allowance": 0,
+        "facts": {
+          "torontoCoopEligible": true
+        }
+      },
+      "expect": {
+        "toronto-co-operative-housing-property-tax-grant": "absent"
+      },
+      "calc": "Same otherwise-eligible renter in both years: age70, gross income35000 below57112, and confirmed agreement/residence/account facts. Article13 takes effect January1,2024, so 2023 has no program and pays0, while 2024 pays the flat50."
     }
   ]
 }
