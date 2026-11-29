@@ -132,7 +132,36 @@ childcare:
     benefitChildUnder: 18
     benefitYoungUnder: 6
 
+# ESDC quarterly OAS tables; CRA resident worksheet and income guide.
+publicPensions:
+  program: oas-current-year-recovery
+  params:
+    minimumAge: 65
+    increasedAge: 75
+    effectiveMonthOffset: 1
+    quarterlyMonthly:
+      - [713.34, 784.67]
+      - [713.34, 784.67]
+      - [718.33, 790.16]
+      - [727.67, 800.44]
+    recoveryThreshold: 90997
+    recoveryRate: 0.15
+
 sources:
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-8.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-3.html
+  - label: "OAS history: 199-fed-oas-q4"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-october-december.html
+  - label: "OAS history: 199-fed-oas-q3"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-july-september.html
+  - label: "OAS history: 199-fed-oas-q2"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-april-june.html
+  - label: "OAS history: 199-fed-oas-q1"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-january-march.html
   - label: "2024 FED senior credits — 196-fed-worksheet"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-24e.pdf
   - label: "2024 FED senior credits — 196-fed-s2"

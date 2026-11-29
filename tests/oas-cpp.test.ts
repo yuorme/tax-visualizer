@@ -248,7 +248,8 @@ for (const y of years) {
 
 test("public pension validation and unsupported historical coverage never silently drop income", () => {
   const y = years[0];
-  const old = loadYear(2024);
+  const old = structuredClone(loadYear(2024));
+  delete old.federal.publicPensions;
   for (const x of [{ cppQpp: 1 }, { cppQpp: 0 }, { oas: true }, { oas: false }])
     assert.throws(() => netOf(old.federal, old.provinces[0], { ...blank(0), ...x }), UnsupportedPublicPensionsError);
   for (const cppQpp of [-1, NaN, Infinity])

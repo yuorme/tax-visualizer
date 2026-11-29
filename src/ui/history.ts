@@ -15,7 +15,7 @@ import {
 } from "./retirement.ts";
 import { selfEmploymentYears } from "./self-employment.ts";
 import { seniorBenefitYears, seniorSupplementYears } from "./senior-benefits.ts";
-import { publicPensionYears, seniorYears } from "./senior-income.ts";
+import { publicPensionExclusionNotice, publicPensionYears, seniorYears } from "./senior-income.ts";
 
 const installedYears = Object.values(years).sort((a, b) => a.year - b.year);
 const coveragePrograms = [
@@ -81,7 +81,12 @@ export function renderHistory(
   const body = document.getElementById("history-rows");
   const basis = document.getElementById("history-basis");
   const info = document.getElementById("history-info");
-  if (!title || !body || !basis || !info) throw new Error("Missing history view");
+  const publicPensionNotice = document.getElementById("history-public-pension-gate");
+  if (!title || !body || !basis || !info || !publicPensionNotice) throw new Error("Missing history view");
+  publicPensionNotice.textContent = publicPensionExclusionNotice(
+    comparison.rows.filter(row => inputFor(years[row.year]).people.some(person => person.oas)).map(row => row.year),
+  );
+  publicPensionNotice.hidden = !publicPensionNotice.textContent;
   title.textContent = `${name} over time`;
   const omitted = comparison.noData.length + comparison.young.length > 0;
   basis.textContent =
@@ -105,7 +110,7 @@ export function renderHistory(
     info.dataset.tip += ` Age and pension credits are modelled for ${yearList(seniorYears(installedYears))} only; years without these rules ${seniorIncome ? "are left out" : "exclude these credits"}. Typed retirement receipts retain their category and survivor status; real mode scales their amounts with the other income.`;
   if (seniorNotice) info.dataset.tip += ` ${seniorNotice}`;
   if (publicPensions)
-    info.dataset.tip += ` OAS and CPP/QPP retirement income are modelled for ${yearList(publicPensionYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. OAS uses each year's published monthly amounts and each adult's age in that year; real mode scales entered CPP/QPP income with other income. Recovery is current-year liability, not withholding based on the preceding return. OAS deferral and residency rules are not modelled.`;
+    info.dataset.tip += ` OAS and CPP/QPP retirement income are modelled for ${yearList(publicPensionYears(installedYears))} only. Years without coverage are left out. OAS uses each year's published monthly amounts and each adult's age in that year; real mode scales entered CPP/QPP income with other income. One-time OAS payments use their own eligibility and are not scaled. Other temporary senior payments and provincial top-ups in 2020–2023 are excluded; CRB repayment is not modelled. Recovery is current-year liability, not withholding based on the preceding return. OAS deferral and residency rules are not modelled.`;
   if (publicNotice) info.dataset.tip += ` ${publicNotice}`;
   if (seniorIncome || byBirthYear || publicPensions || seniorBenefits)
     info.dataset.tip += ` Provincial seniors' supplements (${yearList(seniorSupplementYears(installedYears))} only) are included in the figures where a program applies, with current income standing in for prior-year income; earlier years have none.`;

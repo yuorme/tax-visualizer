@@ -770,6 +770,8 @@ function segTip(p: ProvView, r: Result, c: Seg) {
       parts.push(`GIS and Allowance ${money(r.breakdown.gisAllowance.total)}`);
     if (r.breakdown.provincialSupplements && r.breakdown.provincialSupplements.total > 0.5)
       parts.push(`Provincial seniors' supplements ${money(r.breakdown.provincialSupplements.total)}`);
+    if (r.breakdown.publicPensionTaxFreePayments)
+      parts.push(`Tax-free OAS one-time payment ${money(r.breakdown.publicPensionTaxFreePayments)}`);
     sub = `${parts.join(" · ")}. Netted off the tax above`;
   }
   return `<b>${p.n} · ${SEG_NAMES[c]}</b><span class="t-num">${c === "ben" ? "−" : ""}${money(amt)} a year · ${pct(share)} of income</span>
@@ -1089,7 +1091,7 @@ async function renderPage(revision: number) {
     qs(el, ".tag").textContent = p.c === home ? "home" : p.c === dest ? "dest." : "";
     el.setAttribute(
       "aria-label",
-      `${p.n}${p.c === home ? " (home)" : p.c === dest ? " (destination)" : ""}: net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements ? "benefits and credits" : "child benefits"}` : ""}`,
+      `${p.n}${p.c === home ? " (home)" : p.c === dest ? " (destination)" : ""}: net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`,
     );
   });
   if (tipFor && segTips.get(tipFor) && tipFor.closest(".col")) showTip(tipFor); // keep an open segment tip current
@@ -1208,7 +1210,15 @@ async function renderPage(revision: number) {
   // $0 or off. Income covers everyone's other and investment income, though its panel shows the selected person's.
   const otherAmt = H.r.list.reduce((a, person) => {
     const n = person.breakdown.netIncome;
-    return a + (n.oth ?? 0) + (n.selfEmployment ?? 0) + (n.retirementIncome ?? 0) + (n.oas ?? 0) + (n.cppQpp ?? 0);
+    return (
+      a +
+      (n.oth ?? 0) +
+      (n.selfEmployment ?? 0) +
+      (n.retirementIncome ?? 0) +
+      (n.oas ?? 0) +
+      (n.cppQpp ?? 0) +
+      (n.oasOneTimeTaxable ?? 0)
+    );
   }, 0);
   const anyInc = H.r.hasInv || otherAmt > 0;
   const incNet = otherAmt + H.r.invAmt;
@@ -1471,6 +1481,14 @@ function renderDetail(res: Row[], order: Row[]) {
         )
       : "") +
     (supplementRow ?? "") +
+    (any(r => r.breakdown.publicPensionTaxFreePayments)
+      ? row(
+          "Tax-free OAS one-time payment",
+          hr.breakdown.publicPensionTaxFreePayments,
+          dr.breakdown.publicPensionTaxFreePayments,
+          "credit",
+        )
+      : "") +
     row(hh ? "Household net tax" : "Net tax", hr.total, dr.total, "tax", "sum") +
     row("Net rate", hr.avg, dr.avg, "pp") +
     row(`Marginal rate${two ? ` · ${NAMES[active]}` : ""}`, hr.marg, dr.marg, "pp") +
@@ -1542,6 +1560,7 @@ function ledgerView({ p, r }: Row) {
   if (x.retirementIncome?.length) tiParts.push(`${money(n.retirementIncome ?? 0)} retirement receipts`);
   if (n.splitPension) tiParts.push(`${money(n.splitPension)} elected pension income`);
   if (n.oas) tiParts.push(`${money(n.oas)} OAS`);
+  if (n.oasOneTimeTaxable) tiParts.push(`${money(n.oasOneTimeTaxable)} taxable older-seniors grant`);
   if (n.cppQpp) tiParts.push(`${money(n.cppQpp)} CPP/QPP retirement income`);
   if (m.breakdown.netFederalSupplements) tiParts.push(`${money(m.breakdown.netFederalSupplements)} GIS and Allowance`);
   if (n.provincialAssistance)
@@ -1627,6 +1646,10 @@ function ledgerView({ p, r }: Row) {
     ? [
         ["Gross OAS income", pension.oas],
         ["CPP/QPP retirement income", pension.cppQpp],
+        ...(pension.oneTimeTaxable ? [["Taxable older-seniors grant", pension.oneTimeTaxable] as Adj] : []),
+        ...(pension.oneTimeTaxFree
+          ? [["Tax-free OAS one-time payment (in benefits)", pension.oneTimeTaxFree] as Adj]
+          : []),
         [
           benefit
             ? "OAS / supplement recovery deduction (included in deductions)"

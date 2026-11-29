@@ -1,4 +1,5 @@
 import type { Federal, Province } from "../data/schema.ts";
+import { publicPensionReceipts } from "./public-pensions.ts";
 import { type Person, retirementCashOf } from "./types.ts";
 
 /** Schedule F lines 10–36 for the supported income types: remove employment and dividend gross-ups from
@@ -13,6 +14,7 @@ export function healthServicesIncome(fed: Federal, x: Person): number {
     retirementCashOf(x) +
     (x.pensionElection?.provincial ?? 0) +
     (x.cppQpp ?? 0) + // Schedule F excludes OAS, but not CPP/QPP retirement benefits
+    publicPensionReceipts(fed, x).oneTimeTaxable + // T4A grant is other income, not regular OAS
     (x.selfEmployment ?? 0) +
     Math.max(0, x.cg) * fed.investment.capitalGainsInclusion +
     x.ed +

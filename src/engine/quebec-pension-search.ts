@@ -79,6 +79,9 @@ export function quebecElectionCostBound(
   const work = wage[0] + wage[1];
   const pension = people.map(retirementCashOf);
   const oas = people.map(x => publicPensionReceipts(fed, x).oas);
+  const publicPensionTaxFreePayments = new Bound(
+    people.reduce((sum, x) => sum + publicPensionReceipts(fed, x).oneTimeTaxFree, 0),
+  );
   const raw = people.map(x => netIncomeTotal(netIncomeParts(fed, p, x, 0, 0)));
   const qualify = people.map((_, i) => {
     const cap = federalBounds[1 - i] / 100;
@@ -378,6 +381,7 @@ export function quebecElectionCostBound(
       refundableCredits: electionSum(Object.values(creditTerms)),
       gisAllowance: electionSum(supplements),
       provincialCashSupplements: zero, // Quebec assistance is a refundable credit in the supported years.
+      publicPensionTaxFreePayments,
     };
     return householdNetTax(
       taxTerms,

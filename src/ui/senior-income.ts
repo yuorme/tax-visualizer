@@ -58,12 +58,20 @@ export function normalizePublicPensions(value: { oas?: unknown; cppQpp?: unknown
   };
 }
 
+/** A visible coverage notice for the affected result years, shared by selected-year and History views. */
+export function publicPensionExclusionNotice(displayedYears: number[]) {
+  const affected = displayedYears.filter(year => year >= 2020 && year <= 2023);
+  return affected.length
+    ? `These ${yearList(affected)} senior results exclude other temporary senior payments and provincial top-ups. The separate 2020 OAS payment and 2021 older-seniors grant are included when eligible. CRB repayment is not modelled.`
+    : "";
+}
+
 export function publicPensionGate(people: Person[], data: YearData, supported: number[]) {
   if (!data.federal.publicPensions && people.some(hasPublicPensions))
     return `OAS and CPP/QPP retirement income are modelled for ${yearList(supported)} only. These ${data.year} results exclude these inputs; inputs are retained.`;
   if (people.some(needsOasAge))
     return "Enter both birth year and month under Age and CPP/QPP to apply OAS. Results exclude OAS until then; entered CPP/QPP retirement income still applies.";
-  return "";
+  return people.some(p => p.oas) ? publicPensionExclusionNotice([data.year]) : "";
 }
 
 /** Retain drafts, but never send unsupported or incomplete receipts to the engine. */
@@ -101,7 +109,7 @@ export function seniorTooltips(years: YearData[]): Record<string, string> {
     .publicPensions?.params;
   return {
     ...seniorBenefitTooltips(years),
-    publicPensions: `OAS and CPP/QPP retirement income are modelled for ${yearList(publicPensionYears(years))} only. Enable full resident OAS separately for each adult. Birth year and month under Age and CPP/QPP supply age on December 31. OAS begins the month after the ${rules?.minimumAge}th birthday; the higher ${rules?.increasedAge}+ amount begins the month after the ${rules?.increasedAge}th birthday. A December birthday takes effect the following year; no day-of-month exceptions are modelled. Calendar-year OAS sums the published monthly amounts for each quarter, not an annualized run rate. Recovery is current-year liability, not withholding based on the preceding return. Full entitlement, full-year residence and commencement at ${rules?.minimumAge} are assumed; OAS deferral and residency rules are not modelled. CPP/QPP is the annual gross retirement benefit you enter, not an entitlement estimate or a payroll stop election. Do not enter an amount here and in Other income or another retirement receipt: remove it from the old field first. Existing Other income is never moved automatically. Neither public pension qualifies for pension-income credits. OAS is excluded from Quebec's Health Services Fund base; CPP/QPP is included. GIS and the Allowance have separate opt-ins below; provincial seniors' supplements are described under GIS and Allowance.`,
+    publicPensions: `OAS and CPP/QPP retirement income are modelled for ${yearList(publicPensionYears(years))} only. Enable full resident OAS separately for each adult. Birth year and month under Age and CPP/QPP supply age on December 31. OAS begins the month after the ${rules?.minimumAge}th birthday; from July 2022 the higher ${rules?.increasedAge}+ amount begins the month after the ${rules?.increasedAge}th birthday. A December birthday takes effect the following year; no day-of-month exceptions are modelled. Calendar-year OAS sums the published monthly amounts for each quarter, not an annualized run rate. The separate 2020 OAS payment is tax-free cash for June pensioners. The taxable 2021 older-seniors grant includes people aged 74 at year-end born by June, but does not increase the recovery cap. Both payments are automatic under the OAS opt-in; remove duplicate grants from Other income too. Other temporary payments and provincial top-ups remain excluded; CRB repayment is not modelled. Recovery is current-year liability, not withholding based on the preceding return. Full entitlement, full-year residence and commencement at ${rules?.minimumAge} are assumed; OAS deferral and residency rules are not modelled. CPP/QPP is the annual gross retirement benefit you enter, not an entitlement estimate or a payroll stop election. Do not enter an amount here and in Other income or another retirement receipt: remove it from the old field first. Existing Other income is never moved automatically. Neither public pension qualifies for pension-income credits. OAS is excluded from Quebec's Health Services Fund base; CPP/QPP is included, as is the taxable grant. GIS and the Allowance have separate opt-ins below; provincial seniors' supplements are described under GIS and Allowance.`,
     oasRecovery:
       "OAS recovery is current-year liability, not withholding based on the preceding return. The engine caps recovery at this year's modelled OAS plus GIS/Allowance receipts, deducts it from net income and adds it once to federal tax after credits and Quebec abatement. Quebec uses the same recovery deduction. The deduction is already included in total deductions; it is not another cash subtraction. Gross OAS is cash income, not a refundable credit. Withholding is unknown and is not charged again.",
     seniorIncome: `Age and pension credits are modelled for ${yearList(seniorYears(years))} only. Enter additional retained, taxable domestic receipts after rollovers. Move any amounts already in Other income here; copying them counts the income twice. Workplace lifetime pensions, RRIF/LIF receipts, RRSP annuities and ordinary RRSP withdrawals have different eligibility; the engine applies each jurisdiction's rules, income phase-outs and permitted unused spouse credit transfers. Ordinary RRSP withdrawals do not qualify for the federal pension credit, but Quebec treats them differently. Birth year and month under Age and CPP/QPP provide age on December 31 of each tax year; age credits apply for the full year of reaching the qualifying age. RRIF minimums, OAS/CPP deferral and residency rules are not modelled. Automatic pension splitting is covered for ${yearList(

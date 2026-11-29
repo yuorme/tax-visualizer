@@ -13,7 +13,16 @@ export class UnsupportedPublicPensionsError extends Error {
 
 /** Opt-in full resident pension starting after age 65, without deferral, residency proration or arrears.
  * The same birthday month used by payroll determines the first receipt and the 75+ increase. */
-export function publicPensionReceipts(fed: Federal, x: Person): { oas: number; cppQpp: number; monthly: number[] } {
+export function publicPensionReceipts(
+  fed: Federal,
+  x: Person,
+): {
+  oas: number;
+  cppQpp: number;
+  monthly: number[];
+  oneTimeTaxable: number;
+  oneTimeTaxFree: number;
+} {
   const memo = pensionInputMemo(fed, x);
   if (memo?.receipts) return memo.receipts;
   const result = calculatePublicPensionReceipts(fed, x);
@@ -44,7 +53,27 @@ function calculatePublicPensionReceipts(fed: Federal, x: Person) {
   }
   // Sum cents so published monthly receipt rounding is retained in the annual total.
   const oas = monthly.reduce((sum, amount) => sum + Math.round(amount * 100), 0) / 100;
-  return { oas, cppQpp: x.cppQpp ?? 0, monthly };
+  let oneTimeTaxable = 0;
+  let oneTimeTaxFree = 0;
+  for (const rule of fed.publicPensionOneTimePayments ?? []) {
+    if (!monthly[rule.params.eligibilityMonth - 1]) continue;
+    switch (rule.program) {
+      case "oas-june-tax-free-payment":
+        oneTimeTaxFree += rule.params.amount;
+        break;
+      case "oas-older-seniors-taxable-grant": {
+        const q = rule.params;
+        if (
+          x.age !== undefined &&
+          (x.age > q.minimumYearEndAge ||
+            (x.age === q.minimumYearEndAge && (x.birthMonth ?? Infinity) <= q.latestBirthMonthAtMinimumAge))
+        )
+          oneTimeTaxable += q.amount;
+        break;
+      }
+    }
+  }
+  return { oas, cppQpp: x.cppQpp ?? 0, monthly, oneTimeTaxable, oneTimeTaxFree };
 }
 
 /** T1 worksheet line 23500 / 42200: income BEFORE this deduction, capped at OAS plus any federal supplements.

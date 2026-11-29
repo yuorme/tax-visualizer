@@ -34,6 +34,7 @@ import {
 } from "./pension-splitting.ts";
 import { type PersonResult, personTax } from "./personal.ts";
 import { existingCreditsOf, grossLevyOf, propertyBillOf, propertyReliefOf, totalIncomeOf } from "./property-relief.ts";
+import { publicPensionReceipts } from "./public-pensions.ts";
 import { electionLedgerRoundoff, quebecElectionCostBound } from "./quebec-pension-search.ts";
 import { hasSeniorInputs, quebecSeniorPool, seniorTransfer } from "./senior-credits.ts";
 import { seniorCashSupplementsOf, seniorRefundableCreditsOf } from "./senior-supplements.ts";
@@ -914,6 +915,7 @@ function calculateHousehold(
       : undefined;
   for (const line of propertyRelief?.lines ?? [])
     if (line.remaining !== null && line.remaining > 0) creditTerms.property.push([line.name, line.remaining]);
+  const publicPensionTaxFreePayments = ppl.reduce((sum, x) => sum + publicPensionReceipts(fed, x).oneTimeTaxFree, 0);
   const { credits, refund } = registeredRefunds(creditTerms);
   const taxTerms: HouseholdTaxTerms<number> = {
     taxesAndPayroll: totals.total,
@@ -922,6 +924,7 @@ function calculateHousehold(
     refundableCredits: refund,
     gisAllowance: gisAllowance?.total ?? 0,
     provincialCashSupplements: provincialSupplements?.total ?? 0,
+    publicPensionTaxFreePayments,
   };
   const benefits = householdBenefits(taxTerms, add);
   return {
@@ -939,6 +942,7 @@ function calculateHousehold(
     netTotal: householdNetTax(taxTerms, add, subtract),
     breakdown: {
       pensionSplit: undefined as PensionSplitResult | undefined,
+      publicPensionTaxFreePayments: taxTerms.publicPensionTaxFreePayments,
       ...(gisAllowance ? { gisAllowance } : {}),
       ...(provincialSupplements ? { provincialSupplements } : {}),
       ...(propertyRelief ? { propertyRelief } : {}),
