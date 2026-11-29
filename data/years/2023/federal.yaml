@@ -136,6 +136,34 @@ childcare:
     benefitChildUnder: 18
     benefitYoungUnder: 6
 
+# Full resident GIS and spouse Allowance; published monthly rates, current-income proxy.
+gisAllowance:
+  program: gis-allowance-income-bands
+  estimated: false
+  params:
+    allowanceMinimumAge: 60 # not indexed
+    allowanceEndAge: 65 # not indexed
+    effectiveMonthOffset: 1 # not indexed
+    earningsExemption: 5000 # not indexed
+    partialExemptionRange: 10000 # not indexed
+    partialExemptionRate: 0.5
+    excessDividendCreditMultiplier: 3 # not indexed
+    singleIncomeStep: 24 # not indexed
+    coupleIncomeStep: 48 # not indexed
+    singleTopUpThreshold: 2000 # not indexed
+    coupleTopUpThreshold: 4000 # not indexed
+    singleTopUpStep: 48 # not indexed
+    coupleTopUpStep: 96 # not indexed
+    monthlyReduction: 1 # not indexed
+    pensionRounding: 4 # not indexed
+    allowancePensionRounding: 3 # not indexed
+    allowanceReduction: 3 # not indexed
+    quarterly:
+      - {singleMaximum: 1026.96, coupleMaximum: 618.15, singleTopUp: 159.07, coupleTopUp: 45.06}
+      - {singleMaximum: 1032.10, coupleMaximum: 621.25, singleTopUp: 159.87, coupleTopUp: 45.29}
+      - {singleMaximum: 1043.45, coupleMaximum: 628.09, singleTopUp: 161.63, coupleTopUp: 45.79}
+      - {singleMaximum: 1057.01, coupleMaximum: 636.26, singleTopUp: 163.73, coupleTopUp: 46.39}
+
 # ESDC quarterly OAS tables; CRA resident worksheet and income guide.
 publicPensions:
   program: oas-current-year-recovery
@@ -152,6 +180,18 @@ publicPensions:
     recoveryRate: 0.15
 
 sources:
+  - label: "#203: ESDC CPP and OAS stats book 2023, GIS/Allowance calculation guidance"
+    url: https://publications.gc.ca/collections/collection_2023/edsc-esdc/Em9-7-2023-eng.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, January–March 2023"
+    url: https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-1.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, April–June 2023"
+    url: https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-2.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, July–September 2023"
+    url: https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-3.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, October–December 2023"
+    url: https://publications.gc.ca/collections/collection_2023/edsc-esdc/SG3-3-2023-4.pdf
+  - label: "#203: OAS Act, historical income and eligibility rules through September 2025"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20220623/P1TT3xt3.html
   - label: "CRA 2023 T1032, eligible pension income, maximum share and recipient credit"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-23e.pdf
   - label: "OAS Act: eligibility, commencement and age-75 timing"

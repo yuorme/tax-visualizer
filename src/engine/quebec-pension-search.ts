@@ -74,7 +74,7 @@ export function quebecElectionCostBound(
   const oasRule = fed.publicPensions?.params;
   const gis = people.some(x => x.gis || x.allowance);
   const gisBands = gis ? pensionBenefitBands(fed, p).gis : [];
-  const gisAmounts = new Map<number, number[]>();
+  const gisAmounts = new Map<string, ReturnType<typeof coupleGisPayments>>();
   const wage = people.map(workingIncomeOf);
   const work = wage[0] + wage[1];
   const pension = people.map(retirementCashOf);
@@ -98,7 +98,17 @@ export function quebecElectionCostBound(
       healthServicesDeduction(p, reports[i].pay.enh, reports[i].breakdown.selfEmployment),
   );
   const payroll = bas.payroll - bas.breakdown.healthServicesFund;
-  const gisBase = gis ? people.reduce((sum, x) => sum + gisIncomeOf(fed, p, x).income, 0) : 0;
+  const incomeMonths =
+    fed.gisAllowance?.program === "gis-allowance-historical-income-bands"
+      ? fed.gisAllowance.params.incomeRules.map(rule => rule.fromMonth)
+      : [1];
+  const gisPeriods = gis
+    ? incomeMonths.map((fromMonth, i) => ({
+        fromMonth,
+        throughMonth: (incomeMonths[i + 1] ?? 13) - 1,
+        income: people.reduce((sum, x) => sum + gisIncomeOf(fed, p, x, 0, 0, fromMonth).income, 0),
+      }))
+    : [];
   const proxyCare = childcareOf(fed, hh, people, p);
   const careRule = fed.childcare?.params;
   const careEarned = hh.childcare?.earnedIncome;
@@ -185,31 +195,42 @@ export function quebecElectionCostBound(
   }
 
   function coupleSupplements(pre: Bound[], split: Bound[]) {
-    if (!gis || !fed.gisAllowance) return [zero, zero];
+    const supplements = [zero, zero];
+    const oneTimeTaxFree = [zero, zero];
+    if (!gis || !fed.gisAllowance) return { supplements, oneTimeTaxFree };
     const claims = careDeduction(pre, [zero, zero]);
-    let tested = electionSum(claims).times(-1).plus(gisBase);
+    let adjustment = electionSum(claims).times(-1);
     if (people.some(x => x.ed > 0 || x.nd > 0)) {
       const proxy = federal(pre, split, claims, [zero, zero], true);
       const extra = proxy.beforeDividends.map((v, i) => v.times(-1).plus(reports[i].fDtcFull).max(0));
-      tested = tested.minus(electionSum(extra).times(fed.gisAllowance.params.excessDividendCreditMultiplier));
+      adjustment = adjustment.minus(electionSum(extra).times(fed.gisAllowance.params.excessDividendCreditMultiplier));
     }
-    const possible = tested.widen(error);
-    const first = lastBand(gisBands, possible.low);
-    const last = lastBand(gisBands, possible.high);
-    const lows = [Infinity, Infinity];
-    const highs = [0, 0];
-    for (let i = first; i <= last; i++) {
-      let amounts = gisAmounts.get(i);
-      if (!amounts) {
-        amounts = coupleGisPayments(fed, people, gisBands[i]);
-        gisAmounts.set(i, amounts);
+    for (const period of gisPeriods) {
+      const possible = adjustment.plus(period.income).widen(error);
+      const first = lastBand(gisBands, possible.low);
+      const last = lastBand(gisBands, possible.high);
+      const lows = people.map(() => ({ supplements: Infinity, oneTimeTaxFree: Infinity }));
+      const highs = people.map(() => ({ supplements: 0, oneTimeTaxFree: 0 }));
+      for (let i = first; i <= last; i++) {
+        const key = `${period.fromMonth}:${i}`;
+        let amounts = gisAmounts.get(key);
+        if (!amounts) {
+          amounts = coupleGisPayments(fed, people, gisBands[i], period.fromMonth, period.throughMonth);
+          gisAmounts.set(key, amounts);
+        }
+        amounts.forEach((amount, j) => {
+          for (const term of ["supplements", "oneTimeTaxFree"] as const) {
+            lows[j][term] = Math.min(lows[j][term], amount[term]);
+            highs[j][term] = Math.max(highs[j][term], amount[term]);
+          }
+        });
       }
-      amounts.forEach((v, j) => {
-        lows[j] = Math.min(lows[j], v);
-        highs[j] = Math.max(highs[j], v);
+      lows.forEach((low, i) => {
+        supplements[i] = supplements[i].plus(electionRange(low.supplements, highs[i].supplements));
+        oneTimeTaxFree[i] = oneTimeTaxFree[i].plus(electionRange(low.oneTimeTaxFree, highs[i].oneTimeTaxFree));
       });
     }
-    return lows.map((v, i) => electionRange(v, highs[i]));
+    return { supplements, oneTimeTaxFree };
   }
 
   function childBenefits(families: Bound, qcNet: Bound) {
@@ -305,7 +326,7 @@ export function quebecElectionCostBound(
     const fsplit = [federalElection.times(-1), federalElection];
     const qsplit = [provincialElection.times(-1), provincialElection];
     const pre = raw.map((v, i) => fsplit[i].plus(v));
-    const supplements = coupleSupplements(pre, fsplit);
+    const { supplements, oneTimeTaxFree } = coupleSupplements(pre, fsplit);
     const f = federal(pre, fsplit, careDeduction(pre, supplements), supplements, hh.useBpa);
     const qRaw = qsplit.map((v, i) =>
       v
@@ -379,7 +400,7 @@ export function quebecElectionCostBound(
       federalChildBenefit: ccb,
       provincialChildBenefit: allowance,
       refundableCredits: electionSum(Object.values(creditTerms)),
-      gisAllowance: electionSum(supplements),
+      gisAllowance: electionSum([...supplements, ...oneTimeTaxFree]),
       provincialCashSupplements: zero, // Quebec assistance is a refundable credit in the supported years.
       publicPensionTaxFreePayments,
     };

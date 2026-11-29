@@ -134,6 +134,40 @@ childcare:
     benefitChildUnder: 18
     benefitYoungUnder: 6
 
+# Full resident GIS and spouse Allowance; published monthly rates, current-income proxy.
+gisAllowance:
+  program: gis-allowance-historical-income-bands
+  estimated: false
+  params:
+    allowanceMinimumAge: 60 # not indexed
+    allowanceEndAge: 65 # not indexed
+    effectiveMonthOffset: 1 # not indexed
+    excessDividendCreditMultiplier: 3 # not indexed
+    singleIncomeStep: 24 # not indexed
+    coupleIncomeStep: 48 # not indexed
+    singleTopUpThreshold: 2000 # not indexed
+    coupleTopUpThreshold: 4000 # not indexed
+    singleTopUpStep: 48 # not indexed
+    coupleTopUpStep: 96 # not indexed
+    monthlyReduction: 1 # not indexed
+    pensionRounding: 4 # not indexed
+    allowancePensionRounding: 3 # not indexed
+    allowanceReduction: 3 # not indexed
+    # Statutory income-rule switch by payment month; these constants are not indexed.
+    incomeRules:
+      - {fromMonth: 1, earnings: employment-only, earningsExemption: 3500, partialExemptionRange: 0, partialExemptionRate: 0}
+      - {fromMonth: 7, earnings: combined-after-payroll, earningsExemption: 5000, partialExemptionRange: 10000, partialExemptionRate: 0.5}
+    quarterly:
+      - {singleMaximum: 916.38, coupleMaximum: 551.63, singleTopUp: 141.94, coupleTopUp: 40.22}
+      - {singleMaximum: 916.38, coupleMaximum: 551.63, singleTopUp: 141.94, coupleTopUp: 40.22}
+      - {singleMaximum: 916.38, coupleMaximum: 551.63, singleTopUp: 141.94, coupleTopUp: 40.22}
+      - {singleMaximum: 917.29, coupleMaximum: 552.18, singleTopUp: 142.08, coupleTopUp: 40.26}
+
+# June eligibility; GIS is an additional $200 above the separate $300 OAS payment, $500 total.
+gisAllowanceOneTimePayment:
+  program: gis-allowance-june-tax-free-payment
+  params: {eligibilityMonth: 6, gisAmount: 200, allowanceAmount: 500}
+
 # ESDC quarterly OAS tables; CRA resident worksheet and income guide.
 publicPensions:
   program: oas-current-year-recovery
@@ -155,6 +189,20 @@ publicPensionOneTimePayments:
 
 
 sources:
+  - label: "#203: ESDC CPP and OAS stats book 2020, GIS/Allowance calculation guidance"
+    url: https://publications.gc.ca/collections/collection_2020/edsc-esdc/Em9-7-2020-eng.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, January–March 2020"
+    url: https://publications.gc.ca/collections/collection_2020/edsc-esdc/SG3-3-2020-1.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, April–June 2020"
+    url: https://publications.gc.ca/collections/collection_2020/edsc-esdc/SG3-3-2020-2.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, July–September 2020"
+    url: https://publications.gc.ca/collections/collection_2020/edsc-esdc/SG3-3-2020-3.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, October–December 2020"
+    url: https://publications.gc.ca/collections/collection_2020/edsc-esdc/SG3-3-2020-4.pdf
+  - label: "#203: Old Age Security Act, version June 21 2019–June 28 2021"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20190621/P1TT3xt3.html
+  - label: "#203: ESDC July 6 2020, one-time tax-free seniors payment"
+    url: https://www.canada.ca/en/employment-social-development/news/2020/07/canadian-seniors-to-receive-one-time-tax-free-payment-this-week.html
   - label: "CRA 2020 T1032, eligible pension income, maximum share and recipient credit"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-20e.pdf
   - label: "OAS Act: eligibility, commencement and age-75 timing"

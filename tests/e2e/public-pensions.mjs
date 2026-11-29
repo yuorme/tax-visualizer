@@ -338,7 +338,7 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       assert.equal(await notice.isVisible(), false);
       assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
 
-      // An explicit GIS flag restricts History to its covered years even when false; no affected row remains.
+      // Explicit false retains the full expanded GIS coverage, including affected historical rows.
       await load(p, { year: 2021, people: [{ ...person, gis: false }], retirement });
       await p.click("#view-history");
       for (const mode of ["nominal", "real"]) {
@@ -346,8 +346,12 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
         await settle(p);
         const displayed = await rows(p);
         assert.ok(displayed.length > 0);
-        assert.ok(displayed.every(row => Number(row[0]) >= 2025));
-        assert.equal(await notice.isVisible(), false, `${mode}: hidden when affected years are filtered out`);
+        assert.deepEqual(
+          displayed.map(row => Number(row[0])),
+          [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].filter(year => mode === "nominal" || loadCpi().values[year]),
+        );
+        assert.equal(await notice.isVisible(), true, `${mode}: expanded GIS coverage retains affected years`);
+        assert.match(await notice.textContent(), /2022 GIS replacement grant/);
       }
       await load(p, { year: 2021, people: [{ ...person, oas: false, cppQpp: 12000 }], retirement });
       await p.click("#view-history");

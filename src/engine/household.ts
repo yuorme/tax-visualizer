@@ -335,7 +335,8 @@ export function pensionBenefitCoordinates(
   const gis = result.breakdown.gisAllowance;
   if (bands && gis) {
     const income = gis.adults[0].monthly[0].income;
-    boundaries.push({ value: income, thresholds: bands.gis });
+    for (const fromMonth of gis.incomePeriods?.map(period => period.fromMonth) ?? [1])
+      boundaries.push({ value: gis.adults[0].monthly[fromMonth - 1].income, thresholds: bands.gis });
     const manitoba = p.seniorSupplements?.find(rule => rule.program === "mb-55-plus");
     if (manitoba?.program === "mb-55-plus") {
       const q = manitoba.params;

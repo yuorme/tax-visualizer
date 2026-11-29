@@ -1621,6 +1621,9 @@ function ledgerView({ p, r }: Row) {
     ? [
         ["Gross GIS benefit", benefit.gis],
         ["Gross Allowance benefit", benefit.allowance],
+        ...(benefit.oneTimeTaxFree
+          ? [["Tax-free GIS / Allowance one-time payment (in benefits)", benefit.oneTimeTaxFree] as Adj]
+          : []),
         ["Federal net income (includes benefits)", m.breakdown.netIncomeTotal ?? 0],
         ["Provincial net income (includes benefits)", m.breakdown.provincialNetIncome ?? 0],
         ["Other-payments deduction from taxable income", -(m.breakdown.otherPaymentsDeduction ?? 0)],
