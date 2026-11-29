@@ -294,6 +294,75 @@ export const PUBLIC_PENSION_STEPS = [
 
 export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
   [
+    "history: excluded temporary senior payments stay visible for the displayed years in both modes",
+    async p => {
+      const person = { ...blank(0), oth: 30000, oas: true };
+      const retirement = [{ birthYear: 1947, birthMonth: 6 }];
+      await load(p, { year: 2021, people: [person], retirement });
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), true);
+      await p.click("#view-history");
+      const notice = p.locator("#history-public-pension-gate");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const displayed = await p
+          .locator("#history-rows tr[data-year]")
+          .evaluateAll(rows => rows.map(row => Number(row.dataset.year)));
+        assert.deepEqual(
+          displayed.filter(year => year >= 2020 && year <= 2023),
+          [2020, 2021, 2022, 2023],
+        );
+        assert.equal(await notice.isVisible(), true, `${mode}: temporary-payment coverage must be visible`);
+        assert.match(
+          await notice.textContent(),
+          /These 2020–2023 senior results exclude other temporary senior payments and provincial top-ups/,
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.equal(
+          await notice.evaluate(el => el.classList.contains("ret-gate") && !el.matches(".note, .hint, .help")),
+          true,
+        );
+        assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      const expected = await notice.textContent();
+      await p.click("#view-provinces");
+      await p.selectOption("#tax-year", "2026");
+      assert.equal(await notice.isVisible(), false);
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+      await p.click("#view-history");
+      await settle(p);
+      assert.equal(await notice.isVisible(), true, "History coverage must not depend on the selected year");
+      assert.equal(await notice.textContent(), expected);
+      await p.click("#view-provinces");
+      assert.equal(await notice.isVisible(), false);
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+
+      // An explicit GIS flag restricts History to its covered years even when false; no affected row remains.
+      await load(p, { year: 2021, people: [{ ...person, gis: false }], retirement });
+      await p.click("#view-history");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const displayed = await rows(p);
+        assert.ok(displayed.length > 0);
+        assert.ok(displayed.every(row => Number(row[0]) >= 2025));
+        assert.equal(await notice.isVisible(), false, `${mode}: hidden when affected years are filtered out`);
+      }
+      await load(p, { year: 2021, people: [{ ...person, oas: false, cppQpp: 12000 }], retirement });
+      await p.click("#view-history");
+      assert.equal(await notice.isVisible(), false, "CPP/QPP alone does not activate the OAS exclusion notice");
+
+      // Leave the notice visible so the shared responsive suite scans its contrast too.
+      await load(p, { year: 2026, people: [person], retirement });
+      await p.click("#view-history");
+      await p.click("#history-nominal");
+      await settle(p);
+      assert.equal(await notice.isVisible(), true);
+    },
+    { contrast: true },
+  ],
+  [
     "layout: public pension controls, coverage, assumptions and recovery ledger fit",
     async p => {
       const person = { ...blank(0), oth: 80000, oas: true, cppQpp: 20000 };

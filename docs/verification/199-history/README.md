@@ -125,6 +125,14 @@ provincial supplements or historical splitting coverage, and makes no claim of c
 
 ## Validation
 
+PR #335 review found that History kept the exclusion notice only in its info tooltip while hiding the
+selected-year status. A browser regression reproduced the missing visible notice for June 1947 birth,
+OAS enabled and 2021 selected. History now renders its own `ret-gate` status from the actual displayed rows
+and their OAS inputs, sharing the selected-year exclusion wording. It works in nominal and real modes even
+when the selected year is 2026, and disappears when coverage filters remove all affected rows or OAS is off.
+Browser assertions cover both modes at 375, 430 and desktop widths in both themes, including overflow and
+the result-notice role/class; responsive contrast scans leave the notice visible. No tax or golden values change.
+
 Required commands are Node 26 `npm ci`, `npm run format`, `npm run check`, `npm run compare -- origin/main`
 and `npm run year-diff -- <year>` for each of 2019–2024. Final command outcomes are recorded in the PR.
 Year-diff is an adjacent-year parameter comparison; unchanged statutory ages/month offsets and duplicated

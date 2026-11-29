@@ -58,14 +58,20 @@ export function normalizePublicPensions(value: { oas?: unknown; cppQpp?: unknown
   };
 }
 
+/** A visible coverage notice for the affected result years, shared by selected-year and History views. */
+export function publicPensionExclusionNotice(displayedYears: number[]) {
+  const affected = displayedYears.filter(year => year >= 2020 && year <= 2023);
+  return affected.length
+    ? `These ${yearList(affected)} senior results exclude other temporary senior payments and provincial top-ups. The separate 2020 OAS payment and 2021 older-seniors grant are included when eligible. CRB repayment is not modelled.`
+    : "";
+}
+
 export function publicPensionGate(people: Person[], data: YearData, supported: number[]) {
   if (!data.federal.publicPensions && people.some(hasPublicPensions))
     return `OAS and CPP/QPP retirement income are modelled for ${yearList(supported)} only. These ${data.year} results exclude these inputs; inputs are retained.`;
   if (people.some(needsOasAge))
     return "Enter both birth year and month under Age and CPP/QPP to apply OAS. Results exclude OAS until then; entered CPP/QPP retirement income still applies.";
-  if (data.year >= 2020 && data.year <= 2023 && people.some(p => p.oas))
-    return `These ${data.year} senior results exclude other temporary senior payments and provincial top-ups. The separate 2020 OAS payment and 2021 older-seniors grant are included when eligible. CRB repayment is not modelled.`;
-  return "";
+  return people.some(p => p.oas) ? publicPensionExclusionNotice([data.year]) : "";
 }
 
 /** Retain drafts, but never send unsupported or incomplete receipts to the engine. */

@@ -15,7 +15,7 @@ import {
 } from "./retirement.ts";
 import { selfEmploymentYears } from "./self-employment.ts";
 import { seniorBenefitYears, seniorSupplementYears } from "./senior-benefits.ts";
-import { publicPensionYears, seniorYears } from "./senior-income.ts";
+import { publicPensionExclusionNotice, publicPensionYears, seniorYears } from "./senior-income.ts";
 
 const installedYears = Object.values(years).sort((a, b) => a.year - b.year);
 const coveragePrograms = [
@@ -81,7 +81,12 @@ export function renderHistory(
   const body = document.getElementById("history-rows");
   const basis = document.getElementById("history-basis");
   const info = document.getElementById("history-info");
-  if (!title || !body || !basis || !info) throw new Error("Missing history view");
+  const publicPensionNotice = document.getElementById("history-public-pension-gate");
+  if (!title || !body || !basis || !info || !publicPensionNotice) throw new Error("Missing history view");
+  publicPensionNotice.textContent = publicPensionExclusionNotice(
+    comparison.rows.filter(row => inputFor(years[row.year]).people.some(person => person.oas)).map(row => row.year),
+  );
+  publicPensionNotice.hidden = !publicPensionNotice.textContent;
   title.textContent = `${name} over time`;
   const omitted = comparison.noData.length + comparison.young.length > 0;
   basis.textContent =
