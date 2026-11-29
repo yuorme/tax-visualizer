@@ -166,7 +166,7 @@ export function pensionBenefitBands(fed: Federal, p: Province) {
           series(offset, gains.params.coupleStep);
   }
   const childcare = p.childcareCredit;
-  if (childcare?.program === "ontario-care") {
+  if (childcare?.program === "ontario-care" || childcare?.program === "ontario-care-enhanced") {
     let from = childcare.params.fullThrough;
     care.add(from);
     for (const [through, width] of childcare.params.steps) {

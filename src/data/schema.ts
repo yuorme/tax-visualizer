@@ -669,19 +669,19 @@ const lowIncomeReduction = z.discriminatedUnion("program", [
   ),
 ]);
 
+const ontarioCareParams = z.object({
+  fullThrough: amount,
+  maxRate: rate,
+  decrement: rate,
+  steps: z
+    .array(z.tuple([amount, z.number().positive()]))
+    .min(1)
+    .refine(xs => xs.every((x, i) => i === 0 || x[0] > xs[i - 1][0]), "CARE band limits must increase"),
+});
+
 const childcareCredit = z.discriminatedUnion("program", [
-  program(
-    "ontario-care",
-    z.object({
-      fullThrough: amount,
-      maxRate: rate,
-      decrement: rate,
-      steps: z
-        .array(z.tuple([amount, z.number().positive()]))
-        .min(1)
-        .refine(xs => xs.every((x, i) => i === 0 || x[0] > xs[i - 1][0]), "CARE band limits must increase"),
-    }),
-  ),
+  program("ontario-care", ontarioCareParams),
+  program("ontario-care-enhanced", ontarioCareParams.extend({ multiplier: z.number().positive() })),
   program(
     "quebec-childcare",
     z.object({

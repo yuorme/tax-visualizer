@@ -42,7 +42,30 @@ credits:
       couple: [0.112, 3600, 17006]
       parent: [0.3, 2400, 10982]
       coupleKids: [0.25, 3600, 17006]
+childcareCredit:
+  name: Quebec childcare expenses tax credit
+  program: quebec-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 10400
+    annualOther: 5235
+    annualSevere: 14230
+    rates:
+      - [21000, 0.78]
+      - [37030, 0.75]
+      - [38400, 0.74]
+      - [39780, 0.73]
+      - [41135, 0.72]
+      - [42515, 0.71]
+      - [101490, 0.70]
+      - [.inf, 0.67]
+
 sources:
+  - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.C-V(2021-12).pdf"}
+  - {label: "Childcare: 2021 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf"}
+  - {label: "Childcare: Information bulletin 2021-1: temporary childcare purpose-test relief, 2020 and 2021", url: "https://www.finances.gouv.qc.ca/documents/Bulletins/en/BULEN_2021-1-a-b.pdf"}
+  - {label: "Childcare: Fall 2021 economic update: childcare enhancement, section E.1.1, table E.3 and chart E.1", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/mise-a-jour/AUTEN_updateNov2021.pdf"}
   - label: "Revenu Québec, 2021 Schedule F, Parts A/B: Health Services Fund"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.F-V(2021-12).pdf
   - label: "Revenu Québec, 2021 TP-1 guide, line 446 and payroll deductions: Health Services Fund"

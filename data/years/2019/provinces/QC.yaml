@@ -55,7 +55,52 @@ credits:
       couple: [0.105, 3600, 16584]
       parent: [0.3, 2400, 10720]
       coupleKids: [0.25, 3600, 16584]
+childcareCredit:
+  name: Quebec childcare expenses tax credit
+  program: quebec-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 9660
+    annualOther: 5085
+    annualSevere: 13220
+    rates:
+      - [35950, 0.75]
+      - [37280, 0.74]
+      - [38620, 0.73]
+      - [39940, 0.72]
+      - [41275, 0.71]
+      - [42600, 0.70]
+      - [43950, 0.69]
+      - [45275, 0.68]
+      - [46605, 0.67]
+      - [47925, 0.66]
+      - [49275, 0.65]
+      - [50600, 0.64]
+      - [51930, 0.63]
+      - [53255, 0.62]
+      - [54595, 0.61]
+      - [98530, 0.60]
+      - [141450, 0.57]
+      - [142795, 0.54]
+      - [144135, 0.52]
+      - [145470, 0.50]
+      - [146815, 0.48]
+      - [148155, 0.46]
+      - [149490, 0.44]
+      - [150835, 0.42]
+      - [152175, 0.40]
+      - [153500, 0.38]
+      - [154855, 0.36]
+      - [156190, 0.34]
+      - [157545, 0.32]
+      - [158880, 0.30]
+      - [160220, 0.28]
+      - [.inf, 0.26]
+
 sources:
+  - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.C-V(2019-12).pdf"}
+  - {label: "Childcare: 2019 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf"}
   - label: "Revenu Québec, 2019 Schedule F, Parts A/B: Health Services Fund"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.F-V(2019-12).pdf
   - label: "Revenu Québec, 2019 TP-1 guide, line 446 and payroll deductions: Health Services Fund"

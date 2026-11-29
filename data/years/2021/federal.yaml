@@ -115,7 +115,23 @@ workersBenefit: # Published 2021 Schedule 6; disability supplement excluded.
     parent: [0.20, 2400, 10982, 12402.83]
     coupleKids: [0.239, 3600, 17005.983263598326, 19051.09]
 
+childcare:
+  program: federal-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 8000
+    annualOther: 5000
+    annualDisability: 11000
+    earnedNumerator: 2
+    earnedDenominator: 3
+    benefitChildUnder: 18
+    benefitYoungUnder: 6
+
 sources:
+  - {label: "Childcare: CRA T778 2021 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-21e.pdf"}
+  - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
+  - {label: "Childcare: Budget Implementation Act 2021 No. 1, section 10", url: "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html"}
   - label: "#239: QPP future employee-election validity from 2024: employer guide"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
   - label: "#239 2021: QPP employee retirement timing: employer guide"

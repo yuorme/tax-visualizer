@@ -92,7 +92,7 @@ export function childcareCreditOf(
   } else {
     if (federal.status !== "complete") return out;
     out.allowedExpenses = federal.claims.reduce((a, b) => a + b, 0);
-    if (rule.program === "ontario-care") {
+    if (rule.program === "ontario-care" || rule.program === "ontario-care-enhanced") {
       if (!ordinaryFamily)
         return {
           ...out,
@@ -122,6 +122,11 @@ export function childcareCreditOf(
     }
   }
   out.calculated = out.allowedExpenses * out.rate;
+  if (rule.program === "ontario-care-enhanced") {
+    // ON479-A keeps the published base rate, then enhances the resulting credit.
+    out.calculated *= rule.params.multiplier;
+    out.reasons.push("care-enhancement");
+  }
   out.applied = out.refundable ? (hh.useCredits ? out.calculated : 0) : nlApplied.reduce((a, b) => a + b, 0);
   if (out.refundable && !hh.useCredits) out.reasons.push("refundable-credits-disabled");
   return out;
