@@ -117,6 +117,36 @@ propertyRelief:
       legacyRollEnd: 2016
       legacyCarryoverMaximum: 500
 sources:
+  - label: "Seniors supplements: Finance Quebec 2018-9: introduction and eligibility of senior assistance"
+    url: https://www.finances.gouv.qc.ca/documents/bulletins/en/BULEN_2018-9-a-b.pdf
+  - label: "Seniors supplements: 2019 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282019-10%29.pdf
+  - label: "Seniors supplements: 2020 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282020-10%29.pdf
+  - label: "Seniors supplements: 2020 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf
+  - label: "Seniors supplements: 2021 Senior Assistance Tax Credit, revised November form"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282021-11%29.pdf
+  - label: "Seniors supplements: 2021 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf
+  - label: "Seniors supplements: 2022 Senior Assistance Tax Credit, revised December form"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282022-12%29.pdf
+  - label: "Seniors supplements: Finance Quebec 2022-7: senior assistance enhancement and 2023 reduction-rate mechanism"
+    url: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2022-7-a-b.pdf
+  - label: "Seniors supplements: 2023 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282023-10%29.pdf
+  - label: "Seniors supplements: 2023 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+  - label: "Seniors supplements: 2024 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282024-10%29.pdf
+  - label: "Seniors supplements: 2024 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf
+  - label: "Seniors supplements: Finance Quebec 2021-8: senior assistance enhancement from tax year 2021"
+    url: https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/2021/documents/BULFR_2021-8-f-b.pdf
+  - label: "Seniors supplements: Parameters of the Personal Income Tax System - 2024"
+    url: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2024.pdf
+  - label: "Seniors supplements: Revenu Quebec TP-1029.SA-V 2025-10: Senior Assistance Tax Credit"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282025-10%29.pdf
   - label: "Revenu Québec 2019 Schedule Q, transferor age, line 122 base and maximum share"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.Q-V(2019-12).pdf
   - label: "2019 QC senior credits — 196-qc-cra-guide"
@@ -170,3 +200,17 @@ seniorCredits:
   # Domestic retained line 122 receipts only; no additional adult-student single-parent amount.
   provisionalRules: false
   params: {minimumAge: 65, ageAmount: 3212, retirementMaximum: 2853, retirementMultiplier: 1.25, livingAlone: 1750, familyThreshold: 34610, reductionRate: 0.1875, creditRate: 0.15}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: qc-senior-assistance
+    name: Quebec Senior Assistance
+    params:
+      minimumAge: 70
+      maximum: 203
+      singleThreshold: 22885
+      coupleThreshold: 37225
+      rate: 0.05
+    reporting:
+      kind: none
+      exemptThrough: 0

@@ -229,7 +229,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   Historical sources, independent calculations and golden coverage:
   [#203 verification](verification/203-history/README.md).
 
-- Provincial and territorial seniors' supplements, **2025–2026** (#21): BC Senior's Supplement, Alberta Seniors
+- Provincial and territorial seniors' supplements, **2019–2026** (#21, #220): BC Senior's Supplement, Alberta Seniors
   Benefit, Saskatchewan Seniors Income Plan, Manitoba 55 PLUS and its refundable credit senior addition, Ontario
   GAINS, Quebec senior assistance credit, New Brunswick Low-Income Seniors' Benefit, Nova Scotia's seniors
   provincial income tax refund, Newfoundland and Labrador's Seniors' Benefit and the Northwest Territories and
@@ -246,8 +246,16 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   and follow the switch; they appear under Refundable credits, as the tooltip says, so a $0 in the cash row is
   not read as no support. Not modelled: Yukon's Seniors Income Supplement, PEI's assessed Seniors Independence
   Initiative, the Coastal Labrador supplement, survivors and people in care. Housing and care programs (property
-  tax grants, utility grants, assessed service grants) are in #216. Historical back-fill is a separate History
-  issue.
+  tax grants, utility grants, assessed service grants) are in #216. Nunavut's 2021 transition is not modelled;
+  the page identifies that gap, Yukon's missing schedules and PEI's excluded assessed service program beside
+  selected-year and History results.
+  History also identifies unresolved property relief for the displayed home province beside the supplement
+  notice when owner inputs and refundable credits are active; either feature's notice remains independent.
+  Historical BC and SK changes use monthly periods; Ontario's 2020 and 2024 GAINS reductions vary by quarter.
+  NL's 2022–2023 joint senior/ordinary payment reconciles calendar halves for eligible senior households;
+  non-senior households retain the ordinary benefit-year approximation. Provincial additional temporary and
+  one-time payments are excluded under #220 option (c), including both NB affordability payments in 2024.
+  See the [historical rules, estimates and independent checks](verification/220-history/README.md).
   See [rules, sources, estimates and coverage](verification/21-provincial-supplements.md).
 
 **Payroll (employee share, plus both shares on self-employment)**
@@ -275,7 +283,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   CPP/QPP for that person and says so beside the results. When any person has retirement inputs, the
   historical view leaves out those years, and says which in its tooltip. Real mode needs published annual
   CPI as well. Age/pension credits, typed retirement income and OAS/CPP receipts also cover 2019–2026
-  (#196, #199), as does pension splitting (#258); GIS and supplements retain their separate coverage limits.
+  (#196, #199), as do pension splitting (#258), GIS (#203) and provincial supplements (#220), subject to the
+  jurisdiction-specific supplement gaps described above.
   #17 omits unset retirement fields: `age: null` activates the path and throws, and any
   supplied valid age is accepted for historical payroll even at zero pay. Childcare's nullable drafts cannot
   be passed through as adult ages.
@@ -422,8 +431,8 @@ built.
   including page controls (#203).
 - Pension income splitting: implemented for 2019–2026 above (#20, #258).
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
-  Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2025–2026 above, except Yukon
-  and PEI; historical back-fill remains separate.
+  Saskatchewan Seniors Income Plan and equivalents elsewhere): implemented for 2019–2026 above, except Yukon,
+  PEI and Nunavut in 2021.
 - Seniors' property tax grants and rebates (e.g. Ontario Senior Homeowners' Property Tax Grant). BC's Home Owner
   Grant with its senior schedule and low-income supplement, and Manitoba's seniors' school tax rebate, are
   implemented for 2025–2026 (#223, #232), as are Ontario's grant and senior credit schedule, Toronto's cancellation

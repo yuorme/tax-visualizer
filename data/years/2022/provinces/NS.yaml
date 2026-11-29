@@ -115,6 +115,24 @@ propertyRelief:
       minimum: 15
       maximum: 800
 sources:
+  - label: "Seniors supplements: NS Reg 263/2011, original GIS tax refund regulations, effective January 1, 2010"
+    url: https://novascotia.ca/just/regulations/rg2/2011/au2611.pdf
+  - label: "Seniors supplements: NS Regulations by Act: GIS refund remains NS Reg 263/2011 without amendments"
+    url: https://novascotia.ca/Just/Regulations/regsbyact.htm
+  - label: "Seniors supplements: Tax Refund for Seniors Receiving the Guaranteed Income Supplement Regulations - Income Tax Act (Nova Scotia)"
+    url: https://novascotia.ca/just/regulations/regs/incgis.html
+  - label: "Seniors supplements: NS refund for 2022 and 2016-2021 taxes: tax-free and no return reporting"
+    url: https://news.novascotia.ca/en/2023/08/29/low-income-seniors-receive-tax-refund-cheques
+  - label: "Seniors supplements: NS 2023 GIS income tax refund: published minimum, maximum and claimant rules"
+    url: https://news.novascotia.ca/en/2025/01/24/more-seniors-receive-provincial-income-tax-refund
+  - label: "Seniors supplements: Nova Scotia: refund of 2024 tax, published September 9, 2025"
+    url: https://news.novascotia.ca/en/2025/09/09/more-seniors-get-provincial-tax-refunds
+  - label: "Seniors supplements: Worksheet NS428"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-d/5003-d-25e.pdf
+  - label: "Seniors supplements: Nova Scotia Tax"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.pdf
+  - label: "Seniors supplements: Nova Scotia tax information for 2025"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/nova-scotia/5003-pc.html
   - label: "CRA, NS return guide for 2022: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-22e.pdf
   - label: "CRA, NS Schedule 2 for 2022: spouse claimant rules"
@@ -167,3 +185,16 @@ seniorCredits:
   pension: {program: federal-pension-capped, params: {maximum: 1173}}
   transfer: schedule2-unused-base
   ageTaxCredit: {program: age-taxable-income-credit, params: {minimumAge: 65, threshold: 24000, amount: 1000}}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: ns-gis-tax-refund
+    name: Nova Scotia GIS tax refund
+    params:
+      minimumAge: 65
+      minimum: 50
+      maximum: 10000
+    # Tax-free, no return reporting: NS Finance release, August 29, 2023, Quick Facts.
+    reporting:
+      kind: none
+      exemptThrough: 0

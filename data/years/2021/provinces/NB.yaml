@@ -34,6 +34,22 @@ credits:
     program: nb-hst-credit
     params: {adult: 300, spouse: 300, child: 100, rate: 0.02, threshold: 35000}
 sources:
+  - label: "Seniors supplements: NB Income Tax Act section 52, historical versions"
+    url: https://laws.gnb.ca/en/version/cs/N-6.001?code=se:52&history=20240607&langCont=en
+  - label: "Seniors supplements: NB Hansard November 30, 2023, printed page 75: seniors affordability announcement"
+    url: https://www.legnb.ca/content/house_business/60/3/hansard/19%202023-11-30bil.pdf
+  - label: "Seniors supplements: Legislative Assembly"
+    url: https://www.legnb.ca/content/house_business/60/3/hansard/35%202024-05-07bil.pdf
+  - label: "Seniors supplements: NEW BRUNSWICK"
+    url: https://laws.gnb.ca/en/pdf/cr/2024-80.pdf
+  - label: "Seniors supplements: CRA 2023-0998801I7, December 29, 2023 (reproduced by Tax Interpretations)"
+    url: https://taxinterpretations.com/cra/severed-letters/2023-0998801i7
+  - label: "Seniors supplements: Guide T5007 – Return of Benefits"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html
+  - label: "Seniors supplements: 2025 NB Low-Income Seniors' Benefit Application"
+    url: https://www2.snb.ca/content/dam/snb/lisb-pafr/lisb-application-2025.pdf
+  - label: "Seniors supplements: T1 Family File, Final Estimates, 2023 Section 3 - Glossary of terms"
+    url: https://www150.statcan.gc.ca/n1/pub/72-212-x/2025001/sect3-eng.htm
   - label: "2021 NB senior credits — 196-nb-s2"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s2/5004-s2-21e.pdf
   - label: "CRA, NB return guide for 2021: spouse claimant rules"
@@ -100,3 +116,12 @@ seniorCredits:
     params: {minimumAge: 65, maximum: 5158, threshold: 38400, reductionRate: 0.15}
   pension: {program: federal-pension-capped, params: {maximum: 1000}}
   transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: nb-low-income-seniors-benefit
+    name: New Brunswick Low-Income Seniors' Benefit
+    params: {annual: 400}
+    # Estimated eligibility only: prior receipt proxied with age minus one, current income and federal rates.
+    estimated: true
+    reporting: {kind: none, exemptThrough: 0}

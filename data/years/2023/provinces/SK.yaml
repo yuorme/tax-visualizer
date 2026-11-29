@@ -23,6 +23,26 @@ credits:
     params: {adult: 380, spouse: 380, child: 150, maxChildren: 2, rate: 0.027501037775010378, threshold: 35902}
     estimated: true
 sources:
+  - label: "Seniors supplements: Kings Printer Table of Regulations: SIP amendment and effective-date history"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/72454/S-Regulations.pdf
+  - label: "Seniors supplements: SR 53/2015: SIP parameters in force for 2019–June 2021"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/81976/G2201523.pdf
+  - label: "Seniors supplements: SIP archived July 2013 consolidation: pre-2021 minimum and unchanged definitions"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/archived/79078/S25-1R3-2013-07-01.pdf
+  - label: "Seniors supplements: SR 74/2021: SIP maxima, reductions, minimum and July commencement"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/127577/G2202125.pdf
+  - label: "Seniors supplements: Saskatchewan July 2021 SIP release: maximum and minimum increases"
+    url: https://www.saskatchewan.ca/government/news-and-media/2021/july/20/government-increases-seniors-income-plan-benefits
+  - label: "Seniors supplements: SR 53/2022: SIP maxima, reduction coefficients and July commencement"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/136027/G2202227.pdf
+  - label: "Seniors supplements: SIP consolidated through SR 39/2023: post-July-2023 parameters and unchanged rules"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/2487/S25-1r3.pdf
+  - label: "Seniors supplements: Saskatchewan SIP factsheet SIP-1 07/23: eligibility, rates and T5007"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/107064/107064-Seniors-Income-Plan-factsheet%252B2023.pdf
+  - label: "Seniors supplements: Seniors Income Plan (SIP)"
+    url: https://www.saskatchewan.ca/Residents/Family-and-Social-Support/Seniors-Services/seniors-income-plan
+  - label: "Seniors supplements: Social assistance payments – Personal income tax"
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html
   - label: "CRA, SK return guide for 2023: spouse claimant rules"
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/saskatchewan/5008-pc.html
   - label: "CRA, SK Schedule 2 for 2023: spouse claimant rules"
@@ -113,3 +133,30 @@ seniorCredits:
   pension: {program: federal-pension-capped, params: {maximum: 1000}}
   transfer: schedule2-unused-base
   supplementary: {program: senior-supplementary-base, params: {minimumAge: 65, amount: 1421}}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+# Estimated: basic-only GIS/Allowance loss inferred as in 2025; historical cutoff tables not located.
+seniorSupplements:
+  - program: sk-seniors-income-plan-periods
+    name: Saskatchewan Seniors Income Plan
+    params:
+      allowanceDivisor: 3
+      periods:
+        - from: 1
+          single: 330
+          couple: 295
+          minimum: 15
+          singleMultiplier: 1.74
+          coupleMultiplier: 1.91
+          neitherMultiplier: 5.5
+        - from: 7
+          single: 360
+          couple: 325
+          minimum: 15
+          singleMultiplier: 1.9
+          coupleMultiplier: 2.1
+          neitherMultiplier: 6.55
+    estimated: true
+    reporting:
+      kind: t5007
+      exemptThrough: 0

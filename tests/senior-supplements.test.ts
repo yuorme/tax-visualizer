@@ -169,7 +169,7 @@ test("territorial payments follow positive GIS/Allowance, including the last pub
     }
 });
 
-test("supplement goldens cover every supported program in both years; historical data stays absent", () => {
+test("supplement goldens cover every supported program in both current years", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   for (const year of years) {
     assert.deepEqual(
@@ -183,8 +183,6 @@ test("supplement goldens cover every supported program in both years; historical
           rule.program,
         );
   }
-  for (const year of [2019, 2020, 2021, 2022, 2023, 2024])
-    for (const p of loadYear(year).provinces) assert.equal(p.seniorSupplements, undefined);
 });
 
 test("T5007 reporter reverses childcare/recovery; ties keep recipients and reporting never changes cash", () => {

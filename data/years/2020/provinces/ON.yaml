@@ -95,6 +95,102 @@ propertyRelief:
       minimum: 10
       firstTimeIncreaseRate: 0.0424
 sources:
+  - label: "Seniors supplements: Ontario Guaranteed Annual Income Act, RSO1990 cO17, official Word download"
+    url: https://www.ontario.ca/laws/docs/90o17_e.doc
+  - label: "Seniors supplements: Ontario Guaranteed Annual Income System payments for seniors"
+    url: https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors
+  - label: "Seniors supplements: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - October to December 2019"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-october-december.html
+  - label: "Seniors supplements: Increase to the Old Age Security pension for seniors aged 75 years and older begins next week"
+    url: https://www.canada.ca/en/employment-social-development/news/2022/07/increase-to-the-old-age-security-pension-for-seniors-aged-75-years-and-older-begins-this-month.html
+  - label: "Seniors supplements: T5007 Guide –"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4115/t4115-19e.pdf
+  - label: "Seniors supplements: CRA 2019 Federal Income Tax and Benefit Guide, page 24, line 14500 recipient attribution"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+  - label: "Seniors supplements: CRA 2024 Federal Income Tax and Benefit Guide, page 18, line 14500 recipient attribution"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+  - label: "Seniors supplements: Ontario GAINS 2020-01-01 to 2020-03-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/eab9822d-9a72-4a00-aa4d-9fcdbec82002/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2020-04-01 to 2020-06-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/89bb6ed8-7b5c-410d-885e-0682d9cba4e4/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2020-07-01 to 2020-09-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/9b74d9a3-fa20-4cf8-9c40-7699b04bdc6b/download/gains-benefit-rates-en61.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2020-10-01 to 2020-12-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/b2ae108b-41ff-4b4b-bdee-10ba524dcee1/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2021-01-01 to 2021-03-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f5d287f3-2fc2-435f-82fb-7f2595b03c98/download/gains-benefit-rates-en67.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2021-04-01 to 2021-06-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/a1d29a7d-507b-467b-a8f0-78c4271e2a5a/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2021-07-01 to 2021-09-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/b5a47df0-623b-42be-85c7-8fbcd39819ec/download/gains-benefit-rates-en90.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2021-10-01 to 2021-12-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f7b39d85-d492-4ebd-ad8b-0ebb56b1de2a/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-01-01 to 2022-03-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/290c9e1d-c8b2-4981-b5d7-77a3d03294f2/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-04-01 to 2022-06-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f38512f1-6990-438a-be75-6f2d9ee64441/download/gains-benefit-rates-en.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-07-01 to 2022-09-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/64771c8d-dbfb-4dc4-8c11-66c2d241f8c2/download/gains_rate_tables_65-74_july_1_to_sep_30_2022.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-07-01 to 2022-09-30, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/5acaf2ca-e0a4-47f1-87f3-7141a24c3c8e/download/gains_rate_tables_75july_1_to_sep_30_2022.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-10-01 to 2022-12-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/86b1267a-7061-453e-ab9c-7469b169863f/download/gains_rate_tables_65-74_oct_1_to_dec_31_2022.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2022-10-01 to 2022-12-31, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/1d1d9926-412b-4e10-9609-01199a2ef314/download/gains_rate_tables_75_oct_1_to_dec_31_2022.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-01-01 to 2023-03-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/cac2f1a2-c085-42be-b804-7ec16490b588/download/gains_rate_tables_65-74_jan_1_to_march_31_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-01-01 to 2023-03-31, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/174ad7b7-6788-4106-be6e-fe7c709ed0a5/download/gains_rate_tables_75_jan_1_to_march_31_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-04-01 to 2023-06-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/102b9976-8a46-4016-9e2e-85b60fd287f8/download/gains_rate_tables_65-74_apr_1_to_june_30_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-04-01 to 2023-06-30, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/7e01a6de-1f0b-45c4-8f23-9c236d785d2e/download/gains_rate_tables_75_apr_1_to_june_30_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-07-01 to 2023-09-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/1ffaf129-d548-40f3-9056-64ac2f87b8d1/download/gains_rate_tables_65-74_july_1_to_sept_30_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-07-01 to 2023-09-30, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/210c61e7-4d14-4281-aa01-7208c56be9ec/download/gains_rate_tables_75_july_1_to_sept_30_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-10-01 to 2023-12-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/3674ecea-aa0c-4118-a824-00e3a6d9aeec/download/gains_rate_tables_65-74_oct_1_to_dec_31_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2023-10-01 to 2023-12-31, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/e0686644-6d91-4d3c-93d0-824fea2f6f5d/download/gains_rate_tables_75_oct_1_to_dec_31_2023.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-01-01 to 2024-03-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/c877883c-447d-4013-b909-b2ae20b14f11/download/gains_rate_tables_65-74_jan_1_to_march_31_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-01-01 to 2024-03-31, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/18c614c0-9fdf-4e42-abc3-6ccc12520ef8/download/gains_rate_tables_75_jan_1_to_march_31_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-04-01 to 2024-06-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/93e3d01d-1c6b-4f96-96b5-c9479200f057/download/gains_rate_tables_65-74_apr_1_to_june_30_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-04-01 to 2024-06-30, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/4823385b-a88e-411d-892a-74af03d3aaf0/download/gains_rate_tables_75_apr_1_to_june_30_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-07-01 to 2024-09-30, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/8c39ae81-0093-470e-afa6-407e3e40620e/download/gains_rate_tables_65-74_july_1_to_sept_30_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-07-01 to 2024-09-30, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/fbb554c0-1730-43f6-99e1-0c583b5a7fa2/download/gains_rate_tables_75_july_1_to_sept_30_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-10-01 to 2024-12-31, all ages / 65-74"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/f08a9443-7281-4a35-84e5-175e4b5d3e03/download/gains_rate_tables_65-74_oct_1_to_dec_31_2024.xlsx
+  - label: "Seniors supplements: Ontario GAINS 2024-10-01 to 2024-12-31, 75+"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/03fac85a-54c4-4a0c-9fe8-479f7089a921/download/gains_rate_tables_75_oct_1_-_dec_31_2024.xlsx
+  - label: "Seniors supplements: Bill 188, Economic and Fiscal Update Act, 2020"
+    url: https://www.ola.org/en/legislative-business/bills/parliament-42/session-1/bill-188
+  - label: "Seniors supplements: Bill 36, Progress on the Plan to Build Act (Budget Measures), 2022"
+    url: https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-36
+  - label: "Seniors supplements: Bill 85, Building a Strong Ontario Act (Budget Measures), 2023"
+    url: https://www.ola.org/en/legislative-business/bills/parliament-43/session-1/bill-85
+  - label: "Seniors supplements: Chapter 1, Section B: Working for You"
+    url: https://budget.ontario.ca/2024/chapter-1b.html
+  - label: "Seniors supplements: Community and Health Services"
+    url: https://www.york.ca/media/77761/download
+  - label: "Seniors supplements: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - January to March 2019"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-january-march.html
+  - label: "Seniors supplements: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - April to June 2019"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-april-june.html
+  - label: "Seniors supplements: Quarterly report of Canada Pension Plan and Old Age Security monthly amounts and related figures - July to September 2019"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-july-september.html
+  - label: "Seniors supplements: (For Ages 65 to 74) Single Pensioner"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/37a6f619-e4c3-4f6b-94d5-b3ace7028dd7/download/gains_rate_tables_65-74_jan_1_to_mar_31_2025-single.csv
+  - label: "Seniors supplements: (For Ages 65 to 74) Married Pensioner, Spouse 60-64"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/470e7833-8f4f-429e-9e7c-c3e5cf4d1cc2/download/gains_rate_tables_65-74_jan_1_to_mar_31_2025-married-spouse.csv
+  - label: "Seniors supplements: (For Age 75 and Over) Married Pensioner, Spouse 60-64"
+    url: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/7e14aad9-4953-4ffb-937e-519f64d263fb/download/gains_rate_tables_75_jan_1_to_mar_31_2025-married-spouse.csv
   - label: "2020 ON senior credits — 196-on-s2"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-20e.pdf
   - {label: "Childcare: Ontario Childcare Access and Relief from Expenses (CARE) Tax Credit", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-20e.pdf"}
@@ -175,3 +271,64 @@ seniorCredits:
     params: {minimumAge: 65, maximum: 5265, threshold: 39193, reductionRate: 0.15}
   pension: {program: federal-pension-capped, params: {maximum: 1491}}
   transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: on-gains-quarterly-reduction
+    name: Ontario GAINS
+    params:
+      singleStep: 24
+      coupleStep: 48
+      olderAge: 75
+      quarterly:
+        - maximum: 83
+          reduction: 1
+          youngerOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+          olderOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+        - maximum: 166
+          reduction: 2
+          youngerOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+          olderOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+        - maximum: 166
+          reduction: 2
+          youngerOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+          olderOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+        - maximum: 83
+          reduction: 1
+          youngerOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+          olderOffsets:
+            - 0
+            - 0
+            - 7392
+            - 7392
+    reporting:
+      kind: t5007
+      exemptThrough: 0

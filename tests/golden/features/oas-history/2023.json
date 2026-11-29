@@ -144,12 +144,12 @@
         "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
         "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
         "list.0.breakdown.publicPensions.recoveryTax": 0.0,
-        "list.0.breakdown.publicPensions.recoveryIncome": 20354.52,
+        "list.0.breakdown.publicPensions.recoveryIncome": 22054.2,
         "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
         "list.0.breakdown.healthServicesFund.income": 0,
         "cash": 20354.52,
-        "famNet": 20354.52,
-        "benefits": 0.0,
+        "famNet": 22054.2,
+        "benefits": 1699.68,
         "breakdown.publicPensionTaxFreePayments": 0.0
       }
     },
@@ -178,12 +178,12 @@
         "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
         "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
         "list.0.breakdown.publicPensions.recoveryTax": 0.0,
-        "list.0.breakdown.publicPensions.recoveryIncome": 9189.99,
+        "list.0.breakdown.publicPensions.recoveryIncome": 12827.07,
         "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
         "list.0.breakdown.healthServicesFund.income": 0,
         "cash": 9189.99,
-        "famNet": 9189.99,
-        "benefits": 0.0,
+        "famNet": 12827.07,
+        "benefits": 3637.08,
         "breakdown.publicPensionTaxFreePayments": 0.0
       }
     },

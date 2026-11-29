@@ -51,25 +51,28 @@ export function seniorCashSupplementsOf(
   for (const rule of p.seniorSupplements ?? []) {
     const amounts = people.map(() => 0);
     switch (rule.program) {
-      case "bc-senior-supplement": {
+      case "bc-senior-supplement":
+      case "bc-senior-supplement-periods": {
         if (!gis) break;
         const q = rule.params;
         for (let month = 0; month < 12; month++) {
+          const period = "periods" in q ? q.periods.findLast(row => month + 1 >= row.from) : q;
+          if (!period) continue;
           for (const [i, adult] of gis.adults.entries()) {
             const row = adult.monthly[month];
             if (!row.category || row.gis <= 0) continue;
             const quarter = Math.floor(month / 3);
             const category = row.category;
-            let maximum = category === "single" || category === "spouse-neither" ? q.single : q.couple;
+            let maximum = category === "single" || category === "spouse-neither" ? period.single : period.couple;
             let reduction = gisMonthly(fed, quarter, 0, category).gis - row.gis;
             if (category === "spouse-allowance") {
               reduction =
                 gisMonthly(fed, quarter, 0, "spouse-oas").gis - gisMonthly(fed, quarter, row.income, "spouse-oas").gis;
-              const spouse = Math.max(0, q.allowance - reduction);
+              const spouse = Math.max(0, period.allowance - reduction);
               if (adult.monthly[month].gis > 0 && gis.adults[1 - i]?.monthly[month].allowance > 0)
                 amounts[1 - i] += spouse > 0 ? Math.max(q.minimum, spouse) : 0;
               reduction = Math.max(0, reduction - q.allowanceProtection);
-              maximum = q.couple;
+              maximum = period.couple;
             }
             const payment = Math.max(0, maximum - reduction);
             amounts[i] += payment > 0 ? Math.max(q.minimum, payment) : 0;
@@ -113,15 +116,18 @@ export function seniorCashSupplementsOf(
         }
         break;
       }
-      case "sk-seniors-income-plan": {
+      case "sk-seniors-income-plan":
+      case "sk-seniors-income-plan-periods": {
         if (!gis) break;
         const q = rule.params;
         for (const [i, adult] of gis.adults.entries()) {
           adult.monthly.forEach((row, month) => {
             if (!row.category || row.gis <= 0) return;
+            const period = "periods" in q ? q.periods.findLast(row => month + 1 >= row.from) : q;
+            if (!period) return;
             const quarter = Math.floor(month / 3);
             const both = row.category === "spouse-oas";
-            const maximum = both ? q.couple : q.single;
+            const maximum = both ? period.couple : period.single;
             const maximumFederal = gisBasicMonthly(fed, quarter, 0, row.category);
             const basic = gisBasicMonthly(fed, quarter, row.income, row.category);
             const allowanceSteps = (maximumFederal.allowance - basic.allowance) / q.allowanceDivisor;
@@ -130,12 +136,12 @@ export function seniorCashSupplementsOf(
                 ? Math.ceil(allowanceSteps - Number.EPSILON * Math.max(1, Math.abs(allowanceSteps)) * 8)
                 : maximumFederal.gis - basic.gis;
             const multiplier = both
-              ? q.coupleMultiplier
+              ? period.coupleMultiplier
               : row.category === "spouse-neither"
-                ? q.neitherMultiplier
-                : q.singleMultiplier;
+                ? period.neitherMultiplier
+                : period.singleMultiplier;
             const amount = Math.max(0, maximum - reduction * multiplier);
-            if (amount > 0) amounts[i] += Math.max(q.minimum, amount);
+            if (amount > 0) amounts[i] += Math.max(period.minimum, amount);
           });
         }
         break;
@@ -203,7 +209,8 @@ export function seniorCashSupplementsOf(
         }
         break;
       }
-      case "on-gains": {
+      case "on-gains":
+      case "on-gains-quarterly-reduction": {
         if (!gis) break;
         const q = rule.params;
         for (const [i, adult] of gis.adults.entries())
@@ -220,7 +227,11 @@ export function seniorCashSupplementsOf(
             const category = ["single", "spouse-oas", "spouse-neither", "spouse-allowance"].indexOf(row.category);
             const step = category === 0 ? q.singleStep : q.coupleStep;
             const bands = Math.floor(Math.max(0, row.income - offsets[category]) / step + Number.EPSILON * 8);
-            amounts[i] += Math.max(0, period.maximum - bands * q.reduction);
+            const reduction =
+              rule.program === "on-gains"
+                ? rule.params.reduction
+                : rule.params.quarterly[Math.floor(month / 3)].reduction;
+            amounts[i] += Math.max(0, period.maximum - bands * reduction);
           });
         break;
       }
@@ -314,7 +325,8 @@ export function seniorRefundableCreditsOf(
         });
         break;
       }
-      case "nl-seniors-benefit": {
+      case "nl-seniors-benefit":
+      case "nl-seniors-benefit-calendar": {
         const q = rule.params;
         const included = couple ? people : [people[0]];
         if (!included.some(x => (x.age ?? 0) >= q.secondHalfAge)) break;
@@ -338,7 +350,11 @@ export function seniorRefundableCreditsOf(
           // A stable small award was paid in full in its July, before this calendar year's first half.
           // The difference also reconciles the ordinary annual amount's existing legacy credit entry.
           const weight = small ? (half === 0 ? 0 : 1) : 0.5;
-          amount += weight * (senior + ordinary) - ordinary / 2;
+          // The calendar program replaces the legacy ordinary entry, which uses July's schedule
+          // for the entire year. Other programs retain their original half-schedule reconciliation.
+          amount +=
+            weight * (senior + ordinary) -
+            (rule.program === "nl-seniors-benefit-calendar" ? (half === 1 ? ordinary : 0) : ordinary / 2);
         }
         break;
       }

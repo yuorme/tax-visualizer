@@ -1,0 +1,750 @@
+{
+  "source": "docs/verification/220-history/calculate-combined.mjs",
+  "cases": [
+    {
+      "id": "2019-NS-1-received",
+      "year": 2019,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 495.81,
+        "property": 800,
+        "combined": 1295.81,
+        "famNet": 18132.63,
+        "federalGis": 10860.96
+      }
+    },
+    {
+      "id": "2019-NS-1-off",
+      "year": 2019,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 7271.67, "federalGis": 0 }
+    },
+    {
+      "id": "2019-NS-1-exhausted",
+      "year": 2019,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 47271.67, "federalGis": 0 }
+    },
+    {
+      "id": "2019-NS-2-received",
+      "year": 2019,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1278.36,
+        "property": 800,
+        "combined": 2078.36,
+        "famNet": 27619.38,
+        "federalGis": 13076.04
+      }
+    },
+    {
+      "id": "2019-NS-2-off",
+      "year": 2019,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 14543.34, "federalGis": 0 }
+    },
+    {
+      "id": "2019-NS-2-exhausted",
+      "year": 2019,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 94543.34, "federalGis": 0 }
+    },
+    {
+      "id": "2020-NS-1-received",
+      "year": 2020,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 515.49,
+        "property": 800,
+        "combined": 1315.49,
+        "famNet": 18363.48,
+        "federalGis": 10999.29
+      }
+    },
+    {
+      "id": "2020-NS-1-off",
+      "year": 2020,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 7364.19, "federalGis": 0 }
+    },
+    {
+      "id": "2020-NS-1-exhausted",
+      "year": 2020,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 47364.19, "federalGis": 0 }
+    },
+    {
+      "id": "2020-NS-2-received",
+      "year": 2020,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1294.62,
+        "property": 800,
+        "combined": 2094.62,
+        "famNet": 27970.8,
+        "federalGis": 13242.42
+      }
+    },
+    {
+      "id": "2020-NS-2-off",
+      "year": 2020,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 14728.38, "federalGis": 0 }
+    },
+    {
+      "id": "2020-NS-2-exhausted",
+      "year": 2020,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 94728.38, "federalGis": 0 }
+    },
+    {
+      "id": "2021-NS-1-received",
+      "year": 2021,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 541.52,
+        "property": 800,
+        "combined": 1341.52,
+        "famNet": 18668.82,
+        "federalGis": 11182.11
+      }
+    },
+    {
+      "id": "2021-NS-1-off",
+      "year": 2021,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 7486.71, "federalGis": 0 }
+    },
+    {
+      "id": "2021-NS-1-exhausted",
+      "year": 2021,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 47486.71, "federalGis": 0 }
+    },
+    {
+      "id": "2021-NS-2-received",
+      "year": 2021,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1316.16,
+        "property": 800,
+        "combined": 2116.16,
+        "famNet": 28435.86,
+        "federalGis": 13462.44
+      }
+    },
+    {
+      "id": "2021-NS-2-off",
+      "year": 2021,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 14973.42, "federalGis": 0 }
+    },
+    {
+      "id": "2021-NS-2-exhausted",
+      "year": 2021,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 94973.42, "federalGis": 0 }
+    },
+    {
+      "id": "2022-NS-1-received",
+      "year": 2022,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 635.71,
+        "property": 800,
+        "combined": 1435.71,
+        "famNet": 19773.72,
+        "federalGis": 11843.97
+      }
+    },
+    {
+      "id": "2022-NS-1-off",
+      "year": 2022,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 7929.75, "federalGis": 0 }
+    },
+    {
+      "id": "2022-NS-1-exhausted",
+      "year": 2022,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 47929.75, "federalGis": 0 }
+    },
+    {
+      "id": "2022-NS-2-received",
+      "year": 2022,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1394.05,
+        "property": 800,
+        "combined": 2194.05,
+        "famNet": 30118.32,
+        "federalGis": 14258.82
+      }
+    },
+    {
+      "id": "2022-NS-2-off",
+      "year": 2022,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 15859.5, "federalGis": 0 }
+    },
+    {
+      "id": "2022-NS-2-exhausted",
+      "year": 2022,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 95859.5, "federalGis": 0 }
+    },
+    {
+      "id": "2023-NS-1-received",
+      "year": 2023,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 726.02,
+        "property": 800,
+        "combined": 1526.02,
+        "famNet": 20833.08,
+        "federalGis": 12478.56
+      }
+    },
+    {
+      "id": "2023-NS-1-off",
+      "year": 2023,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 8354.52, "federalGis": 0 }
+    },
+    {
+      "id": "2023-NS-1-exhausted",
+      "year": 2023,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 48354.52, "federalGis": 0 }
+    },
+    {
+      "id": "2023-NS-2-received",
+      "year": 2023,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1468.72,
+        "property": 800,
+        "combined": 2268.72,
+        "famNet": 31731.54,
+        "federalGis": 15022.5
+      }
+    },
+    {
+      "id": "2023-NS-2-off",
+      "year": 2023,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 16709.04, "federalGis": 0 }
+    },
+    {
+      "id": "2023-NS-2-exhausted",
+      "year": 2023,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 96709.04, "federalGis": 0 }
+    },
+    {
+      "id": "2024-NS-1-received",
+      "year": 2024,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 757.53,
+        "property": 800,
+        "combined": 1557.53,
+        "famNet": 21490.29,
+        "federalGis": 12872.25
+      }
+    },
+    {
+      "id": "2024-NS-1-off",
+      "year": 2024,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 8618.04, "federalGis": 0 }
+    },
+    {
+      "id": "2024-NS-1-exhausted",
+      "year": 2024,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 48618.04, "federalGis": 0 }
+    },
+    {
+      "id": "2024-NS-2-received",
+      "year": 2024,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": {
+        "cash": 0,
+        "senior": 1515.05,
+        "property": 800,
+        "combined": 2315.05,
+        "famNet": 32732.7,
+        "federalGis": 15496.62
+      }
+    },
+    {
+      "id": "2024-NS-2-off",
+      "year": 2024,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 17236.08, "federalGis": 0 }
+    },
+    {
+      "id": "2024-NS-2-exhausted",
+      "year": 2024,
+      "code": "NS",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 40000 }
+      ],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": false } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 0, "combined": 0, "famNet": 97236.08, "federalGis": 0 }
+    },
+    {
+      "id": "2021-BC-1-received",
+      "year": 2021,
+      "code": "BC",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": { "homeValue": 300000, "propertyTaxBills": { "BC": 4000 }, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 1041.6,
+        "senior": 0,
+        "property": 845,
+        "combined": 1886.6,
+        "famNet": 19710.42,
+        "federalGis": 11182.11
+      }
+    },
+    {
+      "id": "2024-NT-1-received",
+      "year": 2024,
+      "code": "NT",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 2352,
+        "senior": 0,
+        "property": 2000,
+        "combined": 4352,
+        "famNet": 23842.29,
+        "federalGis": 12872.25
+      }
+    },
+    {
+      "id": "2024-NT-1-off",
+      "year": 2024,
+      "code": "NT",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": { "cash": 0, "senior": 0, "property": 2000, "combined": 2000, "famNet": 8618.04, "federalGis": 0 }
+    },
+    {
+      "id": "2021-BC-2-received",
+      "year": 2021,
+      "code": "BC",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": { "homeValue": 300000, "propertyTaxBills": { "BC": 4000 }, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 2346,
+        "senior": 0,
+        "property": 845,
+        "combined": 3191,
+        "famNet": 30781.86,
+        "federalGis": 13462.44
+      }
+    },
+    {
+      "id": "2024-NT-2-received",
+      "year": 2024,
+      "code": "NT",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }
+      ],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 4704,
+        "senior": 0,
+        "property": 2000,
+        "combined": 6704,
+        "famNet": 37436.7,
+        "federalGis": 15496.62
+      }
+    },
+    {
+      "id": "2024-NT-2-off",
+      "year": 2024,
+      "code": "NT",
+      "people": [
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 },
+        { "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }
+      ],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": { "cash": 0, "senior": 0, "property": 2000, "combined": 2000, "famNet": 17236.08, "federalGis": 0 }
+    },
+    {
+      "id": "2022-NL-1-received",
+      "year": 2022,
+      "code": "NL",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 0,
+        "senior": 1356.52,
+        "property": 622.5,
+        "combined": 1979.02,
+        "famNet": 19773.72,
+        "federalGis": 11843.97
+      }
+    },
+    {
+      "id": "2023-NL-1-received",
+      "year": 2023,
+      "code": "NL",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": { "homeValue": 300000, "propertyTaxBills": {}, "propertyReliefFacts": {} },
+      "expected": {
+        "cash": 0,
+        "senior": 1467.5,
+        "property": 622.5,
+        "combined": 2090,
+        "famNet": 20833.08,
+        "federalGis": 12478.56
+      }
+    },
+    {
+      "id": "2024-MB-1-received",
+      "year": 2024,
+      "code": "MB",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "MB": 4000 },
+        "propertyReliefFacts": { "MB": { "schoolTax": 2000, "mbEptcAdvance": 350, "mbEligibleAtDueDate": true } }
+      },
+      "expected": {
+        "cash": 647.2,
+        "senior": 86.63,
+        "property": 1690.44,
+        "combined": 2424.27,
+        "famNet": 22137.49,
+        "federalGis": 12872.25
+      }
+    },
+    {
+      "id": "2024-MB-1-received-net",
+      "year": 2024,
+      "code": "MB",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": true, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "MB": 2650 },
+        "propertyReliefFacts": { "MB": { "schoolTax": 650, "mbEptcAdvance": 350, "mbEligibleAtDueDate": true } },
+        "propertyBillBasis": { "MB": "net" },
+        "propertyReliefApplied": {
+          "MB": {
+            "mb-education-property-senior-school-tax": 350,
+            "mb-school-tax-percentage-rebate": 1000,
+            "mb-senior-school-tax-rebate-due-date": 0,
+            "mb-homeowners-school-tax-assistance-eligible-tax": 0,
+            "mb-renters-affordability-senior": 0
+          }
+        }
+      },
+      "expected": {
+        "cash": 647.2,
+        "senior": 86.63,
+        "property": 340.44,
+        "combined": 1074.27,
+        "famNet": 22137.49,
+        "federalGis": 12872.25
+      }
+    },
+    {
+      "id": "2019-NS-1-off-january-attested",
+      "year": 2019,
+      "code": "NS",
+      "people": [{ "age": 70, "birthMonth": 6, "oas": true, "gis": false, "oth": 0 }],
+      "input": {
+        "homeValue": 300000,
+        "propertyTaxBills": { "NS": 1600 },
+        "propertyReliefFacts": { "NS": { "nsJanuaryBenefit": true } }
+      },
+      "expected": { "cash": 0, "senior": 0, "property": 800, "combined": 800, "famNet": 7271.67, "federalGis": 0 }
+    }
+  ]
+}

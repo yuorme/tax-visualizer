@@ -37,6 +37,34 @@ propertyRelief:
       reason: Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit existed,
         but their complete historical award rules are not established.
 sources:
+  - label: "Seniors supplements: Microsoft Word - Senior Citizens Benefits Act, Consolidation of"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/176
+  - label: "Seniors supplements: Senior Citizens Benefits Act, An Act to Amend the"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/2561
+  - label: "Seniors supplements: Nunavut T5007 Tax Slips: reporting even when no slip is issued"
+    url: https://www.gov.nu.ca/en/newsroom/t5007-tax-slips-2019-02-11-0
+  - label: "Seniors supplements: Statement of Benefits T5007"
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/statement-benefits-t5007.html
+  - label: "Seniors supplements: Microsoft Word - Amount of Benefit Regulations, Consolidation of"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/657
+  - label: "Seniors supplements: Nunavut SCSB increase effective April 1 2015"
+    url: https://www.gov.nu.ca/en/newsroom/changes-senior-citizen-supplementary-benefit-2015-04-08
+  - label: "Seniors supplements: Nunavut Hansard March 4 2020: SCSB rate"
+    url: https://assembly.nu.ca/sites/default/files/20200304_Hansard.pdf
+  - label: "Seniors supplements: Nunavut Hansard March 5 2021: senior benefit budget increase"
+    url: https://assembly.nu.ca/sites/default/files/2022-11/20210305_Hansard.pdf
+  - label: "Seniors supplements: Turaaqtavut accomplishments: SCSB increase to $300"
+    url: https://assembly.nu.ca/sites/default/files/TD-428-5%282%29-IN-Turaaqtavut-Accomplishments-Report.pdf
+  - label: "Seniors supplements: Minister’s 2021-22 Report on Poverty Reduction: SCSB"
+    url: https://assembly.nu.ca/sites/default/files/Poverty%20Reduction%20Annual%20Report%20September%2029%202022.pdf
+  - label: "Seniors supplements: Minister’s 2022-23 Report on Poverty Reduction: SCSB"
+    url: https://www.assembly.nu.ca/sites/default/files/2023-11/Minister%27s%20Annual%20Report%20on%20Poverty%20Reduction%2022-23%20en.pdf
+  - label: "Seniors supplements: Minister’s 2023 - 2024 Report on Poverty Reduction"
+    url: https://www.assembly.nu.ca/sites/default/files/2025-02/TD-360-6%282%29-EN-Minister%E2%80%99s%202023-2024%20Report%20on%20Poverty%20Reduction.pdf
+  - label: "Seniors supplements: Nunavut Senior Citizen Supplementary Benefit: current administrative rules"
+    url: https://www.gov.nu.ca/en/social-supports/senior-citizen-supplementary-benefit-scsb
+  - label: "Seniors supplements: Nunavut Hansard September 16 2021: Turaaqtavut report tabled"
+    url: https://assembly.nu.ca/sites/default/files/2023-01/20210916_Hansard.pdf
   - label: "CRA, NU return guide for 2023: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-23e.pdf
   - label: "CRA, NU Schedule 2 for 2023: spouse claimant rules"
@@ -148,3 +176,13 @@ seniorCredits:
     params: {minimumAge: 65, maximum: 11442, threshold: 42335, reductionRate: 0.15}
   pension: {program: federal-pension-capped, params: {maximum: 2000}}
   transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: territorial-senior-supplement
+    name: Nunavut Senior Citizen Supplementary Benefit
+    params:
+      monthly: 300
+    reporting:
+      kind: t5007
+      exemptThrough: 0
