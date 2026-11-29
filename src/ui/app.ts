@@ -643,7 +643,7 @@ function scenarioState() {
     rent,
     tenure,
     useCredits,
-    tab,
+    tab: tab === "income" ? null : tab,
     km: kmOverride,
     eff: effOverride,
     drivingUnits,
@@ -759,7 +759,7 @@ P.forEach(p => {
   const c = document.createElement("li");
   c.className = "col";
   c.id = `col-${p.c}`;
-  c.innerHTML = `<div class="col-plot"><span class="cv"></span><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
+  c.innerHTML = `<div class="col-plot"><span class="cv"></span><button type="button" class="net-bar"></button><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
     <div class="code" title="${p.n}"><img class="province-flag" src="${provinceFlags[p.c]}" data-province="${p.c}" alt="" aria-hidden="true" width="72" height="52">${p.c}${p.qc ? "<sup>†</sup>" : ""}</div><div class="cm"></div><div class="tag"></div>`;
   colsEl.appendChild(c);
 });
@@ -775,7 +775,7 @@ const topics = {
   income: "Income",
   retirement: "Retirement",
   family: "Household",
-  home: "Home & travel",
+  home: "Home & car",
 } as const;
 
 function refinements(): Record<Tab, string[]> {
@@ -794,7 +794,8 @@ function refinements(): Record<Tab, string[]> {
   }
   if (whRate !== TREATY_WH) income.push("foreign withholding");
   const family = [];
-  if (care.detailedAges) family.push("childcare or detailed ages");
+  if (kids > 0 && (care.state.monthly !== 0 || care.state.children.slice(0, kids).some(child => child.age !== null)))
+    family.push("childcare or detailed ages");
   if (!useBpa) family.push("personal amounts off");
   if (!useCredits) family.push("refundable credits off");
   const housing = [];
@@ -817,6 +818,7 @@ function refinements(): Record<Tab, string[]> {
 function showTab() {
   const custom = refinements();
   const advanced = levels.get(tab) ?? custom[tab].length > 0;
+  levels.set(tab, advanced);
   for (const t of TABS) {
     const button = $(`tab-${t}`);
     button.setAttribute("aria-expanded", String(tab === t));
@@ -972,6 +974,18 @@ function segTip(p: ProvView, r: Result, c: Seg) {
     <span class="t-sub t-num">Net total: ${money(r.total)} · ${pct(r.avg)} of income</span>`;
 }
 
+const composition = $<HTMLInputElement>("show-composition");
+composition.addEventListener("change", () => render());
+const chartOptions = $<HTMLDetailsElement>("chart-key");
+document.addEventListener("click", e => {
+  if (e.target instanceof Node && !chartOptions.contains(e.target)) chartOptions.open = false;
+});
+chartOptions.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    chartOptions.open = false;
+    qs(chartOptions, "summary").focus();
+  }
+});
 const narrow = matchMedia("(max-width: 520px)"); // phone: compact chart labels
 const RELIEF_STATE = {
   modelled: "",
@@ -1123,6 +1137,9 @@ async function renderPage(revision: number) {
   setProvinceFlag($<HTMLImageElement>("home-flag"), home);
   setProvinceFlag($<HTMLImageElement>("cmp-home-flag"), home);
   setProvinceFlag($<HTMLImageElement>("dest-flag"), dest);
+  const homeContainer = $(historyOpen ? "history-home" : "benchmark-home");
+  if ($("home-picker").parentElement !== homeContainer) homeContainer.prepend($("home-picker"));
+  chartOptions.hidden = historyOpen;
   $("history-view").hidden = !historyOpen;
   $("province-view").hidden = historyOpen;
   $("detail").hidden = historyOpen;
@@ -1234,6 +1251,10 @@ async function renderPage(revision: number) {
       historyResult,
     );
   const usd = metric === "usd";
+  $("results").classList.toggle("net-view", !composition.checked);
+  const measure = usd ? "Annual net tax" : "Net share of income";
+  const display = composition.checked ? "Tax components" : measure;
+  $("plot-caption").textContent = `${display} · ${YEAR} · ${sort === "rate" ? "Lowest first" : "West to east"}`;
   const val = (r: Result) => (usd ? r.total : r.avg); // net of benefits: what the label shows and sorting uses
   const top = (r: Result) => (usd ? r.gross : r.grossAvg); // gross: how tall the column is drawn
   // Axis runs from lo to hi. lo drops below zero when any province's net tax is negative
@@ -1281,6 +1302,12 @@ async function renderPage(revision: number) {
     const stack = qs(el, ".stack");
     stack.style.bottom = `${pos(0)}%`;
     stack.style.height = `${(Math.max(0, top(r)) / span) * 100}%`;
+    const net = qs<HTMLButtonElement>(el, ".net-bar");
+    net.style.bottom = `${pos(Math.min(0, val(r)))}%`;
+    net.style.height = `${(Math.abs(val(r)) / span) * 100}%`;
+    const description = `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
+    net.setAttribute("aria-label", description);
+    segTips.set(net, description);
     let last: Seg = "f";
     SEG_KEYS.forEach(c => {
       const seg = qs(el, `.${c}`),
@@ -1307,7 +1334,8 @@ async function renderPage(revision: number) {
           : kMoney(r.total)
         : pct(r.avg);
     // Net figure: above the column, or below the benefit band when benefits exceed tax
-    cv.style.bottom = val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, top(r)))}% + 4px)`;
+    const labelTop = composition.checked ? top(r) : val(r);
+    cv.style.bottom = val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, labelTop))}% + 4px)`;
     qs(el, ".cm").textContent = narrow.matches ? (r.marg * 100).toFixed(1) : pct(r.marg);
     el.classList.toggle("is-home", p.c === home);
     el.classList.toggle("is-dest", p.c === dest);
@@ -1429,7 +1457,7 @@ async function renderPage(revision: number) {
     b.setAttribute("aria-pressed", String(b.dataset.tenure === tenure));
   $("own-body").hidden = tenure !== "own";
   $("rent-body").hidden = tenure !== "rent";
-  $("home-name").textContent = H.p.n;
+
   const benchmark = (r: Result) => (usd ? money(r.total) : pct(r.avg));
   $("home-score").textContent = benchmark(H.r);
   $("dest-score").textContent = benchmark(rowFor(res, dest).r);
@@ -1439,8 +1467,8 @@ async function renderPage(revision: number) {
       retirementOf(i) || hasPublicPensions(person) || hasSeniorBenefits(person) || person.retirementIncome?.length,
   );
   $("tab-retirement-sum").textContent = retiree ? "Details entered" : "Age & pensions";
-  $("tab-family-sum").textContent =
-    `${adults} adult${adults === 1 ? "" : "s"} · ${kids} ${kids === 1 ? "child" : "children"}`;
+  const children = kids ? ` + ${kids} ${kids === 1 ? "child" : "children"}` : "";
+  $("tab-family-sum").textContent = `${adults} adult${adults === 1 ? "" : "s"}${children} · ${kMoney(effSpend())}/mo`;
   const housing =
     tenure === "rent"
       ? `${kMoney(rent)}/mo rent`
@@ -1448,7 +1476,7 @@ async function renderPage(revision: number) {
         ? `${kMoney(ownedValue())} home`
         : hasPropertyBill()
           ? "Tax bill"
-          : "No home value";
+          : "Home unset";
   $("tab-home-sum").textContent = DRIVING ? `${housing} · ${kmText(kmNow())}` : housing;
   if (DRIVING) renderDriving(H);
   $("m-pct").setAttribute("aria-pressed", String(metric === "pct"));
@@ -2554,7 +2582,7 @@ function hideTip() {
   tip.hidden = true;
   tipFor = null;
 }
-const tipTarget = (t: EventTarget | null) => closest(t, ".info") || closest(t, ".stack i, .col .ben");
+const tipTarget = (t: EventTarget | null) => closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar");
 document.addEventListener("pointerover", e => {
   const b = tipTarget(e.target);
   if (b && e.pointerType === "mouse") showTip(b);
@@ -2565,17 +2593,17 @@ document.addEventListener("pointerout", e => {
     hideTip();
 });
 document.addEventListener("focusin", e => {
-  const b = closest(e.target, ".info");
+  const b = closest(e.target, ".info, .net-bar");
   if (b) showTip(b);
 });
 document.addEventListener("focusout", e => {
-  if (closest(e.target, ".info")) hideTip();
+  if (closest(e.target, ".info, .net-bar")) hideTip();
 });
 document.addEventListener(
   "click",
   e => {
     const b = closest(e.target, ".info");
-    const seg = closest(e.target, ".stack i, .col .ben");
+    const seg = closest(e.target, ".stack i, .col .ben, .net-bar");
     if (b) {
       e.preventDefault();
       e.stopPropagation();

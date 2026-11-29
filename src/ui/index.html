@@ -23,11 +23,30 @@
   <main>
     <div class="workspace">
       <section class="results" id="results" aria-label="Live comparison">
-        <fieldset class="seg comparison-view" aria-label="Comparison view">
-          <button type="button" id="view-provinces" aria-pressed="true">Across provinces</button>
-          <button type="button" id="view-history" aria-pressed="false">Over time</button>
-        </fieldset>
+        <div class="result-tools">
+          <fieldset class="seg comparison-view" aria-label="Comparison view">
+            <button type="button" id="view-provinces" aria-pressed="true">Across provinces</button>
+            <button type="button" id="view-history" aria-pressed="false">Over time</button>
+          </fieldset>
+          <div class="plot-menu">
+            <details id="chart-key"><summary>Chart options</summary>
+              <div class="key-body">
+                <label class="breakdown-option"><input type="checkbox" id="show-composition"> Show tax components and marginal rates</label>
+
+                <fieldset class="seg" aria-label="Show as">
+                  <button type="button" id="m-pct" aria-pressed="true">% of income</button>
+                  <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
+                </fieldset>
+                <fieldset class="seg" aria-label="Sort">
+                  <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
+                  <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
+                </fieldset>
+              </div>
+            </details>
+          </div>
+        </div>
         <section id="history-view" aria-label="Tax over time" hidden>
+          <div id="history-home"></div>
           <div class="history-head">
             <div class="lbl-row"><h2 id="history-title">Tax over time</h2><button type="button" class="info" id="history-info" aria-label="About the historical comparison">i</button>
             </div>
@@ -50,41 +69,35 @@
         </div>
         <section id="province-view" aria-label="Blended rate by province">
           <div class="chart-heading"><h2>Tax across Canada</h2>
-            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="Each column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
+            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="The default bars show net tax after benefits and credits. Open Chart options for the breakdown. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
             </div>
           </div>
+          <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
+          <p class="ret-gate" id="self-employment-gate" role="status" hidden></p>
+          <p class="ret-gate" id="senior-gate" role="status" hidden></p>
+          <p class="ret-gate" id="senior-benefit-gate" role="status" hidden></p>
+          <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
           <div class="benchmarks">
-            <div><span class="benchmark-label">Home · <b id="home-name"></b></span><strong id="home-score"></strong>
+            <div id="benchmark-home"><div id="home-picker"><label class="benchmark-label" for="home">Home province</label>
+                <div class="prov-control"><img id="home-flag" class="province-flag" alt="" width="72" height="52"><select id="home" class="prov-select"></select></div>
+              </div><strong id="home-score"></strong>
             </div>
-            <div><label class="benchmark-label" for="compare-dest">Destination</label><select id="compare-dest" aria-label="Comparison destination"></select><strong id="dest-score"></strong>
+            <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest" aria-label="Comparison destination"></select><strong id="dest-score"></strong>
             </div>
           </div>
-          <div class="plot-menu">
-            <details id="chart-key"><summary>Chart key &amp; order</summary>
-              <div class="key-body">
-                <div class="legend">
-                  <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
-                  <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
-                  <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
-                  <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
-                  <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
-                  <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
-                  <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
-                  <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
-                  <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
-                </div>
-                <fieldset class="seg" aria-label="Sort">
-                  <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
-                  <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
-                </fieldset>
-              </div>
-            </details>
-            <fieldset class="seg" aria-label="Show as">
-              <button type="button" id="m-pct" aria-pressed="true">% of income</button>
-              <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
-            </fieldset>
+          <div class="legend">
+            <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
+            <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
+            <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
+            <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
+            <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
+            <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
+            <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
+            <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
+            <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
           </div>
           <div class="cc-scroll">
+            <div id="plot-caption"></div>
             <div class="cc">
               <div class="cc-y" id="cc-y" aria-hidden="true">
               </div>
@@ -98,17 +111,12 @@
         </section>
       </section>
       <section class="control" aria-label="Scenario inputs">
-        <div class="scenario-head"><h2>Your scenario</h2>      <div class="field home-sel">
-            <label class="lbl" for="home">Home province</label>
-            <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select>
-            </div>
-          </div>
-        </div>
+        <div class="scenario-head"><h2>Your scenario</h2></div>
         <fieldset class="tabbar" id="tabbar" aria-label="Scenario topics">
           <button type="button" id="tab-income" data-tab="income" aria-expanded="false" aria-controls="panel-income"><b id="tab-income-name">Income</b><span class="custom-marker" hidden>Custom</span><small id="tab-income-sum"></small></button>
           <button type="button" id="tab-retirement" data-tab="retirement" aria-expanded="false" aria-controls="panel-retirement"><b id="tab-retirement-name">Retirement</b><span class="custom-marker" hidden>Custom</span><small id="tab-retirement-sum"></small></button>
           <button type="button" id="tab-family" data-tab="family" aria-expanded="false" aria-controls="panel-family"><b id="tab-family-name">Household</b><span class="custom-marker" hidden>Custom</span><small id="tab-family-sum"></small></button>
-          <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home &amp; travel</b><span class="custom-marker" hidden>Custom</span><small id="tab-home-sum"></small></button>
+          <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home &amp; car</b><span class="custom-marker" hidden>Custom</span><small id="tab-home-sum"></small></button>
         </fieldset>
         <div class="editor-head"><h3 id="editor-title">Income</h3>
           <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
@@ -117,8 +125,9 @@
         <p id="topic-note"></p>
         <fieldset class="people" id="people" aria-label="Household members">
         </fieldset>
-        <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>      <div class="field">
-            <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions in the Deductions box. Net business profit goes in Self-employment income in the Income tab. Interest and rental income go under Other income there. Typed domestic pensions and withdrawals go under Retirement income." aria-label="About employment income">i</button>
+        <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
+          <div class="field">
+            <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions under Income → Advanced. Net business profit goes in Self-employment income in the Income tab. Interest and rental income go under Income → Advanced. Enter domestic pensions and withdrawals in Retirement." aria-label="About employment income">i</button>
             </div>
             <div class="money"><span>$</span><input id="income" inputmode="numeric" autocomplete="off" value="75,000"><span class="per">a year</span>
             </div>
@@ -127,7 +136,8 @@
             <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
             <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true">
             </div>
-          </div>      <div class="field business-income">
+          </div>
+          <div class="field business-income">
             <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button>
             </div>
             <div class="money md"><span>$</span><input id="self-employment" inputmode="decimal" autocomplete="off" placeholder="0"><span class="per">a year</span>
@@ -264,7 +274,7 @@
         </section>
         <section class="tab-panel" id="panel-retirement" aria-labelledby="tab-retirement-name" hidden>
           <div id="retirement-details">
-            <div class="panel-head"><b>Date of birth</b><span class="panel-sum" id="retirement-sum"></span>
+            <div class="panel-head"><b>Age and CPP/QPP</b><span class="panel-sum" id="retirement-sum"></span>
             </div>
             <div class="care-grid ret-grid">
               <div class="field">
@@ -359,7 +369,7 @@
           <div class="spend" id="spend-panel">
             <div class="control-row">
               <div class="hh-sl">
-                <div class="lbl-row"><label class="lbl" for="adults">Adults</label><button type="button" class="info" data-tip="Adults living in the household. Every adult adds to the spending estimate. A second adult with no income entered is treated as a spouse with no income, so the spouse amount applies; use Add partner above to enter a second income." aria-label="About adults in household">i</button><span class="sl-val" id="adults-val">1</span>
+                <div class="lbl-row"><label class="lbl" for="adults">Adults</label><button type="button" class="info" data-tip="Adults living in the household. Every adult adds to the spending estimate. A second adult with no income entered is treated as a spouse with no income, so the spouse amount applies; use Add partner in Income to enter a second income." aria-label="About adults in household">i</button><span class="sl-val" id="adults-val">1</span>
                 </div>
                 <input type="range" id="adults" min="1" max="4" step="1" value="1">
                 <div class="sl-scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span>
@@ -377,7 +387,8 @@
                 <div class="sl-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
                 </div>
               </div>
-            </div>        <div class="field">
+            </div>
+            <div class="field">
               <div class="lbl-row"><label class="lbl" for="spend">Taxable household spending</label><button type="button" class="info" data-note="spending" aria-label="About household spending">i</button>
               </div>
               <div class="money md"><span>$</span><input id="spend" inputmode="numeric" autocomplete="off" value="2,000"><span class="per">a month</span>
@@ -441,14 +452,16 @@
                 <input type="range" id="hv-range" class="inv-range" min="0" max="2500000" step="10000" value="0" aria-label="Home value slider">
                 <div class="scale" data-for="hv-range" data-ticks="0,500000,1000000,1500000,2000000,2500000" aria-hidden="true">
                 </div>
-              </div>          <div class="field advanced-fields">
+              </div>
+              <div class="field advanced-fields">
                 <div class="lbl-row"><label class="lbl" for="pr-rate">Municipal rate</label>
                 </div>
                 <div class="money md"><input id="pr-rate" inputmode="decimal" autocomplete="off" value="0.76"><span class="per">% a year</span>
                 </div>
                 <div class="pr-note"><span id="pr-note">Toronto</span> <button type="button" class="linkbtn" id="pr-reset" hidden>Reset</button>
                 </div>
-              </div>          <div class="field advanced-fields">
+              </div>
+              <div class="field advanced-fields">
                 <div class="lbl-row"><label class="lbl" for="property-tax-bill">Your annual property tax</label><button type="button" class="info" data-tip="Optional: your annual property-tax bill replaces home value × municipal rate in your home province, including property-tax-based credits. Leave blank to use the estimate; 0 means no property tax. Every other province still uses your home value and its largest city's rate. The bill is retained when switching years or renting, but cleared when you change your home province. Enter the bill before any credits calculated here to avoid counting them twice." aria-label="About your annual property tax">i</button>
                 </div>
                 <div class="money md"><span>$</span><input id="property-tax-bill" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
@@ -636,7 +649,8 @@
                 </div>
                 <div class="pr-note"><span id="km-note"></span> <button type="button" class="linkbtn" id="km-reset" hidden>Reset</button>
                 </div>
-              </div>        <div class="field advanced-fields">
+              </div>
+              <div class="field advanced-fields">
                 <div class="lbl-row"><label class="lbl" for="eff">Fuel efficiency</label><button type="button" class="info" data-note="efficiency" aria-label="About fuel efficiency">i</button>
                 </div>
                 <div class="money md"><input id="eff" inputmode="decimal" autocomplete="off" value="0"><span class="per" id="eff-unit">L/100 km</span>
@@ -647,11 +661,6 @@
             </div>
           </div>
         </section>
-        <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
-        <p class="ret-gate" id="self-employment-gate" role="status" hidden></p>
-        <p class="ret-gate" id="senior-gate" role="status" hidden></p>
-        <p class="ret-gate" id="senior-benefit-gate" role="status" hidden></p>
-        <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
       </section>
     </div>
     <section class="detail" id="detail" aria-label="Home and destination comparison">
