@@ -759,10 +759,34 @@ P.forEach(p => {
   const c = document.createElement("li");
   c.className = "col";
   c.id = `col-${p.c}`;
-  c.innerHTML = `<div class="col-plot"><span class="cv"></span><button type="button" class="net-bar"></button><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
-    <div class="code" title="${p.n}"><img class="province-flag" src="${provinceFlags[p.c]}" data-province="${p.c}" alt="" aria-hidden="true" width="72" height="52">${p.c}${p.qc ? "<sup>†</sup>" : ""}</div><div class="cm"></div><div class="tag"></div>`;
+  c.innerHTML = `<div class="col-plot"><span class="cv"></span><span class="net-bar"></span><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
+    <button type="button" class="code" tabindex="${p.c === home ? 0 : -1}" title="${p.n}"><img class="province-flag" src="${provinceFlags[p.c]}" data-province="${p.c}" alt="" aria-hidden="true" width="72" height="52">${p.c}${p.qc ? "<sup>†</sup>" : ""}</button><div class="cm"></div><div class="tag"></div>`;
   colsEl.appendChild(c);
 });
+
+// Arrow keys follow the displayed order. Tab enters and leaves the chart once.
+colsEl.addEventListener("focusin", event => {
+  const selected = closest(event.target, "button.code");
+  if (selected)
+    for (const button of colsEl.querySelectorAll<HTMLButtonElement>("button.code"))
+      button.tabIndex = button === selected ? 0 : -1;
+});
+colsEl.addEventListener("keydown", event => {
+  const buttons = [...colsEl.querySelectorAll<HTMLButtonElement>("button.code")];
+  const index = buttons.findIndex(button => button === event.target);
+  if (index < 0) return;
+  const positions: Record<string, number> = {
+    ArrowLeft: (index + buttons.length - 1) % buttons.length,
+    ArrowRight: (index + 1) % buttons.length,
+    Home: 0,
+    End: buttons.length - 1,
+  };
+  if (Object.hasOwn(positions, event.key)) {
+    event.preventDefault();
+    buttons[positions[event.key]].focus();
+  }
+});
+$("skip-salary").addEventListener("click", () => $("income").focus());
 
 // Axis starts at 40% and only widens (in 5-point steps) when a column needs more room.
 const AXIS_BASE = 0.4;
@@ -777,6 +801,10 @@ const topics = {
   family: "Household",
   home: "Home & car",
 } as const;
+
+function creditExceptions() {
+  return [!useBpa && "Personal amounts off", !useCredits && "Refundable credits off"].filter(Boolean).join(" · ");
+}
 
 function refinements(): Record<Tab, string[]> {
   const income: string[] = [];
@@ -986,7 +1014,7 @@ chartOptions.addEventListener("keydown", e => {
     qs(chartOptions, "summary").focus();
   }
 });
-const narrow = matchMedia("(max-width: 520px)"); // phone: compact chart labels
+let narrowPlot = $("results").clientWidth <= 520;
 const RELIEF_STATE = {
   modelled: "",
   incomplete: "Incomplete",
@@ -1302,11 +1330,13 @@ async function renderPage(revision: number) {
     const stack = qs(el, ".stack");
     stack.style.bottom = `${pos(0)}%`;
     stack.style.height = `${(Math.max(0, top(r)) / span) * 100}%`;
-    const net = qs<HTMLButtonElement>(el, ".net-bar");
+    const net = qs(el, ".net-bar");
     net.style.bottom = `${pos(Math.min(0, val(r)))}%`;
     net.style.height = `${(Math.abs(val(r)) / span) * 100}%`;
     const description = `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
-    net.setAttribute("aria-label", description);
+    const inspect = qs(el, ".code");
+    inspect.setAttribute("aria-label", description);
+    segTips.set(inspect, description);
     segTips.set(net, description);
     let last: Seg = "f";
     SEG_KEYS.forEach(c => {
@@ -1324,7 +1354,7 @@ async function renderPage(revision: number) {
     ben.hidden = r.benefits < 0.5;
     segTips.set(ben, segTip(p, r, "ben"));
     const cv = qs(el, ".cv");
-    cv.textContent = narrow.matches
+    cv.textContent = narrowPlot
       ? usd
         ? `${(r.total < 0 ? "−" : "") + Math.round(Math.abs(r.total) / 1000)}k`
         : (r.avg * 100).toFixed(1)
@@ -1336,7 +1366,7 @@ async function renderPage(revision: number) {
     // Net figure: above the column, or below the benefit band when benefits exceed tax
     const labelTop = composition.checked ? top(r) : val(r);
     cv.style.bottom = val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, labelTop))}% + 4px)`;
-    qs(el, ".cm").textContent = narrow.matches ? (r.marg * 100).toFixed(1) : pct(r.marg);
+    qs(el, ".cm").textContent = narrowPlot ? (r.marg * 100).toFixed(1) : pct(r.marg);
     el.classList.toggle("is-home", p.c === home);
     el.classList.toggle("is-dest", p.c === dest);
     qs(el, ".tag").textContent = p.c === home ? "home" : p.c === dest ? "dest." : "";
@@ -1461,6 +1491,10 @@ async function renderPage(revision: number) {
   const benchmark = (r: Result) => (usd ? money(r.total) : pct(r.avg));
   $("home-score").textContent = benchmark(H.r);
   $("dest-score").textContent = benchmark(rowFor(res, dest).r);
+  $("pin-scores").textContent = `${home} ${benchmark(H.r)} · ${dest} ${benchmark(rowFor(res, dest).r)}`;
+  const exclusions = creditExceptions();
+  $("credit-notice").textContent = exclusions;
+  $("credit-notice").hidden = !exclusions;
   $("tab-income-sum").textContent = `${money(totalInc)} total`;
   const retiree = people.some(
     (person, i) =>
@@ -1773,7 +1807,7 @@ function renderDetail(res: Row[], order: Row[]) {
       <p class="result-summary">${sub}</p>
     </div>
     <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th></th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
+      <thead><tr><th scope="col">Tax or benefit</th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <div class="views">
@@ -2582,7 +2616,8 @@ function hideTip() {
   tip.hidden = true;
   tipFor = null;
 }
-const tipTarget = (t: EventTarget | null) => closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar");
+const tipTarget = (t: EventTarget | null) =>
+  closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar, button.code");
 document.addEventListener("pointerover", e => {
   const b = tipTarget(e.target);
   if (b && e.pointerType === "mouse") showTip(b);
@@ -2593,17 +2628,17 @@ document.addEventListener("pointerout", e => {
     hideTip();
 });
 document.addEventListener("focusin", e => {
-  const b = closest(e.target, ".info, .net-bar");
+  const b = closest(e.target, ".info, button.code");
   if (b) showTip(b);
 });
 document.addEventListener("focusout", e => {
-  if (closest(e.target, ".info, .net-bar")) hideTip();
+  if (closest(e.target, ".info, button.code")) hideTip();
 });
 document.addEventListener(
   "click",
   e => {
     const b = closest(e.target, ".info");
-    const seg = closest(e.target, ".stack i, .col .ben, .net-bar");
+    const seg = closest(e.target, ".stack i, .col .ben, .net-bar, button.code");
     if (b) {
       e.preventDefault();
       e.stopPropagation();
@@ -2631,7 +2666,12 @@ addEventListener("resize", () => {
 onDoubleTap($("cg"), resetCg);
 onDoubleTap($("cg-range"), resetCg);
 // The pinned portion follows the actual plot height, including zoom and larger text.
-new ResizeObserver(() => {
+new ResizeObserver(([entry]) => {
+  const compactLabels = entry.contentRect.width <= 520;
+  if (compactLabels !== narrowPlot) {
+    narrowPlot = compactLabels;
+    render();
+  }
   const results = $("results");
   const plot = qs(results, ".cc-scroll");
   const pinned = $("province-view").hidden ? 0 : plot.offsetHeight + 8;
@@ -2639,7 +2679,6 @@ new ResizeObserver(() => {
   results.style.setProperty("--pin-top", `${pinned - results.offsetHeight}px`);
 }).observe($("results"));
 fillSelects();
-narrow.addEventListener?.("change", () => render());
 homeSel.addEventListener("change", () => {
   home = homeSel.value;
   propOverride = null;

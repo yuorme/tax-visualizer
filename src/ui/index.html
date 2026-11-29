@@ -10,6 +10,7 @@
 </style>
 </head>
 <body>
+<button type="button" id="skip-salary">Edit employment income</button>
 <div class="wrap">
   <header class="masthead">
     <h1><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Provincial Tax Compare</h1>
@@ -31,7 +32,7 @@
           <div class="plot-menu">
             <details id="chart-key"><summary>Chart options</summary>
               <div class="key-body">
-                <label class="breakdown-option"><input type="checkbox" id="show-composition"> Show tax components and marginal rates</label>
+
 
                 <fieldset class="seg" aria-label="Show as">
                   <button type="button" id="m-pct" aria-pressed="true">% of income</button>
@@ -69,7 +70,7 @@
         </div>
         <section id="province-view" aria-label="Blended rate by province">
           <div class="chart-heading"><h2>Tax across Canada</h2>
-            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="The default bars show net tax after benefits and credits. Open Chart options for the breakdown. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
+            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="The default bars show net tax after benefits and credits. Select Tax breakdown to inspect the components and marginal rates. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
             </div>
           </div>
           <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
@@ -85,6 +86,12 @@
             <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest" aria-label="Comparison destination"></select><strong id="dest-score"></strong>
             </div>
           </div>
+          <div class="cc-scroll">
+            <div class="plot-tools"><span id="plot-caption"></span>
+              <label class="breakdown-option"><input id="show-composition" type="checkbox">Tax breakdown</label>
+            </div>
+            <div id="pin-scores"></div>
+            <p id="credit-notice" hidden></p>
           <div class="legend">
             <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
             <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
@@ -96,8 +103,6 @@
             <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
             <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
           </div>
-          <div class="cc-scroll">
-            <div id="plot-caption"></div>
             <div class="cc">
               <div class="cc-y" id="cc-y" aria-hidden="true">
               </div>
