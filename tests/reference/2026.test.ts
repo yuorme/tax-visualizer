@@ -289,3 +289,15 @@ test("2026 NWT mixed-age annual entitlement matches the published separate table
   assert.equal(benefit(30000, 6, 1), 3064); // 815 + 1956 + 293
   assert.equal(benefit(80000, 3, 2), 0);
 });
+
+test("2026 NL child benefit uses the July threshold and amended reduction rates", () => {
+  // NLR 16/26, section 1, and the July 2026 provincial annual maxima table.
+  const benefit = (income: number, kids: number) =>
+    compute(y, prov("NL"), single(0, { people: [{ ...blank(0), fd: income }], whRate: 0, kids })).provBen;
+  assert.equal(benefit(20397, 5), 10660);
+  assert.ok(Math.abs(benefit(30397, 1) - 827) < 0.0001); // 1888 − 1061
+  assert.equal(benefit(30397, 2), 1704); // 3890 − 2186
+  assert.ok(Math.abs(benefit(30397, 3) - 2646) < 0.0001); // 6040 − 3394
+  assert.equal(benefit(30397, 5), 4670); // 10660 − 5990
+  assert.equal(benefit(38200, 5), 0);
+});
