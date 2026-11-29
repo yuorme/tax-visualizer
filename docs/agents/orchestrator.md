@@ -25,17 +25,16 @@ Dispatching:
   number, the year-diff output for data). Point at the issue rather than pasting it.
 - Agents commit, push, open their own pull requests and post their own review verdicts. Don't do those steps for
   them; if one can't, that's an access block (above).
-- Start every independent agent, then wait. Don't poll: run each one so you're notified when it exits, and look at
-  nothing until then.
+- Start every independent agent, then wait. Don't poll: run each so you're notified when it exits, until then.
 
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows. Fixes that need no memory of the work
-  (wrapping, citations, wording, index rows) go to a fresh session at `medium`, since a resume reloads it all.
-- Approved research pull requests that conflict only in `sources/INDEX.md` merge as one batch. Before queueing,
-  check each reviewed head is in it, its own files are unchanged, and every added index row survives.
-- Log each dispatch's agent, model, effort, tokens and round in a scratch file as it finishes, for the retro.
+- Send review findings back to the author's session where the tool allows. Mechanical fixes (wrapping, citations,
+  wording, index rows) go to a fresh session of the same agent and model at `medium`, since a resume reloads it all.
+- Log each dispatch's agent, model, effort, tokens and round in a scratch file, for the retro. Approved research pull
+  requests that conflict only in `sources/INDEX.md` merge as one batch, queued only once each reviewed head is in it
+  with its own files unchanged and every added index row present.
 
 Worktrees: lock each agent's worktree while it is active (`git worktree lock <path>`). After its final report and
 process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
