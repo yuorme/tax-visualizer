@@ -55,6 +55,7 @@ import { provinceFlags, setProvinceFlag } from "./province-flags.ts";
 import {
   normalizeRetirement,
   normalizeRetirements,
+  RETIREMENT_DATES,
   type Retirement,
   type RetirementHistory,
   retirementActive,
@@ -168,7 +169,7 @@ type Metric = "pct" | "usd";
 type Sort = "rate" | "geo";
 type View = "home" | "dest";
 /** The tabs under the basic inputs; each opens one panel (#tabbar, #panel-<tab>). */
-const TABS = ["income", "home", "credits", "driving"] as const;
+const TABS = ["income", "retirement", "family", "home"] as const;
 type Tab = (typeof TABS)[number];
 const isTab = (t: unknown): t is Tab => TABS.some(x => x === t);
 /** Own: the home value is used (property tax). Rent: the rent is used (rent-based credits). */
@@ -211,7 +212,8 @@ let homeValue = 0,
   rent = 0,
   tenure: Tenure = "own",
   useCredits = true,
-  tab: Tab | null = null; // the open tab, if any
+  tab: Tab = "income";
+const levels = new Map<Tab, boolean>();
 // Driving: a typed distance or efficiency, or null to use the starting value (the home province's average distance,
 // the national average efficiency). The Driving tab is available with fuel or carbon pricing data.
 let kmOverride: number | null = null,
@@ -584,9 +586,11 @@ try {
     else if (rent > 0 && homeValue === 0) tenure = "rent";
     if (typeof s.useCredits === "boolean") useCredits = s.useCredits;
     spend = s.adults && isNum(s.spend) && s.spend >= 0 ? s.spend : spendEst(adults + kids); // older saves predate adults/children
-    // Saves from before the tabs kept each section's open state; reopen the first one that was open
-    if (s.tab === null || isTab(s.tab)) tab = s.tab;
-    else tab = s.invOpen === true ? "income" : s.propOpen === true ? "home" : s.credOpen === true ? "credits" : null;
+    if (isTab(s.tab)) tab = s.tab;
+    else if (s.tab === "credits" || s.credOpen === true) {
+      tab = "family";
+      levels.set(tab, true);
+    } else if (s.tab === "driving" || s.propOpen === true) tab = "home";
     if (s.metric === "usd") metric = "usd";
     const adjustment = s.spendingAdjustment ?? s.frug;
     if (isNum(adjustment) && adjustment >= -100 && adjustment <= 1000000) spendingAdjustment = adjustment;
@@ -594,10 +598,7 @@ try {
   }
 } catch {}
 if (dest === home) dest = home === "AB" ? "BC" : "AB";
-if (!DRIVING) {
-  $("tab-driving").hidden = true;
-  if (tab === "driving") tab = null;
-}
+$("driving-fields").hidden = !DRIVING;
 function scenarioState() {
   return {
     v: 3,
@@ -727,8 +728,7 @@ yearSelect.addEventListener("change", () => {
   P = provinceViews();
   DRIVING = F.driving != null;
   TREATY_WH = F.investment.foreignWithholding.usTreaty;
-  $("tab-driving").hidden = !DRIVING;
-  if (!DRIVING && tab === "driving") tab = null;
+  $("driving-fields").hidden = !DRIVING;
   $("tip").hidden = true;
   renderYearNotes();
   showTab();
@@ -742,20 +742,14 @@ const provOptions = (skip: string) =>
     .filter(p => p.c !== skip)
     .map(p => `<option value="${p.c}">${p.n}</option>`)
     .join("");
-// Home selector: two-letter codes keep the control narrow on phones; full name on hover/for screen readers
-const provCodes = () =>
-  [...P]
-    .sort((a, b) => a.c.localeCompare(b.c))
-    .map(p => `<option value="${p.c}" title="${p.n}" aria-label="${p.n}">${p.c}</option>`)
-    .join("");
-const homeSel = $<HTMLSelectElement>("home"),
-  destSel = $<HTMLSelectElement>("dest");
+const homeSel = $<HTMLSelectElement>("home");
+const destSel = $<HTMLSelectElement>("dest");
+const compareDest = $<HTMLSelectElement>("compare-dest");
 function fillSelects() {
-  homeSel.innerHTML = provCodes();
+  homeSel.innerHTML = provOptions("");
   homeSel.value = home;
-  homeSel.title = P.find(p => p.c === home)?.n || "";
-  destSel.innerHTML = provOptions(home);
-  destSel.value = dest;
+  destSel.innerHTML = compareDest.innerHTML = provOptions(home);
+  destSel.value = compareDest.value = dest;
 }
 // Build columns once
 // Safari drops list semantics from a <ul> with list-style: none unless the role is explicit
@@ -776,24 +770,87 @@ function axisMax(top: number) {
   return Math.max(AXIS_BASE, (Math.ceil((top * 100 + 1) / 5) * 5) / 100);
 }
 
-// Tabs under the basic inputs: one panel open at a time, and tapping the open tab closes it.
+// Level is a reading preference. Shared values determine the starting level for each topic.
+const topics = {
+  income: "Income",
+  retirement: "Retirement",
+  family: "Household",
+  home: "Home & travel",
+} as const;
+
+function refinements(): Record<Tab, string[]> {
+  const income: string[] = [];
+  const retirement: string[] = [];
+  for (const [i, person] of people.entries()) {
+    const owner = people.length > 1 ? `${NAMES[i]} · ` : "";
+    if (deductionsOf(person)) income.push(`${owner}deductions`);
+    if (person.oth) income.push(`${owner}other income`);
+    if ([person.cg, person.ed, person.nd, person.fd].some(Boolean)) income.push(`${owner}investment income`);
+    if (portfolioOf(i)?.view === "portfolio") income.push(`${owner}portfolio`);
+    const entry = retirementOf(i);
+    if (entry && RETIREMENT_DATES.some(key => entry[key].year !== null || entry[key].month !== null))
+      retirement.push(`${owner}pension dates`);
+    if (entry?.weights) retirement.push(`${owner}monthly pay`);
+  }
+  if (whRate !== TREATY_WH) income.push("foreign withholding");
+  const family = [];
+  if (care.detailedAges) family.push("childcare or detailed ages");
+  if (!useBpa) family.push("personal amounts off");
+  if (!useCredits) family.push("refundable credits off");
+  const housing = [];
+  if (propertyTaxBill !== null) housing.push("actual tax bill");
+  if (propOverride !== null) housing.push("municipal rate");
+  if (
+    propertyBillBasis === "net" ||
+    schoolTax !== null ||
+    bcNorthernRural ||
+    survivorAllowance ||
+    Object.keys(propertyReliefApplied).length ||
+    Object.keys(historicalRelief).length ||
+    Object.values(RELIEF_NUMBERS).some(field => field.get() !== null) ||
+    Object.entries(territorialReliefDefaults()).some(([key, value]) => territorialRelief[key] !== value)
+  )
+    housing.push("property relief");
+  if (effOverride !== null) housing.push("fuel efficiency");
+  return { income, retirement, family, home: housing };
+}
 function showTab() {
+  const custom = refinements();
+  const advanced = levels.get(tab) ?? custom[tab].length > 0;
   for (const t of TABS) {
-    $(`tab-${t}`).setAttribute("aria-expanded", String(tab === t));
+    const button = $(`tab-${t}`);
+    button.setAttribute("aria-expanded", String(tab === t));
+    const marker = qs(button, ".custom-marker");
+    marker.hidden = !custom[t].length;
     $(`panel-${t}`).hidden = tab !== t;
   }
-}
-/** Sets a tab's short summary, marked "set" (highlighted) when the summary is an amount. */
-function tabSum(t: Tab, text: string, set: boolean) {
-  $(`tab-${t}-sum`).textContent = text;
-  $(`tab-${t}`).classList.toggle("set", set);
+  $("people").hidden = tab !== "income" && tab !== "retirement";
+  $("editor-title").textContent = topics[tab];
+  $("basic-level").setAttribute("aria-pressed", String(!advanced));
+  $("advanced-level").setAttribute("aria-pressed", String(advanced));
+  $(`panel-${tab}`).classList.toggle("basic", !advanced);
+  const hints = {
+    income: "Advanced includes deductions, investments and other income.",
+    retirement: "Advanced includes CPP/QPP elections and monthly pay timing.",
+    family: "Personal amounts and refundable credits are included. Adjust credits and childcare in Advanced.",
+    home: DRIVING
+      ? `Using local property rates and ${effText(effNow())} ${drivingUnits === "us" ? "US mpg" : "L/100 km"} for driving. Refine in Advanced.`
+      : "Advanced includes your property tax bill and relief.",
+  };
+  $("topic-note").textContent = custom[tab].length ? `Custom settings · ${custom[tab].join(", ")}` : hints[tab];
 }
 $("tabbar").addEventListener("click", e => {
   const t = closest(e.target, "[data-tab]")?.dataset.tab;
   if (!isTab(t)) return;
-  tab = tab === t ? null : t;
+  tab = t;
   showTab();
   save();
+});
+$("level").addEventListener("click", e => {
+  const button = closest(e.target, "button");
+  if (!button) return;
+  levels.set(tab, button.id === "advanced-level");
+  showTab();
 });
 
 function renderPeople() {
@@ -807,7 +864,7 @@ function renderPeople() {
     .join("");
   html +=
     people.length === 1
-      ? `<button class="person add" id="add-partner"><b>+ Add partner</b><small>or other household member</small></button>`
+      ? `<button class="person add" id="add-partner"><b>+ Add partner</b></button>`
       : `<span class="spouse-row"><label class="check"><input type="checkbox" id="spouse-toggle" ${spouse ? "checked" : ""}> Spouse or common-law partner</label><button type="button" class="info" data-tip="Tick for a married or common-law partner. The higher earner can then claim the spouse amount for the lower earner, which shrinks as the lower earner's income rises. Untick for other household members, such as an adult child, to tax them as unrelated individuals." aria-label="About spouse or common-law partner">i</button></span>`;
   $("people").innerHTML = html;
 }
@@ -1055,6 +1112,7 @@ function render() {
 async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
+  showTab();
   $("ded-label").textContent = people.length === 2 ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
   $("ded-total").textContent = money(deductionsOf(me()));
   renderPortfolio();
@@ -1371,37 +1429,27 @@ async function renderPage(revision: number) {
     b.setAttribute("aria-pressed", String(b.dataset.tenure === tenure));
   $("own-body").hidden = tenure !== "own";
   $("rent-body").hidden = tenure !== "rent";
-  // Tab summaries: what each panel holds, highlighted whenever the summary is an amount rather than none, not set,
-  // $0 or off. Income covers everyone's other and investment income, though its panel shows the selected person's.
-  const otherAmt = H.r.list.reduce((a, person) => {
-    const n = person.breakdown.netIncome;
-    return (
-      a +
-      (n.oth ?? 0) +
-      (n.selfEmployment ?? 0) +
-      (n.retirementIncome ?? 0) +
-      (n.oas ?? 0) +
-      (n.cppQpp ?? 0) +
-      (n.oasOneTimeTaxable ?? 0)
-    );
-  }, 0);
-  const anyInc = H.r.hasInv || otherAmt > 0;
-  const incNet = otherAmt + H.r.invAmt;
-  const anyAge = retirements.some(retirementActive);
-  const incSum = anyInc ? (incNet < 0 ? `−${kMoney(-incNet)}` : kMoney(incNet)) : "";
-  tabSum("income", anyAge ? (anyInc ? `${incSum} + age` : "age set") : anyInc ? incSum : "none", anyInc || anyAge);
-  tabSum(
-    "home",
-    ownedValue() > 0
-      ? `${kMoney(ownedValue())} home`
-      : hasPropertyBill()
-        ? `${kMoney(H.r.property)} tax`
-        : rentPaid() > 0
-          ? `${kMoney(rentPaid())}/mo rent`
-          : "not set",
-    ownedValue() > 0 || hasPropertyBill() || rentPaid() > 0,
+  $("home-name").textContent = H.p.n;
+  const benchmark = (r: Result) => (usd ? money(r.total) : pct(r.avg));
+  $("home-score").textContent = benchmark(H.r);
+  $("dest-score").textContent = benchmark(rowFor(res, dest).r);
+  $("tab-income-sum").textContent = `${money(totalInc)} total`;
+  const retiree = people.some(
+    (person, i) =>
+      retirementOf(i) || hasPublicPensions(person) || hasSeniorBenefits(person) || person.retirementIncome?.length,
   );
-  tabSum("credits", !useCredits ? "off" : kMoney(H.r.refund), useCredits && H.r.refund > 0.5);
+  $("tab-retirement-sum").textContent = retiree ? "Details entered" : "Age & pensions";
+  $("tab-family-sum").textContent =
+    `${adults} adult${adults === 1 ? "" : "s"} · ${kids} ${kids === 1 ? "child" : "children"}`;
+  const housing =
+    tenure === "rent"
+      ? `${kMoney(rent)}/mo rent`
+      : ownedValue()
+        ? `${kMoney(ownedValue())} home`
+        : hasPropertyBill()
+          ? "Tax bill"
+          : "No home value";
+  $("tab-home-sum").textContent = DRIVING ? `${housing} · ${kmText(kmNow())}` : housing;
   if (DRIVING) renderDriving(H);
   $("m-pct").setAttribute("aria-pressed", String(metric === "pct"));
   $("m-usd").setAttribute("aria-pressed", String(metric === "usd"));
@@ -1437,6 +1485,7 @@ async function renderPage(revision: number) {
   $<HTMLInputElement>("bpa-toggle").checked = useBpa;
   $("bpa-state").textContent = useBpa ? "Credits applied" : "Brackets only";
   save();
+  showTab();
   busy(false);
 }
 
@@ -1459,8 +1508,7 @@ function renderDriving(H: Row) {
   const km = kmNow(),
     eff = effNow(),
     drivingTax = fuelAmt(H.r) + (H.r.carbon?.gasoline ?? 0);
-  const distance = displayDistance(km, drivingUnits);
-  if (document.activeElement !== kmIn) kmIn.value = distanceText(distance);
+  if (document.activeElement !== kmIn) kmIn.value = distanceText(displayDistance(km, drivingUnits));
   // Keep native slider steps in metric too: fractional converted steps can make its endpoint unreachable.
   kmRange.value = String(Math.min(km, +kmRange.max));
   kmRange.setAttribute("aria-valuetext", kmText(+kmRange.value));
@@ -1487,7 +1535,6 @@ function renderDriving(H: Row) {
           : "no fuel bought"
         : "no driving";
   $("driving-tax-title").textContent = Y.provinces.some(p => p.carbon) ? "Gasoline taxes" : "Fuel tax";
-  tabSum("driving", km > 0 ? `${+(distance / 1000).toFixed(1)}k ${distanceUnit()}` : "none", drivingTax > 0.5);
 }
 
 /** An adjustment after bracket tax: [label, amount], negative when it reduces tax. */
@@ -2555,6 +2602,14 @@ addEventListener("resize", () => {
 
 onDoubleTap($("cg"), resetCg);
 onDoubleTap($("cg-range"), resetCg);
+// The pinned portion follows the actual plot height, including zoom and larger text.
+new ResizeObserver(() => {
+  const results = $("results");
+  const plot = qs(results, ".cc-scroll");
+  const pinned = $("province-view").hidden ? 0 : plot.offsetHeight + 8;
+  document.documentElement.style.setProperty("--pin-height", `${pinned + 8}px`);
+  results.style.setProperty("--pin-top", `${pinned - results.offsetHeight}px`);
+}).observe($("results"));
 fillSelects();
 narrow.addEventListener?.("change", () => render());
 homeSel.addEventListener("change", () => {
@@ -2573,7 +2628,11 @@ homeSel.addEventListener("change", () => {
   render();
 });
 destSel.addEventListener("change", () => {
-  dest = destSel.value;
+  dest = compareDest.value = destSel.value;
+  render();
+});
+compareDest.addEventListener("change", () => {
+  dest = destSel.value = compareDest.value;
   render();
 });
 $("detail-body").addEventListener("click", e => {
