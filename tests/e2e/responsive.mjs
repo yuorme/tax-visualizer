@@ -467,4 +467,25 @@ export const RESPONSIVE_STEPS = [
       return problems;
     },
   ],
+  [
+    "layout: all income tax ledger columns fit without scrolling",
+    async p => {
+      await comparisonScenario(p, { people: [{ ord: 99_999_999 }] });
+      const ledgers = p.locator(".ledgers > .ledger");
+      const problems = [];
+      for (const view of ["home", "dest"]) {
+        await p.click(`[data-view="${view}"]`);
+        await settle(p);
+        assert.equal(await ledgers.count(), 3, "federal, provincial and payroll ledgers are present");
+        problems.push(
+          ...(await ledgers.evaluateAll(els =>
+            els
+              .filter(el => el.scrollWidth > el.clientWidth)
+              .map(el => `${el.querySelector("h4").textContent}: ledger is ${el.scrollWidth}px in ${el.clientWidth}px`),
+          )),
+        );
+      }
+      return problems;
+    },
+  ],
 ];

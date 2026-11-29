@@ -1532,7 +1532,7 @@ function ledger(title: string, sw: string, w: LedgerData, ti: number, explanatio
   foot.push(`<tr><td colspan="3">${title} tax</td><td class="r">${money(w.net)}</td></tr>`);
   return `<div class="ledger"><h4><i class="sw" style="background:${sw}"></i>${title}${explanation}</h4>
     ${income}
-    <table><thead><tr><th>Bracket</th><th class="r">Rate</th><th class="r">Income in it</th><th class="r">Tax</th></tr></thead>
+    <table class="bracket-ledger"><thead><tr><th>Bracket</th><th class="r">Rate</th><th class="r">Income in it</th><th class="r">Tax</th></tr></thead>
     <tbody>${rows}</tbody><tfoot>${foot.join("")}</tfoot></table></div>`;
 }
 
