@@ -83,17 +83,10 @@ export interface PropertyReliefInput {
   facts?: TerritorialPropertyReliefFacts; // structurally extends the shared facts; see regional facts below
 }
 
-/** Regional facts extend the shared input structurally. A typed value is accepted by Household.propertyReliefFacts;
- *  the existing history copy preserves this boolean without dollar scaling. This attests receipt, not an election
- *  into a federal Survivor Allowance calculation (that cash benefit is outside the engine's current coverage). */
-export interface AtlanticPropertyReliefFacts extends PropertyReliefFacts {
-  stjohnsSurvivorAllowance?: boolean; // an owner aged 60-64 receives Allowance for the Survivor; ordinary Allowance is distinct
-}
-
 /** Regular owner-occupier claims assume January-1 residence, paid eligible taxes and sole ownership, like the earlier
  *  slices' principal-residence assumptions. Explicit exceptions override those estimates; unknown facts never qualify.
  *  Survivor eligibility is a separate attestation, never inferred from age, OAS receipt or a generic widowed flag. */
-export interface TerritorialPropertyReliefFacts extends AtlanticPropertyReliefFacts {
+export interface TerritorialPropertyReliefFacts extends PropertyReliefFacts {
   yukonResidence?: "jan1" | "days" | "unknown";
   yukonResidenceDays?: number;
   yukonTaxStatus?: "paid" | "deferred" | "unpaid" | "unknown";
@@ -289,7 +282,9 @@ const BUILT_IN: BuiltIn = {
     const q = rule.params;
     const allowance = ctx.people.some(
       (x, i) =>
-        isSenior(x, q.allowanceAge) && !isSenior(x, q.seniorAge) && (ctx.federalBenefits?.[i]?.allowance ?? 0) > 0,
+        isSenior(x, q.allowanceAge) &&
+        !isSenior(x, q.seniorAge) &&
+        ((ctx.federalBenefits?.[i]?.allowance ?? 0) > 0 || ctx.facts.survivorAllowance === true),
     );
     // Age is recorded at program-year end; GIS applicants must already meet the age test in the rebate year.
     if (!ctx.owner || (!receivesGis(ctx, q.seniorAge + q.gisAgeYearOffset) && !allowance)) return noRelief;
@@ -311,7 +306,7 @@ const BUILT_IN: BuiltIn = {
   "stjohns-senior-property-reduction": (rule, ctx) => {
     const q = rule.params;
     const survivor =
-      ctx.facts.stjohnsSurvivorAllowance === true &&
+      ctx.facts.survivorAllowance === true &&
       ctx.people.some(x => isSenior(x, q.survivorAge) && !isSenior(x, q.seniorAge));
     if (!ctx.owner || (!receivesGis(ctx, q.seniorAge) && !survivor)) return noRelief;
     return { status: "modelled", entitled: money(ctx.grossLevy * q.rate) };

@@ -99,6 +99,9 @@ export interface Household {
 }
 
 export interface PropertyReliefFacts {
+  /** An owner receives Allowance for the Survivor; separate from Person.allowance (ordinary spousal Allowance).
+   *  Attests receipt for property relief only; the federal Survivor Allowance cash benefit is not calculated. */
+  survivorAllowance?: boolean;
   /** BC: the home is in the northern and rural area (higher grant amounts). Omitted: the reference city's region. */
   bcNorthernRural?: boolean;
   /** MB: gross eligible school tax before the homeowners credit; on a net bill, the school tax net of the advance

@@ -869,10 +869,10 @@ is never zero. These approximations are marked `estimated: true` in the YAML and
 **Federal gates.** NS and St. John's consume positive GIS/Allowance amounts from the verified federal calculation,
 not just checked elections or a generic income ceiling. NS allows GIS at 65+ and ordinary Allowance at 60–64; St.
 John's allows GIS at 65+ or **Allowance for the Survivor** at 60–64, never ordinary spousal Allowance. The page's
-Survivor receipt checkbox attests an owner's federal confirmation letter. It enables city relief only, without
-calculating Survivor Allowance cash. Missing age or receipt does not invent eligibility. The regional
-`AtlanticPropertyReliefFacts` type in the relief module extends the shared facts structurally; a typed value fits
-`Household.propertyReliefFacts`, and history's existing copy preserves the boolean without monetary scaling.
+Survivor receipt checkbox attests an owner's federal confirmation letter. As corrected by
+[#328](328-survivor-allowance.md), it enables both NS and St. John's relief without calculating Survivor Allowance
+cash. Missing age or receipt does not invent eligibility. The shared `PropertyReliefFacts.survivorAllowance` field
+fits `Household.propertyReliefFacts`, and history's existing copy preserves the boolean without monetary scaling.
 No files outside the assigned ownership were changed.
 
 **Bill years and arithmetic.** Halifax's current table is the **2026/27 annual entitlement**. NS's 2026 rebate refunds
