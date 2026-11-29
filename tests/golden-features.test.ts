@@ -25,6 +25,9 @@ const fixture: {
 const childcareFixture: typeof fixture = JSON.parse(
   fs.readFileSync(new URL("./golden/features/childcare.json", import.meta.url), "utf8"),
 );
+const childcareHistoryFixture: typeof fixture = JSON.parse(
+  fs.readFileSync(new URL("./golden/features/childcare-history.json", import.meta.url), "utf8"),
+);
 const history2024Fixture: typeof fixture = JSON.parse(
   fs.readFileSync(new URL("./golden/features/history2024.json", import.meta.url), "utf8"),
 );
@@ -49,6 +52,7 @@ const history2019Fixture: typeof fixture = JSON.parse(
 const fixtures = [
   fixture,
   childcareFixture,
+  childcareHistoryFixture,
   history2024Fixture,
   history2023Fixture,
   history2022Fixture,

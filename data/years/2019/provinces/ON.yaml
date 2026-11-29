@@ -42,7 +42,16 @@ credits:
   - name: Ontario energy and property tax credit
     program: ontario-energy-property-tax-credit
     params: {rentShare: 0.2, energyMax: 237, propertyBase: 59, propertyRate: 0.1, propertyMax: 769, rate: 0.02, thresholdSingle: 23665, thresholdFamily: 29581}
+childcareCredit:
+  name: Ontario CARE tax credit
+  program: ontario-care
+  # ON479-A: each income step or part thereof reduces the credit rate.
+  params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
+
 sources:
+  - {label: "Childcare: Childcare Access and Relief from Expenses tax credit", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-19e.pdf"}
+  - {label: "Childcare: Ontario Credits", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-19e.pdf"}
+  - {label: "Childcare: ARCHIVED - Information for residents of Ontario", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2019/ontario/5006-pc/information-residents-ontario.html"}
   - label: "Gasoline fuel tax: Ontario Ministry of Finance, historical gasoline tax rates (regular and premium unleaded)"
     url: https://data.ontario.ca/dataset/48de187d-84bb-4634-9f66-f998f3dce4d2/resource/65f060c7-f6fb-4078-b0f0-03877ba99548/download/gasoline-tax-rates.csv
   - label: "Gasoline fuel tax: City of Toronto, City of Toronto Act (gas tax prohibited)"

@@ -408,7 +408,10 @@ function searchOtherPensions(
           });
       }
     }
-    if (bands && p.childcareCredit?.program === "ontario-care")
+    if (
+      bands &&
+      (p.childcareCredit?.program === "ontario-care" || p.childcareCredit?.program === "ontario-care-enhanced")
+    )
       benefitBoundaries.push({ value: result.breakdown.childcareCredit?.income ?? 0, thresholds: bands.care });
     for (const rule of p.seniorSupplements ?? []) {
       const payment = result.breakdown.provincialSupplements?.payments.find(

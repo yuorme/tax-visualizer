@@ -319,7 +319,8 @@ export const RETIREMENT_STEPS = [
       const tip = await historyTip(p);
       assert.doesNotMatch(tip, /retirement-age CPP\/QPP is modelled only/);
       assert.match(tip, /each person's age in that year/);
-      assert.match(tip, /modelled only from/, "historical rows explain other programs' partial coverage");
+      assert.doesNotMatch(tip, /childcare.*modelled only from/, "historical childcare now covers every row");
+      assert.match(tip, /Age and pension credits are modelled for 2025 and 2026 only/);
       await p.click("#history-real");
       await settle(p);
       const real = await historyRows(p);

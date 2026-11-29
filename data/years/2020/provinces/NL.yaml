@@ -33,7 +33,15 @@ credits:
   - name: NL income supplement
     program: nl-income-supplement
     params: {base: 220, extraMax: 230, extraRate: 0.046, extraFrom: 15000, couple: 60, child: 200, rate: 0.09, threshold: 40000}
+childcareCredit:
+  name: Newfoundland and Labrador child care amount
+  program: nl-childcare
+  # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
+  params: {}
+
 sources:
+  - {label: "Childcare: 5001-pc-20e.pdf", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-20e.pdf"}
+  - {label: "Childcare: CRA Schedule NL(S2) 2020: provincial amounts transferred from spouse", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-20e.pdf"}
   - label: "CRA, NL return guide for 2020: spouse claimant rules"
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html
   - label: "Gasoline fuel tax: NL Finance, provincial motive fuel tax rate history (2019 onward)"

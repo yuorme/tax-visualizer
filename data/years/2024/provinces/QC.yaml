@@ -42,7 +42,28 @@ credits:
       couple: [0.116, 3600, 19092]
       parent: [0.3, 2400, 12334]
       coupleKids: [0.25, 3600, 19092]
+childcareCredit:
+  name: Quebec childcare expenses tax credit
+  program: quebec-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 11935
+    annualOther: 6010
+    annualSevere: 16335
+    rates:
+      - [24110, 0.78]
+      - [42515, 0.75]
+      - [44085, 0.74]
+      - [45670, 0.73]
+      - [47225, 0.72]
+      - [48805, 0.71]
+      - [116515, 0.70]
+      - [.inf, 0.67]
+
 sources:
+  - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.C-V(2024-12).pdf"}
+  - {label: "Childcare: 2024 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf"}
   - label: "Revenu Québec, 2024 Schedule F, Parts A/B: Health Services Fund"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.F-V(2024-12).pdf
   - label: "Revenu Québec, 2024 TP-1 guide, line 446 and payroll deductions: Health Services Fund"

@@ -44,7 +44,53 @@ credits:
       couple: [0.108, 3600, 16812]
       parent: [0.3, 2400, 10864]
       coupleKids: [0.25, 3600, 16812]
+childcareCredit:
+  name: Quebec childcare expenses tax credit
+  program: quebec-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 9825
+    annualOther: 5170
+    annualSevere: 13445
+    rates:
+      - [36570, 0.75]
+      - [37920, 0.74]
+      - [39285, 0.73]
+      - [40625, 0.72]
+      - [41985, 0.71]
+      - [43335, 0.70]
+      - [44705, 0.69]
+      - [46055, 0.68]
+      - [47405, 0.67]
+      - [48750, 0.66]
+      - [50125, 0.65]
+      - [51470, 0.64]
+      - [52825, 0.63]
+      - [54170, 0.62]
+      - [55535, 0.61]
+      - [100225, 0.60]
+      - [143885, 0.57]
+      - [145250, 0.54]
+      - [146615, 0.52]
+      - [147970, 0.50]
+      - [149340, 0.48]
+      - [150705, 0.46]
+      - [152060, 0.44]
+      - [153430, 0.42]
+      - [154790, 0.40]
+      - [156140, 0.38]
+      - [157520, 0.36]
+      - [158875, 0.34]
+      - [160255, 0.32]
+      - [161615, 0.30]
+      - [162975, 0.28]
+      - [.inf, 0.26]
+
 sources:
+  - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.C-V(2020-12).pdf"}
+  - {label: "Childcare: 2020 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf"}
+  - {label: "Childcare: Information bulletin 2021-1: temporary childcare purpose-test relief, 2020 and 2021", url: "https://www.finances.gouv.qc.ca/documents/Bulletins/en/BULEN_2021-1-a-b.pdf"}
   - label: "Revenu Québec, 2020 Schedule F, Parts A/B: Health Services Fund"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.F-V(2020-12).pdf
   - label: "Revenu Québec, 2020 TP-1 guide, line 446 and payroll deductions: Health Services Fund"

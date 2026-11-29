@@ -119,7 +119,22 @@ workersBenefit: # 2024 Schedule 6; [single, family] pairs; disability supplement
     parent: [0.20, 2400, 12334, 13981.83]
     coupleKids: [0.239, 3600, 19092.00836820084, 21456.77]
 
+childcare:
+  program: federal-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 8000
+    annualOther: 5000
+    annualDisability: 11000
+    earnedNumerator: 2
+    earnedDenominator: 3
+    benefitChildUnder: 18
+    benefitYoungUnder: 6
+
 sources:
+  - {label: "Childcare: CRA T778 2024 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-24e.pdf"}
+  - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
   - label: "#239 2024: QPP employee retirement timing: employer guide"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
   - label: "#239 2024: QPP deemed age: R-9 section 9"

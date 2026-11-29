@@ -87,7 +87,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 - Annual deductions claimed per adult, itemized as RRSP, FHSA and other deductions; each reduces net income.
   Account room and contribution history are not calculated: the RRSP shortcut estimates room from employment
   income and supported business profit and is not a verified maximum. FHSA claims may include deferred claims.
-- Federal childcare expense deduction (2025 and 2026); see Childcare below.
+- Federal childcare expense deduction (2019–2026); see Childcare below.
 - Province-specific: Ontario surtax, Ontario tax reduction and LIFT credit, BC tax reduction, low-income
   reductions in Newfoundland and Labrador, New Brunswick, PEI and Nova Scotia, Saskatchewan's child amount,
   PEI's, Nova Scotia's and Nunavut's credits for children under 6, Quebec abatement, Quebec deduction for workers and
@@ -348,13 +348,18 @@ published annual CPI appear only in nominal mode, which holds the entered dollar
 comparison of modeled tax rules, not a reconstruction of the household's past circumstances or housing prices.
 Coverage starts at 2019; 2016–2018 are possible later but not planned.
 
-**Childcare (2025 and 2026).** A monthly household childcare amount, after fee subsidies and averaged over the
-year, replaces the old frugality setting. It is the same in every province and is neither a tax nor taxable
+**Childcare (2019–2026, #95–#97 and #238).** A monthly household childcare amount, after fee subsidies and averaged
+over the year, replaces the old frugality setting. It is the same in every province and is neither a tax nor taxable
 spending.
 - Federal childcare expense deduction with its claimant rules and limits, plus Ontario's, Quebec's and
   Newfoundland and Labrador's childcare credits, each with its own income base and refundability.
+- Ontario's 2021 CARE credit includes its one-year 20% enhancement. Quebec uses the published annual caps and
+  32-band table for 2019–2020, then the enhanced eight-band table from 2021. NL covers resident households.
 - Eligible earnings default to each adult's employment, self-employment and other income and can be overridden. Ordinary
   single-parent and couple cases are automatic; a manual mode takes verified annual claims for exceptional cases.
+- Historical expense/activity eligibility remains attested: federal 2020–2021 EI/QPIP earnings and purpose-test
+  relief use verified earnings/expenses, without inferring benefit entitlement. Quebec's study/COVID and provider
+  rules, Ontario's historical bankruptcy exception and NL's 2020 residence change are not automated.
 - Quebec's credit needs the Quebec-eligible part of the expense, asked only when Quebec is the home province.
 - Childcare inputs hide at zero children and keep their drafts; children's ages stay editable when costs are zero,
   since they still set benefit eligibility. Results go in the existing detailed comparison and tooltips, with no

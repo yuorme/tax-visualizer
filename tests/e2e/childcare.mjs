@@ -518,6 +518,65 @@ export const CHILDCARE_STEPS = [
       await noChildRelief();
     },
   ],
+  [
+    "historical childcare claims, provincial credits and History cover 2019–2024",
+    async p => {
+      await p.evaluate(() => {
+        localStorage.setItem(
+          "taxcmp",
+          JSON.stringify({
+            v: 3,
+            year: 2024,
+            home: "ON",
+            dest: "AB",
+            adults: 1,
+            kids: 1,
+            under6: 1,
+            spouse: false,
+            people: [{ ord: 0, oth: 20000 }],
+            useBpa: false,
+            useCredits: true,
+            childcare: {
+              monthly: 83.33,
+              mode: "manual",
+              children: [{ age: 4, expenses: 1000, qcEligibleExpenses: 1000 }],
+              claims: [1000],
+            },
+          }),
+        );
+        history.replaceState(null, "", location.pathname + location.search);
+      });
+      await p.reload();
+      const before = (await saved(p)).childcare;
+      for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+        await p.selectOption("#tax-year", String(year));
+        for (const [province, expected] of [
+          ["ON", year === 2021 ? "$900" : "$750"],
+          ["QC", year < 2021 ? "$750" : "$780"],
+          ["NL", "$87"],
+        ]) {
+          await p.selectOption("#home", province);
+          assert.equal(await cell(p, "Federal calculation"), "Calculated");
+          assert.equal(await cell(p, "Your federal childcare deduction"), "$1,000");
+          assert.equal(await cell(p, "Provincial childcare credit"), expected);
+          assert.deepEqual((await saved(p)).childcare, before);
+        }
+      }
+      await p.click("#view-history");
+      for (const mode of ["real", "nominal"]) {
+        await p.click(`#history-${mode}`);
+        for (const province of ["ON", "QC", "NL"]) {
+          await p.selectOption("#home", province);
+          const years = await p
+            .locator("#history-rows tr[data-year]")
+            .evaluateAll(rows => rows.map(row => Number(row.dataset.year)));
+          for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) assert.ok(years.includes(year));
+          assert.doesNotMatch(await p.getAttribute("#history-info", "data-tip"), /childcare.*modelled only from/);
+        }
+      }
+      await p.click("#view-provinces");
+    },
+  ],
 ].map(([name, step]) => [
   name,
   async p => {
