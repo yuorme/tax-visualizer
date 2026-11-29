@@ -32,6 +32,12 @@ export async function checkQuebecHealthFund(page) {
   await type("km", 0);
   await tab("income");
   for (const [year, threshold, upper, amount, total] of [
+    [2019, 14915, 51855, "$101", "$6,982"],
+    [2020, 15170, 52745, "$98", "$6,980"],
+    [2021, 15360, 53410, "$96", "$6,978"],
+    [2022, 15765, 54820, "$92", "$6,974"],
+    [2023, 16780, 58350, "$82", "$6,713"],
+    [2024, 17630, 61315, "$74", "$6,705"],
     [2025, 18130, 63060, "$69", "$6,596"],
     [2026, 18500, 64355, "$65", "$6,488"],
   ]) {
@@ -80,16 +86,14 @@ export async function checkQuebecHealthFund(page) {
     );
     await type("income", 0);
   }
-  await type("oth", 25000);
-  for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
-    await page.selectOption("#tax-year", String(year));
-    await settle(page);
-    assert.equal(await page.getByText("Quebec Health Services Fund", { exact: true }).count(), 0);
-    assert.match(
-      await page.getAttribute('[data-note="otherIncome"]', "data-tip"),
-      /contribution on non-employment income is not modelled/,
-    );
-  }
+  await page.selectOption("#tax-year", "2019");
+  await type("income", 57400);
+  await type("oth", 20000);
+  assert.equal(await rowAmount("Quebec Health Services Fund"), "$50", "2019 deducts employee enhanced QPP");
+  assert.match(
+    await page.getAttribute('[data-note="otherIncome"]', "data-tip"),
+    /TP-1 line 248 also deducts employee enhanced QPP/,
+  );
   await page.selectOption("#tax-year", "2026");
   await type("income", 60000);
   await type("oth", 40000);

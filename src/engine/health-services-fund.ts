@@ -5,9 +5,7 @@ import { type Person, retirementCashOf } from "./types.ts";
  *  total income. Net rental income is already after expenses; capital losses cannot offset other income.
  *  Untyped other deductions cannot identify Schedule F's allowed claims. RRSP/FHSA and federal childcare
  *  claims are not on its deduction list. See docs/verification/91-qc-health-fund.md for every form line.
- *  Schedule F 43/43.1 use Schedule R 26 and U 101 + 103 + 115, not the employment deductions
- *  at U 23/113/123. In particular, payrollOf(...).enh must not reduce this base.
- *  Business profit is included; personTax passes only its allowed Schedule R/U deductions below.
+ *  Business profit is included; the caller classifies the permitted payroll deductions separately below.
  *  Business is wholly in the province being compared: the TP-22 allocation is therefore 100%. */
 export function healthServicesIncome(fed: Federal, x: Person): number {
   return (
@@ -20,6 +18,21 @@ export function healthServicesIncome(fed: Federal, x: Person): number {
     x.ed +
     x.nd +
     x.fd
+  );
+}
+
+/** Schedule F's full TP-1 line 248 variant includes employee enhanced QPP as well as the business
+ *  deductions. The later Schedule R / Work Chart 445 / Schedule U selection excludes that employee amount.
+ *  Ordinary employee QPIP is never deductible. See docs/verification/240-history/QC.md. */
+export function healthServicesDeduction(
+  p: Province,
+  enhanced: number,
+  business?: { enhanced: number; healthServicesDeduction: number } | null,
+): number {
+  const employeeEnhanced = enhanced - (business?.enhanced ?? 0);
+  return (
+    (business?.healthServicesDeduction ?? 0) +
+    (p.healthServicesFund?.program === "qc-health-services-fund-line-248" ? employeeEnhanced : 0)
   );
 }
 

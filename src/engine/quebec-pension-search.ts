@@ -2,7 +2,7 @@ import { childcareOf } from "./childcare.ts";
 import { minimumRefundableCredit } from "./credits.ts";
 import { ElectionBound as Bound, electionChoice, electionRange, electionSum } from "./election-bounds.ts";
 import { coupleGisPayments, gisIncomeOf } from "./gis-allowance.ts";
-import { healthServicesIncome } from "./health-services-fund.ts";
+import { healthServicesDeduction, healthServicesIncome } from "./health-services-fund.ts";
 import type { householdAtPensionElection } from "./household.ts";
 import { type HouseholdTaxTerms, householdNetTax, type RefundableCreditTerms } from "./household-tax-terms.ts";
 import { netIncomeParts, netIncomeTotal } from "./payroll.ts";
@@ -90,7 +90,9 @@ export function quebecElectionCostBound(
   const senior = people.map(x => seniorBases(fed, p, x, 0, false));
   const reports = bas.list;
   const incomeBeforeF = people.map(
-    (x, i) => healthServicesIncome(fed, x) - (reports[i].breakdown.selfEmployment?.healthServicesDeduction ?? 0),
+    (x, i) =>
+      healthServicesIncome(fed, x) -
+      healthServicesDeduction(p, reports[i].pay.enh, reports[i].breakdown.selfEmployment),
   );
   const payroll = bas.payroll - bas.breakdown.healthServicesFund;
   const gisBase = gis ? people.reduce((sum, x) => sum + gisIncomeOf(fed, p, x).income, 0) : 0;

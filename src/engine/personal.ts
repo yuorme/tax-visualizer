@@ -1,7 +1,7 @@
 // Income tax and payroll for one person in one province.
 import type { Federal, LowIncomeProgram, Province } from "../data/schema.ts";
 import { phased, walk } from "./brackets.ts";
-import { healthServicesFund, healthServicesIncome } from "./health-services-fund.ts";
+import { healthServicesDeduction, healthServicesFund, healthServicesIncome } from "./health-services-fund.ts";
 import {
   employeeRetirementPayrollOf,
   healthPremium,
@@ -268,7 +268,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
   const fedTax = fedBasic * k - fFtc + recovery,
     prov = provPre - pFtc - (afterForeign ? lowRed : 0) + provincialLevy - ageTaxApplied;
   const ohp = healthPremium(p, ti);
-  const healthFund = healthServicesFund(p, healthServicesIncome(fed, x), self?.healthServicesDeduction);
+  const healthFund = healthServicesFund(p, healthServicesIncome(fed, x), healthServicesDeduction(p, pay.enh, self));
   // TP-1 line 446 joins contributions after income tax/credits (432), once, in the page's payroll subtotal.
   const employmentAndHealthPremiums = pay.base + pay.enh + pay.ei + pay.qpip + pay.terr + ohp;
   const payroll = employmentAndHealthPremiums + healthFund.contribution;

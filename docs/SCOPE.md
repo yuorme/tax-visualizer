@@ -23,7 +23,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   The first CPP/QPP enhancement phases in over 2019–2023; the second contribution band starts in 2024.
   Before 2024 QPP has no upper-age cessation or retirement stop election; from 2024 its mandatory stop
   follows the year turning 72. Historical business payroll timing is verified separately; age-aware personal
-  tax and the retirement UI retain their separate coverage limits below. Quebec HSF remains omitted before 2025.
+  tax and the retirement UI retain their separate coverage limits below. Quebec HSF includes ordinary business
+  profit after its allowed payroll deductions in 2019–2026.
   Unsupported years reject even an explicit zero; omitted inputs preserve historical results.
   Each adult enters profit in the existing Income tab; saved scenarios and versioned links retain it separately
   from employment. Empty means omitted; explicit zero stays zero. Malformed amounts are ignored on restore.
@@ -38,7 +39,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   every benefit, credit, clawback and the Ontario Health Premium, but none of the employment-only treatment above,
   and no RRSP room. Legacy pensions in this field remain ordinary income. The 2025–2026 engine now accepts
   separately typed retirement receipts for pension credits through the per-adult Retirement income controls (#17).
-  Move receipts out of other income when using those fields; do not copy them. For 2025–2026, Quebec's
+  Move receipts out of other income when using those fields; do not copy them. For 2019–2026, Quebec's
   Health Services Fund contribution applies per
   person to subject non-employment income, including taxable gains and actual dividends. Other income is assumed
   subject: OAS, taxable support receipts and other Schedule F exclusions entered there cannot be identified.
@@ -46,18 +47,22 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   subtracted; eligible carrying charges and deductible support need separate classification and remain
   unsupported. The 2025–2026 provincial pension election adjusts this base separately from the federal one.
   Business payroll deductions are classified separately:
-  Schedule R line 26 and Schedule U lines 101, 103 and 115 reduce the business-inclusive base.
+  Schedule R line 26 and Work Chart 445 / Schedule U business deductions reduce the business-inclusive base.
   Ignoring an eligible claim can overstate this contribution; leaving
-  RRSP/FHSA out is correct. Employee enhanced QPP/QPIP does not qualify for Schedule F lines 43/43.1.
+  RRSP/FHSA out is correct. In 2019, full TP-1 line 248 also deducts employee enhanced QPP; the later program
+  excludes it. Ordinary employee QPIP is never deductible here.
   For 20,000 pension plus an illustrative 9,000 OAS entered together, this contribution is 90 too high;
   OAS alone or income on the 150 plateau can produce no error. The contribution base is an explicit allow-list:
   #18's engine keeps its separate OAS input out while retaining it for income tax, and includes separately
   entered CPP/QPP benefits in this base through the per-adult Retirement income controls. Business allocation
   outside Quebec
   (guide line 446 / TP-22)
-  and restricted line 297 deductions are not modelled. See [Schedule F audit](verification/91-qc-health-fund.md).
+  and restricted line 297 deductions are not modelled. Retroactive-payment/support-repayment averaging
+  (box 404 / TP-766.2) is also unsupported in every year. See [Schedule F audit](verification/91-qc-health-fund.md)
+  and [2019–2024 verification](verification/240-history/README.md). Historical coverage includes business profit
+  and legacy pension receipts in `oth`; typed retirement receipts retain their own years of coverage.
   The 2026 rate and thresholds are published by Finances Québec; caps, the second-column base and income rules
-  provisionally continue 2025 Schedule F (`estimated: true`). The contribution remains omitted in 2019–2024.
+  provisionally continue 2025 Schedule F (`estimated: true`). All 2019–2025 HSF parameters are published.
 
 - Investment income can be entered as exact amounts (Manual) or estimated from a portfolio (Portfolio), per adult.
   Portfolio takes the value of non-registered holdings, an asset mix and one average yield, and only produces the
@@ -259,7 +264,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   This can understate employee contributions by up to about $190 before income-tax credits and deductions;
   pension-start dates currently establish election eligibility only.
   See [input contract and audit](verification/146-retirement-payroll.md).
-- Quebec's Health Services Fund contribution (2025–2026) also appears in the Payroll subtotal and ledger,
+- Quebec's Health Services Fund contribution (2019–2026) also appears in the Payroll subtotal and ledger,
   separately from income tax. It is added exactly once and does not reduce income or any modelled benefit base.
 
 **Benefits and refundable credits (netted off the tax shown)**

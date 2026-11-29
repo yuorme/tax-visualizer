@@ -2,8 +2,12 @@
 
 ## Evidence and parameter status
 
-The implementation selects `qc-health-services-fund` from province data, separately for each person's return.
-There are no province/year tests or tax parameters in the formula. Only the 2025 and 2026 QC data enable it.
+The implementation selects a Health Services Fund program from province data, separately for each person's return.
+All 2019–2026 QC data enable it; there are no province/year tests or tax parameters in the formula.
+The 2019 `qc-health-services-fund-line-248` variant includes employee enhanced QPP in the allowed payroll deduction.
+2020–2026 use `qc-health-services-fund`, excluding that employee deduction. The line-by-line tables below describe
+2025 unless stated otherwise. See [historical sources](240-history/QC.md) and
+[implementation, independent samples and golden audit](240-history/README.md) for 2019–2024.
 
 - [2025 Schedule F](2025/sources/qc-schedule-f-2025.txt), the complete one-page Revenu Québec form, is the primary
   authority for Part A and both Part B columns. Its source URL and original PDF hash are in the cache header.
@@ -45,7 +49,7 @@ particular return line. The table distinguishes the supported calculation from f
 | 14, 16 | Employment correction is not separately modelled; supported employment is already in `ord`. |
 | 18 | Total less employment. Stop at or below the lower threshold. |
 | 20 | Profit-sharing allocations are excluded; no separate engine input. |
-| 22 | OAS is excluded. No OAS input exists yet; it cannot be identified within generic `oth`. |
+| 22 | Typed OAS is excluded; OAS mixed into generic `oth` cannot be identified. |
 | 23 | Taxable Canadian dividends: eligible and non-eligible gross-ups initially enter total income. |
 | 24 | Actual Canadian dividends are `ed + nd`. |
 | 25 | Remove taxable-over-actual gross-up. Both dividend types therefore enter at actual cash amounts. |
@@ -63,7 +67,7 @@ particular return line. The table distinguishes the supported calculation from f
 | 43.1 | Schedule U Part C lines 101 + 103 + 115; not employee enhanced QPP. See detail below. |
 | 44 | EI benefits repaid federally. Not modelled. |
 | 45 | Only listed line 250 deductions (points 4, 5, 6, 11, 13, 14, 15). No classified inputs. |
-| 46 | Deduct retirement income transferred to spouse, line 245. Pension splitting is not built yet. |
+| 46 | Deduct retirement income transferred to spouse, line 245; the supported QC pension election does this. |
 | 54 | Deduct deductible support paid, line 225. Generic deductions cannot identify this amount. |
 | 56 | Deduct carrying charges and interest, line 231. Generic deductions cannot identify this amount. |
 | 58 | Business investment loss, line 234. Not equivalent to an ordinary negative capital gain. No input. |
@@ -119,7 +123,8 @@ Schedule F also names LE-35 lines 112, 113 and 116 as the alternative to Schedul
 in Schedule F; LE-35's internal calculation is not verified or implemented here. Cross-plan/optional
 contribution cases must be verified when implemented; they do not alter this model's ordinary employee mapping.
 
-The guide's line 446 has exactly these two special-case bullets:
+The guide's line 446 has three special-case bullets; the third continues on page 62, verified in the
+[2024–2025 continuity research](240-history/QC.md#special-cases-elections-and-claimant-continuity):
 
 - A Quebec resident carrying on business elsewhere in Canada multiplies Schedule F line 82 by TP-22 line 35's
   allocation percentage. This is a **contribution allocation**, not a Part A deduction. The model assumes the
@@ -129,6 +134,9 @@ The guide's line 446 has exactly these two special-case bullets:
   relating to employment income (TP-1 line 101) or support receipts (TP-1 line 142). This supplements Schedule F's
   instruction not to deduct amounts for lines 12 or 26 again. Only the remaining qualifying portion can reach
   line 62; the model does not classify these claims. It cannot double-deduct excluded employment/support.
+- Requested retroactive-payment/support-repayment averaging (box 404 / TP-766.2): Revenu Québec determines
+  whether the adjustment is advantageous. The model has no receipt-period or reassessment inputs, so this
+  remains unsupported in every year. This is separate from the spouse's prescription-drug-premium election.
 
 No formula or existing golden correction was needed after checking the companion forms. The implementation
 already omits employee pension/premium deductions and all unclassified deductions. Tests now explicitly guard
@@ -150,10 +158,10 @@ not the separate income-tax treatment of generic deductions.
 | Moving expenses | TP-1 228; no Schedule F deduction line | None: correctly not deducted |
 | Deductible support paid | TP-1 225 → Schedule F 54 | Overstated or unchanged when entered in `ded` |
 | Carrying charges/interest | TP-1 231 → Schedule F 56 | Overstated or unchanged when entered in `ded` |
-| Retirement income transferred | TP-1 245 → Schedule F 46 | Overstated or unchanged for transferor; splitting absent |
+| Retirement income transferred | TP-1 245 → Schedule F 46 | Supported QC election adjusts each person's base |
 | Other listed claims | Only F 41/42/44/45/58/60/62, with their stated restrictions | Overstated or unchanged if eligible |
-| Employee enhanced QPP | U 23, or U 113/123; none reaches F 43.1 | None: correctly not deducted |
-| Self-employment QPIP/QPP | R 26 → F 43; U 101/103/115 → F 43.1 | Not implemented; #14 must classify these |
+| Employee enhanced QPP | 2019 TP-1 248 → F 43; excluded in later years | None: selected by program id |
+| Self-employment QPIP/QPP | R 26; Work Chart 445 / U business deductions | Classified and deducted in 2019–2026 |
 
 For a correctly eligible deduction of `d`, ignoring it adds between zero and `1% × d`, limited by the form's
 plateaus and overall cap. For example, 25,000 subject income and 5,000 deductible support/carrying charges give
@@ -246,7 +254,8 @@ The targeted patch starts with locked values and adds independent Schedule F amo
 payroll, personal total, household netTotal/gross/total; it recalculates averages from the corrected totals.
 Investment tax adds the contribution difference after removing investments. Each marginal rate adds the
 contribution difference for the active person's next 100 of that income type, divided by 100.
-Inputs, assertions, tolerances, income taxes, benefits, unrelated paths and 2019–2024 values are preserved.
+In #91, inputs, assertions, tolerances, income taxes, benefits, unrelated paths and 2019–2024 values were preserved.
+The later [#240 audit](240-history/README.md) documents the necessary historical HSF baseline changes.
 
 Marginal calculations subtract the unchanged portion and the new contribution separately, preserving the
 original floating-point subtraction order when the contribution is constant. This avoids changing unrelated
@@ -261,8 +270,8 @@ and a second adult. It checks the ledger, payroll subtotal, independent total bu
 all six legacy years, both new years' tooltips and horizontal overflow.
 The payroll chart tooltip is also checked at 60,000 employment plus 40,000 other income in 2026: its 4,748
 total lists QPP 3,560, EI 780, QPIP 258 and the Health Services Fund contribution of 150.
-`tests/e2e/history.mjs` checks both dollar modes for Quebec and Manitoba's partial program coverage, and
-Ontario's absence of those caveats. The first modelled year comes from installed program data, not fixed years.
+`tests/e2e/history.mjs` checks province-specific partial coverage in both dollar modes and requires no partial
+HSF warning now that every installed year is covered. The first modelled year comes from program data.
 
 The legacy smoke page omits the contribution. Its two affected 2026 steps enter 20,000 capital gains, 12,000
 eligible dividends and 8,000 foreign dividends for the partner. Subject income is 30,000 and the contribution
