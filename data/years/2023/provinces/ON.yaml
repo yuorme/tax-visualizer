@@ -49,6 +49,8 @@ childcareCredit:
   params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
 
 sources:
+  - label: "2023 ON senior credits — 196-on-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-23e.pdf
   - {label: "Childcare: Ontario Childcare Access and Relief from Expenses (CARE) Tax Credit", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tca/5006-tca-23e.pdf"}
   - {label: "Childcare: Ontario Credits", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-23e.pdf"}
   - {label: "Childcare: ARCHIVED - Ontario tax information for 2023 - Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2023/ontario/5006-pc.html"}
@@ -136,3 +138,11 @@ carbon:
             rate: 0
 
 fuelTax: {gasoline: 0.09}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 5793, threshold: 43127, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1641}}
+  transfer: schedule2-unused-base

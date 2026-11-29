@@ -79,16 +79,20 @@ test("malformed receipts cannot activate invalid engine paths in either migratio
   );
 });
 
-test("incomplete age and unsupported years keep receipts saved but omit unsupported engine inputs", () => {
+test("historical years apply receipts, while missing data and incomplete age retain the draft", () => {
   const person = { ...blank(0), retirementIncome: receipts };
   const birth = normalizeRetirement({ birthYear: 1960, birthMonth: 12 });
   const older = withSeniorIncome(withRetirement(person, birth, loadYear(2024)), loadYear(2024));
-  assert.deepEqual(older, { ...blank(0), age: 64, birthMonth: 12 });
+  assert.deepEqual(older, { ...blank(0), age: 64, birthMonth: 12, retirementIncome: receipts });
   assert.equal(person.retirementIncome, receipts);
-  assert.match(seniorGate([person], loadYear(2024), [2025, 2026], true), /2025 and 2026 only/);
+  assert.equal(seniorGate([older], loadYear(2024), [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], true), "");
+  const unsupported = structuredClone(loadYear(2024));
+  delete unsupported.federal.seniorCredits;
+  assert.deepEqual(withSeniorIncome(older, unsupported), { ...blank(0), age: 64, birthMonth: 12 });
+  assert.match(seniorGate([person], unsupported, [2025, 2026], true), /2025 and 2026 only/);
   const noAge = withSeniorIncome(person, loadYear(2025));
   assert.deepEqual(noAge.retirementIncome, [receipts[0], receipts[2], receipts[4], receipts[5]]);
-  for (const year of [2025, 2026]) {
+  for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
     const applied = withSeniorIncome(withRetirement(person, birth, loadYear(year)), loadYear(year));
     assert.equal(applied.age, year - 1960);
     assert.equal(applied.birthMonth, 12);

@@ -2,6 +2,8 @@ import type { Credit } from "./types.ts";
 
 /** Every source of a household tax total must also have a Quebec pension-election bound. */
 export interface HouseholdTaxTerms<Amount> {
+  // Includes all non-refundable senior relief, including NS's separate net/taxable-income age components.
+  // These reduce personal tax before it enters this term; they are never household cash benefits.
   taxesAndPayroll: Amount;
   federalChildBenefit: Amount;
   provincialChildBenefit: Amount;

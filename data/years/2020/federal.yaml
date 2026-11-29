@@ -129,6 +129,14 @@ childcare:
     benefitYoungUnder: 6
 
 sources:
+  - label: "2020 FED senior credits — 196-fed-worksheet"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-20e.pdf
+  - label: "2020 FED senior credits — 196-fed-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-20e.pdf
+  - label: "2020 FED senior credits — 196-fed-qc-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-20e.pdf
+  - label: "2020 FED senior credits — 196-fed-qc-t1"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-20e.pdf
   - {label: "Childcare: CRA T778 2020 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-20e.pdf"}
   - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
   - {label: "Childcare: Budget Implementation Act 2021 No. 1, section 10", url: "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html"}
@@ -184,3 +192,11 @@ driving:
 
 fuelTax:
   gasoline: 0.10
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 7637, threshold: 38508, reductionRate: 0.15}
+  pension: {program: federal-pension-eligible, params: {minimumRrifAge: 65, maximum: 2000}}
+  transfer: schedule2-unused-base

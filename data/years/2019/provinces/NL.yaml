@@ -117,3 +117,11 @@ carbon:
   rebates: []
 
 fuelTax: {gasoline: 0.165}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 6009, threshold: 32930, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base

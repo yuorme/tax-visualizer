@@ -330,19 +330,18 @@ export const SENIOR_STEPS = [
     },
   ],
   [
-    "seniors: selected historical year retains inputs and history omits unsupported years in both modes",
+    "seniors: historical years apply retained receipts and credits in both history modes",
     async p => {
       const person = { ...blank(0), oth: 30000, retirementIncome: receipts };
       await load(p, { year: 2024, people: [person], retirement: [birth] });
-      assert.equal(await p.locator("#senior-gate").isVisible(), true);
-      assert.match(await p.textContent("#senior-gate"), /2025 and 2026 only.*2024 results exclude/);
-      await chart(p, 2024, [{ ...blank(0), oth: 30000 }]);
+      assert.equal(await p.locator("#senior-gate").isVisible(), false);
+      await chart(p, 2024, [{ ...person, age: 64, birthMonth: 12 }]);
       assert.deepEqual((await saved(p)).people[0].retirementIncome, receipts);
       await p.click("#view-history");
       for (const mode of ["nominal", "real"]) {
         await p.click(`#history-${mode}`);
         await settle(p);
-        const expected = [2025, 2026]
+        const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
           .flatMap(
             year =>
               historyComparison(
@@ -358,10 +357,10 @@ export const SENIOR_STEPS = [
             return [String(row.year), money(r.income), money(r.tax), rate(r.rate)];
           });
         assert.deepEqual(await rows(p), expected);
-        assert.match(await p.textContent("#history-basis"), /age\/pension credits: 2025 and 2026 only/);
-        assert.match(await tip(p, "#history-info"), /earlier years are left out, not complete senior-tax comparisons/);
+        assert.match(await p.textContent("#history-basis"), /age\/pension credits: 2019–2026 only/);
+        assert.match(await tip(p, "#history-info"), /Age and pension credits are modelled for 2019–2026 only/);
       }
-      // Age-independent receipts must also restrict history, even without a birth date.
+      // Age-independent receipts also apply in every historical year without a birth date.
       await load(p, {
         people: [{ ord: 0, retirementIncome: [{ type: "rppLifetime", amount: 40000 }] }],
         historyOpen: true,
@@ -369,7 +368,7 @@ export const SENIOR_STEPS = [
       });
       assert.deepEqual(
         (await rows(p)).map(row => row[0]),
-        ["2025", "2026"],
+        ["2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"],
       );
     },
   ],
@@ -377,13 +376,14 @@ export const SENIOR_STEPS = [
 
 export const SENIOR_RESPONSIVE_STEPS = [
   [
-    "layout: senior receipts, limitations tooltips and older-year notice fit",
+    "layout: senior receipts and coverage tooltips fit in historical years",
     async p => {
       await load(p, { retirement: [birth], people: [{ ord: 0, oth: 30000, retirementIncome: receipts }] });
       await open(p);
       await settle(p);
       const text = await tip(p, '[data-note="seniorIncome"]');
-      assert.match(text, /2025 and 2026 only/);
+      assert.match(text, /Age and pension credits are modelled for 2019–2026 only/);
+      assert.match(text, /Automatic pension splitting is covered for 2025 and 2026 only/);
       assert.match(text, /RRIF minimums, OAS\/CPP deferral and residency rules are not modelled/);
       assert.match(text, /Move any amounts already in Other income/);
       assert.match(text, /December 31/);
@@ -403,7 +403,7 @@ export const SENIOR_RESPONSIVE_STEPS = [
       );
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await p.selectOption("#tax-year", "2024");
-      assert.equal(await p.locator("#senior-gate").isVisible(), true);
+      assert.equal(await p.locator("#senior-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },

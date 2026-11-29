@@ -11778,8 +11778,11 @@
         "list.0.breakdown.retirementPayroll.overpayment": 0,
         "list.0.breakdown.retirementPayroll.election": "none",
         "list.0.breakdown.retirementPayroll.program": "qpp-employee-retirement",
-        "list.0.pSpFull": 289.66,
-        "list.0.pSp": 289.66
+        "list.0.pSpFull": 0,
+        "list.0.pSp": 0,
+        "list.0.breakdown.seniorCredits.quebecPoolBase": 2069,
+        "list.0.breakdown.seniorCredits.provincialApplied": 289.66,
+        "list.0.prov": 1382.5
       }
     }
   ]

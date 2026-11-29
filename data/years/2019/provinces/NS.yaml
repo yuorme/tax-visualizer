@@ -43,6 +43,8 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - label: "2019 NS senior credits — 196-ns-income-tax-act"
+    url: https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf?download=1
   - label: "CRA, NS return guide for 2019: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-19e.pdf
   - label: "CRA, NS Schedule 2 for 2019: spouse claimant rules"
@@ -73,3 +75,19 @@ driving:
   estimated: true
 
 fuelTax: {gasoline: 0.155}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-and-taxable-income
+    params:
+      minimumAge: 65
+      maximum: 4141
+      threshold: 30828
+      reductionRate: 0.15
+      enhancedMaximum: 1465
+      enhancedThreshold: 25000
+      enhancedReductionRate: 0.0293
+  pension: {program: federal-pension-capped, params: {maximum: 1173}}
+  transfer: schedule2-unused-base
+  ageTaxCredit: {program: age-taxable-income-credit, params: {minimumAge: 65, threshold: 24000, amount: 1000}}

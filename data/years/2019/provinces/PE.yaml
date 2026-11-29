@@ -95,3 +95,12 @@ carbon:
   rebates: []
 
 fuelTax: {gasoline: 0.0968}   # $ per litre; effective January 1, 2019; no Charlottetown surcharge
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 3764, threshold: 28019, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  lowIncomeSenior: {program: family-reduction-senior, params: {minimumAge: 65, amount: 250}}

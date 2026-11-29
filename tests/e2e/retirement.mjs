@@ -320,7 +320,7 @@ export const RETIREMENT_STEPS = [
       assert.doesNotMatch(tip, /retirement-age CPP\/QPP is modelled only/);
       assert.match(tip, /each person's age in that year/);
       assert.doesNotMatch(tip, /childcare.*modelled only from/, "historical childcare now covers every row");
-      assert.match(tip, /Age and pension credits are modelled for 2025 and 2026 only/);
+      assert.match(tip, /Age and pension credits are modelled for 2019–2026 only/);
       await p.click("#history-real");
       await settle(p);
       const real = await historyRows(p);

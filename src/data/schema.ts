@@ -44,7 +44,22 @@ const ageCredit = program(
   z.object({ minimumAge: amount.int(), maximum: amount, threshold: amount, reductionRate: rate }),
 );
 const craSeniorCredits = z.object({
-  age: z.union([ageCredit, program("federal-age-copy", z.object({}))]),
+  age: z.union([
+    ageCredit,
+    program("federal-age-copy", z.object({})),
+    program(
+      "age-net-and-taxable-income",
+      z.object({
+        minimumAge: amount.int(),
+        maximum: amount,
+        threshold: amount,
+        reductionRate: rate,
+        enhancedMaximum: amount,
+        enhancedThreshold: amount,
+        enhancedReductionRate: rate,
+      }),
+    ),
+  ]),
   pension: program("federal-pension-capped", z.object({ maximum: amount })),
   transfer: z.literal("schedule2-unused-base"),
   supplementary: program("senior-supplementary-base", z.object({ minimumAge: amount.int(), amount })).optional(),

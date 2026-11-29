@@ -309,7 +309,11 @@ export const GIS_ALLOWANCE_STEPS = [
           );
           assert.deepEqual((await saved(p)).people, [person]);
           await chart(p, year, [
-            year === 2024 ? { ...blank(0), oth: 40000 } : { ...person, age: year - 1950, birthMonth: 6 },
+            {
+              ...(year === 2024 ? { ...blank(0), oth: 40000, retirementIncome: person.retirementIncome } : person),
+              age: year - 1950,
+              birthMonth: 6,
+            },
           ]);
           await open(p);
           for (const key of ["gis", "allowance"]) assert.equal(await p.isChecked(`#senior-${key}`), false);
@@ -329,7 +333,7 @@ export const GIS_ALLOWANCE_STEPS = [
         const retirement = person.gis ? [{ birthYear: 1950, birthMonth: 6 }] : [];
         await load(p, { year: 2024, people: [person], retirement });
         assert.match(await p.textContent("#senior-benefit-gate"), /2025 and 2026 only.*2024 results exclude/);
-        await chart(p, 2024, [blank(0)]);
+        await chart(p, 2024, [{ ...blank(0), ...(person.gis ? { age: 74, birthMonth: 6 } : {}) }]);
         assert.deepEqual((await saved(p)).people, [person]);
         await p.click("#view-history");
         for (const mode of ["nominal", "real"]) {

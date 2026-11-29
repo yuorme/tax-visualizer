@@ -193,7 +193,7 @@ export const PUBLIC_PENSION_STEPS = [
       for (const year of [2024, 2025, 2026]) {
         const person = { ...blank(0), oth: 40000, retirementIncome: [{ type: "rppLifetime", amount: 1000 }] };
         const retirement = [{ birthYear: 1950, birthMonth: 6 }];
-        const expected = year === 2024 ? { ...blank(0), oth: 40000 } : { ...person, age: year - 1950, birthMonth: 6 };
+        const expected = { ...person, age: year - 1950, birthMonth: 6 };
         const hash = `#s=1&year=${year}&people=${encodeURIComponent(JSON.stringify([person]))}&retirement=${encodeURIComponent(JSON.stringify(retirement))}&spend=0&km=0`;
         for (const fromUrl of [false, true]) {
           await load(
@@ -218,7 +218,7 @@ export const PUBLIC_PENSION_STEPS = [
         const person = { ...blank(0), oth: 30000, cppQpp: 10000, ...(oas ? { oas } : {}) };
         await load(p, { year: 2024, people: [person], retirement: oas ? [{ birthYear: 1950, birthMonth: 6 }] : [] });
         assert.match(await p.textContent("#public-pension-gate"), /2025 and 2026 only.*2024 results exclude/);
-        await chart(p, 2024, [{ ...blank(0), oth: 30000 }]);
+        await chart(p, 2024, [{ ...blank(0), oth: 30000, ...(oas ? { age: 74, birthMonth: 6 } : {}) }]);
         assert.deepEqual((await saved(p)).people, [person]);
         await p.click("#view-history");
         for (const mode of ["nominal", "real"]) {

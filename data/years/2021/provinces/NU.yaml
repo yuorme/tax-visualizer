@@ -97,3 +97,11 @@ carbon:
       note: Net household rate after the statutory 50% point-of-sale rebate
 
 fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2021-2022, p. 20; no Iqaluit regional gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 10512, threshold: 38893, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  transfer: schedule2-unused-base

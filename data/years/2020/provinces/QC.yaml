@@ -88,6 +88,8 @@ childcareCredit:
       - [.inf, 0.26]
 
 sources:
+  - label: "2020 QC senior credits — 196-qc-cra-guide"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2020/quebec.html
   - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.C-V(2020-12).pdf"}
   - {label: "Childcare: 2020 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf"}
   - {label: "Childcare: Information bulletin 2021-1: temporary childcare purpose-test relief, 2020 and 2021", url: "https://www.finances.gouv.qc.ca/documents/Bulletins/en/BULEN_2021-1-a-b.pdf"}
@@ -126,3 +128,9 @@ driving:
 fuelTax:
   gasoline: 0.192
   regional: {name: ARTM, gasoline: 0.03}
+
+seniorCredits:
+  program: quebec-age-living-alone-retirement-pool
+  # Domestic retained line 122 receipts only; no additional adult-student single-parent amount.
+  provisionalRules: false
+  params: {minimumAge: 65, ageAmount: 3267, retirementMaximum: 2902, retirementMultiplier: 1.25, livingAlone: 1780, familyThreshold: 35205, reductionRate: 0.1875, creditRate: 0.15}

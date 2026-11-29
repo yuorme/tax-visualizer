@@ -129,3 +129,11 @@ carbon:
       rate: 0.1761
 
 fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2024-2025, p. 22; no Iqaluit regional gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 11980, threshold: 44325, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  transfer: schedule2-unused-base

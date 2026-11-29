@@ -28,6 +28,8 @@ childBenefit:
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
 sources:
+  - label: "2019 NU senior credits — 241-nu-s11"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s11/5014-s11-19e.pdf
   - label: "CRA, NU return guide for 2019: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-19e.pdf
   - label: "CRA, NU Schedule 2 for 2019: spouse claimant rules"
@@ -95,3 +97,11 @@ carbon:
       note: Net household rate after the statutory 50% point-of-sale rebate
 
 fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2019-2020, B18; no Iqaluit regional gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 10214, threshold: 37790, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  transfer: schedule2-unused-base

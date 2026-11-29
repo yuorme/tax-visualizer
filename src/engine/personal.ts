@@ -93,7 +93,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     0,
     provincialUnfloored - (qc ? federalSupplementsDeduction : otherPaymentsDeduction) - workerDed,
   );
-  const senior = seniorBases(fed, p, x, net, s.useBpa);
+  const senior = seniorBases(fed, p, x, net, tiP, s.useBpa);
   const seniorRule = p.seniorCredits;
   const craSenior = seniorRule && !("program" in seniorRule) ? seniorRule : undefined;
   const cash = cashOf(x, fed);

@@ -46,12 +46,11 @@ export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | nul
   if (memo) memo.seniorInputsValid = true;
 }
 
-export function seniorBases(fed: Federal, p: Province, x: Person, net: number, enabled: boolean) {
+export function seniorBases(fed: Federal, p: Province, x: Person, net: number, taxable: number, enabled: boolean) {
   validateSeniorInputs(fed, x, p);
   const f = fed.seniorCredits;
   const q = p.seniorCredits;
-  const ageBase = (rule: NonNullable<Federal["seniorCredits"]>["age"]) => {
-    const a = rule.params;
+  const ageBase = (a: NonNullable<Federal["seniorCredits"]>["age"]["params"]) => {
     return x.age !== undefined && x.age >= a.minimumAge
       ? Math.max(0, a.maximum - a.reductionRate * Math.max(0, net - a.threshold))
       : 0;
@@ -68,11 +67,23 @@ export function seniorBases(fed: Federal, p: Province, x: Person, net: number, e
         0,
       )
     : 0;
-  const federalAge = enabled && f ? ageBase(f.age) : 0;
+  const federalAge = enabled && f ? ageBase(f.age.params) : 0;
   const electedEligible = Math.max(0, eligible + (x.pensionElection?.federalCredit ?? 0));
   const federalPension = enabled && f ? Math.min(f.pension.params.maximum, electedEligible) : 0;
   const cra = q && !("program" in q) ? q : undefined;
-  const provincialAge = enabled && cra ? (cra.age.program === "federal-age-copy" ? federalAge : ageBase(cra.age)) : 0;
+  let provincialAge = 0;
+  if (enabled && cra) {
+    const rule = cra.age;
+    provincialAge = rule.program === "federal-age-copy" ? federalAge : ageBase(rule.params);
+    if (rule.program === "age-net-and-taxable-income" && x.age !== undefined && x.age >= rule.params.minimumAge) {
+      const a = rule.params;
+      // NS's worksheet floors the ordinary net-income and enhanced taxable-income components separately.
+      provincialAge += Math.max(
+        0,
+        a.enhancedMaximum - a.enhancedReductionRate * Math.max(0, taxable - a.enhancedThreshold),
+      );
+    }
+  }
   const provincialPension = enabled && cra ? Math.min(cra.pension.params.maximum, federalPension) : 0;
   const supplement = cra?.supplementary?.params;
   const supplementary =

@@ -32,6 +32,10 @@ credits:
     params: {schoolTaxShare: 0.5323715693173822, schoolRebateRate: 0, educationCreditMax: 700, renterMax: 700, renterShare: 0.2}
     estimated: true
 sources:
+  - label: "2019 MB senior credits — 196-mb-guide"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-19e.pdf
+  - label: "2019 MB senior credits — 196-mb-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5007-s2/5007-s2-19e.pdf
   - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 8, 2018 to February 28, 2019"
     url: https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=F192&dt=2019-02-28
   - label: "Gasoline fuel tax: Manitoba Fuel Tax Act, archived November 3, 2022 to December 6, 2023"
@@ -91,3 +95,12 @@ carbon:
             rate: 0
 
 fuelTax: {gasoline: 0.14}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 3728, threshold: 27749, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  familyBenefit: {program: mb-family-senior-terms, params: {minimumAge: 65, own: 2065, spouse: 2065}}
