@@ -12,6 +12,23 @@ export const displayDistance = (km: number, units: DrivingUnits) => (units === "
 export const metricDistance = (distance: number, units: DrivingUnits) =>
   units === "us" ? distance * KM_PER_MILE : distance;
 
+const DISTANCE_STEP = 500;
+const METRIC_SLIDER_MAX = 50000;
+
+function distanceScale(max: number, tickStep: number) {
+  return {
+    max,
+    step: DISTANCE_STEP,
+    ticks: Array.from({ length: Math.floor(max / tickStep) + 1 }, (_, i) => i * tickStep),
+  };
+}
+
+export const distanceSlider = {
+  metric: distanceScale(METRIC_SLIDER_MAX, 10000),
+  // Use the largest whole step that fits within the metric slider's reach.
+  us: distanceScale(Math.floor(displayDistance(METRIC_SLIDER_MAX, "us") / DISTANCE_STEP) * DISTANCE_STEP, 5000),
+};
+
 /** Zero consumption is infinite mpg, not zero mpg. */
 export const displayEfficiency = (lPer100km: number, units: DrivingUnits) =>
   units === "us" ? (lPer100km === 0 ? Infinity : MPG_FACTOR / lPer100km) : lPer100km;

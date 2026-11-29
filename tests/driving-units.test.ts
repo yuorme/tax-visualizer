@@ -3,11 +3,25 @@ import { test } from "node:test";
 import {
   displayDistance,
   displayEfficiency,
+  distanceSlider,
   distanceText,
   efficiencyText,
   metricDistance,
   metricEfficiency,
 } from "../src/ui/driving-units.ts";
+
+test("the distance slider uses whole steps and ticks in the selected units", () => {
+  assert.deepEqual(distanceSlider.metric, {
+    max: 50000,
+    step: 500,
+    ticks: [0, 10000, 20000, 30000, 40000, 50000],
+  });
+  assert.deepEqual(distanceSlider.us, {
+    max: 31000,
+    step: 500,
+    ticks: [0, 5000, 10000, 15000, 20000, 25000, 30000],
+  });
+});
 
 test("distance uses international miles, including fractional distances", () => {
   assert.equal(metricDistance(10000, "us"), 16093.44);

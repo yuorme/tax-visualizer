@@ -31,6 +31,7 @@ import {
   type DrivingUnits,
   displayDistance,
   displayEfficiency,
+  distanceSlider,
   distanceText,
   efficiencyText,
   metricDistance,
@@ -1056,6 +1057,7 @@ function render() {
 async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
+  if (DRIVING) renderDrivingInputs();
   $("ded-label").textContent = people.length === 2 ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
   $("ded-total").textContent = money(deductionsOf(me()));
   renderPortfolio();
@@ -1460,23 +1462,33 @@ function renderRetirement(H: Row) {
   gate.hidden = historyOpen || !gate.textContent;
 }
 
-/** The Driving panel and tab: the distance and efficiency boxes (unless being typed in), where each starting value
- *  comes from, and the fuel tax in the home province. */
-function renderDriving(H: Row) {
-  const km = kmNow(),
-    eff = effNow(),
-    drivingTax = fuelAmt(H.r) + (H.r.carbon?.gasoline ?? 0);
-  const distance = displayDistance(km, drivingUnits);
+function renderDrivingInputs() {
+  const { max, step, ticks } = distanceSlider[drivingUnits];
+  const scale = $("km-scale");
+  const labels = ticks.join(",");
+  if (scale.dataset.ticks !== labels) {
+    kmRange.max = String(max);
+    kmRange.step = String(step);
+    scale.dataset.ticks = labels;
+    renderScale(scale);
+  }
+  const distance = displayDistance(kmNow(), drivingUnits);
   if (document.activeElement !== kmIn) kmIn.value = distanceText(distance);
-  // Keep native slider steps in metric too: fractional converted steps can make its endpoint unreachable.
-  kmRange.value = String(Math.min(km, +kmRange.max));
-  kmRange.setAttribute("aria-valuetext", kmText(+kmRange.value));
+  // The range snaps its thumb to a step. The full distance stays in the text field and scenario.
+  kmRange.value = String(Math.min(distance, max));
+  kmRange.setAttribute("aria-valuetext", `${distanceText(+kmRange.value)} ${distanceUnit()}`);
+  if (document.activeElement !== effIn) effIn.value = effText(effNow());
   $("km-unit").textContent = `${distanceUnit()} a year`;
   $("eff-unit").textContent = drivingUnits === "us" ? "US mpg" : "L/100 km";
   for (const button of document.querySelectorAll<HTMLElement>("[data-driving-units]"))
     button.setAttribute("aria-pressed", String(button.dataset.drivingUnits === drivingUnits));
-  renderScale($("km-scale"));
-  if (document.activeElement !== effIn) effIn.value = effText(eff);
+}
+
+/** Driving defaults and summaries, including the fuel tax in the home province. */
+function renderDriving(H: Row) {
+  const km = kmNow(),
+    drivingTax = fuelAmt(H.r) + (H.r.carbon?.gasoline ?? 0);
+  const distance = displayDistance(km, drivingUnits);
   $("km-note").textContent =
     kmOverride != null
       ? `Your distance (${H.p.n} average is ${kmText(defaultKm(home))})`
@@ -2384,7 +2396,7 @@ kmIn.addEventListener("keydown", e => {
   if (e.key === "Enter") kmIn.blur();
 });
 kmRange.addEventListener("input", () => {
-  kmOverride = +kmRange.value;
+  kmOverride = metricDistance(+kmRange.value, drivingUnits);
   render();
 });
 $("km-reset").addEventListener("click", () => {
@@ -2467,19 +2479,18 @@ function renderScale(sc: HTMLElement) {
   // "~" marks a minor tick: a mark with no label
   const ticks = (sc.dataset.ticks ?? "").split(",");
   sc.innerHTML = ticks
-    .map((t, i) => {
+    .map(t => {
       const minor = t.startsWith("~"),
         v = +t.replace("~", "");
       const q = (v - min) / (max - min);
       if (minor) return `<span class="minor" style="left:calc(9px + (100% - 18px) * ${q})"></span>`;
-      const cls = i === 0 ? "first" : i === ticks.length - 1 ? "last" : "";
-      const left = i === 0 ? "0" : i === ticks.length - 1 ? "100%" : `calc(9px + (100% - 18px) * ${q})`;
-      const display = sc.id === "km-scale" ? displayDistance(v, drivingUnits) : v;
-      return `<span class="${cls}${v === 0 && min < 0 ? " zero" : ""}" style="left:${left}">${fmtTick(display, signed, plain)}</span>`;
+      const cls = v === min ? "first" : v === max ? "last" : "";
+      const left = v === min ? "0" : v === max ? "100%" : `calc(9px + (100% - 18px) * ${q})`;
+      return `<span class="${cls}${v === 0 && min < 0 ? " zero" : ""}" style="left:${left}">${fmtTick(v, signed, plain)}</span>`;
     })
     .join("");
 }
-document.querySelectorAll<HTMLElement>(".scale").forEach(renderScale);
+document.querySelectorAll<HTMLElement>(".scale[data-ticks]").forEach(renderScale);
 
 // Tooltips: hover with a mouse, focus with the keyboard, or tap on touch.
 const tip = $("tip");
