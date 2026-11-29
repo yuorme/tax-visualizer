@@ -15,6 +15,7 @@ import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
+import { CHART_LABEL_STEPS } from "./chart-labels.mjs";
 import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
@@ -1284,6 +1285,7 @@ const responsive = [
       return problems;
     },
   ],
+  ...CHART_LABEL_STEPS,
 ];
 for (const width of [1000, 430, 375]) {
   for (const colorScheme of ["light", "dark"]) {
