@@ -335,7 +335,8 @@ export const GIS_ALLOWANCE_STEPS = [
       ]) {
         const retirement = person.gis ? [{ birthYear: 1950, birthMonth: 6 }] : [];
         await load(p, { year: 2024, people: [person], retirement });
-        assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
+        assert.equal(await p.locator("#senior-benefit-gate").isVisible(), !!person.gis);
+        if (person.gis) assert.match(await p.textContent("#senior-benefit-gate"), /Yukon \(2024\)/);
         await chart(p, 2024, [{ ...person, ...(person.gis ? { age: 74, birthMonth: 6 } : {}) }]);
         assert.deepEqual((await saved(p)).people, [person]);
         await p.click("#view-history");
@@ -477,7 +478,8 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
       await p.click("#remove-partner");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
       await p.selectOption("#tax-year", "2024");
-      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
+      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), true);
+      assert.match(await p.textContent("#senior-benefit-gate"), /Yukon \(2024\)/);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },

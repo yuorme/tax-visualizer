@@ -87,9 +87,11 @@ export function renderHistory(
     publicPensionExclusionNotice(
       comparison.rows.filter(row => inputFor(years[row.year]).people.some(person => person.oas)).map(row => row.year),
     ),
-    seniorIncome || byBirthYear || publicPensions || seniorBenefits
-      ? seniorSupplementCoverageNotice(comparison.rows.map(row => years[row.year]))
-      : "",
+    seniorSupplementCoverageNotice(
+      comparison.rows
+        .filter(row => inputFor(years[row.year]).people.some(person => person.gis || person.allowance))
+        .map(row => years[row.year]),
+    ),
   ]
     .filter(Boolean)
     .join(" ");

@@ -9,7 +9,7 @@ import { PensionSearchCache } from "../src/engine/household.ts";
 import { blank, type Household, household, type Person } from "../src/engine/index.ts";
 import { pensionBenefitBands } from "../src/engine/pension-splitting.ts";
 import { seniorCashSupplementsOf, seniorRefundableCreditsOf } from "../src/engine/senior-supplements.ts";
-import { seniorSupplementCoverageNotice, seniorSupplementYears } from "../src/ui/senior-benefits.ts";
+import { seniorBenefitGate, seniorSupplementCoverageNotice, seniorSupplementYears } from "../src/ui/senior-benefits.ts";
 
 interface Fixture {
   year: number;
@@ -179,6 +179,18 @@ test("dated supplement periods require January and reject duplicate or reversed 
         false,
       );
   }
+});
+
+test("historical coverage notices require active benefit inputs and leave current-year notices unchanged", () => {
+  const person = { ...blank(0), age: 70, birthMonth: 6 };
+  for (const year of [2021, 2024, 2025, 2026]) {
+    const y = loadYear(year);
+    assert.equal(seniorBenefitGate([{ ...person, gis: false, allowance: false }], y, []), "");
+    const notice = seniorBenefitGate([{ ...person, oas: true, gis: true }], y, []);
+    if (year <= 2024) assert.match(notice, /Yukon/);
+    else assert.equal(notice, "");
+  }
+  assert.equal(seniorSupplementCoverageNotice([loadYear(2025), loadYear(2026)]), "");
 });
 
 test("historical programs dispatch from data and every parameter participates in the pension-search cache", () => {

@@ -18,7 +18,7 @@ const missingDate = (person: Person) => person.age === undefined || person.birth
 /** Missing researched schedules are coverage gaps, never zero entitlements. */
 export function seniorSupplementCoverageNotice(years: YearData[]) {
   const omitted = new Map<string, number[]>();
-  for (const year of years)
+  for (const year of years.filter(y => y.year <= 2024))
     for (const province of year.provinces)
       if (!province.seniorSupplements && province.code !== "PE")
         omitted.set(province.name, [...(omitted.get(province.name) ?? []), year.year]);
@@ -78,7 +78,11 @@ export function seniorBenefitGate(
     notices.push(
       "Enter both birth year and month under Age and CPP/QPP to apply GIS or the Allowance. Results exclude the incomplete adult's opt-ins until then; inputs are retained.",
     );
-  if (people.some(p => (p.age ?? -1) >= (data.federal.publicPensions?.params.minimumAge ?? Infinity)))
+  if (
+    people.some(
+      p => (p.gis || p.allowance) && (p.age ?? -1) >= (data.federal.publicPensions?.params.minimumAge ?? Infinity),
+    )
+  )
     notices.push(seniorSupplementCoverageNotice([data]));
   return notices.filter(Boolean).join(" ");
 }
