@@ -1316,6 +1316,7 @@ table.cmp .worse {
   z-index: 3;
   position: absolute;
   left: 50%;
+  bottom: calc(var(--value-position) + 4px);
   transform: translateX(-50%);
   font-family: var(--font-num);
   font-size: 11.5px;
@@ -1323,6 +1324,9 @@ table.cmp .worse {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   transition: bottom 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cv.is-negative {
+  bottom: calc(var(--value-position) - 18px);
 }
 .code {
   margin-top: 6px;
@@ -1830,6 +1834,9 @@ footer a {
 @media (max-width: 520px) {
   .cc {
     --flag-row: 0px;
+    --negative-label-size: 10px;
+    /* Reserve room below the plot for the longest sideways number, including fallback monospace fonts. */
+    --negative-label-room: calc(var(--negative-label-length, 0) * var(--negative-label-size) * 0.7);
     min-width: 0;
     grid-template-columns: 30px minmax(0, 1fr);
     column-gap: 4px;
@@ -1841,6 +1848,9 @@ footer a {
   .cc-y {
     font-size: 10px;
   }
+  .cc-y .key {
+    margin-top: var(--negative-label-room);
+  }
   .stack {
     width: min(72%, 30px);
   }
@@ -1851,11 +1861,20 @@ footer a {
     font-size: 9.5px;
     letter-spacing: -0.02em;
   }
+  .cv.is-negative {
+    bottom: calc(var(--value-position) - 4px);
+    transform: translate(-50%, 100%);
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    font-size: var(--negative-label-size);
+    letter-spacing: normal;
+  }
   .cm {
     font-size: 9px;
     letter-spacing: -0.02em;
   }
   .code {
+    margin-top: calc(6px + var(--negative-label-room));
     font-size: 12px;
   }
   .code .province-flag {

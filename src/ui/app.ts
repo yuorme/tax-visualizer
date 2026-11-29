@@ -761,6 +761,7 @@ function fillSelects() {
 // Safari drops list semantics from a <ul> with list-style: none unless the role is explicit
 const colsEl = $("cols");
 colsEl.setAttribute("role", "list");
+const chartEl = qs(document, ".cc");
 P.forEach(p => {
   const c = document.createElement("li");
   c.className = "col";
@@ -1217,6 +1218,7 @@ async function renderPage(revision: number) {
   const order = [...res].sort(
     sort === "rate" ? (a, b) => val(a.r) - val(b.r) || a.p.geo - b.p.geo : (a, b) => a.p.geo - b.p.geo,
   );
+  let longestNegativeLabel = 0;
   order.forEach(({ p, r }) => {
     const el = $(`col-${p.c}`);
     colsEl.appendChild(el);
@@ -1233,9 +1235,10 @@ async function renderPage(revision: number) {
     });
     for (const c of SEG_KEYS) qs(el, `.${c}`).classList.toggle("end", c === last);
     // Child benefits: a band from the net level up to the top of the column (below zero if net is negative)
+    const net = val(r);
     const ben = qs(el, ".ben");
-    ben.style.bottom = `${pos(val(r))}%`;
-    ben.style.height = `${((top(r) - val(r)) / span) * 100}%`;
+    ben.style.bottom = `${pos(net)}%`;
+    ben.style.height = `${((top(r) - net) / span) * 100}%`;
     ben.hidden = r.benefits < 0.5;
     segTips.set(ben, segTip(p, r, "ben"));
     const cv = qs(el, ".cv");
@@ -1249,7 +1252,10 @@ async function renderPage(revision: number) {
           : kMoney(r.total)
         : pct(r.avg);
     // Net figure: above the column, or below the benefit band when benefits exceed tax
-    cv.style.bottom = val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, top(r)))}% + 4px)`;
+    const negative = net < 0;
+    cv.classList.toggle("is-negative", negative);
+    cv.style.setProperty("--value-position", `${pos(negative ? net : Math.max(0, top(r)))}%`);
+    if (negative) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);
     qs(el, ".cm").textContent = narrow.matches ? (r.marg * 100).toFixed(1) : pct(r.marg);
     el.classList.toggle("is-home", p.c === home);
     el.classList.toggle("is-dest", p.c === dest);
@@ -1259,6 +1265,7 @@ async function renderPage(revision: number) {
       `${p.n}${p.c === home ? " (home)" : p.c === dest ? " (destination)" : ""}: net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`,
     );
   });
+  chartEl.style.setProperty("--negative-label-length", String(longestNegativeLabel));
   if (tipFor && segTips.get(tipFor) && tipFor.closest(".col")) showTip(tipFor); // keep an open segment tip current
 
   const two = people.length === 2,
