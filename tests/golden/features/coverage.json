@@ -2023,6 +2023,22 @@
         "me.pr.lines.1.part": 7114,
         "me.pr.lines.1.t": 650.931
       }
+    },
+    {
+      "id": "nl-2025-two-child-benefit-taper",
+      "year": 2025,
+      "province": "NL",
+      "household": {
+        "people": [
+          {
+            "fd": 27397
+          }
+        ],
+        "kids": 2
+      },
+      "expected": {
+        "provBen": 530
+      }
     }
   ],
   "ratePeriodCases": [

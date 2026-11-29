@@ -4,7 +4,7 @@
 
 ## Data diff: 2025 against 2026
 
-378 values changed from 2025 to 2026 (29 over 15%), 757 amounts suspiciously unchanged, 28 added, 25 removed, 4 replaced. 38 unchanged values opted out.
+378 values changed from 2025 to 2026 (29 over 15%), 757 amounts suspiciously unchanged, 28 added, 24 removed, 4 replaced. 38 unchanged values opted out.
 
 ### Suspiciously unchanged (757)
 
@@ -165,7 +165,7 @@ Amounts, thresholds and bracket limits that are the same in both years. If one i
 | PE | `childBenefit.params.bands[1][1]` | 240 | 290 | +20.8% |
 | SK | `seniorCredits.supplementary.params.amount` | 2028 | 2569 | +26.7% |
 
-### Added, removed and replaced (57)
+### Added, removed and replaced (56)
 
 | File | Field | | Value |
 |---|---|---|---|
@@ -197,7 +197,6 @@ Amounts, thresholds and bracket limits that are the same in both years. If one i
 | NL | `lowIncomeReduction.estimated` | added | true |
 | NL | `propertyTax.estimated` | removed | true |
 | NL | `fuelTax.gasoline` | replaced | 0.075 → [{from: 2026-01-01, rate: 0.075}, {from: 2026-12-01, rate: … |
-| NL | `childBenefit.estimated` | removed | true |
 | NL | `carbon` | removed | {name: Federal carbon pricing, gasoline: [{from: 2025-01-01, rate: 0.1761}, {fr… |
 | NS | `claimants.childAmount.estimated` | added | true |
 | NS | `claimants.lowIncomeReduction.estimated` | added | true |

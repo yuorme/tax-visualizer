@@ -30,8 +30,9 @@ NLR 9/24, s. 3 sets the 2025 rates. The unchanged 2025 annual maxima of $1,868, 
 remain marked estimated because they were reconstructed from the CRA's rounded monthly amounts. NL's July 2025
 policy manual separately places exhaustion around $28,990. NLR 16/26, ss. 1–2 raises the threshold by $3,000
 and reduces the rates on July 1, 2026. The province publishes the exact 2026 cumulative annual maxima $1,888,
-$3,890, $6,040 and $8,350. Subtracting adjacent totals yields the modelled additional amounts. The old $38,192
-and $38,193 shared cutoffs are replaced by exhaustion at the income where each household's benefit reaches zero.
+$3,890, $6,040 and $8,350. Subtracting adjacent totals yields the modelled additional amounts, which are marked
+estimated. The old $38,192 and $38,193 shared cutoffs are replaced by exhaustion at the income where each
+household's benefit reaches zero.
 [2025 regulation](../2025/sources/77-nl-child-reduction-2025.txt), [T4114-25](../2025/sources/t4114-25.txt),
 [2025 policy manual](../2025/sources/77-nl-child-maxima-2025.txt),
 [2026 regulation](../2026/sources/77-nl-child-reduction-2026.txt),
@@ -64,6 +65,11 @@ The two years change the same 17 scenario IDs. Scenario 4 exercises the one-chil
 exercise the published one-, two-, three- and five-child schedules. The NL golden changes cover the related
 benefit, net tax, average rate, marginal rate and investment-tax fields.
 
+The separate feature golden `nl-2025-two-child-benefit-taper` loads the 2025 NL data. With $27,397 of foreign
+interest and two children, adjusted family net income is $27,397 without payroll deductions. The annual benefit
+is `(1,868 + 1,980) − 0.3318 × (27,397 − 17,397) = $530`. A 33.28% taper would give $520.
+[2025 regulation](../2025/sources/77-nl-child-reduction-2025.txt), [T4114-25](../2025/sources/t4114-25.txt).
+
 ## Fixed amounts in the priority audit
 
 | Jurisdiction | Count | Evidence |
@@ -82,11 +88,15 @@ threshold stays flagged because Nunavut Bill 4 indexes it for base taxation year
 
 Yukon Finance publishes $937 annually per child for July 2025 to June 2026. The old $936.96 was twelve times
 the rounded monthly payment of $78.08. At $46,815 family net income and two children, original other-income
-scenario 154 gives `2 × 937 − 0.05 × (46,815 − 35,000) = $1,283.25`, up from $1,283.17. The cached CRA guide
-confirms the threshold and the rounded monthly amount. `fetch-source` received HTTP 403 for both Yukon pages
-on November 29, 2026. The annual maximum was verified from the accessible Yukon Finance page text.
-[Yukon Finance](https://yukon.ca/yukon-income-tax), [T4114-25](../2025/sources/t4114-25.txt),
-[O.I.C. 2023/90](https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf).
+scenario 154 gives `2 × 937 − 0.05 × (46,815 − 35,000) = $1,283.25`, up from $1,283.17. The annual maximum
+was verified from the accessible Yukon Finance page text. The cached CRA guide confirms the threshold and
+the rounded monthly amount. [T4114-25](../2025/sources/t4114-25.txt).
+
+On November 29, 2026, both the `fetch-source` retries and the Playwright saves returned HTTP 403 for each
+official URL. These two publications could not be cached.
+
+- [Yukon Finance annual maximum](https://yukon.ca/yukon-income-tax)
+- [Yukon Child Benefit Regulation, O.I.C. 2023/90, ss. 1–2](https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf)
 
 The independent check reconstructed family net income and applied the 2.5% one-child and 5% multi-child
 reductions to the baseline, $100 marginal increments and investment-free inputs. The correction moves 51 Yukon
@@ -96,9 +106,11 @@ rate sits at 0.36795. The new benefit changes floating-point rounding at that mi
 
 ## Not covered here
 
-The audit of the 757 remaining 2025–2026 flags is tracked in [#343](https://github.com/yuorme/tax-visualizer/issues/343).
-The single-year command compares 2025 with 2024. The two-year command compares the years named in this issue.
+The report's 757 unchanged-value flags include Nunavut's threshold, explained above. The rest of the audit
+is tracked in [#343](https://github.com/yuorme/tax-visualizer/issues/343). The single-year command compares 2025
+with 2024. The two-year command compares the years named in this issue.
 
 - [2025 versus 2026](2025-vs-2026.txt) has 757 suspiciously unchanged amounts, down from 776, and 29 large changes.
-  Six of the large changes are the verified NL individual tax reduction, child threshold and four taper rates.
+  The large changes include the verified NL individual tax reduction, child threshold and four taper rates,
+  and Nunavut's child benefit increase.
 - [Default 2025 versus 2024](2024-vs-2025.txt) has 683 suspiciously unchanged amounts and 86 large changes.
