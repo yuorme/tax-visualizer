@@ -29,6 +29,40 @@ childBenefit:
     threshold: 25275
     minThreshold: 80880
     rate: 0.04
+# Historical relief: docs/verification/310-history/BC.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: B.C. home owner grant
+    program: bc-home-owner-grant
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      standard:
+        ordinary: 570
+        senior: 845
+      northernRural:
+        ordinary: 770
+        senior: 1045
+      minimumRemaining:
+        ordinary: 350
+        senior: 100
+      valueThreshold: 1625000
+      reductionPerThousand: 5
+  - name: B.C. low-income grant supplement
+    program: bc-low-income-grant-supplement
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      fullIncomeLimit: 30000
+      halfIncomeLimit: 32000
+      halfShare: 0.5
+      minimumPayable: 25
+      deductions:
+        partner: 3000
+        perSenior: 3000
+        perChild: 3000
 sources:
   - label: "2021 BC senior credits — 196-bc-guide"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5010-pc/5010-pc-21e.pdf
@@ -63,6 +97,18 @@ sources:
     url: https://www2.gov.bc.ca/gov/content/taxes/sales-taxes/motor-fuel-carbon-tax/publications/carbon-tax-rates-by-fuel-type/past-carbon-tax-rates
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: Bill 6 – 2021: Home Owner Grant Amendment Act, 2021"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/bills/billsprevious/1st42nd:gov06-3
+  - label: "Property relief: Vol. 64, No. 14 – B.C. Reg. 197/2021"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/lc/bcgaz2/v64n14_197-2021
+  - label: "Property relief: Home Owner Grant Regulation - 100_2002 - 2021-02-15"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/100_2002_pit_2021_02_15
+  - label: "Property relief: Home Owner Grant Regulation - 100_2002 - 2021-01-01"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/100_2002_pit_2021_01_01
+  - label: "Property relief: Home Owner Grant Regulation - 100_2002 - 2021-07-15"
+    url: https://www.bclaws.gov.bc.ca/civix/document/id/crbc/crbc/100_2002_pit_2021_07_15
+  - label: "Property relief: BC Gov News"
+    url: https://news.gov.bc.ca/releases/2021FIN0001-000002
 driving:
   distance: 12900
   estimated: true

@@ -876,7 +876,70 @@ const halifaxTable = z.object({
   bands: z.array(z.object({ through: amount, share: rate, tableFloor: amount, orderFloor: amount })),
   taxBands: z.array(z.object({ through: z.union([amount, z.literal(Infinity)]), maximum: amount })),
 });
+const historicalMbEptc = z.object({
+  seniorAge: z.number().int(),
+  ordinary: amount,
+  seniorMax: amount,
+  topUpMax: amount,
+  rate,
+  schoolTaxFactor: rate,
+  rentShare: rate,
+  reference: z.object({ assessmentPortion: rate, schoolMills: amount }),
+});
+const historicalMbAssistance = z.object({ claimantAge: z.number().int(), maximum: amount, rate, threshold: amount });
 const propertyReliefProgram = z.discriminatedUnion("program", [
+  reliefProgram("mb-education-property-senior-occupancy", historicalMbEptc),
+  reliefProgram("mb-education-property-senior-school-tax", historicalMbEptc.extend({ daysInYear: amount })),
+  reliefProgram("mb-school-tax-percentage-rebate", z.object({ rate, onBill: z.boolean() })),
+  reliefProgram(
+    "mb-senior-school-tax-rebate-due-date",
+    z.object({ seniorAge: z.number().int(), max: amount, rate, threshold: amount, schoolTaxFactor: rate }),
+  ),
+  reliefProgram(
+    "mb-homeowners-school-tax-assistance-table",
+    historicalMbAssistance.extend({ schoolTaxFloor: amount, tableStep: amount, tableReduction: amount }),
+  ),
+  reliefProgram("mb-homeowners-school-tax-assistance-occupancy", historicalMbAssistance),
+  reliefProgram(
+    "mb-homeowners-school-tax-assistance-eligible-tax",
+    historicalMbAssistance.extend({ schoolTaxFactor: rate }),
+  ),
+  reliefProgram(
+    "ns-senior-property-rebate-january",
+    z.object({
+      seniorAge: z.number().int(),
+      gisAgeYearOffset: z.number().int(),
+      rate,
+      minimum: amount,
+      maximum: amount,
+    }),
+  ),
+  reliefProgram(
+    "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+    z.object({
+      ageAtPriorYearEnd: z.number().int(),
+      ownershipYears: z.number().int(),
+      familyIncomeLimit: amount,
+      newRollMaximum: amount,
+      legacyRollEnd: z.number().int(),
+      legacyCarryoverMaximum: amount,
+    }),
+  ),
+  reliefProgram(
+    "toronto-property-tax-increase-cancellation-pre2020-ownership",
+    z.object({
+      seniorAge: z.number().int(),
+      allowanceAge: z.number().int(),
+      incomeLimit: amount,
+      assessmentLimit: amount,
+      minimum: amount,
+      firstTimeIncreaseRate: rate,
+    }),
+  ),
+  reliefProgram(
+    "toronto-co-operative-housing-property-tax-grant",
+    z.object({ seniorAge: z.number().int(), allowanceAge: z.number().int(), incomeLimit: amount, amount }),
+  ),
   reliefProgram("property-relief-not-modelled", z.object({ reason: z.string().min(1) })),
   reliefProgram(
     "yukon-home-owners-grant",

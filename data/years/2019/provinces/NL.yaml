@@ -40,6 +40,17 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 
+# Historical relief: docs/verification/310-history/NL.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      survivorAge: 60
+      rate: 0.25
 sources:
   - {label: "Childcare: Completing your NL forms, T1G", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-19e.pdf"}
   - {label: "Childcare: CRA Schedule NL(S2) 2019: provincial amounts transferred from spouse", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-19e.pdf"}
@@ -78,6 +89,12 @@ sources:
     url: https://www.gov.nl.ca/fin/tax-programs-incentives/personal/carbontax/
   - label: "Carbon history: Newfoundland and Labrador"
     url: https://www.assembly.nl.ca/business/electronicdocuments/PUBAnnualReport2023-24.pdf
+  - label: "Property relief: St. Johns senior citizens tax reduction, official city page archived January 5 2018"
+    url: https://web.archive.org/web/20180105152621id_/http://www.stjohns.ca/living-st-johns/city-services/assessment-and-taxation/senior-citizens-tax-reduction
+  - label: "Property relief: St. Johns senior citizens tax reduction, official city page archived July 18 2019"
+    url: https://web.archive.org/web/20190718090011id_/http://www.stjohns.ca/living-st-johns/city-services/assessment-and-taxation/senior-citizens-tax-reduction
+  - label: "Property relief: St. Johns 2019 tax resolutions, residential rate and seniors reduction"
+    url: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
 additionalTax:
   program: nl-deficit-reduction-levy
   params:

@@ -532,9 +532,14 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
         ),
         "Manitoba property credits",
       );
-  const mbDescription =
-    mbHomeowners?.program === "mb-homeowners-school-tax-credit" &&
-    mbRenters?.program === "mb-renters-affordability-senior"
+  const mbHistorical = mbRelief.find(
+    r =>
+      r.program === "mb-education-property-senior-occupancy" || r.program === "mb-education-property-senior-school-tax",
+  );
+  const mbDescription = mbHistorical
+    ? `Manitoba's historical education property tax credit (ordinary ceiling ${money(mbHistorical.params.ordinary)}, senior ceiling ${money(mbHistorical.params.seniorMax)} before the income reduction), ${mbHistorical.params.schoolTaxFactor < 1 ? `school tax rebate (${rate(1 - mbHistorical.params.schoolTaxFactor)} of estimated school taxes), ` : ``}seniors school rebate and statutory school credit for eligible owners aged 55+, ${mbHistorical.program === "mb-education-property-senior-occupancy" ? (mbHistorical.params.schoolTaxFactor === 1 ? `${rate(mbHistorical.params.rentShare)} of rent paid for renters, capped at ${money(mbHistorical.params.ordinary)}` : `rent-based EPTC up to ${money(mbHistorical.params.ordinary)}, ${rate(mbHistorical.params.schoolTaxFactor * mbHistorical.params.rentShare)} of rent paid before applying the cap`) : "with a separate renters credit"}. School tax is estimated only on the default-city bill; advance, part-year and due-date exceptions use separate facts. Rent Assist and social-assistance adjustments are not modelled`
+    : mbHomeowners?.program === "mb-homeowners-school-tax-credit" &&
+        mbRenters?.program === "mb-renters-affordability-senior"
       ? `Manitoba's homeowners affordability credit (up to ${money(mbHomeowners.params.max)} of school taxes), seniors school tax rebate and renters affordability credit (up to ${money(mbRenters.params.ordinary)}, more for seniors)`
       : mb?.program === "mb-school-tax-credits-rent-share" && mb.params.schoolRebateRate === 0
         ? `Manitoba's education property tax credit (up to ${money(mb.params.educationCreditMax)} of school taxes for owners, or ${rate(mb.params.renterShare)} of rent paid for renters, capped at ${money(mb.params.renterMax)})`
@@ -560,7 +565,7 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
   const estimates = [
     sk.estimated &&
       `Saskatchewan's low-income tax credit includes estimated parameters; its modelled reduction rate is ${rate(sk.params.rate)}`,
-    mbHomeowners
+    mbHomeowners || mbHistorical
       ? "Manitoba's school tax on a default-city home is estimated from the reference division's mill rate"
       : mb?.estimated &&
         (mb.program === "mb-school-tax-credits" || mb.program === "mb-school-tax-credits-rent-share"

@@ -65,6 +65,18 @@ childcareCredit:
       - [101490, 0.70]
       - [.inf, 0.67]
 
+# Historical relief: docs/verification/310-history/QC.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: Grant for seniors to offset a municipal tax increase
+    program: qc-senior-municipal-tax-increase-grant
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 65
+      ownershipYears: 15
+      familyIncomeLimit: 53300
+      newRollMaximum: 500
 sources:
   - label: "Revenu Québec 2021 Schedule Q, transferor age, line 122 base and maximum share"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.Q-V(2021-12).pdf
@@ -102,6 +114,10 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: 2021 chapter 14 section 13: retroactive technical correction of grant cap"
+    url: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/Recueil_PL74_2021c14_public.pdf
+  - label: "Property relief: TP-1029.TM-V (2020-11): 2021 municipal grant on 2020 return"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2020-11).pdf
 driving:
   distance: 14800
   estimated: true

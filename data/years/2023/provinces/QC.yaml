@@ -66,6 +66,18 @@ childcareCredit:
       - [110880, 0.70]
       - [.inf, 0.67]
 
+# Historical relief: docs/verification/310-history/QC.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: Grant for seniors to offset a municipal tax increase
+    program: qc-senior-municipal-tax-increase-grant
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 65
+      ownershipYears: 15
+      familyIncomeLimit: 58200
+      newRollMaximum: 500
 sources:
   - label: "Revenu Québec 2023 Schedule Q, transferor age, line 122 base and maximum share"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.Q-V(2023-12).pdf
@@ -102,6 +114,8 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: TP-1029.TM-V (2022-12): 2023 municipal grant on 2022 return"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2022-12).pdf
 driving:
   distance: 14800
   estimated: true

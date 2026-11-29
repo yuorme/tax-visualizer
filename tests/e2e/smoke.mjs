@@ -27,6 +27,7 @@ import { PENSION_SPLIT_RESPONSIVE_STEPS } from "./pension-splitting.mjs";
 import { PORTFOLIO_RESPONSIVE_STEPS, PORTFOLIO_STEPS } from "./portfolio.mjs";
 import {
   checkAtlanticRelief,
+  checkHistoricalRelief,
   checkOntarioQuebecRelief,
   checkPropertyRelief,
   checkTerritorialRelief,
@@ -1055,6 +1056,10 @@ for (const width of [1000, 430, 375]) {
         ],
         ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
         ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
+        [
+          "Historical property relief: advance, carryover, January eligibility and co-operative grant",
+          checkHistoricalRelief,
+        ],
       ],
     });
     check(`${width}px ${colorScheme}, property relief`, width, propertyRelief);

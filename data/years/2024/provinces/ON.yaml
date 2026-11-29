@@ -45,6 +45,59 @@ childcareCredit:
   # ON479-A: each income step or part thereof reduces the credit rate.
   params: {fullThrough: 20000, maxRate: 0.75, decrement: 0.02, steps: [[40000, 2500], [60000, 5000], [150000, 3600]]}
 
+# Historical relief: docs/verification/310-history/ON.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: Ontario senior homeowners' property tax grant
+    program: ontario-senior-homeowners-property-grant
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 64
+      maximum: 500
+      rate: 0.0333
+      threshold:
+        single: 35000
+        couple: 45000
+      cutoff:
+        single: 50000
+        couple: 60000
+      minimum:
+        amount: 25
+        payableAbove: 0.5
+  - name: Ontario energy and property tax credit
+    program: ontario-energy-property-tax-credit-senior-overlap
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 64
+      rentShare: 0.2
+      energyMax: 277
+      propertyBase: 589
+      propertyRate: 0.1
+      propertyMax: 555
+      rate: 0.02
+      thresholdSingle: 34661
+      thresholdFamily: 41594
+  - name: Toronto property tax increase cancellation
+    program: toronto-property-tax-increase-cancellation
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      allowanceAge: 60
+      incomeLimit: 57112
+      assessmentLimit: 975000
+      minimum: 10
+      firstTimeIncreaseRate: 0.095
+  - program: toronto-co-operative-housing-property-tax-grant
+    name: Toronto co-operative housing property tax grant
+    scope: municipal
+    params:
+      seniorAge: 65
+      allowanceAge: 60
+      incomeLimit: 57112
+      amount: 50
 sources:
   - label: "2024 ON senior credits — 196-on-s2"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-s2/5006-s2-24e.pdf
@@ -83,6 +136,32 @@ sources:
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: Plan to Protect Ontario Act (Budget Measures), 2025 (No. 2), S.O. 2025, c.15: Schedule 17"
+    url: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/s25015
+  - label: "Property relief: O. Reg. 37/09, General: property relief excerpts current"
+    url: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/regulation/090037
+  - label: "Property relief: 2024 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or
+      common law seniors who have or do not have children"
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2024-ontario-energy-property-tax-credit-oeptc-calculation-sheet-married-common-law-seniors-who-have-do-not-have-children.html
+  - label: "Property relief: 2024 Ontario energy and property tax credit (OEPTC) calculation sheets"
+    url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2024-ontario-energy-property-tax-credit-oeptc-calculation-sheets.html
+  - label: "Property relief: 2024 Ontario energy and property tax credit (OEPTC) -"
+    url: https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc24_clc_ss-eng.pdf
+  - label: "Property relief: Application for the 2024 Ontario Trillium Benefit and Ontario Senior Homeowners' Property
+      Tax Grant"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-23e.pdf
+  - label: "Property relief: Descriptions of the Tax Provisions Listed in the Taxation Transparency Report, 2024"
+    url: https://budget.ontario.ca/2024/fallstatement/provisions.html
+  - label: "Property relief: Taxation Act, 2007: Ontario property relief excerpts, v60"
+    url: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/07t11/v60
+  - label: "Property relief: Budget Implementation Including Property Tax Rates, User Fees and Related Matters"
+    url: https://www.toronto.ca/legdocs/mmis/2024/cc/bgrd/backgroundfile-243001.pdf
+  - label: "Property relief: 2024 City of Toronto Budget Summary"
+    url: https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf
+  - label: "Property relief: By-law 107-2025"
+    url: https://www.toronto.ca/legdocs/bylaws/2025/law0107.pdf
+  - label: "Property relief: By-law 819-2024"
+    url: https://www.toronto.ca/legdocs/bylaws/2024/law0819.pdf
 driving:
   distance: 16200
   estimated: true

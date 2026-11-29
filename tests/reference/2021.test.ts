@@ -158,16 +158,8 @@ test("2021 historical NS, MB and NWT benefits match published formulas", () => {
   near(ns(25_999, 3), 2650, "full ordered NS amounts");
   near(ns(26_000, 3), 1787.5, "only later children halved");
   near(ns(34_000, 3), 0, "NS upper boundary");
-  const mb = creditsOf(y.federal, prov("MB"), {
-    famNet: 0,
-    famEmp: 0,
-    couple: false,
-    kids: 0,
-    ppl: [blank(0)],
-    propTax: 0,
-    rent: 1000,
-  });
-  near(mb.find(([name]) => name === "Renters tax credit")?.[1] ?? NaN, 150, "20% times75% rental share");
+  const mb = compute(y, prov("MB"), single(0, { rent: 1000 / 12 })).credits;
+  near(mb.find(([name]) => name === "Education property tax credit")?.[1] ?? NaN, 150, "20% times75% rental share");
   const nt = (net: number, kids: number, u6: number) =>
     provincialChildBenefit(prov("NT").childBenefit, net, 0, kids, false, u6);
   near(nt(30_000, 3, 2), 2119, "separate age groups");

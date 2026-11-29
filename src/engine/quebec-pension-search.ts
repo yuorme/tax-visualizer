@@ -129,7 +129,11 @@ export function quebecElectionCostBound(
   const qcCare = p.childcareCredit?.program === "quebec-childcare" ? p.childcareCredit.params : undefined;
   const qcCareCosts = bas.breakdown.childcareCredit?.allowedExpenses ?? 0;
   const error = electionLedgerRoundoff(bas, grantAmount, Math.max(proxyCare.eligibleExpenses, qcCareCosts));
-  const grantRule = p.propertyRelief?.find(r => r.program === "qc-senior-municipal-tax-increase-grant");
+  const grantRule = p.propertyRelief?.find(
+    r =>
+      r.program === "qc-senior-municipal-tax-increase-grant" ||
+      r.program === "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+  );
   const scheduleF = p.healthServicesFund?.params;
 
   const careDeduction = (pre: Bound[], supplements: Bound[]) => {

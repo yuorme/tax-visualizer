@@ -43,6 +43,17 @@ childcareCredit:
   # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
   params: {}
 
+# Historical relief: docs/verification/310-history/NL.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      survivorAge: 60
+      rate: 0.25
 sources:
   - {label: "Childcare: 5001-PC(E) 33", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-22e.pdf"}
   - {label: "Childcare: CRA Schedule NL(S2) 2022: provincial amounts transferred from spouse", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-22e.pdf"}
@@ -87,6 +98,16 @@ sources:
     url: https://www.assembly.nl.ca/business/electronicdocuments/PUBAnnualReport2023-24.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: St. Johns senior citizens tax reduction application, updated December 29 2022"
+    url: https://media-003-ca.cdn.govstack.com/stjohns-ca/media/piwpikk3/senior-citizens-tax-reduction.pdf
+  - label: "Property relief: St. Johns December 13 2021 minutes adopting 2022 tax resolutions"
+    url: https://pub-stjohns.escribemeetings.com/Meeting.aspx?Id=f7659c57-6178-44b4-92e6-83a0990b6269&Agenda=PostMinutes&lang=English
+  - label: "Property relief: St. Johns senior citizens tax reduction, official city page archived January 17 2022"
+    url: https://web.archive.org/web/20220117100550id_/https://www.stjohns.ca/living-st-johns/your-property/taxation/senior-citizens-tax-reduction
+  - label: "Property relief: St. Johns 2021 notice automatically extending senior citizen tax reduction into 2022"
+    url: https://web.archive.org/web/20210909004750id_/http://www.stjohns.ca/media-release/senior-citizen-tax-reduction-automatically-extended-0
+  - label: "Property relief: St. Johns 2019 tax resolutions, residential rate and seniors reduction"
+    url: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
 driving:
   distance: 15100
   estimated: true

@@ -27,6 +27,18 @@ childBenefit:
     over6More: 293
     fullUpTo: 30000
     endsAt: 80000
+# Historical relief: docs/verification/310-history/NT.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: nwt-yellowknife-senior-property-relief
+    name: Yellowknife seniors' property tax relief
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      municipalRate: 0.5
+      municipalMaximum: 1000
+      territorialMatch: 1
 sources:
   - label: "2021 NT senior credits — 196-nt-guide"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5012-pc/5012-pc-21e.pdf
@@ -68,6 +80,12 @@ sources:
     url: https://www.iti.gov.nt.ca/fr/file/1216
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: 2021"
+    url: https://www.yellowknife.ca/consolidated-2021-budget?download=
+  - label: "Property relief: 2024"
+    url: https://www.yellowknife.ca/consolidated-2024-budget?download=
+  - label: "Property relief: Statutes of the Northwest Territories - 2024 Tables 1-4"
+    url: https://gnwt.ca/sites/default/files/legacy_justice/files/annual-statutes/2024/tables_english.pdf
 driving:
   distance: 11000
   estimated: true
