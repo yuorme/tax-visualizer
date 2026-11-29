@@ -171,18 +171,15 @@ export const SELF_EMPLOYMENT_STEPS = [
     },
   ],
   [
-    "business: unsupported selected years visibly exclude retained profit, including explicit zero",
+    "business: every historical year includes retained profit and explicit zero",
     async p => {
-      for (const profit of [75000, 0]) {
-        await load(p, { year: 2024, people: [{ ord: 30000, selfEmployment: profit }] });
-        await chart(p, 2024, [blank(30000)]);
-        assert.equal(await p.locator("#self-employment-gate").isVisible(), true);
-        assert.match(await p.textContent("#self-employment-gate"), /2025 and 2026 only.*exclude/);
-        assert.equal((await saved(p)).people[0].selfEmployment, profit);
-        await p.selectOption("#tax-year", "2025");
-        await settle(p);
-        assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
-        await chart(p, 2025, [{ ...blank(30000), selfEmployment: profit }]);
+      for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+        for (const profit of [75000, 0]) {
+          await load(p, { year, people: [{ ord: 30000, selfEmployment: profit }] });
+          await chart(p, year, [{ ...blank(30000), selfEmployment: profit }]);
+          assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
+          assert.equal((await saved(p)).people[0].selfEmployment, profit);
+        }
       }
     },
   ],
@@ -199,7 +196,7 @@ export const SELF_EMPLOYMENT_STEPS = [
       for (const mode of ["nominal", "real"]) {
         await p.click(`#history-${mode}`);
         await settle(p);
-        const expected = [2025, 2026]
+        const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
           .flatMap(
             year =>
               historyComparison(
@@ -217,7 +214,8 @@ export const SELF_EMPLOYMENT_STEPS = [
             rate(row.provinces[0].rate),
           ]);
         assert.deepEqual(await historyRows(p), expected);
-        assert.match(await tip(p, "#history-info"), /Self-employment is modelled only for 2025 and 2026/);
+        assert.doesNotMatch(await tip(p, "#history-info"), /Retirement-age CPP\/QPP is modelled only/);
+        assert.match(await tip(p, "#history-info"), /Age and pension credits are modelled for 2019–2026 only/);
       }
       await load(p, {
         people: [{ ord: 0, selfEmployment: 75000 }],
@@ -269,7 +267,7 @@ export const SELF_EMPLOYMENT_STEPS = [
       await p.selectOption("#tax-year", "2024");
       await p.click("#view-history");
       await p.click("#history-nominal");
-      const expected = [2025, 2026]
+      const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
         .flatMap(
           year =>
             historyComparison(
@@ -289,11 +287,7 @@ export const SELF_EMPLOYMENT_STEPS = [
           row.provinces[0].tax < 0 ? `−${money(-row.provinces[0].tax)}` : money(row.provinces[0].tax),
           rate(row.provinces[0].rate),
         ]);
-      assert.deepEqual(
-        await historyRows(p),
-        expected,
-        "history earnings include profit even from an unsupported selected year",
-      );
+      assert.deepEqual(await historyRows(p), expected, "history earnings include profit in every supported year");
     },
   ],
   [
@@ -343,7 +337,7 @@ export const SELF_EMPLOYMENT_STEPS = [
 
 export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
   [
-    "layout: business input, contribution tooltip and unsupported-year notice fit",
+    "layout: business input and contribution tooltip fit in historical years",
     async p => {
       await load(p, { people: [{ ord: 30000, selfEmployment: 45000.25 }] });
       assert.equal(await p.locator("#self-employment").isVisible(), true);
@@ -362,7 +356,7 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       await tip(p, '[aria-label="About self-employment contributions"]');
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await p.selectOption("#tax-year", "2024");
-      assert.equal(await p.locator("#self-employment-gate").isVisible(), true);
+      assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
     { contrast: true },

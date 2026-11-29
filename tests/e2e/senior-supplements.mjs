@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money } from "../../src/ui/notes.ts";
+import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
 
@@ -73,6 +74,39 @@ async function cashSupplement(p, year, code, people, extra = {}) {
 
 export const SENIOR_SUPPLEMENT_STEPS = [
   [
+    "supplements: historical schedules reconcile and missing schedules have visible coverage notices",
+    async p => {
+      for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+        const people = [adult(70, { oas: true, gis: true })];
+        await scenario(p, year, people);
+        await cashSupplement(p, year, "ON", people);
+        await cashSupplement(p, year, "BC", people);
+        assert.match(await p.textContent("#senior-benefit-gate"), /Yukon/);
+        if (year === 2021) {
+          assert.match(await p.textContent("#senior-benefit-gate"), /Nunavut \(2021\)/);
+          await p.selectOption("#dest", "NU");
+          assert.equal(
+            await detailRow(p, "Provincial seniors' supplements").locator("td").nth(2).textContent(),
+            "not modelled",
+          );
+        }
+        if (year >= 2020 && year <= 2023)
+          assert.match(
+            await p.textContent("#public-pension-gate"),
+            /exclude other temporary senior payments and provincial top-ups/,
+          );
+        if (year === 2024)
+          assert.match(
+            await p.textContent("#senior-benefit-gate"),
+            /exclude provincial temporary and one-time top-ups/,
+          );
+      }
+      await p.click("#view-history");
+      assert.match(await p.textContent("#history-public-pension-gate"), /Nunavut \(2021\)/);
+      assert.match(await p.textContent("#history-public-pension-gate"), /2024 results exclude provincial/);
+    },
+  ],
+  [
     "supplements: a cash supplement reconciles in the comparison row, ledger and net tax in both years",
     async p => {
       for (const year of [2025, 2026]) {
@@ -115,7 +149,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.setViewportSize({ width: size.width, height: 667 }); // tip() asserts the tooltip fits this height
       const text = await tip(p, '[data-note="seniorSupplements"]');
       for (const pattern of [
-        /2025 and 2026 only/,
+        /2019–2026 only/,
         /Ontario/,
         /no inputs/,
         /prior-year income/,
@@ -147,7 +181,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.locator("#history-info").focus();
       assert.match(
         await p.textContent("#tip"),
-        /Provincial seniors. supplements \(2025 and 2026 only\) are included in the figures where a program applies/,
+        /Provincial seniors. supplements \(2019–2026 only\) are included in the figures where a program applies/,
       );
       await p.keyboard.press("Escape");
       await p.locator("#history-info").blur();
@@ -182,6 +216,62 @@ export const SENIOR_SUPPLEMENT_STEPS = [
 ];
 
 export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
+  [
+    "history: supplement and property-relief omissions appear together and follow the credit switch",
+    async p => {
+      await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "NU", homeValue: 300000 });
+      await p.click("#view-history");
+      const notice = p.locator("#history-public-pension-gate");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const lastYear = await p.locator("#history-rows tr").last().getAttribute("data-year");
+        assert.equal(await notice.isVisible(), true);
+        assert.match(await notice.textContent(), /Nunavut \(2021\)/);
+        assert.match(
+          await notice.textContent(),
+          new RegExp(`Nunavut's property-tax relief is not modelled for 2019–${lastYear}; results exclude it`),
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      await p.click("#tab-credits");
+      await p.click('label[for="cred-toggle"]');
+      await settle(p);
+      assert.equal(await p.isChecked("#cred-toggle"), false);
+      assert.match(await notice.textContent(), /Nunavut \(2021\)/);
+      assert.doesNotMatch(await notice.textContent(), /property-tax relief/);
+      await p.click('label[for="cred-toggle"]');
+      await p.selectOption("#home", "NL");
+      await settle(p);
+      assert.doesNotMatch(await notice.textContent(), /property-tax relief is not modelled/);
+      await p.selectOption("#home", "NU");
+      await settle(p);
+      assert.match(await notice.textContent(), /Nunavut's property-tax relief is not modelled/);
+    },
+    { contrast: true },
+  ],
+  [
+    "history: PEI's omitted assessed seniors program is visible in both income modes",
+    async p => {
+      await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "PE" });
+      await p.click("#view-history");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const notice = p.locator("#history-public-pension-gate");
+        assert.equal(await notice.isVisible(), true);
+        assert.match(await notice.textContent(), /Prince Edward Island \(2019–2024\)/);
+        assert.match(
+          await notice.textContent(),
+          /PEI's assessed Seniors Independence Initiative is outside this model's scope/,
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+    },
+    { contrast: true },
+  ],
   [
     "layout: provincial seniors' supplements row, ledger and tooltips fit",
     async p => {

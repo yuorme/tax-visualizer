@@ -12,9 +12,9 @@ const { ChildcareModel } = await tsImport("../../src/ui/childcare.ts", import.me
 
 export async function checkHistoryCoverageNotes(p) {
   const provincialNotes = [
-    ["Quebec's Health Services Fund contribution", ["QC"]],
+    ["Quebec's Health Services Fund contribution", []],
     ["Manitoba's family tax benefit", []],
-    ["The provincial childcare tax credit", ["ON", "QC", "NL"]],
+    ["The provincial childcare tax credit", []],
   ];
   const codes = loadYear(Math.max(...listYears())).provinces.map(province => province.code);
   for (const mode of ["real", "nominal"]) {
@@ -38,10 +38,12 @@ export async function checkHistoryCoverageNotes(p) {
           `${province} ${mode}: province-specific coverage for ${name}`,
         );
       }
-      assert.ok(tip.includes("The federal childcare expense deduction is modelled only from 2025"));
-      assert.ok(tip.includes("Gasoline fuel tax (excluding carbon pricing) is modelled only from 2025"));
+      assert.doesNotMatch(tip, /The federal childcare expense deduction is modelled only from/);
+      assert.doesNotMatch(tip, /Quebec's Health Services Fund contribution is modelled only from/);
+      // #236: ordinary gasoline tax now covers every installed year, so it has no partial-coverage warning.
+      assert.doesNotMatch(tip, /Gasoline fuel tax \(excluding carbon pricing\) is modelled only from/);
       assert.ok(!tip.includes("carbon pricing is modelled only from 2025"));
-      assert.ok(tip.includes("year-to-year changes can also reflect model coverage"));
+      assert.doesNotMatch(tip, /year-to-year changes can also reflect model coverage/);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "tooltip fits the viewport");
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);

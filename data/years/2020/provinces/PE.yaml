@@ -24,6 +24,20 @@ credits:
     program: pei-sales-tax-credit
     params: {individual: 110, spouseOrDependant: 55, supplementRate: 0.005, supplementFrom: 30000, supplementMax: 55, rate: 0.02, threshold: 50000}
 sources:
+  - label: "CRA, PE return guide for 2020: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-20e.pdf
+  - label: "CRA, PE Schedule 2 for 2020: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-20e.pdf
+  - label: "Gasoline fuel tax: PEI Finance, Historical Rates of Gasoline Tax"
+    url: https://www.princeedwardisland.ca/sites/default/files/publications/fuel_tax_rates_-_historical.pdf
+  - label: "Gasoline fuel tax: PEI Municipal Government Act, municipal revenue powers (November 29, 2023 consolidation)"
+    url: https://www.princeedwardisland.ca/sites/default/files/legislation/m-12.1-municipal_government_act.pdf
+  - label: "Gasoline fuel tax: IRAC, Retail Petroleum Prices effective January 1, 2019"
+    url: https://irac.pe.ca/infocentre/documents/petroleumpriceseff190101.asp
+  - label: "Gasoline fuel tax: IRAC Order PW24-052, December 27, 2024 dealer and consumer prices"
+    url: https://irac.pe.ca/wp-content/uploads/PW24-052.pdf
+  - label: "Gasoline fuel tax: PEI Finance, Gasoline Tax Notice 302 (November 2019)"
+    url: https://www.princeedwardisland.ca/sites/default/files/publications/gtn_302_gas_tax_refund_jan_2020.pdf
   - {label: "CRA, PE428 for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-20e.pdf}
   - {label: "CRA, PE428 worksheet for 2020", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-d/5002-d-20e.pdf}
   - {label: "CRA, GST/HST historical rates and provincial sales-tax rates", url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html}
@@ -51,6 +65,9 @@ sources:
     url: https://www.princeedwardisland.ca/sites/default/files/legislation/i-01-income_tax_act.pdf
   - label: "Carbon history: PEI July4,2022 carbon and inflation payment examples — manual facts"
     url: https://www.princeedwardisland.ca/en/news/islanders-to-receive-inflationary-support-payment-this-week
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: none}
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: true, order: before-foreign-tax-credit}
 childAmount: {perChild: 1200, ages: under6}
 postDividendSurtax:
   program: pei-surtax
@@ -74,3 +91,14 @@ carbon:
     estimated: true
     method: 2021 Statistics Canada household natural gas and heating oil use averaged across all households; 0.0000 GJ gas and 35.2661 GJ oil, held constant across years; calendar-day rates and applicable heating exemptions. See carbon heating verification.
   rebates: []
+
+fuelTax: {gasoline: 0.0847}   # $ per litre; effective January 1, 2020; no Charlottetown surcharge
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 3764, threshold: 28019, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  lowIncomeSenior: {program: family-reduction-senior, params: {minimumAge: 65, amount: 250}}

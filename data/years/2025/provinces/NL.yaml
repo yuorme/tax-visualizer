@@ -39,7 +39,17 @@ childcareCredit:
 # The 7-cent temporary reduction leaves 7.5 cents per litre throughout 2025; extended March 3, 2025.
 fuelTax: {gasoline: 0.075}
 
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    # Principal residence/registered ownership assumed; GIS eligibility uses the current-income federal proxy.
+    estimated: true
+    params: {seniorAge: 65, survivorAge: 60, rate: 0.25}
+
 sources:
+  - {label: "St Johns official 2025 and 2026 property-tax rates and seniors discount", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/tax-rates/"}
+  - {label: "St Johns seniors tax reduction eligibility", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"}
   - {label: "Amounts that are not reported or taxed", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html"}
   - label: NLR 32/16 - Income Supplement and Seniors' Benefit Regulations under the Income Tax Act, 2000
     url: https://www.assembly.nl.ca/legislation/sr/regulations/rc160032.htm

@@ -1,0 +1,340 @@
+Title: 2025 TP-1 guide: childcare expenses, line 455 continuity check
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.G-V(2025-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 84badbd0c3e35d93d3ea2fd36470b7664f6552c1dca81e8aad3f569637d3317b
+Publication date modified: 2025-12-05
+PDF pages: 66-68 of 84
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 66 of 84 ---
+
+66
+2025 – GUIDE-V
+455 Tax credit for childcare expenses
+You can claim the refundable tax credit for childcare expenses
+if all of the following requirements are met:
+•• You were resident in Québec on December 31, 2025, or you were resident
+in Canada, outside Québec, on December 31, 2025, and you carried on
+a business in Québec in 2025.
+•• The childcare expenses were incurred for an eligible child (see the
+definition in Schedule C) while you or your spouse on December 31, 2025
+(see the definition at line 12), was:
+– carrying out the duties of an office or employment;
+– carrying on a business alone or as a partner actively engaged in the
+business;
+– practising a profession;
+– carrying out research under a grant;
+– actively seeking employment;
+– attending a secondary school or taking a course remotely or in person
+at a
+qualifiededucationalinstitution on a full-time or part-time basis;
+– receiving benefits under the Québec parental insurance plan (QPIP)
+or benefits related to a birth or adoption under the Employment
+Insurance plan.
+•• You or your spouse on December 31, 2025, paid childcare expenses
+for 2025 and the child was living with you (or with your spouse)
+at the time the expenses were incurred.
+•• The childcare services were provided in Canada by a person resident
+in Canada, and you paid the person only for services rendered
+in while you resided in Canada in 2025, unless you were living outside
+Canada temporarily.
+To claim the credit and calculate the amount to enter on line 455, complete
+Schedule C
+For examples of childcare expenses that do and do not qualify for the credit,
+see brochure IN-103-V,
+Refundable Tax Credit for Childcare Expenses
+Qualifiededucationalinstitution
+The following are qualified educational institutions:
+1. a university, college or other institution that offers a post-secondary
+program where you or your spouse was enrolled in a post-secondary
+program or occupational skills courses that are not at the post-
+secondary level;
+2 an institution recognized by us where you or your spouse was
+enrolled for the purpose of acquiring or upgrading skills necessary
+for a remunerated activity;
+3. a university outside Canada that you or your spouse attended full
+time for at least three consecutive weeks (the course of study must
+lead to a diploma);
+4. an institution in the United States where you or your spouse was
+enrolled in a post-secondary program, provided you lived in Canada
+near the U.S. border throughout 2025 and regularly commuted
+between your home and the institution.
+The qualified educational institutions referred to in points 1 and 2
+must be located in Canada, unless, during the period for which
+the childcare expenses were paid, you or your spouse was living outside
+Canada temporarily.
+NOTE
+We consider enrolment in a secondary school or in a course in person
+or remotely at a qualified educational institution to be:
+•• fulltime if you or your spouse was enrolled in an educational
+program of at least three consecutive weeks, in which students
+must devote at least 10 hours per week to courses or assignments
+related to the program;
+•• parttime if you or your spouse was enrolled in an educational
+program of at least three consecutive weeks, in which students
+must devote at least 12 hours per month to courses related
+to the program.
+NOTE
+Onlineandcorrespondencecourses
+You can take courses offered by a qualified educational institution
+at a distance without any virtual presence at a fixed time or interaction
+with the professor or the class being required. However, presence
+(either physical or virtual) is mandatory for courses offered by a
+secondary school.
+Child with a severe and prolonged impairment in mental
+or physical functions
+You must enclose form TP-752.0.14-V,
+Certificate Respecting an Impairment,
+if both of the following conditions are met:
+•• You or your spouse on December 31, 2025, paid childcare expenses for
+a child with a severe and prolonged impairment in mental or physical
+functions
+•• The expenses were more than:
+– $12,275 if the child was born after December 31, 2018;
+– $6,180 if the child was born before January 1, 2019
+You can enclose a copy of federal formT2201,
+Disability Tax Credit
+Certificate, instead of form TP-752.0.14-V, unless you are required to
+provide certification that, due to a chronic disease (other than type 1
+diabetes), the child undergoes therapy at least twice a week that is essential
+to the maintenance of one of their vital functions and that requires
+at least 14 hours per week. You do not have to enclose either form
+if you have already submitted form TP-752.0.14-V.
+If the child’s health has improved since you last filed a document certifying
+the impairment, you must inform us.
+RL-24 slip
+Your childcare provider must give you an RL-24 slip to keep as proof
+that you paid the expenses. Receipts for childcare services are nolonger
+accepted, except in a few specific cases (for example, when fees are paid
+to a childcare service provider outside Québec).
+Note that thereducedcontributionsetbythegovernment that you paid
+for childcare services isnotcovered by the tax credit.
+
+--- PDF page 67 of 84 ---
+
+67
+2025 – GUIDE-V
+Boarding school or camp
+The maximum you can claim for fees paid to a boarding school or camp
+that provides lodging is:
+•• $275 per week for an eligible child of any age who has a severe and
+prolonged impairment in mental or physical functions;
+•• $200 per week for an eligible child who was six or under on
+December 31, 2025;
+•• $125 per week for an eligible child over six years old on
+December 31, 2025, who
+– was under 16 at some point in the year; or
+– has a physical or mental infirmity other than a severe and prolonged
+impairment in mental or physical functions.
+The boarding school or camp must consider the applicable maximum
+when determining the amount to enter in box E of the RL-24 slip. If there
+is an error on your RL-24 slip, contact the boarding school or camp
+that issued it.
+Splitting the tax credit for childcare expenses
+If you and your spouse on December 31, 2025, want to split the tax credit
+for childcare expenses, you can jointly choose the amounts that will be
+attributed to each of you. To do so, you must each complete your
+own Schedule C and file it with your respective income tax returns.
+In Schedule C, you must enter the amount claimed by your spouse
+on December 31, 2025, and subtract it from the amount you are claiming.
+Note that if you received advance payments and you choose to split
+the tax credit with your spouse on December 31, 2025, the amount you are
+entitled to may be less than the advance payments you received.
+In this case, you may have to repay part of the advance payments
+you received.
+Advance payments of the tax credit
+for childcare expenses
+If you received advance payments of the tax credit for childcare expenses
+in 2025, enter on line 441 the amount from box C of your RL-19 slip.
+You were resident in Canada, outside Québec,
+on December 31, 2025, and you carried on a business
+in Québec in 2025
+If you were resident in Canada, outside Québec, on December 31, 2025,
+and you carried on a business in Québec in 2025, contact us for the specific
+rules that apply.
+Tax-exempt individuals
+Special rules apply if you or your spouse on December 31, 2025, was
+exempt from income tax because one of you worked for an international
+organization, the government of a foreign country or an office of a political
+subdivision of a foreign state recognized by the Ministère des Finances.
+For more information, contact us.
+You were resident in Canada for only part of the year
+Under certain conditions, you can claim the tax credit for childcare
+expenses if you were in one of the following situations:
+•• You were resident in Québec on the day you ceased to reside in Canada.
+•• You were resident in Canada, outside Québec, on the day you ceased
+to reside in Canada, and you carried on a business in Québec in 2025.
+If you were resident in Canada (outside Québec) on the day you ceased to
+reside in Canada and you carried on a business in Québec during the year
+before leaving Canada, special rules apply. Contact us for more information.
+If, for all or part of the year, you or your spouse on December 31, 2025,
+was not resident in Canada, you must include, in your family income
+(Part C of Schedule C), all of the income that you and your spouse earned,
+including income earned while you or your spouse was not resident
+in Canada.
+Allowance for or reimbursement of childcare expenses
+from the Ministère de l’Emploi et de la Solidarité sociale
+or the Ministère de l’Immigration, de la Francisation
+et de l’Intégration
+If you included allowances for or reimbursements of childcare expenses
+received from the Ministère de l’Emploi et de la Solidarité sociale or
+the Ministère de l’Immigration, de la Francisation et de l’Intégration in
+calculating your childcare expenses for a previous year, and you are
+required to repay those amounts, you can ask us to adjust your tax credit
+for childcare expenses for the year in which you received the allowance
+or reimbursement. If you want us to do so, complete and file form TP-1.R-V,
+Request for an Adjustment to an Income Tax Return
+456 Tax credits respecting the work premium
+Basic requirements
+To claim any of the refundable tax credits respecting the work premium
+(work premium, adapted work premium or supplement to the work premium
+[for former recipients of last-resort financial assistance or financial
+assistance under the Aim for Employment Program]), you must meet
+all of the following requirements:
+•• You were resident in Québec on December 31, 2025, and are a Canadian
+citizen, an Indian registered as such under the
+Indian Act, a permanent
+resident within the meaning of the
+Immigration and Refugee Protection
+Act or a person on whom Canada has conferred refugee protection under
+that Act.
+•• You were born before January 1, 2008 (or you were born after
+December 31, 2007, and one of the following applies to your situation:
+you had a spouse on December 31; you were the father or mother of
+a child who lived with you; or you were recognized as an emancipated
+minor by a competent authority such as a court).
+•• You or your
+spouse on December 31, if applicable, is reporting
+employment income, a research grant, Wage Earner Protection Program
+(WEPP) payments or income from a business that was carried on
+by you and/or your spouse, either independently or as a partner actively
+engaged in the business.
+•• You are not transferring an amount as a child 18 or over enrolled
+in post-secondary studies to your father or mother (lines 20.1 and 20.2
+of Schedule S).
+•• No one received the Family Allowance from Retraite Québec with
+regard to you, unless you turned 18 before December 1, 2025.
+•• No one designated you as a dependent child for purposes of the work
+premium or the adapted work premium (line 50 of Schedule P).
+•• You were not a
+full-time student (if you were a full-time student,
+you are not entitled to the tax credits respecting the work premium
+unless, on December 31, 2025, you were the mother or father
+of a child who lived with you).
+You cannot claim any of the tax credits respecting the work premium if
+you were confined to a prison or similar institution on December 31, 2025,
+and you were confined for more than 183 days in 2025.
+
+--- PDF page 68 of 84 ---
+
+68
+2025 – GUIDE-V
+SpouseonDecember 31
+(forpurposesofthetaxcreditsrespectingtheworkpremium)
+A spouse on December 31, 2025 (see the definition at line 12), who,
+at the end of that day:
+•• was resident in Québec; and
+•• was not confined to a prison or similar institution (or was confined
+to such an institution for fewer than 184 days in 2025).
+Full-timestudent
+A person who began a term of vocational training at the secondary level
+or post-secondary studies during the year, devoted at least nine hours
+per week to attending classes or completing assignments in the course
+of the program in which they were enrolled, and completed the term
+in question.
+NOTE
+If the person has a major functional deficiency within the meaning of
+the
+Regulation respecting financial assistance for education
+expenses, they must receive, as part of the program, at least 20 hours
+of instruction per month.
+Claiming the credits
+You can receive the work premium tax credits without completing
+Schedule P. However, completing it is the onlywaytomakesurethat
+you receivethefullamount you are entitled to
+Advance payments of the tax credits respecting
+the work premium
+If, in 2025, you received advance payments of any of the tax credits
+respecting the work premium (work premium, adapted work premium or
+supplement to the work premium [for former recipients of last-resort
+financial assistance or financial assistance under the Aim for Employment
+Program]), enter on line 441 the amount from box A (and, if applicable,
+the amount from box B) of your RL-19 slip.
+Designated dependent child
+For purposes of the work premium and adapted work premium,
+you can designate your child or that of your spouse on December 31
+as a dependent child if they are:
+•• a child for whom you or your spouse on December 31 received the
+Family Allowance payment from Retraite Québec for the last month
+of 2025;
+•• a child who was born after December 31, 2007, who was a full-time
+student pursuing vocational training at the secondary level or
+post-secondary studies in 2025, and for whom you or your spouse is
+claiming (or could have claimed, had the child not earned income)
+an amount for a child under 18 enrolled in post-secondary studies
+(line 21 of Schedule A);
+•• a child who was born before January 1, 2008, and who, in 2025,
+was a full-time student pursuing vocational training at the secondary
+level or post-secondary studies for which they received an RL-8 slip
+with an amount in box A; or
+•• a child who had not yet turned 18 at the end of 2025, who ordinarily
+lived with you, who does not have a child of their own whom they
+live with, and who is not recognized as an emancipated minor
+by a competent authority such as a court. If custody of the child is
+shared under a judgment or written agreement, the child is deemed
+to have ordinarily lived with you only if, for the last month of the year,
+you or your spouse had custody at least 40% of the time.
+You cannot designate as a dependent child a person who was confined
+to a prison or a similar institution on December 31, 2025, if they were
+confined for more than 183 days in 2025.
+Your designated dependent child cannot claim any of the tax credits
+respecting the work premium for the year.
+You or your spouse was not resident in Canada
+throughout the year
+If, for all or part of 2025, you or your spouse on December 31 (see the
+definition opposite) was not resident in Canada, you must take into
+account, in determining your family income, all of the income that you
+and your spouse earned, including income earned while you or your spouse
+was not resident in Canada.
+Supplement to the work premium
+(for former recipients of last-resort
+financial assistance or financial assistance
+under the Aim for Employment Program)
+Additional requirements
+You may be entitled to a supplement of $200 per month ifall of the following
+requirements are met:
+•• The month in question is included in a
+periodoftransitiontowork
+•• For at least 24 of the 30 months immediately preceding your period of
+transition to work, you received last-resort financial assistance
+or financial assistance under the Aim for Employment Program.
+•• Your employment income (plus, if applicable, the net income from
+a business that you carried on alone or as a partner actively engaged
+in the business) is at least $200 for the month.
+•• For the first month of your period of transition to work, you held a valid
+claim slip issued by the Ministère de l’Emploi et de la Solidarité sociale
+providing access to dental and pharmaceutical services.
+Periodoftransitiontowork
+A period:
+•• beginning on the first day of the month in which you stop receiving,
+because of work income earned by you or your spouse at the time:
+– last-resort financial assistance, or
+– financial assistance under the Aim for Employment Program; and
+•• endingno later than:
+– the last day of the eleventh month following that month, or
+– the last day of the month preceding the one for which you become
+eligible for the same financial assistance again.
+To claim the supplement to the work premium (for former recipients
+of last-resort financial assistance or financial assistance under the Aim
+for Employment Program), completeparts Dand FofSchedule P
+If you and your spouse on December 31 both received RL-5 slips with
+a number of months in box V, you must each complete your own
+Schedule P and enclose it with your respective returns.
+Work premium
+You are not entitled to the work premium if either of the following statements
+applies to your situation:
+•• You had a spouse on December 31 (see the definition opposite) and your
+work income (total of lines 29 and 49 of Schedule P) is $3,600 or less.
+•• You did not have a spouse on December 31 and your work income
+(line 29 of Schedule P) is $2,400 or less.

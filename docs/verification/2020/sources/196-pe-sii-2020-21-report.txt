@@ -1,0 +1,117 @@
+Title: PEI Social Development and Housing annual report 2020-2021, SII review and inventory
+URL: https://www.princeedwardisland.ca/sites/default/files/publications/20-21_annual_report_compiled_webfile.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 6ecb5be558bbbc69ef02b7577225ee7b41f43f5dd4d937cc63b370c86849f81f
+Publication date modified: 2023-11-03
+PDF pages: 8,10-11 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 17 ---
+
+SOCIAL DEVELOPMENT AND HOUSING
+Page 6
+Services Provided
+Child and Family Services
+The Child and Family Services Division provides a wide range of programs, services and
+resources to children and families across the province, including child protection services,
+group homes, foster care, adoption and parental and family supports.
+Social Programs
+The Social Programs Division provides services in such areas as Social Assistance,
+AccessAbility Supports, Child Care Subsidy and the Seniors Independence Initiative. The
+Social Programs Division also provides funding grants to community organizations to provide
+residential services for persons with disabilities.
+Housing Services
+The Housing Services Division provides services in the areas of affordable housing for seniors
+and families and supports emergency and transitional housing supports for Islanders in need.
+Housing Services also provides home renovation programs that support seniors and low-
+income families to make repairs that make their homes safer.
+Planning, Policy & Innovation
+The Planning, Policy and Innovation Division provides program analysis and evaluation,
+departmental reporting, federal/provincial/territorial relations, legislative coordination and
+emergency social services.
+Office of Seniors
+The Department of Social Development and Housing supports Island seniors through a variety
+of programs and services in addition to engagements with the Seniors’ Secretariat - a body
+created to provide policy and program advice to government and other organizations to
+improve the quality of life for seniors living in Prince Edward Island.
+
+--- PDF page 10 of 17 ---
+
+SOCIAL DEVELOPMENT AND HOUSING
+Page 8
+• Implementation of a provincial 211 service: Staff coordinated Government’s work
+with the United Way to implement a 211 service in Prince Edward Island. During the
+first year of operation, 211 supported approximately 31,600 Islanders though the
+multiplatform navigation services, with 3,200 callers being provided with 3,600
+referrals. During the COVID-19 pandemic response, 211 PEI was a critical service to
+Islanders.
+• Launch of a secure income pilot: In order to examine workable solutions to address
+poverty challenges experienced by some PEI residents, this pilot program provides
+financial assistance up to (80%) of Market Basket Measure (MBM) to people with
+severe limitations to entering the workforce. The pilot program is designed as a basic
+income model for vulnerable populations and is means tested. As of March 31, 2021,
+there were 100 clients in the program. The 2020-21 budget provided an additional $2.3
+million in funding to expand this pilot program.
+• Responses to COVID-19: The pandemic responses included temporary moratoriums
+on evictions on provincially owned social housing and providing $1.5 million in new
+funding for Temporary Rental Assistance Benefits. The Department ensured day-to-day
+operations remained consistent to deliver payments and services for Islanders in need.
+• Foster Care Review 2019: This comprehensive review facilitated by a committee
+including: departmental staff, foster families and representatives from First Nations
+identified 32 recommendations. As of March 31, 2021, seven recommendations were
+implemented, including a compensation review resulting in increased funding to foster
+parents effective March 1, 2021.
+• Seniors Independence Initiative: During the year, a review was undertaken to
+enhance the program to better address the needs of Island seniors. As a result of this
+review several changes were implemented including:
+o increasing the income thresholds and benefit caps;
+o improving access to services with more flexibility for seniors; and
+o including family members as eligible service providers as long as they don’t
+live in the same household.
+
+--- PDF page 11 of 17 ---
+
+SOCIAL DEVELOPMENT AND HOUSING
+Page 9
+Key Indicators
+Child and Family Services*
+Indicator 2018-2019 2019-2020 2020-2021
+Number of Child Protection Reports Received 3,801 3,763 3,861
+Number of Child Protection Investigations Opened 1,969 1,993 2,143
+Number of Children who Received Child Protection
+Services in Their Own Homes
+631 612 704
+Number of Children who Received Child Protection
+Services in the Legal Custody and Guardianship of
+the Director of Child Protection
+177 176 176
+Focused Intervention Services 579 592 636
+Average Number of Children in Care per Month 99 107 104
+Average Number of Foster Homes 104 69 77
+Number of Adoptions 15 9 12
+Number of Applications for Post Adoption Services 23 47 120**
+Post Adoption Services Provided 29 22 26
+*Some figures have been revised from previous annual reports
+** In Fall 2019, Government amended the Adoption Act to allow for open records. PEI’s adoption records were opened on
+January 31, 2021.
+Social Programs
+Indicator 2018-2019 2019-2020 2020-2021
+Yearly Average Social Assistance Cases1 3,872 3,597 3,178
+Individuals receiving Social Assistance1 6,011 5,632 4,798
+Children Under 18 receiving Social Assistance1 1,703 1,791 1,630
+Single Parents receiving Social Assistance1 619 630 554
+Single Persons receiving Social Assistance1 2,916 2,397 2,041
+Yearly Average Clients Accessing AccessAbility
+Supports
+1,495 1,761 1,888
+Yearly Average Children Accessing Child Care
+Subsidy
+1,059 1,699 1,572
+Yearly Average Seniors Accessing the Seniors
+Independence Initiative
+544 742 801
+School Age Autism Program1 NA NA 155
+Secure Income Pilot (New) NA NA 100
+1 as at Feb. 28.
+Note: These figures use a new reporting method from previous annual reports.

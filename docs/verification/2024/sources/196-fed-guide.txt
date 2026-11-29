@@ -1,0 +1,493 @@
+Title: CRA 2024 federal guide: age, pension and spouse credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803
+Publication date modified: 2025-02-12
+PDF pages: 30,40-41,43,57 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 30 of 57 ---
+
+canada.ca/fed-tax-information 30
+Note
+Gifts are not considered support.
+Line 30000 – Basic personal amount
+Enter the basic personal amount on line 30000 of your return.
+If your net income at line 23600 of your return is:
+● $173,205 or less, enter $15,705 on line 30000
+● $246,752 or more, enter $14,156 on line 30000
+Otherwise, complete the calculation using the Federal
+Worksheet to determine how much to claim.
+Claim the corresponding provincial or territorial
+non-refundable tax credit you are entitled to on line 58040
+of your provincial or territorial Form 428.
+Note
+Special rules apply to claims for this amount if you were
+bankrupt during the tax year or if you immigrate to or
+emigrate from Canada in the tax year. For information
+about these rules, contact the CRA.
+Line 30100 – Age amount
+Claim this amount if you were 65 years of age or older on
+December 31, 2024, and your net income (line 23600 of
+your return) is less than $102,925.
+If your net income was:
+● $44,325 or less, claim $8,790 on line 30100 of your
+return
+● more than $44,325 but less than $102,925, complete
+the chart for line 30100 on the Federal Worksheet to
+calculate your claim
+Enter your date of birth in the “Step 1 – Identification and
+other information” area on page 1 of your return.
+Claim the corresponding provincial or territorial
+non-refundable tax credit that you are entitled to on
+line 58080 of your provincial or territorial Form 428.
+Note
+Special rules apply to claims for this amount if you were
+bankrupt during the tax year or if you immigrate to or
+emigrate from Canada in the tax year. For information
+about these rules, contact the CRA.
+Tax tip
+You may be able to transfer all or part of your age
+amount to your spouse or common-law partner, or you
+may be able to claim all or part of their age amount.
+For more information, see line 32600.
+Line 30300 – Spouse or common-law partner
+amount
+Claim this amount if, at any time in the year, you supported
+your spouse or common law partner and their net income
+from line 23600 of their return (or the amount that it would
+be if your spouse or common-law partner filed a return) was
+less than your basic personal amount (plus $2,616 if your
+spouse or common-law partner was dependent on you
+because of an impairment in physical or mental functions).
+If you had to make support payments to your current or
+former spouse or common-law partner and you were
+separated for only part of 2024 because of a breakdown in
+your relationship, you can claim whichever amount is better
+for you:
+● the amount on line 22000 of your return for deductible
+support payments made in the year to your current or
+former spouse or common-law partner
+● the amount on line 30300 of your return for your spouse
+or common-law partner
+If you reconciled with your spouse or common-law partner
+and were living together on December 31, 2024, you can
+claim an amount on line 30300 of your return and any
+allowable amounts on line 32600 of your return.
+Only one spouse or common-law partner can claim the
+amount on line 30300 for each other for the same year.
+Notes
+Claim the corresponding provincial or territorial
+non-refundable tax credit that you are entitled to on
+line 58120 of your provincial or territorial Form 428.
+Special rules apply to claims for this amount if you were
+bankrupt during the tax year or if you immigrate to or
+emigrate from Canada in the tax year. For information
+about these rules, contact the CRA.
+Tax tip
+If you cannot claim the amount on line 30300 (or you
+have to reduce your claim) because of dividends your
+spouse or common-law partner received from taxable
+Canadian corporations, you may be able to reduce your
+tax if you report all of your spouse’s or common-law
+partner’s dividends. For more information, see line 12000.
+Net income of spouse or common-law partner
+The net income of your spouse or common-law partner is
+the amount that they enter on line 23600 of their return
+(or the amount that it would be if they filed a return).
+If you were living with your spouse or common-law partner
+on December 31, 2024, use their net income for the whole
+year even if you separated for part of the year (then you
+reconciled and started living together again in 2024), or you
+got married in 2024, or you became a common-law partner
+or started to live with your common-law partner again, in
+2024. For more information, see “Marital status” on page 7.
+If you separated in 2024 because of a breakdown in your
+relationship and were not back together on December 31,
+2024, reduce your claim by the amount of your spouse’s or
+common-law partner’s net income before the separation.
+How to claim this amount
+Complete the appropriate parts of Schedule 5, Amounts for
+Spouse or Common-Law Partner and Dependants, to
+calculate the amount to enter on line 30300 of your return.
+Only one spouse or common-law partner can claim this
+amount for each other for the same year.
+
+--- PDF page 40 of 57 ---
+
+canada.ca/fed-tax-information 40
+○ information that clearly identifies the vendor/contractor,
+their business address and, if applicable, their
+GST/HST registration number
+○ a description of the work done or services performed
+and the dates when the work was done or the services
+were performed
+To verify whether someone is registered for GST/HST,
+consult the GST/HST Registry.
+Line 31300 – Adoption expenses
+You can claim an amount for eligible adoption expenses
+related to the adoption of a child who is under 18 years of
+age at the time that the adoption order is issued or
+recognized by a government in Canada.
+The maximum claim for each child is $19,066.
+You can claim all of the eligible adoption expenses that you
+incurred but you have to claim them in the tax year that
+includes the end of the adoption period for the child.
+Eligible expenses
+Eligible adoption expenses include:
+● fees paid to an adoption agency licensed by a provincial
+or territorial government
+● court costs and legal and administrative expenses related
+to an adoption order for the child
+● reasonable and necessary travel and living expenses of
+the child and the adoptive parents
+● document translation fees
+● mandatory fees paid to a foreign institution
+● mandatory expenses paid for the child’s immigration
+● any other reasonable expenses related to the adoption
+required by a provincial or territorial government or an
+adoption agency licensed by a provincial or territorial
+government
+Reimbursement of an eligible expense
+You must reduce your eligible expenses by any
+reimbursements or other forms of assistance that
+you received.
+Adoption period
+The adoption period:
+● begins at the earliest of the following dates:
+○ when an application is made for registration with a
+provincial or territorial ministry responsible for adoption,
+or with an adoption agency licensed by a provincial or
+territorial government
+○ when an application related to the adoption is made to
+a Canadian court
+● ends at the latest of the following dates:
+○ when an adoption order is issued by, or recognized by,
+a government in Canada for that child
+○ when the child first begins to live permanently with you
+Completing your return
+Enter on line 31300 of your return the amount of eligible
+adoption expenses related to the adoption of a child who is
+under 18 years of age.
+The maximum claim for each child is $19,066.
+Notes
+Two individuals can split the amount if the total
+combined claim for eligible expenses for each child is not
+more than the amount before the split.
+Parents can claim whichever amount is less:
+● the expenses incurred for the entire adoption period
+● $19,066 in the tax year that the adoption period ends
+If, at the end of the year, you reside in Newfoundland and
+Labrador, Ontario, Manitoba, Alberta, British Columbia, or
+Yukon, claim the corresponding provincial or territorial
+non-refundable tax credit that you may be entitled to on
+line 58330 of your provincial or territorial Form 428.
+Line 31350 – Digital news subscription expenses
+You can claim up to $500 for amounts you paid in 2024 for
+qualifying subscription expenses.
+A qualifying subscription expense is the amount a
+subscriber paid in the year for a digital news subscription
+with a qualified Canadian journalism organization (QCJO)
+that does not hold a licence to carry on a broadcasting
+undertaking. To qualify, a digital news subscription must
+give access to digital content that is primarily written news.
+Only the individuals who entered into the agreement for the
+subscription can claim the expenses. If you and another
+person can claim the same qualifying subscription
+expenses, you can split the claim for those digital news
+subscription expenses. However, the total amount of your
+claim and the other person’s claim cannot be more than the
+maximum amount allowed for this credit.
+Note
+A digital news subscription may also give you access to
+non-digital content or content that comes from a partner
+organization of the QCJO that is not a QCJO. Only the
+cost of a comparable stand-alone digital subscription to
+the content of the QCJO will be eligible. If there is no
+comparable stand-alone digital subscription, only half of
+the amount paid is eligible.
+Line 31400 – Pension income amount
+You may be able to claim up to $2,000 if you reported
+eligible pension, superannuation or annuity payments on
+line 11500, line 11600 or line 12900 of your return.
+Eligibility
+You may be able to claim up to $2,000 if you reported:
+● eligible annuity or pension income (or both) on line 11500
+of your return
+● eligible pension income on line 11600 of your return
+
+--- PDF page 41 of 57 ---
+
+41 canada.ca/fed-tax-information
+● annuity payments on line 12900 of your return (box 16 of
+your T4RSP slips) if either:
+○ You were 65 years of age or older on December 31, 2024
+○ You received payments because of the death of your
+spouse or common-law partner
+For a list of eligible pension and annuity income, go
+to canada.ca/line-31400.
+Eligible pension income does not include any of the
+following income amounts:
+● foreign source pension income that is tax-free in Canada
+because of a tax treaty that allows you to claim a
+deduction on line 25600
+● income from a United States individual retirement
+arrangement (IRA) account
+● amounts from a RRIF included on line 11500 of your
+return that were transferred to an RRSP, another RRIF or
+an annuity
+If you and your spouse or common-law partner elected to
+split pension income, follow the instructions at Step 4 of
+Form T1032, Joint Election to Split Pension Income, to
+calculate the amount to enter on line 31400 of your and
+your spouse’s or common-law partner’s return.
+Note
+Amounts such as old age security benefits, Canada
+Pension Plan benefits, Quebec Pension Plan benefits,
+death benefits, retiring allowances, excess amounts from
+a RRIF transferred to an RRSP, another RRIF or an
+annuity, amounts shown in boxes 18, 20, 26, 28 and 34
+of your T4RSP slips, and amounts distributed from a
+retirement compensation arrangement shown on your
+T4A-RCA slips do not qualify for the pension
+income amount.
+Completing your return
+Complete the chart for line 31400 using your Federal
+Worksheet and enter the result on line 31400 of your return.
+Pension income splitting
+If you are electing to split your eligible pension income with
+your spouse or common-law partner, complete
+Form T1032, Joint Election to Split Pension Income, to
+calculate the amount to enter on line 31400 of your return.
+Tax tips
+You may be able to transfer all or part of your pension
+income amount to your spouse or common-law partner
+or claim all or part of their pension income amount. For
+more information, see line 32600.
+Claim the corresponding provincial or territorial
+non-refundable tax credit that you may be entitled to on
+line 58360 of your provincial or territorial Form 428.
+Line 31600 – Disability amount for self
+If you are eligible for the disability tax credit (DTC), you may
+be able to claim this amount if the CRA approved your
+Form T2201, Disability Tax Credit Certificate, that was
+certified by a medical practitioner.
+To be eligible, you must have had a severe and prolonged
+impairment in physical or mental functions during 2024.
+An impairment is prolonged if it has lasted, or is expected to
+last, for a continuous period of at least 12 months.
+If you were eligible for the disability tax credit for 2023 and
+still meet the eligibility requirements in 2024, you can claim
+this amount without sending the CRA a new Form T2201.
+However, you must send the CRA a new Form T2201 if the
+previous period of approval ended before 2024 or if the
+CRA asks you to.
+Tax tip
+If you or anyone else paid for attendant care or care in a
+facility, special rules may apply. For more information,
+see Guide RC4065, Medical Expenses.
+Supplement for children with disabilities
+If you were under 18 years of age at the end of 2024 and
+qualify for the disability amount, you may claim up to an
+additional $5,758.
+This supplement may be reduced if one of the following
+applies:
+● Someone claimed child care expenses (line 21400) or
+attendant care expenses (line 33099 or 33199) for you on
+their tax return
+● You claimed attendant care expenses (line 21500 or
+line 33099) on your tax return (to calculate your claim,
+complete the chart for line 31600 of your Federal
+Worksheet and enter the result on line 31600 of
+your return)
+For more information, see Guide RC4064,
+Disability-Related Information.
+Tax tip
+You may be able to transfer all or part of your disability
+amount (and, if it applies, the supplement) to your
+spouse or common-law partner (who would claim it on
+line 32600 of their return) or to another supporting
+person (who would claim it on line 31800 of their return).
+You may be able to claim all or part of the disability
+amount (and, if it applies, the supplement) transferred
+from your spouse or common-law partner on line 32600
+of your return or from another dependant on line 31800
+of your return.
+Line 31800 – Disability amount transferred
+from a dependant
+If your dependant is eligible for the disability tax credit
+(DTC) and does not need to claim all of the disability
+amount on line 31600 of their return to reduce their income
+tax, they may transfer it to you to claim on line 31800 of
+your return.
+A dependant can be:
+● your parent, grandparent, child, grandchild, brother,
+sister, aunt, uncle, niece, or nephew
+● your spouse’s or common-law partner’s parent,
+grandparent, child, grandchild, brother, sister, aunt, uncle,
+niece, or nephew
+
+--- PDF page 43 of 57 ---
+
+43 canada.ca/fed-tax-information
+Enter the eligible amount of interest paid on your student
+loans on line 31900 of your return.
+Line 32300 – Your tuition, education, and
+textbook amounts
+To claim an amount for tuition fees, you must have received
+an official tax receipt or one of the following completed
+forms from your educational institution:
+● Form T2202, Tuition and Enrolment Certificate
+● Form TL11A, Tuition and Enrolment Certificate –
+University Outside Canada
+● Form TL11C, Tuition and Enrolment Certificate –
+Commuter to the United States
+Note
+The federal education and textbook tax credits were
+eliminated in 2017. Only unused textbook amounts from
+before 2017 can be carried forward and claimed by
+the student.
+Complete Schedule 11, Federal Tuition, Education, and
+Textbook Amounts and Canada Training Credit, and enter
+the result on line 32300 of your return.
+For more information, go to canada.ca/line-32300 or see
+Guide P105, Students and Income Tax.
+Line 32400 – Tuition amount transferred from
+a child or grandchild
+You may be able to claim the transfer of all or part of the
+unused 2024 tuition amount from your child or grandchild,
+or their spouse or common-law partner.
+The maximum amount each student can transfer to you is
+$5,000 minus the amount that they used to reduce their
+own tax payable.
+The student must complete the “Transfer or carryforward of
+unused amount” section of their Schedule 11, Federal
+Tuition, Education, and Textbook Amounts and Canada
+Training Credit, to transfer an amount to you.
+The student must also designate and transfer the amount
+to you using any of the following forms that they received
+from their designated educational institution:
+● Form T2202, Tuition and Enrolment Certificate
+● Form TL11A, Tuition and Enrolment Certificate –
+University Outside Canada
+● Form TL11C, Tuition and Enrolment Certificate –
+Commuter to the United States
+If the amount being transferred to you is not shown on any
+of these forms, you should get a copy of the student’s
+official tuition fee receipt and keep it in case you are asked
+to provide it later.
+Notes
+The student must enter this amount on line 32700 of
+their federal Schedule 11. They may choose to transfer
+an amount that is less than the federal unused tuition
+amount available to transfer.
+You cannot claim this amount if the student’s spouse or
+common-law partner claimed an amount for the student
+on lines 30300, 30425 or 32600 of their return.
+Only one person can claim this transfer from a student;
+however, it does not have to be the same parent or
+grandparent who claims an amount on line 30400 or
+line 30450 of their return for the student.
+Line 32600 – Amounts transferred from your
+spouse or common-law partner
+You may be able to claim all or part of certain amounts that
+your spouse or common-law partner qualifies for if they do
+not need to use them to reduce their federal tax to zero.
+These amounts include:
+● the age amount if your spouse or common-law partner
+was 65 years of age or older (line 30100)
+● the Canada caregiver amount for infirm children under 18
+years of age (line 30500)
+● the pension income amount (line 31400)
+● the disability amount for self (line 31600)
+● tuition, education and textbook amounts (line 32300) that
+your spouse or common-law partner designates to you
+(the maximum amount your spouse or common-law
+partner can transfer to you is $5,000 minus the current
+year amounts they use, even if there is still an
+unused part)
+Note
+Your spouse or common-law partner cannot transfer to
+you any tuition, education or textbook amounts carried
+forward from a previous year. If you were separated
+because of a breakdown in your relationship for a period
+of 90 days or more including December 31, 2024, your
+spouse or common-law partner cannot transfer any
+unused amounts to you.
+Complete Schedule 2, Federal Amounts Transferred from
+your Spouse or Common-law Partner, and enter the result
+on line 32600 of your return.
+Enter your marital status and information about your spouse
+or common-law partner (including their net income even if it
+is “0”) on page 1 of your return.
+Complete Schedule S2, Provincial or Territorial Amounts
+Transferred from your Spouse or Common-Law Partner, to
+claim the corresponding provincial or territorial
+non-refundable tax credit. Enter the result on line 58640 of
+your provincial or territorial Form 428.
+Disability amount
+If the amount on line 32600 includes a new claim for the
+disability amount, attach a completed and certified
+Form T2201, Disability Tax Credit Certificate.
+Before assessing your return, the CRA will review your
+claim to see if your spouse or common-law partner is
+eligible for the disability tax credit.
+If your spouse or common-law partner was eligible for 2023
+and still meets the requirements for 2024, you do not need
+to send the CRA a new Form T2201. However, you must
+
+--- PDF page 57 of 57 ---
+
+57 canada.ca/fed-tax-information
+Retirement income summary table
+Use the following table to find out where to report your retirement income on your return.
+If you entered an amount on line 11500 of your return, you are eligible for pension income splitting (lines 11600 and 21000)
+and the pension income amount (line 31400).
+Use the chart for line 31400 of the Federal Worksheet to calculate the amount to enter on line 31400 of your return or on
+line 1 of your Form T1032, Joint Election to Split Pension Income, if applicable.
+Slip Box number Conditions Report on
+T3 Box 31 None line 11500
+Boxes 22, 26 None line 13000
+T4 Boxes 66, 67 None line 13000
+T4A Box 016 None line 11500
+Boxes 018(1), 106 None line 13000
+(1) Lump-sum payments from an SPP or money purchase RPP are reported on line 11500 of your return if you are 65 years
+of age or older on December 31, 2024, or you received the amount upon the death of your spouse or common-law
+partner. In all other cases, report the amount on line 13000 of your return.
+Boxes 024, 194 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+All other cases line 13000
+Box 133 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+Variable payment life annuity payments out of a money purchase RPP line 11500
+All other cases line 13000
+T4A(OAS) Box 18 None line 11300
+T4A(P) Box 20 None line 11400
+T4A-RCA Boxes 14, 16, 18, 20 None(2) line 13000
+(2) If there is an amount in box 17 of your T4A-RCA slip, it is already included in box 16 and is eligible for pension
+income splitting.
+T4RIF Boxes 16, 22 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+If the amount in box 22 is negative line 23200
+All other cases line 13000
+Box 18 See Information Sheet RC4178, Death of a RRIF Annuitant, PRPP Member, or ALDA
+Annuitant
+line 13000
+T4RSP Box 16 ● You were 65 or older on December 31, 2024;(3) or
+● You received the amount upon the death of your spouse or common-law partner(3)
+line 12900
+All other cases line 12900
+(3) This amount is eligible for pension income splitting and the pension income amount.
+Boxes 18, 20, 22,
+26, 28
+None line 12900
+If the amount in box 28 is negative line 23200
+Box 34 See Information Sheet RC4177, Death of an RRSP Annuitant line 12900
+T5 Box 19 ● You were 65 or older on December 31, 2024; or
+● You received the amount upon the death of your spouse or common-law partner
+line 11500
+All other cases line 12100

@@ -10,7 +10,6 @@ import {
   type Person,
   UnsupportedSeniorCreditsError,
 } from "../src/engine/index.ts";
-import { UnsupportedRetirementPayrollError } from "../src/engine/payroll.ts";
 
 const input = (people: Partial<Person>[], extra: Partial<Household> = {}): Household => ({
   people: people.map(p => ({ ...blank(0), ...p })),
@@ -71,7 +70,7 @@ for (const c of fixture.cases) {
 }
 
 test("line 431 needs neither historical senior data nor permission to accept unsupported senior inputs", () => {
-  for (const [year, y] of years) {
+  for (const y of years.values()) {
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const h = input([{ ed: 20000 }, { oth: 40000, ed: 2000 }]);
@@ -81,16 +80,11 @@ test("line 431 needs neither historical senior data nor permission to accept uns
     const q = without.provinces.find(p => p.code === "QC");
     assert.ok(q);
     assert.deepEqual(compute(without, q, h), compute(y, p, h));
-    if (year < 2025) {
-      assert.throws(
-        () => household(y, p, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])),
-        UnsupportedRetirementPayrollError,
-      );
-      assert.throws(
-        () => household(y, p, input([{ ed: 20000, retirementIncome: [] }, { oth: 40000 }])),
-        UnsupportedSeniorCreditsError,
-      );
-    }
+    assert.doesNotThrow(() => household(without, q, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])));
+    assert.throws(
+      () => household(without, q, input([{ ed: 20000, retirementIncome: [] }, { oth: 40000 }])),
+      UnsupportedSeniorCreditsError,
+    );
   }
 });
 

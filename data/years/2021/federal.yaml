@@ -1,5 +1,5 @@
 # Federal parameters for 2021. Recurring benefits use July 2021–June 2022 amounts, applied to current-year
-# income. Extraordinary pandemic-support payments (including the young-child supplement) are excluded.
+# income. The older-seniors grant is separate; other pandemic support (including the young-child supplement) is excluded.
 # Calendar-year carbon records are in each province.
 year: 2021
 
@@ -25,9 +25,61 @@ investment:
 
 rrsp: {rate: 0.18, limit: 27830}
 
+# T1032, step 2: one joint election, up to half the eligible pension income (not indexed).
+pensionSplitting:
+  program: t1032-pension-election
+  params: {maximumShare: 0.5}
+
 # T4127 payroll caps/rates; ESDC's October–December 2021 table separates base and additional contributions.
 # CPP2/QPP2 do not exist yet: no second band and zero second additional rate.
 payroll:
+  # Reviewed #237 Schedule 8 and Quebec R/10; direct component rates, not rounded form ratios.
+  selfEmployment:
+    program: self-employment-payroll
+    params:
+      contributionShares: 2
+      baseCreditShare: 0.5
+      contributionStartAge: 18
+      cppStopAge: 70
+      qppStopAge: null # No upper-age cessation before 2024.
+      qpip: {rate: 0.00878, minimumIncome: 2000, deductionShare: 0.43736}
+      # Timing for explicit business inputs; employee-only historical coverage belongs to #239.
+      retirement:
+        cpp:
+          program: cpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 70
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+        qpp:
+          program: qpp-no-retirement-stop
+          params: {contributionStartAge: 18}
+  # Employee timing: reviewed #239 annual Schedule 8 and Quebec employer guide.
+  employeeRetirement:
+    cpp:
+      program: cpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 70
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+    qpp:
+      program: qpp-no-retirement-stop
+      params:
+        contributionStartAge: 18
+        # Future delivery validity only; no election removes this year's compulsory wages.
+        futureElection:
+          program: qpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 72
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+            electionsFromYear: 2024
   cpp: {exempt: 3500, ympe: 61600, yampe: 61600, base: 0.0495, enh1: 0.005, enh2: 0}
   qpp: {exempt: 3500, ympe: 61600, yampe: 61600, base: 0.054, enh1: 0.005, enh2: 0}
   ei: {maxInsurable: 56300, rate: 0.0158, quebecRate: 0.0118}
@@ -68,7 +120,139 @@ workersBenefit: # Published 2021 Schedule 6; disability supplement excluded.
     parent: [0.20, 2400, 10982, 12402.83]
     coupleKids: [0.239, 3600, 17005.983263598326, 19051.09]
 
+childcare:
+  program: federal-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 8000
+    annualOther: 5000
+    annualDisability: 11000
+    earnedNumerator: 2
+    earnedDenominator: 3
+    benefitChildUnder: 18
+    benefitYoungUnder: 6
+
+# Full resident GIS and spouse Allowance; published monthly rates, current-income proxy.
+gisAllowance:
+  program: gis-allowance-income-bands
+  estimated: false
+  params:
+    allowanceMinimumAge: 60 # not indexed
+    allowanceEndAge: 65 # not indexed
+    effectiveMonthOffset: 1 # not indexed
+    earningsExemption: 5000 # not indexed
+    partialExemptionRange: 10000 # not indexed
+    partialExemptionRate: 0.5
+    excessDividendCreditMultiplier: 3 # not indexed
+    singleIncomeStep: 24 # not indexed
+    coupleIncomeStep: 48 # not indexed
+    singleTopUpThreshold: 2000 # not indexed
+    coupleTopUpThreshold: 4000 # not indexed
+    singleTopUpStep: 48 # not indexed
+    coupleTopUpStep: 96 # not indexed
+    monthlyReduction: 1 # not indexed
+    pensionRounding: 4 # not indexed
+    allowancePensionRounding: 3 # not indexed
+    allowanceReduction: 3 # not indexed
+    quarterly:
+      - {singleMaximum: 919.12, coupleMaximum: 553.28, singleTopUp: 142.36, coupleTopUp: 40.34}
+      - {singleMaximum: 923.71, coupleMaximum: 556.04, singleTopUp: 143.07, coupleTopUp: 40.54}
+      - {singleMaximum: 935.72, coupleMaximum: 563.27, singleTopUp: 144.93, coupleTopUp: 41.07}
+      - {singleMaximum: 948.82, coupleMaximum: 571.15, singleTopUp: 146.96, coupleTopUp: 41.64}
+
+# ESDC quarterly OAS tables; CRA resident worksheet and income guide.
+publicPensions:
+  program: oas-current-year-recovery
+  params:
+    minimumAge: 65
+    increasedAge: 75
+    effectiveMonthOffset: 1
+    quarterlyMonthly:
+      - [615.37, 615.37]
+      - [618.45, 618.45]
+      - [626.49, 626.49]
+      - [635.26, 635.26]
+    recoveryThreshold: 79845
+    recoveryRate: 0.15
+
+publicPensionOneTimePayments:
+  - program: oas-older-seniors-taxable-grant
+    params:
+      amount: 500
+      eligibilityMonth: 6
+      minimumYearEndAge: 74
+      latestBirthMonthAtMinimumAge: 6
+
+
 sources:
+  - label: "#203: ESDC CPP and OAS stats book 2021, GIS/Allowance calculation guidance"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/Em9-7-2021-eng.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, January–March 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-1.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, April–June 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-2.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, July–September 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-3.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, October–December 2021"
+    url: https://publications.gc.ca/collections/collection_2021/edsc-esdc/SG3-3-2021-4.pdf
+  - label: "#203: Old Age Security Act, version June 29 2021–March 2 2022"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20210629/P1TT3xt3.html
+  - label: "CRA 2021 T1032, eligible pension income, maximum share and recipient credit"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-21e.pdf
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-8.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-3.html
+  - label: "OAS history: 199-fed-t4a"
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t4-slips/t4a-slip.html
+  - label: "OAS history: 199-fed-older-seniors"
+    url: https://www.canada.ca/en/employment-social-development/corporate/reports/departmental-results/2022-2023/transfer-payment-programs.html
+  - label: "OAS history: 199-fed-oas-q3"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-july-september.html
+  - label: "OAS history: 199-fed-oas-q2"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-april-june.html
+  - label: "OAS history: 199-fed-oas-q1"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-january-march.html
+  - label: "2021 FED senior credits — 196-fed-worksheet"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-21e.pdf
+  - label: "2021 FED senior credits — 196-fed-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-21e.pdf
+  - label: "2021 FED senior credits — 196-fed-qc-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-21e.pdf
+  - label: "2021 FED senior credits — 196-fed-qc-t1"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-21e.pdf
+  - {label: "Childcare: CRA T778 2021 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-21e.pdf"}
+  - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
+  - {label: "Childcare: Budget Implementation Act 2021 No. 1, section 10", url: "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2021_23/page-1.html"}
+  - label: "#239: QPP future employee-election validity from 2024: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
+  - label: "#239 2021: QPP employee retirement timing: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2021-01).pdf
+  - label: "#237 2021: CPP business contributions and retirement timing: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-21e.pdf
+  - label: "#237 2021: CPP deductions and credit: T1 guide"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-21e.pdf
+  - label: "#237 2021: Federal contribution credit multiplier: T1 return"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-21e.pdf
+  - label: "#237 2021: QPP business contributions and federal deduction: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-21e.pdf
+  - label: "#237 2021: Business QPIP, shared ceiling and deduction: Schedule R"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.R-V(2021-12).pdf
+  - label: "#237 2021: Federal QPIP deduction and credit: Schedule 10"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-21e.pdf
+  - label: "#237 2021: Quebec QPP age rules and contribution deductions: TP-1 guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf
+  - label: "#237 2021: Quebec business QPP settlement and deductions"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.GR-V(2021-12).pdf
+  - label: "Gasoline fuel tax: Excise Tax Act Schedule I: version 2012-06-29 to 2026-06-17"
+    url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-sched200398-20120629.html
+  - label: "Gasoline fuel tax: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement"
+    url: https://laws-lois.justice.gc.ca/PDF/tops/eng/E.pdf
+  - label: "Gasoline fuel tax: Finance Canada Budget Plan 1995: gasoline excise, printed pages 174 and 189"
+    url: https://budget.canada.ca/archives/budget95/binb/budget1995-eng.pdf
   - {"label": "Income Tax Act", "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20-20190621.html"}
   - {"label": "Goods and services tax/harmonized sales tax (GST/HST) credit- calculation sheet for the July 2021 to", "url": "https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/gstcclc20-eng.pdf"}
   - {"label": "Archived -Report on Federal Tax Expenditures - Concepts, Estimates and Evaluations 2022: part 4", "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2022/part-4.html"}
@@ -92,3 +276,14 @@ driving:
   efficiencySource: Natural Resources Canada's 2023 on-road average for gasoline cars and light trucks, weighted by how far each type is driven
   distanceSource: 2009 Canadian Vehicle Survey
   estimated: true
+
+fuelTax:
+  gasoline: 0.10
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 7713, threshold: 38893, reductionRate: 0.15}
+  pension: {program: federal-pension-eligible, params: {minimumRrifAge: 65, maximum: 2000}}
+  transfer: schedule2-unused-base

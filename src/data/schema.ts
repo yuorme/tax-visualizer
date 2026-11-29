@@ -44,7 +44,22 @@ const ageCredit = program(
   z.object({ minimumAge: amount.int(), maximum: amount, threshold: amount, reductionRate: rate }),
 );
 const craSeniorCredits = z.object({
-  age: z.union([ageCredit, program("federal-age-copy", z.object({}))]),
+  age: z.union([
+    ageCredit,
+    program("federal-age-copy", z.object({})),
+    program(
+      "age-net-and-taxable-income",
+      z.object({
+        minimumAge: amount.int(),
+        maximum: amount,
+        threshold: amount,
+        reductionRate: rate,
+        enhancedMaximum: amount,
+        enhancedThreshold: amount,
+        enhancedReductionRate: rate,
+      }),
+    ),
+  ]),
   pension: program("federal-pension-capped", z.object({ maximum: amount })),
   transfer: z.literal("schedule2-unused-base"),
   supplementary: program("senior-supplementary-base", z.object({ minimumAge: amount.int(), amount })).optional(),
@@ -199,35 +214,75 @@ const employeeRetirementParams = z.object({
   restartAfterCalendarYears: z.number().int().positive(),
   electionsFromYear: z.number().int().optional(),
 });
+// Shared with employee payroll: before 2024 QPP had neither an age ceiling nor a retirement stop election.
+const qppRetirement = z.union([
+  program("qpp-employee-retirement", employeeRetirementParams),
+  program(
+    "qpp-no-retirement-stop",
+    z.object({
+      contributionStartAge: z.number().int().nonnegative(),
+      // Validate future calendar-dated elections without applying them to this program's wages.
+      futureElection: program("qpp-employee-retirement", employeeRetirementParams).optional(),
+    }),
+  ),
+]);
+const selfEmploymentRetirement = z.object({
+  cpp: program("cpp-employee-retirement", employeeRetirementParams),
+  qpp: qppRetirement,
+});
 const cwbRegion = z.object({ max: pair, rate, floor: pair, threshold: pair, phaseOut: ratePair });
 const qcCwbRow = z.tuple([rate, amount, amount, amount]);
+const gisEarningsParams = z.object({
+  earningsExemption: amount,
+  partialExemptionRange: amount,
+  partialExemptionRate: rate,
+});
+const gisBandParams = z.object({
+  allowanceMinimumAge: amount.int(),
+  allowanceEndAge: amount.int(),
+  effectiveMonthOffset: amount.int(),
+  excessDividendCreditMultiplier: amount,
+  singleIncomeStep: z.number().positive(),
+  coupleIncomeStep: z.number().positive(),
+  singleTopUpThreshold: amount,
+  coupleTopUpThreshold: amount,
+  singleTopUpStep: z.number().positive(),
+  coupleTopUpStep: z.number().positive(),
+  monthlyReduction: z.number().positive(),
+  pensionRounding: z.number().positive(),
+  allowancePensionRounding: z.number().positive(),
+  allowanceReduction: z.number().positive(),
+  quarterly: z
+    .array(z.object({ singleMaximum: amount, coupleMaximum: amount, singleTopUp: amount, coupleTopUp: amount }))
+    .length(4),
+});
+const gisIncomeRules = z
+  .array(
+    gisEarningsParams.extend({
+      fromMonth: z.number().int().min(1).max(12),
+      earnings: z.enum(["employment-only", "combined-after-payroll"]),
+    }),
+  )
+  .refine(
+    rules => rules[0]?.fromMonth === 1 && rules.every((r, i) => i === 0 || r.fromMonth > rules[i - 1].fromMonth),
+    "GIS income rules must start in January and increase by payment month",
+  );
 
 export const federalSchema = z.object({
   year: z.number().int(),
   pensionSplitting: program("t1032-pension-election", z.object({ maximumShare: rate })).optional(),
-  gisAllowance: program(
-    "gis-allowance-income-bands",
+  gisAllowance: z
+    .union([
+      program("gis-allowance-income-bands", gisBandParams.extend(gisEarningsParams.shape)),
+      program("gis-allowance-historical-income-bands", gisBandParams.extend({ incomeRules: gisIncomeRules })),
+    ])
+    .optional(),
+  gisAllowanceOneTimePayment: program(
+    "gis-allowance-june-tax-free-payment",
     z.object({
-      allowanceMinimumAge: amount.int(),
-      allowanceEndAge: amount.int(),
-      effectiveMonthOffset: amount.int(),
-      earningsExemption: amount,
-      partialExemptionRange: amount,
-      partialExemptionRate: rate,
-      excessDividendCreditMultiplier: amount,
-      singleIncomeStep: z.number().positive(),
-      coupleIncomeStep: z.number().positive(),
-      singleTopUpThreshold: amount,
-      coupleTopUpThreshold: amount,
-      singleTopUpStep: z.number().positive(),
-      coupleTopUpStep: z.number().positive(),
-      monthlyReduction: z.number().positive(),
-      pensionRounding: z.number().positive(),
-      allowancePensionRounding: z.number().positive(),
-      allowanceReduction: z.number().positive(),
-      quarterly: z
-        .array(z.object({ singleMaximum: amount, coupleMaximum: amount, singleTopUp: amount, coupleTopUp: amount }))
-        .length(4),
+      eligibilityMonth: z.number().int().min(1).max(12),
+      gisAmount: amount,
+      allowanceAmount: amount,
     }),
   ).optional(),
   publicPensions: program(
@@ -241,6 +296,22 @@ export const federalSchema = z.object({
       recoveryRate: rate,
     }),
   ).optional(),
+  publicPensionOneTimePayments: z
+    .array(
+      z.union([
+        program("oas-june-tax-free-payment", z.object({ amount, eligibilityMonth: z.number().int().min(1).max(12) })),
+        program(
+          "oas-older-seniors-taxable-grant",
+          z.object({
+            amount,
+            eligibilityMonth: z.number().int().min(1).max(12),
+            minimumYearEndAge: amount.int(),
+            latestBirthMonthAtMinimumAge: z.number().int().min(1).max(12),
+          }),
+        ),
+      ]),
+    )
+    .optional(),
   seniorCredits: z
     .object({
       age: ageCredit,
@@ -283,19 +354,26 @@ export const federalSchema = z.object({
     qpp: cppLike,
     selfEmployment: program(
       "self-employment-payroll",
-      z.object({
-        contributionShares: z.number().positive(),
-        baseCreditShare: rate,
-        contributionStartAge: z.number().int().nonnegative(),
-        cppStopAge: z.number().int().positive(),
-        qppStopAge: z.number().int().positive(),
-        qpip: z.object({ rate, minimumIncome: amount, deductionShare: rate }),
-      }),
+      z
+        .object({
+          contributionShares: z.number().positive(),
+          baseCreditShare: rate,
+          contributionStartAge: z.number().int().nonnegative(),
+          cppStopAge: z.number().int().positive(),
+          // null explicitly represents unlimited QPP age; never substitute an arbitrary large age.
+          qppStopAge: z.number().int().positive().nullable(),
+          retirement: selfEmploymentRetirement.optional(),
+          qpip: z.object({ rate, minimumIncome: amount, deductionShare: rate }),
+        })
+        .refine(
+          q => q.qppStopAge !== null || q.retirement?.qpp.program === "qpp-no-retirement-stop",
+          "Unlimited business QPP age requires the shared no-retirement-stop program",
+        ),
     ).optional(),
     employeeRetirement: z
       .object({
         cpp: program("cpp-employee-retirement", employeeRetirementParams),
-        qpp: program("qpp-employee-retirement", employeeRetirementParams),
+        qpp: qppRetirement,
       })
       .optional(),
     ei: z.object({ maxInsurable: amount, rate, quebecRate: rate }),
@@ -646,19 +724,19 @@ const lowIncomeReduction = z.discriminatedUnion("program", [
   ),
 ]);
 
+const ontarioCareParams = z.object({
+  fullThrough: amount,
+  maxRate: rate,
+  decrement: rate,
+  steps: z
+    .array(z.tuple([amount, z.number().positive()]))
+    .min(1)
+    .refine(xs => xs.every((x, i) => i === 0 || x[0] > xs[i - 1][0]), "CARE band limits must increase"),
+});
+
 const childcareCredit = z.discriminatedUnion("program", [
-  program(
-    "ontario-care",
-    z.object({
-      fullThrough: amount,
-      maxRate: rate,
-      decrement: rate,
-      steps: z
-        .array(z.tuple([amount, z.number().positive()]))
-        .min(1)
-        .refine(xs => xs.every((x, i) => i === 0 || x[0] > xs[i - 1][0]), "CARE band limits must increase"),
-    }),
-  ),
+  program("ontario-care", ontarioCareParams),
+  program("ontario-care-enhanced", ontarioCareParams.extend({ multiplier: z.number().positive() })),
   program(
     "quebec-childcare",
     z.object({
@@ -678,6 +756,86 @@ const childcareCredit = z.discriminatedUnion("program", [
 const supplementTable = z.array(z.tuple([amount, amount])).min(1);
 const supplementReporting = z.object({ kind: z.enum(["t5007", "none"]), exemptThrough: amount });
 const seniorSupplement = z.discriminatedUnion("program", [
+  program(
+    "bc-senior-supplement-periods",
+    z.object({
+      allowanceProtection: amount,
+      minimum: amount,
+      periods: z
+        .array(z.object({ from: amount.int().min(1).max(12), single: amount, couple: amount, allowance: amount }))
+        .min(1)
+        .refine(
+          rows => rows[0]?.from === 1 && rows.every((row, i) => i === 0 || row.from > rows[i - 1].from),
+          "Periods must start in January and have unique increasing months",
+        ),
+    }),
+  ),
+  program(
+    "sk-seniors-income-plan-periods",
+    z.object({
+      allowanceDivisor: amount,
+      periods: z
+        .array(
+          z.object({
+            from: amount.int().min(1).max(12),
+            single: amount,
+            couple: amount,
+            minimum: amount,
+            singleMultiplier: amount,
+            coupleMultiplier: amount,
+            neitherMultiplier: amount,
+          }),
+        )
+        .min(1)
+        .refine(
+          rows => rows[0]?.from === 1 && rows.every((row, i) => i === 0 || row.from > rows[i - 1].from),
+          "Periods must start in January and have unique increasing months",
+        ),
+    }),
+  ),
+  program(
+    "on-gains-quarterly-reduction",
+    z.object({
+      singleStep: amount,
+      coupleStep: amount,
+      olderAge: amount,
+      quarterly: z
+        .array(
+          z.object({
+            maximum: amount,
+            reduction: amount,
+            youngerOffsets: z.tuple([amount, amount, amount, amount]),
+            olderOffsets: z.tuple([amount, amount, amount, amount]),
+          }),
+        )
+        .length(4),
+    }),
+  ),
+  program(
+    "nl-seniors-benefit-calendar",
+    z.object({
+      firstHalfAge: amount,
+      secondHalfAge: amount,
+      rate,
+      smallPayment: amount,
+      schedules: z
+        .array(
+          z.object({
+            maximum: amount,
+            threshold: amount,
+            ordinaryBase: amount,
+            ordinaryExtra: amount,
+            ordinaryExtraRate: rate,
+            ordinaryExtraFrom: amount,
+            ordinarySpouse: amount,
+            ordinaryChild: amount,
+            ordinaryThreshold: amount,
+            ordinaryRate: rate,
+          }),
+        )
+        .length(2),
+    }),
+  ),
   program(
     "bc-senior-supplement",
     z.object({ single: amount, couple: amount, allowance: amount, allowanceProtection: amount, minimum: amount }),
@@ -798,7 +956,70 @@ const halifaxTable = z.object({
   bands: z.array(z.object({ through: amount, share: rate, tableFloor: amount, orderFloor: amount })),
   taxBands: z.array(z.object({ through: z.union([amount, z.literal(Infinity)]), maximum: amount })),
 });
+const historicalMbEptc = z.object({
+  seniorAge: z.number().int(),
+  ordinary: amount,
+  seniorMax: amount,
+  topUpMax: amount,
+  rate,
+  schoolTaxFactor: rate,
+  rentShare: rate,
+  reference: z.object({ assessmentPortion: rate, schoolMills: amount }),
+});
+const historicalMbAssistance = z.object({ claimantAge: z.number().int(), maximum: amount, rate, threshold: amount });
 const propertyReliefProgram = z.discriminatedUnion("program", [
+  reliefProgram("mb-education-property-senior-occupancy", historicalMbEptc),
+  reliefProgram("mb-education-property-senior-school-tax", historicalMbEptc.extend({ daysInYear: amount })),
+  reliefProgram("mb-school-tax-percentage-rebate", z.object({ rate, onBill: z.boolean() })),
+  reliefProgram(
+    "mb-senior-school-tax-rebate-due-date",
+    z.object({ seniorAge: z.number().int(), max: amount, rate, threshold: amount, schoolTaxFactor: rate }),
+  ),
+  reliefProgram(
+    "mb-homeowners-school-tax-assistance-table",
+    historicalMbAssistance.extend({ schoolTaxFloor: amount, tableStep: amount, tableReduction: amount }),
+  ),
+  reliefProgram("mb-homeowners-school-tax-assistance-occupancy", historicalMbAssistance),
+  reliefProgram(
+    "mb-homeowners-school-tax-assistance-eligible-tax",
+    historicalMbAssistance.extend({ schoolTaxFactor: rate }),
+  ),
+  reliefProgram(
+    "ns-senior-property-rebate-january",
+    z.object({
+      seniorAge: z.number().int(),
+      gisAgeYearOffset: z.number().int(),
+      rate,
+      minimum: amount,
+      maximum: amount,
+    }),
+  ),
+  reliefProgram(
+    "qc-senior-municipal-tax-increase-grant-legacy-carryover",
+    z.object({
+      ageAtPriorYearEnd: z.number().int(),
+      ownershipYears: z.number().int(),
+      familyIncomeLimit: amount,
+      newRollMaximum: amount,
+      legacyRollEnd: z.number().int(),
+      legacyCarryoverMaximum: amount,
+    }),
+  ),
+  reliefProgram(
+    "toronto-property-tax-increase-cancellation-pre2020-ownership",
+    z.object({
+      seniorAge: z.number().int(),
+      allowanceAge: z.number().int(),
+      incomeLimit: amount,
+      assessmentLimit: amount,
+      minimum: amount,
+      firstTimeIncreaseRate: rate,
+    }),
+  ),
+  reliefProgram(
+    "toronto-co-operative-housing-property-tax-grant",
+    z.object({ seniorAge: z.number().int(), allowanceAge: z.number().int(), incomeLimit: amount, amount }),
+  ),
   reliefProgram("property-relief-not-modelled", z.object({ reason: z.string().min(1) })),
   reliefProgram(
     "yukon-home-owners-grant",
@@ -815,11 +1036,19 @@ const propertyReliefProgram = z.discriminatedUnion("program", [
   ),
   reliefProgram(
     "halifax-low-income-property-exemption",
-    z.object({ assessmentLimit: amount, current: halifaxTable, preceding: halifaxTable }),
+    // Explicit null means no assessment cap; an omitted cap is invalid.
+    z.object({ assessmentLimit: amount.nullable(), current: halifaxTable, preceding: halifaxTable }),
   ),
   reliefProgram(
     "ns-senior-property-rebate",
-    z.object({ seniorAge: z.number().int(), allowanceAge: z.number().int(), rate, maximum: amount }),
+    z.object({
+      seniorAge: z.number().int(),
+      gisAgeYearOffset: z.number().int().nonnegative(),
+      allowanceAge: z.number().int(),
+      rate,
+      minimum: amount,
+      maximum: amount,
+    }),
   ),
   reliefProgram(
     "stjohns-senior-property-reduction",
@@ -857,6 +1086,7 @@ const propertyReliefProgram = z.discriminatedUnion("program", [
     z.object({
       ageAtPriorYearEnd: z.number().int(),
       maximum: amount,
+      minimum: z.object({ amount, payableAbove: amount }), // Act s.104.1(7)-(8): floor only payable calculated grants
       rate,
       threshold: z.object({ single: amount, couple: amount }),
       cutoff: z.object({ single: amount, couple: amount }),
@@ -923,6 +1153,14 @@ const propertyReliefPrograms = z
   .array(propertyReliefProgram)
   .refine(list => new Set(list.map(r => r.program)).size === list.length, "property relief program ids must be unique");
 
+const healthServicesFundParams = z.object({
+  threshold: amount,
+  upperThreshold: amount,
+  rate,
+  firstCap: amount,
+  max: amount,
+});
+
 export const provinceSchema = z
   .object({
     code: z.string().length(2),
@@ -985,10 +1223,12 @@ export const provinceSchema = z
       .extend({ claimant: z.literal("higher-net-income"), tie: z.literal("household-minimum") })
       .optional(),
     childcareCredit: childcareCredit.optional(),
-    healthServicesFund: program(
-      "qc-health-services-fund",
-      z.object({ threshold: amount, upperThreshold: amount, rate, firstCap: amount, max: amount }),
-    ).optional(),
+    healthServicesFund: z
+      .union([
+        program("qc-health-services-fund", healthServicesFundParams),
+        program("qc-health-services-fund-line-248", healthServicesFundParams),
+      ])
+      .optional(),
     surtax: z.array(z.tuple([amount, rate])).optional(),
     postDividendSurtax: program("pei-surtax", z.object({ threshold: amount, rate })).optional(),
     householdPremium: program(

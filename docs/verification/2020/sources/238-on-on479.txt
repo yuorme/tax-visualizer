@@ -1,0 +1,77 @@
+Title: Ontario Credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tc/5006-tc-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0c90298777f48622aa87cc7c5f2b2e4fc1d56334eb8f5a7e56184a1027771071
+Publication date modified: 2020-11-02
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Form ON479
+2020
+Protected B when completed
+Ontario Credits
+Complete the calculations that apply to you and attach a copy of this form to your return.
+For more information about these credits, see the Ontario Information Guide in your income tax package.
+Ontario childcare access and relief from expenses (CARE) tax credit
+63050 1Complete Schedule ON479–A to calculate this amount. •
+Ontario seniors' public transit tax credit
+263100
+Amount paid in the year for eligible seniors'
+use of Ontario public transit services (maximum $3,000) × 15% = +
+Ontario political contribution tax credit
+63110 3Ontario political contributions made in 2020
+4
+Enter $1,410 if your total contributions are $3,208 or more.
+If not, use Worksheet ON479. (maximum $1,410) +
+Ontario focused flow-through share tax credit
+563220Enter your total expenses from line 4 of your Form T1221. × 5% = +
+6Add lines 1, 2, 4, and 5. =
+If you are not claiming Ontario tax credits for self-employed individuals, enter the amount from line 6 on line 47900
+of your return.
+Ontario tax credits for self-employed individuals
+63255
+Number of eligible apprentices your business or partnership hired under
+the Ontario apprenticeship training tax credit program
+63260
+Number of eligible work placements your business or partnership is
+claiming under the Ontario co-operative education tax credit program
+63265
+Are you claiming one or more of these tax credits as a member
+of a partnership? Yes No1 2
+63270If yes, enter your nine-digit business number.
+Continue on the next page.
+5006-TC E (20) (Ce formulaire est disponible en français.) Page 1 of 2
+
+--- PDF page 2 of 2 ---
+
+Protected B when completed
+7Amount from line 6 of the previous page
+Ontario apprenticeship training tax credit
+Note: Only eligible expenditures for apprentices who started apprenticeship programs after
+December 31, 2016, and before November 15, 2017, can be included in the calculation of
+this credit.
+If the total salaries and wages paid in the previous year were:
+• $600,000 or more, enter 25% of the total eligible expenditures for all apprentices on line 8
+• $400,000 or less, enter 30% of the total eligible expenditures for all apprentices on line 8
+• more than $400,000 but less than $600,000, use Worksheet ON479 to calculate the amount to
+enter on line 8
+63280 8
+Enter the total amount claimed for all apprentices
+in qualifying apprenticeships. (1) (maximum $5,000 per apprentice) + •
+(1) If the apprentice was employed for only part of the year, multiply the maximum annual amount
+by the number of days that you employed the apprentice and then divide by the number of days
+in the year.
+Ontario co-operative education tax credit
+If the total salaries and wages paid in the previous year were:
+• $600,000 or more, enter 25% of the total eligible expenditures for all students on line 9
+• $400,000 or less, enter 30% of the total eligible expenditures for all students on line 9
+• more than $400,000 but less than $600,000, use Worksheet ON479 to calculate the amount to
+enter on line 9
+63300 9Enter the total amount claimed for all qualifying work placements. (maximum $3,000 per student) + •
+10Ontario creditsAdd lines 7 to 9. =
+Enter the amount from line 10 on line 47900 of your return.
+See the privacy notice on your return.
+5006-TC E (20) (Ce formulaire est disponible en français.) Page 2 of 2

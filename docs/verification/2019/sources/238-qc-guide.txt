@@ -1,0 +1,343 @@
+Title: 2019 TP-1 guide: childcare expenses, line 455
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 975ac48dcc8826a16074b74153b5ac1f778a7cf17c87dd3675b5040624588742
+Publication date modified: 2019-12-18
+PDF pages: 83-85 of 116
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 83 of 116 ---
+
+832019 – G UIDE-V
+REFUND OR BAL ANCE DUE
+451 Québec income tax withheld at source
+Enter the amount of Québec income tax withheld at source and shown
+in box E of your RL-1 slip, box J of your RL-2 slip, box G of your RL-6 slip,
+box 16 of your RL-15 slip or box I of your RL-25 slip Income tax withheld
+from Employment Insurance benefits is shown on your T4E slip,
+and the income tax withheld from the Old Age Security pension is shown
+on your T4A(OAS) slip
+451.1 Amount from line 58 of your Schedule Q
+If, by mutual agreement between you and your spouse, you are
+transferring to your spouse a portion of your retirement income,
+you must transfer the corresponding Québec income tax withheld from
+that income to your spouse On line 451 1 of your return, enter the amount
+from line 58 of your Schedule Q Your spouse must enter the same amount
+on line 451 3 of his or her return
+451.3 Québec income tax withholding
+transferred by your spouse
+If, by mutual agreement between you and your spouse, your spouse
+is transferring to you a portion of his or her retirement income,
+your spouse must transfer the corresponding Québec income tax withheld
+from that income to you On line 451 3 of your return, enter the amount
+from line 58 of your spouse’s Schedule Q
+452 Québec Pension Plan (QPP)
+or Canada Pension Plan (CPP) overpayment
+You made only QPP contributions
+If the amount you entered on line 98 is more than $2,991 45, enter the
+overpayment (that is, the excess), on line 452 You may have made
+an overpayment even if the amount on line 98 is less than $2,991 45
+If this is the case, we will calculate the overpayment for you.
+You made only CPP contributions
+If the amount you entered on line 96 is more than $2,748 90, enter the
+overpayment (that is, the excess), on line 452 You may have made
+an overpayment even if the amount on line 96 is less than $2,748 90
+If this is the case, we will calculate the overpayment for you.
+You made both QPP and CPP contributions
+If you entered an amount on lines 98 and 96, we will determine whether
+you made an overpayment and enter the amount of any overpayment
+on line 452 of your return
+If you completed form LE-35-V,
+Contribution and Deduction Related to the
+QPP or the CPP, in order to calculate the amount of the QPP contribution
+you are required to make on income from self-employment (line 445),
+enter on line 452 the amount from line 58 of form LE-35-V
+IMPORTANT
+Make sure that you have entered:
+• on line 96, the total CPP contributions shown on your RL slip(s) or other
+information slip(s);
+• on line 98, the total QPP contributions shown on your RL slip(s);
+• on line 96 1, the total pensionable earnings under the CPP shown
+on your RL slip(s) or other information slip(s);
+• on line 98 1, the total pensionable salary or wages under the QPP shown
+on your RL slip(s)
+Form to enclose
+If you are at least 65 but younger than 70 and you either elected to stop
+making CPP contributions or revoked such an election, enclose your
+Election to Stop Contributing to the Canada Pension Plan, or Revocation
+of a Prior Election (Canada Revenue Agency form CPT30) with your return,
+unless you are filing your return using software
+453 Income tax paid in instalments
+Enter the total of the instalments you paid for 2019, which may
+be shown on the copy of form TPZ-1026 A-V,
+Instalment Payments
+Made by an Individual, that you received for the purposes
+of your March 2020 payment
+Interest on instalments
+We charge interest, compounded daily, on any instalment (or portion
+thereof) not paid by the due date If the amount paid is less than 75%
+of the required instalment, additional interest of 10% per year,
+compounded daily, is charged on the unpaid portion of the instalment
+454 Transferable portion of the income tax
+withheld for another province
+If you were resident in Québec on December 31, 2019, and your employer
+(or a payer) withheld income tax at source for a province or territory other
+than Québec, you can obtain a credit for a portion of the total income
+tax withheld The credit represents the amount transferred to Québec
+by the Government of Canada under a federal-provincial agreement
+To be entitled to this credit, you must have requested a tax transfer
+on line 43800 of your federal income tax return Enter the amount
+of that transfer
+455 Tax credit for childcare expenses
+You can claim the refundable tax credit for childcare expenses
+if all of the following requirements are met:
+• You were resident in Québec on December 31, 2019, or you were
+resident in Canada, outside Québec, on December 31, 2019, and you
+carried on a business in Québec in 2019
+• The childcare expenses were incurred while you or your spouse
+on December 31, 2019 (see the definition at line 12), was:
+– carrying out the duties of an office or employment;
+– actively carrying on a business;
+– practising a profession;
+– carrying out research under a grant;
+– actively seeking employment;
+– attending an educational institution (see “Educational institutions”
+on page 85) full time, that is, you or your spouse was enrolled
+in an educational program of at least three consecutive weeks,
+in which students must devote at least 10 hours per week to courses
+or assignments related to the program;
+– attending an educational institution (see “Educational institutions”
+on page 85) part time, that is, you or your spouse was enrolled
+in an educational program of at least three consecutive weeks,
+in which students must devote at least 12 hours per month
+to courses related to the program; or
+– receiving benefits under the Québec parental insurance plan (QPIP)
+or benefits related to a birth or adoption under the Employment
+Insurance plan
+D1 – Version 6 – 11 novembre 2019
+
+--- PDF page 84 of 116 ---
+
+842019 – G UIDE-V
+• You or your spouse on December 31, 2019, paid the expenses for
+the care of an eligible child, for 2019, to an individual, a daycare
+centre, a holiday and recreation centre, a camp or a boarding school
+In addition, the child was living with you (or with your spouse
+on December 31, 2019) at the time the expenses were incurred
+• The childcare services were provided in Canada by a person resident
+in Canada, unless you were living outside Canada temporarily
+NOTE
+Online and correspondence courses
+For the purposes of this tax credit, you are considered to be “attending
+an educational institution” if you can show that the online courses
+you are taking require you to:
+• devote the minimum number of hours for full-time or part-time study,
+as defined by law (see the requirements on the previous page); and
+• participate in scheduled interactive online course-related activities
+(for example, activities in online classrooms, live online conferences
+and activities that use chat rooms or virtual libraries)
+As a rule, you are not considered to be “attending an educational institution”
+if you are taking correspondence courses—by mail or online—that do
+not require you to participate in interactive sessions with the instructor
+or other students For more information, contact us
+To claim the credit, complete Schedule C
+Childcare expenses that do not qualify for the tax credit
+(Part A of Schedule C)
+The following expenses do not qualify for the tax credit:
+• the contribution set by the government that you paid for childcare
+services provided by a childcare centre, a home childcare provider
+or a daycare centre, or for basic school daycare services;
+• a portion of the fees paid for basic school daycare services offered
+by a subsidized provider for a pedagogical day after June 30, 2015;
+• amounts paid to one of the following people:
+– the child’s mother or father,
+– a person with whom you were living in a conjugal relationship,
+– a person who was living with you, if the child for whom the
+childcare expenses were incurred is considered an eligible child
+of that person,
+– a person under 18 who was related to you (or to a person with
+whom you were living in a conjugal relationship) by blood, marriage
+or adoption (except a nephew or niece),
+– a person for whom you (or a person who was living with you,
+where the child for whom the childcare expenses were incurred
+is considered an eligible child of that person) are claiming
+an amount on line 367;
+• medical expenses and other expenses related to medical and hospital
+care, as well as transportation expenses;
+• expenses paid for general or specific teaching services;
+• clothing expenses and other personal expenses;
+• childcare expenses for which another person obtained a tax credit
+for childcare expenses for the same child;
+• expenses that were reimbursed or for which a reimbursement can
+be claimed, or that were covered by any other form of financial
+assistance (unless the reimbursement or assistance was included
+in an individual’s income and cannot be deducted in the calculation
+of the individual’s taxable income), such as:
+– expenses that were reimbursed by the Ministère du Travail,
+de l’Emploi et de la Solidarité sociale (box J of the RL-5 slip),
+– the portion of the childcare expenses for which you received
+an allowance from the Ministère du Travail, de l’Emploi et de
+la Solidarité sociale The amount of the allowance is shown
+in box 201 of the RL-1 slip;
+– the portion of the childcare expenses for which you received
+an allowance from the Ministère de l'Immigration, de la Francisation
+et de l'Intégration under its financial aid program for the linguistic
+integration of immigrants (box O or 201 of your RL-1 slip);
+• fees paid for after-school activities (even if the activities take place
+on a regular, ongoing basis);
+• fees paid for help with homework outside regular class time
+(provided the person in charge of the service has a
+teaching—not a supervisory—role);
+• childcare expenses incurred for strictly personal reasons
+(for example, respite)
+Eligible child
+A child born after December 31, 2002, or a child (regardless of his
+or her age) who had an infirmity and was your or your spouse’s
+dependant in 2019
+NOTE
+An eligible child can be:
+• your or your spouse’s child; or
+• a child who was your or your spouse’s dependant and whose income
+for the year was not more than $10,482 The child’s income is the
+amount on line 275 of his or her return (or the amount that the child
+would have entered on line 275 had he or she filed a return)
+NOTE
+• If childcare expenses were paid to a boarding school or camp,
+the maximum is $200 per week for an eligible child born after
+December 31, 2012, and $125 per week for any other eligible child
+The maximum is $275 per week for a child of any age who has a severe
+and prolonged impairment in mental or physical functions
+• If childcare expenses were paid to an individual who is not required
+to provide you with an RL-24 slip, the receipt that you must keep as
+a supporting document for the childcare expenses you paid must
+bear his or her social insurance number, address and signature
+Also, if applicable, the individual’s relationship to you must be stated
+on the receipt
+You can claim the tax credit only for childcare expenses incurred in 2019
+while you were resident in Canada (unless you were living outside
+Canada temporarily)
+For examples of childcare expenses that qualify for the credit, see
+brochure IN-103-V,
+Refundable Tax Credit for Childcare Expenses
+Child with a severe and prolonged impairment in mental
+or physical functions
+You must enclose form TP-752 0 14-V,
+Certificate Respecting an
+Impairment, if you or your spouse on December 31, 2019, paid childcare
+expenses that were:
+• for a child with a severe and prolonged impairment in mental or physical
+functions; and
+• more than $9,660 if the child was born after December 31, 2012,
+or more than $5,085 if the child was born before January 1, 2013
+You do not have to enclose form TP-752 0 14-V if you have already filed it
+D1 – Version 6 – 11 novembre 2019
+
+--- PDF page 85 of 116 ---
+
+852019 – G UIDE-V
+Moreover, as long as you are not required to provide certification
+that the child has a chronic illness that requires him or her to undergo,
+at least twice a week for a total of at least 14 hours per week, therapy
+essential to the maintenance of one of his or her vital functions,
+you can enclose a copy of Canada Revenue Agency form T2201,
+Disability
+Tax Credit Certificate
+If the child’s health has improved since you last filed a document certifying
+the impairment, you must inform us
+Family income (Part C of Schedule C)
+Your family income is the amount on line 275 of your return If you had
+a spouse on December 31, 2019, your family income is the amount on
+line 275 of your return plus the amount on line 275 of your spouse’s return
+Educational institutions
+The following educational institutions are covered by the tax credit:
+1 an institution where you or your spouse was enrolled in a secondary-
+level program;
+2 an institution where you or your spouse was enrolled
+in a post-secondary program or occupational skills courses that
+are not at the post-secondary level;
+3 an institution recognized by the Minister of Revenue of Québec
+where you or your spouse was enrolled for the purpose of acquiring
+or upgrading skills necessary for a remunerated activity;
+4 a university outside Canada that you or your spouse attended full time
+for at least three consecutive weeks (the course of study must lead
+to a diploma);
+5 an institution in the United States where you or your spouse was
+enrolled in a post-secondary program, provided you lived in Canada
+near the U S border throughout 2019 and regularly commuted between
+your home and the institution
+The educational institutions referred to in points 2 and 3 must be located
+in Canada, unless, during the period for which the childcare expenses
+were paid, you or your spouse was living outside Canada temporarily
+Splitting the tax credit for childcare expenses
+You and your spouse on December 31, 2019, can split the tax credit
+To do so, you must each complete your own Schedule C
+If you or your spouse on December 31, 2019, received advance payments
+of the tax credit, the person who received them should claim the tax credit
+in his or her income tax return
+If you receive an overpayment in 2019 and are unable to repay it at the end
+of the year, the person considered to be your spouse at that time for
+purposes of the tax credit for childcare expenses will be jointly liable
+for repaying it
+Advance payments of the tax credit for childcare expenses
+If you received advance payments of the tax credit for childcare expenses
+in 2019, enter on line 441 the amount from box C of your RL-19 slip
+You were resident in Canada, outside Québec,
+on December 31, 2019, and you carried on a business
+in Québec
+If you were resident in Canada, outside Québec, on December 31, 2019,
+you carried on a business in Québec, and your spouse on December 31, 2019,
+was resident in Québec, you are considered to be resident in Québec
+for purposes of the tax credit
+Your tax credit rate is 25 75% if all three of the following statements apply
+to your situation:
+• You were resident in Canada, outside Québec, on December 31, 2019
+• You carried on a business in Québec
+• You did not have a spouse on December 31, 2019, or if you did, either
+your spouse was resident in Canada, outside Québec, and did not carry
+on a business in Québec, or your spouse was not resident in Canada
+If all three statements apply to your situation, enter 25 75% on line 92
+of Schedule C Note that you must reduce your tax credit in proportion
+to the reduction in your income tax payable
+Your tax credit rate is also 25 75% if both of the following statements
+apply to your situation:
+• You and your spouse on December 31, 2019, were resident in Canada,
+outside Québec, on December 31, 2019
+• Both of you carried on a business in Québec
+If both statements apply to your situation, enter 25 75% on line 92
+of Schedule C Note that you must reduce your tax credit in proportion
+to the average of your and your spouse’s reduction in income tax payable
+Tax-exempt individuals
+Special rules apply if you or your spouse on December 31, 2019, was
+exempt from income tax because one of you worked for an international
+organization, the government of a foreign country or an office of a political
+subdivision of a foreign state recognized by the Ministère des Finances
+For more information, contact us
+You were resident in Canada for only part of the year
+Under certain conditions, you can claim the tax credit for childcare
+expenses if you were resident in Québec on the day you ceased to reside
+in Canada in 2019 This is also the case if you were resident in Canada,
+outside Québec, on the day you ceased to reside in Canada, and you
+carried on a business in Québec in 2019
+If you were resident in Québec on the day you ceased to reside in Canada
+and you carried on a business outside Québec, you must reduce
+your tax credit in proportion to the reduction in your income tax payable
+If, for all or part of the year, you or your spouse on December 31, 2019,
+was not resident in Canada, you must include in your family income
+(Part C of Schedule C) all of the income that you and your spouse earned,
+including income earned while you or your spouse was not resident
+in Canada
+Allowance for or reimbursement of childcare expenses
+from the Ministère du Travail, de l’Emploi et
+de la Solidarité sociale or the Ministère de
+l'Immigration, de la Francisation et de l’Intégration
+If you included allowances for or reimbursements of childcare expenses
+received from the Ministère du Travail, de l’Emploi et de la Solidarité
+sociale or the Ministère de l'Immigration, de la Francisation et de
+l'Intégration in calculating your childcare expenses for a previous year,
+and you are required to repay those amounts, you can ask us to adjust
+your tax credit for childcare expenses for the year in which you received
+the allowance or reimbursement If you want us to do so, complete and
+file form TP-1 R-V,
+Request for an Adjustment to an Income Tax Return
+D1 – Version 6 – 11 novembre 2019

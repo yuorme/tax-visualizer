@@ -1,0 +1,41 @@
+Title: Nova Scotia: refund of 2024 tax, published September 9, 2025
+URL: https://news.novascotia.ca/en/2025/09/09/more-seniors-get-provincial-tax-refunds
+Fetched: 2026-11-28
+SHA-256 of the original: 746e9cf11f56f17ff8fc0005d658e289bb0043975d537284994f8185cb133c62
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+News release
+
+# More Seniors Get Provincial Tax Refunds
+
+9 September 2025 | 12:46 PM
+Finance and Treasury Board
+
+The Province has mailed about 19,000 tax refunds to low-income seniors through a program offered only in Nova Scotia.
+
+That is over 2,000 more seniors than last year. The total value of the tax refund is $31 million.
+
+“We know Nova Scotians, particularly our seniors, feel the rising cost of living. Every extra dollar helps,” said John Lohr, Minister of Finance and Treasury Board. “We’re happy to put that money back into their pockets, where it’s needed most.”
+
+Nova Scotian seniors who receive the federal Guaranteed Income Supplement (GIS) and pay provincial income tax are eligible for a refund of their provincial tax.
+
+The number of eligible seniors has grown because of demographic changes. Seniors who work can earn more money and pay provincial income tax while still qualifying for the federal GIS.
+
+The Province assesses eligibility and processes refunds based on tax returns. Seniors do not have to apply for this refund, but they must file a tax return every year. Those who did not file a return for the 2024 taxation year, but who are eligible, can still receive the refund when they file a tax return.
+
+#### Quick Facts:
+
+- Nova Scotia introduced the GIS provincial income tax refund program in 2010
+- 96,000 Nova Scotia seniors received the GIS in 2024
+- the Province issues GIS tax refund payments twice per fiscal year, in August and January
+
+#### Additional Resources:
+
+People with questions about the refund program can call the Service Nova Scotia provincial contact centre at: 1-800-670-4357
+
+Information about the federal government’s Guaranteed Income Supplement program, including eligibility requirements, is available at: https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/guaranteed-income-supplement.html
+
+### Follow Us
+
+X (formerly Twitter) Facebook YouTube All government social media accounts

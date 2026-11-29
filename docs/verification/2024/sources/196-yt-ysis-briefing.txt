@@ -1,0 +1,17 @@
+Title: HSS Spring 2024: TAB 62 Income Supports
+URL: https://open.yukon.ca/information/de20b25e-b7d5-45ed-aacd-5ce4e968bec4/resource/de952db6-89b5-3efa-9f24-dd34b5f7df3b/download/hss_spring_2024.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (fetch-source HTTP 403; manual browser evidence record)
+Method: Manual figure/location record from the official browser-readable publication.
+The npm run fetch-source download was attempted and returned HTTP 403.
+This is a researcher's selective record, not a complete PDF or HTML text extract.
+================================================================================
+
+Locations: PDF sheets 299-301 of 366; TAB 62 printed pp.5-7 of 9; updated March 28, 2024.
+Figure record:
+- Printed p.5: October 2023 adjustment 6.4%, maximum $307.08/month, next adjustment October 2024.
+- Printed p.6: temporary payments April 2023-March 2024 at 38.75% of YSIS, maximum $119/month; individual amounts $1-$119. Annual October CPI escalation.
+- Printed p.7: 2022 adjustment 5.7%, 2023 adjustment 6.4%, current maximum $307.08; earlier maximum $267.96 described only as being in 2021. It does not give that older rate's start/end dates.
+- Printed p.7: last temporary inflation payment March 13, 2024; no continuation after March.
+Exact excerpt identifying the older figure: "whereas in 2021 it was $267.96."
+This does not establish a full-calendar-year 2021 rate.

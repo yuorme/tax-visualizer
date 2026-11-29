@@ -1,0 +1,198 @@
+Title: CRA 2019 Quebec-resident federal T1: Schedule 2 prior-credit subtotal
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-19e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: c147a64ee1af10e33f58a3a9f82c026bcfc9b69d6875dceb6d78076879d85f14
+Publication date modified: 2021-02-17
+PDF pages: 6-7 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 8 ---
+
+Protected B when completedStep 5 – Federal tax (formerly Schedule 1)
+Part A – Federal non-refundable tax credits
+30000 1Basic personal amount claim $12,069
+30100 2
+Age amount (if you were born in 1954 or earlier)
+(Complete the Worksheet for the return.) (maximum $7,494) +
+30300 3Spouse or common-law partner amount (Complete Schedule 5.) +
+30400 4Amount for an eligible dependant (Complete Schedule 5.) +
+30425 5
+Canada caregiver amount for spouse or common-law partner, or eligible dependant
+age 18 or older (Complete Schedule 5.) +
+30450 6Canada caregiver amount for other infirm dependants age 18 or older (Complete Schedule 5.) +
+30499
+Canada caregiver amount for infirm children under 18 years of age
+Enter the number of children for whom you are claiming this amount. × $ = 30500 7+
+Base CPP or QPP contributions:
+30800 8
+through employment income
+(Complete Schedule 8 or get and complete Form RC381, whichever
+applies.) (maximum $2,910.60) + •
+31000 9
+on self-employment and other earnings
+(Complete Schedule 8 or get and complete Form RC381, whichever applies.) + •
+Employment insurance premiums:
+31200 10through employment (See line 31200 in the guide.) (maximum $663.75) + •
+31217 11on self-employment and other eligible earnings (Complete Schedule 13.) + •
+31205 12
+Provincial parental insurance plan (PPIP) premiums paid
+(amount from box 55 of all T4 slips) (maximum $402.39) + •
+31210 13PPIP premiums payable on employment income (Complete Schedule 10.) + •
+31215 14PPIP premiums payable on self-employment income (Complete Schedule 10.) + •
+31220 15Volunteer firefighters' amount +
+31240 16Search and rescue volunteers' amount +
+31260 17
+Canada employment amount (Enter $1,222 or the total of your employment income you reported on
+lines 10100 and 10400, whichever is less.) +
+31270 18Home buyers' amount +
+31285 19Home accessibility expenses (Complete the Worksheet for the return.) (maximum $10,000) +
+31300 20Adoption expenses +
+31400 21Pension income amount (Complete the Worksheet for the return.) (maximum $2,000) +
+31600 22
+Disability amount (for self)
+(Claim $8,416, or if you were under 18 years of age, complete the Worksheet for the return.) +
+31800 23Disability amount transferred from a dependant (Complete the Worksheet for the return.) +
+31900 24Interest paid on your student loans (See Guide P105.) +
+32300 25Your tuition, education, and textbook amounts (Complete Schedule 11.) +
+32400 26Tuition amount transferred from a child +
+32600 27Amounts transferred from your spouse or common-law partner (Complete Schedule 2.) +
+33099 28
+Medical expenses for self, spouse or common-law partner, and
+your dependent children born in 2002 or later
+29Enter $2,352 or 3% of line 23600, whichever is less. –
+30Line 28 minus line 29 (if negative, enter "0") =
+33199 31
+Allowable amount of medical expenses for other dependants
+(Complete the Worksheet for the return.) +
+33200 32Add lines 30 and 31. =
+Ż +
+33500 33Add lines 1 to 27, and line 32. =
+34Federal non-refundable tax credit rate ×
+33800 35Multiply line 33 by line 34. =
+34900 36Donations and gifts (Complete Schedule 9.) +
+35000 37Total federal non-refundable tax credits
+Add lines 35 and 36.
+Enter this amount on line 49 on the next page. =
+5005-R Page 6
+2,230
+15%
+
+--- PDF page 7 of 8 ---
+
+Protected B when completed
+Part B – Federal tax on taxable income
+38Enter your taxable income from line 26000.
+Complete the
+appropriate column
+depending on the
+amount on line 38.
+Line 38 is
+$47,630 or less
+Enter the amount
+from line 38.
+–Line 39 minus line 40
+(cannot be negative) =
+×Multiply line 41 by
+line 42. =
++
+Add lines 43 and 44. =
+Line 38 is more
+than $47,630 but
+not more than
+$95,259
+–
+=
+×
+=
++
+=
+–
+=
+×
+=
++
+=
+Line 38 is more
+than $95,259 but
+not more than
+$147,667
+Line 38 is more
+than $147,667 but
+not more than
+$210,371
+–
+=
+×
+=
++
+=
+Line 38 is more
+than $210,371
+–
+=
+×
+=
++
+=
+39
+40
+41
+42
+43
+44
+45
+Part C – Net federal tax
+46Enter the amount from line 45.
+40424 47Federal tax on split income (Get and complete Form T1206.) + •
+40400 48Add lines 46 and 47. =
+Ż
+35000 49
+Enter your total federal non-refundable tax credits
+from line 37 on the previous page.
+40425 50Federal dividend tax credit (See line 40425 in the guide.) + •
+40427 51Minimum tax carryover (Get and complete Form T691.) + •
+52Add lines 49, 50, and 51. =
+Ż –
+42900 53Basic federal taxLine 48 minus line 52 (if negative, enter "0") =
+40500 54Federal foreign tax credit (Get and complete Form T2209.) –
+40600 55Federal taxLine 53 minus line 54 (if negative, enter "0") =
+40900 56
+Total federal political contributions
+(attach receipts.)
+41000 57
+Federal political contribution tax credit
+(Complete the Worksheet for the return.) (maximum $650) •
+41200 58Investment tax credit (Get and complete Form T2038(IND).) + •
+Labour-sponsored funds tax credit (See lines 41300 and 41400 in the guide.)
+41300
+Net cost of shares of a
+provincially registered fund 41400 59Allowable credit + •
+41600 60Add lines 57, 58, and 59. =
+Ż –
+41700 61Line 55 minus line 60 (if negative, enter "0") =
+41500 62
+Canada workers benefit advance payments received
+(box 10 of the RC210 slip) + •
+63Special taxes (See line 41800 in the guide.) +41800
+42000 64Net federal tax
+Add lines 61, 62, and 63.
+Enter this amount on line 42000 on the next page. =
+Step 6 – Provincial or territorial tax
+Complete a Revenue Quebec return to calculate your provincial tax.
+5005-R Page 7
+0.00
+15%
+0.00
+47,630.00
+20.5%
+7,145.00
+95,259.00
+26%
+16,908.00
+147,667.00
+29%
+30,535.00
+210,371.00
+33%
+48,719.00

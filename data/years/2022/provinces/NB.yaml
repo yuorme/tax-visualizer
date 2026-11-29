@@ -13,6 +13,8 @@ brackets:
 basicPersonalAmount: 11720
 dividendTaxCredit: {eligible: 0.14, nonEligible: 0.0275}
 spouseAmount: {max: 9186, threshold: 919}
+claimants:
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: true, order: after-foreign-tax-credit}
 lowIncomeReduction:
   program: nb-low-income-reduction
   params: {amount: 701, rate: 0.03, threshold: 19177}
@@ -32,6 +34,34 @@ credits:
     program: nb-hst-credit
     params: {adult: 300, spouse: 300, child: 100, rate: 0.02, threshold: 35000}
 sources:
+  - label: "Seniors supplements: NB Income Tax Act section 52, historical versions"
+    url: https://laws.gnb.ca/en/version/cs/N-6.001?code=se:52&history=20240607&langCont=en
+  - label: "Seniors supplements: NB Hansard November 30, 2023, printed page 75: seniors affordability announcement"
+    url: https://www.legnb.ca/content/house_business/60/3/hansard/19%202023-11-30bil.pdf
+  - label: "Seniors supplements: Legislative Assembly"
+    url: https://www.legnb.ca/content/house_business/60/3/hansard/35%202024-05-07bil.pdf
+  - label: "Seniors supplements: NEW BRUNSWICK"
+    url: https://laws.gnb.ca/en/pdf/cr/2024-80.pdf
+  - label: "Seniors supplements: CRA 2023-0998801I7, December 29, 2023 (reproduced by Tax Interpretations)"
+    url: https://taxinterpretations.com/cra/severed-letters/2023-0998801i7
+  - label: "Seniors supplements: Guide T5007 – Return of Benefits"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html
+  - label: "Seniors supplements: 2025 NB Low-Income Seniors' Benefit Application"
+    url: https://www2.snb.ca/content/dam/snb/lisb-pafr/lisb-application-2025.pdf
+  - label: "Seniors supplements: T1 Family File, Final Estimates, 2023 Section 3 - Glossary of terms"
+    url: https://www150.statcan.gc.ca/n1/pub/72-212-x/2025001/sect3-eng.htm
+  - label: "2022 NB senior credits — 196-nb-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-s2/5004-s2-22e.pdf
+  - label: "CRA, NB return guide for 2022: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5004-pc/5004-pc-22e.pdf
+  - label: "Gasoline fuel tax: NB gasoline refund application: historical gasoline tax rates"
+    url: https://www.pxw1.snb.ca/snb7001/e/1000/CSS-FOL-GMF-27E.pdf
+  - label: "Gasoline fuel tax: NB Finance gasoline and motive fuel retailer guide: rate effective April 1, 2020"
+    url: https://www2.gnb.ca/content/gnb/en/departments/finance/taxes/retailers_guide.html
+  - label: "Gasoline fuel tax: IEA Energy Prices and Taxes for OECD Countries 2019: Canada municipal fuel taxes"
+    url: https://www.oecd.org/content/dam/oecd/en/publications/reports/2019/10/energy-prices-and-taxes-for-oecd-countries-2019_b711098e/71612f7e-en.pdf
+  - label: "Gasoline fuel tax: NBEUB petroleum price questions: taxes and clean-fuel compliance costs"
+    url: https://nbeub.ca/petroleum-prices-questions-answers
   - {label: "CRA, NB428 for 2022", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-22e.pdf}
   - {label: "CRA, NB428 worksheet for 2022", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-d/5004-d-22e.pdf}
   - {label: "CRA, T4114-22: July 2022–June 2023 child benefits (official publications archive)", url: https://publications.gc.ca/collections/collection_2022/arc-cra/Rv1-36-2022-eng.pdf?download=1}
@@ -77,3 +107,22 @@ carbon:
     estimated: true
     method: Estimated 2021 Statistics Canada household natural gas (3.1727 GJ) and heating oil (5.0966 GJ), averaged across all households and held fixed across years. Calendar-day provincial and federal rates and heating exemptions apply; see carbon heating verification.
   rebates: []
+
+fuelTax: {gasoline: 0.1087}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 5282, threshold: 39321, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: nb-low-income-seniors-benefit
+    name: New Brunswick Low-Income Seniors' Benefit
+    params: {annual: 400}
+    # Estimated eligibility only: prior receipt proxied with age minus one, current income and federal rates.
+    estimated: true
+    reporting: {kind: none, exemptThrough: 0}

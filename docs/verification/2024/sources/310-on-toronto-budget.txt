@@ -1,0 +1,97 @@
+Title: 2024 City of Toronto Budget Summary
+URL: https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 7f66175e9f81429a28f053d984a4397b075cb54c9526616af5ea9df4b3a60422
+Publication date modified: 2024-10-15
+PDF pages: 9,41-42 of 164
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 164 ---
+
+2024 Budget Overview Operating and Capital Budget Overview
+Figure 1: 2024 Gross Operating Budget
+(In $000's)
+2023 2024
+Budget
+2024 Base
+Budget
+2024
+New / Enh.
+Budget
+Change from 2023
+Approved Budget
+Budget Q3
+Projection
+$ Incr./
+(Dcr.) %
+Tax Supported Programs 14,246,664 13,824,081 14,984,118 14,822,321 161,797 737,454 5.2%
+Rate Supported Programs 2,038,586 2,063,138 2,135,434 2,135,434 0 96,848 4.8%
+City of Toronto Total 16,285,250 15,887,219 17,119,552 16,957,755 161,797 834,302 5.1%
+Note: Total levy and non-levy figures are excluding Special Levy for Scarborough Subway and City
+Building Fund
+The 2024 Tax Supported Operating Budget represents an increase of $737.45 million or 5.2% in
+gross expenditures and an increase of $96.85 million or 4.8% increase in gross expenditures for
+the Rate Supported Budget over 2023.
+The 2024 Operating Budget includes a residential tax rate increase of 8% which represents an
+increase of $285 annually for the average assessed value of Toronto Home and a 1.5%
+increase in the City Building Fund levy (an additional $53 annually), for a total of 9.5% increase
+in residential tax rate increase.
+When translated into an average tax bill of $3,904 for the average value of a home assessed at
+$0.695 million, the chart below shows how 2024 property taxes will be spent based on the 9.5%
+residential property tax rate increase.
+Figure 2: How Your Tax Dollar Works for You in 2024
+On the revenue side, Toronto Transit Commission (TTC) fares, user fees, charges, fines and
+other revenues included in the 2024 Operating Budget total $11.82 billion prior to property tax.
+The largest component is TTC revenue which is budgeted in 2024 to be $1.084 billion, an
+increase of $263.5 million over 2023, however, the ridership is still below the pre-pandemic
+levels and constrained by the continuation
+Return to ToC2024 City of Toronto Budget Summary6
+
+--- PDF page 41 of 164 ---
+
+City Finances Funding Sources
+Residential Property Tax Increase Deferral Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a deferral of property tax increases.
+To qualify for a deferral of a property tax increase the applicant must:
+• Have a combined household income of $57,112 or less and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a Guaranteed Income Supplement under the Old
+Age Security Act: if widowed, be in receipt of the Spouse's Allowance under the Old Age
+Security Act; or
+• Be 50 years of age or older and be receiving either a pension or a pension annuity resulting
+from a pension plan under the Income Tax Act (Canada); or
+• Be a person with a disability and be in receipt of disability benefits.
+Residential Property Tax Increase Cancellation Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a cancellation of property tax increases.
+To qualify for a cancellation of a property tax increase for 2023 the applicant must:
+• Have a combined household income of $57,112 or less and
+• Have a residential assessment of $975,000 or less for 2022 and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a guaranteed income supplement under old age
+security act; if widowed, be in receipt of the spouse's allowance under the old age security
+act; or
+• Be a person with a disability and be in receipt of disability benefits.
+2024 City of Toronto Budget Summary 38 Return to ToC
+
+--- PDF page 42 of 164 ---
+
+City Finances Funding Sources
+City of Toronto Property Tax Levy (before Assessment Growth & Tax
+Increase)
+Figure 4: 2024 Municipal Property Tax Levy $5.304B
+The table below illustrates the 2024 taxes payable for the average household in Toronto with an
+assessed value of $694,381:
+Table 2: 2024 Taxes Payable for the Average Household
+2024 Tax Rate 2024 Property Tax
+Municipal Taxes 0.562289% $3,940
+Municipal Land Transfer Tax and Other Taxation
+The City of Toronto Act, 2006 provides the City with legislative authority to levy taxes other than
+property taxes. The Municipal Land Transfer Tax (MLTT) was implemented on February 1,
+2008, and Personal Vehicle Tax (PVT) on September 1, 2008. On December 16, 2010,
+however, City Council approved the termination of the City's Personal Vehicle Tax (PVT)
+effective January 1, 2011. On January 31, 2018, City Council approved a mandatory 4%
+Municipal Accommodation Tax for hotels and individuals offering short-term rentals.
+2024 City of Toronto Budget Summary 39 Return to ToC

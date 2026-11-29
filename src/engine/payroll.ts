@@ -1,4 +1,5 @@
 import type { Federal, Province } from "../data/schema.ts";
+import { pensionInputMemo } from "./pension-input-memo.ts";
 import { oasRecoveryTax, publicPensionReceipts } from "./public-pensions.ts";
 import { selfEmploymentContributions, validateSelfEmployment } from "./self-employment.ts";
 import { validateSeniorInputs } from "./senior-credits.ts";
@@ -10,7 +11,9 @@ import {
   workingIncomeOf,
 } from "./types.ts";
 
-type RetirementRule = NonNullable<Federal["payroll"]["employeeRetirement"]>["cpp" | "qpp"];
+type RetirementRule = NonNullable<NonNullable<Federal["payroll"]["selfEmployment"]>["params"]["retirement"]>[
+  | "cpp"
+  | "qpp"];
 
 export class UnsupportedRetirementPayrollError extends Error {
   readonly year: number;
@@ -41,10 +44,19 @@ export interface Payroll {
 }
 
 /** Null identifies the untouched legacy path. UI callers can inspect year data before enabling these inputs. */
-export function employeeRetirementPayrollOf(fed: Federal, p: Province | null, x: Person) {
-  return x.age !== undefined || x.birthMonth !== undefined || x.employeePayroll !== undefined
-    ? retirementContributions(fed, x, p?.system === "quebec", Math.max(0, x.ord))
-    : null;
+export function employeeRetirementPayrollOf(
+  fed: Federal,
+  p: Province | null,
+  x: Person,
+): ReturnType<typeof retirementContributions> | null {
+  const memo = pensionInputMemo(fed, x, p);
+  if (memo?.retirement !== undefined) return memo.retirement;
+  const result =
+    x.age !== undefined || x.birthMonth !== undefined || x.employeePayroll !== undefined
+      ? retirementContributions(fed, x, p?.system === "quebec", Math.max(0, x.ord))
+      : null;
+  if (memo) memo.retirement = result;
+  return result;
 }
 
 const monthsInYear = 12;
@@ -64,8 +76,14 @@ function employeeElection(
   pensionSince: PayrollMonth | undefined,
   election: EmployeeContributionElection | undefined,
   rule: RetirementRule,
-) {
+): { status: RetirementPayroll["election"]; from?: number; to?: number } {
   if (!election) return { status: "none" as const };
+  if (rule.program === "qpp-no-retirement-stop") {
+    if (election.stop.year <= year || !rule.params.futureElection) return { status: "ineligible-stop" as const };
+    // Status describes validity at the original delivery date. Historical wages remain compulsory.
+    const future = employeeElection(year, age, birthMonth, pensionSince, election, rule.params.futureElection);
+    return { status: future.status };
+  }
   const stop = election.stop;
   const ageAtStop = age - (year - stop.year) - (stop.month < birthMonth ? 1 : 0);
   const params = rule.params;
@@ -96,7 +114,10 @@ function employeeElection(
  *  QPP uses Schedule U's full annual exemption and ceilings for optional employee elections. Withholding is
  *  separately estimated from monthly pay-period exemptions and each plan's contribution maximum. */
 function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings: number) {
-  const rules = fed.payroll.employeeRetirement;
+  // Explicit business inputs can also supply employee timing in data without the employee feature.
+  const rules =
+    fed.payroll.employeeRetirement ??
+    (x.selfEmployment !== undefined ? fed.payroll.selfEmployment?.params.retirement : undefined);
   if (!rules) throw new UnsupportedRetirementPayrollError(fed.year);
   if (!Number.isSafeInteger(x.age) || x.age === undefined || x.age < 0)
     throw new RangeError("Retirement payroll requires a whole, nonnegative year-end age");
@@ -136,7 +157,7 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
     const withinAge =
       rule.program === "cpp-employee-retirement"
         ? age < rule.params.mandatoryStopAge || (age === rule.params.mandatoryStopAge && month <= birthMonth)
-        : age <= rule.params.mandatoryStopAge;
+        : rule.program === "qpp-no-retirement-stop" || age <= rule.params.mandatoryStopAge;
     const date = monthIndex({ year: fed.year, month });
     return withinAge && (election.from === undefined || date < election.from || (election.to ?? Infinity) <= date);
   });
@@ -175,7 +196,19 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
 
 /** Employee payroll plus self-employment pension/QPIP, with the business credit and deduction split.
  *  Other income pays none of these contributions; territorial payroll tax is employment remuneration only. */
-export function payrollDetailsOf(fed: Federal, p: Province | null, x: Person) {
+export function payrollDetailsOf(
+  fed: Federal,
+  p: Province | null,
+  x: Person,
+): ReturnType<typeof calculatePayrollDetails> {
+  const memo = pensionInputMemo(fed, x, p);
+  if (memo?.payroll) return memo.payroll;
+  const result = calculatePayrollDetails(fed, p, x);
+  if (memo) memo.payroll = result;
+  return result;
+}
+
+function calculatePayrollDetails(fed: Federal, p: Province | null, x: Person) {
   validateSelfEmployment(fed, x);
   const qc = p?.system === "quebec";
   const e = Math.max(0, x.ord),
@@ -219,6 +252,7 @@ export interface NetIncomeParts {
   provincialAssistance?: number;
   netFederalSupplements?: number; // line 14600, included in net income; line 25000 removes it from taxable
   oas?: number;
+  oasOneTimeTaxable?: number; // T4A code 205 / line 13000; outside the OAS repayment cap
   cppQpp?: number;
   oasRecovery?: number; // line 23500, including any supplement recovery; already in ded, never subtract twice
   retirementIncome?: number;
@@ -271,6 +305,7 @@ export function netIncomeParts(
   if (split > 0) parts.splitPension = split;
   else if (split < 0) parts.ded -= split;
   if (x.cppQpp !== undefined) parts.cppQpp = receipts.cppQpp;
+  if (receipts.oneTimeTaxable) parts.oasOneTimeTaxable = receipts.oneTimeTaxable;
   if (netFederalSupplements !== undefined) parts.netFederalSupplements = netFederalSupplements;
   // Line 14500 is Part I income for ITA 180.2; line 25000 is a later taxable-income deduction.
   if (provincialAssistance !== undefined) parts.provincialAssistance = provincialAssistance;
@@ -298,6 +333,7 @@ export function netIncomeTotal(n: NetIncomeParts): number {
     n.ded -
     n.enh +
     (n.oas ?? 0) +
+    (n.oasOneTimeTaxable ?? 0) +
     (n.cppQpp ?? 0) +
     (n.netFederalSupplements ?? 0) +
     (n.provincialAssistance ?? 0)

@@ -1,0 +1,149 @@
+Title: Schedule C – Tax Credit for Childcare Expenses
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.C-V(2019-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 04f89c2a334a05e87a7c8c9af874f288e607fe79dbb0805a2d6aaeba56e7db5c
+Publication date modified: 2020-01-06
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+D1 – Version 2 – 23 août 2019
+T9C1 ZZ 84576749CForm prescribed by the President and Chief Executive Officer
+If you and your spouse on December 31, 2019, are both entering an amount on line 455 of your respective returns, you must each file your own Schedule C.
+To qualify for the tax credit, the childcare expenses paid must have been incurred while you or your spouse on December 31, 2019, was in any
+of the situations listed below.
+Check the box or boxes that apply to your situation. The expenses were incurred while you or your spouse on December 31, 2019, was:
+• carrying out the duties of an office or employment ............................................................................................................................................. 10
+• actively carrying on a business .......................................................................................................................................................................... 11
+• practising a profession ...................................................................................................................................................................................... 12
+• carrying out research under a grant ................................................................................................................................................................... 13
+• actively seeking employment ............................................................................................................................................................................. 14
+• attending an educational institution full time (see line 455 in the guide) ........................................................................................................... 15
+• attending an educational institution part time (see line 455 in the guide) ......................................................................................................... 16
+• receiving benefits under the Québec parental insurance plan (QPIP) or benefits related to a birth
+or adoption under the Employment Insurance plan ............................................................................................................................................. 17
+A Childcare expenses qualifying for the tax credit
+If you are entering expenses paid to a camp or boarding school, check box 20. .................................................................................................. 20
+A
+Last name and first name of each eligible child for whom the credit is being claimed
+(see the definition of “eligible child” at line 455 in the guide)
+B
+Relationship to you
+C
+Child’s net income
+1 1 1 .
+2 2 2 .
+3 3 3 .
+4 4 4 .
+5 5 5 .
+6 6 6 .
+First name of the child
+for whom the expenses were paid Date of birth
+Y Y Y Y M M D D
+Childcare expenses
+qualifying for the tax credit
+(see note below)
+Identification number
+(
+RL-24 slip, box H )
+or social insurance number
+of the person who received the payments
+29.1 30 30.1 . 30.2
+29.2 31 + 31.1 . 31.2
+29.3 32 + 32.1 . 32.2
+29.4 33 + 33.1 . 33.2
+29.5 34 + 34.1 . 34.2
+29.6 35 + 35.1 . 35.2
+29.7 36 + 36.1 . 36.2
+29.8 37 + 37.1 . 37.2
+Total expenses that you could not enter on lines 30.1 through 37.1 because
+there was not enough space + 38.1 .
+Add lines 30.1 through 38.1. = 39 .
+Allowance for or reimbursement of childcare expenses shown
+in box 201 of the RL-1 slip or in
+box J of the RL-5 slip,
+if the expenses are included on line 39 – 40 .
+Subtract line 40 from line 39.
+Childcare expenses qualifying for the tax credit = 41 .
+Note
+• The expenses must have been paid by you or by your spouse.
+• If the expenses were paid to a camp or boarding school, the maximum is $200 per week for an eligible child born after December 31, 2012, or $125
+per week for any other eligible child. The maximum is $275 per week for a child of any age who has a severe and prolonged impairment in mental
+or physical functions.
+• The reduced contribution set by the government ($8.25 per day, per child) does not qualify for the tax credit.
+Continued on the next page.
+TP-1.D.C-V (2019-12) Page 1
+Tax Credit for Childcare Expenses CScheduleT
+T
+
+--- PDF page 2 of 2 ---
+
+D1 – Version 2 – 23 août 2019
+T9C2 ZZ 84576750C
+Enclose a copy of this schedule with your return.
+B Childcare expense limit
+Number of eligible children listed in Part A (lines 1 through 6):
+• who have a severe and prolonged impairment in mental
+or physical functions 42 × $13,220 43 .
+• who were born after December 31, 2012, other than those
+covered on line 42 above 44 × $9,660 45 .
+• who were born after December 31, 2002, or who have an infirmity,
+other than those covered on lines 42 and 44 above 46 × $5,085 47 .
+Add lines 43, 45 and 47.
+Childcare expense limit = 50 .
+C Family income
+Amount from line 275 of your return 76 .
+Amount from line 275 of your spouse’s return (spouse on December 31, 2019) + 78 .
+Add lines 76 and 78.
+Family income = 80 .
+D Tax credit for childcare expenses
+Amount from line 41 or line 50, whichever is less 85 .
+Tax credit rate based on family income (line 80 above). Refer to the table below. × 92 %
+Multiply line 85 by line 92. = 94 .
+Amount your spouse on December 31, 2019, is claiming on line 455 of his or her return – 96 .
+Subtract line 96 from line 94.
+Carry the result to line 455 of your return. Tax credit for childcare expenses = 98 .
+If you would like to receive the tax shield, check box 99.
+See the eligibility requirements at line 460 in the guide. ................................................................................................................................... 99
+Table of tax credit rates
+Use this table to determine the tax credit rate that corresponds to your family income (line 80) and carry the rate to line 92 above. If the amount
+on line 80 is 0, enter 75% on line 92.
+Family income ($) Tax
+credit
+rate
+(%)
+Family income ($) Tax
+credit
+rate
+(%)
+Family income ($) Tax
+credit
+rate
+(%)
+Family income ($) Tax
+credit
+rate
+(%)more than
+not more
+than more than
+not more
+than more than
+not more
+than more than
+not more
+than
+— 35,950 75 45,275 46,605 67 98,530 141,450 57 150,835 152,175 40
+35,950 37,280 74 46,605 47,925 66 141,450 142,795 54 152,175 153,500 38
+37,280 38,620 73 47,925 49,275 65 142,795 144,135 52 153,500 154,855 36
+38,620 39,940 72 49,275 50,600 64 144,135 145,470 50 154,855 156,190 34
+39,940 41,275 71 50,600 51,930 63 145,470 146,815 48 156,190 157,545 32
+41,275 42,600 70 51,930 53,255 62 146,815 148,155 46 157,545 158,880 30
+42,600 43,950 69 53,255 54,595 61 148,155 149,490 44 158,880 160,220 28
+43,950 45,275 68 54,595 98,530 60 149,490 150,835 42 160,220 or more 26
+All childcare providers who provide childcare to more than six children must hold a permit from the Ministère de la Famille or be recognized
+by a home childcare coordinating office, whether they offer subsidized childcare spaces or not. Otherwise, they are operating illegally.*
+* This requirement does not apply to the exceptions provided for under section 2 of the
+Educational Childcare Act.
+TP-1.D.C-V (2019-12) Page 2T

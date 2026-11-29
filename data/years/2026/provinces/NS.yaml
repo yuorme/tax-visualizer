@@ -59,7 +59,8 @@ propertyRelief:
     scope: provincial
     # Prior paid residential tax is stated or proxied from this bill; federal GIS/Allowance uses #19's proxy.
     estimated: true
-    params: {seniorAge: 65, allowanceAge: 60, rate: 0.5, maximum: 800}
+    # Regulations ss.2, 3(ba), 7: GIS age in the preceding rebate year; minimum PAYMENT on eligible paid tax.
+    params: {seniorAge: 65, gisAgeYearOffset: 1, allowanceAge: 60, rate: 0.5, minimum: 15, maximum: 800}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (3.74¢ a litre on gasoline): an allowance that
 # the Utility and Review Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
@@ -76,6 +77,7 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - {label: "NS Senior Citizens' Property Tax Rebate Regulations, ss.2, 3(ba), 7 (age year and minimum payment)", url: "https://novascotia.ca/just/regulations/regs/scproptaxrebate.htm"}
   - {label: "Nova Scotia, Property Tax Rebate for Seniors (2026 benefit / 2025 paid taxes)", url: "https://beta.novascotia.ca/apply-property-tax-rebate-property-tax-rebate-seniors"}
   - {label: "Halifax, Affordable Access 2026/27 guide, Table T (minimum-payable row conflicts with AO10)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"}
   - {label: "Halifax, Affordable Access 2025/26 guide, Table T (preceding bill year)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/information-guide_affordable-access-program_2025.pdf"}

@@ -1,0 +1,122 @@
+Title: CRA 2024 Federal Income Tax and Benefit Guide, page 18, line 14500 recipient attribution
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bb2fd6ab2e7f43e77c89f45bad316cbee130f672ffadda9cb1b57c5a0e0ea803
+Publication date modified: 2025-02-12
+PDF pages: 18 of 57
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 57 ---
+
+canada.ca/fed-tax-information 18
+Note
+You may have to make Canada Pension Plan (CPP)
+contributions on your self-employment earnings. See
+line 22200 on page 22.
+Guide T4002, Self-employed Business, Professional,
+Commission, Farming, and Fishing Income, includes
+information you may need to calculate your
+self-employment income, including enhanced capital cost
+allowance (CCA) calculations for certain property
+(for example, eligible zero-emission vehicles purchased
+after March 18, 2019).
+If you were a limited or non-active partner, report your net
+income (or loss) from rental operations on line 12600 of
+your return and your net farming income (or loss) on
+line 14100 of your return. Report other net income or losses
+on line 12200 of your return.
+If you were an active partner and you received a T5013 slip,
+report on your return the gross amount from boxes 118,
+121, 123, 125 and 127. Report your share of the
+partnership’s net income (or loss) from boxes 101, 103,
+116, 120, 122, 124 and 126 on the applicable lines of your
+return. If you did not receive a T5013 slip, follow the
+instructions on the applicable self-employment form and
+report your share of the partnership’s net income (or loss)
+on the applicable self-employment line of your return.
+Attach to your paper return a copy of the applicable
+self-employment forms or the partnership’s financial
+statement showing your income and expenses.
+If you have a tax shelter, see “Other amounts you have to
+report on your return” on page 18.
+Line 14400 – Workers’ compensation benefits
+Workers’ compensation benefits are compensation paid
+related to an injury, disability, or death to a worker, under
+the law of Canada or a province or territory. These amounts
+are shown in box 10 of a T5007 slip and include:
+● benefits that are a wage-loss replacement for time lost
+from employment due to a compensable injury or
+condition
+● wage-loss replacement income paid to an injured worker
+who suffered a partial, total, temporary, or permanent
+disability as a result of a work-related accident
+● compensation for future loss of earnings made to an
+injured worker who suffers from an injury resulting in
+permanent impairment or temporary disability
+● survivor benefits that are periodic payments to a
+dependent spouse or common-law partner, dependent
+children, or orphans
+● wage-loss replacement income periodically paid to a
+surviving spouse or common-law partner to replace the
+income that a worker who died in a work-related accident
+or as a result of an industrial accident would have earned
+Tax tip
+Generally, you can claim a deduction on line 25000 of
+your return for the amount that you entered on line 14400.
+For more information, go to canada.ca/line-14400.
+Line 14500 – Social assistance payments
+If you did not have a spouse or common-law partner, report
+the amount from box 11 of your T5007 slip and box A of
+your Relevé 5 Slip, Benefits and Indemnities
+(Revenu Québec), if applicable.
+If you had a spouse or common-law partner, the spouse or
+common-law partner with the higher net income on
+line 23600 of their return (not including these payments or
+the deductions on line 21400 or line 23500 of their return)
+must report all of the payments even if that person’s name
+is not shown on the slip.
+If you and your spouse or common-law partner have the
+same net income, the person named on the T5007 slip
+(or the “bénéficiaire” on the Relevé 5 slip) must report
+the payments.
+You do not have to report certain social assistance
+payments that you or your spouse or common-law partner
+received for being a foster parent or for caring for an adult
+with a disability who lived with you. However, if the
+payments are for caring for your spouse or common-law
+partner or any person related to either of you, the spouse or
+common-law partner who has the higher net income must
+report those payments.
+You do not have to report income that you received for
+social assistance payments under a program of the
+Government of Canada, the government of a province or
+territory, or of an Indigenous governing body if the following
+conditions are met:
+● The payments were made for the temporary care and
+upbringing of a child in need of protection
+● The child would be considered your child if you did not
+receive payments under the program (the child is wholly
+dependent upon you)
+● No special allowances under the Children’s Special
+Allowances Act were payable for the child for the period
+that the social assistance payment was made
+If you repay an amount that was shown on a T5007 slip or a
+Relevé 5 Slip in a previous year, the return for that year
+may be adjusted based on the amended slip provided.
+If you are registered or entitled to be registered under the
+Indian Act and were living on a reserve, complete
+Form T90, Income Exempt from Tax under the Indian Act,
+to report social assistance payments received from a
+First Nation or band council.
+Line 14600 – Net federal supplements paid
+The guaranteed income supplement that you received in
+the tax year, in addition to the net amount of a spouse’s
+allowance, are shown in box 21 of your T4A(OAS) slip and
+must be reported as income.
+If you have a question about the amounts shown on your
+T4A(OAS) slip or your entitlement or eligibility for the
+guaranteed income supplement, contact Service Canada or
+call 1-800-277-9914.
+Report on line 14600 of your return the amount from box 21
+of your T4A(OAS) slip. If the amount is negative, enter “0”.

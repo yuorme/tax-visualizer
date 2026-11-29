@@ -58,7 +58,22 @@ fuelTax:
   gasoline: 0.192
   regional: {name: ARTM, gasoline: 0.03}   # Autorité régionale de transport métropolitain
 
+propertyRelief:
+  - name: Grant for seniors to offset a municipal tax increase
+    program: qc-senior-municipal-tax-increase-grant
+    scope: provincial   # a provincial grant claimed on line 462 of the return, so a custom bill can receive it
+    estimated: true     # the 2025 grant tests 2024 family income (line 275); this year's stands in for it
+    params:
+      ageAtPriorYearEnd: 65      # 65 or over on December 31, 2024, so 66 on December 31, 2025
+      ownershipYears: 15         # consecutive years of ownership at that date
+      familyIncomeLimit: 62900   # both spouses' line 275 for 2024; "or less"
+      newRollMaximum: 500        # cap on the current roll's increment; the preceding roll's awards are added after the cap
+
 sources:
+  - {label: "TP-1029.TM-V (2024-11), 2025 municipal grant on 2024 return", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2024-11).pdf"}
+  - {label: "Grant for seniors to pay municipal taxes", url: "https://montreal.ca/en/programs/grant-seniors-to-pay-municipal-taxes"}
+  - {label: "2017 Act introducing Municipal Taxation Act sections 210.1–210.20 (apply later 2021 cap amendment)", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2017A/102873.pdf"}
+  - {label: "2021 Act, section 13 amending Municipal Taxation Act 210.7: $500 cap before carryover", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2021A/105198.pdf"}
   - label: "Revenu Quebec Schedule Q 2025: separate provincial retirement-income election"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.Q-V%282025-12%29.pdf
   - label: "Revenu Quebec TP-1029.SA-V 2025-10: Senior Assistance Tax Credit"

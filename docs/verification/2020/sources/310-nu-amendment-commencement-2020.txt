@@ -1,0 +1,14 @@
+Title: SI-001-2020: 2019 disability amendment commencement (official web-reader evidence)
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/3728
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Nunavut Gazette Part II, February 28, 2020, Vol.22 No.2.
+PDF page 3 of 8, printed page 1, SI-001-2020.
+Instrument registered February 13, 2020. It commences S.Nu. 2019,c.23 on the later
+of February 10, 2020 and registration. Hence the effective date is February 13,
+2020, calculated directly from the two dates specified in the official instrument.
+This concerns the disability-definition amendment, not a new senior award schedule.

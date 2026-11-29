@@ -1,0 +1,14 @@
+Title: R-9 section 9: deemed age and birthday on first day of following month
+URL: https://www.legisquebec.gouv.qc.ca/fr/pdf/lc/R-9.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: unavailable (direct fetch-source request returned HTTP 403)
+Consolidation updated: 2026-10-15
+PDF page: 9 of 112; section 9 and its amendment history only
+Manual extract from the official PDF retrieved through the web reader on 2026-11-28.
+The original PDF bytes were unavailable to hash. The 2024 Bill 49 explanatory notes independently
+apply this provision to employee elections; the later consolidation is not used for other 2024 rules.
+================================================================================
+
+9. Aux fins de la présente loi, une personne est réputée avoir atteint un âge donné le premier jour du mois
+qui suit le mois au cours duquel elle a atteint cet âge; ce jour est réputé être l’anniversaire.
+1965 (1re sess.), c. 24, a. 9; 1997, c. 73, a. 86.

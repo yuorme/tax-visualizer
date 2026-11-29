@@ -1,0 +1,765 @@
+Title: 2023 TP-1 guide: QPP/QPIP contributions, deductions and basic credit
+URL: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 1e3d7068c8fcaa6e10a6aa4642c3ab46a46e5a47d4e4b00ec07d12687c05751d
+Publication date modified: 2023-12-13
+PDF pages: 19,37-38,46,59,61-62 of 86
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 19 of 86 ---
+
+19
+2023 – GUIDE-V
+Transfer of property
+If you transferred or loaned property to one of the people listed below,
+you must report the income (such as dividends or interest) that he or she
+earned from the property:
+•• your spouse; or
+•• a person who was born after December 31, 2005, and who was:
+– your niece or nephew, or
+– related to you by blood, marriage, civil union or adoption.
+However, you are not required to report income from property that you
+transferred to your spouse so that he or she could contribute to a tax-free
+savings account (TFSA) or a first home savings account (FHSA), provided
+his or her contributions do not exceed the available contribution room
+of either account.
+Split income
+You may have to pay a 25.75% tax (line 443) if you included, in your income,
+certain types of income (called split income) that you received directly
+or through a trust or partnership. Income subject to the tax may be shown
+on your RL-15 or RL-16 slip. You can claim a deduction for split income
+on line 295 of your income tax return.
+For information on split income and how to report it, see form TP-766.3.4-V,Income Tax on Split Income
+For more information, contact us.
+96 Canada Pension Plan (CPP) contribution
+On line 96, enter the total of the CPP contributions that are shown:
+•• in box B-1 of your RL-1 slips;
+•• on your T4 slips, if you did not receive any corresponding RL-1 slips.
+If you are at least 65 but younger than 70 and have either elected to stop
+contributing to the CPP or revoked such an election, you must enclose
+Canada Revenue Agency form CPT30,
+Election to Stop Contributing
+to the Canada Pension Plan, or Revocation of a Prior Election, with your
+income tax return (unless you complete your return using software).
+Deduction for QPP and CPP contributions
+If you entered an amount on line 96, use form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, to calculate the amount to enter
+on line 248.
+Overpayment
+You may have made an overpayment. If so, you can enter it on line 452.
+For more information, see the instructions for line 452.
+96.1 Pensionable earnings under
+the Canada Pension Plan (CPP)
+On line 96.1, enter the total of the following amounts:
+•• the amounts in box G-2 of your RL-1 slips;
+•• the amounts in box 26 of your T4 slips, if you did not receive any
+corresponding RL-1 slips.
+Deduction for QPP and CPP contributions
+If you entered an amount on line 96.1, use form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, to calculate the amount to enter
+on line 248.
+97 Québec parental insurance plan (QPIP) premium
+On line 97, enter the QPIP premium shown in box H of your RL-1 slip. If you
+received more than one RL-1 slip, enter the total of the amounts shown
+in box H of all your RL-1 slips.
+Overpayment
+If the amount on line 97 is more than $449.54, enter the overpayment
+(that is, the excess) on line 457 of your return.
+You may have made an overpayment even if the amount you entered
+on line 97 is less than $449.54. If that is the case, we will enter the
+overpayment on line 457.
+If the total of your employment income, your net business income and your
+insurable earnings as a person responsible for a family-type resource
+or an intermediate resource is less than $2,000, carry the amount
+from line 97 to line 457.
+You worked outside Québec
+If you worked outside Québec (in Canada or elsewhere), and you did not
+receive an RL-1 slip for that employment, complete Schedule R to find out
+whether you must pay a QPIP premium.
+98 Québec Pension Plan (QPP) contribution
+On line 98, enter the amount shown in box B of your RL-1 slip. If you received
+more than one RL-1 slip, enter the total of the amounts shown in box B
+of all your RL-1 slips.
+Deduction for QPP and CPP contributions
+If you entered an amount on line 98 and did not earn income from
+self-employment, use Work Chart 248 to calculate the amount to enter on
+line 248. If you earned income from self-employment, use Work
+Chart 445 instead.
+Overpayment
+You may have made an overpayment. If so, you can enter it on line 452.
+For more information, see the instructions for line 452.
+98.1 Pensionable salary or wages under the Québec
+Pension Plan (QPP)
+On line 98.1, enter the amount shown in box G of your RL-1 slip. If you
+received more than one RL-1 slip, enter the total of the amounts shown
+in box G of all your RL-1 slips.
+Deduction for QPP and CPP contributions
+If you entered an amount on line 98.1 and did not earn income from
+self-employment, use Work Chart 248 to calculate the amount to enter
+on line 248. If you earned income from self-employment, use Work
+Chart 445 instead.
+
+--- PDF page 37 of 86 ---
+
+37
+2023 – GUIDE-V
+Repayment of QPP, CPP, QPIP
+or Employment Insurance benefits
+If, in 2023, you repaid amounts that you received in a previous year under
+the Québec Pension Plan (QPP), the Canada Pension Plan (CPP), the Québec
+parental insurance plan (QPIP), the
+Unemployment Insurance Act or
+the
+Employment Insurance Act, see point 8 in the instructions for line 462.
+Repayment of a salary, wages
+or wage loss replacement benefits
+If you repaid a salary, wages or wage loss replacement benefits in 2023,
+see point 12 in the instructions for line 207.
+Repayment of income after receiving a retroactive
+payment of an income replacement indemnity
+If, after receiving a retroactive payment of an income replacement
+indemnity, you repaid an amount included in the calculation of your income
+for a previous year and the result is a non-capital loss, you can carry the loss
+back three years or carry it forward twenty years to reduce your taxable
+income. To carry your loss back to previous years, complete
+form TP-1012.A-V,
+Carry-Back of a Loss, and file it separately from
+your return
+You can carry the loss back more than three years if you use it to reduce
+your taxable income for the year for which the amount repaid was included
+in the calculation of your income. However, you cannot carry the loss
+back to a year before 2004.
+248 Deduction for Québec Pension Plan (QPP) and
+Canada Pension Plan (CPP) contributions and
+Québec parental insurance plan (QPIP)
+premiums
+Enter the total deductions you are entitled to for QPP and CPP contributions
+and for QPIP premiums on line 248. In box 248.1, enter the corresponding
+number from the list below. If you earned both employment income
+and income from self-employment, enter “14” in box 248.1
+01 Deduction for QPP and CPP contributions
+on employment income
+02 Deduction for QPP and CPP contributions and QPIP premiums
+on income from self-employment
+01 Deduction for QPP and CPP contributions
+on employment income
+If you earned only employment income in Québec (line 98 or line 98.1
+of your return), use Work Chart 248 to calculate your deduction.
+However, if you earned income from self-employment (line 27 of Schedule L),
+see the instructions for point 2 opposite.
+If you entered an amount on line 96 or line 96.1, use form LE-35-V,Contribution and Deduction Related to the QPP or the CPP, to calculate
+your deduction. Do not enclose the form with your return, but keep it in your
+files in case we ask for it
+Personal exemption
+Enter $3,500 on line 4 of Work Chart 248, unless any of the situations in
+the table opposite applied to you in 2023. In that case, multiply $3,500
+by the applicable number of months and divide the result by 12.
+Partial personal exemption based on your situation
+Situation Applicable number of months
+You turned 18. Number of months between your
+birthday and the end of the year
+You started receiving a disability
+pension under the QPP or the CPP.
+Number of months between
+the beginning of the year and
+the month you were declared
+disabled (including that month)
+You stopped receiving a disability
+pension under the QPP or the CPP.
+Number of months between
+the last month for which
+you were entitled to the pension
+and the end of the year
+You are completing the income tax
+return of a deceased person.
+Number of months between
+the beginning of the year
+and the month the person died
+(including that month)
+02 Deduction for QPP and CPP contributions and QPIP
+premiums on income from self-employment
+Deduction for QPP and CPP contributions
+Income from self-employment
+If you meet the following conditions, complete Work Chart 445 to determine
+the amount you can deduct:
+•• You earned income from self-employment (line 27 of Schedule L).
+•• You did not enter any amounts on lines 96 and 96.1.
+•• The amount you entered on line 98 is less than $4,038.40.
+If you entered an amount on line 96 or 96.1, complete form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP, to calculate the
+amount you can deduct. Do not enclose the form with your return, but keep it
+in your files in case we ask for it.
+Optional contribution on certain employment income
+If the total CPP and QPP contributions (lines 96 and 98, respectively)
+you made as an employee in 2023 were less than $4,038.40, and you want
+to increase your QPP benefits, you can make an additional contribution on
+all or part of the income reported on line 107 and on certain income
+included on line 101 (see “Optional contribution to the Québec Pension
+Plan (QPP)” in the instructions for line 101).
+If you decide to make an additional contribution, check box 444
+on your return and complete:
+•• Work Chart 445, if you did not enter an amount on line 96 or line 96.1, or
+•• form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP,
+if you entered an amount on line 96 or line 96.1. Do not enclose form LE-35-V
+with your return, but keep it in your files in case we ask for it.
+Reduction of the maximum contribution
+If, in 2023, you turned 18 or were entitled to a disability pension under
+the QPP or the CPP, contact us.
+Indian
+If you are an Indian and you earned income from employment entitling
+you to a deduction on line 293, see the instructions for line 445
+and complete Work Chart 445 or form LE-35-V,
+Contribution and
+Deduction Related to the QPP or the CPP, as applicable.
+
+--- PDF page 38 of 86 ---
+
+38
+2023 – GUIDE-V
+However, if all of the employment or business income on which
+you choose to make an optional contribution entitles you to a deduction
+on line 293, you cannot claim a deduction for the optional contribution.
+Special cases
+•• If you are self-employed and all of the income you earned from carrying
+on a business entitles you to a deduction on line 297 (point 7, 9 or 12), you
+cannot claim a deduction for the QPP contribution you are required to
+make in relation to the business. If necessary, we will correct the amount
+you enter on line 248.
+•• If you are a person responsible for a family-type resource or an
+intermediate resource and you received an RL-29 slip, you cannot claim
+a deduction for the QPP contribution you are required to make on the
+pensionable earnings you enter on line 40 of Schedule L. If you entered
+an amount on lines 1 and 3 of Work Chart 445 or on lines 94 and 96
+of form LE-35-V,
+Contribution and Deduction Related to the QPP or
+the CPP, contact us.
+Deduction for the QPIP premium
+Income from self-employment
+If you earned income from self-employment (line 27 of Schedule L) and the
+amount on line 97 is less than $449.54, complete Schedule R to determine
+the amount that you can enter on line 248.
+Special cases
+•• If you are self-employed and all of the income you earned from carrying
+on a business entitles you to a deduction on line 293 or line 297 (point 7, 9
+or 12), you cannot claim a deduction for the premium you are required
+to pay in relation to the business. If necessary, we will correct the amount
+you enter on line 248.
+•• If you are a person responsible for a family-type resource or an
+intermediate resource and you received an RL-29 slip, you cannot claim
+a deduction for the premium you are required to pay on the insurable
+earnings you enter on line 40 of Schedule L. If necessary, we will correct
+the amount you enter on line 248.
+250 Other deductions
+On line 250, enter the amount of the deduction to which you are entitled
+and, in box 249, enter the corresponding number from the list below.
+If you are claiming more than one deduction, enter the total deduction
+on line 250 and “77” in box 249
+03 Deduction for a social benefits repayment
+04 Deduction for amounts transferred to an RPP, an RRSP, a RRIF,
+a PRPP/VRSP or an annuity
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+06 Deduction for a refund of unused RRSP or PRPP/VRSP
+contributions
+07 Disability supports deduction
+08 Deduction for legal fees
+09 Deduction for Québec exploration expenses that give entitlement
+to an additional deduction
+11 Deduction for the purchase of an income-averaging annuity
+for artists
+12 Deduction for a repayment of support
+13 Deduction for an amount already included in income (FHSA)
+14 Deduction for a loss in the value of investments in an RRSP,
+a RRIF or a PRPP/VRSP
+15 Deduction for the repayment of a QESI amount
+16 Deduction for amounts transferred to a registered disability
+savings plan (RDSP)
+17 Other deductions
+03 Deduction for a social benefits repayment
+You can deduct Employment Insurance benefits, Old Age Security pension
+and net federal supplements you are required to repay for 2023
+Enter the amount from line 23500 of your federal income tax return
+for 2023.
+04 Deduction for amounts transferred to an RPP, an RRSP,
+a RRIF, a PRPP/VRSP or an annuity
+You can deduct the amounts that you transferred in 2023 or the first
+60 days of 2024 to a registered pension plan (RPP), a registered retirement
+savings plan (RRSP), a registered retirement income fund (RRIF) or
+a pooled registered pension plan (PRPP), including a voluntary retirement
+savings plan (VRSP), or that you used to purchase an annuity. Enter
+the total amount deducted in this respect on line 20700, 20800 or 23200
+of your 2023 federal income tax return.
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs.
+05 Deduction for an amount already included in income
+(RRSP or RRIF)
+In your 2023 income tax return, you can deduct the amount shown in box I
+of your RL-2 slip, which corresponds to the deduction to which you are
+entitled in respect of the amount you included in your income for the year
+in which the trust governing your RRSP or your RRIF acquired a non-qualifying
+investment or used the property of your RRSP or RRIF as a loan guarantee
+(or permitted the property to be used as such).
+06 Deduction for a refund of unused RRSP
+or PRPP/VRSP contributions
+Registered retirement savings plan (RRSP)
+You can deduct the amounts that were refunded to you or your spouse
+for unused contributions that you made to an RRSP. Enter the amount
+deducted in that respect on line 23200 of your federal income tax return
+for 2023.
+Pooled registered pension plan (PRPP), including a voluntary
+retirement savings plan (VRSP)
+You can deduct the amounts that you were refunded for unused
+contributions that you made after 2012 to your PRPP/VRSP. Enter the
+amount deducted in that respect on line 23200 of your federal income tax
+return for 2023.
+IMPORTANT
+In the federal income tax return, the term “pooled registered pension
+plan (PRPP)” refers to both PRPPs and VRSPs.
+
+--- PDF page 46 of 86 ---
+
+46
+2023 – GUIDE-V
+24 Deduction for a repayment of the Universal
+Child Care Benefit
+You can deduct the amounts repaid in 2023 with regard to a Universal Child
+Care Benefit that you were required to include on line 278 of your return
+for the year or a previous year.
+25 Deduction for a repayment of income
+from a registered disability savings plan (RDSP)
+You can deduct the amounts repaid in 2023 under the
+Canada Disability
+Savings Act that you had to enter on line 278 of your income tax return
+for the year or a previous year.
+NON-REFUNDABLE TA X CREDI TS
+There are two types of tax credits: refundable and non-refundable. Refundable tax credits are paid to you even if you have no income tax payable,
+whereas non-refundable tax credits reduce or cancel your income tax payable.
+You were not resident in Canada throughout the year
+You must reduce certain amounts used to calculate your non-refundable
+tax credits in proportion to the number of days you were resident in Canada
+in 2023. For more information, see brochure IN-119-V,
+New Residents
+and Income Tax
+350 Basic personal amount
+The basic personal amount for 2023 is $17,183. It takes into account
+contributions to the Québec Pension Plan and the health services fund, and
+premiums under the Québec parental insurance plan and the Employment
+Insurance program.
+358 Adjustment for income replacement indemnities
+Income replacement indemnities from the Commission
+des normes, de l’équité, de la santé et de la sécurité
+du travail (CNESST) or the Société de l’assurance
+automobile du Québec (SAAQ)
+If you were resident in Québec on December 31, 2023, and you received
+income replacement indemnities or compensation for the loss of financial
+support from the CNESST or the SAAQ, enter the amount from box M
+of your RL-5 slip (maximum $15,464.70).
+This will reduce the basic personal amount for 2023, which was taken into
+account in calculating your indemnities or compensation.
+If, in 2023, you received income replacement indemnities or compensation
+for the loss of financial support owed to you for one or more previous years,
+and one or more amounts are shown in box O of your RL-5 slip, we will
+calculate a tax adjustment for you on line 443.
+In calculating the tax adjustment for the previous year(s) concerned,
+we can, at your request, include the carry-over of non-capital losses
+or non-refundable tax credits. If you want us to do so, check box 405 of
+your return, complete Part 4 of form TP-766.2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support,
+and enclose the form with your return
+Income replacement indemnities received under a law
+of Canada or a province other than Québec
+If, under a law of Canada or a province other than Québec, you received
+income replacement indemnities or compensation for the loss of financial
+support based on your net employment income and relating to a period
+in 2023, complete form TP-752.0.0.6-V,
+Adjustment for Income Replacement
+Indemnities Received from a Public Compensation Plan Outside Québec,
+and enclose it with your return. (Income replacement indemnities include
+workers’ compensation and indemnities received further to a precautionary
+cessation of work, a traffic accident or an act of good citizenship,
+or because you were the victim of a crime.)
+If you received income replacement indemnities or compensation for the loss
+of financial support that was not based on your net employment income
+(for example, benefits from the Workplace Safety and Insurance Board [WSIB]
+of Ontario received further to an accident that occurred before April 1, 1985),
+you do not have to calculate an adjustment using form TP-752.0.0.6-V.
+Contact us if:
+•• in 2023, you received income replacement indemnities that were owed
+to you for 2004 to 2022; or
+•• in 2023, you received compensation for the loss of financial support
+that was owed to you for 2005 to 2022.
+NOTE
+If you are an Indian and you received any of the previously-mentioned
+indemnities, do not include the income replacement indemnities
+situated on a reserve or premises in calculating the adjustment to be
+entered on line 358. An indemnity is considered to be situated on a
+reserve or premises if the income entitling you to the indemnity was
+situated on a reserve or premises.
+361 Age amount, amount for a person living alone
+and amount for retirement income
+The age amount, the amount for a person living alone and the amount
+for retirement income may be reduced on the basis of net family income.
+Age amount
+You can claim an amount if you were born before January 1, 1959. If your
+spouse on December 31, 2023 (see the definition at line 12), was born
+before January 1, 1959, he or she can also claim an amount. To calculate
+the amount you can claim, complete parts A and B of Schedule B
+The age amount can be claimed for a deceased person only if he or she
+was 65 or older at the time of death.
+Amount for a person living alone
+You can claim the amount for a person living alone if, throughout 2023,
+you maintained and ordinarily resided in a
+dwelling in which you lived:
+•• alone (that is, you did not share your dwelling at any time in 2023 with
+another person, such as a co-tenant, your mother or father, or a sister
+or brother); or
+•• only with one or more people under 18, or one or more of your children,
+grandchildren or great-grandchildren 18 or older who were full-time
+students pursuing vocational training at the secondary level or
+post-secondary studies for which they received an RL-8 slip with
+an amount in box A.
+
+--- PDF page 59 of 86 ---
+
+59
+2023 – GUIDE-V
+Your spouse died in 2023
+If your spouse died in 2023 but is considered to have been your spouse
+on December 31, 2023, only the negative amount on line 430 of your
+spouse’s principal income tax return can be transferred to you.
+432 Alternative minimum tax carry-over, alternative
+minimum tax and deduction for logging tax
+Alternative minimum tax carry-over
+(line 13 of Schedule E)
+As a rule, if you do not have any alternative minimum tax payable for 2023,
+you may be entitled to deduct all or part of the alternative minimum tax
+paid for a year before 2023. To determine the amount you can deduct on
+line 13 of Schedule E, complete form TP-776.42-V,
+Alternative Minimum Tax
+Alternative minimum tax
+(line 15 of Schedule E)
+Alternative minimum tax limits the advantages you can receive in a year from
+certain tax incentives. You may be required to pay this tax if, for example,
+any of the following situations apply to you:
+1. You are reporting a taxable capital gain on line 139.
+2. You are deducting a loss with respect to a tax shelter on line 164.
+3. You are claiming a deduction for interest and carrying charges
+incurred to acquire:
+• flow-through shares;
+• an interest in a partnership as a specified member or as a limited
+partner;
+• a tax shelter;
+• rental or leasing property;
+• an investment in a film production; or
+• investments in resources.
+4. You are claiming a deduction on line 241, a deduction for Québec
+exploration expenses that give entitlement to an additional deduction
+(line 250, point 9) or a deduction for certain films (line 250, point 17).
+5. You are claiming a deduction on line 287 other than the additional
+deduction for Québec resources or the result of the following
+calculation: the deduction for the Cooperative Investment Plan (CIP)
+minus the cost of the securities for which you are claiming
+the deduction.
+If any of these situations apply to you, complete Work Chart 432
+to determine whether you must complete form TP-776.42-V,
+Alternative
+Minimum Tax
+Deduction for logging tax
+(line 17 of Schedule E)
+If you carried out logging operations in Québec in 2023, you can deduct
+one third of the logging tax you paid to the Minister of Revenue of Québec
+when you filed the
+Logging Operations Return (form TPZ-1179-V).
+438 Annual registration fee
+for the enterprise register
+If you are registered in the enterprise register under the
+Act respecting
+the legal publicity of enterprises, you must update the information
+in your file and pay an annual registration fee.
+Check your information in the enterprise register at Québec.ca
+If the information in the enterprise register is correct, check “Yes”
+on line 436 of your return and enter your Québec enterprise number (NEQ)
+on line 437.
+If any of the information is incorrect, or if you declared bankruptcy,
+check “No” on line 436, enter your Québec enterprise number
+(NEQ) on line 437 and use the appropriate online service at Québec.ca to
+file your
+Déclaration de mise à jour annuelle (annual updating declaration).
+The service and onscreen instructions are in French only, but you can
+consult courtesy translation RE-401-T for information purposes.
+If you have ceased your business operations in Québec, you must use
+the appropriate online service at Québec.ca to file a
+Déclaration de radiation
+(declaration of cancellation). Note that the service and onscreen
+instructions are available in French only. If you were still listed
+in the enterprise register on January 1, 2024, you must pay the annual
+registration fee. However, if you filed a declaration of cancellation
+before January 1, 2024, you do not have to pay the fee.
+Annual registration fee
+Enter the annual registration fee for a sole proprietorship for 2024
+on line 438 of your return. To find out how much the fee is, see
+the Québec.ca website
+You do not have to pay a fee for the year in which you registered for the first
+time or for the following year. For example, if you registered for the first time
+in 2023 or 2024, you do not have to pay the fee for 2024.
+For more information about the Registraire des entreprises, call
+Entreprises Québec at one of the following numbers:
+•• 418 644-0075 (Québec City area);
+•• 1 800 644-0075 (toll-free elsewhere in Canada or the United States); or
+•• 1 418 644-0075 (long-distance charges apply elsewhere in the world).
+439 Québec parental insurance plan (QPIP) premium
+on income from self-employment
+or employment outside Québec
+You do not have to pay a premium if the total of the following amounts
+is less than $2,000:
+•• your net business income;
+•• your insurable earnings as a person responsible for a family-type
+resource or an intermediate resource; and
+•• your employment income subject to the QPIP.
+Self-employed persons and persons responsible
+for a family-type resource or an intermediate resource
+If you earned income from self-employment (line 27 of Schedule L)
+or as a person responsible for a family-type resource or an intermediate
+resource (line 40 of Schedule L if you received an RL-29 slip; otherwise,
+line 27 of Schedule L) and the amount on line 97 of your return
+is less than $449.54, complete Schedule R to calculate the QPIP premium
+you are required to pay on that income.
+Employment outside Québec
+If you worked outside Québec (either elsewhere in Canada or in another
+country) and you did not receive an RL-1 slip for that employment,
+complete Schedule R to determine whether you are required to pay
+a QPIP premium.
+
+--- PDF page 61 of 86 ---
+
+61
+2023 – GUIDE-V
+However, under certain conditions, you may be entitled to the tax credit
+for income from an income-averaging annuity for artists. For more
+information, see point 19 in the instructions for line 462.
+06 Other special taxes
+Enter on line 443 of your return any other special taxes that you must pay
+and that are not listed on the previous page (only the most common ones
+are listed). Other special taxes include:
+•• the special tax relating to the tax credit for an on-the-job training period;
+•• the special tax relating to the tax credit for the reporting of tips;
+•• the special tax on an excess amount from a profit-sharing plan
+(to calculate this special tax, complete form TP-1129.RI-V,
+Special Tax
+on an Excess Amount Under a Profit-Sharing Plan);
+•• the special tax relating to the tax credit for cultural patronage (to calculate
+this special tax, complete form TP-1129.69.2-V,
+Special Tax Relating
+to the Tax Credit for Cultural Patronage).
+Tax adjustment
+Retroactive payments and support-payment arrears
+If you received a retroactive payment in 2023 and a portion of the payment
+(at least $300) applies to previous years, we can, at your request, determine
+whether it is to your advantage to average that portion of the payment.
+If it is, we will calculate the income tax payable on that portion of
+the payment as if you had received it in the previous years in question
+and deduct it from your taxable income for 2023. We will then make a tax
+adjustment on line 443.
+We can average the following amounts:
+•• employment income received further to a court judgment, an arbitration
+award or a settlement between the parties in legal proceedings (line 101
+or line 107);
+•• wage loss replacement benefits (line 107);
+•• a retroactive payment that you are required to include on line 110, 111,
+114, 119, 122 or 147;
+•• interest on a retroactive payment (line 130);
+•• support-payment arrears that you are required to report on line 142;
+•• a retroactive payment of labour adjustment benefits and income
+assistance benefits (line 154);
+•• any retroactive payment included on line 154 that, in the opinion
+of the Minister of Revenue of Québec, would be an undue additional
+tax burden if you were to include it in your taxable income for the year;
+•• a retroactive payment of the Universal Child Care Benefit (line 278); and
+•• earnings loss benefits, supplementary retirement benefits and career
+impact allowances paid under the federal
+Veterans Well-being Act
+(line 101).
+If you want us to do the calculation, check box 404 on your return, complete
+form TP-766.2-V,
+Averaging of a Retroactive Payment, Support-Payment
+Arrears or a Repayment of Support, and enclose the form with your return.
+If you complete Part 4 of the form, check box 405 on your return.
+NOTE
+We cannot average your retroactive payments in the following cases:
+• You received a payment of a compensation adjustment under thePay Equity Act
+• During the year, you received a retroactive payment that you are
+deducting in the calculation of your taxable income (for example,
+a retroactive payment of income replacement indemnities or
+compensation for the loss of financial support).
+• You are transferring a portion of a retroactive payment of eligible
+retirement income to your spouse (your spouse on December 31, 2023).
+Neither you nor your spouse can have the transferred portion
+of the retroactive payment averaged.
+Retroactive payments of income replacement indemnities
+If you received a retroactive payment of income replacement indemnities
+that you must report on line 148 and a portion of the payment applies
+to previous years, one or more amounts will be shown in box O
+of your RL-5 slip. We will calculate the income tax that you would have had
+to pay if you had received the indemnities in those previous years and
+make a tax adjustment on line 443 of your 2023 income tax return.
+Repayment of support
+If you received a repayment of support that you must report on line 142
+and a portion of the repayment applies to previous years, we can,
+at your request, determine whether it is to your advantage to average that
+portion of the repayment. If it is, we will calculate the income tax payable
+on that portion of the repayment as if you had received it in the previous
+years in question and deduct it from your taxable income for 2023.
+We will then make a tax adjustment on line 443.
+If you want us to do the calculation, check box 404 on your return, complete
+form TP-766.2-V,
+Averaging of a Retroactive Payment, Support-Payment
+Arrears or a Repayment of Support, and enclose the form with your return.
+If you complete Part 4 of the form, check box 405 on your return.
+445 Québec Pension Plan (QPP) contribution
+on income from self-employment
+Self-employed persons and persons responsible
+for a family-type resource or an intermediate resource
+You must pay a QPP contribution on any income you earned from
+self-employment (line 27 of Schedule L) or as a person responsible for
+a family-type resource or an intermediate resource (line 40 of Schedule L
+if you received an RL-29 slip; otherwise, line 27 of Schedule L).
+To calculate the QPP contribution, complete:
+•• Work Chart 445, if you did not enter an amount on line 96 or line 96.1
+and the amount entered on line 98 is less than $4,038.40, or
+•• form LE-35-V,
+Contribution and Deduction Related to the QPP or the CPP,
+if you entered an amount on line 96 or line 96.1. Do not enclose
+the form with your return but keep it for your files.
+Optional contribution on certain employment income
+If lines 96 and 98 of your return total less than $4,038.40 and you want
+to increase your QPP benefits, you can, under certain conditions, make an
+additional contribution on all or part of the income reported on line 107
+and on certain income included on line 101 (see “Optional contribution
+to the Québec Pension Plan (QPP)” in the instructions for line 101).
+If you want to make an additional contribution, check box 444 on your return
+and complete either:
+•• Work Chart 445, if you did not enter an amount on line 96 or line 96.1; or
+•• form LE-35-V, if you entered an amount on line 96 or line 96.1. Do not
+enclose the form with your return but keep it for your files.
+Note, however, that the deadline for making an optional QPP
+contribution is June 15 of the second year following the year to which
+the contribution applies.
+Reduction of the maximum contribution
+If, in 2023, you turned 18 or were entitled to a disability pension under
+the QPP or CPP, contact us.
+
+--- PDF page 62 of 86 ---
+
+62
+2023 – GUIDE-V
+Indian
+If you are an Indian, follow the instructions below when completing either
+Work Chart 445 or form LE-35-V.
+•• On line 1 of Work Chart 445 or line 53 of form LE-35-V, include the net
+business income entitling you to a deduction on line 293, if you want
+to make a QPP contribution on that income.
+•• On line 2 of Work Chart 445 or line 54 of form LE-35-V, include your
+pensionable earnings as a person responsible for a family-type resource
+or an intermediate resource that constitute income situated on a reserve
+or premises, if you want to make a QPP contribution on those earnings.
+•• On line 3 of Work Chart 445 or line 55 of form LE-35-V, include
+the employment income entitling you to a deduction on line 293
+of your return if no QPP contribution was withheld from that income and
+you want to make an optional QPP contribution on that income.
+446 Contribution to the health services fund
+The purpose of this contribution is to ensure that everyone helps finance
+Québec’s health services. Consequently, you may have to pay a contribution
+to the health services fund if you were resident in Québec
+on December 31, 2023 (or on the day you ceased to be resident in Canada
+in 2023), and the result of the following calculation is over $16,780:
+the amount on line 199 (total income) plus any amount included on line 276
+as an income-averaging deduction for forest producers, minus the total
+of lines 101 and 105. To find out if you are required to pay a contribution
+and to calculate how much you have to pay, complete Schedule F
+Special cases
+•• If you were resident in Québec on December 31, 2023, and you carried
+on a business in Canada, outside Québec, in 2023, calculate the amount
+of your contribution by multiplying the amount on line 82 of Schedule F
+by the percentage you determined on line 35 of form TP-22-V,
+Income
+Tax Payable by an Individual Who Carries On a Business in Canada,Outside Québec
+•• If you are claiming a deduction on line 297 under point 9, 12, 14 or 21,
+do not include on line 62 of Schedule F any portion of the deduction that
+pertains to employment income (line 101) or support payments received
+(line 142).
+•• If you received a retroactive payment that must be reported on line 107,
+110, 111, 119, 122 or 154, or interest on a retroactive payment (line 130),
+we can, at your request, calculate whether it is to your advantage
+to deduct the portion of the payment that relates to previous years from
+your income subject to the contribution for 2023, provided that portion is
+$300 or more. If it is to your advantage, we will adjust your contribution.
+Similarly, if you received a repayment of support that must be reported
+on line 142, we can calculate whether it is to your advantage to have the
+portion of the payment that applies to previous years deducted from
+your income subject to the contribution for 2023. If it is, we will adjust
+your contribution. If you want us to do these calculations, check box 404
+on your return and complete form TP-766.2-V,
+Averaging of a Retroactive
+Payment, Support-Payment Arrears or a Repayment of Support
+Enclose the form with your return.
+447 Premium payable under the Québec prescription
+drug insurance plan
+If, in 2023, you had a health insurance card issued by the Régie de l’assurance
+maladie du Québec (RAMQ), you were required to be covered by one
+of the following plans:
+•• a
+group insurance plan that provides basic prescription drug insurance,
+if you were eligible for such a plan; or
+•• Québec’s public prescription drug insurance plan, if you were not eligible
+for a group insurance plan.
+Group insurance plan
+As a rule, group insurance or an uninsured employee benefit plan,
+of which a person is a member because of his or her current or former
+employment, or because of a profession or any other occupation.
+NOTE
+“Group insurance plan,” the term used in this guide, has the same
+meaning as “private plan,” the term used by the RAMQ, and “private
+health services plan,” the term used in the
+Taxation Act
+If you were eligible for a group insurance plan offering basic prescription
+drug insurance at least equivalent to that provided by the RAMQ, you were
+required to become a member of that plan. If you did not, you must pay a
+premium under the Québec prescription drug insurance plan. However, even
+if you pay a premium, you are not entitled to benefits under the plan,
+because you were required to become a member of the group insurance
+plan that was available to you
+If you had basic prescription drug insurance provided by a group insurance
+plan, you were required to have your spouse covered by the plan, unless your
+spouse already had such insurance.
+As a rule, if you did not have basic prescription drug insurance provided
+by a group insurance plan, you must help finance Québec’s public
+prescription drug insurance plan by paying a premium when you file
+your income tax return.
+The maximum premium for 2023 is $720.50 (per spouse, in the case
+of a couple).
+To calculate your premium, complete Schedule K.
+Completing and sending us Schedule K does not mean you are registering
+for the Québec prescription drug insurance plan. If you want to register
+for the plan or would like more information, consult the RAMQ website
+at ramq.gouv.qc.ca
+You do not have to complete Schedule K or pay a premium if any of the
+situations in the following list applied to you in 2023. However,
+you must enter the number corresponding to your situation in box 449
+of your return.
+If you choose to pay your spouse’s premium, complete Schedule K and leave
+box 449 blank. Your spouse must enter “20” in box 449 of his or her return.
+14 You were covered throughout the year by basic prescription drug
+insurance provided by a group insurance plan (see the definition
+above) of which you were a member.
+16 You were covered throughout the year by basic prescription drug
+insurance provided by a group insurance plan of which your
+spouse, your father or your mother was a member.
+18 You received last-resort financial assistance or benefits under
+the Aim for Employment Program or the Basic Income Program
+throughout the year.

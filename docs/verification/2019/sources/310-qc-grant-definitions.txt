@@ -1,0 +1,61 @@
+Title: 2017 chapter 1 section 44: municipal grant enactment and family-income definition
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2017A/102873.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: cb6869aee573a6475d64856bb12f3c1784c0e3998e6a6091f322742d6caab8c8
+Publication date modified: 2017-03-14
+PDF pages: 1,27 of 304
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 304 ---
+
+Part 2 GAZETTE OFFICIELLE DU QUÉBEC, March 15, 2017, Vol. 149, No. 11 279
+FIRST SESSION FORTY-FIRST LEGISLATURE
+Bill 112
+(2017, chapter 1)
+An Act to give effect mainly to fiscal
+measures announced in the Budget
+Speech delivered on 17 March 2016
+Introduced 15 November 2016
+Passed in principle 23 November 2016
+Passed 8 February 2017
+Assented to 8 February 2017
+Québec Official Publisher
+2017
+
+--- PDF page 27 of 304 ---
+
+Part 2 GAZETTE OFFICIELLE DU QUÉBEC, March 15, 2017, Vol. 149, No. 11 305
+ACT RESPECTING MUNICIPAL TAXATION
+43. (1) Section 68 of the Act respecting municipal taxation (chapter F-2.1)
+is amended
+(1) by replacing the first paragraph by the following paragraph:
+“68. Structures forming part of a system of production, transmission or
+distribution of electric power and any works accessory to such a system or a
+component of such a system are not to be entered on the roll.”;
+(2) by replacing the fourth paragraph by the following paragraph:
+“Thoroughfares, fences or landscape development works are not to be entered
+on the roll if they are accessory to the system or a component of the system.
+In that respect, any public or private road, regardless of its area, is a thoroughfare
+accessory to an electric system or to a component of such a system, even if it
+is not used exclusively for the purposes of the system or component.”;
+(3) by adding the following paragraph after the ninth paragraph:
+“Works accessory to an electric system or a component of such a system
+include works that have been built because of the existence of the network or
+component, regardless of whether they are materially connected and whether
+they are used for the production, transmission or distribution of electric power
+or for the operation of the system or component.”
+(2) Subsection 1 applies from the calendar year 2016.
+44. (1) The Act is amended by inserting the following after section 210:
+“DIVISION I.1
+“GRANT FOR SENIORS TO OFFSET A MUNICIPAL TAX INCREASE
+“§1. — Interpretation and general rules
+“210.1. In this division, unless the context indicates otherwise,
+“eligible spouse” of a person for a year means the person who is the person’s
+eligible spouse for the year for the purposes of Title IX of Book V of Part I of
+the Taxation Act (chapter I-3);
+“family income” of a person for a year means the aggregate of the income
+of the person for the year, determined under Part I of the Taxation Act, and the
+income, for the year, of the person’s eligible spouse for the year, determined
+under that Part I;
+“roll” means the property assessment roll.

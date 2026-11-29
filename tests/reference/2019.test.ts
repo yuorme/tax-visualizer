@@ -156,3 +156,41 @@ test("2019 historical programs match their official parameter tables", () => {
   near(child("QC", 0, 0, 3, 3), 6809, "QC ordinal maxima plus parent supplement");
   near(child("QC", 200000, 0, 3, 3), 2322, "QC ordinal floors plus parent floor");
 });
+
+// Published rates and exact source locations: docs/verification/236-fuel-history/<code>.md.
+// BC: Motor Fuel Tax Act s. 4, Transportation Act Regulation s. 2 and TransLink Bylaw 132-2019.
+// TransLink: 181 days at 17 cents, 184 at 18.5 cents; PE historical table: 9.68 cents for all 2019.
+test("2019 published gasoline rates in all 13 reference cities, excluding carbon and sales tax", () => {
+  const rates: Record<string, [number, number]> = {
+    BC: [0.085, (181 * 0.17 + 184 * 0.185) / 365],
+    AB: [0.13, 0],
+    SK: [0.15, 0],
+    MB: [0.14, 0],
+    ON: [0.147, 0],
+    QC: [0.192, 0.03],
+    NB: [0.155, 0],
+    NS: [0.155, 0],
+    PE: [0.0968, 0],
+    NL: [0.165, 0],
+    YT: [0.062, 0],
+    NT: [0.107, 0],
+    NU: [0.064, 0],
+  };
+  assert.equal(y.federal.fuelTax?.gasoline, 0.1, "Excise Tax Act Schedule I, 9(a): 10 cents/L");
+  assert.deepEqual(prov("BC").fuelTax?.regional?.gasoline, [
+    { from: "2019-01-01", rate: 0.17 },
+    { from: "2019-07-01", rate: 0.185 },
+  ]);
+  for (const [code, [provincial, regional]] of Object.entries(rates)) {
+    const result = compute(y, prov(code), single(60_000, { driving: { km: 10_000, lPer100km: 10 } }));
+    assert.ok(result.fuel, code);
+    assert.equal(result.fuel.litres, 1000, code);
+    assert.equal(result.fuel.federal, 100, code);
+    assert.ok(Math.abs(result.fuel.perLitre.provincial - provincial) < 1e-12, code);
+    assert.ok(Math.abs(result.fuel.perLitre.regional - regional) < 1e-12, code);
+    near(result.fuel.provincial, 1000 * provincial, code);
+    near(result.fuel.regional, 1000 * regional, code);
+    near(result.fuel.total, 1000 * (0.1 + provincial + regional), code);
+    assert.equal(result.fuel.regionalName, code === "BC" ? "TransLink" : code === "QC" ? "ARTM" : null);
+  }
+});

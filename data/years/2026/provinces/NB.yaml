@@ -39,10 +39,8 @@ credits:
     program: nb-hst-credit
     params: {adult: 300, spouse: 300, child: 100, rate: 0.02, threshold: 35000}
 sources:
-  - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
-  - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
+  - {label: "CRA memorandum 2023-0998801I7 (regular LISB excluded from income; reproduced by Tax Interpretations)", url: "https://taxinterpretations.com/cra/severed-letters/2023-0998801i7"}
   - {label: "2025 NB Low-Income Seniors' Benefit Application", url: "https://www2.snb.ca/content/dam/snb/lisb-pafr/lisb-application-2025.pdf"}
-  - {label: "T1 Family File, Final Estimates, 2023 Section 3 - Glossary of terms", url: "https://www150.statcan.gc.ca/n1/pub/72-212-x/2025001/sect3-eng.htm"}
   - label: CHAPTER N-6.001 CHAPITRE N-6.001
     url: https://laws.gnb.ca/en/pdf/cs/N-6.001.pdf
   - label: New Brunswick Low Income Seniors Benefit
@@ -73,8 +71,9 @@ seniorSupplements:
     name: New Brunswick Low-Income Seniors' Benefit
     params:
       annual: 629
-    # Prior age/receipt uses current federal rates as an income-history proxy; T5007 classification is inferred from Statistics Canada and CRA.
+    # Estimated eligibility: prior age/receipt uses current income and federal rates as an income-history proxy.
     estimated: true
+    # CRA 2023-0998801I7: regular LISB is a refundable tax credit excluded from income.
     reporting:
-      kind: t5007
+      kind: none
       exemptThrough: 0

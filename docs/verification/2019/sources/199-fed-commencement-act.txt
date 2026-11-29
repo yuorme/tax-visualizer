@@ -1,0 +1,48 @@
+Title: Old Age Security Act ( R.S.C. , 1985, c. O-9)
+URL: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-8.html
+Fetched: 2026-11-28
+SHA-256 of the original: bddd210fdb2f881b57d23e21aa485c93cdfb265ab5c7dc81a884009af1edb1ea
+Publication date modified: 2025-10-01
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Old Age Security Act (R.S.C., 1985, c. O-9)
+
+Full Document:
+
+- HTMLFull Document: Old Age Security Act (Accessibility Buttons available)
+- XMLFull Document: Old Age Security Act [334 KB]
+- PDFFull Document: Old Age Security Act [679 KB]
+
+Act current to 2026-11-12 and last amended on 2025-10-01. Previous Versions
+
+Marginal note:Commencement of pension
+
+8 (1) Payment of pension to any person shall commence in the first month after the application therefor has been approved, but where an application is approved after the last day of the month in which it was received, the approval may be effective as of such earlier date, not prior to the day on which the application was received, as may be prescribed by regulation.
+
+Marginal note:Exception
+
+(2) Notwithstanding subsection (1), where a person who has applied to receive a pension attained the age of sixty-five years before the day on which the application was received, the approval of the application may be effective as of such earlier day, not before the later of
+
+(a) a day one year before the day on which the application was received, and
+
+(b) the day on which the applicant attained the age of sixty-five years,
+
+as may be prescribed by regulation.
+
+Marginal note:Incarcerated persons
+
+(2.1) Despite subsection (1), if the application by a person described in subsection 5(3) is approved while that person is incarcerated, payment of their pension shall commence in respect of the month in which they are released but only after they notify the Minister in writing before or after their release.
+
+Marginal note:Duration
+
+(3) Subject to this Act, the pension shall continue to be paid during the lifetime of the pensioner and shall cease with the payment for the month in which the pensioner dies.
+
+- R.S., 1985, c. O-9, s. 8
+- 1995, c. 33, s. 3
+- 2010, c. 22, s. 4
+- 2012, c. 19, s. 452(F)
+
+Previous Version
+
+## Table of Contents

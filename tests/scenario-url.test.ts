@@ -299,6 +299,39 @@ test("property relief inputs round-trip, and a link without them restores a gros
   assert.equal(scenarioHash({ ...scenarioDefaults(context), propertyBillBasis: "gross" }, context), "#s=1&year=2026");
 });
 
+test("historical relief facts round-trip without inventing unknown eligibility", () => {
+  const state = {
+    ...scenarioDefaults(context),
+    historicalRelief: {
+      mbEptcAdvance: 0,
+      mbEligibleDays: 183,
+      qcPrecedingRollEnd: 2016,
+      nsJanuaryBenefit: "yes",
+      mbEligibleAtDueDate: "no",
+      torontoNonResidentOwner: "no",
+      torontoCoopEligible: "yes",
+    },
+  };
+  assert.deepEqual(readScenario(scenarioHash(state, context), context), state);
+  assert.deepEqual(
+    normalizeScenario(
+      {
+        historicalRelief: {
+          mbEptcAdvance: -1,
+          mbEligibleDays: Infinity,
+          qcPrecedingRollEnd: "2016",
+          nsJanuaryBenefit: true,
+          torontoCoopEligible: "unknown",
+          extra: 1,
+        },
+      },
+      context,
+    ).historicalRelief,
+    {},
+  );
+  assert.deepEqual(readScenario("#s=1&year=2026", context)?.historicalRelief, {});
+});
+
 test("damaged property relief fields fall back field by field", () => {
   const bad = (field: string, value: unknown) =>
     readScenario(`#s=1&${field}=${encodeURIComponent(JSON.stringify(value))}`, context);
@@ -347,13 +380,44 @@ test("Toronto and Quebec relief figures round-trip, default to not stated, and f
   );
 });
 
-test("St. John's Survivor receipt round-trips, old links default false, and invalid values stay false", () => {
-  const atlanticContext = { ...context, provinces: [...context.provinces, "NL"] };
-  const state = { ...scenarioDefaults(atlanticContext), home: "NL", stjohnsSurvivorAllowance: true };
-  assert.deepEqual(readScenario(scenarioHash(state, atlanticContext), atlanticContext), state);
-  assert.equal(readScenario("#s=1&year=2026", context)?.stjohnsSurvivorAllowance, false);
-  assert.equal(readScenario('#s=1&stjohnsSurvivorAllowance="yes"', context)?.stjohnsSurvivorAllowance, false);
-  assert.equal(scenarioHash(scenarioDefaults(context), context).includes("stjohnsSurvivorAllowance"), false);
+test("Survivor receipt round-trips for NS and NL and migrates the old saved-state and URL key", () => {
+  const atlanticContext = { ...context, provinces: [...context.provinces, "NS", "NL"] };
+  for (const home of ["NS", "NL"]) {
+    const state = { ...scenarioDefaults(atlanticContext), home, survivorAllowance: true };
+    assert.deepEqual(readScenario(scenarioHash(state, atlanticContext), atlanticContext), state);
+    const legacy = { v: 3, year: 2026, home, stjohnsSurvivorAllowance: true };
+    assert.equal(normalizeScenario(legacy, atlanticContext).survivorAllowance, true);
+    const hash = `#s=1&year=2026&home=${encodeURIComponent(JSON.stringify(home))}&stjohnsSurvivorAllowance=true`;
+    assert.deepEqual(readScenario(hash, atlanticContext), state);
+    const migrated = scenarioHash(legacy, atlanticContext);
+    assert.equal(migrated.includes("stjohnsSurvivorAllowance"), false);
+    assert.equal(migrated.includes("survivorAllowance=true"), true);
+  }
+  for (const key of ["survivorAllowance", "stjohnsSurvivorAllowance"]) {
+    for (const value of [false, "yes", 1, null]) {
+      assert.equal(normalizeScenario({ [key]: value }, context).survivorAllowance, false);
+      assert.equal(readScenario(`#s=1&${key}=${JSON.stringify(value)}`, context)?.survivorAllowance, false);
+    }
+    assert.equal(readScenario(`#s=1&${key}=true&${key}=true`, context)?.survivorAllowance, false);
+  }
+  assert.equal(readScenario("#s=1&year=2026", context)?.survivorAllowance, false);
+  assert.equal(scenarioHash(scenarioDefaults(context), context).includes("survivorAllowance"), false);
+});
+
+test("an explicit new Survivor receipt field overrides the legacy key, including false and invalid values", () => {
+  for (const value of [false, "yes", null, 1]) {
+    const state = { survivorAllowance: value, stjohnsSurvivorAllowance: true };
+    assert.equal(normalizeScenario(state, context).survivorAllowance, false);
+    assert.equal(
+      readScenario(`#s=1&survivorAllowance=${JSON.stringify(value)}&stjohnsSurvivorAllowance=true`, context)
+        ?.survivorAllowance,
+      false,
+    );
+  }
+  assert.equal(
+    normalizeScenario({ survivorAllowance: true, stjohnsSurvivorAllowance: false }, context).survivorAllowance,
+    true,
+  );
 });
 
 test("territorial choices, days and net amounts round-trip and damaged fields fall back individually", () => {

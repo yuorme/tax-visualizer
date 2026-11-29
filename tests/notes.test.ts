@@ -19,7 +19,8 @@ for (const year of listYears())
   test(`${year}: Health Services Fund notes follow the installed program`, () => {
     const y = loadYear(year);
     const tips = tooltips(y);
-    const active = year >= 2025;
+    const rule = y.provinces.find(p => p.code === "QC")?.healthServicesFund;
+    const active = !!rule;
     assert.equal(tips.otherIncome.includes("contribution on non-employment income is not modelled"), !active);
     assert.equal(tips.otherIncome.includes("calculated separately for each person"), active);
     assert.equal(tips.otherDeductions.includes("do not reduce Quebec's Health Services Fund"), active);
@@ -29,8 +30,9 @@ for (const year of listYears())
       assert.match(tips.otherIncome, /RRSP, FHSA and childcare deductions do not reduce it/);
       assert.match(tips.otherIncome, /OAS and taxable support receipts are excluded/);
       assert.equal(tips.otherIncome.includes("caps and income rules provisionally continue"), year === 2026);
-      assert.ok(tips.otherIncome.includes(year === 2025 ? "$18,130" : "$18,500"));
-      assert.ok(tips.otherIncome.includes(year === 2025 ? "$63,060" : "$64,355"));
+      assert.ok(tips.otherIncome.includes(`$${rule.params.threshold.toLocaleString("en-CA")}`));
+      assert.ok(tips.otherIncome.includes(`$${rule.params.upperThreshold.toLocaleString("en-CA")}`));
+      assert.equal(tips.otherIncome.includes("TP-1 line 248 also deducts employee enhanced QPP"), year === 2019);
     }
   });
 
@@ -46,10 +48,13 @@ test("Health Services Fund wording follows program presence and changed paramete
 });
 
 for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
-  test(`${year}: child amount notes retain the historical claimant wording`, () => {
+  test(`${year}: child amount notes describe the back-filled claimant rules`, () => {
     const text = footerNotes(loadYear(year), page);
-    assert.match(text, /are claimed by the parent who claims the children\./);
-    assert.doesNotMatch(text, /follow each program's rules for who can claim them/);
+    assert.match(
+      text,
+      /follow each program's rules for who can claim them and whether unused amounts can transfer to a spouse\./,
+    );
+    assert.doesNotMatch(text, /are claimed by the parent who claims the children/);
     assert.match(text, /Manitoba's non-refundable family tax benefit adds a base of \$2,065/);
     assert.match(text, /9% of the claimant's own net income and converts at 10.8%/);
     assert.match(text, /The higher-net-income spouse claims the children/);
@@ -191,6 +196,8 @@ test("historical notes distinguish school-tax relief and statutory NL reductions
   const mb = y.provinces.find(p => p.code === "MB");
   const nl = y.provinces.find(p => p.code === "NL");
   assert.ok(mb && nl);
+  // This specimen supplies the historical school-credit rule, before the replacement relief programs.
+  delete mb.propertyRelief;
   mb.credits = [
     {
       program: "mb-school-tax-credits",

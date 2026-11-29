@@ -1,6 +1,8 @@
 # Issue #18: OAS and CPP/QPP retirement income
 
-Coverage is **2025 and 2026, all thirteen jurisdictions**. PR #198 implemented the engine half of #18 and both
+Coverage is now **2019–2026, all thirteen jurisdictions**; #199 adds 2019–2024.
+See the [historical verification](199-history/README.md) for one-time payments, eligibility and CRB limits.
+The original #18 implementation covered 2025 and 2026. PR #198 implemented the engine half of #18 and both
 #91 comments. The page branch adds controls, tooltips, URL encoding and saved-state migration, described below.
 GIS (#19), pension splitting (#20) and seniors' supplements (#21) are not included. No existing golden changes.
 
@@ -13,7 +15,8 @@ GIS (#19), pension splitting (#20) and seniors' supplements (#21) are not includ
 - Both amounts are additional to other income and typed retirement receipts. Move amounts out of `oth` when
   using these fields; neither engine nor page moves existing amounts or guesses their composition.
 - OAS starts in the month following the 65th birthday. The higher published 75+ amount starts in the month
-  following the 75th birthday. A December birthday therefore affects the following year. Dates have month
+  following the 75th birthday, from July 2022 onward. A December birthday therefore affects the following year.
+  Dates have month
   precision; no birthday-day exception is inferred. Full-year resident status, full entitlement and commencement
   at 65 are assumed. Partial residency pensions, deferral, arrears, death, incarceration and prior overpayments
   need separate inputs and remain unsupported.
@@ -197,7 +200,7 @@ the 2026 programs continue the documented 2025 filing mechanics where new forms 
 | Quebec Health Services Fund | Schedule F starts at total income, excludes OAS, never deducts OAS recovery; correct. |
 | Income-tested carbon payments (BC; historical PE entries) | Adjusted family net income; retain recovery. |
 | Other carbon rebates; Manitoba housing credits | No relevant income taper; no recovery adjustment. |
-| Historical BC MSP | Absent in 2025–2026; new OAS inputs reject its earlier years. No new intersection. |
+| Historical BC MSP | #199 enables earlier public pensions; their net income feeds the existing MSP income test. |
 
 Supporting source groups:
 
@@ -385,8 +388,8 @@ empty removes the field, while zero remains explicit. Switching adults clears in
 version-1 URL fragments retain their meanings. Omitted fields stay omitted, including for adults with age,
 pension receipts or OAS/CPP already entered as Other income. Explicit false and zero survive both round trips.
 The page never identifies the composition of Other income or moves amounts automatically. Both new values
-remain stored when an older year is selected, but the engine receives neither; its older-year calculations are
-unchanged. History omits unsupported years in both modes, including CPP/QPP-only scenarios without birth dates.
+apply in every installed year after #199. History includes 2019–2026 in both modes, including CPP/QPP-only
+scenarios without birth dates, subject to other active inputs' separate coverage limits.
 
 The federal ledger shows engine-reported gross OAS, CPP/QPP income and the recovery deduction, labelled as
 already included in deductions. Recovery appears once among adjustments to federal tax, after credits and
@@ -397,7 +400,8 @@ Tooltips state the coverage, month-after-birthday commencement and higher-age ti
 quarterly calendar-year amounts, current-year recovery versus withholding, full entitlement/residence assumptions,
 unmodelled deferral/residency rules and the need to remove duplicate amounts from Other income. They distinguish
 CPP/QPP receipts from the separate payroll election and explain Quebec's OAS exclusion and CPP/QPP inclusion.
-The older-year result notice and history basis explicitly limit these inputs to 2025–2026.
+After #199 the history basis states 2019–2026 coverage. A visible 2020–2023 notice identifies excluded temporary
+senior payments and provincial top-ups; CRB repayment remains unsupported.
 
 ### Page acceptance coverage
 
@@ -438,3 +442,19 @@ as chart percentages, receipt/deduction rows and tax totals. No engine change wa
 Screenshot inspection also caught the new deduction label and existing bracket ranges widening their tables.
 Ledger labels now wrap, and the browser suite asserts that public-pension rows and all three ledgers fit without
 horizontal scrolling, so recovery tax and federal totals remain visible on the narrowest screen.
+
+
+## Issue #199: historical implementation
+
+The [historical note](199-history/README.md) records sourced 2019–2024 rates, independent calculations,
+golden coverage and validation. Ordinary OAS keeps `oas-current-year-recovery`; equal age columns before
+July 2022 prevent an early premium. Two additional programs award the 2020 tax-free OAS payment and 2021
+taxable older-seniors grant. They require OAS eligibility in June; the latter includes people aged 74 at the
+end of 2021 with January–June birthdays. Its line 13000 income is included in recovery income and Quebec
+Schedule F, but never in the OAS repayment cap. The tax-free payment is included once in household benefits,
+outside net and taxable income. Both require the existing OAS opt-in, and are shown separately in the ledger.
+
+All installed data years now accept OAS and CPP/QPP. The original unsupported-year assertions use an explicit
+data set without public-pension rules, retaining rejection coverage. Existing golden fixtures remain unchanged;
+separate historical fixtures add independently calculated expectations. GIS, Allowance, pension splitting and
+provincial supplements retain their own year limits. #203 owns the GIS/Allowance one-time payment.

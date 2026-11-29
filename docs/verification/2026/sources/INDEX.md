@@ -15,6 +15,7 @@ announcement returned HTTP 403 to direct requests. It is explicitly a short veri
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [317-oshptg-statute](317-oshptg-statute.txt) | Taxation Act, 2007, s.104.1: Ontario Senior Homeowners' Property Tax Grant | https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/07t11 | 2026-11-28 | `45e0fd05eb21d2a984c40255e8cf61245c745f1b15db915757472673edb79cb1` |
 | [ab-fiscal-measures-2026](ab-fiscal-measures-2026.txt) | Alberta Fiscal Measures Statutes Amendment Act, 2026 | https://kings-printer.alberta.ca/documents/Acts/2026ch03_unpr.pdf | 2026-11-03 | `9e0cbac6d89b57671291cfdbc2f736ac75dcfe0095d8c0320fe086536c4e6e39` |
 | [ab-pita-act](ab-pita-act.txt) | Alberta Personal Income Tax Act | https://kings-printer.alberta.ca/documents/Acts/A30.pdf | 2026-11-03 | `2a293bbb636247e4f52de4376357cbebb334a7da5c163c4032efa50554d9eb62` |
 | [alberta-historical-fuel-tax-rates](alberta-historical-fuel-tax-rates.txt) | Historical fuel tax rates | https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf | 2026-11-01 | `7d31265ba45e4a7a205dcecb8b1f55d503ab74306a0ea0f8a1725735fe70b902` |

@@ -1,8 +1,9 @@
 # Childcare deductions and provincial credits
 
-Issues #95 and #96 add backend federal deductions and Ontario, Quebec and Newfoundland and Labrador childcare
-credits for 2025 and 2026. UI integration remains #97. Existing benefit-year parameters continue to use
-current-year income.
+Issues #95–#97 add federal deductions, Ontario, Quebec and Newfoundland and Labrador childcare credits and their
+page controls. Issue #238 extends this coverage to **2019–2026**, including real and nominal History.
+Existing benefit-year parameters continue to use current-year income. The
+[historical implementation note](../238-history/README.md) maps the reviewed research, annual values and tests.
 
 ## Inputs and results
 
@@ -41,6 +42,11 @@ ages, not a monthly benefit eligibility calculation. Without detailed children, 
   verify the full T778 exception calculation. Claims are not silently transferred or added twice.
 - Claims are calculated separately from `Person.ded`; inputs are never mutated. Callers must not duplicate the
   same childcare claim in other deductions.
+- The nine federal parameters are unchanged throughout 2019–2026. For 2020–2021 only, EI/QPIP can count as
+  earned income and specified benefit entitlement can waive the activity-purpose test. Supply verified eligible
+  earnings and expenses or a verified manual T778 claim; the engine does not infer entitlement or purpose-test
+  relief. Ordinary EI/QPIP must not be carried into eligible earnings after 2021. Other eligibility conditions,
+  including the dependent-child income test, still require verification against that year's T778.
 
 Explicit eligible earnings stay fixed in marginal/investment counterfactuals, because the ordinary-income field
 also contains pensions and other unearned income. Claimant selection is recomputed for each counterfactual.
@@ -66,6 +72,10 @@ deduction. Ontario CARE uses the raw pre-childcare amounts, floored per person o
   separate input in this model; this calculation assumes none. A repayment entered under other deductions must
   not be mistaken for a supported ON479-A repayment adjustment. The 2026 formula continues the statute and is
   confirmed as an ongoing program in the 2026 budget; without a 2026 return form, the continuation is flagged estimated.
+- Ontario's 2021-only `ontario-care-enhanced` program applies the published `multiplier: 1.2` to the base credit.
+  The reported `rate` remains the ON479-A base rate; `calculated` includes the enhancement before `useCredits`.
+  It is a 20% increase of the credit. The historical bankruptcy-discharge exception in 2019–2021, removed in
+  2022, remains outside automatic eligibility coverage.
 - Quebec uses supplied `qcEligibleExpenses` per child, bounded by that child's expenses, and pools annual limits
   for **all** eligible children, including children without expenses. A positive-expense child needs an explicit
   qualifying portion; omission on a zero-expense child means zero. Missing/invalid Quebec eligibility affects only
@@ -74,15 +84,21 @@ deduction. Ontario CARE uses the raw pre-childcare amounts, floored per person o
   dependency/income and provider requirements, not merely the expense amount.
 - Quebec's higher annual limit uses separate `qcSevereImpairment` eligibility. Federal DTC eligibility does not
   silently establish this provincial condition. An older infirm dependant can use the ordinary older-child limit.
-  Ordinary year-end ages through 16 qualify in 2025 and through 14 in 2026 (under the cutoff at some time in the year).
+  Ordinary year-end ages through 16 qualify in 2019–2025 and through 14 in 2026 (under the cutoff during the year).
   The young-child cap uses year-end ages under 7. Provincial line 275 family income includes the worker deduction
   and excludes the federal childcare deduction. There is no two-thirds earnings cap: attested qualifying activity
   can include job seeking, study or parental benefits, even when federal earned income is zero or not supplied.
+- Quebec uses its full published 32-band table for 2019–2020, including the terminal 26% band, and the enhanced
+  eight-band table from 2021. The increased 2021 caps and rates apply to the whole year. Attested qualifying
+  expenses must reflect that year's remote-study rules, temporary 2020–2021 benefit-recipient relief and the
+  ordinary RL-24 evidence requirement from 2022; the engine does not infer those conditions from income.
 - Ontario/Quebec family income is automated only for a lone adult or two spouses. Unresolved supporting-person
   configurations return `unsupported`; verified federal manual claims alone do not establish the provincial base.
 - Newfoundland and Labrador applies each person's federal line 21400 claim as line 58320 at the lowest provincial
   bracket rate. It joins ordinary nonrefundable credits before dividends and low-income reductions. It cannot
   exceed tax remaining and is not transferred between adults. The basic-personal-amount switch does not disable it.
+  The program is present in every year 2019–2026 for resident households. Legislation adds an express last-day
+  NL residence requirement from 2020; non-resident and multi-jurisdiction returns are outside this model.
 - Ontario and Quebec are refundable and follow `useCredits`. NL is nonrefundable and remains in income tax when
   refundable credits are disabled. No credit changes cash earnings, payroll contributions or sales-taxable spending.
 
@@ -119,7 +135,9 @@ Enhanced QPP and existing child-credit claimant rules remain #84 and #92. No unr
   provincial child care amount and first-bracket conversion rate.
 - [CRA NL guide](../2025/sources/nl-childcare-guide.txt): line 58320 equals the amount claimed on federal line 21400.
 
-Tests cover both years, every province's integration, pooled limits, age/DTC/infirmity boundaries, missing/zero and
+Tests cover all eight years, every province's integration, pooled limits, age/DTC/infirmity boundaries, missing/zero and
 invalid inputs, RRSP/FHSA claimant changes, manual replacement, income floors, counterfactuals and immutable inputs.
 Provincial tests independently lock published caps/rate boundaries, age changes, distinct impairment eligibility,
 zero earnings, Quebec expense portions, allocation tolerance, toggles and the NL per-adult nonrefundable ordering.
+Historical coverage adds independent goldens for every Quebec band edge, every Ontario CARE step and its 2021
+enhancement, federal claimant/cap paths and NL's per-adult tax floor. Existing yearly baseline fixtures are preserved.

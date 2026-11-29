@@ -31,6 +31,8 @@ async function ledger(p, year, people, active = 0) {
     for (const [label, amount] of [
       ["Gross OAS income", pension.oas],
       ["CPP/QPP retirement income", pension.cppQpp],
+      ...(pension.oneTimeTaxable ? [["Taxable older-seniors grant", pension.oneTimeTaxable]] : []),
+      ...(pension.oneTimeTaxFree ? [["Tax-free OAS one-time payment (in benefits)", pension.oneTimeTaxFree]] : []),
       ["OAS recovery deduction (included in deductions)", -pension.recoveryDeduction],
     ]) {
       const cell = federal.locator(".public-pension-ledger tr").filter({ hasText: label }).locator("td").last();
@@ -49,6 +51,8 @@ async function ledger(p, year, people, active = 0) {
     const taxable = await tip(p, '[data-comparison-note="taxable income"]');
     if (pension.oas) assert.ok(taxable.includes(`${money(pension.oas)} OAS`));
     if (pension.cppQpp) assert.ok(taxable.includes(`${money(pension.cppQpp)} CPP/QPP retirement income`));
+    if (pension.oneTimeTaxable)
+      assert.ok(taxable.includes(`${money(pension.oneTimeTaxable)} taxable older-seniors grant`));
     assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     assert.deepEqual(
       await p
@@ -193,7 +197,7 @@ export const PUBLIC_PENSION_STEPS = [
       for (const year of [2024, 2025, 2026]) {
         const person = { ...blank(0), oth: 40000, retirementIncome: [{ type: "rppLifetime", amount: 1000 }] };
         const retirement = [{ birthYear: 1950, birthMonth: 6 }];
-        const expected = year === 2024 ? { ...blank(0), oth: 40000 } : { ...person, age: year - 1950, birthMonth: 6 };
+        const expected = { ...person, age: year - 1950, birthMonth: 6 };
         const hash = `#s=1&year=${year}&people=${encodeURIComponent(JSON.stringify([person]))}&retirement=${encodeURIComponent(JSON.stringify(retirement))}&spend=0&km=0`;
         for (const fromUrl of [false, true]) {
           await load(
@@ -212,19 +216,52 @@ export const PUBLIC_PENSION_STEPS = [
     },
   ],
   [
-    "public pensions: older selected years retain inputs and history restricts both modes, including CPP without age",
+    "public pensions: historical quarterly amounts, one-time eligibility, recovery and ledgers",
+    async p => {
+      for (const [year, age, birthMonth] of [
+        [2019, 76, 6],
+        [2020, 65, 5],
+        [2020, 65, 6],
+        [2021, 74, 6],
+        [2021, 74, 7],
+        [2021, 75, 12],
+        [2022, 75, 6],
+        [2022, 75, 7],
+        [2022, 75, 12],
+        [2023, 75, 6],
+        [2024, 75, 6],
+      ]) {
+        const person = { ...blank(0), oth: 100000, cppQpp: 12000, oas: true };
+        const people = [{ ...person, age, birthMonth }];
+        await load(p, { year, people: [person], retirement: [{ birthYear: year - age, birthMonth }] });
+        await chart(p, year, people);
+        await ledger(p, year, people);
+        assert.equal(await p.locator("#public-pension-gate").isVisible(), year >= 2020 && year <= 2023);
+        if (year >= 2020 && year <= 2023)
+          assert.match(await p.textContent("#public-pension-gate"), /CRB repayment is not modelled/);
+        if (year === 2020 && birthMonth === 5)
+          assert.ok((await p.textContent("#detail-body")).includes("Tax-free OAS one-time payment"));
+        if (year === 2020 && birthMonth === 5)
+          assert.match(await p.getAttribute("#col-BC", "aria-label"), /benefits and credits/);
+        if (year === 2021 && (age > 74 || birthMonth <= 6))
+          assert.ok((await p.textContent("#detail-body")).includes("Taxable older-seniors grant"));
+      }
+    },
+  ],
+  [
+    "public pensions: historical selected years and both history modes apply receipts, including CPP without age",
     async p => {
       for (const oas of [undefined, true]) {
         const person = { ...blank(0), oth: 30000, cppQpp: 10000, ...(oas ? { oas } : {}) };
         await load(p, { year: 2024, people: [person], retirement: oas ? [{ birthYear: 1950, birthMonth: 6 }] : [] });
-        assert.match(await p.textContent("#public-pension-gate"), /2025 and 2026 only.*2024 results exclude/);
-        await chart(p, 2024, [{ ...blank(0), oth: 30000 }]);
+        assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+        await chart(p, 2024, [{ ...person, ...(oas ? { age: 74, birthMonth: 6 } : {}) }]);
         assert.deepEqual((await saved(p)).people, [person]);
         await p.click("#view-history");
         for (const mode of ["nominal", "real"]) {
           await p.click(`#history-${mode}`);
           await settle(p);
-          const expected = [2025, 2026]
+          const expected = [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
             .flatMap(
               year =>
                 historyComparison(
@@ -240,10 +277,10 @@ export const PUBLIC_PENSION_STEPS = [
               return [String(row.year), money(r.income), money(r.tax), rate(r.rate)];
             });
           assert.deepEqual(await rows(p), expected);
-          assert.match(await p.textContent("#history-basis"), /OAS and CPP\/QPP retirement income: 2025 and 2026 only/);
+          assert.match(await p.textContent("#history-basis"), /OAS and CPP\/QPP retirement income: 2019–2026 only/);
           assert.match(
             await tip(p, "#history-info"),
-            /earlier years are left out, not complete senior-tax comparisons/,
+            /Other temporary senior payments and provincial top-ups in 2020–2023 are excluded; CRB repayment is not modelled/,
           );
         }
         await p.click("#view-provinces");
@@ -257,6 +294,79 @@ export const PUBLIC_PENSION_STEPS = [
 
 export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
   [
+    "history: excluded temporary senior payments stay visible for the displayed years in both modes",
+    async p => {
+      const person = { ...blank(0), oth: 30000, oas: true };
+      const retirement = [{ birthYear: 1947, birthMonth: 6 }];
+      await load(p, { year: 2021, people: [person], retirement });
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), true);
+      await p.click("#view-history");
+      const notice = p.locator("#history-public-pension-gate");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const displayed = await p
+          .locator("#history-rows tr[data-year]")
+          .evaluateAll(rows => rows.map(row => Number(row.dataset.year)));
+        assert.deepEqual(
+          displayed.filter(year => year >= 2020 && year <= 2023),
+          [2020, 2021, 2022, 2023],
+        );
+        assert.equal(await notice.isVisible(), true, `${mode}: temporary-payment coverage must be visible`);
+        assert.match(
+          await notice.textContent(),
+          /These 2020–2023 senior results exclude other temporary senior payments and provincial top-ups/,
+        );
+        assert.equal(await notice.getAttribute("role"), "status");
+        assert.equal(
+          await notice.evaluate(el => el.classList.contains("ret-gate") && !el.matches(".note, .hint, .help")),
+          true,
+        );
+        assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+        assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      }
+      const expected = await notice.textContent();
+      await p.click("#view-provinces");
+      await p.selectOption("#tax-year", "2026");
+      assert.equal(await notice.isVisible(), false);
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+      await p.click("#view-history");
+      await settle(p);
+      assert.equal(await notice.isVisible(), true, "History coverage must not depend on the selected year");
+      assert.equal(await notice.textContent(), expected);
+      await p.click("#view-provinces");
+      assert.equal(await notice.isVisible(), false);
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+
+      // Explicit false retains the full expanded GIS coverage, including affected historical rows.
+      await load(p, { year: 2021, people: [{ ...person, gis: false }], retirement });
+      await p.click("#view-history");
+      for (const mode of ["nominal", "real"]) {
+        await p.click(`#history-${mode}`);
+        await settle(p);
+        const displayed = await rows(p);
+        assert.ok(displayed.length > 0);
+        assert.deepEqual(
+          displayed.map(row => Number(row[0])),
+          [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026].filter(year => mode === "nominal" || loadCpi().values[year]),
+        );
+        assert.equal(await notice.isVisible(), true, `${mode}: expanded GIS coverage retains affected years`);
+        assert.match(await notice.textContent(), /2022 GIS replacement grant/);
+      }
+      await load(p, { year: 2021, people: [{ ...person, oas: false, cppQpp: 12000 }], retirement });
+      await p.click("#view-history");
+      assert.equal(await notice.isVisible(), false, "CPP/QPP alone does not activate the OAS exclusion notice");
+
+      // Leave the notice visible so the shared responsive suite scans its contrast too.
+      await load(p, { year: 2026, people: [person], retirement });
+      await p.click("#view-history");
+      await p.click("#history-nominal");
+      await settle(p);
+      assert.equal(await notice.isVisible(), true);
+    },
+    { contrast: true },
+  ],
+  [
     "layout: public pension controls, coverage, assumptions and recovery ledger fit",
     async p => {
       const person = { ...blank(0), oth: 80000, oas: true, cppQpp: 20000 };
@@ -264,7 +374,7 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       await open(p);
       const text = await tip(p, '[data-note="publicPensions"]');
       for (const pattern of [
-        /2025 and 2026 only/,
+        /2019–2026 only/,
         /Recovery is current-year liability, not withholding based on the preceding return/,
         /December 31/,
         /month after the 65th birthday/,
@@ -290,7 +400,13 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       }
       await ledger(p, 2025, [{ ...person, age: 75, birthMonth: 6 }]);
       await p.selectOption("#tax-year", "2024");
+      assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+      await p.selectOption("#tax-year", "2021");
       assert.equal(await p.locator("#public-pension-gate").isVisible(), true);
+      assert.match(
+        await p.textContent("#public-pension-gate"),
+        /exclude other temporary senior payments and provincial top-ups/,
+      );
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },

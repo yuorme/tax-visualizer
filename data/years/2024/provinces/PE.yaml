@@ -32,6 +32,18 @@ credits:
     program: pei-sales-tax-credit
     params: {individual: 110, spouseOrDependant: 55, supplementRate: 0.005, supplementFrom: 30000, supplementMax: 55, rate: 0.02, threshold: 50000}
 sources:
+  - label: "CRA, PE return guide for 2024: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-24e.pdf
+  - label: "CRA, PE Schedule 2 for 2024: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-s2/5002-s2-24e.pdf
+  - label: "Gasoline fuel tax: PEI Finance, Historical Rates of Gasoline Tax"
+    url: https://www.princeedwardisland.ca/sites/default/files/publications/fuel_tax_rates_-_historical.pdf
+  - label: "Gasoline fuel tax: PEI Municipal Government Act, municipal revenue powers (November 29, 2023 consolidation)"
+    url: https://www.princeedwardisland.ca/sites/default/files/legislation/m-12.1-municipal_government_act.pdf
+  - label: "Gasoline fuel tax: IRAC, Retail Petroleum Prices effective January 1, 2019"
+    url: https://irac.pe.ca/infocentre/documents/petroleumpriceseff190101.asp
+  - label: "Gasoline fuel tax: IRAC Order PW24-052, December 27, 2024 dealer and consumer prices"
+    url: https://irac.pe.ca/wp-content/uploads/PW24-052.pdf
   - {label: "CRA, PE428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-c/5002-c-24e.pdf}
   - {label: "CRA, PE428 worksheet for 2024 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5002-d/5002-d-24e.pdf}
   - {label: "CRA, T4114: provincial child benefits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-24e.pdf}
@@ -52,6 +64,9 @@ sources:
     url: https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-carbon-rebate/how-much.html
   - label: "Carbon history: Lowering energy bills for Canadians across the country"
     url: https://www.canada.ca/en/department-finance/news/2023/10/lowering-energy-bills-for-canadians-across-the-country.html
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: none}
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: true, order: before-foreign-tax-credit}
 childAmount: {perChild: 1200, ages: under6}
 
 # Historical driving defaults use a common survey baseline; see cited sources.
@@ -104,3 +119,14 @@ carbon:
             firstChild: 55
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.0847}   # $ per litre; unchanged since January 1, 2020
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 5595, threshold: 33740, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  lowIncomeSenior: {program: family-reduction-senior, params: {minimumAge: 65, amount: 250}}

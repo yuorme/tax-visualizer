@@ -1,0 +1,3486 @@
+{
+  "description": "Independent annual T1032/Schedule Q and return arithmetic; see docs/verification/258-pension-splitting-history.md and calculate.py.",
+  "defaults": {
+    "active": 0,
+    "spouse": true,
+    "adults": 2,
+    "kids": 0,
+    "under6": 0,
+    "useBpa": false,
+    "useCredits": false,
+    "whRate": 0,
+    "homeValue": 0,
+    "rent": 0,
+    "monthlySpending": 0
+  },
+  "cases": [
+    {
+      "id": "2019-AB-cap-rppLifetime-64-False",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 121197.695,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-cap-rrif-65-False",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 121197.695,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-cap-rrspAnnuity-65-False",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 121197.695,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-cap-rrif-64-True",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 121197.695,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-cap-rrspAnnuity-64-True",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 121197.695,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-excluded-rrif",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123448.415,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2019-AB-excluded-rrspAnnuity",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123448.415,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2019-AB-excluded-rrspWithdrawal",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123448.415,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2019-AB-both-reverse",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 121697.695,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2019-AB-zero-tie",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-age-64-rppLifetime",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91935.551825,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-age-65-rppLifetime",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 90860.551825,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2019-QC-age-65-rrspWithdrawal",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 92351.160425,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2019-AB-recipient-64-subset",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2019-AB-recipient-65-subset",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2019-QC-oas-recovery",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 58308.33
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 150.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2019-QC-joint-ftc-explicit",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1800.0,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 20145.0
+      }
+    },
+    {
+      "id": "2019-QC-joint-ftc-automatic",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1800.0
+    },
+    {
+      "id": "2020-AB-cap-rppLifetime-64-False",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120804.31,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-cap-rrif-65-False",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120804.31,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-cap-rrspAnnuity-65-False",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120804.31,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-cap-rrif-64-True",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120804.31,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-cap-rrspAnnuity-64-True",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120804.31,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-excluded-rrif",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123055.03,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2020-AB-excluded-rrspAnnuity",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123055.03,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2020-AB-excluded-rrspWithdrawal",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 123055.03,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2020-AB-both-reverse",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 121304.31,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2020-AB-zero-tie",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2020-QC-age-64-rppLifetime",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91610.51265,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2020-QC-age-65-rppLifetime",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 90535.51265,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2020-QC-age-65-rrspWithdrawal",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91892.62145,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2020-AB-recipient-64-subset",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2020-AB-recipient-65-subset",
+      "year": 2020,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2020-QC-oas-recovery",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 59689.81
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 150.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2020-QC-joint-ftc-explicit",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1795.4429,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 19714.29
+      }
+    },
+    {
+      "id": "2020-QC-joint-ftc-automatic",
+      "year": 2020,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1795.4429
+    },
+    {
+      "id": "2021-AB-cap-rppLifetime-64-False",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120593.36,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-cap-rrif-65-False",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120593.36,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-cap-rrspAnnuity-65-False",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120593.36,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-cap-rrif-64-True",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120593.36,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-cap-rrspAnnuity-64-True",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120593.36,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-excluded-rrif",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122844.08,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2021-AB-excluded-rrspAnnuity",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122844.08,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2021-AB-excluded-rrspWithdrawal",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122844.08,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2021-AB-both-reverse",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 121093.36,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2021-AB-zero-tie",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2021-QC-age-64-rppLifetime",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91409.2581,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2021-QC-age-65-rppLifetime",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 90334.2581,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2021-QC-age-65-rrspWithdrawal",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91619.7907,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2021-AB-recipient-64-subset",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2021-AB-recipient-65-subset",
+      "year": 2021,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2021-QC-oas-recovery",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 60358.29
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 225.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2021-QC-joint-ftc-explicit",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1793.5429,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 19714.29
+      }
+    },
+    {
+      "id": "2021-QC-joint-ftc-automatic",
+      "year": 2021,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1793.5429
+    },
+    {
+      "id": "2022-AB-cap-rppLifetime-64-False",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 119937.105,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-cap-rrif-65-False",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 119937.105,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-cap-rrspAnnuity-65-False",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 119937.105,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-cap-rrif-64-True",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 119937.105,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-cap-rrspAnnuity-64-True",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 119937.105,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-excluded-rrif",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122137.105,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2022-AB-excluded-rrspAnnuity",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122137.105,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2022-AB-excluded-rrspWithdrawal",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 122137.105,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2022-AB-both-reverse",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 120437.105,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2022-AB-zero-tie",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2022-QC-age-64-rppLifetime",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 90950.381425,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2022-QC-age-65-rppLifetime",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 89875.381425,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2022-QC-age-65-rrspWithdrawal",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 91044.381425,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2022-AB-recipient-64-subset",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2022-AB-recipient-65-subset",
+      "year": 2022,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2022-QC-oas-recovery",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 61425.56
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 150.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2022-QC-joint-ftc-explicit",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1789.4929,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 19714.29
+      }
+    },
+    {
+      "id": "2022-QC-joint-ftc-automatic",
+      "year": 2022,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1789.4929
+    },
+    {
+      "id": "2023-AB-cap-rppLifetime-64-False",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118175.89,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-cap-rrif-65-False",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118175.89,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-cap-rrspAnnuity-65-False",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118175.89,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-cap-rrif-64-True",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118175.89,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-cap-rrspAnnuity-64-True",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118175.89,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-excluded-rrif",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120375.89,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2023-AB-excluded-rrspAnnuity",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120375.89,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2023-AB-excluded-rrspWithdrawal",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 120375.89,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2023-AB-both-reverse",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 118675.89,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2023-AB-zero-tie",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2023-QC-age-64-rppLifetime",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 88769.3132,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2023-QC-age-65-rppLifetime",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 87594.3132,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2023-QC-age-65-rrspWithdrawal",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 88763.3132,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2023-AB-recipient-64-subset",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2023-AB-recipient-65-subset",
+      "year": 2023,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2023-QC-oas-recovery",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 65722.01
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 150.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2023-QC-joint-ftc-explicit",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1772.7102,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 19051.02
+      }
+    },
+    {
+      "id": "2023-QC-joint-ftc-automatic",
+      "year": 2023,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1772.7102
+    },
+    {
+      "id": "2024-AB-cap-rppLifetime-64-False",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 116798.87,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-cap-rrif-65-False",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 116798.87,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-cap-rrspAnnuity-65-False",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 116798.87,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-cap-rrif-64-True",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 116798.87,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-cap-rrspAnnuity-64-True",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000,
+                "survivorEligible": true
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 116798.87,
+        "cash": 320000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 0.0,
+        "breakdown.pensionSplit.federal.share": 0.5,
+        "list.0.ti": 310000.0,
+        "list.1.ti": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-excluded-rrif",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrif",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118998.87,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2024-AB-excluded-rrspAnnuity",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspAnnuity",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118998.87,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2024-AB-excluded-rrspWithdrawal",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 118998.87,
+        "cash": 320000.0
+      }
+    },
+    {
+      "id": "2024-AB-both-reverse",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 300000
+          }
+        ]
+      },
+      "expected": {
+        "netTotal": 117298.87,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.federal.from": 1.0,
+        "list.0.ti": 12000.0,
+        "list.1.ti": 310000.0
+      }
+    },
+    {
+      "id": "2024-AB-zero-tie",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              }
+            ]
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "netTotal": 0.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.saving": 0.0
+      }
+    },
+    {
+      "id": "2024-QC-age-64-rppLifetime",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 87746.93475,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 0.0
+      }
+    },
+    {
+      "id": "2024-QC-age-65-rppLifetime",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 86571.93475,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 10000.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2024-QC-age-65-rrspWithdrawal",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rrspWithdrawal",
+                "amount": 20000
+              }
+            ],
+            "oth": 200000
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "netTotal": 87740.93475,
+        "cash": 220000.0,
+        "breakdown.pensionSplit.federal.amount": 0.0,
+        "breakdown.pensionSplit.provincial.amount": 10000.0
+      }
+    },
+    {
+      "id": "2024-AB-recipient-64-subset",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 700.0,
+        "list.1.breakdown.seniorCredits.federalPension": 700.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2024-AB-recipient-65-subset",
+      "year": 2024,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 1000
+              },
+              {
+                "type": "rrif",
+                "amount": 9000
+              }
+            ]
+          },
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 200
+              }
+            ],
+            "oth": 30000
+          }
+        ],
+        "useBpa": true
+      },
+      "expected": {
+        "list.1.breakdown.seniorCredits.eligibleFederal": 2200.0,
+        "list.1.breakdown.seniorCredits.federalPension": 2000.0,
+        "cash": 40200.0
+      },
+      "election": {
+        "federal": 2000
+      }
+    },
+    {
+      "id": "2024-QC-oas-recovery",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 2000
+              }
+            ],
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 69517.18
+          },
+          {}
+        ]
+      },
+      "expected": {
+        "list.0.breakdown.netIncome.oasRecovery": 150.0
+      },
+      "election": {
+        "federal": 1000,
+        "provincial": 0
+      }
+    },
+    {
+      "id": "2024-QC-joint-ftc-explicit",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "netTotal": 1764.2102,
+        "wh": 1500.0
+      },
+      "election": {
+        "federal": 28144.57,
+        "provincial": 19051.02
+      }
+    },
+    {
+      "id": "2024-QC-joint-ftc-automatic",
+      "year": 2024,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 62000
+              }
+            ],
+            "fd": 10000,
+            "rrsp": 43000
+          },
+          {
+            "age": 68,
+            "birthMonth": 1,
+            "oth": 10000,
+            "rrsp": 38144.57
+          }
+        ],
+        "whRate": 0.15
+      },
+      "expected": {
+        "wh": 1500.0
+      },
+      "optimum": 1764.2102
+    },
+    {
+      "id": "2021-ON-enhanced-care-0",
+      "year": 2021,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ],
+            "rrsp": 10000
+          },
+          {
+            "oth": 22500
+          }
+        ],
+        "useCredits": true,
+        "childcare": {
+          "mode": "manual",
+          "children": [
+            {
+              "age": 4,
+              "expenses": 8000
+            }
+          ],
+          "manualClaims": [8000, 0]
+        }
+      },
+      "expected": {
+        "breakdown.childcareCredit.income": 22500.0,
+        "breakdown.childcareCredit.rate": 0.73,
+        "breakdown.childcareCredit.applied": 7008.0
+      },
+      "election": {
+        "federal": 0.0
+      }
+    },
+    {
+      "id": "2021-ON-enhanced-care-0.01",
+      "year": 2021,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 1,
+            "retirementIncome": [
+              {
+                "type": "rppLifetime",
+                "amount": 4000
+              }
+            ],
+            "rrsp": 10000
+          },
+          {
+            "oth": 22500
+          }
+        ],
+        "useCredits": true,
+        "childcare": {
+          "mode": "manual",
+          "children": [
+            {
+              "age": 4,
+              "expenses": 8000
+            }
+          ],
+          "manualClaims": [8000, 0]
+        }
+      },
+      "expected": {
+        "breakdown.childcareCredit.income": 22500.01,
+        "breakdown.childcareCredit.rate": 0.71,
+        "breakdown.childcareCredit.applied": 6816.0
+      },
+      "election": {
+        "federal": 0.01
+      }
+    }
+  ]
+}

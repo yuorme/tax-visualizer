@@ -83,7 +83,7 @@ test("independent Schedule F audit covers every affected baseline and marginal/i
   const other: { scenarios: Scenario[] } = JSON.parse(
     fs.readFileSync(new URL("./golden/other-income-original.json", import.meta.url), "utf8"),
   );
-  for (const year of [2025, 2026])
+  for (const year of listYears())
     for (const s of [...(SCENARIOS as unknown as Scenario[]), ...other.scenarios]) {
       const hh = toHousehold(s);
       verify(year, hh);
@@ -112,16 +112,15 @@ test("Schedule F negative controls: gross-ups, all deductions and pooling people
   assert.equal(scheduleF(2025, { oth: 25000 }, { deductions: { 56: 6870 } }).contribution, 0);
 });
 
-test("contribution is selected by data; legacy years and other provinces remain inactive", () => {
+test("contribution is selected by data in every year; other provinces remain inactive", () => {
   for (const year of listYears()) {
     const { y, p } = data(year);
     for (const province of y.provinces) {
-      const active = year >= 2025 && province.code === "QC";
+      const active = province.code === "QC";
       assert.equal(!!province.healthServicesFund, active);
       if (!active) assert.equal(healthServicesFund(province, 200000).contribution, 0);
     }
-    if (year < 2025)
-      assert.equal(compute(y, p, { ...fixture.defaults, people: [{ ...blank(0), oth: 200000 }] }).payroll, 0);
+    assert.equal(compute(y, p, { ...fixture.defaults, people: [{ ...blank(0), oth: 200000 }] }).payroll, 1000);
   }
   const { y, p } = data(2025);
   const on = y.provinces.find(p => p.code === "ON");

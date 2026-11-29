@@ -1,0 +1,217 @@
+Title: 2021 chapter 14 section 13: retroactive technical correction of grant cap
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/produits_en_ligne/Fiscalite/pdf/Recueil_PL74_2021c14_public.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: fbf1c5cae88277dda3c92f748d526389b88b5ba8ca6605239798c8e75e11fd3f
+Publication date modified: 2021-11-26
+PDF pages: 1,13-14 of 436
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 436 ---
+
+Projet de loi n° 74
+(2021, chapitre 14)
+Loi donnant suite à des mesures fiscales annoncées à
+l’occasion du discours sur le budget du 10 mars 2020 et à
+certaines autres mesures
+Présenté le 2 décembre 2020
+Principe adopté le 2 février 2021
+Adopté le 26 mai 2021
+Sanctionné le 2 juin 2021
+
+--- PDF page 13 of 436 ---
+
+donnée, en raison de l’application de l’un des articles 49
+et 50 à 52.1 de cette loi, soit à l’égard de ce titre ou à
+l’égard de la cession ou de toute autre aliénation des droits
+prévus par cette convention, soit par suite de son décès en
+raison du fait qu’il était propriétaire, immédiatement avant
+son décès, du droit d’acquérir le titre en vertu de cette
+convention, les règles suivantes s’appliquent : ».
+2. Le paragraphe 1 s’applique à l’égard de l’acquisition
+d’un titre ou de la cession ou de l’aliénation d’un droit
+effectuée après 16 heures, heure normale de l’Est, le
+4 mars 2010.
+NOTE EXPLICATIVE
+Résumé: L’article 65.1 de la Loi sur les centres financiers
+internationaux (LCFI) prévoit un ensemble de
+présomptions qui trouvent application lorsqu’un droit sur
+un titre est accordé à un particulier en vertu d’une
+convention d’achat de titres visée à l’article 48 de la Loi
+sur les impôts (RLRQ, chapitre I-3) (LI) et qu’un avantage
+est réputé reçu par le particulier en vertu de l’un des
+articles 49 et 50 à 52.1 de cette loi. Cet article 65.1 est
+modifié de concordance avec une précision apportée, dans
+le cadre du présent projet de loi, à l’article 725.2 de la LI.
+Cette modification de concordance vise à assurer la
+cohérence entre le libellé des dispositions applicables dans
+le cas où un avantage relatif à une option d’achat de titres
+est réputé reçu par un particulier en raison de son décès.
+Situation actuelle: L’article 65.1 de la LCFI prévoit un
+ensemble de présomptions qui trouvent application
+lorsqu’un droit sur un titre est accordé à un particulier, en
+vertu d’une convention visée à l’article 48 de la LI, durant
+sa période de référence alors qu’il était un spécialiste
+étranger au service d’une société exploitant un centre
+financier international (CFI), et qu’un revenu est réalisé,
+après la fin de cette période, sous la forme d’un avantage
+que le particulier est réputé recevoir à l’égard soit de ce
+titre, soit de la cession ou d’une autre aliénation d’un droit
+prévu par la convention. Ces présomptions permettent au
+particulier de demander la déduction pour spécialiste
+étranger d’un CFI à l’égard de cet avantage, bien que la
+période de référence établie à son égard soit terminée.
+Elles permettent également d’éviter que le particulier
+bénéficie, à l’égard de ce même avantage, d’une autre
+déduction, à savoir la déduction pour option d’achat de
+titres prévue à l’article 725.2 de la LI. Pour ce faire,
+l’article 65.1 de la LCFI renvoie à l’article 737.18 de
+la LI, lequel énonce des règles aux fins du calcul de la
+déduction prévue à l’article 725.2 de cette loi qui
+empêchent un particulier de bénéficier, à l’égard d’un tel
+avantage, à la fois de la déduction prévue à cet article
+725.2 et de la déduction pour spécialiste étranger
+d’un CFI.
+Modifications proposées: Une modification est apportée
+à l’article 65.1 de la LCFI de concordance avec une
+modification proposée, dans le cadre du présent projet de
+loi, à l’article 725.2 de la LI afin de préciser que
+l’avantage qu’un particulier est réputé recevoir, en vertu
+de l’un des articles 49 et 50 à 52.1 de cette loi, peut
+découler du décès du particulier lorsqu’il est propriétaire,
+immédiatement avant son décès, d’un droit d’acquérir un
+titre en vertu d’une convention visée à l’article 48 de cette
+loi.
+L’article 65.1 de la LCFI est donc modifié afin d’y
+intégrer cette même précision. Cette modification vise à
+assurer la cohérence entre le libellé des dispositions
+applicables dans le cas où un avantage relatif à une option
+d’achat de titres est réputé reçu par un particulier en raison
+de son décès.
+RÉFÉRENCES
+* Réf. : 65.1 avant (1°) L.C.F.I. / B.I. 2017-6, p. 8, 1er et
+3e par. et tableau du 3e par., a. 25 / Modification
+corrélative.
+* Réf. d.a. : 38(3) C-63 (L.C. 2017, c. 33) / B.I. 2017-6,
+p. 8, 2e par.
+LOI SUR LA FISCALITÉ MUNICIPALE
+13. 1. L’article 210.7 de la Loi sur la fiscalité
+municipale (chapitre F-2.1) est modifié :
+1° par le remplacement de ce qui précède la formule
+prévue au premier alinéa par ce qui suit :
+Montant de la subvention.
+« 210.7. Le montant de la subvention auquel a droit une
+personne visée à l’article 210.5 à l’égard d’une unité
+d’évaluation visée située sur le territoire d’une
+municipalité pour une année à laquelle s’applique un rôle,
+appelé « rôle courant » dans le présent article, est égal au
+montant déterminé selon la formule suivante : »;
+2° par le remplacement, dans le paragraphe 6° du
+deuxième alinéa, de « produit des montants » par « produit
+obtenu en multipliant les montants »;
+3° par l’ajout, à la fin du deuxième alinéa, du paragraphe
+suivant :
+« 7° le produit, déterminé pour une année, obtenu en
+multipliant les montants que représentent, d’une part, le
+montant de la lettre A et, d’autre part, la différence entre
+le montant que représente la lettre B et le produit obtenu
+en multipliant les montants que représentent les lettres C
+et D, ne peut excéder 500 $. ».
+12
+
+--- PDF page 14 of 436 ---
+
+2. Le paragraphe 1 s’applique à l’égard d’une demande
+de subvention faite après le 23 septembre 2016.
+NOTE EXPLICATIVE
+Résumé: L’article 210.7 de la Loi sur la fiscalité
+municipale (LFM) permet de déterminer le montant de la
+subvention pour aînés relative à une hausse de taxes
+municipales, lequel est limité à 500 $ pour une année.
+Cet article 210.7 fait l’objet d’une correction technique de
+façon que la limite de 500 $ ne s’applique qu’à la
+subvention pour une année, et non au montant total de la
+subvention qui tient compte des subventions accordées
+pour les années antérieures.
+Situation actuelle: L’article 210.7 de la LFM permet de
+déterminer le montant de la subvention pour aînés relative
+à une hausse de taxes municipales.
+Cet article 210.7 s’applique à une personne qui satisfait
+aux conditions d’admissibilité prévues à l’article 210.5 de
+cette loi. L’article 210.7 de la LFM permet de déterminer
+le montant de la subvention pour aînés relative à une
+hausse de taxes municipales que la personne est
+susceptible d’obtenir pour une année à l’égard d’une unité
+d’évaluation entièrement résidentielle ne comportant
+qu’un seul logement (unité d’évaluation visée) dont elle
+est propriétaire depuis plusieurs années.
+Le montant de la subvention pour une année est égal au
+moindre de 500 $ et du montant déterminé selon la
+formule suivante :
+{A × [B − (C × D)]} + E.
+Modifications proposées: L’article 210.7 de la LFM fait
+l’objet d’une correction technique de façon que la limite
+de 500 $ ne s’applique qu’à la partie de la formule qui se
+lit avant « + E ».
+En conséquence, c’est le calcul de la subvention pour une
+année qui est limitée à 500 $ et non le montant total de la
+subvention qui tient compte des subventions accordées
+pour les années antérieures.
+Cette modification fait en sorte que la législation reflète
+plus adéquatement la politique fiscale applicable.
+RÉFÉRENCES
+* Réf. : 210.7(1er al.) avant la formule et (2e al.)(6°) et (7°)
+L.I. / B.I. 2016-9, p. 13, 7e par. / Modifications techniques
+et terminologiques.
+* Réf. d.a. : B.I. 2016-9, p. 13, 7e par.
+LOI SUR L’IMPÔT MINIER
+14. 1. L’article 4.4 de la Loi sur l’impôt minier
+(chapitre I-0.4) est modifié par le remplacement des
+paragraphes 1° et 2° de la définition de l’expression « taux
+de change au comptant » par les paragraphes suivants :
+« 1° si la monnaie donnée ou l’autre monnaie est la
+monnaie canadienne, le taux affiché par la Banque du
+Canada le jour donné ou, si la Banque du Canada affiche
+habituellement ce taux mais qu’il n’est pas affiché le jour
+donné, le jour antérieur le plus proche où il l’est, pour
+l’échange de la monnaie donnée contre l’autre monnaie,
+ou, pour l’application du paragraphe 2° de l’article 4.5 et
+du paragraphe 3° de l’article 4.7, tout autre taux de change
+que le ministre juge acceptable;
+« 2° si ni la monnaie donnée ni l’autre monnaie ne sont la
+monnaie canadienne, le taux, calculé par rapport aux taux
+affichés par la Banque du Canada le jour donné ou, si la
+Banque du Canada affiche habituellement ces taux mais
+qu’ils ne sont pas affichés le jour donné, le jour antérieur
+le plus proche où ils le sont, pour l’échange de la monnaie
+donnée contre l’autre monnaie, ou, pour l’application du
+paragraphe 2° de l’article 4.5 et du paragraphe 3° de
+l’article 4.7, tout autre taux de change que le ministre juge
+acceptable. ».
+2. Le paragraphe 1 a effet depuis le 1er mars 2017.
+NOTE EXPLICATIVE
+Résumé: L’article 4.4 de la Loi sur l’impôt minier (LIM)
+définit certaines expressions pour l’application des règles
+relatives à l’utilisation de la monnaie canadienne ou de la
+monnaie fonctionnelle, notamment l’expression « taux de
+change au comptant ». La définition de l’expression « taux
+de change au comptant » de cet article est modifiée de
+concordance avec la nouvelle politique de la Banque du
+Canada de ne publier qu’un seul taux par paire de
+monnaies par jour.
+Situation actuelle: L’article 4.4 de la LIM définit, pour
+l’application du chapitre I.1 de la LIM, les expressions
+« exercice de déclaration en monnaie canadienne »,
+« exercice de déclaration en monnaie fonctionnelle »,
+« exercice de rétablissement », « monnaie de déclaration »,
+« monnaie fonctionnelle choisie », « résultats miniers
+québécois » et « taux de change au comptant ». Plus
+particulièrement, l’expression « taux de change au
+comptant » détermine que le taux à utiliser, dans le cas où
+l’une des monnaies n’est pas la monnaie canadienne, est
+celui affiché par la Banque du Canada à midi. Depuis le
+1er mars 2017, la Banque du Canada ne publie plus deux
+taux quotidiennement, soit le taux de midi et le taux de
+clôture, mais plutôt un seul taux par paire de monnaies
+à 16h30, heure de l’Est.
+13

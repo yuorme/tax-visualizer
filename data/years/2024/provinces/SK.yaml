@@ -12,6 +12,8 @@ brackets:
 basicPersonalAmount: 18491
 dividendTaxCredit: {eligible: 0.11, nonEligible: 0.02519}
 spouseAmount: {max: 18491, threshold: 1850}
+claimants:
+  childAmount: {claimant: lower-taxable-income, transfer: schedule-2}
 childAmount: {perChild: 7015, ages: all}
 salesTax: {rate: 0.11, label: 5% GST + 6% PST}
 propertyTax: {rate: 0.010716096728, city: Saskatoon, estimated: true}
@@ -21,6 +23,34 @@ credits:
     params: {adult: 398, spouse: 398, child: 157, maxChildren: 2, rate: 0.02750043356539405, threshold: 37584}
     estimated: true
 sources:
+  - label: "Seniors supplements: Kings Printer Table of Regulations: SIP amendment and effective-date history"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/72454/S-Regulations.pdf
+  - label: "Seniors supplements: SR 53/2015: SIP parameters in force for 2019–June 2021"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/81976/G2201523.pdf
+  - label: "Seniors supplements: SIP archived July 2013 consolidation: pre-2021 minimum and unchanged definitions"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/archived/79078/S25-1R3-2013-07-01.pdf
+  - label: "Seniors supplements: SR 74/2021: SIP maxima, reductions, minimum and July commencement"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/127577/G2202125.pdf
+  - label: "Seniors supplements: Saskatchewan July 2021 SIP release: maximum and minimum increases"
+    url: https://www.saskatchewan.ca/government/news-and-media/2021/july/20/government-increases-seniors-income-plan-benefits
+  - label: "Seniors supplements: SR 53/2022: SIP maxima, reduction coefficients and July commencement"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/136027/G2202227.pdf
+  - label: "Seniors supplements: SIP consolidated through SR 39/2023: post-July-2023 parameters and unchanged rules"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/2487/S25-1r3.pdf
+  - label: "Seniors supplements: Saskatchewan SIP factsheet SIP-1 07/23: eligibility, rates and T5007"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/107064/107064-Seniors-Income-Plan-factsheet%252B2023.pdf
+  - label: "Seniors supplements: Seniors Income Plan (SIP)"
+    url: https://www.saskatchewan.ca/Residents/Family-and-Social-Support/Seniors-Services/seniors-income-plan
+  - label: "Seniors supplements: Social assistance payments – Personal income tax"
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html
+  - label: "CRA, SK return guide for 2024: spouse claimant rules"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/saskatchewan/5008-pc.html
+  - label: "CRA, SK Schedule 2 for 2024: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s2/5008-s2-24e.pdf
+  - label: "Gasoline fuel tax: Fuel Tax and Road Use Charge Act: gasoline rate and amendment annotations"
+    url: https://pubsaskdev.blob.core.windows.net/pubsask-prod/700/F23-21.pdf
+  - label: "Gasoline fuel tax: Saskatoon Paying for City Services: fuel-tax authority, sections 1 and 4 (2015)"
+    url: https://www.saskatoon.ca/sites/default/files/documents/city-council/agendas-decisions/revised_agenda_package_-_preliminary_business_plan_and_budget_nov30_2015.pdf
   - {label: "CRA, SK428 for 2024 (brackets, personal amounts and reductions)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-c/5008-c-24e.pdf}
   - {label: "CRA, SK428 worksheet for 2024 (dividend credits)", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-d/5008-d-24e.pdf}
   - {label: "CRA, RC4210: provincial credits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-24e.pdf}
@@ -92,3 +122,32 @@ carbon:
             firstChild: 94
             threshold: [0, 0]
             rate: 0
+
+fuelTax: {gasoline: 0.15}   # $ per litre; no Saskatoon regional/municipal gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 5633, threshold: 41933, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  supplementary: {program: senior-supplementary-base, params: {minimumAge: 65, amount: 1487}}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: sk-seniors-income-plan
+    name: Saskatchewan Seniors Income Plan
+    params:
+      single: 360
+      couple: 325
+      minimum: 15
+      singleMultiplier: 1.9
+      coupleMultiplier: 2.1
+      neitherMultiplier: 6.55
+      allowanceDivisor: 3
+    # Basic-only GIS/Allowance loss inferred from administered cutoffs, as in 2025.
+    estimated: true
+    reporting:
+      kind: t5007
+      exemptThrough: 0

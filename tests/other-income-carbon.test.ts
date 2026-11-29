@@ -45,7 +45,9 @@ for (const [year, cases] of Object.entries(fixture.years)) {
         assert.equal(round(r.total - before.total), round(expected.charges - expected.rebate), `${at}: total`);
         assert.equal(round(r.netTotal - before.netTotal), round(-expected.rebate), `${at}: net tax`);
         assert.deepEqual(
-          r.credits.slice(before.credits.length).map(([name, amount]) => [name, round(amount)]),
+          r.credits
+            .filter(([name]) => !before.credits.some(([oldName]) => oldName === name))
+            .map(([name, amount]) => [name, round(amount)]),
           expected.credits,
           `${at}: named payments`,
         );

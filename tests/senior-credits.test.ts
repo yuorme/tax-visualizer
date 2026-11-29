@@ -88,9 +88,11 @@ test("legacy inputs remain identical when senior data is absent; explicit retire
     }
 });
 
-test("data gates historical pension support even at zero receipts or with credits disabled", () => {
-  for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
-    const y = loadYear(year);
+test("missing data gates pension support even at zero receipts or with credits disabled", () => {
+  for (const missing of ["federal", "provincial"]) {
+    const y = structuredClone(years[0]);
+    if (missing === "federal") delete y.federal.seniorCredits;
+    else delete y.provinces[0].seniorCredits;
     assert.throws(
       () => compute(y, y.provinces[0], input([{ retirementIncome: [] }], { useBpa: false })),
       UnsupportedSeniorCreditsError,
@@ -159,7 +161,7 @@ test("age and pension parameters, including Yukon copy, dispatch from data", () 
   f.age.params.minimumAge = 66;
   f.pension.params.minimumRrifAge = 66;
   const x = { ...blank(0), age: 65, birthMonth: 6, retirementIncome: [{ type: "rrif" as const, amount: 3000 }] };
-  const b = seniorBases(y.federal, province(y, "YT"), x, 40000, true);
+  const b = seniorBases(y.federal, province(y, "YT"), x, 40000, 40000, true);
   assert.equal(b.federalAge, 0);
   assert.equal(b.provincialAge, 0);
   assert.equal(b.federalPension, 0);

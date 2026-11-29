@@ -1,0 +1,174 @@
+Title: TWRPA (3-21) Tax and Water Relief Application-V9
+URL: https://www.toronto.ca/wp-content/uploads/2021/06/98fd-TWRPA3-21-Formv16.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bf6b376b0bc862e20b3c28ae5181551eaf5c3baba5c6075e523a779585631255
+Publication date modified: 2021-06-17
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Toronto Water &
+Solid Waste Management Services
+Utility Bill
+Page 1 of 1
+Account No.:
+000000000
+$0.00 Client No.:
+$0.00 000000000 00
+$0.00 Service Address
+$0.00 123 ANYWHERE ST
+Application
+2021 Property Tax & Water Relief and
+Solid Waste Single Family Residential Low-Income Relief Program
+For Low-Income Seniors and Low-Income Persons with Disabilities
+Application Deadline: October 29, 2021
+APPLY ONLINE - Coming Soon! Visit toronto.ca/taxandutilityrelief for details.
+Reason for Application
+I am applying as a low income Senior Person with disabilities
+Please select which of the program(s) below you are applying for
+Property Tax Increase Cancellation Program Water Rebate
+Property Tax Increase Deferral Program Solid Waste Single
+Family Residential
+Low-Income Relief
+Utility Account Number
+1 9 - - - - -
+Property and Applicant Information
+Property Address (Street Number, Street Name, Suite/Unit Number)
+City Postal Code Telephone Number
+Toronto
+Applicant First Name Applicant Last Name Date of Birth (dd/mm/yyyy)
+Applicant Single Name Date of Birth (dd/mm/yyyy)
+Spousal and Additional Owner Information
+Please complete this section, if you have a spouse and/or if the property is also owned by another person. If there
+person(s) reside at the property. Provide signatures of all additional owners and their spouses not listed on this form.
+Spouse Last Name Spouse First Name Date of Birth (dd/mm/yyyy)
+Spouse Single Name Date of Birth (dd/mm/yyyy)
+Additional Owner Last Name Date of Birth (dd/mm/yyyy)
+Additional Owner Single Name Resides at property
+Yes No
+If “No” provide Proof of Residency
+Date of Birth (dd/mm/yyyy)
+Proof of Residency
+Check this box if additional owner(s) are providing proof of residency elsewhere by submitting one document containing name
+and current principal residence address, for example: a copy of a driver’s licence or utility bill (cable, internet, hydro, gas, water).
+Income Information
+Each owner and each spouse of an owner residing at the property must submit a copy of an unaltered Notice of Assessment
+(NOA) or Notice of Reassessment (NOR) from the Canada Revenue Agency (CRA). The total household income is the sum
+of the amount shown on line 15000 from each Notice of Assessment or Notice of Reassessment submitted.
+Please record your total household income in the box on the right (include
+applicant, spouse and any additional property owner’s income if they live with you). $
+Statement to be signed by the Applicant:
+I acknowledge that this property is my principal residence which I have or will have owned and occupied for at least
+one full year prior to August 31, 2021, and that I have not applied under any of these programs in respect of any other
+property this year.
+I understand that if I am eligible for the Property Tax Increase Deferral Program, I will notify the City of Toronto when I
+no longer own the property and will repay the deferred amount.
+I certify that all information provided in this application is true and agree to notify the City of Toronto of any changes
+that would affect my eligibility for any of the programs I am applying for, or the amount of the rebate to which I would
+be entitled. I understand that false or deceptive statements made in this application may disqualify me for eligibility
+and require the repayment of any tax, water and/or solid waste rebate entitled under these programs with interest.
+Applicant Signature Spouse Signature Additional Owner Signature
+Submit Application and Documentation
+Mail: City of Toronto
+Revenue Services, Property Tax Rebates
+5100 Yonge St.
+Toronto, ON M2N 5V7
+Fax: 416-696-3623
+For tips on sending a fax, visit toronto.ca/propertytaxesandutilities
+Refer to toronto.ca/propertytax for program information. If you have any questions about your
+tax or utility bill or these programs, please call 311 - Tax & Utility Inquiry Line. Within city limits,
+call 311; outside city limits, call 416-392-CITY (2489); TTY: 416-338-0TTY (0889).
+22-0052 2021-04 Page 1 of 2
+Additional Owner First Name
+Date (dd/mm/yyyy)
+
+--- PDF page 2 of 2 ---
+
+Application
+2021 Property Tax & Water Relief and
+Solid Waste Single Family Residential Low-Income Relief Program
+Low-Income Seniors and Low-Income Persons with Disabilities
+Program Requirements
+For all Property Tax, Water and Solid Waste Relief Programs
+• Household income is based on the total income of only those owners who reside at the property and their spouses. Additional
+owners who do not live at the property must provide proof of their residency elsewhere.
+• Applications can only be submitted for a principal residence (i.e. the property where you reside).
+• In order to verify program eligibility, the City requires that applicants provide a copy of their unaltered Notice of Assessment
+(NOA) or Notice of Reassessment (NOR).
+• The total income of Applicant, all additional owners residing at the property and their spouses will be used to determine
+eligibility for household income.
+• Age requirements for tax, water and/or solid waste relief programs must be met by December 31, 2021.
+• The Applicant and all additional owners living at the property (except for the Applicant's spouse) must meet the eligibility
+criteria in order to qualify for the program(s).
+• Property taxes must be paid in full as billed for all previous years. We recommend paying your current year’s taxes by the due
+dates to avoid late payment charges.
+• The Applicant must complete and submit to the City this rebate application and supporting documents.
+• The Applicant must apply each year and only one application per household can be made annually.
+The City will protect your personal information from unauthorized collection and use. For more information, visit
+toronto.ca/accessingcityinformation.
+Property Tax Relief Programs
+• The amount of the deferral or cancellation of property tax must be $10 or more.
+For Property Tax Increase Cancellation Program:
+• Household income must be $45,000 or less, AND property assessment value must be $975,000 or less.
+• Be 65 years of age or older, OR be 60 to 64 of age and be in receipt of an Allowance under the Old Age Security Act; if
+widowed, be in receipt of Spouse’s Allowance under the Old Age Security Act. OR
+• Be a person with disabilities and be in receipt of disability benefits.
+For Property Tax Deferral Program:
+• Household income must be $50,000 or less, with no property assessment threshold requirement.
+• Be 65 years of age or older, OR be 60 to 64 of age and be in receipt of an Allowance under the Old Age Security Act; if
+widowed, be in receipt of Spouse’s Allowance under the Old Age Security Act. OR
+• Be 50 years of age or older and be in receipt of either a pension or a pension annuity resulting from a pension plan under the
+Income Tax Act (Canada) OR
+• Be a person with disabilities and be in receipt of disability benefits.
+Water Rebate and Solid Waste Rebate Programs
+• Household income must be $50,000 or less.
+• Utility bills for the current year must be paid in full as billed.
+• Be 65 years of age or older, OR be 60 to 64 of age and be in receipt of an Allowance under the Old Age Security Act; if
+widowed, be in receipt of Spouse’s Allowance under the Old Age Security Act. OR
+• Be 50 years of age or older and be in receipt of either a pension or a pension annuity resulting from a pension plan under the
+Income Tax Act (Canada) OR
+• Be a person with disabilities and be in receipt of disability benefits.
+For Water Rebate Program
+• The Applicant must have a separate water meter and consumes less than 400m3 (cubic metres) annually.
+For Solid Waste Rebate Program
+• The Applicant must have a small, medium or large size solid waste collection bin or be a garbage bag-only customer.
+• If eligible for solid waste rebate, a single rebate per household will be applied to your household’s largest size bin.
+Documents Needed for Application
+The CRA has announced there may be a delay in processing paper income tax returns due to COVID-19. If you haven’t
+received your 2020 Notice of Assessment (NOA) or re-assessment (NOR), you must submit this application by the August 31,
+2021 relief program deadline. Your NOA or NOR can be submitted later when available.
+Seniors
+If you are applying for any of the property tax, water and/or solid waste rebate programs, these documents must be included with
+your application as income verification for each owner living at the property and their spouse (if applicable):
+A copy of your 2020 unaltered Canada Revenue Agency (CRA) income tax Notice of Assessment (NOA) or Notice of
+Reassessment (NOR)
+Proof of age is also required, if you are a senior and are applying for the first time. A copy of a birth certificate or driver’s
+license may be submitted.
+For the Property Tax Increase Cancellation Program, you must also include:
+A copy of your Old Age Security T4A-OAS, OAS Allowance and/or Spousal Allowance T4A (if applicable)
+For the Property Tax Increase Deferral Program, Water Rebate and/or Solid Waste Rebate Program, you must also
+include:
+A copy of your Old Age Security T4A, OAS Allowance and/or Spousal Allowance T4A (if applicable)
+Proof of receipt of a registered pension or registered annuity under the Income Tax Act (Canada) (if applicable)
+Persons with a Disability
+If you are applying for any of the property tax, water and/or solid waste rebate programs, these documents must be included with
+your application as income verification for each owner and each spouse of an owner:
+A copy of your 2020 unaltered Canada Revenue Agency (CRA) income tax Notice of Assessment (NOA) or Notice of
+Reassessment (NOR)
+A copy of your 2021 disability benefit income documents from one or more of the following:
+Ontario Disability Support Program (ODSP) Canada Pension Plan (CPP) (if your 2021 information
+is not available, submit 2020)Workplace Safety and Insurance Board (WSIB)
+Motor Vehicle Accident Insurance Employment Insurance Sickness Benefit
+Private Disability Insurance Plan Disability programs provided by Professional Associations
+Employer Disability Insurance Plan
+If you do not have the above income documents, you should provide documentation that shows other financial support(s) or
+circumstances in respect of your disability for special consideration.
+Revenue Services collects personal information on this form under the authority of the City of Toronto Act 2006, SO. 2006, Chapter 11, Schedule
+A, s. 136 (c) and the City of Toronto Municipal Code Chapter 767, Taxation, Articles V, s. 11-14 and Chapter 849, Water and Sewage Services
+Article I, s. 14.1-14.4 and the City of Toronto By-law No. 525-2020. The information will be used to assess your eligibility to receive a City of
+Toronto property tax increase cancellation or deferral, water rebate and/or single family residential low-income relief program. Questions about
+the collection of personal information pertaining to this form can be directed to Manager, Property Taxation and Assessment, North York Civic
+Centre, 5100 Yonge Street, Toronto ON M2N 5V7 or by phone at 416-395-1048.
+TWRPA (3-21) 22-0052 2021-04 Page 2 of 2

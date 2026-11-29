@@ -39,6 +39,20 @@ const single = (ord: number, extra: Partial<Household> = {}): Household => ({
 const near = (actual: number, expected: number, message: string) =>
   assert.ok(Math.abs(actual - expected) < 0.005, `${message}: ${actual} vs ${expected}`);
 
+// CRA final T1 p.5 and line 30000 worksheet p.3 publish $13,520, not T4127's $13,521 payroll minimum.
+// https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-23e.pdf
+test("2023 federal BPA matches the final filing worksheet at the taper boundaries and midpoint", () => {
+  assert.deepEqual(y.federal.basicPersonalAmount, { max: 15000, min: 13520, from: 165430, to: 235675 });
+  // Enhanced CPP deduction is $631, so these salaries give the worksheet's exact net-income points.
+  for (const [salary, expected] of [
+    [166_061, 15_000],
+    [201_183.5, 14_260],
+    [236_306, 13_520],
+    [250_000, 13_520],
+  ])
+    near(compute(y, prov("ON"), single(salary)).list[0].fAmt, expected, `BPA at salary ${salary}`);
+});
+
 // TaxTips.ca 2023 columns: https://www.taxtips.ca/priortaxrates/tax-rates-2023-2024/<code>.htm
 // Cached as reference-rates-<code>.txt. Quebec includes the federal abatement and Ontario includes surtax.
 // NT/NU published ordinary rates are 47.05%/44.5%; add the territories' 2% employee payroll tax for this model.
@@ -165,4 +179,39 @@ test("2023 NWT annual amounts and taper match the Finance fact sheet", () => {
   near(nt(30_000, 5, 5), 2812, "four-child maximum plus fifth child");
   near(nt(55_000, 3, 2), (1467 + 652) / 2, "half of the combined age-group amounts");
   near(nt(80_000, 3, 2), 0, "published exhaustion threshold");
+});
+
+// Published rates and exact source locations: docs/verification/236-fuel-history/<code>.md.
+// AB Notices 46/47: full-year zero; MB Fuel Tax Act s. 8(g): full-year 14 cents.
+// ON/NL extensions preserve 9/7.5 cents throughout the year without an intervening restoration.
+test("2023 published gasoline rates in all 13 reference cities, excluding carbon and sales tax", () => {
+  const rates: Record<string, [number, number]> = {
+    BC: [0.085, 0.185],
+    AB: [0, 0],
+    SK: [0.15, 0],
+    MB: [0.14, 0],
+    ON: [0.09, 0],
+    QC: [0.192, 0.03],
+    NB: [0.1087, 0],
+    NS: [0.155, 0],
+    PE: [0.0847, 0],
+    NL: [0.075, 0],
+    YT: [0.062, 0],
+    NT: [0.107, 0],
+    NU: [0.064, 0],
+  };
+  assert.equal(y.federal.fuelTax?.gasoline, 0.1, "Excise Tax Act Schedule I, 9(a): 10 cents/L");
+
+  for (const [code, [provincial, regional]] of Object.entries(rates)) {
+    const result = compute(y, prov(code), single(60_000, { driving: { km: 10_000, lPer100km: 10 } }));
+    assert.ok(result.fuel, code);
+    assert.equal(result.fuel.litres, 1000, code);
+    assert.equal(result.fuel.federal, 100, code);
+    assert.ok(Math.abs(result.fuel.perLitre.provincial - provincial) < 1e-12, code);
+    assert.ok(Math.abs(result.fuel.perLitre.regional - regional) < 1e-12, code);
+    near(result.fuel.provincial, 1000 * provincial, code);
+    near(result.fuel.regional, 1000 * regional, code);
+    near(result.fuel.total, 1000 * (0.1 + provincial + regional), code);
+    assert.equal(result.fuel.regionalName, code === "BC" ? "TransLink" : code === "QC" ? "ARTM" : null);
+  }
 });

@@ -19,6 +19,9 @@ spouseAmount:
     max: 8481
     threshold: 848
     supplement: {max: 3000, rate: 0.06, threshold: 25000}
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: none}
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: false, order: after-foreign-tax-credit}
 childAmount: {perChild: 1200, ages: under6}
 lowIncomeReduction:
   program: family-low-income-reduction
@@ -37,7 +40,113 @@ credits:
   - name: Nova Scotia affordable living tax credit
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
+# Historical relief: docs/verification/310-history/NS.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: halifax-low-income-property-exemption
+    name: Halifax property tax exemption (2021/22)
+    scope: municipal
+    estimated: true
+    params:
+      assessmentLimit: null
+      current:
+        bands:
+          - through: 23000
+            share: 1
+            tableFloor: 120
+            orderFloor: 120
+          - through: 26000
+            share: 0.8
+            tableFloor: 250
+            orderFloor: 250
+          - through: 29000
+            share: 0.6
+            tableFloor: 280
+            orderFloor: 280
+          - through: 32000
+            share: 0.4
+            tableFloor: 310
+            orderFloor: 310
+          - through: 35000
+            share: 0.2
+            tableFloor: 340
+            orderFloor: 340
+        taxBands:
+          - through: 1900
+            maximum: 850
+          - through: 2900
+            maximum: 950
+          - through: .inf
+            maximum: 1050
+      preceding:
+        bands:
+          - through: 23000
+            share: 1
+            tableFloor: 120
+            orderFloor: 120
+          - through: 26000
+            share: 0.8
+            tableFloor: 250
+            orderFloor: 250
+          - through: 29000
+            share: 0.6
+            tableFloor: 280
+            orderFloor: 280
+          - through: 32000
+            share: 0.4
+            tableFloor: 310
+            orderFloor: 310
+          - through: 35000
+            share: 0.2
+            tableFloor: 340
+            orderFloor: 340
+        taxBands:
+          - through: 1900
+            maximum: 850
+          - through: 2900
+            maximum: 950
+          - through: .inf
+            maximum: 1050
+  - program: ns-senior-property-rebate
+    name: Nova Scotia seniors' property tax rebate (2021)
+    scope: provincial
+    estimated: true
+    params:
+      seniorAge: 65
+      gisAgeYearOffset: 1
+      allowanceAge: 60
+      rate: 0.5
+      minimum: 15
+      maximum: 800
 sources:
+  - label: "Seniors supplements: NS Reg 263/2011, original GIS tax refund regulations, effective January 1, 2010"
+    url: https://novascotia.ca/just/regulations/rg2/2011/au2611.pdf
+  - label: "Seniors supplements: NS Regulations by Act: GIS refund remains NS Reg 263/2011 without amendments"
+    url: https://novascotia.ca/Just/Regulations/regsbyact.htm
+  - label: "Seniors supplements: Tax Refund for Seniors Receiving the Guaranteed Income Supplement Regulations - Income Tax Act (Nova Scotia)"
+    url: https://novascotia.ca/just/regulations/regs/incgis.html
+  - label: "Seniors supplements: NS refund for 2022 and 2016-2021 taxes: tax-free and no return reporting"
+    url: https://news.novascotia.ca/en/2023/08/29/low-income-seniors-receive-tax-refund-cheques
+  - label: "Seniors supplements: NS 2023 GIS income tax refund: published minimum, maximum and claimant rules"
+    url: https://news.novascotia.ca/en/2025/01/24/more-seniors-receive-provincial-income-tax-refund
+  - label: "Seniors supplements: Nova Scotia: refund of 2024 tax, published September 9, 2025"
+    url: https://news.novascotia.ca/en/2025/09/09/more-seniors-get-provincial-tax-refunds
+  - label: "Seniors supplements: Worksheet NS428"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-d/5003-d-25e.pdf
+  - label: "Seniors supplements: Nova Scotia Tax"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-25e.pdf
+  - label: "Seniors supplements: Nova Scotia tax information for 2025"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/nova-scotia/5003-pc.html
+  - label: "CRA, NS return guide for 2021: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5003-pc/5003-pc-21e.pdf
+  - label: "CRA, NS Schedule 2 for 2021: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-s2/5003-s2-21e.pdf
+  - label: "Gasoline fuel tax: Nova Scotia Revenue Act Regulations: gasoline rate and amendment history"
+    url: https://novascotia.ca/just/regulations/regs/revregs.htm
+  - label: "Gasoline fuel tax: Halifax Tax Reform Committee: municipal fuel-tax authority, May 2008, page 10"
+    url: https://legacycontent.halifax.ca/taxreform/documents/ConceptsinTaxReformProposal-May2008.pdf
+  - label: "Gasoline fuel tax: NSUARB gasoline price schedule, January 1, 2021, Zone 1 provincial tax"
+    url: https://nsuarb.novascotia.ca/sites/default/files/gasprice%20effective%20Jan%201%202021.pdf
   - {label: "CRA, NS428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-c/5003-c-21e.pdf}
   - {label: "CRA, NS428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5003-d/5003-d-21e.pdf}
   - {label: "CRA, T4114-21: July 2021–June 2022 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2021/arc-cra/Rv1-36-2021-eng.pdf?download=1}
@@ -50,6 +159,41 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: NS Royal Gazette Part II - Volume 45, No. 14, July 2, 2021"
+    url: https://novascotia.ca/just/Regulations/rg2/2021/RG2-2021-07-02.pdf
+  - label: "Property relief: Applications for Seniors’ Property Tax Rebate Open July 1"
+    url: https://news.novascotia.ca/en/2021/06/17/applications-seniors-property-tax-rebate-open-july-1
 driving:
   distance: 17400
   estimated: true
+
+fuelTax: {gasoline: 0.155}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-and-taxable-income
+    params:
+      minimumAge: 65
+      maximum: 4141
+      threshold: 30828
+      reductionRate: 0.15
+      enhancedMaximum: 1465
+      enhancedThreshold: 25000
+      enhancedReductionRate: 0.0293
+  pension: {program: federal-pension-capped, params: {maximum: 1173}}
+  transfer: schedule2-unused-base
+  ageTaxCredit: {program: age-taxable-income-credit, params: {minimumAge: 65, threshold: 24000, amount: 1000}}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: ns-gis-tax-refund
+    name: Nova Scotia GIS tax refund
+    params:
+      minimumAge: 65
+      minimum: 50
+      maximum: 10000
+    # Tax-free, no return reporting: NS Finance release, August 29, 2023, Quick Facts.
+    reporting:
+      kind: none
+      exemptThrough: 0

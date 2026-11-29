@@ -115,7 +115,7 @@ const SENIOR = "ontario-energy-property-tax-credit-senior-overlap";
 const TORONTO = "toronto-property-tax-increase-cancellation";
 const creditOf = (r: ReturnType<typeof householdOf>, name: string) => r.credits.find(([n]) => n === name)?.[1];
 
-test("Ontario 2026 declares the senior programs, Quebec its grant; 2025 has none anywhere", () => {
+test("Ontario 2026 declares the senior programs, Quebec its grant; historical years declare their own programs", () => {
   assert.deepEqual(
     province("ON").propertyRelief?.map(r => r.program),
     [GRANT, SENIOR, TORONTO],
@@ -124,7 +124,8 @@ test("Ontario 2026 declares the senior programs, Quebec its grant; 2025 has none
     province("QC").propertyRelief?.map(r => [r.program, r.scope]),
     [["qc-senior-municipal-tax-increase-grant", "provincial"]],
   );
-  for (const p of loadYear(2025).provinces) assert.equal(p.propertyRelief, undefined, `2025 ${p.code}`);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
 });
 
 test("a senior household has one OEPTC line (the senior schedule), never the ordinary and the senior credit", () => {
@@ -207,16 +208,71 @@ test("the grant and the credit are never on a tax bill: a net bill states 0, and
   );
 });
 
-test("the OSHPTG is a plain subtraction at the cutoff, not an extrapolated trickle (the wrong reading fails)", () => {
+test("OSHPTG raises a payable small grant to the statutory minimum without extending income eligibility", () => {
   const grant = (income: number) =>
     householdOf(
       y,
       province("ON"),
       householdFor({ province: "ON", hh: { bill: 4000, people: [{ oth: income, age: 70 }] } }),
     ).breakdown.propertyRelief?.lines.find(l => l.program === GRANT)?.entitled;
-  // Formula alone: 500 - 0.0333 x 15,000 = 0.50 at 50,000. The program says nothing is paid from 50,000.
+  // Act s.104.1(7)-(8): 500 - 0.0333 x 14,900 = 3.83 becomes 25; 0.50 at 50,000 pays nothing.
+  assert.equal(grant(49900), 25);
+  assert.equal(grant(49999), 25);
   assert.equal(grant(50000), 0);
-  assert.ok((grant(49999) ?? 0) > 0.5);
+  assert.equal(grant(50001), 0);
+});
+
+for (const couple of [false, true])
+  test(`OSHPTG minimum boundary uses ${couple ? "couple" : "single"} family income`, () => {
+    const grant = (income: number) =>
+      householdOf(
+        y,
+        province("ON"),
+        householdFor({
+          province: "ON",
+          hh: { bill: 3000, people: [{ oth: income, age: 70 }, ...(couple ? [{ oth: 10000, age: 60 }] : [])] },
+        }),
+      ).breakdown.propertyRelief?.lines.find(l => l.program === GRANT)?.entitled;
+    // The couple's extra 10,000 income matches its extra 10,000 threshold.
+    // 500 - 0.0333 x 14,264 = 25.0088; one more dollar gives 24.9755, raised to 25.
+    near(grant(49264) ?? null, 25.0088, "just above the minimum");
+    assert.equal(grant(49265), 25, "just below the minimum");
+    assert.equal(grant(50000), 0, "no minimum at the income cutoff");
+  });
+
+test("OSHPTG's small-amount exclusion uses the calculated grant before rounding or applying the minimum", () => {
+  const grant = (bill: number, income = 30000, age = 70, homeValue = 500000) =>
+    householdOf(
+      y,
+      province("ON"),
+      householdFor({ province: "ON", hh: { bill, homeValue, people: [{ oth: income, age }] } }),
+    ).breakdown.propertyRelief?.lines.find(l => l.program === GRANT)?.entitled;
+  assert.equal(grant(0.49), 0);
+  assert.equal(grant(0.5), 0);
+  assert.equal(grant(0.51), 25);
+  assert.equal(grant(300, 43994), 0, "300 - 0.0333 x 8,994 = 0.4998");
+  assert.equal(grant(300, 43993), 25, "300 - 0.0333 x 8,993 = 0.5331");
+  assert.equal(grant(300, 43993.9), 25, "300 - 0.0333 x 8,993.90 = 0.50313; do not round to 0.50 first");
+  assert.equal(grant(300, 45000), 0, "a negative calculated award remains zero");
+  assert.equal(grant(0), 0, "zero tax remains zero");
+  assert.equal(grant(3000, 49900, 64), 0, "an ineligible age remains zero");
+  assert.equal(grant(0, 30000, 70, 0), 0, "a non-owner remains ineligible");
+});
+
+test("OSHPTG reads both statutory minimum amounts from the program's data", () => {
+  const on = structuredClone(province("ON"));
+  const rule = on.propertyRelief?.find(r => r.program === GRANT);
+  assert.ok(rule);
+  rule.params.minimum = { amount: 30, payableAbove: 1 };
+  const grant = (bill: number, income: number) =>
+    householdOf(
+      y,
+      on,
+      householdFor({ province: "ON", hh: { bill, people: [{ oth: income, age: 70 }] } }),
+    ).breakdown.propertyRelief?.lines.find(l => l.program === GRANT)?.entitled;
+  assert.equal(grant(3000, 49900), 30, "the configured minimum amount applies");
+  assert.equal(grant(0.75, 30000), 0, "the configured payable threshold applies");
+  assert.equal(grant(1.01, 30000), 30, "a calculated grant above that threshold is payable");
 });
 
 test("the credits switch turns the Ontario relief off with the other credits", () => {

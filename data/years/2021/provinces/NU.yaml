@@ -16,6 +16,8 @@ brackets:
 basicPersonalAmount: 16467
 dividendTaxCredit: {eligible: 0.0551, nonEligible: 0.0261}
 spouseAmount: {max: 16467, threshold: 0}
+claimants:
+  childAmount: {claimant: lower-net-income, transfer: schedule-2}
 childAmount: {perChild: 1200, ages: under6}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: 5% GST}
@@ -26,7 +28,36 @@ childBenefit:
   params: {perChild: 330, threshold: 20921, rateOneChild: 0.03, rateMoreChildren: 0.05}
   rateSource: Nunavut Anti-Poverty Secretariat commissioned report (2013), page 49; rates assumed unchanged
   estimated: true
+# Historical relief: docs/verification/310-history/NU.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: property-relief-not-modelled
+    name: Nunavut senior property tax relief (Iqaluit and general area)
+    scope: provincial
+    params:
+      reason: Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit existed,
+        but their complete historical award rules are not established.
 sources:
+  - label: "CRA, NU return guide for 2021: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5014-pc/5014-pc-21e.pdf
+  - label: "CRA, NU Schedule 2 for 2021: spouse claimant rules"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-21e.pdf
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Act: rate formula and amendment annotations"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/285
+  - label: "Gasoline fuel tax: Nunavut Petroleum Products Tax Regulations: highway definition and prescribed gasoline price"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/4800
+  - label: "Gasoline fuel tax: Legislation Act 2020: section 122 amending petroleum-tax administration"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/5092
+  - label: "Gasoline fuel tax: Nunavut legislation: Petroleum Products Tax Act subsequent amendments and repeal status"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-act-consolidation
+  - label: "Gasoline fuel tax: Nunavut legislation: current Petroleum Products Tax Regulations consolidation listing"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/petroleum-products-tax-regulations-consolidation
+  - label: "Gasoline fuel tax: Cities, Towns and Villages Act: municipal bylaw powers, budgets and service charges"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/593
+  - label: "Gasoline fuel tax: NWT Fiscal Review 2021-2022: Nunavut gasoline rate at January 8, 2021 (page 20)"
+    url: https://www.fin.gov.nt.ca/sites/fin/files/resources/budget_2021-fiscal_review.pdf
+  - label: "Gasoline fuel tax: Iqaluit 2021 approved budget: municipal revenue schedules"
+    url: https://iqaluit.ca/sites/default/files/city_of_iqaluit_2021_approved_budget_eng.pdf
   - {label: "CRA, NU428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-c/5014-c-21e.pdf}
   - {label: "CRA, NU428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-d/5014-d-21e.pdf}
   - {label: "CRA, T4114-21: July 2021–June 2022 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2021/arc-cra/Rv1-36-2021-eng.pdf?download=1}
@@ -54,6 +85,24 @@ sources:
     url: https://www.iti.gov.nt.ca/fr/file/1216
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: NU relief application dated June 2021, French (official web-reader evidence)"
+    url: https://www.gov.nu.ca/sites/default/files/documents/2022-11/final_application_form_-_senior_citizens_and_people_with_disabilities_property_tax_relief-FR.pdf
+  - label: "Property relief: NU renewal form revised June 2021 (official web-reader evidence)"
+    url: https://www.gov.nu.ca/sites/default/files/documents/2025-11/senior_citizens_and_people_with_disabilities_property_tax_relief_scpdptr_renewal_application_1__3_.pdf
+  - label: "Property relief: March 1 2021 Nunavut Hansard pp.7265-7266: Iqaluit tax relief"
+    url: https://assembly.nu.ca/sites/default/files/2022-11/20210301_Hansard_4.pdf
+  - label: "Property relief: NU property relief Act: later-amendment list (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/en/consolidated-law/senior-citizens-and-disabled-persons-property-tax-relief-act-consolidation
+  - label: "Property relief: NU Acts Table C p.134: relief amendment history (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/en/file-download/download/public/4632
+  - label: "Property relief: 2019 Workers Compensation amendment s.37 (official web-reader evidence)"
+    url: https://www.nunavutlegislation.ca/in/file-download/download/public/2362
+  - label: "Property relief: Iqaluit November 2018 posting: territorial general-area relief form"
+    url: https://iqaluit.ca/content/property-tax-relief-senior-citizens-and-disabled-persons
+  - label: "Property relief: March 1 2019 Nunavut Hansard p.2481: Iqaluit sets senior tax relief"
+    url: https://assembly.nu.ca/sites/default/files/20190301_Hansard.pdf
+  - label: "Property relief: Aging With Dignity: 2024 NU Elders and Seniors Strategy, printed p.18"
+    url: https://www.assembly.nu.ca/sites/default/files/2024-03/EIA%20Elder%20Strategy%20EN%20FINAL_print.pdf
 driving:
   distance: 6800
   estimated: true
@@ -73,3 +122,13 @@ carbon:
     - from: 2021-04-01
       rate: 0.0442
       note: Net household rate after the statutory 50% point-of-sale rebate
+
+fuelTax: {gasoline: 0.064}   # NWT Fiscal Review 2021-2022, p. 20; no Iqaluit regional gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 10512, threshold: 38893, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  transfer: schedule2-unused-base

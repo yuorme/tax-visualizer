@@ -1,0 +1,191 @@
+Title: Microsoft Word - SA Pension Rate Brochure -Jan - Mar 2019 New Gov Rates.doc
+URL: https://dnssab.ca/media/z3ehcybb/hsn-notice-2019-02-attachment-social-assistance-pension-and-tax-credit-rates-january-to-march-2019.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0449d831e11aa6c544160bc70d84b854cdc56254a49fa18a15def9aeb564c2cf
+Publication date modified: 2019-01-31
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+ ONTARIO INCOME SECURITY  FEDERAL INCOME SECURITY
+& TAX BENEFIT PROGRAMS  & TAX BENEFIT PROGRAMS 
+For more information regarding Ontario income security and tax benefit programs, Source: CRA
+visit http://www.fin.gov.on.ca For more information regarding federal income security and tax benefit programs, visit http://www.cra-arc.gc.ca
+SOCIAL
+ASSISTANCE,
+PENSION,
+and
+TAX CREDIT
+RATES
+Compiled by
+Social Assistance Analytics Unit
+Policy Research and Analysis Branch
+Social Policy Development Division
+Ministry of Children, Community and Social Services
+Ontario Guaranteed Annual Income System
+ The Guaranteed Annual Income System (GAINS) ensures a guaranteed
+minimum income for Ontario senior citizens by providing monthly
+payments to qualifying pensioners.
+GAINS Payment (
+Single Couple
+Monthly payment $83.00 $166.00
+Break-even point $166.00 $332.00
+GAINS Guarantee (
+Single Couple
+Monthly payment $1,582.77 $2,450.44
+Total income at break-even point $1,582.77 $2,450.44
+Spouse’s allowance $2,367.44
+Ontario Child Benefit
+ The Ontario Child Benefit (OCB) is a provincial program that helps low-
+income families provide for their children.
+$1,403/year per child reduced by 8% of family net income over $21,416 effective
+July 2018.
+Ontario Trillium Benefit
+ The refundable Ontario Sales Tax Credit provides sales tax assistance for
+people with low to moderate incomes.
+ The refundable Ontario Energy and Property Tax Credit provides sales
+tax on energy and property tax assistance for people with low to
+moderate incomes.
+Ontario Sales Tax Credit (OSTC) - Effective July 2018
+Basic Credit $301/adult and $301/child
+Family Reduced by 4% of 2018 AFNI over $28,944
+Single Reduced by 4% of 2018 AFNI over $23,156
+Ontario Energy and Property Tax Credit (OEPTC) - Effective July 2018
+Non-Senior Senior
+Energy Credit Min. of $232 and OC Min. of $232 and OC
+Property Tax Credit $58+10% of OC (Max.
+$811or OC)
+$492+10% of OC (Max.
+$955 or OC)
+Family Reduced by 2% of 2018
+AFNI over $28,944
+Reduced by 2% of 2018
+AFNI over $34,733
+Single Reduced by 2% of 2018
+AFNI over $23,156
+Reduced by 2% of 2018
+AFNI over $28,944
+Occupancy Cost (OC) = Property tax paid or 20% of rent paid.
+AFNI – Adjusted Family Net Income
+OAS, GIS, SPA
+ The Old Age Security (OAS) pension is a monthly benefit available, if
+applied for, to most Canadians 65 years of age or over. Old Age Security
+residence requirements must also be met.
+ The Guaranteed Income Supplement (GIS) provides additional money, on
+top of the OAS pension, to low-income seniors.
+ 60-to-64-year old spouses of OAS recipients (living or deceased) may
+receive a Spouse’s Allowance (SPA).
+OAS monthly benefit $601.45
+GIS Single Couple
+(benefit per person)
+Maximum supplement $898.32 $540.77
+Break-even point $1,796.64 $1,081.54
+Federal OAS/GIS/SPA Guarantee
+Single Couple
+Monthly benefit $1,499.77 $2,284.44
+Total income at break-even point $2,398.09 $3,365.98
+Regular Widowed
+Spouse’s allowance $1,142.22 $1,361.56
+Canada Pension Plan
+ The Canada Pension Plan (CPP) pays a monthly retirement pension to
+people who have worked and contributed to the CPP. The CPP also acts
+as an insurance plan, providing disability, survivor and death benefits.
+Maximum monthly benefit
+Retirement Pension (at age 65) $1,154.58
+Disability Pension $1,362.30
+Flat Rate $496.36
+Earnings-related $865.94
+Survivors Pension
+Under 65 $626.63
+Over 65 $692.75
+Children of deceased contributor $250.27
+Death Benefit (lump sum) $2,500.00
+Harmonized Sales Tax Credit
+ The Harmonized Sales Tax (HST) Credit helps offset the HST paid by
+individuals and families with low to moderate incomes. The credit is
+paid every three months.
+Credit Per Year
+Family $284/adult and $149/child.
+Single parent: $284/ for 1st child plus $149 supplement
+Single $284 and the lesser of $149 and 2% of AFNI above $9,209
+Reduced by 5% of AFNI > $36,976
+Working Income Tax Benefit
+ The Working Income Tax Benefit (WITB) is a refundable tax credit for
+low-income individuals with earnings from employment or business. It
+consists of a basic amount and a disability supplement.
+ The basic WITB provides an amount equal to 25% of each dollar earned
+over $3,000 to a maximum credit.
+ The disability supplement provides an amount in addition to the basic
+amount and is equal to 25% for each dollar earned over $1,150 to a
+maximum.
+Max Credit Per Year
+Single $1,059
+Families $1,922
+Disability Supplement
+(each eligible individual excluding dependants)
+Note: Rates are for Tax Year 2018
+$529
+War Veterans Allowance
+ The War Veterans Allowance (WVA) is a form of financial assistance granted
+in recognition of war service. Qualified persons receive a monthly benefit
+designed to help them meet basic needs.
+Max monthly benefit
+Single/Survivor $1,621.23
+Single/Survivor Blind
+Couple
+$1,681.42
+$2,416.05
+Couple (both blind) $2,476.04
+Additional amount for each dependent child $257.13
+Orphan $770.50
+Employment Insurance
+ Employment Insurance (EI) provides temporary financial help to unemployed
+Canadians while they look for work or upgrade their skills, while they are
+pregnant or caring for a newborn or adopted child, or while they are sick.
+Benefit
+55% of average insured earnings, with a maximum of $562/week
+Premium
+1.62% of employment income, with a maximum premium of $860.22/year
+Medical Expense Tax Credit
+Up to $1,222 refundable. Phased out by 5% of family net income over
+$27,044.
+Note: Rates are for Tax Year 2018
+Canada Child Benefit
+ The Canada Child Benefit (CCB) is a monthly, tax-free payment made to
+eligible families with children under 18. This benefit replaced the universal
+child care benefit (UCCB) and the Canada child tax benefit (CCTB) effective
+July 1, 2016.
+Basic Child Benefit Per Month Per Year
+per month for each child under the age of 6
+per month for each child age 6 to 17 years
+$541
+$457
+$6,496
+$5,481
+Phase-out rates AFNI $30,450-
+$65,976
+AFNI >
+$65,976
+1 child 7.0% 3.2%
+2 children
+3 children
+4 or more children
+13.5%
+19.0%
+23.0%
+5.7%
+8.0%
+9.5%
+Child Disability Benefit
+Per child $2,771
+Per child for families receiving the CCB whose disabled child qualifies
+for the Disability Tax Credit (DTC). Benefits are reduced by 3.2% of
+AFNI over $65,000 for 1 child and by 5.7% of AFNI over $65,000 for
+more than 1 DTC qualified child.
+AFNI – Adjusted Family Net Income
+January - March 2019
+For further information, contact:
+Mithila Pathmanathan (437) 990-4034
+mithila.pathmanathan@ontario.ca

@@ -99,6 +99,23 @@ export interface Household {
 }
 
 export interface PropertyReliefFacts {
+  /** Historical MB: actual EPTC advance, including on a gross bill; absent is unknown, never assumed zero. */
+  mbEptcAdvance?: number;
+  /** MB full-year owner/due-date eligibility is assumed; explicit exceptions override it. */
+  mbEligibleDays?: number;
+  mbEligibleAtDueDate?: boolean;
+  /** NS 2019–2020: federal GIS/Allowance receipt or eligibility in January, separately attested. */
+  nsJanuaryBenefit?: boolean;
+  /** Toronto 2019 excludes a property with a non-resident co-owner. Omitted assumes resident owners. */
+  torontoNonResidentOwner?: boolean;
+  /** Confirms all co-operative grant conditions: qualifying agreement, year of principal residence,
+   * one applicant and the co-operative's prior taxes/utilities paid. Absent does not opt in. */
+  torontoCoopEligible?: boolean;
+  /** QC: actual preceding roll end, required when a legacy carryover could exceed its statutory cap. */
+  qcPrecedingRollEnd?: number;
+  /** An owner receives Allowance for the Survivor; separate from Person.allowance (ordinary spousal Allowance).
+   *  Attests receipt for property relief only; the federal Survivor Allowance cash benefit is not calculated. */
+  survivorAllowance?: boolean;
   /** BC: the home is in the northern and rural area (higher grant amounts). Omitted: the reference city's region. */
   bcNorthernRural?: boolean;
   /** MB: gross eligible school tax before the homeowners credit; on a net bill, the school tax net of the advance
@@ -162,6 +179,7 @@ export const blank = (ord: number): Person => ({ ord, oth: 0, cg: 0, ed: 0, nd: 
 export const retirementCashOf = (x: Person) => (x.retirementIncome ?? []).reduce((sum, r) => sum + r.amount, 0);
 export const cashOf = (x: Person, fed?: Federal) => {
   if (x.oas && !fed) throw new Error("OAS cash receipts require the selected year's federal data");
+  const receipts = fed ? publicPensionReceipts(fed, x) : undefined;
   return (
     x.ord +
     (x.selfEmployment ?? 0) +
@@ -171,7 +189,7 @@ export const cashOf = (x: Person, fed?: Federal) => {
     x.ed +
     x.nd +
     x.fd +
-    (fed ? publicPensionReceipts(fed, x).oas : 0) +
+    (receipts ? receipts.oas + receipts.oneTimeTaxable : 0) +
     (x.cppQpp ?? 0)
   );
 };

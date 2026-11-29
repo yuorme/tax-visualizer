@@ -1,0 +1,133 @@
+Title: 2021 City of Toronto Budget Summary
+URL: https://www.toronto.ca/ext/digital_comm/pdfs/finance/2021-budget-public-book.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 008b0a4c3640ee24bc7f44f1b147ba0267122483beeb85f369a35966f1384205
+Publication date modified: 2021-06-22
+PDF pages: 10-11,45-46 of 834
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 834 ---
+
+2021 Budget Overview Operating and Capital Budget Summary
+Agencies deliver other important services on behalf of the City and each has its own
+relationship with City Council to promote community wellness, health, safety, cultural
+and social standards of the City. These services include the following:
+Arena Boards of Management; Association of Community Centres; Exhibition Place;
+Heritage Toronto; TO Live; Toronto & Region Conservation Authority; Toronto
+Atmospheric Fund; Parking Tags Enforcement & Operations; Toronto Police Services
+Board; Toronto Police Service; Toronto Public Health; Toronto Public Library; Toronto
+Transit Commission; Toronto Zoo; Yonge - Dundas Square; Create TO, and Toronto
+Parking Authority.
+2021 OPERATING BUDGET
+The 2021 Council Approved Rate Supported Operating Budget is $1.890 billion which is
+comprised of Toronto Water, Solid Waste Management Services and Toronto Parking
+Authority. The 2021 Council Approved Tax Supported Operating Budget is $12.13
+billion gross and $4.49 billion net. In total, the City of Toronto's Council approved a
+balanced 2021 Tax and Rate Supported Operating Budget of $14.02 billion with service
+spending plans, associated service levels and staffing.
+Figure 1: 2021 City Council Approved Gross Operating Budget
+The 2021 Budget keeps the costs of City services affordable with a residential tax rate
+increase of 0.7%, an inflation-level increase. The budget preserves existing services,
+addresses regional pressures, maintains an inflationary residential tax rate increase for
+City Operations, and includes just 2.6% increase over 2020. The 2021 Council
+Approved Tax Supported Operating Budget represents an increase of $405 million or
+3.5% in gross expenditures, and decrease of $51 million or -2.6% increase in gross
+expenditures for Rate Supported Budget over 2020.
+On the revenue side, TTC fares, user fees, charges, fines and other revenues included
+in the 2021 Council Approved Budget total $9.52 billion. Due to COVID-19 pandemic,
+user fees and donations have decreased by $0.92 million over the 2020 Budget.
+Municipal Land Transfer Tax (MLTT) revenue totals $697.69 million and represents
+5.0% of the City's revenues. Given MLTT volatility, staff will be developing a strategy to
+redirect some portion of the MLTT to fund capital costs and reduce the City’s reliance
+on the MLTT to fund ongoing operating costs.
+In addition to maintaining current programs and services, the 2021 Operating Budget
+also provides funding of $64.53 million gross for new and enhanced service
+investments. Investments in new and enhanced services are based largely on service
+(In $000's) Budget Projection $ Incr./
+(Dcr)
+%
+Tax Supported Programs 11,719,772 11,295,436 12,124,993 12,060,461 64,532 405,221 3.5%
+Rate Supported Programs 1,941,325 1,840,174 1,890,171 1,890,171 51,155 -2.6%
+City of Toronto Total 13,661,098 13,135,610 14,015,163 13,950,631 64,532 354,066 2.6%
+2020 2021
+Budget
+2021 Base
+Budget
+2021
+New / Enh.
+Budget
+Change from 2020
+Approved Budget2021 City of Toronto Budget Summary10
+
+--- PDF page 11 of 834 ---
+
+2021 Budget Overview Operating and Capital Budget Summary
+priorities that were referred to or directed by City Council to be considered with the 2021
+Budget to begin, advance and/or complete Council-adopted plans and strategies.
+Figure 2: 2021 Approved Tax and Rate Operating Budget by Revenue and Expenditure
+When translated into an average tax bill of $3,201 for the average value of a home
+assessed at $0.699 million the chart below shows how 2021 property taxes will be spent
+based on the approved 0.7% residential property tax rate increase and 1.5%
+incremental increase of City Building Fund. In 2021, the average Toronto household will
+pay an additional $69 on their municipal property tax bill.
+Figure 3: How Your Tax Dollar Works for You in 2021
+Outlook for 2022 and Future Years
+As we look beyond 2021, there is sufficient uncertainty surrounding City’s COVID
+response requirements, public health measures, service resumptions and the extent of
+federal/provincial funding support. All this makes it challenging to provide accurate
+budget outlooks for the years beyond 2022.2021 City of Toronto Budget Summary11
+
+--- PDF page 45 of 834 ---
+
+City Finances Funding Sources
+increase).This measure was designed to reduce non-residential tax ratios to 2.5 times the
+residential rate over 15 years (now to be achieved in all tax classes by 2023). In addition, the
+policy provided for an accelerated tax rate reduction for neighborhood retail and small
+businesses that would see their tax ratios fall to 2.5 times residential over a ten year period.
+Other City efforts to enhance competitiveness have resulted in a successful agreement with the
+provincial government to reduce Business Education Tax (BET) rates (for Toronto businesses)
+closer to the average of surrounding GTA municipalities, creating a new, fair water rate structure
+for industrial and manufacturing companies and continuing the relief of development charges for
+the city's commercial industry.
+The Municipal Act and the City of Toronto Act mandates limits on re-assessment related tax
+increases (10% for the 2017 year for the commercial, industrial and multi-residential property
+classes). The tax revenue adjustments as a result of this cap, however, are fully recovered by
+tax adjustments that claw-back from properties facing tax decreases.
+Special provisions to provide tax relief for low-income seniors and disabled persons, as well as
+charities and similar organizations, are also required. Tax relief policies in effect for 2021
+include:
+Residential Property Tax Increase Deferral Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a deferral of property tax increases.
+To qualify for a deferral of a property tax increase the applicant must:
+• Have a combined household income of $50,000 or less and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a Guaranteed Income Supplement under the Old
+Age Security Act: if widowed, be in receipt of the Spouse's Allowance under the Old Age
+Security Act; or
+• Be 50 years of age or older and be receiving either a pension or a pension annuity resulting
+from a pension plan under the Income Tax Act (Canada); or
+• Be a person with a disability and be in receipt of disability benefits.
+Residential Property Tax Increase Cancellation Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a cancellation of property tax increases.
+To qualify for a cancellation of a property tax increase for 2021 the applicant must:
+• Have a combined household income of $45,000 or less and
+• Have a residential assessment of $975,000 or less and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a guaranteed income supplement under old age
+security act; if widowed, be in receipt of the spouse's allowance under the old age security
+act; or2021 City of Toronto Budget Summary45
+
+--- PDF page 46 of 834 ---
+
+City Finances Funding Sources
+• Be a person with a disability and be in receipt of disability benefits.
+City of Toronto Property Tax Levy
+Figure 4: 2021 Municipal Property Tax Levy $4.489B
+The table below illustrates the 2021 taxes payable for the average household in Toronto with an
+assessed value of $698,801:
+Table 2: 2021 Taxes Payable for the Average Household
+2021 Tax Rate 2021 Property Tax
+Municipal Taxes 0.458013% $3,2012021 City of Toronto Budget Summary46

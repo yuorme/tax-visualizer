@@ -1,7 +1,10 @@
-# Provincial and territorial seniors' supplements, 2025–2026
+# Provincial and territorial seniors' supplements, 2019–2026
 
 Verification for **#21, phases 1 and 2**, checked **2026-11-05**; Codex Sol `gpt-6.1-sol`, `xhigh`.
-The engine/data implementation covers **2025 and 2026 only**, with no new household inputs or page changes.
+The original implementation covers **2025 and 2026**. The [#220 historical implementation](220-history/README.md)
+extends supported programs to **2019–2024**, with dated BC/SK periods, quarterly Ontario reductions and NL's
+joint ordinary/senior calendar reconciliation. Nunavut's 2021 schedule remains unsupported; Yukon and PEI
+remain outside the implemented programs. The page names these gaps and excluded provincial temporary top-ups.
 The thirteen-jurisdiction inventory below preserves the original research. The final implementation,
 estimated conventions, omissions, independent calculations and golden reconciliation follow at the end.
 

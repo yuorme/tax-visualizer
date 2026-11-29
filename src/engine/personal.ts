@@ -1,7 +1,7 @@
 // Income tax and payroll for one person in one province.
 import type { Federal, LowIncomeProgram, Province } from "../data/schema.ts";
 import { phased, walk } from "./brackets.ts";
-import { healthServicesFund, healthServicesIncome } from "./health-services-fund.ts";
+import { healthServicesDeduction, healthServicesFund, healthServicesIncome } from "./health-services-fund.ts";
 import {
   employeeRetirementPayrollOf,
   healthPremium,
@@ -93,7 +93,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     0,
     provincialUnfloored - (qc ? federalSupplementsDeduction : otherPaymentsDeduction) - workerDed,
   );
-  const senior = seniorBases(fed, p, x, net, s.useBpa);
+  const senior = seniorBases(fed, p, x, net, tiP, s.useBpa);
   const seniorRule = p.seniorCredits;
   const craSenior = seniorRule && !("program" in seniorRule) ? seniorRule : undefined;
   const cash = cashOf(x, fed);
@@ -251,7 +251,8 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
   const provincialFtcIncome = Math.max(0, provincialUnfloored - otherPaymentsDeduction);
   const provincialShare = provincialFtcIncome > 0 ? x.fd / provincialFtcIncome : 0;
   // T2036 line 5 also caps the credit at tax otherwise payable when foreign income exceeds net income.
-  const pFtc = Math.min(wh - fFtc, provPre * provincialShare, provPre);
+  const provincialFtcCapacity = Math.min(provPre * provincialShare, provPre);
+  const pFtc = Math.min(wh - fFtc, provincialFtcCapacity);
   // NB/NL/NS apply reductions after FTC. Allocation changes the amount, never the form's order.
   const afterForeign = lowRule?.order === "after-foreign-tax-credit";
   if (afterForeign) lowRed = Math.min(provPre - pFtc, lowFull);
@@ -267,7 +268,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
   const fedTax = fedBasic * k - fFtc + recovery,
     prov = provPre - pFtc - (afterForeign ? lowRed : 0) + provincialLevy - ageTaxApplied;
   const ohp = healthPremium(p, ti);
-  const healthFund = healthServicesFund(p, healthServicesIncome(fed, x), self?.healthServicesDeduction);
+  const healthFund = healthServicesFund(p, healthServicesIncome(fed, x), healthServicesDeduction(p, pay.enh, self));
   // TP-1 line 446 joins contributions after income tax/credits (432), once, in the page's payroll subtotal.
   const employmentAndHealthPremiums = pay.base + pay.enh + pay.ei + pay.qpip + pay.terr + ohp;
   const payroll = employmentAndHealthPremiums + healthFund.contribution;
@@ -371,6 +372,7 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
       rrspRoom: rrspRoom(fed, x),
       quebecAbatement: fedBasic * (1 - k), // the share of basic federal tax that Quebec residents don't pay federally
       ftc, // foreign tax credit, federal and provincial
+      provincialFtcCapacity,
       whUncredited: wh - ftc, // foreign tax withheld that no credit gives back
     },
   };

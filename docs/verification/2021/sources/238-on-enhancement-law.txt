@@ -1,0 +1,75 @@
+Title: 1ST SESSION, 42ND LEGISLATURE, ONTARIO
+URL: https://www.ola.org/sites/default/files/node-files/bill/document/pdf/2021/2021-04/b269ra_e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 34a8f0fbe678d1e4abdb76fa8dd6d4c441c16073022b44d6de550db00a69fd25
+Publication date modified: 2021-04-27
+PDF pages: 38-39 of 39
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 38 of 39 ---
+
+32
+(3) Section 97.1 of the Act is amended by adding the following subsection:
+Special expenditure
+(4.1) An expenditure is a special expenditure for the purposes of this section if the expenditure is an eligible expenditure in the
+taxation year and the expenditure is in respect of property that is considered to have become available for use during the period
+that commences on March 24, 2021 and ends on December 31, 2022.
+(4) Subsection 97.1 (5) of the Act is amended by adding “For the purposes of the definition of “D” in subparagraph 1 ii
+of subsection (2)” at the beginning.
+(5) Section 97.1 of the Act is amended by adding the following subsection:
+Same, special expenditures
+(5.1) For the purposes of the definition of “H” in subparagraph 2 ii of subsection (2), the unclaimed expenditure balance of a
+qualifying corporation for a taxation year is the total of all amounts, if any, determined under subsection (6) in respect of a
+short year that commenced less than 365 days before the taxation year if the reference to “eligible expenditures” in subsection
+(6) were read as a reference to “special expenditures”.
+(6) Subsection 97.1 (6) of the Act is amended by,
+(a) striking out “For the purposes of subsection (5)” in the portion before the formula and substituting “For the
+purposes of subsections (5) and (5.1)”;
+(b) striking out “E” wherever it appears and substituting in each case “J”;
+(c) striking out “F” wherever it appears and substituting in each case “K”; and
+(d) striking out “G” wherever it appears and substituting in each case “L”.
+(7) Subsections 97.1 (14) and (15) of the Act are amended by striking out “considered to become available” wherever it
+appears and in each case substituting “considered to have become available”.
+3 (1) Subsection 103.0.2 (2) of the Act is amended by adding “Subject to subsection (2.1)” at the beginning.
+(2) Section 103.0.2 of the Act is amended by adding the following subsection:
+Same, taxation years ending after 2020 and before 2022
+(2.1) For a taxation year beginning after December 31, 2020 and ending before January 1, 2022, the amount of an individual’s
+Ontario childcare access and relief from expenses tax credit shall be determined under subsection (2) as if the formula set out
+in that subsection read as follows:
+1.2 × A × B
+4 The Act is amended by adding the following section:
+Ontario jobs training tax credit
+103.0.4 (1) An individual who is an eligible individual for a taxation year ending after December 31, 2020 and before January
+1, 2022 may claim an amount in respect of and not exceeding the individual’s Ontario jobs training tax credit for that year.
+Amount of tax credit
+(2) The amount of an individual’s Ontario jobs training tax credit under this section for the taxation year referred to in
+subsection (1) is the lesser of $2,000 and the amount calculated using the formula,
+A × B
+in which,
+“A” is 50 per cent, and
+“B” is the amount that would be deductible under paragraph 118.5 (1) (a) or (d) of the Federal Act in computing the
+individual’s tax payable under Part I of that Act for the taxation year if,
+(a) the Federal Act were read without reference to subsections 118.5 (1.2) and (2), and
+(b) references in paragraphs 118.5 (1) (a) and (d) of the Federal Act to “the appropriate percentage for the year” were
+read as references to “100 per cent”.
+Eligible individuals
+(3) An individual is an eligible individual for a taxation year if both of the following are satisfied:
+1. The individual is resident in Ontario on December 31 of the calendar year in which the taxation year ends.
+
+--- PDF page 39 of 39 ---
+
+33
+2. The training amount limit of the individual for the year, as determined for the purposes of section 122.91 of the Federal
+Act, is greater than zero.
+Effect of death
+(4) For the purposes of this section, if an individual dies in a calendar year and is resident in Ontario immediately before their
+death, the individual is deemed to be resident in Ontario from the time of death to December 31 of that calendar year.
+Bankruptcy
+(5) The amount of an individual’s Ontario jobs training tax credit for a taxation year is deemed to be nil if the individual was
+a bankrupt at any time in the calendar year containing the taxation year.
+5 Paragraph 1 of section 176 of the Act is amended by adding the following subparagraph:
+xiv.iv The Ontario jobs training tax credit under section 103.0.4.
+Commencement
+6 This Schedule comes into force on the day the Protecting the People of Ontario Act (Budget Measures), 2021 receives
+Royal Assent.

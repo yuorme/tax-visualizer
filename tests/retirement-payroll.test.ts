@@ -117,9 +117,10 @@ test("source data and program dispatch control support, ages and election timing
   assert.throws(() => payrollOf(y.federal, null, x), UnsupportedRetirementPayrollError);
 });
 
-test("unconfigured historical retirement payroll fails explicitly, including zero earnings", () => {
+test("unconfigured retirement payroll fails explicitly, including zero earnings", () => {
   for (let year = 2019; year <= 2024; year++) {
     const y = loadYear(year);
+    delete y.federal.payroll.employeeRetirement;
     const person = { ...blank(0), age: 73, birthMonth: 1 };
     assert.throws(() => compute(y, y.provinces[0], hhOf(person)), UnsupportedRetirementPayrollError);
     assert.doesNotThrow(() => compute(y, y.provinces[0], hhOf(blank(50000))));

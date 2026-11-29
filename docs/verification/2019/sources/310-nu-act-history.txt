@@ -1,0 +1,15 @@
+Title: NU property relief Act: later-amendment list (official web-reader evidence)
+URL: https://www.nunavutlegislation.ca/en/consolidated-law/senior-citizens-and-disabled-persons-property-tax-relief-act-consolidation
+Fetched: 2026-11-28
+Original SHA-256: unavailable; npm run fetch-source returned HTTP 403.
+Evidence: Selected factual paraphrase of official web-reader/search output.
+This is not a byte-identical download or an original-file hash.
+================================================================================
+
+Official landing-page section immediately below Download, read 2026-11-28.
+The linked consolidation is explicitly not up to date. Later amendments listed are:
+2017 c.22 s.28; 2019 c.23; 2020 c.15 s.142(69); 2025 c.10 s.4;
+2025 c.20 s.24; 2025 c.23 s.40 (the last link is repeated).
+No 2021, 2022, 2023 or 2024 amendment is listed. This is an amendment-list
+search result, not proof that municipal bylaws or administrative policy were unchanged.
+The 2012 consolidation already cached under issue 22 must be read with this list.

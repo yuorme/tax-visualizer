@@ -1,4 +1,5 @@
 import type { Federal, Province } from "../data/schema.ts";
+import { pensionInputMemo } from "./pension-input-memo.ts";
 import type { PersonResult } from "./personal.ts";
 import { type Person, retirementCashOf } from "./types.ts";
 
@@ -16,7 +17,11 @@ export const hasSeniorInputs = (x: Person) => x.age !== undefined || x.retiremen
 /** Validate even when personal credits are disabled: receipts must never disappear from income. */
 export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | null) {
   if (!hasSeniorInputs(x)) return;
-  if (!fed.seniorCredits || (p && !p.seniorCredits)) throw new UnsupportedSeniorCreditsError(fed.year);
+  const memo = pensionInputMemo(fed, x, p ?? null);
+  if (memo?.seniorInputsValid) return;
+  // Age also supplies employee payroll timing in years without age/pension-credit coverage.
+  if ((!fed.seniorCredits || (p && !p.seniorCredits)) && x.retirementIncome !== undefined)
+    throw new UnsupportedSeniorCreditsError(fed.year);
   if (x.age !== undefined && (!Number.isSafeInteger(x.age) || x.age < 0))
     throw new RangeError("Age must be a whole, nonnegative year-end age");
   if (x.retirementIncome !== undefined && !Array.isArray(x.retirementIncome))
@@ -38,14 +43,14 @@ export function validateSeniorInputs(fed: Federal, x: Person, p?: Province | nul
       throw new RangeError("RRIF and RRSP annuity eligibility requires age or eligible survivor status");
   }
   if (!Number.isFinite(retirementCashOf(x))) throw new RangeError("Retirement income total must be finite");
+  if (memo) memo.seniorInputsValid = true;
 }
 
-export function seniorBases(fed: Federal, p: Province, x: Person, net: number, enabled: boolean) {
+export function seniorBases(fed: Federal, p: Province, x: Person, net: number, taxable: number, enabled: boolean) {
   validateSeniorInputs(fed, x, p);
   const f = fed.seniorCredits;
   const q = p.seniorCredits;
-  const ageBase = (rule: NonNullable<Federal["seniorCredits"]>["age"]) => {
-    const a = rule.params;
+  const ageBase = (a: NonNullable<Federal["seniorCredits"]>["age"]["params"]) => {
     return x.age !== undefined && x.age >= a.minimumAge
       ? Math.max(0, a.maximum - a.reductionRate * Math.max(0, net - a.threshold))
       : 0;
@@ -62,11 +67,23 @@ export function seniorBases(fed: Federal, p: Province, x: Person, net: number, e
         0,
       )
     : 0;
-  const federalAge = enabled && f ? ageBase(f.age) : 0;
+  const federalAge = enabled && f ? ageBase(f.age.params) : 0;
   const electedEligible = Math.max(0, eligible + (x.pensionElection?.federalCredit ?? 0));
   const federalPension = enabled && f ? Math.min(f.pension.params.maximum, electedEligible) : 0;
   const cra = q && !("program" in q) ? q : undefined;
-  const provincialAge = enabled && cra ? (cra.age.program === "federal-age-copy" ? federalAge : ageBase(cra.age)) : 0;
+  let provincialAge = 0;
+  if (enabled && cra) {
+    const rule = cra.age;
+    provincialAge = rule.program === "federal-age-copy" ? federalAge : ageBase(rule.params);
+    if (rule.program === "age-net-and-taxable-income" && x.age !== undefined && x.age >= rule.params.minimumAge) {
+      const a = rule.params;
+      // NS's worksheet floors the ordinary net-income and enhanced taxable-income components separately.
+      provincialAge += Math.max(
+        0,
+        a.enhancedMaximum - a.enhancedReductionRate * Math.max(0, taxable - a.enhancedThreshold),
+      );
+    }
+  }
   const provincialPension = enabled && cra ? Math.min(cra.pension.params.maximum, federalPension) : 0;
   const supplement = cra?.supplementary?.params;
   const supplementary =

@@ -53,7 +53,7 @@ test("version 1 URLs and saved-state normalization retain each adult's profit wi
 });
 
 test("year gating is data-driven, retains drafts, and omits even explicit zero only in unsupported years", () => {
-  assert.deepEqual(selfEmploymentYears(years), [2025, 2026]);
+  assert.deepEqual(selfEmploymentYears(years), [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]);
   const ordinary = blank(30000);
   for (const data of years) {
     assert.equal(withSelfEmployment(ordinary, data), ordinary);
@@ -113,8 +113,8 @@ test("business history filters before computing and preserves each row's age and
     nominal.rows.map(r => r.year),
     [2026],
   );
-  assert.deepEqual(nominal.young, [2025]);
-  assert.deepEqual(nominal.noSelfEmploymentData, [2019, 2020, 2021, 2022, 2023, 2024]);
+  assert.deepEqual(nominal.young, [2019, 2020, 2021, 2022, 2023, 2024, 2025]);
+  assert.deepEqual(nominal.noSelfEmploymentData, []);
   assert.equal(retirementHistory(years, loadCpi(), [entry], inputFor, "ON", "real", true).rows.length, 0);
 });
 

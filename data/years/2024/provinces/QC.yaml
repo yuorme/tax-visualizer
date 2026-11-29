@@ -7,6 +7,10 @@ code: QC
 name: Quebec
 order: 8
 system: quebec
+# Schedule Q: separate election; the donor turns 65 by December 31 (not indexed).
+pensionSplitting:
+  program: quebec-schedule-q-election
+  params: {maximumShare: 0.5, minimumTransferorAge: 65}
 brackets:
   - [51780, 0.14]
   - [103545, 0.19]
@@ -15,6 +19,12 @@ brackets:
 basicPersonalAmount: 18056
 dividendTaxCredit: {eligible: 0.117, nonEligible: 0.0342}
 spouseAmount: transfer
+healthServicesFund:
+  name: Quebec Health Services Fund
+  program: qc-health-services-fund
+  # 2024 Schedule F Part B lines 77–82, both columns and maxima.
+  # The $150 and $1,000 caps are not indexed.
+  params: {threshold: 17630, upperThreshold: 61315, rate: 0.01, firstCap: 150, max: 1000}
 quebec:
   workerDeduction: {rate: 0.06, max: 1380}
   livingAlone: {max: 2069, rate: 0.1875, threshold: 40925}
@@ -36,7 +46,86 @@ credits:
       couple: [0.116, 3600, 19092]
       parent: [0.3, 2400, 12334]
       coupleKids: [0.25, 3600, 19092]
+childcareCredit:
+  name: Quebec childcare expenses tax credit
+  program: quebec-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 11935
+    annualOther: 6010
+    annualSevere: 16335
+    rates:
+      - [24110, 0.78]
+      - [42515, 0.75]
+      - [44085, 0.74]
+      - [45670, 0.73]
+      - [47225, 0.72]
+      - [48805, 0.71]
+      - [116515, 0.70]
+      - [.inf, 0.67]
+
+# Historical relief: docs/verification/310-history/QC.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - name: Grant for seniors to offset a municipal tax increase
+    program: qc-senior-municipal-tax-increase-grant
+    scope: provincial
+    estimated: true
+    params:
+      ageAtPriorYearEnd: 65
+      ownershipYears: 15
+      familyIncomeLimit: 61200
+      newRollMaximum: 500
 sources:
+  - label: "Seniors supplements: Finance Quebec 2018-9: introduction and eligibility of senior assistance"
+    url: https://www.finances.gouv.qc.ca/documents/bulletins/en/BULEN_2018-9-a-b.pdf
+  - label: "Seniors supplements: 2019 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282019-10%29.pdf
+  - label: "Seniors supplements: 2019 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf
+  - label: "Seniors supplements: 2020 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282020-10%29.pdf
+  - label: "Seniors supplements: 2020 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.G-V(2020-12).pdf
+  - label: "Seniors supplements: 2021 Senior Assistance Tax Credit, revised November form"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282021-11%29.pdf
+  - label: "Seniors supplements: 2021 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.G-V(2021-12).pdf
+  - label: "Seniors supplements: 2022 Senior Assistance Tax Credit, revised December form"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282022-12%29.pdf
+  - label: "Seniors supplements: Finance Quebec 2022-7: senior assistance enhancement and 2023 reduction-rate mechanism"
+    url: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2022-7-a-b.pdf
+  - label: "Seniors supplements: 2023 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282023-10%29.pdf
+  - label: "Seniors supplements: 2023 Quebec return guide: lines 122, 361 and 463"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.G-V(2023-12).pdf
+  - label: "Seniors supplements: 2024 Senior Assistance Tax Credit, TP-1029.SA-V"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282024-10%29.pdf
+  - label: "Seniors supplements: Finance Quebec 2021-8: senior assistance enhancement from tax year 2021"
+    url: https://www.finances.gouv.qc.ca/Budget_et_mise_a_jour/maj/2021/documents/BULFR_2021-8-f-b.pdf
+  - label: "Seniors supplements: Revenu Quebec TP-1029.SA-V 2025-10: Senior Assistance Tax Credit"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.SA-V%282025-10%29.pdf
+  - label: "Revenu Québec 2024 Schedule Q, transferor age, line 122 base and maximum share"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.Q-V(2024-12).pdf
+  - label: "2024 QC senior credits — 196-qc-cra-guide"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/quebec/5005-pc.html
+  - {label: "Childcare: Schedule C \u2013 Tax Credit for Childcare Expenses", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.C-V(2024-12).pdf"}
+  - {label: "Childcare: 2024 TP-1 guide: childcare expenses, line 455", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf"}
+  - label: "Revenu Québec, 2024 Schedule F, Parts A/B: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.F-V(2024-12).pdf
+  - label: "Revenu Québec, 2024 TP-1 guide, line 446 and payroll deductions: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.G-V(2024-12).pdf
+  - label: "Revenu Québec, 2024 Schedule R, line 26: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.R-V(2024-12).pdf
+  - label: "Revenu Québec, 2024 Schedule U, lines 101/103/115: Health Services Fund"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.U-V(2024-12).pdf
+  - label: "Gasoline fuel tax: Revenu Québec CA-1-V (2017-06): gasoline rates in force as of April 1, 2015"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/ca/ca-1-v%282017-06%29.pdf
+  - label: "Gasoline fuel tax: Finances Québec: regular gasoline tax 19.2 cents since April 1, 2013"
+    url: https://www.budget.finances.gouv.qc.ca/budget/outils/depenses-fiscales/fiches/fiche-330101.asp
+  - label: "Gasoline fuel tax: ARTM Budget 2024: gasoline tax, printed page 14"
+    url: https://www.artm.quebec/wp-content/uploads/2024/03/2567_ARTM_Budget_2024_final_page_WEB.pdf
   - {label: "Finances Québec, Parameters of the personal income tax system for 2024", url: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2024.pdf}
   - {label: "CRA, GST/HST historical rates and provincial sales-tax rates", url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html}
   - {label: "Revenu Québec, 2024 income tax return", url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D-V%282024-12%29.pdf}
@@ -49,6 +138,32 @@ sources:
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: TP-1029.TM-V (2023-11): 2024 municipal grant on 2023 return"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2023-11).pdf
 driving:
   distance: 14800
   estimated: true
+
+fuelTax:
+  gasoline: 0.192
+  regional: {name: ARTM, gasoline: 0.03}
+
+seniorCredits:
+  program: quebec-age-living-alone-retirement-pool
+  # Domestic retained line 122 receipts only; no additional adult-student single-parent amount.
+  provisionalRules: false
+  params: {minimumAge: 65, ageAmount: 3798, retirementMaximum: 3374, retirementMultiplier: 1.25, livingAlone: 2069, familyThreshold: 40925, reductionRate: 0.1875, creditRate: 0.14}
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: qc-senior-assistance
+    name: Quebec Senior Assistance
+    params:
+      minimumAge: 70
+      maximum: 2000
+      singleThreshold: 27065
+      coupleThreshold: 44015
+      rate: 0.0531
+    reporting:
+      kind: none
+      exemptThrough: 0

@@ -1,0 +1,48 @@
+Title: Statutes of the Northwest Territories - 2024 Tables 1-4
+URL: https://gnwt.ca/sites/default/files/legacy_justice/files/annual-statutes/2024/tables_english.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: e514ed93cd0e0e7e873db67b1a764fef7fdbbfffa06fee93a693df26ed0ce449
+Publication date modified: 2025-09-08
+PDF pages: 201 of 224
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 201 of 224 ---
+
+Part III
+s.9(1): amended, 1994,c.8,s.84(6)(CIF 07/05/01).
+s.9(2): amended, 1994,c.8,s.84(7)(CIF 07/05/01).
+s.9(3): amended, 1994,c.8,s.84(7)(CIF 07/05/01).
+s.9(4): amended, 1994,c.8,s.84(7)(CIF 07/05/01).
+s.11: repealed and replaced, 1998,c.24,s.28(3).
+s.12(1): amended, 2011,c.16,s.23(6)[E].
+s.12(2): repealed and replaced, 2018,c.15,s.22[NIF].
+s.12(3): repealed and replaced, 2018,c.15,s.22[NIF].
+s.12(4): added, 2018,c.15,s.22[NIF].
+s.13(1): amended, RSNWT 1988,c.8(Supp.),s.248.
+s.17(2): amended, 1994,c.8,s.84(8)(CIF 07/05/01).
+s.20(1): amended, 1994,c.8,s.84(9),(10)(CIF 07/05/01).
+s.20(2): amended, 1994,c.8,s.84(11)(CIF 07/05/01).
+s.23(2): amended, 2011,c.16,s.23(7)[E].
+s.28(1): amended, 1994,c.8,s.84(12)(CIF 07/05/01).
+s.34: amended, 1994,c.8,s.84(13)(CIF 07/05/01).
+s.36(2): amended, 2011,c.16,s.23(7)[E].
+s.36(3): amended, 2011,c.16,s.23(7)[E].
+s.37(2): amended, 2011,c.16,s.23(7)[E].
+s.40(5): amended, 2011,c.16,s.23(8)[E].
+SENIOR CITIZENS AND DISABLED PERSONS PROPERTY TAX RELIEF (RSNWT 1988,c.50(Supp.))
+Title: repealed and replaced, 1995,c.11,s.54[F].
+s.1: amended, 2007,c.21,Sch.,s.13[F](CIF 01/04/08); amended, 2010,c.16,Sch.A,s.37(2); amended, 2019,c.32,s.36
+(CIF 10/02/2020).
+s.2(1): amended, 2010,c.16,Sch.A,s.37(3)[E].
+s.2(2): amended, 2010,c.16,Sch.A,s.37(3)[E].
+s.2(3): amended, 2010,c.16,Sch.A,s.37(3)[E].
+s.3(1): amended, 2010,c.16,Sch.A,s.37(3)[E].
+s.6: repealed, 2010,c.16,Sch.A,s.37(4).
+SENIOR CITIZENS BENEFITS (RSNWT 1988,c.S-7)
+SETTLEMENT OF INTERNATIONAL INVESTMENT DISPUTES (SNWT 2009, c.15)
+SMOKING CONTROL AND REDUCTION (SNWT 2019,c.29) (CIF 31/03/2020)
+s.1: amended, 2024,c.9,s.28(2).
+s.3(2): amended, 2024,c.9,s.28(3).
+s.29: amended, 2022,c.4,s.27[E].
+291

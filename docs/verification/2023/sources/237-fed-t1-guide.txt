@@ -1,0 +1,334 @@
+Title: CRA 2023 Federal Income Tax and Benefit Guide: lines 22200 and 31000
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-23e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 7df98e6cc03c1ff43eda07dffe287e34d5a91029fd6174f7309270f1cd4fa3fa
+Publication date modified: 2023-12-11
+PDF pages: 1,18,22 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 32 ---
+
+5000-G(E) 1
+Federal Income Tax and Benefit Information
+Table of contents
+Page Page
+Before you file ............................................................. 3
+Who has to file a return ................................................. 3
+Deceased persons ..................................................... 3
+Residential ties ........................................................... 3
+Deemed residents ...................................................... 4
+Non-residents ............................................................. 4
+Deemed non-residents of Canada ............................. 4
+Which tax package is for you ........................................ 4
+Other publications you may need .............................. 5
+Due dates ...................................................................... 5
+Exception ................................................................... 5
+Penalties and interest .................................................... 5
+Penalties .................................................................... 5
+Interest on your balance owing .................................. 5
+Interest on your refund ............................................... 5
+Cancel or waive penalties and interest ...................... 5
+Ways to file your return ................................................. 6
+NETFILE .................................................................... 6
+EFILE ......................................................................... 6
+SimpleFile by phone .................................................. 6
+File a paper return ...................................................... 6
+Get help doing your taxes ............................................. 6
+Community Volunteer Income Tax Program
+(CVITP) and Income Tax Assistance –
+Volunteer Program (for residents of Quebec) ......... 6
+Tax Information Phone Service (TIPS) ...................... 6
+Individual enquiries by phone .................................... 6
+Business enquiries by phone ..................................... 6
+Teletypewriter (TTY) users ........................................ 6
+Gather your documents ................................................. 6
+Missing slips or receipts ............................................. 6
+Completing your return .............................................. 7
+Step 1 – Identification and other information ................. 7
+Email address ............................................................ 7
+Social insurance number (SIN) .................................. 7
+Marital status .............................................................. 7
+Residence information ............................................... 8
+Your spouse’s or common-law partner’s
+information .............................................................. 8
+Residency information for tax administration
+agreements ............................................................. 8
+Elections Canada ....................................................... 8
+Foreign property ......................................................... 9
+Step 2 – Total income ................................................... 9
+Amounts that are not reported or taxed ..................... 9
+Reporting foreign income and other foreign amounts .. 10
+Line 10100 – Employment income ............................. 10
+Line 10400 – Other employment income ................... 10
+Line 11300 – Old age security (OAS) pension ........... 11
+Line 11400 – CPP or QPP benefits ........................... 11
+Line 11500 – Other pensions and superannuation .... 11
+Line 11600 – Elected split-pension amount ............... 12
+Line 11900 – Employment insurance and
+other benefits .......................................................... 12
+Line 11905 – Employment insurance maternity and
+parental benefits, and provincial parental
+insurance plan benefits .......................................... 12
+Line 12100 – Interest and other investment income .. 12
+Line 12200 – Net partnership income
+(limited or non-active partners only) ....................... 13
+Line 12700 – Taxable capital gains ........................... 13
+Line 12900 – Registered retirement savings plan
+(RRSP) income ...................................................... 13
+NEW! Line 12905 – Taxable first home savings
+account (FHSA) income ......................................... 14
+NEW! Line 12906 – Taxable FHSA income – other . 14
+Line 13000 – Other income ....................................... 14
+Line 13010 – Taxable scholarships, fellowships,
+bursaries and artists’ project grants ....................... 15
+Lines 13499 to 14300 – Self-employment income..... 15
+Line 14500 – Social assistance payments................. 15
+Other amounts you have to report on your return...... 16
+Step 3 – Net income...................................................... 16
+Line 20600 – Pension adjustment ............................. 16
+Line 20700 – Registered pension plan (RPP)
+deduction ................................................................ 16
+NEW! Line 20805 – FHSA deduction ....................... 16
+Line 21000 – Deduction for elected split-pension
+amount ................................................................... 17
+Line 21200 – Annual union, professional,
+or like dues ............................................................. 17
+Line 21400 – Child care expenses ............................ 17
+Line 22100 – Carrying charges, interest expenses
+and other expenses ................................................ 17
+Line 22200 – Deduction for CPP or QPP contributions
+on self-employment income and other earnings ........ 18
+Line 22215 – Deduction for CPP or QPP enhanced
+contributions on employment income ..................... 18
+Line 22900 – Other employment expenses ............... 18
+Line 23200 – Other deductions.................................. 19
+Step 4 – Taxable income .............................................. 20
+Line 25300 – Net capital losses of other years .......... 20
+Line 25600 – Additional deductions ........................... 20
+Step 5 – Federal tax ...................................................... 21
+Part A – Federal tax on taxable income ..................... 21
+Part B – Federal non-refundable tax credits .............. 21
+Line 30800 – Base CPP or QPP contributions
+through employment income .................................. 21
+Line 31000 – Base CPP or QPP contributions
+on self-employment income and other earnings .... 22
+Line 31200 – Employment insurance premiums
+through employment............................................... 22
+Line 31205 – Provincial parental insurance plan
+(PPIP) premiums paid ............................................ 23
+Line 31350 – Digital news subscription expenses ..... 23
+Line 32400 – Tuition amount transferred from
+a child or grandchild ............................................... 23
+
+--- PDF page 18 of 32 ---
+
+18 5000-G(E)
+Line 22200 – Deduction for CPP or QPP
+contributions on self-employment income
+and other earnings
+Claim contributions you:
+● have to make on self-employment and limited or
+non-active partnership income
+● choose to make on certain employment income
+● choose to make on your Revenu Québec Income Tax
+Return on certain employment income (see your
+Revenu Québec Guide to the Income Tax Return)
+The Canada Pension Plan (CPP) or Quebec Pension Plan
+(QPP) contributions you have to make, or choose to make,
+will depend on how much you have already contributed to
+the CPP or QPP as an employee as shown in boxes 16
+and 17 of your T4 slips.
+Note
+Do not calculate CPP contributions for the income from
+box 81 of the T4 slips you received from a
+placement agency.
+Making additional CPP contributions
+You may be able to make CPP contributions on certain
+income when:
+● No contribution was made (for example, tips not shown
+on a T4 slip)
+● You had more than one employer in the year and the
+total CPP contributions on all T4 slips are less than the
+required amount
+For more information, see “Making additional CPP
+contributions” on page 21.
+How to calculate your contributions
+Contributions include a base amount and an enhanced
+amount. CPP and QPP rates for base contributions
+are different.
+Residents of a province or territory other than Quebec
+on December 31, 2023
+If you contributed to:
+● CPP only, complete Schedule 8 (Form 5000-S8)
+● QPP (or QPP and CPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+Residents of Quebec on December 31, 2023
+If you contributed to:
+● QPP only, complete Schedule 8 (Form 5005-S8)
+● CPP (or CPP and QPP), complete Form RC381,
+Inter-Provincial Calculation for CPP and QPP
+Contributions and Overpayments
+If you were a member of a partnership, include on
+Schedule 8 or Form RC381 only your share of the net
+profit. You cannot use self-employment or partnership
+losses to reduce the CPP or QPP contributions that you
+paid on your employment earnings.
+Your CPP or QPP contributions must be prorated if one of
+the following situations applies in 2023:
+● You were a CPP participant who turned 18 or 70 years of
+age or received a CPP disability pension
+● You were a QPP participant who turned 18 years of age
+or received a QPP disability pension
+● You were a CPP working beneficiary (see line 30800 on
+page 21) who elected to stop paying CPP contributions
+or revoked an election made in a previous year
+● You are filing a return for a person who died in 2023
+Note
+If you started receiving CPP retirement benefits in 2023,
+the CRA may prorate your basic exemption.
+Request for a refund of CPP contributions
+Under the CPP, all requests for a refund of CPP
+over-contributions must be made no later than four years
+from the end of the year the overpayment occurred in.
+Line 22215 – Deduction for CPP or QPP
+enhanced contributions on employment income
+You can claim a deduction for the enhanced contributions
+on CPP and QPP pensionable earnings you made through
+your employment income.
+Whether you contributed to the CPP or QPP, the maximum
+allowable deduction is $631.00.
+For more information, see Schedule 8 or Form RC381,
+whichever applies.
+Line 22900 – Other employment expenses
+You can claim certain expenses (including goods and
+services tax/harmonized sales tax) that you paid to earn
+employment income if both of the following conditions
+apply:
+● Your employment contract required you to pay
+the expenses
+● You did not receive an allowance for the expenses or
+the allowance you received is reported as income
+Notes
+If you worked from home in 2023, you may be able to
+claim home office expenses. For more information, go
+to canada.ca/cra-home-workspace-expenses.
+You cannot deduct the cost of travel to and from work,
+or other expenses, such as clothing.
+Repayment of salary or wages
+You can claim salary or wages that you reported as income
+for 2023 or a previous tax year if you repaid them in 2023.
+This includes amounts you repaid for a period when you
+were entitled to receive wage-loss replacement benefits or
+workers’ compensation benefits. However, you cannot
+claim more than the income you received when you did not
+perform the duties of your employment.
+
+--- PDF page 22 of 32 ---
+
+22 5000-G(E)
+Form CPT20, Election to Pay Canada Pension Plan
+Contributions, lists the eligible employment income that you
+can make additional CPP contributions on. To calculate and
+make additional CPP contributions for 2023, complete
+Form CPT20 and Schedule 8 or Form RC381,
+whichever applies.
+Tax-exempt employment income earned by a person
+registered or entitled to be registered under
+the Indian Act
+If you are registered or entitled to be registered under the
+Indian Act and have tax-exempt employment income, and
+there is no amount in boxes 16 or 17 of your T4 slips, you
+may be able to contribute to the CPP on this income.
+For more information, go to canada.ca/section87-tax
+-exemption and select “Employer source deductions.”
+Overpayment
+Residents of a province or territory other than Quebec
+on December 31, 2023
+If you contributed to the CPP only:
+● Do not claim more than $3,123.45 on line 30800 of your
+return for your base contributions on employment income
+● Do not claim more than $631.00 on line 22215 of your
+return for your enhanced contributions
+● Claim any overpayment on line 44800 of your return
+If you made contributions to the QPP (or the QPP and
+CPP), complete Form RC381 to calculate your
+overpayment, if any.
+Residents of Quebec on December 31, 2023
+If you contributed to the QPP only:
+● Do not claim more than $3,407.40 on line 30800 of your
+return for your base contributions on employment income
+● Do not claim more than $631.00 on line 22215 of your
+return for your enhanced contributions
+● Claim any overpayment on your Revenu Québec Income
+Tax Return
+If you made contributions to the CPP (or the CPP and QPP),
+complete Form RC381 to calculate your overpayment, if any.
+Even if you contributed less than the maximums noted
+above, you may have an overpayment if your claim was
+prorated in 2023 for any of the following reasons:
+● You were a CPP participant who turned 18 or 70 years of
+age or you received a CPP disability pension
+● You were a QPP participant who turned 18 years of age
+or you received a QPP disability pension
+● You were a CPP working beneficiary who elected to stop
+paying CPP contributions or revoked an election made in
+a previous year
+● You are filing a return for a person who died in 2023
+Notes
+If you started receiving CPP retirement benefits in 2023,
+your basic exemption may be prorated by the CRA.
+If you contributed to a foreign employer-sponsored
+pension plan or social security arrangement (other than
+a United States Arrangement), see Form RC269,
+Employee Contributions to a Foreign Pension Plan or
+Social Security Arrangement for Non-United States
+Plans or Arrangements.
+Request for refund of CPP contributions
+Under the Canada Pension Plan, you must ask for a refund
+of your CPP over-contributions no later than four years from
+the end of the year the overpayment occurred in.
+Line 31000 – Base CPP or QPP contributions
+on self-employment income and other earnings
+Claim, in dollars and cents, the total base Canada Pension
+Plan (CPP) and Quebec Pension Plan (QPP) contributions
+calculated on your self-employment income and other
+earnings. For more information, see line 22200 on page 18.
+Line 31200 – Employment insurance premiums
+through employment
+Residents of a province or territory other than
+Quebec on December 31, 2023
+Claim the total of the amounts you contributed to
+employment insurance (EI) from box 18, and a provincial
+parental insurance plan (PPIP) from box 55, if applicable,
+of all of your T4 slips.
+Residents of Quebec on December 31, 2023
+If you worked only in Quebec during the year, claim the
+total of the amounts from box 18 of all your T4 slips.
+If you worked outside Quebec and your employment
+income was $2,000 or more, complete Schedule 10.
+Insurable earnings
+This is the total of all earnings you pay EI premiums on.
+These amounts are shown in box 24 of your T4 slips
+(or box 14 if box 24 is blank).
+If your total insurable earnings are $2,000 or less, do not
+enter any premiums on line 31200 of your return. Instead,
+enter the total on line 45000 of your return.
+Overpayment
+You may have an overpayment of your premiums even if
+you contributed the maximum amount or an amount that is
+less than what is required for the year.
+The CRA will calculate the overpayment for you. If you want
+to calculate your overpayment, complete Form T2204,
+Employee Overpayment of Employment Insurance
+Premiums, or complete Schedule 10 if you were a resident
+of Quebec who worked outside Quebec.
+If you repaid some of the EI benefits that you received, do
+not claim the repayment on line 31200. You may be able to
+claim a deduction on line 23200 of your return for the
+benefits you repaid.
+Residents of a province or territory other than Quebec
+on December 31, 2023
+If you contributed more than $1,002.45, claim the
+overpayment on line 45000 of your return.

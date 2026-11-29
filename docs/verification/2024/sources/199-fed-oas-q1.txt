@@ -1,0 +1,124 @@
+Title: Maximum Benefit Amounts and Related Figures - Canada Pension Plan (2024) and Old Age Security (January to March 2024)
+URL: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2024-quarterly-january-march.html
+Fetched: 2026-11-28
+SHA-256 of the original: 3f05a8dbe03878c4da487c883090ddf1a23ad9ee28d61af3bb3cbf8cf9d6be04
+Publication date modified: 2024-04-02
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Maximum Benefit Amounts and Related Figures - Canada Pension Plan (2024) and Old Age Security (January to March 2024)
+
+Maximum benefit amounts and related figures - Canada Pension Plan (2024) and Old Age Security (January to March 2024) [PDF - 248 KB]
+
+## On this page
+
+- Table 1- Maximum amount of new Canada Pension Plan (CPP) benefits
+- Table 2 - CPP exemptions and pensionable earnings
+- Table 3 - CPP contribution rates and annual maximum amounts
+- Table 4 - CPP contributors statistics
+- Table 5 - Old Age Security (OAS) amounts
+- Contact us
+- Related links
+
+Table 1- Maximum amount of new Canada Pension Plan (CPP) benefits, month of January 2024 Footnote 1
+Type of benefit | Flat rate portion | Earnings-related portion | Total
+Retirement pension (at age 65) | not applicable | $1,364.60 | $1,364.60
+Post-retirement benefit (at age 65) Footnote 2 | not applicable | $44.46 | $44.46
+Disability pension | $583.32 | $1,023.46 | $1,606.78
+Post-retirement disability benefit Footnote 3 | $583.32 | not applicable | $583.32
+Survivor’s pension – younger than 65 | $227.58 | $511.73 | $739.31
+Survivor’s pension – 65 and older | not applicable | $818.76 | $818.76
+Children of disabled contributor benefit | $294.12 | not applicable | $294.12
+Children of deceased contributor benefit | $294.12 | not applicable | $294.12
+Death benefit (one-time payment) | $2,500.00 | not applicable | $2,500.00
+Combined benefits:
+Survivor/retirement (retirement at 65) | not applicable | $1,375.41 | $1,375.41
+Survivor/disability | not applicable | $1,613.54 | $1,613.54
+
+## Annual adjustment of benefits in pay in the previous year: +4.4%
+
+Table 2 - CPP exemptions and pensionable earnings, 2024
+Exemptions and pensionable earnings | Annual maximum amount
+Year's Basic Exemption (YBE) | $3,500.00
+Year's Maximum Pensionable Earnings (YMPE) | $68,500.00
+Year's Additional Maximum Pensionable Earnings (YAMPE) | $73,200.00
+
+Table 3 - Contribution rates and annual maximum amounts, 2024
+Contribution details | Base + 1st additional contribution | 2nd additional contribution
+Contribution rate for employee/employer | 5.95% | 4.00%
+Employee/employer maximum contribution | $3,867.50 | $188.00
+Contribution rate for self-employed | 11.90% | 8.00%
+Self-employed maximum contribution | $7,735.00 | $376.00
+
+Table 4 - CPP contributor statistics
+Statistics | Total
+Number of contributors (2021) | 14.7 million
+Amount of contributions (2022 to 2023) | $74,846 million
+
+Table 5 - OAS amounts – January to March 2024
+Type of benefit | Maximum monthly amount Footnote 4 | Annual income level cut-off Footnote 5 | Annual income level cut-off for top-ups Footnote 5
+Old Age Security pension (age 65 to 74) Footnote 6, Footnote 7 | $713.34 | not applicable | not applicable
+Old Age Security pension (age 75 and over) Footnote 6, Footnote 7 | $784.67 | not applicable | not applicable
+Guaranteed Income Supplement (GIS)
+Single person who receives an OAS pension | $1,065.47 | $21,624 | $9,968
+Spouse/common-law partner of someone who:
+does not receive an OAS pension or Allowance | $1,065.47 | $51,840 | $19,936
+receives an OAS pension | $641.35 | $28,560 | $8,512
+is an Allowance recipient | $641.35 | $39,984 | $8,512
+Allowance | $1,354.69 | $39,984 | $8,512
+Allowance for the Survivor | $1,614.89 | $29,112 | $9,968
+
+## Contact us
+
+Telephone: 1-800-277-9914
+TTY: 1-800-255-4786
+
+## Related links
+
+Quebec Pension Plan (QPP) data
+
+Monthly statistics on OAS and CPP beneficiaries and benefits
+
+## Footnotes
+
+Footnote 1
+
+Amounts in this table are maximum amounts for new CPP benefits beginning in January 2024. They reflect the CPP enhancement that began in 2019. These amounts increase every month as a result of the enhancement (monthly data available on Statistics on CPP monthly maximum amounts for new benefits).
+
+Return to footnote1 referrer
+
+Footnote 2
+
+Each year a valid contribution is made to the CPP while a retirement pension is received, the person becomes eligible for a Post-Retirement Benefit (PRB) in January of the following year and thus can receive more than one PRB.
+
+Return to footnote 2 referrer
+
+Footnote 3
+
+This amount is added to the retirement pension.
+
+Return to footnote 3 referrer
+
+Footnote 4
+
+The maximum amount includes the top-ups for the GIS and the Allowances. The top-ups are provided to GIS and Allowance recipients with the lowest incomes.
+
+Return to footnote 4 referrer
+
+Footnote 5
+
+The income level cut-offs do not include the OAS pension, the first $5,000 of employment or self-employment income and 50% of employment or self-employment income between $5,000 and $15,000.
+
+Return to first footnote 5 referrer
+
+Footnote 6
+
+The OAS pension repayment range in 2024 is for net world income from $90,997 to $148,065, for individuals aged 65 to 74. For those aged 75 and over, the upper threshold is $153,771. Net world income includes the OAS pension.
+
+Return to first footnote 6 referrer
+
+Footnote 7
+
+Individuals can defer receiving the OAS pension beyond age 65 in exchange for a higher pension. The monthly OAS pension is increased by 0.6% for every month it is delayed, up to 36% at age 70.
+
+Return to first footnote 7 referrer

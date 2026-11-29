@@ -30,7 +30,7 @@ function healthFundNote(y: YearData): string {
   const rule = y.provinces.find(p => p.healthServicesFund)?.healthServicesFund;
   if (!rule) return "Quebec's Health Services Fund contribution on non-employment income is not modelled.";
   const q = rule.params;
-  return `Quebec's Health Services Fund contribution is calculated separately for each person: ${rate(q.rate)} of subject income above ${money(q.threshold)}, capped at ${money(q.firstCap)} through ${money(q.upperThreshold)}; above that, ${money(q.firstCap)} plus ${rate(q.rate)} of the excess, capped at ${money(q.max)}. It includes other income, taxable capital gains and actual dividends${y.federal.payroll.selfEmployment ? ", plus business profit after its employer-base, enhanced pension and QPIP deductions" : ""}, and appears under Payroll. RRSP, FHSA and childcare deductions do not reduce it. Other deductions are not classified for Schedule F and are not subtracted; eligible carrying charges are not modelled.${y.federal.pensionSplitting ? " Quebec pension-income elections adjust this base separately from the federal election." : " Retirement-income transfers are not modelled for this year."} OAS and taxable support receipts are excluded by Schedule F but cannot be identified in this combined input. The contribution does not reduce income or benefit bases.${rule.estimated ? ` The ${y.year} rate and thresholds are published; caps and income rules provisionally continue the prior year's Schedule F.` : ""}`;
+  return `Quebec's Health Services Fund contribution is calculated separately for each person: ${rate(q.rate)} of subject income above ${money(q.threshold)}, capped at ${money(q.firstCap)} through ${money(q.upperThreshold)}; above that, ${money(q.firstCap)} plus ${rate(q.rate)} of the excess, capped at ${money(q.max)}. ${rule.program === "qc-health-services-fund-line-248" ? "TP-1 line 248 also deducts employee enhanced QPP. " : ""}It includes other income, taxable capital gains and actual dividends${y.federal.payroll.selfEmployment ? ", plus business profit after its employer-base, enhanced pension and QPIP deductions" : ""}, and appears under Payroll. RRSP, FHSA and childcare deductions do not reduce it. Other deductions are not classified for Schedule F and are not subtracted; eligible carrying charges are not modelled.${y.federal.pensionSplitting ? " Quebec pension-income elections adjust this base separately from the federal election." : " Retirement-income transfers are not modelled for this year."} OAS and taxable support receipts are excluded by Schedule F but cannot be identified in this combined input. The contribution does not reduce income or benefit bases.${rule.estimated ? ` The ${y.year} rate and thresholds are published; caps and income rules provisionally continue the prior year's Schedule F.` : ""}`;
 }
 /** A rate with a fixed number of decimals: 5.30%, 1.0%. */
 const fixed = (r: number, d: number) => `${(r * 100).toFixed(d)}%`;
@@ -267,12 +267,13 @@ export function portfolioTooltips(a: PortfolioAssumptions): Record<string, strin
 export function retirementTooltips(years: YearData[]): Record<string, string> {
   const supported = years.filter(y => y.federal.payroll.employeeRetirement).sort((a, b) => a.year - b.year);
   const rules = supported.at(-1)?.federal.payroll.employeeRetirement;
-  if (!rules) throw new Error("No year has retirement payroll rules");
+  if (rules?.qpp.program !== "qpp-employee-retirement")
+    throw new Error("No year has retirement payroll rules with QPP elections");
   const cpp = rules.cpp.params,
     qpp = rules.qpp.params;
   return {
     ...seniorTooltips(years),
-    retirementAge: `Birth year and month supply age on December 31 for age/pension credits and apply the age rules for CPP/QPP to the selected person: CPP stops after the month they turn ${cpp.mandatoryStopAge}, and QPP continues to the end of the year they turn ${qpp.mandatoryStopAge}. Turning ${cpp.electionFromAge} or receiving a pension stops neither, and EI and QPIP continue on all employment income. Each tax year uses that year minus the birth year as the age. Modelled for ${list(supported.map(y => String(y.year)))} only, for one continuing job paid monthly and ordinary business profit in the province compared. Business profit uses its own mandatory age limits; optional business elections are limited as explained under each plan. Enter both fields to apply age; a partial date applies neither age credits nor age-based payroll. Leave both blank for ordinary payroll. Age and pension credits have the coverage described under Retirement income.`,
+    retirementAge: `Birth year and month supply age on December 31 for age/pension credits and apply the age rules for CPP/QPP to the selected person: CPP stops after the month they turn ${cpp.mandatoryStopAge}, and QPP continues to the end of the year they turn ${qpp.mandatoryStopAge} from ${qpp.electionsFromYear} onward; earlier QPP years have no upper age. Turning ${cpp.electionFromAge} or receiving a pension stops neither, and EI and QPIP continue on all employment income. Each tax year uses that year minus the birth year as the age. Modelled for ${list(supported.map(y => String(y.year)))} only, for one continuing job paid monthly and ordinary business profit in the province compared. Business profit uses its own mandatory age limits; optional business elections are limited as explained under each plan. Enter both fields to apply age; a partial date applies neither age credits nor age-based payroll. Leave both blank for ordinary payroll. Age and pension credits have the coverage described under Retirement income.`,
     retirementPension:
       "The first month of continuous CPP or QPP retirement pension, which is what makes an election possible. A pension from either plan qualifies for either election. This date isn't income: enter the annual benefit under Retirement income. If it is already in Other income, remove it there first; do not enter it in both places. Cancelled and disability pensions aren't covered.",
     retirementCpp: `Only someone receiving a pension, aged ${cpp.electionFromAge} up to ${cpp.mandatoryStopAge}, can elect to stop. Enter the month a completed CPT30 reached the employer, not the month it takes effect: contributions stop the next month, and a June form means July 1. A form in the birthday month is taken to have arrived after the birthday. A restart revokes the election, must fall in a later calendar year, and also takes effect the next month. For mixed employment and business income, CPT30 applies to both sources. Self-employed-only elections need different effective-month inputs and are not modelled. Enter one stop and its restart: two election cycles affecting one tax year aren't supported. Keep these dates when changing tax year; a stop from an earlier year still applies.`,
@@ -366,7 +367,7 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
       : "",
     ...P.filter(p => p.code === "PE" && p.childAmount && p.claimants?.childAmount).map(
       p =>
-        `${p.name}'s young-child amount is a non-refundable base, worth up to ${money(need(p.childAmount, "child amount").perChild * p.brackets[0][1])} in tax savings per child. The lower-net-income spouse claims it, including at zero income; on equal incomes the model chooses the claimant giving the lower household tax. Unused amounts do not transfer. The model assumes a full year of eligibility for each entered child under the age limit, with no competing claims or children's special allowances; it does not prorate for births, birthdays or residence changes.${p.childAmount?.estimated ? ` The ${year} amount and rules provisionally continue the prior year's return.` : ""} Earlier years include the amount but retain the legacy claimant calculation, so history has a claimant-coverage step at 2025.`,
+        `${p.name}'s young-child amount is a non-refundable base, worth up to ${money(need(p.childAmount, "child amount").perChild * p.brackets[0][1])} in tax savings per child. The lower-net-income spouse claims it, including at zero income; on equal incomes the model chooses the claimant giving the lower household tax. Unused amounts do not transfer. The model assumes a full year of eligibility for each entered child under the age limit, with no competing claims or children's special allowances; it does not prorate for births, birthdays or residence changes.${p.childAmount?.estimated ? ` The ${year} amount and rules provisionally continue the prior year's return.` : ""} Claimant coverage spans 2019–2026; 2019–2025 is verified and 2026 remains provisional.`,
     ),
     "A single parent claims the eligible dependant amount; in Quebec a single adult gets the amount for a person living alone.",
     ...P.flatMap(p => {
@@ -531,9 +532,14 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
         ),
         "Manitoba property credits",
       );
-  const mbDescription =
-    mbHomeowners?.program === "mb-homeowners-school-tax-credit" &&
-    mbRenters?.program === "mb-renters-affordability-senior"
+  const mbHistorical = mbRelief.find(
+    r =>
+      r.program === "mb-education-property-senior-occupancy" || r.program === "mb-education-property-senior-school-tax",
+  );
+  const mbDescription = mbHistorical
+    ? `Manitoba's historical education property tax credit (ordinary ceiling ${money(mbHistorical.params.ordinary)}, senior ceiling ${money(mbHistorical.params.seniorMax)} before the income reduction), ${mbHistorical.params.schoolTaxFactor < 1 ? `school tax rebate (${rate(1 - mbHistorical.params.schoolTaxFactor)} of estimated school taxes), ` : ``}seniors school rebate and statutory school credit for eligible owners aged 55+, ${mbHistorical.program === "mb-education-property-senior-occupancy" ? (mbHistorical.params.schoolTaxFactor === 1 ? `${rate(mbHistorical.params.rentShare)} of rent paid for renters, capped at ${money(mbHistorical.params.ordinary)}` : `rent-based EPTC up to ${money(mbHistorical.params.ordinary)}, ${rate(mbHistorical.params.schoolTaxFactor * mbHistorical.params.rentShare)} of rent paid before applying the cap`) : "with a separate renters credit"}. School tax is estimated only on the default-city bill; advance, part-year and due-date exceptions use separate facts. Rent Assist and social-assistance adjustments are not modelled`
+    : mbHomeowners?.program === "mb-homeowners-school-tax-credit" &&
+        mbRenters?.program === "mb-renters-affordability-senior"
       ? `Manitoba's homeowners affordability credit (up to ${money(mbHomeowners.params.max)} of school taxes), seniors school tax rebate and renters affordability credit (up to ${money(mbRenters.params.ordinary)}, more for seniors)`
       : mb?.program === "mb-school-tax-credits-rent-share" && mb.params.schoolRebateRate === 0
         ? `Manitoba's education property tax credit (up to ${money(mb.params.educationCreditMax)} of school taxes for owners, or ${rate(mb.params.renterShare)} of rent paid for renters, capped at ${money(mb.params.renterMax)})`
@@ -559,7 +565,7 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
   const estimates = [
     sk.estimated &&
       `Saskatchewan's low-income tax credit includes estimated parameters; its modelled reduction rate is ${rate(sk.params.rate)}`,
-    mbHomeowners
+    mbHomeowners || mbHistorical
       ? "Manitoba's school tax on a default-city home is estimated from the reference division's mill rate"
       : mb?.estimated &&
         (mb.program === "mb-school-tax-credits" || mb.program === "mb-school-tax-credits-rent-share"

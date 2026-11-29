@@ -13,6 +13,8 @@ brackets:
 basicPersonalAmount: 9536
 dividendTaxCredit: {eligible: 0.054, nonEligible: 0.035}
 spouseAmount: {max: 7792, threshold: 780}
+claimants:
+  lowIncomeReduction: {claimant: minimum-household-tax, transferUnused: true, order: after-foreign-tax-credit}
 lowIncomeReduction:
   program: nl-low-income-reduction
   params: {individual: 862, family: 481, rate: 0.16, thresholdIndividual: 20619, thresholdFamily: 34866}
@@ -31,7 +33,66 @@ credits:
   - name: NL income supplement
     program: nl-income-supplement
     params: {base: 220, extraMax: 230, extraRate: 0.046, extraFrom: 15000, couple: 60, child: 200, rate: 0.09, threshold: 40000}
+childcareCredit:
+  name: Newfoundland and Labrador child care amount
+  program: nl-childcare
+  # NL428 line 58320 equals federal line 21400, converted at the first provincial bracket rate.
+  params: {}
+
+# Historical relief: docs/verification/310-history/NL.md. Not indexed except published annual limits.
+# estimated marks prior-year/assessment proxies and ordinary full-year claimant assumptions.
+propertyRelief:
+  - program: stjohns-senior-property-reduction
+    name: St. John's seniors' property tax reduction
+    scope: municipal
+    estimated: true
+    params:
+      seniorAge: 65
+      survivorAge: 60
+      rate: 0.25
 sources:
+  - label: "Seniors supplements: NEWFOUNDLAND AND LABRADOR REGULATION 32/16"
+    url: https://www.assembly.nl.ca/legislation/sr/annualregs/2016/nr160032.htm
+  - label: "Seniors supplements: Statutes of Newfoundland and Labrador 2016 Chapter 18"
+    url: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2016/1618.chp.htm
+  - label: "Seniors supplements: NLR26/22: supplement increase commencement"
+    url: https://www.assembly.nl.ca/legislation/sr/annualregs/2022/nr220026.htm
+  - label: "Seniors supplements: Statutes of Newfoundland and Labrador 2022 Chapter 10"
+    url: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2022/2210.chp.htm
+  - label: "Seniors supplements: NLR34/23: supplement increase commencement"
+    url: https://www.assembly.nl.ca/legislation/sr/annualregs/2023/nr230034.htm
+  - label: "Seniors supplements: Microsoft Word - rc4210-22e.docx"
+    url: https://support.drtax.ca/dtmax/eng/kb/dtmax/eng/rc4210-22e.pdf
+  - label: "Seniors supplements: GST/HST Credit"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-23e.pdf
+  - label: "Seniors supplements: untitled"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-24e.pdf
+  - label: "Seniors supplements: November 2023"
+    url: https://www.seniorsadvocatenl.ca/pdfs/OSARecommendationsReportNov2023.pdf
+  - label: "Seniors supplements: NEWFOUNDLAND AND LABRADOR REGULATION 36/25"
+    url: https://www.assembly.nl.ca/legislation/sr/annualregs/2025/nr250036.htm
+  - label: "Seniors supplements: Worksheet NL428"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-d/5001-d-25e.pdf
+  - label: "Seniors supplements: Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-25e.pdf
+  - label: "Seniors supplements: RC4210-25 GST/HST Credit (July 2025 to June 2026), text version"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-25e.txt
+  - label: "Seniors supplements: atlantic-phase2-nl-calculator-script"
+    url: https://www.gov.nl.ca/fin/wp-content/themes/gnl-web-department/inc/calculator/incomesupplement.js
+  - label: "Seniors supplements: NLR 80/24 - Coastal Labrador Seniors' Food and Heating Supplement Regulations under the Income Tax Act, 2000"
+    url: https://assembly.nl.ca/Legislation/sr/regulations/rc240080.htm
+  - {label: "Childcare: 5001-PC(E) 33", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5001-pc/5001-pc-21e.pdf"}
+  - {label: "Childcare: CRA Schedule NL(S2) 2021: provincial amounts transferred from spouse", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-s2/5001-s2-21e.pdf"}
+  - label: "CRA, NL return guide for 2021: spouse claimant rules"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2021/newfoundland-labrador/5001-pc/information-residents-newfoundland-labrador.html
+  - label: "Gasoline fuel tax: NL Finance, provincial motive fuel tax rate history (2019 onward)"
+    url: https://www.gov.nl.ca/fin/tax-programs-incentives/business/gasolinetax/
+  - label: "Gasoline fuel tax: NL Assembly, St. Johns Municipal Taxation Act, May 31, 2017 to April 3, 2023"
+    url: https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pitc17-1.20230403.htm
+  - label: "Gasoline fuel tax: NL Assembly, St. Johns Municipal Taxation Act, April 4, 2023 to December 3, 2024"
+    url: https://www.assembly.nl.ca/legislation/sr/pointintime/pitstatutes/pitc17-1.20241203.htm
+  - label: "Gasoline fuel tax: NL 2024 c30, St. Johns municipal taxation amendments (sections 12-31)"
+    url: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2024/2430.chp.htm
   - {label: "CRA, NL428 for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-c/5001-c-21e.pdf}
   - {label: "CRA, NL428 worksheet for 2021", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5001-d/5001-d-21e.pdf}
   - {label: "CRA, T4114-21: July 2021–June 2022 child benefits (official archive)", url: https://publications.gc.ca/collections/collection_2021/arc-cra/Rv1-36-2021-eng.pdf?download=1}
@@ -57,6 +118,14 @@ sources:
     url: https://www.assembly.nl.ca/business/electronicdocuments/PUBAnnualReport2023-24.pdf
 
 # Historical driving defaults use a common survey baseline; see cited sources.
+  - label: "Property relief: St. Johns December 7 2020 minutes adopting 2021 tax resolutions"
+    url: https://pub-stjohns.escribemeetings.com/Meeting.aspx?Id=98dd1316-f37c-45aa-a637-7e6a89ac4915&Agenda=PostMinutes&lang=English
+  - label: "Property relief: St. Johns senior citizens tax reduction, official city page archived October 20 2021"
+    url: https://web.archive.org/web/20211020003405id_/http://stjohns.ca/living-st-johns/your-property/taxation/senior-citizens-tax-reduction
+  - label: "Property relief: St. Johns 2020 notice automatically extending senior citizen tax reduction into 2021"
+    url: https://web.archive.org/web/20201025052235id_/http://www.stjohns.ca/media-release/senior-citizen-tax-reduction-automatically-extended
+  - label: "Property relief: St. Johns 2019 tax resolutions, residential rate and seniors reduction"
+    url: https://files.stjohns.ca/archived/agenda/Tax%20Resolutions.pdf
 driving:
   distance: 15100
   estimated: true
@@ -74,3 +143,49 @@ carbon:
     estimated: true
     method: 2021 Statistics Canada household natural gas and heating oil use averaged across all households; 0.0000 GJ gas and 14.2665 GJ oil, held constant across years; calendar-day rates and applicable heating exemptions. See carbon heating verification.
   rebates: []
+
+fuelTax: {gasoline: 0.145}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 6087, threshold: 33359, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: nl-seniors-benefit
+    name: Newfoundland and Labrador Seniors' Benefit
+    params:
+      firstHalfAge: 66
+      secondHalfAge: 65
+      rate: 0.1166
+      smallPayment: 10
+      schedules:
+        - maximum: 1313
+          threshold: 29402
+          ordinaryBase: 220
+          ordinaryExtra: 230
+          ordinaryExtraRate: 0.046
+          ordinaryExtraFrom: 15000
+          ordinarySpouse: 60
+          ordinaryChild: 200
+          ordinaryThreshold: 40000
+          ordinaryRate: 0.09
+        - maximum: 1313
+          threshold: 29402
+          ordinaryBase: 220
+          ordinaryExtra: 230
+          ordinaryExtraRate: 0.046
+          ordinaryExtraFrom: 15000
+          ordinarySpouse: 60
+          ordinaryChild: 200
+          ordinaryThreshold: 40000
+          ordinaryRate: 0.09
+    # Current income proxies prior-year AFNI; administrator installment cent rounding is unverified.
+    estimated: true
+    reporting:
+      kind: none
+      exemptThrough: 0

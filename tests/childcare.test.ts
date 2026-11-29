@@ -26,7 +26,7 @@ const auto = (expenses = 10_000, age = 3, earnedIncome: (number | null)[] = [60_
   earnedIncome,
 });
 
-for (const year of [2025, 2026]) {
+for (const year of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
   const y = loadYear(year);
   const province = (code: string) => {
     const p = y.provinces.find(p => p.code === code);
@@ -167,8 +167,8 @@ for (const year of [2025, 2026]) {
       assert.equal(r.me.ti, no.me.ti - 8000);
       assert.ok(r.ccb > no.ccb);
       if (p.code !== "QC") {
-        // Isolate federal/provincial deduction plumbing from dedicated provincial childcare credits.
-        const withoutCredit = { ...p, childcareCredit: undefined };
+        // Isolate deduction plumbing from provincial childcare credits and BC's separate MSP addback.
+        const withoutCredit = { ...p, childcareCredit: undefined, householdPremium: undefined };
         const legacy = compute(y, withoutCredit, {
           ...h,
           childcare: undefined,

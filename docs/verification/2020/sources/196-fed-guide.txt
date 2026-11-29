@@ -1,0 +1,283 @@
+Title: CRA 2020 federal guide: age, pension and spouse credits
+URL: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-20e.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: 0ab8cf03f7dd85f7acb58cd3c91711e322f3e0fefa0504a082737ffdd1e5a8de
+Publication date modified: 2021-07-15
+PDF pages: 13,23-24 of 35
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 35 ---
+
+135000-G(E)
+Retirement income – Summary table
+(applicable to lines 11300, 11400, 11500, 11600, 12100, 12900, 13000, 21000, and 31400 of your return)
+Look on the back of your retirement income slips to find out where to report an amount. For more information, use the
+following table. Some of the types of income listed in the following table are eligible for the $2,000 pension income
+amount on line 31400 of the return. Some types of income may also be eligible for pension income splitting (lines 11600
+and 21000 of the return).
+Information slip Conditions Report the
+amount on
+the following
+line of your
+return:
+Eligible for
+the pension
+income
+amount?
+Eligible for
+pension
+income
+splitting?
+T4A(OAS) box 18 None 11300 No No
+T4A(P) box 20 None 11400 No No
+T3 box 31
+T4A box 016
+None 11500 Yes Yes
+T4A boxes 024, 133,
+and 194
+T4RIF boxes 16, 20
+and 22
+If one of the following applies:
+■ you were 65 or older on December 31, 2020
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+11500 Yes Yes
+All other cases 13000 No No
+T4RIF box 18 None 13000 No No
+T5 box 19 If one of the following applies:
+■ you were 65 or older on December 31, 2020
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+11500 Yes Yes
+All other cases 12100 No No
+T4RSP box 16 If one of the following applies:
+■ you were 65 or older on December 31, 2020
+■ regardless of your age, you received the
+amount on the death of your spouse or
+common-law partner
+12900 Yes Yes
+All other cases 12900 No No
+T4RSP boxes 18, 20,
+22, 26, 28, and 34
+None 12900 No No
+T3 boxes 22 and 26
+T4 boxes 66 and 67
+T4A boxes 018
+and 106
+T4A-RCA boxes 14,
+16, 18, and 20
+None 13000 No No*
+* If there is an amount in box 17 of your T4A-RCA slip, it is eligible for the pension income splitting. This amount is already
+included in box 16.
+
+--- PDF page 23 of 35 ---
+
+235000-G(E)
+2017, 2018, or 2019 return. Do not file an amended return
+for the year or years to which you apply the loss.
+Step 4 – Taxable income
+Claim the deductions that apply to you on lines 24400 to
+25600 using your information slips along with the
+instructions provided on your return and on any applicable
+form. In this section of the guide, you will find information
+you may need to supplement the instructions on the return.
+This section does not provide supplementary information
+for lines 24400, 24900, 25100, 25200, 25400, and 25500, as the
+instructions on the return or in other information products
+provide the information you need.
+Line 25000 – Other payments deduction
+If you reported net federal supplements on line 14600 of
+your return, you may not be entitled to claim the whole
+amount from line 14700 of your return. Complete the
+calculation below:
+■ the amount from line 23400 of your return, minus
+■ the amounts on lines 11700 and 12500 of your return, plus
+■ the amounts deducted on line 21300 of your return and the
+amount for a repayment of registered disability savings
+plan income included on line 23200 of your return
+If the result is greater than $79, 054, contact the CRA to find
+out how much you can deduct. Otherwise, claim the
+amount from line 14700 of your return.
+Line 25300 – Net capital losses of
+other years
+Within certain limits, you can claim your net capital losses
+of previous years which you have not already claimed.
+Your available losses are shown on your notice of assessment
+or reassessment for 2019. You will probably have to adjust
+any losses you incurred after 1987 and before 2001. For
+more information, see Guide T4037, Capital Gains.
+Line 25600 – Additional deductions
+In the space provided on the return, specify the deduction
+you are claiming.
+Exempt foreign income
+If you reported foreign income on your return (such as
+support payments you received from a resident of another
+country and reported on line 12800 of your return) that is
+tax-free in Canada because of a tax treaty, you can claim a
+deduction for it.
+Under the Canada–United States tax treaty, you can claim
+on line 25600 of your return a deduction equal to 15% of the
+U.S. Social Security benefits, including U.S. Medicare
+premiums, which you reported as income on line 11500 of
+your return.
+If you have been a resident of Canada and have received
+U.S. Social Security benefits continuously during the period
+starting before January 1, 1996, and ending in 2020, you can
+claim a deduction equal to 50% of the U.S. Social Security
+benefits received in 2020.
+This 50% deduction also applies to you if you are receiving
+benefits related to a deceased person and you meet all of
+the following conditions:
+■ The deceased person was your spouse or common-law
+partner immediately before they died
+■ The deceased person had, continuously during a period
+starting before January 1, 1996, and ending immediately
+before they died, been a resident of Canada and received
+benefits to which Paragraph 5 of Article XVIII of the
+Canada–United States tax treaty applied
+■ You have been, continuously during a period starting
+when the person died and ending in 2020, a resident of
+Canada and received such benefits
+Vow of perpetual poverty
+If you have taken a vow of perpetual poverty as a member
+of a religious order, you can claim the earned income and
+pension benefits you have given to the order. For more
+information, see Interpretation Bulletin IT-86, Vow of
+Perpetual Poverty.
+Employees of prescribed international
+organizations
+If in 2020 you were employed by a prescribed international
+organization, such as the United Nations, you can claim a
+deduction for the net employment income you report on
+your return from that organization. Net employment
+income is your employment income minus the related
+employment expenses you are claiming. If you do not
+know if your employer is a prescribed international
+organization, contact your employer.
+Step 5 – Federal tax
+Part A – Federal tax on taxable income
+Complete the appropriate column depending on the
+amount of your taxable income using the instructions
+provided in Part A of your return.
+Part B – Federal non-refundable tax
+credits
+Claim the non-refundable tax credits that apply to you on
+lines 30000 to 34900, using your information slips along
+with the instructions provided on your return and on any
+applicable worksheet, schedule, and form. In this section of
+the guide, you will find information you may need to
+supplement the instructions on the return.
+This section does not provide supplementary information
+for lines 30000, 30100, 30425, 30450, 30499, 30500, 31215,
+31217, 31220, 31240, 31260, 31270, 31285, 31300, 31400,
+31900, 32300, 32600, and 34900, as the instructions on the
+return or in other information products provide the
+information you need.
+
+--- PDF page 24 of 35 ---
+
+24 5000-G(E)
+These credits reduce the federal tax you have to pay.
+However, if the total of these credits is more than the
+federal tax you have to pay, you will not get a refund for
+the difference.
+Canada caregiver amount (information
+applies to lines 30300, 30400, 30425, 30450
+and 30500 of your return)
+If you have a spouse, common-law partner, or dependant
+with an impairment in physical or mental functions, you
+may be able to claim the Canada caregiver amount when
+you calculate certain non-refundable tax credits.
+If the person with such an impairment is:
+■ your spouse or a common-law partner, you may be
+entitled to claim both of these amounts:
+– $2,273 in calculating line 30300
+– up to $7,276 on line 30425
+■ an eligible dependant 18 years of age or older (and for
+whom you are eligible to claim an amount on line 30400)
+you may be entitled to claim both of these amounts:
+– $2,273 in calculating line 30400
+– up to $7,276 on line 30425
+■ an eligible dependant under 18 years of age at the end of
+the year (and for whom you are eligible to make a claim
+on line 30400) you may be entitled to claim one of
+these amounts:
+– $2,273 on line 30500
+– $2,273 in calculating line 30400
+■ one of your or your spouse’s or common-law partner’s
+children under 18 years of age at the end of the year, you
+may be entitled to claim $2,273 on line 30500 for each
+child with such an impairment
+■ a dependant 18 years of age or older who is not your
+spouse or common-law partner or an eligible dependant
+for whom an amount is claimed on line 30300 or on
+line 30400, you may be entitled to claim up to $7,276 on
+line 30450
+The CRA may ask for a signed statement from a medical
+practitioner showing when the impairment began and what
+the duration of the impairment is expected to be. For
+children under 18 years of age, the statement should also
+show that the child, because of the impairment in physical
+or mental functions, is, and will likely continue to be,
+dependent on others for an indefinite duration. Because of
+this impairment, they need much more help for their
+personal needs and care when compared to children of the
+same age. You do not need a signed statement from a
+medical practitioner if the CRA already has an approved
+Form T2201, Disability Tax Credit Certificate, for a
+specified period.
+Newcomers to Canada and emigrants
+If you became or ceased to be a resident of Canada for
+income tax purposes during 2020, you may have to reduce
+your claim for the amounts on lines 30000, 30100, 30300,
+30400, 30425, 30450, 30500, 31800, 32400, and 32600 of your
+return and, in some cases, line 31600 of your return. For
+more information, see Pamphlet T4055, Newcomers to
+Canada, or go to canada.ca/taxes-international.
+Amounts for non-resident dependants
+You may be able to claim an amount for certain dependants
+who live outside Canada if they depended on you for
+support. If the dependants already have enough income or
+assistance for a reasonable standard of living in the country
+where they live, the CRA does not consider them to depend
+on you for support. Gifts are not support.
+Line 30300 – Spouse or common-law partner
+amount
+Claim this amount if, at any time in the year, you supported
+your spouse or common-law partner and their net income
+(defined below) was less than your basic personal amount
+(or your basic personal amount plus $2,273, if they were
+dependent on you because of an impairment in physical or
+mental functions).
+If you had to make support payments to your current or
+former spouse or common-law partner and you were
+separated for only part of 2020 because of a breakdown in
+your relationship, you have a choice. You can claim either:
+■ the deductible support amounts paid in the year to your
+spouse or common-law partner on line 22000 of your return
+■ an amount on line 30300 of your return for your spouse
+or common-law partner
+Claim whichever is better for you.
+If you reconciled with your spouse or common-law partner
+before the end of 2020, you can claim an amount on
+line 30300 of your return and any allowable amounts on
+line 32600 of your return.
+Both of you cannot claim the amount on line 30300 for each
+other for the same year.
+Net income of spouse or common-law partner
+This is the amount on line 23600 of your spouse’s or
+common-law partner’s return, or the amount it would be if
+they filed a return.
+If you were living with your spouse or common-law
+partner on December 31, 2020, use their net income for the
+whole year. This applies even if you got married or got
+back together with your spouse in 2020 or you became a
+common-law partner or started to live with your
+common-law partner again.
+If you separated in 2020 because of a breakdown in your
+relationship and were not back together on December 31, 2020,
+reduce your claim only by your spouse’s or common-law
+partner’s net income before the separation.

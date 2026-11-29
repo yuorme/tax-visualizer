@@ -18,6 +18,7 @@ export interface CreditInput {
 }
 
 type QcType = "single" | "couple" | "parent" | "coupleKids";
+export const minimumRefundableCredit = 0.5;
 const qcType = (couple: boolean, kids: number): QcType =>
   couple ? (kids ? "coupleKids" : "couple") : kids ? "parent" : "single";
 
@@ -133,6 +134,15 @@ export function creditsOf(fed: Federal, p: Province, f: CreditInput): Credit[] {
       }
       case "mb-school-tax-credits-rent-share":
       case "mb-school-tax-credits": {
+        // Historical relief replaces the whole EPTC/renter amount and retains the percentage rebate as its own line.
+        if (
+          p.propertyRelief?.some(
+            r =>
+              r.program === "mb-education-property-senior-occupancy" ||
+              r.program === "mb-education-property-senior-school-tax",
+          )
+        )
+          break;
         const q = cr.params;
         if (propTax > 0) {
           const schoolTax = propTax * q.schoolTaxShare;
@@ -192,5 +202,5 @@ export function creditsOf(fed: Federal, p: Province, f: CreditInput): Credit[] {
     }
   }
   out.push(...carbonRebatesOf(p, famNet, couple, kids));
-  return out.filter(([, a]) => a >= 0.5);
+  return out.filter(([, a]) => a >= minimumRefundableCredit);
 }

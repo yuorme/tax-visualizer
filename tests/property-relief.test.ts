@@ -144,8 +144,10 @@ const provinceWith = (code: string, rules: ReliefRule[]): Province => {
 };
 const bcWith = (rules: ReliefRule[]) => provinceWith("BC", rules);
 const bcPlain = bcWith([]);
-const fixtureCredits = (r: { credits: [string, number][] }) => r.credits.filter(([n]) => n.startsWith("Fixture"));
-const otherCredits = (r: { credits: [string, number][] }) => r.credits.filter(([n]) => !n.startsWith("Fixture"));
+const fixtureCredits = (r: { credits: readonly (readonly [string, number])[] }) =>
+  r.credits.filter(([n]) => n.startsWith("Fixture"));
+const otherCredits = (r: { credits: readonly (readonly [string, number])[] }) =>
+  r.credits.filter(([n]) => !n.startsWith("Fixture"));
 const lineOf = (result: ReturnType<typeof propertyReliefOf>, program: string) => {
   const line = result.lines.find(l => l.program === program);
   assert.ok(line, program);
@@ -274,10 +276,11 @@ test("the existing property credits read the gross levy, so every province gives
         ([n]) => n === name,
       )?.[1];
     const ontario = (levy: number) => creditNamed("ON", "Ontario energy and property tax credit", levy);
-    // 2026 Manitoba's credit is a relief line, so its whole-bill predecessor is taken from 2025 data.
+    // Freeze the whole-bill predecessor; both live 2025 and 2026 now replace it with school-tax relief.
     const y25 = loadYear(2025);
     const mb25 = y25.provinces.find(p => p.code === "MB");
     assert.ok(mb25);
+    delete mb25.propertyRelief;
     const manitoba = (levy: number) =>
       compute(y25, mb25, household({ propertyTaxBills: { MB: levy } })).credits.find(
         ([n]) => n === "Homeowners affordability tax credit",

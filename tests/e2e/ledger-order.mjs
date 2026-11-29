@@ -6,12 +6,12 @@ const REDUCTION = "Less low-income tax reduction";
 const FOREIGN = "Less foreign tax credit";
 // Each 428 form's line order, as recorded by `claimants.lowIncomeReduction.order` in that province's data.
 const FORM_ORDER = { NB: FOREIGN, NL: FOREIGN, NS: FOREIGN, PE: REDUCTION };
-// 2024 has no `claimants` data and its locked calculation applies the reduction first, so a province check would fail.
+// Historical claimant data now follows the verified forms too: 2024 NB applies FTC before the reduction.
 const CASES = [
   // Year, other income that leaves both rows visible, and the row expected first in each province.
   ["2025", 8000, FORM_ORDER],
   ["2026", 8000, FORM_ORDER],
-  ["2024", 18000, { NB: REDUCTION }],
+  ["2024", 18000, { NB: FOREIGN }],
 ];
 
 export async function checkLedgerOrder(page) {

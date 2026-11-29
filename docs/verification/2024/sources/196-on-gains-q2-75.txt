@@ -1,0 +1,92 @@
+Title: Ontario GAINS 2024-04-01 to 2024-06-30, 75+
+URL: https://data.ontario.ca/dataset/9ae4eb3f-8b65-47f5-98be-57f536db9ac7/resource/4823385b-a88e-411d-892a-74af03d3aaf0/download/gains_rate_tables_75_apr_1_to_june_30_2024.xlsx
+Fetched: 2026-11-28
+SHA-256 of the original: 1c02d0e556b0207aac02db12e34eb3bcd449cf9c96d773ce8948e1b70b8556be
+Extraction: XLSX ZIP/XML with Python standard library; cached cell values, no formulas recomputed.
+Selected cells: summary, table headers, first rows, maximum-to-taper and last-positive-to-zero boundaries, final rows.
+Cell coordinates and worksheet names preserve figure locations. Floating-point strings are unchanged.
+The repository fetch-source script does not decode XLSX, so these use this documented format fallback.
+================================================================================
+
+--- Worksheet: Summary (Sommaire) ---
+A1=GAINS Benefit Rate Tables Summary for the Guaranteed Annual Income System for age 75 and over / Sommaire du barème des prestations pour le Régime de revenu annuel garanti pour les 75 ans et plus | B1=Column1 | C1=Column2
+A2=Benefit Period: April 1, 2024 to June 30, 2024 / Période des prestations: 1 avril 2024 au 30 juin 2024
+A3=Guaranteed Income Level / Niveau de revenu garanti | B3=Monthly / Par mois | C3=Annually / Par année
+A4=Single Pensioners / Pensionnés seuls | B4=1933.14 | C4=23197.68
+A5=Qualified Couples, Per Person / Couples admissibles, par personne | B5=1509.02 | C5=18108.240000000002
+A6=Summary of Maximum Monthly Benefits / Sommaire des prestations mensuelles maximales
+A7=Benefit Program / Programme des prestations | B7=Single / Personne seule | C7=Qualified Couple      Per Person / Couple admissible par personne
+A8=OAS - Old Age Security /  SV - Sécurité de la vieillesse | B8=784.67 | C8=784.67
+A9=GIS - Guaranteed Income Supplement / SRG - Supplément de revenu garanti | B9=1065.47 | C9=641.35
+A10=GAINS - Guaranteed Annual Income System / RRAG - Régime de revenu annuel garanti | B10=83 | C10=83
+A11=Total | B11=1933.14 | C11=1509.02
+
+--- Worksheet: 1-Single (Personne seule) ---
+A1=Table 1: 75+ - Single Pensioner / Tableau 1: Personne âgée seule - April 1, 2024 to June 30, 2024 / du 1er avril 2024 au 30 juin 2024
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=23.99 | C3=83 | D3=1850.14 | E3=784.67 | F3=1065.47 | G3=1933.14 | H3=1935.13 | I3=0 | J3=1.99
+A4=24 | B4=47.99 | C4=82 | D4=1849.14 | E4=784.67 | F4=1064.47 | G4=1933.14 | H4=1935.13 | I4=2 | J4=3.99
+A5=48 | B5=71.989999999999995 | C5=81 | D5=1848.14 | E5=784.67 | F5=1063.47 | G5=1933.14 | H5=1935.13 | I5=4 | J5=5.99
+A6=72 | B6=95.99 | C6=80 | D6=1847.14 | E6=784.67 | F6=1062.47 | G6=1933.14 | H6=1935.13 | I6=6 | J6=7.99
+A84=1944 | B84=1967.99 | C84=2 | D84=1769.14 | E84=784.67 | F84=984.47 | G84=1933.14 | H84=1935.13 | I84=162 | J84=163.99
+A85=1968 | B85=1991.99 | C85=1 | D85=1768.14 | E85=784.67 | F85=983.47 | G85=1933.14 | H85=1935.13 | I85=164 | J85=165.99
+A86=1992 | B86=2015.99 | C86=0 | D86=1767.14 | E86=784.67 | F86=982.47 | G86=1933.14 | H86=1935.13 | I86=166 | J86=167.99
+A87=2016 | B87=2039.99 | C87=0 | D87=1766.14 | E87=784.67 | F87=981.47 | G87=1934.14 | H87=1936.13 | I87=168 | J87=169.99
+A88=2040 | B88=2047.99 | C88=0 | D88=1765.14 | E88=784.67 | F88=980.47 | G88=1935.14 | H88=1935.8 | I88=170 | J88=170.66
+A1068=21576 | B1068=21599.99 | C1068=0 | D1068=786.1 | E1068=784.67 | F1068=1.43 | G1068=2584.1 | H1068=2586.09 | I1068=1798 | J1068=1799.99
+A1069=21600 | B1069=21623.99 | C1069=0 | D1069=785.1 | E1069=784.67 | F1069=0.43 | G1069=2585.1 | H1069=2587.09 | I1069=1800 | J1069=1801.99
+
+--- Worksheet: 2-Married Couple (Couple marié) ---
+A1=Table 2: 75+ - Married Both Pensioners /Tableau 2 : Couple marié, deux personnes âgées - April 1, 2024 to June 30, 2024 / du 1er avril 2024 au 30 juin 2024
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=47.99 | C3=83 | D3=1426.02 | E3=784.67 | F3=641.35 | G3=1509.02 | H3=1511.02 | I3=0 | J3=3.99
+A4=48 | B4=95.99 | C4=82 | D4=1425.02 | E4=784.67 | F4=640.35 | G4=1509.02 | H4=1511.02 | I4=4 | J4=7.99
+A5=96 | B5=143.99 | C5=81 | D5=1424.02 | E5=784.67 | F5=639.35 | G5=1509.02 | H5=1511.02 | I5=8 | J5=11.99
+A6=144 | B6=191.99 | C6=80 | D6=1423.02 | E6=784.67 | F6=638.35 | G6=1509.02 | H6=1511.02 | I6=12 | J6=15.99
+A84=3888 | B84=3935.99 | C84=2 | D84=1345.02 | E84=784.67 | F84=560.35 | G84=1509.02 | H84=1511.02 | I84=324 | J84=327.99
+A85=3936 | B85=3983.99 | C85=1 | D85=1344.02 | E85=784.67 | F85=559.35 | G85=1509.02 | H85=1511.02 | I85=328 | J85=331.99
+A86=3984 | B86=4031.99 | C86=0 | D86=1343.02 | E86=784.67 | F86=558.35 | G86=1509.02 | H86=1511.02 | I86=332 | J86=335.99
+A87=4032 | B87=4079.99 | C87=0 | D87=1342.02 | E87=784.67 | F87=557.35 | G87=1510.02 | H87=1512.02 | I87=336 | J87=339.99
+A88=4080 | B88=4095.99 | C88=0 | D88=1341.02 | E88=784.67 | F88=556.35 | G88=1511.02 | H88=1511.68 | I88=340 | J88=341.33
+A643=28464 | B643=28511.99 | C643=0 | D643=786.26 | E643=784.67 | F643=1.59 | G643=1972.26 | H643=1974.26 | I643=2372 | J643=2375.9899999999998
+A644=28512 | B644=28559.99 | C644=0 | D644=785.26 | E644=784.67 | F644=0.59 | G644=1973.26 | H644=1975.26 | I644=2376 | J644=2379.9899999999998
+
+--- Worksheet: 3-Mrrd, 1 Pens (Marié, 1 prsn)  ---
+A1=Table 3: 75+ - Married, One Pensioner / Tableau 3 : Couple marié, une personne âgée - April 1, 2024 to June 30, 2024 / du 1er avril 2024 au 30 juin 2024
+A2=Annual Income Private (min.) /Revenu privé annuel (min.) | B2=Annual Income Private (max.) /Revenu privé annuel (max.) | C2=GAINS / RRAG | D2=Total OAS/GIS /SV/SRG total | E2=OAS / SV | F2=GIS / SRG | G2=Total Monthly Income (min.) /Revenu mensuel total (min.) | H2=Total Monthly Income (max.) /Revenu mensuel total (max.)  | I2=Monthly Income Private (min.) /Revenu privé mensuel (min.) | J2=Monthly Income Private (max.) /Revenu privé mensuel (max.)
+A3=0 | B3=4095.99 | C3=83 | D3=1850.14 | E3=784.67 | F3=1065.47 | G3=1933.14 | H3=2274.4699999999998 | I3=0 | J3=341.33
+A4=4096 | B4=4191.99 | C4=83 | D4=1849.14 | E4=784.67 | F4=1064.47 | G4=2273.48 | H4=2281.4699999999998 | I4=341.34 | J4=349.33
+A5=4192 | B5=4287.99 | C5=83 | D5=1848.14 | E5=784.67 | F5=1063.47 | G5=2280.48 | H5=2288.4699999999998 | I5=349.34 | J5=357.33
+A6=4288 | B6=4383.99 | C6=83 | D6=1847.14 | E6=784.67 | F6=1062.47 | G6=2287.48 | H6=2295.4699999999998 | I6=357.34 | J6=365.33
+A77=9456 | B77=9471.99 | C77=83 | D77=1776.14 | E77=784.67 | F77=991.47 | G77=2647.14 | H77=2648.47 | I77=788 | J77=789.33
+A78=9472 | B78=9503.99 | C78=83 | D78=1775.14 | E78=784.67 | F78=990.47 | G78=2647.48 | H78=2650.13 | I78=789.34 | J78=791.99
+A79=9504 | B79=9551.99 | C79=82 | D79=1774.14 | E79=784.67 | F79=989.47 | G79=2648.14 | H79=2652.13 | I79=792 | J79=795.99
+A80=9552 | B80=9567.99 | C80=81 | D80=1773.14 | E80=784.67 | F80=988.47 | G80=2650.14 | H80=2651.47 | I80=796 | J80=797.33
+A81=9568 | B81=9599.99 | C81=81 | D81=1772.14 | E81=784.67 | F81=987.47 | G81=2650.48 | H81=2653.13 | I81=797.34 | J81=799.99
+A200=13392 | B200=13407.99 | C200=1 | D200=1653.14 | E200=784.67 | F200=868.47 | G200=2770.14 | H200=2771.47 | I200=1116 | J200=1117.33
+A201=13408 | B201=13439.99 | C201=1 | D201=1652.14 | E201=784.67 | F201=867.47 | G201=2770.48 | H201=2773.13 | I201=1117.3399999999999 | J201=1119.99
+A202=13440 | B202=13487.99 | C202=0 | D202=1651.14 | E202=784.67 | F202=866.47 | G202=2771.14 | H202=2775.13 | I202=1120 | J202=1123.99
+A203=13488 | B203=13503.99 | C203=0 | D203=1650.14 | E203=784.67 | F203=865.47 | G203=2774.14 | H203=2775.47 | I203=1124 | J203=1125.33
+A204=13504 | B204=13535.99 | C204=0 | D204=1649.14 | E204=784.67 | F204=864.47 | G204=2774.48 | H204=2777.13 | I204=1125.3399999999999 | J204=1127.99
+A1068=51744 | B1068=51791.99 | C1068=0 | D1068=786.1 | E1068=784.67 | F1068=1.43 | G1068=5098.1000000000004 | H1068=5102.09 | I1068=4312 | J1068=4315.99
+A1069=51792 | B1069=51839.99 | C1069=0 | D1069=785.1 | E1069=784.67 | F1069=0.43 | G1069=5101.1000000000004 | H1069=5105.09 | I1069=4316 | J1069=4319.99
+
+--- Worksheet: 4-Married, Spouse (Marié, conj) ---
+A1=Table 4: 75+ - Married Pensioner, Spouse 60-64 / Tableau 4 : Personne âgée marié, conjoint entre 60-64 ans - April 1, 2024 to June 30, 2024 / du 1er avril 2024 au 30 juin 2024
+A2=Private Income (min.) /Revenu privé (min.) | B2=Private Income (max.) /Revenu privé (max.) | C2=GAINS / RRAG | D2=Pensioner - OAS /Personne âgée - SV | E2=Pensioner - GIS /Personne âgée - SRG | F2=Pensioner - Total /Personne âgée - Total | G2=Spouse - Total /Conjoint - Total | H2=Total Family Income /Revenu Familial Total
+A3=0 | B3=47.99 | C3=83 | D3=784.67 | E3=641.35 | F3=1426.02 | G3=1354.69 | H3=2863.71
+A4=48 | B4=95.99 | C4=83 | D4=784.67 | E4=641.35 | F4=1426.02 | G4=1351.69 | H4=2864.71
+A5=96 | B5=143.99 | C5=83 | D5=784.67 | E5=641.35 | F5=1426.02 | G5=1348.69 | H5=2865.71
+A6=144 | B6=191.99 | C6=83 | D6=784.67 | E6=641.35 | F6=1426.02 | G6=1345.69 | H6=2866.71
+A246=9408 | B246=9455.99 | C246=83 | D246=784.67 | E246=594.59 | F246=1379.26 | G246=719.93 | H246=2966.19
+A247=9456 | B247=9503.99 | C247=83 | D247=784.67 | E247=594.59 | F247=1379.26 | G247=716.93 | H247=2967.19
+A248=9504 | B248=9551.99 | C248=82 | D248=784.67 | E248=594.59 | F248=1379.26 | G248=713.93 | H248=2967.19
+A249=9552 | B249=9599.99 | C249=81 | D249=784.67 | E249=594.59 | F249=1379.26 | G249=710.93 | H249=2967.19
+A250=9600 | B250=9647.99 | C250=80 | D250=784.67 | E250=594.59 | F250=1379.26 | G250=707.93 | H250=2967.19
+A328=13344 | B328=13391.99 | C328=2 | D328=784.67 | E328=554.59 | F328=1339.26 | G328=554.59 | H328=3007.85
+A329=13392 | B329=13439.99 | C329=1 | D329=784.67 | E329=553.59 | F329=1338.26 | G329=553.59 | H329=3008.85
+A330=13440 | B330=13487.99 | C330=0 | D330=784.67 | E330=552.59 | F330=1337.26 | G330=552.59 | H330=3009.85
+A331=13488 | B331=13535.99 | C331=0 | D331=784.67 | E331=551.59 | F331=1336.26 | G331=551.59 | H331=3011.85
+A332=13536 | B332=13583.99 | C332=0 | D332=784.67 | E332=550.59 | F332=1335.26 | G332=550.59 | H332=3013.85
+A881=39888 | B881=39935.99 | C881=0 | D881=784.67 | E881=246.84 | F881=1031.51 | G881=1.59 | H881=4357.1000000000004
+A882=39936 | B882=39983.99 | C882=0 | D882=784.67 | E882=246.84 | F882=1031.51 | G882=0.59 | H882=4360.1000000000004

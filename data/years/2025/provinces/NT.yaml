@@ -27,7 +27,18 @@ childBenefit:
     endsAt: 80000
 fuelTax: {gasoline: 0.107}   # Zone A (highway system), including Yellowknife
 
+propertyRelief:
+  - program: nwt-yellowknife-senior-property-relief
+    name: Yellowknife seniors' property tax relief
+    scope: municipal
+    # Principal residence and sole ownership assumed; co-ownership control overrides the ownership assumption.
+    estimated: true
+    params: {seniorAge: 65, municipalRate: 0.5, municipalMaximum: 1000, territorialMatch: 1}
+
 sources:
+  - {label: "CONSOLIDATION OF", url: "https://www.yellowknife.ca/sites/default/files/bylaws/6d2daf6e-ba0b-46ea-9077-ca152d7c1b47.pdf"}
+  - {label: "Senior Citizens and Disabled Persons Property Tax Relief Act", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-and-disabled-persons-property-tax-relief/senior-citizens-and-disabled-persons-property-tax-relief.a.pdf"}
+  - {label: "Yellowknife 2025 property-tax guide, section 4 (annual senior relief)", url: "https://www.yellowknife.ca/media/1103"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
   - label: Applications for 2025 low-income seniors’ benefit now available

@@ -24,9 +24,61 @@ investment:
 
 rrsp: {rate: 0.18, limit: 26500}
 
+# T1032, step 2: one joint election, up to half the eligible pension income (not indexed).
+pensionSplitting:
+  program: t1032-pension-election
+  params: {maximumShare: 0.5}
+
 # T4127 payroll caps/rates; ESDC's October–December 2019 table separates base and additional contributions.
 # CPP2/QPP2 do not exist yet: no second band and zero second additional rate.
 payroll:
+  # Reviewed #237 Schedule 8 and Quebec R/10; direct component rates, not rounded form ratios.
+  selfEmployment:
+    program: self-employment-payroll
+    params:
+      contributionShares: 2
+      baseCreditShare: 0.5
+      contributionStartAge: 18
+      cppStopAge: 70
+      qppStopAge: null # No upper-age cessation before 2024.
+      qpip: {rate: 0.00934, minimumIncome: 2000, deductionShare: 0.43683}
+      # Timing for explicit business inputs; employee-only historical coverage belongs to #239.
+      retirement:
+        cpp:
+          program: cpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 70
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+        qpp:
+          program: qpp-no-retirement-stop
+          params: {contributionStartAge: 18}
+  # Employee timing: reviewed #239 annual Schedule 8 and Quebec employer guide.
+  employeeRetirement:
+    cpp:
+      program: cpp-employee-retirement
+      params:
+        contributionStartAge: 18
+        electionFromAge: 65
+        mandatoryStopAge: 70
+        electionEffectiveMonthOffset: 1
+        restartAfterCalendarYears: 1
+    qpp:
+      program: qpp-no-retirement-stop
+      params:
+        contributionStartAge: 18
+        # Future delivery validity only; no election removes this year's compulsory wages.
+        futureElection:
+          program: qpp-employee-retirement
+          params:
+            contributionStartAge: 18
+            electionFromAge: 65
+            mandatoryStopAge: 72
+            electionEffectiveMonthOffset: 1
+            restartAfterCalendarYears: 1
+            electionsFromYear: 2024
   cpp: {exempt: 3500, ympe: 57400, yampe: 57400, base: 0.0495, enh1: 0.0015, enh2: 0}
   qpp: {exempt: 3500, ympe: 57400, yampe: 57400, base: 0.054, enh1: 0.0015, enh2: 0}
   ei: {maxInsurable: 53100, rate: 0.0162, quebecRate: 0.0125}
@@ -71,7 +123,125 @@ workersBenefit: # Published 2019 Schedule 6; disability supplement excluded.
     parent: [0.15, 2400, 10720, 12065]
     coupleKids: [0.14, 3600, 16584, 18540]
 
+childcare:
+  program: federal-childcare
+  params:
+    youngUnder: 7
+    eligibleThrough: 16
+    annualYoung: 8000
+    annualOther: 5000
+    annualDisability: 11000
+    earnedNumerator: 2
+    earnedDenominator: 3
+    benefitChildUnder: 18
+    benefitYoungUnder: 6
+
+# Full resident GIS and spouse Allowance; published monthly rates, current-income proxy.
+gisAllowance:
+  program: gis-allowance-historical-income-bands
+  estimated: false
+  params:
+    allowanceMinimumAge: 60 # not indexed
+    allowanceEndAge: 65 # not indexed
+    effectiveMonthOffset: 1 # not indexed
+    excessDividendCreditMultiplier: 3 # not indexed
+    singleIncomeStep: 24 # not indexed
+    coupleIncomeStep: 48 # not indexed
+    singleTopUpThreshold: 2000 # not indexed
+    coupleTopUpThreshold: 4000 # not indexed
+    singleTopUpStep: 48 # not indexed
+    coupleTopUpStep: 96 # not indexed
+    monthlyReduction: 1 # not indexed
+    pensionRounding: 4 # not indexed
+    allowancePensionRounding: 3 # not indexed
+    allowanceReduction: 3 # not indexed
+    # Statutory income-rule switch by payment month; these constants are not indexed.
+    incomeRules:
+      - {fromMonth: 1, earnings: employment-only, earningsExemption: 3500, partialExemptionRange: 0, partialExemptionRate: 0}
+    quarterly:
+      - {singleMaximum: 898.32, coupleMaximum: 540.77, singleTopUp: 139.14, coupleTopUp: 39.43}
+      - {singleMaximum: 898.32, coupleMaximum: 540.77, singleTopUp: 139.14, coupleTopUp: 39.43}
+      - {singleMaximum: 907.30, coupleMaximum: 546.17, singleTopUp: 140.53, coupleTopUp: 39.82}
+      - {singleMaximum: 916.38, coupleMaximum: 551.63, singleTopUp: 141.94, coupleTopUp: 40.22}
+
+# ESDC quarterly OAS tables; CRA resident worksheet and income guide.
+publicPensions:
+  program: oas-current-year-recovery
+  params:
+    minimumAge: 65
+    increasedAge: 75
+    effectiveMonthOffset: 1
+    quarterlyMonthly:
+      - [601.45, 601.45]
+      - [601.45, 601.45]
+      - [607.46, 607.46]
+      - [613.53, 613.53]
+    recoveryThreshold: 77580
+    recoveryRate: 0.15
+
 sources:
+  - label: "#203: ESDC CPP and OAS stats book 2019, GIS/Allowance calculation guidance"
+    url: https://publications.gc.ca/collections/collection_2019/edsc-esdc/Em9-7-2019-eng.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, January–March 2019"
+    url: https://publications.gc.ca/collections/collection_2019/edsc-esdc/SG3-3-2019-1.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, April–June 2019"
+    url: https://publications.gc.ca/collections/collection_2019/edsc-esdc/SG3-3-2019-2.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, July–September 2019"
+    url: https://publications.gc.ca/collections/collection_2019/edsc-esdc/SG3-3-2019-3.pdf
+  - label: "#203: ESDC GIS and Allowance benefit tables, October–December 2019"
+    url: https://publications.gc.ca/collections/collection_2019/edsc-esdc/SG3-3-2019-4.pdf
+  - label: "#203: Old Age Security Act, version November 27 2017–June 20 2019"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/20171127/P1TT3xt3.html
+  - label: "CRA 2019 T1032, eligible pension income, maximum share and recipient credit"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-19e.pdf
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-8.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-3.html
+  - label: "OAS history: 199-fed-oas-q3"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-july-september.html
+  - label: "OAS history: 199-fed-oas-q2"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-april-june.html
+  - label: "OAS history: 199-fed-oas-q1"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2019-quarterly-january-march.html
+  - label: "2019 FED senior credits — 196-fed-worksheet"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-19e.pdf
+  - label: "2019 FED senior credits — 196-fed-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-19e.pdf
+  - label: "2019 FED senior credits — 196-fed-qc-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-19e.pdf
+  - label: "2019 FED senior credits — 196-fed-qc-t1"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-19e.pdf
+  - {label: "Childcare: CRA T778 2019 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-19e.pdf"}
+  - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
+  - label: "#239: QPP future employee-election validity from 2024: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2024-01).pdf
+  - label: "#239 2019: QPP employee retirement timing: employer guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1015.G-V(2019-01).pdf
+  - label: "#237 2019: CPP business contributions and retirement timing: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s8/5000-s8-19e.pdf
+  - label: "#237 2019: CPP deductions and credit: T1 guide"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+  - label: "#237 2019: Federal contribution credit multiplier: T1 return"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-19e.pdf
+  - label: "#237 2019: QPP business contributions and federal deduction: Schedule 8"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s8/5005-s8-19e.pdf
+  - label: "#237 2019: Business QPIP, shared ceiling and deduction: Schedule R"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.R-V(2019-12).pdf
+  - label: "#237 2019: Federal QPIP deduction and credit: Schedule 10"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s10/5005-s10-19e.pdf
+  - label: "#237 2019: Quebec QPP age rules and contribution deductions: TP-1 guide"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.G-V(2019-12).pdf
+  - label: "#237 2019: Quebec business QPP settlement and deductions"
+    url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.GR-V(2019-12).pdf
+  - label: "Gasoline fuel tax: Excise Tax Act Schedule I: version 2012-06-29 to 2026-06-17"
+    url: https://laws-lois.justice.gc.ca/eng/acts/E-15/section-sched200398-20120629.html
+  - label: "Gasoline fuel tax: Justice Canada Table of Public Statutes: Excise Tax Act Schedule I amendments and commencement"
+    url: https://laws-lois.justice.gc.ca/PDF/tops/eng/E.pdf
+  - label: "Gasoline fuel tax: Finance Canada Budget Plan 1995: gasoline excise, printed pages 174 and 189"
+    url: https://budget.canada.ca/archives/budget95/binb/budget1995-eng.pdf
   - {"label": "Canada child benefit (CCB) - calculation sheet for the", "url": "https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ccb18byclc-e.pdf"}
   - {"label": "Income Tax Act", "url": "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20-20190621.html"}
   - {"label": "Report on Federal Tax Expenditures - Concepts, Estimates and Evaluations 2020: part 5", "url": "https://www.canada.ca/en/department-finance/services/publications/federal-tax-expenditures/2020/part-5.html"}
@@ -98,3 +268,14 @@ driving:
   efficiencySource: Natural Resources Canada's 2023 on-road average for gasoline cars and light trucks, weighted by how far each type is driven
   distanceSource: 2009 Canadian Vehicle Survey
   estimated: true
+
+fuelTax:
+  gasoline: 0.10
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 7494, threshold: 37790, reductionRate: 0.15}
+  pension: {program: federal-pension-eligible, params: {minimumRrifAge: 65, maximum: 2000}}
+  transfer: schedule2-unused-base

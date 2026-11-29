@@ -169,7 +169,7 @@ test("territorial payments follow positive GIS/Allowance, including the last pub
     }
 });
 
-test("supplement goldens cover every supported program in both years; historical data stays absent", () => {
+test("supplement goldens cover every supported program in both current years", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   for (const year of years) {
     assert.deepEqual(
@@ -183,8 +183,6 @@ test("supplement goldens cover every supported program in both years; historical
           rule.program,
         );
   }
-  for (const year of [2019, 2020, 2021, 2022, 2023, 2024])
-    for (const p of loadYear(year).provinces) assert.equal(p.seniorSupplements, undefined);
 });
 
 test("T5007 reporter reverses childcare/recovery; ties keep recipients and reporting never changes cash", () => {
@@ -193,6 +191,43 @@ test("T5007 reporter reverses childcare/recovery; ties keep recipients and repor
   assert.deepEqual(reportProvincialAssistance(payments, [100, 101], true), [0, 600]);
   assert.deepEqual(reportProvincialAssistance(payments, [100, 101], false), [600, 0]);
   assert.deepEqual(payments[0].recipients, [600, 400]);
+});
+
+test("NB regular LISB stays out of net income and preserves the couple's HST credit", () => {
+  // Independent quarterly OAS/GIS sums and RC4210 arithmetic: docs/verification/300-nb-lisb-reporting.md.
+  for (const [year, cash, oas, gis, hst] of [
+    [2025, 616, 8791.14, 6535.95, 586.9164],
+    [2026, 629, 8999.49, 6723.42, 571.0836],
+  ]) {
+    const y = years.find(y => y.year === year);
+    assert.ok(y);
+    const p = y.provinces.find(p => p.code === "NB");
+    assert.ok(p);
+    // Exercise both higher-income-spouse orders: LISB has no reportable amount to attribute.
+    for (const incomes of [
+      [5000, 0],
+      [0, 5000],
+    ]) {
+      const hh: Household = {
+        ...fixture.defaults,
+        adults: 2,
+        spouse: true,
+        useCredits: true,
+        people: incomes.map(oth => ({ ...blank(0), age: 70, birthMonth: 6, oas: true, gis: true, oth })),
+      };
+      const result = compute(y, p, hh);
+      near(result.breakdown.provincialSupplements?.total ?? 0, cash, "one household LISB payment");
+      assert.deepEqual(result.breakdown.provincialSupplements?.reported, [0, 0]);
+      for (const [i, person] of result.list.entries()) {
+        near(person.breakdown.publicPensions?.oas ?? 0, oas, "annual OAS");
+        near(person.breakdown.netFederalSupplements ?? 0, gis, "annual GIS");
+        near(person.breakdown.netIncomeTotal ?? 0, incomes[i] + oas + gis, "line 23600 excludes LISB");
+        near(person.breakdown.otherPaymentsDeduction ?? 0, gis, "line 25000 deducts GIS alone");
+        near(person.ti, incomes[i] + oas, "taxable income");
+      }
+      near(result.credits.find(([name]) => name === "New Brunswick HST credit")?.[1] ?? 0, hst, "NB HST credit");
+    }
+  }
 });
 
 test("BC's verified $500 income exception is separate from cash and applies before spouse attribution", () => {

@@ -4,7 +4,7 @@ import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
 import { scaleHousehold } from "../src/engine/history.ts";
 import { blank, compute, type Household, household, type Person, propertyReliefOf } from "../src/engine/index.ts";
-import type { AtlanticPropertyReliefFacts } from "../src/engine/property-relief.ts";
+import type { PropertyReliefFacts } from "../src/engine/types.ts";
 
 const year = loadYear(2026);
 const province = (code: string) => {
@@ -32,7 +32,7 @@ interface Case {
     applied?: Record<string, number>;
     rateOverride?: boolean;
     qualified?: number[];
-    facts?: AtlanticPropertyReliefFacts;
+    facts?: PropertyReliefFacts;
   };
   expect: Record<string, number | "incomplete" | "city-bill-required">;
 }
@@ -86,7 +86,7 @@ for (const c of fixture.cases)
     }
   });
 
-test("Atlantic programs exist only in 2026; NB and PE declare no placeholder", () => {
+test("Atlantic programs exist in 2026; NB and PE declare no placeholder", () => {
   assert.deepEqual(
     province("NS").propertyRelief?.map(r => [r.program, r.scope]),
     [
@@ -99,7 +99,8 @@ test("Atlantic programs exist only in 2026; NB and PE declare no placeholder", (
     [[J, "municipal"]],
   );
   for (const code of ["NB", "PE"]) assert.equal(province(code).propertyRelief, undefined);
-  for (const p of loadYear(2025).provinces) assert.equal(p.propertyRelief, undefined);
+  for (const p of loadYear(2024).provinces)
+    assert.equal(!!p.propertyRelief?.length, !["AB", "SK", "NB", "PE"].includes(p.code), `2024 ${p.code}`);
 });
 
 test("plausible wrong readings fail: current Halifax exemption cannot reduce the prior bill, nor both maxima apply", () => {
@@ -125,6 +126,78 @@ const seniorHousehold = (): Household => ({
   rent: 0,
   monthlySpending: 0,
 });
+
+for (const [paidTax, expected] of [
+  [0, 15],
+  [14.99, 15],
+  [15, 15],
+  [15.01, 15],
+  [20, 15],
+  [29.98, 15],
+  [30, 15],
+  [30.02, 15.01],
+  [1600, 800],
+] as const)
+  test(`NS statutory minimum: a qualifying owner with $${paidTax} paid tax receives $${expected}`, () => {
+    const result = household(year, province("NS"), {
+      ...seniorHousehold(),
+      spouse: false,
+      propertyTaxBills: { NS: paidTax },
+    });
+    assert.ok((result.breakdown.gisAllowance?.adults[0].gis ?? 0) > 0);
+    const line = result.breakdown.propertyRelief?.lines.find(l => l.program === N);
+    assert.equal(line?.eligible.priorPaidTax, paidTax);
+    assert.equal(line?.entitled, expected);
+    assert.equal(line?.remaining, expected);
+  });
+
+for (const [birthday, age, birthMonth, expected] of [
+  ["December 31, 2025", 66, 12, 800],
+  ["January 1, 2026", 65, 1, 0],
+  ["June 2026", 65, 6, 0],
+] as const)
+  test(`NS GIS age year: turning 65 on ${birthday} gives $${expected}`, () => {
+    const result = household(year, province("NS"), {
+      ...seniorHousehold(),
+      spouse: false,
+      people: [{ ...blank(0), age, birthMonth, oas: true, gis: true }],
+      propertyTaxBills: { NS: 1600 },
+    });
+    assert.ok((result.breakdown.gisAllowance?.adults[0].gis ?? 0) > 0, "all three receive GIS during 2026");
+    assert.equal(result.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, expected);
+  });
+
+test("NS minimum cannot create eligibility or borrow another adult's preceding-year age", () => {
+  for (const people of [[{ age: 65 }], [{ age: 65 }, { age: 66 }], [{ age: 66 }, { age: 65 }]]) {
+    const benefits = people.map(x => ({ gis: x.age === 65 ? 1 : 0, allowance: 0 }));
+    const line = evaluate({
+      province: "NS",
+      input: { levy: 20, supplied: true, people, benefits },
+    }).lines.find(l => l.program === N);
+    assert.equal(line?.entitled, 0);
+  }
+  const noBenefit = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, benefits: [{ gis: 0, allowance: 0 }] },
+  });
+  assert.equal(noBenefit.lines.find(l => l.program === N)?.entitled, 0);
+});
+
+test("NS minimum applies after municipal relief and also to a qualifying ordinary Allowance recipient", () => {
+  const netBill = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, basis: "net", applied: { [H]: 1000, [N]: 0 } },
+  });
+  assert.equal(netBill.grossLevy, 1020);
+  assert.equal(netBill.lines.find(l => l.program === N)?.eligible.priorPaidTax, 20);
+  assert.equal(netBill.lines.find(l => l.program === N)?.entitled, 15);
+  const allowance = evaluate({
+    province: "NS",
+    input: { levy: 20, supplied: true, people: [{ age: 60 }], benefits: [{ gis: 0, allowance: 1 }] },
+  });
+  assert.equal(allowance.lines.find(l => l.program === N)?.entitled, 15);
+});
+
 for (const code of ["NS", "NL"])
   for (const seniorFirst of [false, true])
     test(`${code}: only the age-70 adult receives GIS, ${seniorFirst ? "senior" : "younger adult"} first`, () => {
@@ -237,7 +310,7 @@ test("crossing an income band can resolve a qualified low bill at a smaller awar
 });
 
 test("a Survivor Allowance attestation is distinct from ordinary Allowance and survives history copying", () => {
-  const facts: AtlanticPropertyReliefFacts = { stjohnsSurvivorAllowance: true };
+  const facts: PropertyReliefFacts = { survivorAllowance: true };
   const h: Household = {
     ...seniorHousehold(),
     people: [{ ...blank(0), age: 60, birthMonth: 6 }],
@@ -245,13 +318,49 @@ test("a Survivor Allowance attestation is distinct from ordinary Allowance and s
   };
   const result = household(year, province("NL"), h);
   assert.equal(result.breakdown.propertyRelief?.lines[0]?.entitled, 682.5);
-  assert.deepEqual(scaleHousehold(h, 0.5).propertyReliefFacts, { NL: { stjohnsSurvivorAllowance: true } });
+  assert.deepEqual(scaleHousehold(h, 0.5).propertyReliefFacts, { NL: { survivorAllowance: true } });
   assert.equal(
     household(year, province("NL"), { ...h, propertyReliefFacts: undefined }).breakdown.propertyRelief?.lines[0]
       ?.entitled,
     0,
   );
 });
+
+for (const taxYear of [2025, 2026]) {
+  const y = loadYear(taxYear);
+  const p = y.provinces.find(p => p.code === "NS");
+  assert.ok(p);
+  for (const age of [59, 60, 62, 64, 65, undefined])
+    test(`${taxYear}: NS Survivor Allowance receipt at age ${age ?? "unknown"}`, () => {
+      const h: Household = {
+        ...seniorHousehold(),
+        people: [{ ...blank(0), ...(age === undefined ? {} : { age, birthMonth: 6 }) }],
+        propertyTaxBills: { NS: 1600 },
+        propertyReliefFacts: { NS: { survivorAllowance: true } },
+      };
+      const result = household(y, p, h);
+      const rebate = result.breakdown.propertyRelief?.lines.find(l => l.program === N);
+      // Regulations s.7: max(15, min(800, 50% x 1,600)) = 800; only the 60-64 receipt route qualifies here.
+      const expected = age !== undefined && age >= 60 && age <= 64 ? 800 : 0;
+      assert.equal(rebate?.entitled, expected);
+      assert.equal(
+        result.credits.filter(([name, value]) => name === rebate?.name && value === 800).length,
+        expected ? 1 : 0,
+      );
+      assert.equal(result.breakdown.gisAllowance?.total ?? 0, 0, "attestation never elects a federal benefit");
+      const without = household(y, p, { ...h, propertyReliefFacts: undefined });
+      assert.equal(without.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, 0);
+      assert.equal(without.netTotal - result.netTotal, expected, "rebate reaches the household burden exactly once");
+      if (age !== undefined) {
+        const ordinaryElection = household(y, p, {
+          ...h,
+          people: h.people.map(person => ({ ...person, allowance: true })),
+          propertyReliefFacts: undefined,
+        });
+        assert.equal(ordinaryElection.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, 0);
+      }
+    });
+}
 
 test("St. John's default bill and actual reduction-net bill give the same final burden, with no water reduction", () => {
   const h = seniorHousehold();

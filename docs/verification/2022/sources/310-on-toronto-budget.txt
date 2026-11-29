@@ -1,0 +1,189 @@
+Title: 2022 City of Toronto Budget Summary
+URL: https://www.toronto.ca/wp-content/uploads/2022/05/95be-2022-City-of-Toronto-Budget-Summary.pdf
+Fetched: 2026-11-28
+SHA-256 of the original: bdce12260d1b2e6d879ace5ff9dcd04c091ac57253988735dbe2c05887be32b9
+Publication date modified: 2022-05-12
+PDF pages: 5,10-11,67-68 of 905
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 905 ---
+
+Mayor’s
+Message
+Mayor John Tory
+After two very difficult years,
+managing both the ongoing
+COVID-19 pandemic and the
+challenges it brought forward, this
+year’s City of Toronto budget is
+a responsible budget. Through
+this budget we are committed to
+responding to the ongoing COVID-19
+pandemic while protecting the City
+services people rely on, and at the
+same time building up our city through key investments
+in capital projects such as housing, climate action and
+mobility. We are doing all of this while also continuing to
+keep property taxes affordable.
+This is the third year that the City continues to
+experience significant financial impacts – in the form
+of both added costs and revenue losses – as a direct
+result of the COVID-19 pandemic. But we know
+that Toronto’s strong economic recovery is critical
+to the region, province and country and requires
+continued funding from our partners in other orders
+of government to ensure our response to the ongoing
+COVID-19 pandemic continues to be successful.
+The 2022 operating budget includes $1.4 billion in
+funding through continued partnerships with the
+Government of Canada and the Government of Ontario
+to address the impacts of the COVID-19 pandemic. I
+continue to work non-stop, just as I successfully did in
+2020 and 2021, to confirm these ongoing federal and
+provincial partnerships, which are required to protect
+front-line services and to ensure we can continue to
+invest in our capital infrastructure, which helps create
+jobs, economic activity, and further development of
+higher-density, transit-oriented communities.
+To ensure that funding provided by the other orders
+of government, along with the investments made by
+our city are being used effectively and efficiently,
+the City has done its part by implementing a range
+of spending restraints and measures to offset the
+significant financial impacts of the pandemic and
+sustain critical operations. Since the onset of the
+pandemic, the City has identified mitigation measures
+and spending restraints equal to $1.6 billion to support
+the continuance of service delivery, and to reduce the
+financial pressures we are facing.
+To keep property taxes in line with inflation, Toronto
+City Council overwhelmingly approved a 2.9 per cent
+property tax increase for residential properties, a 1.45
+per cent increase for commercial properties, a 0.97
+per cent increase for industrial properties, and no
+increase for multi-residential or apartment buildings,
+as per provincial legislation.
+In line with the past two years, the budget also includes
+an incremental 1.5 per cent increase to the City Building
+Levy to fund major transit and housing investments.
+We know that transit and housing will play a big role
+in our city’s economic recovery – this funding will help
+us continue to make much-needed investments that
+address the growth we are experiencing in the city.
+To bolster our recovery efforts and support a vibrant
+economy, the 2022 budget also includes a 15 per
+cent property tax rate reduction for small businesses,
+which will help approximately 29,000 small
+businesses across Toronto this year alone.
+In response to the feedback that we heard from
+residents and businesses during the budget process,
+we made amendments and approved several initiatives
+to build a more equitable and prosperous Toronto. This
+budget ensures that the City will continue to respond to
+the pandemic, address its financial pressures and set
+the foundation for long-term recovery. We will continue
+to deliver a world class vaccine strategy, maintain
+critical and responsive City services, advance public
+health, transit, social and economic recovery, invest
+in shelters and affordable, supportive housing, as we
+expand and modernizing digital services.
+I want to thank residents for their feedback throughout
+this year’s budget process. As the pandemic
+continues to shape our budget, this is a fiscally
+responsible plan that takes the necessary steps to
+ensure that Toronto will come back stronger than ever
+by protecting services and prioritizing investments
+where they are needed the most and that address the
+needs of our growing city.
+Sincerely,
+Mayor John Tory
+City of Toronto2022 City of Toronto Budget Summary5
+
+--- PDF page 10 of 905 ---
+
+2022 Budget Overview Operating and Capital Budget Summary
+Figure 2: How Your Tax Dollar Works for You in 2022
+Outlook for 2023 and Future Years
+As we look beyond 2022, there is significant financial pressures surrounding City’s COVID
+response requirements, public health measures and service resumptions. All this makes it
+challenging to provide accurate budget outlooks for the years beyond 2022. Sustained multi-
+year funding commitments from other orders of government is critical for pandemic response
+and recovery.
+The potential pressure on the City's 2023 Operating budget is estimated to be between $1.23
+billion and $1.73 billion as shown in the slide below:
+Figure 3: 2023 Outlook2022 City of Toronto Budget Summary10
+
+--- PDF page 11 of 905 ---
+
+2022 Budget Overview Operating and Capital Budget Summary
+City will continue to monitor COVID-19 impacts and funding supports throughout 2022 and
+update the assumptions accordingly. City will also continue to work with the Government of
+Canada and the Province Ontario to determine the necessary funding supports to address the
+unprecedented pressures the City faces.
+PHYSICAL INFRASTRUCTURE
+The City has a stewardship over a vast asset inventory to support service delivery:- roads,
+expressways, bridges, traffic signal controls, water and wastewater treatment facilities,
+distribution and collection pipes, reservoirs, pumping stations, subways, streetcars, buses, civic
+centres, recreation facilities, social housing buildings, parkland and other lands. This
+infrastructure, excluding land, is currently estimated to be worth in excess of $158.3 billion,
+based on replacement cost estimates.
+Figure 4: City Physical Infrastructure
+2022 – 2031 CAPITAL BUDGET AND PLAN
+The City of Toronto's Council Approved 2022 - 2031 Tax and Rate Supported Capital Budget
+and Plan totals $46.62 billion. The Tax Supported Programs comprise 66% or $30.56 billion
+over the 10 years with the remaining funding of $16.05 billion allocated to the Rate Supported
+Programs.
+Figure 6: 2022-2031 Council Approved Capital Budget and Plan
+(In $000's) Budget Projection Gross Debt Gross Debt
+Tax Supported Programs 3,802,298 2,795,635 3,098,594 1,074,276 30,562,896 10,583,726
+Rate Supported Programs 1,464,568 1,280,059 1,444,170 16,054,096
+City of Toronto Total 5,266,866 4,075,694 4,542,764 1,074,276 46,616,992 10,583,726
+2021 2022 Budget Total 10 Year 2022-20312022 City of Toronto Budget Summary11
+
+--- PDF page 67 of 905 ---
+
+City Finances Funding Sources
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a deferral of property tax increases.
+To qualify for a deferral of a property tax increase the applicant must:
+• Have a combined household income of $50,000 or less and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a Guaranteed Income Supplement under the Old
+Age Security Act: if widowed, be in receipt of the Spouse's Allowance under the Old Age
+Security Act; or
+• Be 50 years of age or older and be receiving either a pension or a pension annuity resulting
+from a pension plan under the Income Tax Act (Canada); or
+• Be a person with a disability and be in receipt of disability benefits.
+Residential Property Tax Increase Cancellation Program
+This program gives low-income seniors and low-income persons with a disability the opportunity
+to apply for a cancellation of property tax increases.
+To qualify for a cancellation of a property tax increase for 2021 the applicant must:
+• Have a combined household income of $46,305 or less and
+• Have a residential assessment of $975,000 or less for 2022 and
+• Be 65 years of age or older; or
+• Be 60-64 years of age and be in receipt of a guaranteed income supplement under old age
+security act; if widowed, be in receipt of the spouse's allowance under the old age security
+act; or
+• Be a person with a disability and be in receipt of disability benefits.
+Residential Property Tax Increase Deferral Program
+2022 City of Toronto Budget Summary 67
+
+--- PDF page 68 of 905 ---
+
+City Finances Funding Sources
+City of Toronto Property Tax Levy (before Assessment Growth & Tax
+Increase)
+Figure 4: 2021 Municipal Property Tax Levy $4.645B
+The table below illustrates the 2022 taxes payable for the average household in Toronto with an
+assessed value of $697,185:
+Table 2: 2022 Taxes Payable for the Average Household
+Municipal Land Transfer Tax and Other Taxation
+The City of Toronto Act, 2006 provides the City with legislative authority to levy taxes other than
+property taxes. The Municipal Land Transfer Tax (MLTT) was implemented on February 1,
+2008, and Personal Vehicle Tax (PVT) on September 1, 2008. On December 16, 2010,
+however, City Council approved the termination of the City's Personal Vehicle Tax (PVT)
+effective January 1, 2011. On January 31, 2018, City Council approved a mandatory 4%
+Municipal Accommodation Tax for hotels and individuals offering short-term rentals.
+In 2022, budgeted gross MLTT revenues were $948 million (including transaction fees). This
+represents an increase of $250 million or 36% when compared to the 2021 budgeted revenues.2022 City of Toronto Budget Summary68
