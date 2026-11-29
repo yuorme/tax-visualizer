@@ -27,8 +27,8 @@ Before reporting, check:
 - each UI acceptance criterion in the issue has an e2e assertion;
 - known-failure lists (such as `KNOWN` in `tests/e2e/rules.mjs`) match exactly what now fails;
 - nothing in the repository still refers to a file or name you renamed;
-- the verification note, `docs/SCOPE.md` and pull request body describe the final head, and checks ran after your
-  last edit.
+- the verification note, `docs/SCOPE.md` and pull request body describe the final head, and the full check ran
+  after your last edit, notes included; your report gives that final run's result.
 
 When done:
 - Run the validation required by AGENTS.md's Markdown-only or full-check path and make sure it passes.

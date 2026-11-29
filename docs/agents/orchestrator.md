@@ -31,10 +31,11 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the agent that wrote the branch by resuming its session where the tool allows,
-  which keeps its context, instead of starting a fresh one.
-- Record each dispatch's tokens as it finishes (agent, model, effort, tokens, round) in a scratch file, so the
-  retro needs no reconstruction.
+- Send review findings back to the author's session where the tool allows. Fixes that need no memory of the work
+  (wrapping, citations, wording, index rows) go to a fresh session at `medium`, since a resume reloads it all.
+- Approved research pull requests that conflict only in `sources/INDEX.md` merge as one batch. Before queueing,
+  check each reviewed head is in it, its own files are unchanged, and every added index row survives.
+- Log each dispatch's agent, model, effort, tokens and round in a scratch file as it finishes, for the retro.
 
 Worktrees: lock each agent's worktree while it is active (`git worktree lock <path>`). After its final report and
 process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
