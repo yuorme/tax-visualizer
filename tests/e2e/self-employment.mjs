@@ -215,7 +215,7 @@ export const SELF_EMPLOYMENT_STEPS = [
           ]);
         assert.deepEqual(await historyRows(p), expected);
         assert.doesNotMatch(await tip(p, "#history-info"), /Retirement-age CPP\/QPP is modelled only/);
-        assert.match(await tip(p, "#history-info"), /earlier years exclude these credits/);
+        assert.match(await tip(p, "#history-info"), /Age and pension credits are modelled for 2019–2026 only/);
       }
       await load(p, {
         people: [{ ord: 0, selfEmployment: 75000 }],

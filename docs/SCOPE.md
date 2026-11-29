@@ -37,7 +37,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   [historical verification](verification/237-history/README.md).
 - Interest, rental and other income: taxed at the same rates and counted in net income and family net income for
   every benefit, credit, clawback and the Ontario Health Premium, but none of the employment-only treatment above,
-  and no RRSP room. Legacy pensions in this field remain ordinary income. The 2025–2026 engine now accepts
+  and no RRSP room. Legacy pensions in this field remain ordinary income. The 2019–2026 engine now accepts
   separately typed retirement receipts for pension credits through the per-adult Retirement income controls (#17).
   Move receipts out of other income when using those fields; do not copy them. For 2019–2026, Quebec's
   Health Services Fund contribution applies per
@@ -82,8 +82,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   retirement inputs (#205). Negative line 430 includes unused BPA and dividend credits; BPA is transferred once,
   and the recipient cannot reduce line 432 below zero. The personal-credit switch also disables this transfer.
   The spouse-savings explanation includes the Quebec transfer actually used by either adult.
-  This correction needs no historical senior parameters; age and pension inputs remain supported only in
-  2025–2026. See [rule confirmation, calculations and golden changes](verification/205-qc-line-431.md).
+  This correction needs no historical senior parameters; #196 separately extends age and pension inputs to
+  2019–2026. See [rule confirmation, calculations and golden changes](verification/205-qc-line-431.md).
 - Annual deductions claimed per adult, itemized as RRSP, FHSA and other deductions; each reduces net income.
   Account room and contribution history are not calculated: the RRSP shortcut estimates room from employment
   income and supported business profit and is not a verified maximum. FHSA claims may include deferred claims.
@@ -106,36 +106,37 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   adult is assumed to be the eligible parent; at equality, the model elects the eligible claimant giving the
   lower household tax under Manitoba s. 4.6(16.2)(b). Eligibility is assumed; competing outside-household claims
   are assumed absent.
-  The #17 engine adds own-age and transfer-qualified spouse-age terms before the same reduction for 2025–2026;
-  spouse age alone does not qualify. Disability remains unsupported. Earlier years remain omitted despite forms listing
-  the program. See [audit](verification/145-manitoba-family-benefit.md).
+  The #17/#196 engine adds own-age and transfer-qualified spouse-age terms before the same reduction for 2019–2026.
+  Spouse age alone does not qualify. Disability remains unsupported. The historical ordinary family benefit
+  and senior terms are covered. See [audit](verification/145-manitoba-family-benefit.md).
 
-- Age and pension credits for **2025 and 2026 only** (#17): federal and all thirteen
+- Age and pension credits for **2019–2026** (#17, #196): federal and all thirteen
   jurisdictions, separate unused spouse credit transfers, Saskatchewan's supplementary senior amount,
   Manitoba family-benefit senior terms, Nova Scotia's separate age credit and PE's senior reduction terms.
   Quebec uses one age/living-alone/retirement pool with one family-income taper, then the general unused-credit
   transfer. Federal and Quebec pension eligibility are independent. Year-end `age` retains the boundaries needed
   for later 60–64, 65–74 and 75+ rules; the existing payroll contract also requires `birthMonth` with age.
   Typed retained domestic receipts are RPP lifetime pensions, RRIF/LIF, RRSP annuities and ordinary RRSP withdrawals.
-  Only RRIF/annuity inputs accept eligible-survivor status. No pension income is split automatically.
-  Earlier-year retirement scenarios fail explicitly; ordinary legacy inputs remain supported. Historical back-fill
-  belongs in a separate History issue at merge. Published 2026 amounts use provisional 2025 filing formulas.
+  Only RRIF/annuity inputs accept eligible-survivor status. Historical credits use final filing rules.
+  NS uses independently floored net-income and taxable-income age components in 2019–2024. Quebec converts
+  its pool at 15% through 2022 and 14% from 2023. Pension splitting remains 2025–2026 (#258 owns back-fill).
+  Published 2026 amounts use provisional 2025 filing formulas.
   Living-alone eligibility keeps the existing one-adult dwelling assumption; adult-student single-parent additions,
   rollovers, special/foreign pension slips, partial-year residence and Schedule B transfer deductions remain
   unsupported.
   Per-adult Retirement income rows retain type, annual amount and eligible-survivor status in saved states and URLs.
   The existing birth-year/month controls supply year-end age; incomplete dates do not apply age inputs. A receipt
   needing age is retained but excluded until both date fields are complete or eligible-survivor status is asserted.
-  Selected older years retain inputs but exclude typed receipts and age/pension credits, with a result notice.
-  History omits unsupported years, including for age-independent receipts, in nominal and real modes; its basis
-  and tooltip state the coverage. No existing Other income is moved automatically, including legacy pensions.
+  All installed years accept typed receipts and age/pension credits. Nominal and real history preserve
+  receipt categories, eligible-survivor status and per-year ages; the basis and tooltip state credit coverage.
+  No existing Other income is moved automatically, including legacy pensions.
   Tooltips explain double counting, receipt eligibility, age assumptions and the unmodelled RRIF minimums,
   OAS/CPP deferral and residency rules. #18 adds full resident OAS below; GIS, CPP entitlement estimates and a
   complete senior tax burden are not implied.
   #91's unclassified `oth`
   exclusions/deductions remain as described above; the four supported receipts are subject to the Health Services Fund.
   Alberta supplemental-credit sizing (#147) remains outside this change.
-  See [verification](verification/17-senior-credits.md).
+  See [verification](verification/17-senior-credits.md) and the [historical audit](verification/196-history/README.md).
 
 - OAS and CPP/QPP retirement income, **2025–2026** (#18): per-adult opt-in `oas` calculates full
   resident OAS from published quarterly monthly amounts; `cppQpp` accepts annual gross retirement receipts.
@@ -253,8 +254,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   `federal.payroll.employeeRetirement`, or an age at or below the contribution start age, uses ordinary
   CPP/QPP for that person and says so beside the results. When any person has retirement inputs, the
   historical view leaves out those years, and says which in its tooltip. Real mode needs published annual
-  CPI as well. Age-only payroll history includes 2019–2024; separate age/pension-credit and typed
-  retirement-income coverage remains 2025–2026, and historical rows exclude those age credits.
+  CPI as well. Age/pension credits and typed retirement income also cover 2019–2026 (#196); public pensions,
+  GIS, supplements and pension splitting retain their separate coverage limits.
   #17 omits unset retirement fields: `age: null` activates the path and throws, and any
   supplied valid age is accepted for historical payroll even at zero pay. Childcare's nullable drafts cannot
   be passed through as adult ages.
@@ -385,8 +386,7 @@ Recorded here as the spec for the GitHub issues that implement them; the issues 
 0.1-point rule for at least one applicable household; pension splitting also moves the BC–Ontario gap by 0.32
 points. Individual provincial and territorial programs beyond the ones it measured are still sized before they're
 built.
-- Federal and provincial age amounts and pension income credit: implemented for 2025–2026 above;
-  historical back-fill remains in #196.
+- Federal and provincial age amounts and pension income credit: implemented for 2019–2026 above (#17, #196).
 - OAS with recovery tax and the 10% increase at 75, plus CPP/QPP retirement income: implemented for
   2025–2026 above, including page controls. GIS and the Allowance are also implemented for 2025–2026 above,
   including page controls; historical back-fill remains separate.

@@ -1,11 +1,13 @@
 # Age and pension credits: #17
 
-Coverage is **2025 and 2026 only**, federal and all thirteen jurisdictions. The engine landed in PR #195.
+Coverage is **2019–2026**, federal and all thirteen jurisdictions. The original engine landed in PR #195;
+[#196 extends the final historical rules](196-history/README.md) through 2019–2024, including NS’s two-component age
+amount and Quebec’s historical credit rates. Public pensions, GIS, supplements and splitting retain separate coverage.
 The page adds controls, tooltips, URL codec and saved-state migration, including #17's tooltip acceptance item.
 This implements the [reviewed #138 specification](138-senior-credit-rules.md), including #141's round-2
 Manitoba spouse-age correction. It uses the already-landed #145 family benefit, #146 payroll and #92 claimant rules.
-The page does not change engine code, data or golden expectations. The orchestrator should file a separate
-History back-fill issue at merge.
+The original page work did not change engine code, data or golden expectations.
+#196 now supplies the historical credit data, engine extension and independent golden coverage.
 
 ## Evidence and status
 
@@ -48,8 +50,8 @@ are unsupported. Moving receipts from `oth` conserves cash; copying them double 
 
 Receipts join cash, federal/provincial net income, taxable income, benefit bases and the Quebec Health Services
 Fund base once. They do not create wages, CPP/QPP contributions, EI, QPIP, employment credits or RRSP earned room.
-Real-history scaling multiplies each receipt amount and retains its category/survivor flag. Unsupported historical
-years reject explicit retirement input, including an empty array; no current-year parameters are carried backward.
+Real-history scaling multiplies each receipt amount and retains its category/survivor flag. All installed years
+accept these receipts; absent senior-credit data still rejects explicit retirement input, including an empty array.
 Existing historical age/payroll errors retain their original error class.
 
 The household stage calculates personal entitlements, allocates S2 pools independently, then finalizes tax before
@@ -179,7 +181,7 @@ The [PR #195 audit](https://github.com/yuorme/tax-visualizer/pull/195#issuecomme
 assertions, rather than errors in these senior rules. Additive cases in `tests/golden/features/senior-audit.json`
 now lock the gaps. `tests/senior-audit.test.ts` runs them with independently calculated expectations and an absolute
 `1e-8` floating-point tolerance. No existing fixture, input, expectation, assertion or tolerance was changed.
-Coverage remains 2025–2026; see the [combined counts and OAS calculations](18-oas-cpp.md#issue-206-audit-follow-up).
+That audit covers 2025–2026; see the [combined counts and OAS calculations](18-oas-cpp.md#issue-206-audit-follow-up).
 
 Independent calculations use the already cached #138 S2/428 forms and literal parameters above:
 
@@ -322,8 +324,9 @@ recipient storage as before, without inheriting new receipt or age inputs.
 
 Coverage comes from installed `federal.seniorCredits` data. An unsupported selected year excludes typed receipts
 and age/pension credits, retains all drafts, and displays that limitation beside results. History leaves out
-unsupported years even for an RPP or ordinary RRSP receipt without an age. Its basis states **2025 and 2026 only**;
-its tooltip explains omissions, per-year ages, and real-mode scaling. Existing historical calculations are unchanged.
+unsupported years even for an RPP or ordinary RRSP receipt without an age. With #196 all installed credit years
+are supported, and its basis states **2019–2026 only**. Its tooltip explains per-year ages and real-mode scaling;
+pension splitting and other senior programs retain their own year gates.
 RRIF/annuity records lacking both usable age and eligible-survivor status are temporarily excluded with a result
 notice; history repeats the notice in its tooltip. Independent RPP/ordinary RRSP and eligible-survivor receipts
 continue to apply. The existing payroll entry-age guard is retained.
@@ -343,8 +346,8 @@ Browser acceptance coverage is in `tests/e2e/senior-income.mjs`, wired into the 
   display rounding in 2025/2026; the personal-credit switch removes relief while preserving receipt income.
 - Incomplete birth dates, eligible-survivor exceptions, invalid drafts, zero amounts, type changes and deletion.
 - Pre-#17 URLs and saved states preserve legacy pensions in Other income and their all-province results.
-- An older selected year excludes new inputs with a notice; nominal and real history match engine comparisons,
-  retaining categories, survivor flags and per-year ages. Age-independent receipts also restrict history coverage.
+- Historical selected years now apply typed receipts and credits; nominal and real history match engine comparisons
+  for 2019–2026, retaining categories, survivor flags and per-year ages, including age-independent receipts.
 - Required tooltip text, coverage, double-counting and year-end age explanations, all receipt controls, decimal
   field clipping and sideways scrolling are checked at 375, 430 and desktop widths in light and dark mode.
 

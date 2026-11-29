@@ -87,7 +87,7 @@ export function quebecElectionCostBound(
           0)
       : 0;
   });
-  const senior = people.map(x => seniorBases(fed, p, x, 0, false));
+  const senior = people.map(x => seniorBases(fed, p, x, 0, 0, false));
   const reports = bas.list;
   const incomeBeforeF = people.map(
     (x, i) =>

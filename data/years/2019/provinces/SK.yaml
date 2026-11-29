@@ -80,3 +80,12 @@ carbon:
             rate: 0
 
 fuelTax: {gasoline: 0.15}   # $ per litre; no Saskatoon regional/municipal gasoline tax
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 4894, threshold: 36430, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  supplementary: {program: senior-supplementary-base, params: {minimumAge: 65, amount: 1292}}

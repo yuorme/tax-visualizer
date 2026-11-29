@@ -46,13 +46,19 @@ test("supported historical age-only inputs also work at zero employment income i
       assert.equal(result.me.pay.base + result.me.pay.enh, 0);
       assert.equal(result.me.breakdown.seniorCredits.federalAge, 0);
       assert.equal(result.me.breakdown.seniorCredits.provincialAge, 0);
+      assert.equal(result.me.breakdown.seniorCredits.federalApplied, 0);
+      assert.equal(result.me.breakdown.seniorCredits.provincialApplied, 0);
     }
 });
 
 test("historical payroll age preserves Quebec's existing living-alone credit without senior-credit data", () => {
-  for (const y of years.values()) {
+  for (const original of years.values()) {
+    const y = structuredClone(original);
+    // Keep the original no-data fallback contract, independent of newly installed #196 coverage.
+    delete y.federal.seniorCredits;
     const qc = y.provinces.find(p => p.code === "QC");
     assert.ok(qc);
+    delete qc.seniorCredits;
     const person = { ...blank(0), oth: 30000 };
     const household = { ...fixture.defaults, useBpa: true, people: [person] };
     const ordinary = compute(y, qc, household);

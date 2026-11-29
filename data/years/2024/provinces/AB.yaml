@@ -30,6 +30,10 @@ childBenefit:
     workingPhaseOut: [0.034, 0.0649, 0.0834, 0.0895]
     minAnnual: 10
 sources:
+  - label: "2024 AB senior credits — 196-ab-guide"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/alberta/5009-pc.html
+  - label: "2024 AB senior credits — 196-ab-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s2/5009-s2-24e.pdf
   - label: "Gasoline fuel tax: Historical fuel tax rates"
     url: https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf
   - label: "Gasoline fuel tax: City of Calgary Financial Task Force, Report and Recommendations (2020)"
@@ -118,3 +122,11 @@ fuelTax:
   gasoline:
     - {from: "2024-01-01", rate: 0.09}
     - {from: "2024-04-01", rate: 0.13}
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 6099, threshold: 45400, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1685}}
+  transfer: schedule2-unused-base

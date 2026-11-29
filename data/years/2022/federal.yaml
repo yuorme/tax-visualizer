@@ -128,6 +128,14 @@ childcare:
     benefitYoungUnder: 6
 
 sources:
+  - label: "2022 FED senior credits — 196-fed-worksheet"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-22e.pdf
+  - label: "2022 FED senior credits — 196-fed-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-s2/5000-s2-22e.pdf
+  - label: "2022 FED senior credits — 196-fed-qc-s2"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s2/5005-s2-22e.pdf
+  - label: "2022 FED senior credits — 196-fed-qc-t1"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-r/5005-r-22e.pdf
   - {label: "Childcare: CRA T778 2022 Child Care Expenses Deduction", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t778/t778-22e.pdf"}
   - {label: "Childcare: Income Tax Folio S1-F3-C1, Child Care Expense Deduction", url: "https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c1-child-care-expense-deduction.html"}
   - label: "#239: QPP future employee-election validity from 2024: employer guide"
@@ -182,3 +190,11 @@ driving:
 
 fuelTax:
   gasoline: 0.10
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 7898, threshold: 39826, reductionRate: 0.15}
+  pension: {program: federal-pension-eligible, params: {minimumRrifAge: 65, maximum: 2000}}
+  transfer: schedule2-unused-base

@@ -70,7 +70,7 @@ for (const c of fixture.cases) {
 }
 
 test("line 431 needs neither historical senior data nor permission to accept unsupported senior inputs", () => {
-  for (const [year, y] of years) {
+  for (const y of years.values()) {
     const p = y.provinces.find(p => p.code === "QC");
     assert.ok(p);
     const h = input([{ ed: 20000 }, { oth: 40000, ed: 2000 }]);
@@ -80,13 +80,11 @@ test("line 431 needs neither historical senior data nor permission to accept uns
     const q = without.provinces.find(p => p.code === "QC");
     assert.ok(q);
     assert.deepEqual(compute(without, q, h), compute(y, p, h));
-    if (year < 2025) {
-      assert.doesNotThrow(() => household(y, p, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])));
-      assert.throws(
-        () => household(y, p, input([{ ed: 20000, retirementIncome: [] }, { oth: 40000 }])),
-        UnsupportedSeniorCreditsError,
-      );
-    }
+    assert.doesNotThrow(() => household(without, q, input([{ ed: 20000, age: 40, birthMonth: 6 }, { oth: 40000 }])));
+    assert.throws(
+      () => household(without, q, input([{ ed: 20000, retirementIncome: [] }, { oth: 40000 }])),
+      UnsupportedSeniorCreditsError,
+    );
   }
 });
 

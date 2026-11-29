@@ -24,6 +24,8 @@ credits:
     program: pei-sales-tax-credit
     params: {individual: 110, spouseOrDependant: 55, supplementRate: 0.005, supplementFrom: 30000, supplementMax: 55, rate: 0.02, threshold: 50000}
 sources:
+  - label: "2023 PE senior credits — 196-pe-sii-budget-2023"
+    url: https://www.princeedwardisland.ca/sites/default/files/publications/budget_address-2023.pdf
   - label: "CRA, PE return guide for 2023: spouse claimant rules"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5002-pc/5002-pc-23e.pdf
   - label: "CRA, PE Schedule 2 for 2023: spouse claimant rules"
@@ -115,3 +117,12 @@ carbon:
             rate: 0
 
 fuelTax: {gasoline: 0.0847}   # $ per litre; unchanged since January 1, 2020
+
+seniorCredits:
+  provisionalRules: false
+  age:
+    program: age-net-income
+    params: {minimumAge: 65, maximum: 4679, threshold: 30879, reductionRate: 0.15}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  transfer: schedule2-unused-base
+  lowIncomeSenior: {program: family-reduction-senior, params: {minimumAge: 65, amount: 250}}
