@@ -30,6 +30,72 @@ childBenefit:
     workingPhaseOut: [0.034, 0.0649, 0.0834, 0.0895]
     minAnnual: 10
 sources:
+  - label: "Seniors supplements: FINANCIAL ASSISTANCE FOR SENIORS"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/3a7398dd-2c43-4493-990e-7d0eb5c7e177/download/seniors-financial-assistance-info-booklet-july-2018-to-june-2019.pdf
+  - label: "Seniors supplements: Seniors"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/7c62a53d-93fd-45fc-8015-636d78e1e3a3/download/sfa-book-web.pdf
+  - label: "Seniors supplements: Seniors"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/4333fc6a-2404-4a0b-996d-31189584a26c/download/sh-sfa-book-2019-11.pdf
+  - label: "Seniors supplements: Seniors"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/2ae0d805-bfc7-4786-98cc-ef94a5243db3/download/sh-seniors-financial-assistance-information-booklet-2020-07.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance information booklet July 2021"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/43284906-c14c-4d2f-8576-e4da61f7aa9b/download/sh-seniors-financial-assistance-information-booklet-201-07.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance Information booklet July 2022"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/dc2234f1-fd71-496c-9de7-079a1f90fc42/download/sh-seniors-financial-assistance-information-booklet-2022-07.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance Information booklet January 2023"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/238c056a-20bd-4130-a691-c08b343b1f1d/download/scss-seniors-financial-assistance-information-booklet-2023-01.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance Programs Information Booklet July 2023"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/b8569701-eaaa-4a54-8dcd-6419df6ef10e/download/scss-seniors-financial-assistance-information-booklet-2023-07.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance Programs Information Booklet January 2024"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/b0cba42f-cd98-47b9-8ce5-8e2c2b1ba73d/download/scss-seniors-financial-assistance-information-booklet-2024-01.pdf
+  - label: "Seniors supplements: Seniors Financial Assistance Programs Information Booklet July 2024"
+    url: https://open.alberta.ca/dataset/8df5377c-5db8-415c-b282-cf5623a8a9b7/resource/0c088655-60f0-4227-82d2-8cbd8faa4c7e/download/scss-seniors-financial-assistance-information-booklet-2024-07.pdf
+  - label: "Seniors supplements: Alberta Regulation 224/2018, effective January 1, 2019, income definitions"
+    url: https://kings-printer.alberta.ca/documents/gazette/2018/pdf/24_Dec31_Part2.pdf
+  - label: "Seniors supplements: © Published by Alberta King’s Printer"
+    url: https://kings-printer.alberta.ca/documents/Regs/1994_213.pdf
+  - label: "Seniors supplements: For information, call the Alberta Supports Contact Centre at 1-877-644-9992"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/e4176cd8-cb12-49bb-b034-a9441403f6a8/download/alberta-seniors-benefit-thresholds-and-phase-out-rates-final.pdf
+  - label: "Seniors supplements: For information, call the Alberta Supports Contact Centre at 1-877-644-9992"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/ab6616f3-9ca5-4107-90f1-4a5207c56c98/download/alberta-seniors-benefit-thresholds-and-phase-out-rates-open-government-doc-july-2019-web.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit Thresholds and Phase-out rates July 2020"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/49235bbd-ab2d-4280-9c30-f22ba5554638/download/sh-seniors-benefit-thresholds-rates-percentages-2020-07.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/ee17eadb-111f-445e-bb5b-83ae90f03c7b/download/sh-seniors-benefit-thresholds-rates-percentages-2021-07.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/3e780407-14a9-4d99-93d6-cb16bf38dab3/download/sh-seniors-benefit-thresholds-rates-percentages-2022-07.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/1e24a79a-c2d1-4103-839b-72ea46e4014c/download/scss-seniors-benefit-thresholds-rates-percentages-2023-01.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages July 2023"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/1e2e1304-14ab-48f9-9e3f-903cb74b5403/download/scss-seniors-benefit-thresholds-rates-percentages-2023-07.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages January 2024"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/15df037d-7f80-4d37-9a53-ec559cee075a/download/scss-seniors-benefit-thresholds-rates-percentages-2024-01.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages April 2024"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/17646448-6ecd-462c-9fc7-ec092e665e98/download/scss-seniors-benefit-thresholds-rates-percentages-2024-04-.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages July 2024"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/cc6667af-03e8-4d2a-826a-8348e50ddd80/download/scss-seniors-benefit-thresholds-rates-percentages-2024-07.pdf
+  - label: "Seniors supplements: Seniors and Housing annual report 2021–2022, printed page 16, CERB income-estimate exception"
+    url: https://open.alberta.ca/dataset/5e26add6-8c5c-4404-9ae8-c65bd7985038/resource/cefba152-7353-49a4-8ac8-40995ef16176/download/sh-annual-report-2021-2022.pdf
+  - label: "Seniors supplements: Alberta Regulation 1/2022, effective July 1, 2022, income exclusions"
+    url: https://kings-printer.alberta.ca/documents/gazette/2022/pdf/03_Feb15_Part2.pdf
+  - label: "Seniors supplements: Alberta Regulations 22/2024 section 22 and 23/2024, continuing-care terminology and adjustment date"
+    url: https://kings-printer.alberta.ca/documents/gazette/2024/pdf/05_Mar15_Part2.pdf
+  - label: "Seniors supplements: Seniors, Community and Social Services annual report 2023–2024, printed page 16, separate 2023 affordability payments"
+    url: https://open.alberta.ca/dataset/3a6b50d8-c1f2-4e9a-94ec-62f1e0a34e59/resource/552b6d31-c765-46b6-917a-10b24a7d97c4/download/scss-annual-report-2023-2024.pdf
+  - label: "Seniors supplements: Microsoft Word - _2005 Seniors Report ISBN 0-7785-3717-X Website.doc"
+    url: https://www.oag.ab.ca/wp-content/uploads/2020/05/2005_-_May_2005_Seniors_Care_Report_xhOqJxi.pdf
+  - label: "Seniors supplements: CRA 2019 Federal Income Tax and Benefit Guide, page 24, line 14500 recipient attribution"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-19e.pdf
+  - label: "Seniors supplements: CRA 2024 Federal Income Tax and Benefit Guide, page 18, line 14500 recipient attribution"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5000-g/5000-g-24e.pdf
+  - label: "Seniors supplements: Alberta Seniors Benefit thresholds rates and percentages January 2025"
+    url: https://open.alberta.ca/dataset/924570cc-2c05-4bd0-b65d-35cca1578eaf/resource/239fcb7e-98d3-4564-94ee-1bd0c58a4556/download/scss-seniors-benefit-thresholds-rates-percentages-2025-01.pdf
+  - label: "Seniors supplements: Worksheet AB428"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-d/5009-d-25e.pdf
+  - label: "Seniors supplements: Alberta Tax and Credits"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-c/5009-c-25e.pdf
+  - label: "Seniors supplements: Provincial Amounts Transferred from your Spouse or Common-Law Partner"
+    url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s2/5009-s2-25e.pdf
   - label: "2024 AB senior credits — 196-ab-guide"
     url: https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/archived-general-income-tax-benefit-package-2024/alberta/5009-pc.html
   - label: "2024 AB senior credits — 196-ab-s2"
@@ -130,3 +196,30 @@ seniorCredits:
     params: {minimumAge: 65, maximum: 6099, threshold: 45400, reductionRate: 0.15}
   pension: {program: federal-pension-capped, params: {maximum: 1685}}
   transfer: schedule2-unused-base
+
+# Historical recurring supplements (#220); current income proxies earlier assessment years.
+seniorSupplements:
+  - program: ab-seniors-benefit
+    name: Alberta Seniors Benefit
+    params:
+      minimumAge: 65
+      employmentExemption: 3600
+      minimum: 10
+      precision: 4
+      periods:
+        - from: 1
+          single: 3792
+          couple: 5687
+          singleRate: 0.1660
+          coupleRate: 0.1663
+        - from: 7
+          single: 3792
+          couple: 5687
+          singleRate: 0.1558
+          coupleRate: 0.1561
+    # Four-decimal/upward-cent and recipient-minimum methods carried from 2025 estimator probes.
+    # Dated amounts/rates are official.
+    estimated: true
+    reporting:
+      kind: t5007
+      exemptThrough: 0

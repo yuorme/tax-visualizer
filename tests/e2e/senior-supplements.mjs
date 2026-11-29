@@ -73,6 +73,39 @@ async function cashSupplement(p, year, code, people, extra = {}) {
 
 export const SENIOR_SUPPLEMENT_STEPS = [
   [
+    "supplements: historical schedules reconcile and missing schedules have visible coverage notices",
+    async p => {
+      for (const year of [2019, 2020, 2021, 2022, 2023, 2024]) {
+        const people = [adult(70, { oas: true, gis: true })];
+        await scenario(p, year, people);
+        await cashSupplement(p, year, "ON", people);
+        await cashSupplement(p, year, "BC", people);
+        assert.match(await p.textContent("#senior-benefit-gate"), /Yukon/);
+        if (year === 2021) {
+          assert.match(await p.textContent("#senior-benefit-gate"), /Nunavut \(2021\)/);
+          await p.selectOption("#dest", "NU");
+          assert.equal(
+            await detailRow(p, "Provincial seniors' supplements").locator("td").nth(2).textContent(),
+            "not modelled",
+          );
+        }
+        if (year >= 2020 && year <= 2023)
+          assert.match(
+            await p.textContent("#public-pension-gate"),
+            /exclude other temporary senior payments and provincial top-ups/,
+          );
+        if (year === 2024)
+          assert.match(
+            await p.textContent("#senior-benefit-gate"),
+            /exclude provincial temporary and one-time top-ups/,
+          );
+      }
+      await p.click("#view-history");
+      assert.match(await p.textContent("#history-public-pension-gate"), /Nunavut \(2021\)/);
+      assert.match(await p.textContent("#history-public-pension-gate"), /2024 results exclude provincial/);
+    },
+  ],
+  [
     "supplements: a cash supplement reconciles in the comparison row, ledger and net tax in both years",
     async p => {
       for (const year of [2025, 2026]) {
@@ -115,7 +148,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.setViewportSize({ width: size.width, height: 667 }); // tip() asserts the tooltip fits this height
       const text = await tip(p, '[data-note="seniorSupplements"]');
       for (const pattern of [
-        /2025 and 2026 only/,
+        /2019–2026 only/,
         /Ontario/,
         /no inputs/,
         /prior-year income/,
@@ -147,7 +180,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.locator("#history-info").focus();
       assert.match(
         await p.textContent("#tip"),
-        /Provincial seniors. supplements \(2025 and 2026 only\) are included in the figures where a program applies/,
+        /Provincial seniors. supplements \(2019–2026 only\) are included in the figures where a program applies/,
       );
       await p.keyboard.press("Escape");
       await p.locator("#history-info").blur();

@@ -59,14 +59,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 9540.9,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 9540.9,
-        "benefits": 12266.31,
+        "benefits": 12710.31,
         "payroll": 359.1,
         "fed": 0,
         "prov": 0,
-        "breakdown.pensionSplit.saving": 635.67
+        "breakdown.pensionSplit.saving": 935.67
       },
-      "optimum": -11907.21,
-      "baselineNet": -11271.54,
+      "optimum": -12351.21,
+      "baselineNet": -11415.54,
       "firstOptimalElection": -1060.8,
       "bruteForceElections": 200001
     },
@@ -149,14 +149,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 500.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 9537.35,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 6718.675,
-        "benefits": 14721.97,
+        "benefits": 15819.97,
         "payroll": 362.65,
         "fed": 0,
         "prov": 0,
-        "breakdown.pensionSplit.saving": 927.18
+        "breakdown.pensionSplit.saving": 1242.18
       },
-      "optimum": -14359.32,
-      "baselineNet": -13432.14,
+      "optimum": -15457.32,
+      "baselineNet": -14215.14,
       "firstOptimalElection": -1011.16,
       "bruteForceElections": 200001
     },
@@ -239,14 +239,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 6714.175,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 6714.175,
-        "benefits": 15273.15,
+        "benefits": 16269.15,
         "payroll": 371.65,
         "fed": 0,
         "prov": 0,
-        "breakdown.pensionSplit.saving": 1188.0
+        "breakdown.pensionSplit.saving": 1281
       },
-      "optimum": -14901.5,
-      "baselineNet": -13713.5,
+      "optimum": -15897.5,
+      "baselineNet": -14616.5,
       "firstOptimalElection": -945.4,
       "bruteForceElections": 200001
     },
@@ -329,14 +329,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 6708.55,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 6708.55,
-        "benefits": 16512.57,
+        "benefits": 17508.57,
         "payroll": 382.9,
         "fed": 0,
         "prov": 0,
-        "breakdown.pensionSplit.saving": 1188.0
+        "breakdown.pensionSplit.saving": 1200
       },
-      "optimum": -16129.67,
-      "baselineNet": -14941.67,
+      "optimum": -17125.67,
+      "baselineNet": -15925.67,
       "firstOptimalElection": -718.26,
       "bruteForceElections": 200001
     },
@@ -419,14 +419,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 6700.925,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 6700.925,
-        "benefits": 17701.02,
+        "benefits": 19693.02,
         "payroll": 398.15,
         "fed": 0,
         "prov": 0,
         "breakdown.pensionSplit.saving": 1188.0
       },
-      "optimum": -17302.87,
-      "baselineNet": -16114.87,
+      "optimum": -19294.87,
+      "baselineNet": -18106.87,
       "firstOptimalElection": -500.25,
       "bruteForceElections": 200001
     },
@@ -509,14 +509,14 @@
         "breakdown.gisAllowance.adults.1.oneTimeTaxFree": 0.0,
         "breakdown.gisAllowance.adults.0.monthly.0.income": 6699.725,
         "breakdown.gisAllowance.adults.0.monthly.6.income": 6699.725,
-        "benefits": 18438.66,
+        "benefits": 19458.66,
         "payroll": 400.55,
         "fed": 0,
         "prov": 0,
         "breakdown.pensionSplit.saving": 1188.0
       },
-      "optimum": -18038.11,
-      "baselineNet": -16850.11,
+      "optimum": -19058.11,
+      "baselineNet": -17870.11,
       "firstOptimalElection": -368.49,
       "bruteForceElections": 200001
     },

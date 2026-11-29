@@ -119,7 +119,7 @@ for (const year of listYears()) {
       "quebec",
       "salesTax",
       "seniorCredits",
-      ...(year >= 2025 ? ["seniorSupplements"] : []),
+      "seniorSupplements",
       "sources",
       "spouseAmount",
       "system",
@@ -143,10 +143,9 @@ for (const year of listYears()) {
       p.propertyRelief?.map(r => r.program) ?? [],
       p.propertyRelief ? ["qc-senior-municipal-tax-increase-grant"] : [],
     );
-    assert.deepEqual(
-      p.seniorSupplements?.map(r => [r.program, r.reporting.kind]) ?? [],
-      year >= 2025 ? [["qc-senior-assistance", "none"]] : [],
-    );
+    assert.deepEqual(p.seniorSupplements?.map(r => [r.program, r.reporting.kind]) ?? [], [
+      ["qc-senior-assistance", "none"],
+    ]);
     assert.ok(p.seniorCredits && "program" in p.seniorCredits);
     assert.equal(p.seniorCredits.program, "quebec-age-living-alone-retirement-pool");
     assert.equal(p.seniorCredits.params.creditRate, p.brackets[0][1]);

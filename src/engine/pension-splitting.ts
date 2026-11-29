@@ -159,8 +159,10 @@ export function pensionBenefitBands(fed: Federal, p: Province) {
       series(Math.ceil(monthly / q.pensionRounding) * q.pensionRounding * 12, q.coupleIncomeStep);
       series(Math.ceil(monthly / q.allowancePensionRounding) * q.coupleIncomeStep, q.coupleIncomeStep);
     }
-    const gains = p.seniorSupplements?.find(rule => rule.program === "on-gains");
-    if (gains?.program === "on-gains")
+    const gains = p.seniorSupplements?.find(
+      rule => rule.program === "on-gains" || rule.program === "on-gains-quarterly-reduction",
+    );
+    if (gains && (gains.program === "on-gains" || gains.program === "on-gains-quarterly-reduction"))
       for (const quarter of gains.params.quarterly)
         for (const offset of [...quarter.youngerOffsets, ...quarter.olderOffsets])
           series(offset, gains.params.coupleStep);

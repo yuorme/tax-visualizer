@@ -129,7 +129,11 @@ test("2021 enhanced CARE registers its expanded income edges in household pensio
   const ledger = householdAtPensionElection(y, p, hh, { federal: 0 });
   const bands = pensionBenefitBands(y.federal, p);
   const coordinates = pensionBenefitCoordinates(y, p, hh.people, ledger, bands, pensionSearchThresholds(y.federal, p));
-  assert.deepEqual(coordinates, [{ value: 22500, thresholds: bands.care }]);
+  assert.deepEqual(coordinates, [
+    { value: 22500, thresholds: bands.care },
+    { value: 0, thresholds: [0] },
+    { value: 0, thresholds: [0] },
+  ]);
   assert.ok(coordinates[0].thresholds.includes(22500));
   assert.ok(coordinates[0].thresholds.includes(45000));
   assert.ok(coordinates[0].thresholds.includes(63600));

@@ -757,6 +757,86 @@ const supplementTable = z.array(z.tuple([amount, amount])).min(1);
 const supplementReporting = z.object({ kind: z.enum(["t5007", "none"]), exemptThrough: amount });
 const seniorSupplement = z.discriminatedUnion("program", [
   program(
+    "bc-senior-supplement-periods",
+    z.object({
+      allowanceProtection: amount,
+      minimum: amount,
+      periods: z
+        .array(z.object({ from: amount.int().min(1).max(12), single: amount, couple: amount, allowance: amount }))
+        .min(1)
+        .refine(
+          rows => rows[0]?.from === 1 && rows.every((row, i) => i === 0 || row.from > rows[i - 1].from),
+          "Periods must start in January and have unique increasing months",
+        ),
+    }),
+  ),
+  program(
+    "sk-seniors-income-plan-periods",
+    z.object({
+      allowanceDivisor: amount,
+      periods: z
+        .array(
+          z.object({
+            from: amount.int().min(1).max(12),
+            single: amount,
+            couple: amount,
+            minimum: amount,
+            singleMultiplier: amount,
+            coupleMultiplier: amount,
+            neitherMultiplier: amount,
+          }),
+        )
+        .min(1)
+        .refine(
+          rows => rows[0]?.from === 1 && rows.every((row, i) => i === 0 || row.from > rows[i - 1].from),
+          "Periods must start in January and have unique increasing months",
+        ),
+    }),
+  ),
+  program(
+    "on-gains-quarterly-reduction",
+    z.object({
+      singleStep: amount,
+      coupleStep: amount,
+      olderAge: amount,
+      quarterly: z
+        .array(
+          z.object({
+            maximum: amount,
+            reduction: amount,
+            youngerOffsets: z.tuple([amount, amount, amount, amount]),
+            olderOffsets: z.tuple([amount, amount, amount, amount]),
+          }),
+        )
+        .length(4),
+    }),
+  ),
+  program(
+    "nl-seniors-benefit-calendar",
+    z.object({
+      firstHalfAge: amount,
+      secondHalfAge: amount,
+      rate,
+      smallPayment: amount,
+      schedules: z
+        .array(
+          z.object({
+            maximum: amount,
+            threshold: amount,
+            ordinaryBase: amount,
+            ordinaryExtra: amount,
+            ordinaryExtraRate: rate,
+            ordinaryExtraFrom: amount,
+            ordinarySpouse: amount,
+            ordinaryChild: amount,
+            ordinaryThreshold: amount,
+            ordinaryRate: rate,
+          }),
+        )
+        .length(2),
+    }),
+  ),
+  program(
     "bc-senior-supplement",
     z.object({ single: amount, couple: amount, allowance: amount, allowanceProtection: amount, minimum: amount }),
   ),

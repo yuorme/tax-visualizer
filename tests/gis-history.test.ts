@@ -171,7 +171,10 @@ test("tax-free payment changes cash benefits once, without changing income, dedu
       assert.deepEqual(a.list, b.list);
       for (const adult of a.list) {
         assert.equal(adult.breakdown.supplementRecovery, 0);
-        near(adult.breakdown.netFederalSupplements ?? -1, adult.breakdown.otherPaymentsDeduction ?? -2);
+        near(
+          (adult.breakdown.netFederalSupplements ?? -1) + (adult.breakdown.netIncome.provincialAssistance ?? 0),
+          adult.breakdown.otherPaymentsDeduction ?? -2,
+        );
       }
     }
   }
