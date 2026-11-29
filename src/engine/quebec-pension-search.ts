@@ -56,7 +56,7 @@ function lastBand(bands: number[], income: number) {
 type Return = ReturnType<typeof householdAtPensionElection>;
 
 /**
- * Bounds for the 2025–26 Quebec rule shapes. The household ledger still scores the actual cent elections.
+ * Bounds for the configured 2019–2026 Quebec rule shapes. The ledger scores the actual cent elections.
  * The verification suite compares this arithmetic with that ledger for each of these rule shapes.
  */
 export function quebecElectionCostBound(

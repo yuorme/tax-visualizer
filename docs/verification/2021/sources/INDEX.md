@@ -36,6 +36,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2021-12/TP-1.D.Q-V(2021-12).pdf | 2026-11-28 | `271d33bb8d763d50bfda89c9971ddb0ae1abdfb565c9afe99334c100f15d4c85` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income for 2021 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-21e.pdf | 2026-11-28 | `749b9c3ca8e7e926167747b48b24ba23cd2578b4377fc8bd4ad26e3085fcd786` |
 | [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2022-03-31 | 2026-11-28 | `0d21f00828e755fb1fc74ececd5d37d52e194f4a889a7e7b2298f9f4b4180cd6` |
 | [310-mb-school-rebate-amendment](310-mb-school-rebate-amendment.txt) | S.M. 2021, c. 55 | https://web2.gov.mb.ca/laws/statutes/2021/c05521e.php | 2026-11-28 | `66343c66a0bb3a46e911935ff2c34ebbdf30d38f55d87c1ee139dfca891d24e3` |
 | [310-mb-school-reduction-regulation](310-mb-school-reduction-regulation.txt) | School Tax Reduction (2021) Regulation, M.R. 27/2021 | https://web2.gov.mb.ca/laws/regs/annual/2021/027.pdf | 2026-11-28 | `501392d3d44ad9693ed612588bd017d875a0c6779d25cce12f131784ec764ec1` |

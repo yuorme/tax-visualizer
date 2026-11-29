@@ -12,6 +12,10 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 |
 | --- | --- | --- | --- | --- |
+| [258-ita-credit](258-ita-credit.txt) | Income Tax Act | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118-20190401.html | 2026-11-28 | `d41d3366fd7ab13fdb7b9ca29e2ba7b372da8780412c2709a0719f7afc1c6268` |
+| [258-ita-split](258-ita-split.txt) | Income Tax Act | https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-60.03-20190401.html | 2026-11-28 | `a2aab7fe77daee71a4d5300170705a49c9b5a42adb37ca6fec40c9be36d91d32` |
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2019-12/TP-1.D.Q-V(2019-12).pdf | 2026-11-28 | `d4010100cd5192adf753a5874672dc7a6fa1e569588d15ba1e6a4de86bb8c745` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income for 2019 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-19e.pdf | 2026-11-28 | `ca88375f742b9748b2c526028ca4fd849e4fd1e809c2a2533e91aa58139bed3c` |
 | [310-mb-eptc-regulation](310-mb-eptc-regulation.txt) | Education Property Tax Credit Regulation, M.R. 166/2001 | https://web2.gov.mb.ca/laws/regs/repealed/166-2001.php?lang=en | 2026-11-28 | `8383193a6ec2baf02a0187403d8fa70d2ce6cece58ae47d71c2364814bf5a205` |
 | [310-mb-guide-table](310-mb-guide-table.txt) | Manitoba cover sheet | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-19e.pdf | 2026-11-28 | `1acfb101a3773e4418433725357ebf17792262e79c5366de456d0915eca28038` |
 | [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2020-11-05 | 2026-11-28 | `6a0d06679c7d3d720f16e22db064bf00b9192f846b502a33de87ea74857d883d` |

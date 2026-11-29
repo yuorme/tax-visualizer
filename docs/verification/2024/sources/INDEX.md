@@ -16,6 +16,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2024-12/TP-1.D.Q-V(2024-12).pdf | 2026-11-28 | `6430682c976810de6fecc687c2b3ec2b7ae16acff78579025ea87e8435c36d85` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-24e.pdf | 2026-11-28 | `7823a7f9cdfc922d9e0931e40d2a7088b50a5e286af260029b791665c6330284` |
 | [310-bc-hog-2025-continuity](310-bc-hog-2025-continuity.txt) | BC Gov News | https://news.gov.bc.ca/releases/2024FIN0056-001688 | 2026-11-28 | `810e0f820300e36be4630369ed11749010036610764679ac5faa38244cdd80f6` |
 | [310-bc-hog-regulation](310-bc-hog-regulation.txt) | Home Owner Grant Regulation | https://www.bclaws.gov.bc.ca/civix/document/id/loo110/loo110/100_2002 | 2026-11-28 | `a247ac3c2104e544dadc0128118585fb5283c0425ed4c7cccb5ac2240ac6cdd5` |
 | [310-bc-hog-release](310-bc-hog-release.txt) | BC Gov News | https://news.gov.bc.ca/releases/2023FIN0075-002026 | 2026-11-28 | `f35b20f01b83c659acf26e9508cabb8906a098346bc2def45321b06f1802bd5b` |

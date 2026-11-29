@@ -383,7 +383,7 @@ export const SENIOR_RESPONSIVE_STEPS = [
       await settle(p);
       const text = await tip(p, '[data-note="seniorIncome"]');
       assert.match(text, /Age and pension credits are modelled for 2019–2026 only/);
-      assert.match(text, /Automatic pension splitting is covered for 2025 and 2026 only/);
+      assert.match(text, /Automatic pension splitting is covered for 2019–2026 only/);
       assert.match(text, /RRIF minimums, OAS\/CPP deferral and residency rules are not modelled/);
       assert.match(text, /Move any amounts already in Other income/);
       assert.match(text, /December 31/);

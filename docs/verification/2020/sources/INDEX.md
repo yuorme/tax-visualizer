@@ -51,6 +51,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2020-12/TP-1.D.Q-V(2020-12).pdf | 2026-11-28 | `8b822f6018c249c771edbe843db65efecbb5f61a5aeb12e32b677ec48005bb5a` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income for 2020 | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-20e.pdf | 2026-11-28 | `0551365cff701ebcea2f0b0c23e91d5eb45bc90752e7241e076b22e5df475127` |
 | [310-mb-guide-table](310-mb-guide-table.txt) | 5007-PC(E) 37 | https://www.canada.ca/content/dam/cra-arc/formspubs/pub/5007-pc/5007-pc-20e.pdf | 2026-11-28 | `0d8fc29b819d4ed29751b891101c89ceea289186fcbe217e435504eda50b2efd` |
 | [310-mb-income-tax-act](310-mb-income-tax-act.txt) | The Income Tax Act, C.C.S.M. c. I10 | https://web2.gov.mb.ca/laws/statutes/archive/pdf/_pdf-arch.php?cap=I10&dt=2021-03-30 | 2026-11-28 | `583d74f92fac4f8321a18264883605c1bf7c1f26f9a04553f7836dd4e6fc8f1a` |
 | [310-on-onben](310-on-onben.txt) | Application for the 2020 Ontario Trillium Benefit and Ontario Senior Homeowners' Property Tax Grant | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-tg/5006-tg-19e.pdf | 2026-11-28 | `3508a38a603db93cef5f4747cf68fde1ffbd4d376961bc988b86c5405c1448dd` |

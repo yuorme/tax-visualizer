@@ -15,6 +15,8 @@ keeps the pages the data uses). Nothing under `docs/` is imported by `src/`, so 
 
 | Name | Title | URL | Fetched | SHA-256 of the original |
 |---|---|---|---|---|
+| [258-schedule-q](258-schedule-q.txt) | Schedule Q – Retirement Income Transferred to Your Spouse | https://www.revenuquebec.ca/documents/en/formulaires/tp/2023-12/TP-1.D.Q-V(2023-12).pdf | 2026-11-28 | `6bdfc39ee789226ba6042dae032d584ffe214ed127ab1061700a1d13259bc2c5` |
+| [258-t1032](258-t1032.txt) | Joint Election to Split Pension Income | https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/t1032/t1032-23e.pdf | 2026-11-28 | `61dc3d9056a2321bb5805e8eab30519fa93a4e68f77bd3d32b115a8a83714dfc` |
 | [310-mb-budget](310-mb-budget.txt) | BULLETIN NO | https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2023budget.pdf | 2026-11-28 | `27734b336c97534de76de91f011c206d47c30c153c8a488d998308c7933be25c` |
 | [310-on-oeptc-couple](310-on-oeptc-couple.txt) | 2023 Ontario energy and property tax credit (OEPTC) - Calculation sheet for married or common law seniors who have or do not have children | https://www.canada.ca/en/revenue-agency/services/child-family-benefits/provincial-territorial-programs/2023-ontario-energy-property-tax-credit-oeptc-calculation-sheet-married-common-law-seniors-who-have-do-not-have-children.html | 2026-11-28 | `e17b749a864d1b3c621e9113d5b49f189f4ab756b305b0c9427aa795d191dfa9` |
 | [310-on-oeptc-single](310-on-oeptc-single.txt) | 2023 Ontario energy and property tax credit (OEPTC) - | https://www.canada.ca/content/dam/cra-arc/serv-info/benefits/ptc23_clc_ss-eng.pdf | 2026-11-28 | `4edef8c19322193b36f5a831ccf3dfecc393c64334f5724c29ca7e0d478cb5ef` |

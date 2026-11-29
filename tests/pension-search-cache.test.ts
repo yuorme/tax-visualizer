@@ -6,7 +6,7 @@ import { employeeRetirementPayrollOf, payrollDetailsOf } from "../src/engine/pay
 import { withPensionInputMemo } from "../src/engine/pension-input-memo.ts";
 import { pensionElectionPeople } from "../src/engine/pension-splitting.ts";
 import { publicPensionReceipts } from "../src/engine/public-pensions.ts";
-import { blank, type Household } from "../src/engine/types.ts";
+import { blank, type Household, type Person } from "../src/engine/types.ts";
 
 const year = loadYear(2026);
 const federal = year.federal;
@@ -60,6 +60,7 @@ test("driving and spending edits reuse elections and recalculate consumption tax
 });
 
 const firstForeignDividend = [{ ...earner, fd: 1000 }, partner];
+type CacheInput = Parameters<PensionSearchCache["choose"]>[2];
 const householdEdits = {
   people: firstForeignDividend,
   active: 1,
@@ -82,19 +83,80 @@ const householdEdits = {
 } satisfies Required<Omit<Household, "driving" | "monthlySpending">>;
 
 // Check the key at the cache boundary. Some edits change eligibility before compute reaches the cache.
-for (const [field, value] of Object.entries(householdEdits)) {
-  test(`pension search invalidates after an isolated edit to ${field}`, () => {
-    const cache = new PensionSearchCache();
-    const original = [{ federal: 0 }];
-    const recomputed = [{ federal: 100 }];
-    assert.equal(
-      cache.choose(federal, quebec, baseline, () => original),
-      original,
-    );
-    assert.equal(
-      cache.choose(federal, quebec, { ...baseline, [field]: value }, () => recomputed),
-      recomputed,
-    );
+for (const taxYear of [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]) {
+  const data = loadYear(taxYear);
+  const province = data.provinces.find(p => p.code === "QC");
+  assert.ok(province);
+  for (const [field, value] of Object.entries(householdEdits)) {
+    test(`${taxYear}: pension search invalidates after an isolated edit to ${field}`, () => {
+      const cache = new PensionSearchCache();
+      const original = [{ federal: 0 }];
+      const recomputed = [{ federal: 100 }];
+      assert.equal(
+        cache.choose(data.federal, province, baseline, () => original),
+        original,
+      );
+      assert.equal(
+        cache.choose(data.federal, province, { ...baseline, [field]: value }, () => recomputed),
+        recomputed,
+      );
+    });
+  }
+
+  test(`${taxYear}: historical receipt, deduction and rule edits invalidate cached elections`, () => {
+    const personEdits = {
+      ord: 25000,
+      selfEmployment: 10000,
+      oth: 50000,
+      cg: -5000,
+      ed: 3000,
+      nd: 2000,
+      fd: 1000,
+      age: 64,
+      birthMonth: 12,
+      oas: true,
+      cppQpp: 12000,
+      rrsp: 4000,
+      fhsa: 3000,
+      ded: 1000,
+      retirementIncome: [{ type: "rrif", amount: 2000, survivorEligible: true }],
+      employeePayroll: { retirementPensionSince: { year: taxYear - 1, month: 6 } },
+      // These fields are unavailable in older ledgers, but explicit false still belongs to a cache key.
+      gis: false,
+      allowance: false,
+    } satisfies Required<Omit<Person, "pensionElection">>;
+    const edits = Object.entries(personEdits).map(([field, value]) => ({ ...earner, [field]: value }));
+    const keyInputs: [typeof data.federal, typeof province, CacheInput][] = [
+      ...edits.map(
+        person =>
+          [data.federal, province, { ...baseline, people: [person, partner] }] as [
+            typeof data.federal,
+            typeof province,
+            CacheInput,
+          ],
+      ),
+      [{ ...data.federal, publicPensionOneTimePayments: [] }, province, baseline],
+      [
+        { ...data.federal, pensionSplitting: { program: "t1032-pension-election", params: { maximumShare: 0.1 } } },
+        province,
+        baseline,
+      ],
+      [data.federal, { ...province, basicPersonalAmount: 0 }, baseline],
+    ];
+    for (const [fed, p, h] of keyInputs) {
+      if (JSON.stringify(fed) === JSON.stringify(data.federal) && p === province && h === baseline) continue;
+      const cache = new PensionSearchCache();
+      const original = [{ federal: 0 }];
+      const recomputed = [{ federal: 100 }];
+      assert.equal(
+        cache.choose(data.federal, province, baseline, () => original),
+        original,
+      );
+      assert.equal(
+        cache.choose(fed, p, h, () => recomputed),
+        recomputed,
+      );
+    }
   });
 }
 
