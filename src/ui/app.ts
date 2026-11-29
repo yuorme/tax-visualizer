@@ -67,6 +67,7 @@ import {
 } from "./retirement.ts";
 import { retirementEditor } from "./retirement-editor.ts";
 import {
+  normalizeSurvivorAllowance,
   normalizeTerritorialRelief,
   readScenario,
   scenarioHash,
@@ -195,7 +196,7 @@ let homeValue = 0,
   propertyReliefApplied: Record<string, number> = {}, // net bills: relief on the bill, by program id (home province)
   schoolTax: number | null = null, // Manitoba: school tax on the bill, or null to estimate it where possible
   bcNorthernRural = false,
-  stjohnsSurvivorAllowance = false,
+  survivorAllowance = false,
   territorialRelief = territorialReliefDefaults(),
   yukonResidenceDays: number | null = null,
   // Toronto (default-city bill only) and Quebec facts a bill alone does not say; null is not stated (#224).
@@ -279,7 +280,7 @@ const reliefFacts = () => {
     ...(qc && qcPotentialGrant !== null ? { qcPotentialGrant } : {}),
     ...(qc && qcPrecedingGrant !== null ? { qcPrecedingRollGrant: qcPrecedingGrant } : {}),
     ...(qc && qcOtherClaims !== null ? { qcOtherClaims } : {}),
-    ...(hasProgram("stjohns-senior-property-reduction") ? { stjohnsSurvivorAllowance } : {}),
+    survivorAllowance,
     ...(yt
       ? {
           yukonResidence: territorialRelief.yukonResidence as TerritorialPropertyReliefFacts["yukonResidence"],
@@ -295,7 +296,8 @@ const reliefFacts = () => {
       ? { nwtOwnership: territorialRelief.nwtOwnership as TerritorialPropertyReliefFacts["nwtOwnership"] }
       : {}),
   };
-  return Object.keys(facts).length ? { [home]: facts } : undefined;
+  // Receipt is a household fact: comparison provinces must see the same attestation as the home province.
+  return { NS: { survivorAllowance }, NL: { survivorAllowance }, [home]: facts };
 };
 /** The relief inputs that are one typed number each (Toronto and Quebec, #224), by input id; null is not stated. */
 const RELIEF_NUMBERS = {
@@ -428,7 +430,7 @@ try {
         if (BILL_RELIEF.includes(id) && isNum(v) && Number.isFinite(v) && v >= 0) propertyReliefApplied[id] = v;
     if (isNum(s.schoolTax) && Number.isFinite(s.schoolTax) && s.schoolTax >= 0) schoolTax = s.schoolTax;
     if (s.bcNorthernRural === true) bcNorthernRural = true;
-    if (s.stjohnsSurvivorAllowance === true) stjohnsSurvivorAllowance = true;
+    survivorAllowance = normalizeSurvivorAllowance(s);
     territorialRelief = normalizeTerritorialRelief(s.territorialRelief);
     const amount = (v: unknown) => (isNum(v) && Number.isFinite(v) && v >= 0 ? v : null);
     yukonResidenceDays = amount(s.yukonResidenceDays);
@@ -492,7 +494,7 @@ function scenarioState() {
     propertyReliefApplied,
     schoolTax,
     bcNorthernRural,
-    stjohnsSurvivorAllowance,
+    survivorAllowance,
     territorialRelief,
     yukonResidenceDays,
     torontoPriorLevy,
@@ -813,10 +815,11 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   show("relief-halifax-wrap", hasProgram("halifax-low-income-property-exemption"));
   show("relief-stjohns-wrap", hasProgram("stjohns-senior-property-reduction"));
   show(
-    "relief-stjohns-survivor-field",
-    hasProgram("stjohns-senior-property-reduction") && !bill && propOverride == null,
+    "relief-survivor-field",
+    hasProgram("ns-senior-property-rebate") ||
+      (hasProgram("stjohns-senior-property-reduction") && !bill && propOverride == null),
   );
-  $<HTMLInputElement>("stjohns-survivor-allowance").checked = stjohnsSurvivorAllowance;
+  $<HTMLInputElement>("survivor-allowance").checked = survivorAllowance;
   const halifax = relief?.lines.find(l => l.program === "halifax-low-income-property-exemption");
   const halifaxRule = byCode(home)?.d.propertyRelief?.find(r => r.program === "halifax-low-income-property-exemption");
   const halifaxTip = $("relief-tip-halifax");
@@ -834,7 +837,7 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   if (nsRule) {
     const q = nsRule.params;
     $("relief-tip-ns").dataset.tip =
-      `NS's ${YEAR} rebate is ${rateFmt(q.rate)} of eligible ${YEAR - 1} residential tax paid in full, up to ${money(q.maximum)}, after municipal exemptions. It requires GIS receipt at ${q.seniorAge}+ during ${YEAR - q.gisAgeYearOffset}, or Allowance at ${q.allowanceAge}–${q.seniorAge - 1}, using the federal benefit calculation. Registered ownership and principal residence are assumed. A default Halifax estimate uses the ${YEAR - 1}/${String(YEAR).slice(-2)} exemption for that prior bill, separately from the current city award. The rebate is paid separately, never on the tax bill.`;
+      `NS's ${YEAR} rebate is ${rateFmt(q.rate)} of eligible ${YEAR - 1} residential tax paid in full, up to ${money(q.maximum)}, after municipal exemptions. It requires GIS receipt at ${q.seniorAge}+ during ${YEAR - q.gisAgeYearOffset}, or ordinary spousal Allowance at ${q.allowanceAge}–${q.seniorAge - 1}, using the federal benefit calculation. Confirmed Allowance for the Survivor at ${q.allowanceAge}–${q.seniorAge - 1} also qualifies through the separate receipt attestation. Registered ownership and principal residence are assumed. A default Halifax estimate uses the ${YEAR - 1}/${String(YEAR).slice(-2)} exemption for that prior bill, separately from the current city award. The rebate is paid separately, never on the tax bill.`;
   }
   show("relief-toronto-prior-field", torontoInputs());
   show("relief-toronto-carryover-field", torontoInputs());
@@ -2102,8 +2105,8 @@ $<HTMLSelectElement>("bc-region").addEventListener("change", e => {
   bcNorthernRural = (e.target as HTMLSelectElement).value === "rural";
   render();
 });
-$("stjohns-survivor-allowance").addEventListener("change", e => {
-  stjohnsSurvivorAllowance = (e.target as HTMLInputElement).checked;
+$("survivor-allowance").addEventListener("change", e => {
+  survivorAllowance = (e.target as HTMLInputElement).checked;
   render();
 });
 for (const key of Object.keys(TERRITORIAL_RELIEF_OPTIONS))
@@ -2372,7 +2375,6 @@ homeSel.addEventListener("change", () => {
   propertyReliefApplied = {};
   schoolTax = null;
   bcNorthernRural = false;
-  stjohnsSurvivorAllowance = false;
   territorialRelief = territorialReliefDefaults();
   for (const v of Object.values(RELIEF_NUMBERS)) v.set(null);
   if (dest === home) dest = home === "AB" ? "BC" : "AB";

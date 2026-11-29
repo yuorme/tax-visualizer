@@ -296,6 +296,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   repayable deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholders.
   Halifax has no assessment cap in 2025/26; the cap and GIS exception begin in 2026/27. Both use one program,
   with an explicit null cap for uncapped years. NS's rebate includes its $15 minimum and preceding-year GIS age test.
+  One confirmed Survivor Allowance receipt attestation serves NS and St. John's at ages 60–64 (#328), separately
+  from ordinary spousal Allowance. Old saved states and URLs migrate; the federal Survivor cash benefit is not computed.
 
 - Territorial property-tax relief, tax years 2025–2026 (#226, #232): Yukon's ordinary and senior home owners'
   grant, including the senior low-bill override and confirmed survivor route; Yellowknife's combined municipal and

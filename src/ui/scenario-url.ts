@@ -37,6 +37,12 @@ export const normalizeTerritorialRelief = (input: unknown): Record<string, strin
   return result;
 };
 
+/** The province-neutral receipt replaces the old St. John's field in device saves and scenario links. */
+export const normalizeSurvivorAllowance = (input: State): boolean =>
+  Object.hasOwn(input, "survivorAllowance")
+    ? input.survivorAllowance === true
+    : input.stjohnsSurvivorAllowance === true;
+
 /** Defaults are a versioned contract; the year is always retained so new data years cannot change a shared result. */
 export function scenarioDefaults(context: ScenarioContext, year = latest(context)): State {
   return {
@@ -73,7 +79,7 @@ export function scenarioDefaults(context: ScenarioContext, year = latest(context
     propertyReliefApplied: {},
     schoolTax: null,
     bcNorthernRural: false,
-    stjohnsSurvivorAllowance: false,
+    survivorAllowance: false,
     territorialRelief: territorialReliefDefaults(),
     yukonResidenceDays: null,
     // Toronto and Quebec relief facts (#224); null is not stated.
@@ -143,8 +149,9 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     dest: context.provinces,
   };
   for (const [key, values] of Object.entries(enums)) if (values.includes(input[key])) result[key] = input[key];
-  for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural", "stjohnsSurvivorAllowance"])
+  for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural"])
     if (typeof input[key] === "boolean") result[key] = input[key];
+  result.survivorAllowance = normalizeSurvivorAllowance(input);
   result.territorialRelief = normalizeTerritorialRelief(input.territorialRelief);
   for (const key of [
     "homeValue",
@@ -201,7 +208,7 @@ export function readScenario(hash: string, context: ScenarioContext): State | nu
   if (params.get("s") !== "1" || params.getAll("s").length !== 1 || hash.length > 50000)
     return scenarioDefaults(context);
   const input: State = {};
-  const keys = Object.keys(scenarioDefaults(context)).filter(key => key !== "v");
+  const keys = [...Object.keys(scenarioDefaults(context)).filter(key => key !== "v"), "stjohnsSurvivorAllowance"];
   for (const key of keys) {
     const values = params.getAll(key);
     if (values.length !== 1) continue;

@@ -538,11 +538,13 @@ export async function checkAtlanticRelief(p) {
   );
   await expectTip(
     p,
-    "#relief-tip-stjohns-survivor",
+    "#relief-tip-survivor",
     "60–64",
     "Ordinary spousal Allowance",
     "federal letter",
     "does not calculate",
+    "NS's seniors' rebate",
+    "St. John's city reduction",
   );
   await type(p, "#property-tax-bill", "2047.50");
   await p.selectOption("#property-bill-basis", "net");
@@ -560,31 +562,90 @@ export async function checkAtlanticRelief(p) {
   await p.selectOption("#tax-year", "2025");
   await settle(p);
   assert.equal(await p.locator("#relief-tip-stjohns").isVisible(), true);
-  assert.equal(await p.locator("#stjohns-survivor-allowance").isVisible(), false);
+  assert.equal(await p.locator("#survivor-allowance").isVisible(), false);
   assert.equal(await amountOf(p, stjohns), "Default city bill only");
   await p.selectOption("#tax-year", "2026");
   await seed(p, { home: "NL", homeValue: 300000, ...senior(60, 0) });
   assert.equal(await amountOf(p, stjohns), undefined, "age 60 without confirmed Survivor Allowance has no reduction");
-  await p.check("#stjohns-survivor-allowance");
+  await p.check("#survivor-allowance");
   await settle(p);
   assert.equal(await amountOf(p, stjohns), "$683", "confirmed Survivor Allowance enables the age 60 path");
   await p.reload();
   await settle(p);
   await openHome(p);
-  assert.equal(await p.isChecked("#stjohns-survivor-allowance"), true);
+  assert.equal(await p.isChecked("#survivor-allowance"), true);
   assert.equal(await amountOf(p, stjohns), "$683");
   await p.evaluate(() => history.replaceState(null, "", location.pathname));
   await p.reload();
   await settle(p);
   await openHome(p);
-  assert.equal(await p.isChecked("#stjohns-survivor-allowance"), true, "device storage retains Survivor receipt");
+  assert.equal(await p.isChecked("#survivor-allowance"), true, "device storage retains Survivor receipt");
   await type(p, "#property-tax-bill", "2730");
-  assert.equal(
-    await p.locator("#stjohns-survivor-allowance").isVisible(),
-    false,
-    "custom bills get no automatic city award",
-  );
+  assert.equal(await p.locator("#survivor-allowance").isVisible(), false, "custom bills get no automatic city award");
   assert.equal(await amountOf(p, stjohns), "Default city bill only");
+
+  // #328: the same receipt fact enables NS on custom bills and is retained across province/year changes.
+  await seed(p, { home: "NS", homeValue: 300000, propertyTaxBill: 1600, ...senior(62, 0) });
+  assert.equal(await p.locator("#survivor-allowance").isVisible(), true);
+  assert.equal(await amountOf(p, ns), undefined, "age alone does not attest receipt");
+  await p.check("#survivor-allowance");
+  await settle(p);
+  assert.equal(await amountOf(p, ns), "$800", "confirmed age-62 recipient: 50% of 1,600 = 800");
+  await expectTip(
+    p,
+    "#relief-tip-ns",
+    "ordinary spousal Allowance",
+    "Allowance for the Survivor",
+    "receipt attestation",
+  );
+  await expectTip(p, "#relief-tip-survivor", "60–64", "federal letter", "2025 and 2026", "add it to income");
+  await noSideScroll(p, "NS Survivor receipt and tooltip");
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.isChecked("#survivor-allowance"), true, "new URL restores NS receipt");
+  assert.equal(await amountOf(p, ns), "$800");
+  const saved = await p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp") || "{}"));
+  assert.equal(saved.survivorAllowance, true);
+  assert.equal(Object.hasOwn(saved, "stjohnsSurvivorAllowance"), false);
+  const hash = await p.evaluate(() => location.hash);
+  assert.match(hash, /survivorAllowance=true/);
+  assert.doesNotMatch(hash, /stjohnsSurvivorAllowance/);
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await amountOf(p, "Nova Scotia seniors' property tax rebate (2025)"), "$800");
+  await p.selectOption("#home", "NL");
+  await settle(p);
+  assert.equal(await p.isChecked("#survivor-allowance"), true, "province switch retains the single attestation");
+  assert.equal(await amountOf(p, stjohns), "$683");
+
+  // Old local storage and old URL fragments both migrate, then write only the new key.
+  await seed(p, { home: "NL", homeValue: 300000, stjohnsSurvivorAllowance: true, ...senior(62, 0) });
+  assert.equal(await p.isChecked("#survivor-allowance"), true);
+  assert.equal(await amountOf(p, stjohns), "$683", "legacy device save keeps its award");
+  const oldLink = new URLSearchParams({
+    s: "1",
+    year: "2026",
+    home: JSON.stringify("NL"),
+    homeValue: "300000",
+    people: JSON.stringify([{ ord: 0 }]),
+    retirement: JSON.stringify([{ birthYear: 1964, birthMonth: 6 }]),
+    stjohnsSurvivorAllowance: "true",
+    tab: JSON.stringify("home"),
+  });
+  await p.evaluate(hash => history.replaceState(null, "", `#${hash}`), oldLink.toString());
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.isChecked("#survivor-allowance"), true);
+  assert.equal(await amountOf(p, stjohns), "$683", "legacy link keeps its award");
+  await p.uncheck("#survivor-allowance");
+  await settle(p);
+  assert.equal(await amountOf(p, stjohns), undefined);
+  await p.reload();
+  await settle(p);
+  await openHome(p);
+  assert.equal(await p.isChecked("#survivor-allowance"), false, "cleared receipt is not revived by the legacy key");
   for (const home of ["NB", "PE"]) {
     await p.selectOption("#home", home);
     await settle(p);

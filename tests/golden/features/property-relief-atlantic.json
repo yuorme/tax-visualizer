@@ -1010,7 +1010,7 @@
         ],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1030,7 +1030,7 @@
         ],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1050,7 +1050,7 @@
         ],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1070,7 +1070,7 @@
         ],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1086,7 +1086,7 @@
         "people": [{}],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1120,7 +1120,7 @@
         ],
         "benefits": [],
         "facts": {
-          "stjohnsSurvivorAllowance": true
+          "survivorAllowance": true
         }
       },
       "expect": {
@@ -1255,6 +1255,324 @@
       },
       "expect": {
         "halifax-low-income-property-exemption": 0
+      }
+    },
+    {
+      "id": "ns-survivor-age-59",
+      "province": "NS",
+      "calc": "Confirmed Survivor Allowance at age 59: only ages 60-64 qualify; max(15, min(800, 0.5 x 1600)) = 800 when eligible, otherwise 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 59
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-survivor-age-60",
+      "province": "NS",
+      "calc": "Confirmed Survivor Allowance at age 60: only ages 60-64 qualify; max(15, min(800, 0.5 x 1600)) = 800 when eligible, otherwise 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 60
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      }
+    },
+    {
+      "id": "ns-survivor-age-62",
+      "province": "NS",
+      "calc": "Confirmed Survivor Allowance at age 62: only ages 60-64 qualify; max(15, min(800, 0.5 x 1600)) = 800 when eligible, otherwise 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      }
+    },
+    {
+      "id": "ns-survivor-age-64",
+      "province": "NS",
+      "calc": "Confirmed Survivor Allowance at age 64: only ages 60-64 qualify; max(15, min(800, 0.5 x 1600)) = 800 when eligible, otherwise 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 64
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      }
+    },
+    {
+      "id": "ns-survivor-age-65",
+      "province": "NS",
+      "calc": "Confirmed Survivor Allowance at age 65: only ages 60-64 qualify; max(15, min(800, 0.5 x 1600)) = 800 when eligible, otherwise 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 65
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-survivor-unconfirmed",
+      "province": "NS",
+      "calc": "Age 62 alone is not receipt: no GIS, ordinary Allowance entitlement or Survivor attestation, so 0.",
+      "input": {
+        "levy": 1600,
+        "supplied": true,
+        "facts": {},
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      }
+    },
+    {
+      "id": "ns-survivor-minimum",
+      "province": "NS",
+      "calc": "Confirmed Survivor recipient: max(15, min(800, 0.5 x 20)) = 15.",
+      "input": {
+        "levy": 20,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 15
+      }
+    },
+    {
+      "id": "ns-survivor-rate",
+      "province": "NS",
+      "calc": "Confirmed Survivor recipient: max(15, min(800, 0.5 x 1000)) = 500.",
+      "input": {
+        "levy": 1000,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      }
+    },
+    {
+      "id": "ns-survivor-cap",
+      "province": "NS",
+      "calc": "Confirmed Survivor recipient: max(15, min(800, 0.5 x 1600.02)) = 800.",
+      "input": {
+        "levy": 1600.02,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ]
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      }
+    },
+    {
+      "id": "ns-survivor-municipal-net",
+      "province": "NS",
+      "calc": "Net bill 600 already excludes municipal exemption 1000; reconstructed gross 1600 less 1000 = 600 paid; 50% x 600 = 300.",
+      "input": {
+        "levy": 600,
+        "supplied": true,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ],
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 1000,
+          "ns-senior-property-rebate": 0
+        }
+      },
+      "expect": {
+        "ns-senior-property-rebate": 300
+      }
+    },
+    {
+      "id": "ns-survivor-default-bill",
+      "province": "NS",
+      "calc": "Income 30000, default levy 1830: preceding Halifax exemption 1200, paid tax 630; half = 315. The current exemption is not the rebate base.",
+      "input": {
+        "levy": 1830,
+        "supplied": false,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ],
+        "income": 30000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 315
+      }
+    },
+    {
+      "id": "ns-survivor-renter",
+      "province": "NS",
+      "calc": "A renter with no owner bill receives no property rebate even with confirmed Survivor receipt.",
+      "input": {
+        "levy": 1600,
+        "supplied": false,
+        "facts": {
+          "survivorAllowance": true
+        },
+        "people": [
+          {
+            "age": 62
+          }
+        ],
+        "benefits": [
+          {
+            "gis": 0,
+            "allowance": 0
+          }
+        ],
+        "homeValue": 0,
+        "rent": 12000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
       }
     }
   ]
