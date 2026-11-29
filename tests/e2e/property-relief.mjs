@@ -472,11 +472,16 @@ export async function checkAtlanticRelief(p) {
   await expectTip(p, "#relief-tip-halifax", "all adult residents", "$425,000", "$1,130", "$1,100", "Incomplete");
   await p.selectOption("#tax-year", "2025");
   await settle(p);
-  assert.equal(await p.locator("#relief-tip-ns").isVisible(), false);
-  assert.equal(await amountOf(p, halifax), undefined);
+  assert.equal(await p.locator("#relief-tip-ns").isVisible(), true);
+  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$960");
   assert.equal(await amountOf(p, ns), undefined);
+  await expectTip(p, "#relief-tip-halifax", "2025/26", "No assessment cap");
+  await expectTip(p, "#relief-tip-ns", "2024", "2024/25", "65+ during 2024");
+  await type(p, "#hv", "800000");
+  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$1,120");
   await p.selectOption("#tax-year", "2026");
   await settle(p);
+  assert.equal(await amountOf(p, halifax), undefined, "2026 still caps a non-GIS owner's assessment");
   // A low bill hits the two conflicting floors. Qualified alternatives stay out of the credits.
   await type(p, "#hv", "213115");
   assert.equal(await amountOf(p, halifax), "Incomplete");
@@ -493,6 +498,12 @@ export async function checkAtlanticRelief(p) {
   });
   assert.equal(await amountOf(p, halifax), "$1,200");
   assert.equal(await amountOf(p, ns), "$315", "prior bill uses 2025/26 exemption before the provincial half");
+  await p.selectOption("#tax-year", "2025");
+  await settle(p);
+  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$1,200");
+  assert.equal(await amountOf(p, "Nova Scotia seniors' property tax rebate (2025)"), "$365");
+  await p.selectOption("#tax-year", "2026");
+  await settle(p);
   await type(p, "#property-tax-bill", "1830");
   assert.equal(await amountOf(p, halifax), "Default city bill only");
   assert.equal(await amountOf(p, ns), "$800", "custom gross bill has no assumed city exemption");

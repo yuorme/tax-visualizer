@@ -289,12 +289,13 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   what co-owners claim. The page asks for those figures, each with a tooltip; Quebec's stay incomplete until given.
   Prior-year income and tax are proxied by this year's. The Toronto disability route is not modelled.
 
-- Atlantic property-tax relief (#225): NS's 2026 rebate on preceding-year paid residential tax after
-  municipal relief; Halifax's broader low-income exemption, using distinct 2025/26 and 2026/27 tables; and St. John's
-  25% senior reduction (2025–2026, #232). Municipal awards apply only to default reference-city bills. Halifax low-bill
+- Atlantic property-tax relief, tax years 2025–2026 (#225, #232): NS's rebate on preceding-year paid residential tax
+  after municipal relief; Halifax's broader low-income exemption, using distinct current and preceding tables;
+  and St. John's 25% senior reduction. Municipal awards apply only to default reference-city bills. Halifax low-bill
   awards remain qualified where its guide and AO10 minimums conflict. NB and PE have no identified in-scope program;
   repayable deferrals are excluded, and PE's ordinary resident credit is already in the reference rate. No placeholders.
-  NS's 2025 rebate and Halifax exemption await an uncapped municipal program: the assessment cap begins in 2026/27.
+  Halifax has no assessment cap in 2025/26; the cap and GIS exception begin in 2026/27. Both use one program,
+  with an explicit null cap for uncapped years. NS's rebate includes its $15 minimum and preceding-year GIS age test.
 
 - Territorial property-tax relief, tax years 2025–2026 (#226, #232): Yukon's ordinary and senior home owners'
   grant, including the senior low-bill override and confirmed survivor route; Yellowknife's combined municipal and
@@ -302,7 +303,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   ownership are stated estimates, with controls for exceptions and unknown conditions. Missing special facts leave
   relief incomplete. Gross and net Yukon bills reconcile under one grant id. Nunavut's separate Iqaluit and general-area
   awards remain explicitly not modelled, without an inferred dollar award. Repayable deferrals forgive no tax.
-  Earlier-year relief back-fill is tracked in #310. The 2025 Halifax/NS prerequisite remains open under #232.
+  Earlier-year relief back-fill is tracked in #310; the shared Halifax program supports uncapped historical tables.
 
 **Fuel tax on gasoline**
 - Federal excise, provincial or territorial fuel tax and the regional transit tax of each province's reference
@@ -384,8 +385,8 @@ built.
 - Seniors' property tax grants and rebates (e.g. Ontario Senior Homeowners' Property Tax Grant). BC's Home Owner
   Grant with its senior schedule and low-income supplement, and Manitoba's seniors' school tax rebate, are
   implemented for 2025–2026 (#223, #232), as are Ontario's grant and senior credit schedule, Toronto's cancellation
-  and Quebec's municipal-increase grant (#224). The Atlantic and territorial programs are listed above, including
-  the pending 2025 Halifax/NS prerequisite. Alberta and Saskatchewan have no in-scope program.
+  and Quebec's municipal-increase grant (#224). The Atlantic and territorial programs are listed above.
+  Alberta and Saskatchewan have no in-scope program.
   Deferral programs are out: they delay tax, not reduce it.
 - RRIF/RRSP withdrawals and workplace pensions are entered as amounts. Not modelled: minimum RRIF withdrawals,
   deferring OAS or CPP, partial OAS from residency rules (full OAS is assumed).

@@ -818,13 +818,23 @@ function renderRelief(relief: Result["breakdown"]["propertyRelief"]) {
   );
   $<HTMLInputElement>("stjohns-survivor-allowance").checked = stjohnsSurvivorAllowance;
   const halifax = relief?.lines.find(l => l.program === "halifax-low-income-property-exemption");
+  const halifaxRule = byCode(home)?.d.propertyRelief?.find(r => r.program === "halifax-low-income-property-exemption");
   const halifaxTip = $("relief-tip-halifax");
   halifaxTip.dataset.baseTip ??= halifaxTip.dataset.tip;
   halifaxTip.dataset.tip = halifaxTip.dataset.baseTip;
+  if (halifaxRule?.params.assessmentLimit === null) {
+    halifaxTip.dataset.tip = `${halifaxRule.name} applies only to the default reference-city bill. It uses prior-year income of all adult residents, including roommates, with AO10 exclusions, rather than AFNI. Current gross incomes stand in for that income; exclusions are not modelled. Unrepresented adult incomes leave it Incomplete. No assessment cap applies. The published table floors the remaining tax after the exemption, rather than deducting the floor from every scheduled maximum.`;
+  }
   if (halifax?.status === "incomplete" && halifax.eligible.tableAward !== undefined) {
     const qualified = (n: number | null | undefined) =>
       `$${(n ?? 0).toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
     halifaxTip.dataset.tip += ` Your qualified award: guide ${qualified(halifax.eligible.tableAward)}, AO10 ${qualified(halifax.eligible.orderAward)}. Neither is counted pending clarification.`;
+  }
+  const nsRule = byCode(home)?.d.propertyRelief?.find(r => r.program === "ns-senior-property-rebate");
+  if (nsRule) {
+    const q = nsRule.params;
+    $("relief-tip-ns").dataset.tip =
+      `NS's ${YEAR} rebate is ${rateFmt(q.rate)} of eligible ${YEAR - 1} residential tax paid in full, up to ${money(q.maximum)}, after municipal exemptions. It requires GIS receipt at ${q.seniorAge}+ during ${YEAR - q.gisAgeYearOffset}, or Allowance at ${q.allowanceAge}–${q.seniorAge - 1}, using the federal benefit calculation. Registered ownership and principal residence are assumed. A default Halifax estimate uses the ${YEAR - 1}/${String(YEAR).slice(-2)} exemption for that prior bill, separately from the current city award. The rebate is paid separately, never on the tax bill.`;
   }
   show("relief-toronto-prior-field", torontoInputs());
   show("relief-toronto-carryover-field", torontoInputs());

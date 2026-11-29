@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { loadYear } from "../src/data/load.ts";
-import { blank, type Household, household, propertyReliefOf } from "../src/engine/index.ts";
+import { blank, compute, type Household, household, propertyReliefOf } from "../src/engine/index.ts";
 import type { TerritorialPropertyReliefFacts } from "../src/engine/property-relief.ts";
 
 interface Case {
@@ -20,6 +20,8 @@ interface Case {
     kids?: number;
     gis?: number;
     allowance?: number;
+    adults?: number;
+    totalIncomes?: number[];
     supplied?: boolean;
     basis?: "gross" | "net";
     applied?: Record<string, number>;
@@ -48,12 +50,13 @@ for (const c of fixture.cases)
         applied: h.applied ?? {},
       },
       people: ages.map(age => ({ ...blank(0), age })),
+      adults: h.adults,
       couple: ages.length > 1,
       kids: h.kids ?? 0,
       famNet: income,
       provincialFamNet: income,
       federalNets: ages.map((_, i) => (i === 0 ? income : 0)),
-      totalIncomes: [income],
+      totalIncomes: h.totalIncomes ?? [income],
       federalBenefits: ages.map(() => ({ gis: h.gis ?? 1, allowance: h.allowance ?? 0 })),
       homeValue: h.homeValue ?? 300000,
       rent: h.rent ?? 0,
@@ -79,6 +82,35 @@ for (const c of fixture.cases)
         assert.equal(relief.lines.find(l => l.program === id)?.eligible[key], expected, `${id} ${key}`);
   });
 
+for (const [earnings, expected] of [
+  [22000, 1400],
+  [38000, 840],
+] as const)
+  test(`2025 NS investment tax includes the $${expected} counterfactual exemption at earnings ${earnings}`, () => {
+    const p = year.provinces.find(p => p.code === "NS");
+    assert.ok(p);
+    const h: Household = {
+      people: [{ ...blank(earnings), cg: 50000, ed: 40000, fd: 20000 }],
+      active: 0,
+      spouse: false,
+      adults: 1,
+      kids: 0,
+      under6: 0,
+      useBpa: true,
+      useCredits: true,
+      whRate: 0,
+      homeValue: 1500000,
+      rent: 0,
+      monthlySpending: 0,
+    };
+    const withRelief = compute(year, p, h);
+    const withoutRelief = compute(year, { ...p, propertyRelief: undefined }, h);
+    assert.equal(withRelief.breakdown.propertyRelief?.lines[0]?.entitled, 0, "actual income exceeds 49000");
+    // Without investments, 22,000 gets the full 1,400; 38,000 gets 60% = 840. Actual relief is zero,
+    // so investment tax increases by that forgone award, despite an unchanged actual household total.
+    assert.equal(Math.round((withRelief.invTax - withoutRelief.invTax) * 10000) / 10000, expected);
+  });
+
 test("2025 relief cases have unique ids and preserve the no-program jurisdictions", () => {
   assert.equal(new Set(fixture.cases.map(c => c.id)).size, fixture.cases.length);
   for (const code of ["AB", "SK", "NB", "PE"])
@@ -94,6 +126,7 @@ for (const [code, program, expected] of [
   ["NL", "stjohns-senior-property-reduction", 682.5],
   ["YT", "yukon-home-owners-grant", 500],
   ["NT", "nwt-yellowknife-senior-property-relief", 2000],
+  ["NS", "ns-senior-property-rebate", 365],
 ] as const)
   test(`2025 household integration: ${code}`, () => {
     const p = year.provinces.find(p => p.code === code);
@@ -111,8 +144,8 @@ for (const [code, program, expected] of [
       homeValue: 300000,
       rent: 0,
       monthlySpending: 0,
-      // Provincial calculations accept a custom bill; municipal NL/NT retain the reference-city bill.
-      propertyTaxBills: ["NL", "NT"].includes(code) ? undefined : { [code]: 4000 },
+      // Municipal NL/NT and NS's ordered default-city calculation retain the reference-city bill.
+      propertyTaxBills: ["NL", "NT", "NS"].includes(code) ? undefined : { [code]: 4000 },
       propertyReliefFacts: {
         MB: { schoolTax: 2000 },
         QC: { qcOwnershipYears: 15, qcPotentialGrant: 500, qcPrecedingRollGrant: 120 },

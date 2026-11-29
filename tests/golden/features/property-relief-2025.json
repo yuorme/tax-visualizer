@@ -1437,6 +1437,712 @@
         "property-relief-not-modelled": "not-modelled"
       },
       "calc": "Separate Iqaluit and general-area awards remain unresolved; no numeric zero or NWT cap."
+    },
+    {
+      "id": "ns-income-33000",
+      "province": "NS",
+      "input": {
+        "income": 33000,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1400,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 33000 gives 1400; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-33001",
+      "province": "NS",
+      "input": {
+        "income": 33001,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1120,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 33001 gives 1120; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-37000",
+      "province": "NS",
+      "input": {
+        "income": 37000,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1120,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 37000 gives 1120; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-37001",
+      "province": "NS",
+      "input": {
+        "income": 37001,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 840,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 37001 gives 840; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-41000",
+      "province": "NS",
+      "input": {
+        "income": 41000,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 840,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 41000 gives 840; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-41001",
+      "province": "NS",
+      "input": {
+        "income": 41001,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 560,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 41001 gives 560; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-45000",
+      "province": "NS",
+      "input": {
+        "income": 45000,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 560,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 45000 gives 560; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-45001",
+      "province": "NS",
+      "input": {
+        "income": 45001,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 280,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 45001 gives 280; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-49000",
+      "province": "NS",
+      "input": {
+        "income": 49000,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 280,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 49000 gives 280; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-income-49001",
+      "province": "NS",
+      "input": {
+        "income": 49001,
+        "gis": 0,
+        "age": 40
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 >3500 bill column: shares 1/0.8/0.6/0.4/0.2 through 33000/37000/41000/45000/49000. Income 49001 gives 0; no senior receipt is needed for Halifax."
+    },
+    {
+      "id": "ns-current-tax-2500",
+      "province": "NS",
+      "input": {
+        "levy": 2500,
+        "income": 0,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      },
+      "calc": "2025/26 current tax cutoffs are inclusive at 2500 and 3500; first-band maximum on 2500 is 1200."
+    },
+    {
+      "id": "ns-current-tax-2500.02",
+      "province": "NS",
+      "input": {
+        "levy": 2500.02,
+        "income": 0,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1300
+      },
+      "calc": "2025/26 current tax cutoffs are inclusive at 2500 and 3500; first-band maximum on 2500.02 is 1300."
+    },
+    {
+      "id": "ns-current-tax-3500",
+      "province": "NS",
+      "input": {
+        "levy": 3500,
+        "income": 0,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1300
+      },
+      "calc": "2025/26 current tax cutoffs are inclusive at 2500 and 3500; first-band maximum on 3500 is 1300."
+    },
+    {
+      "id": "ns-current-tax-3500.02",
+      "province": "NS",
+      "input": {
+        "levy": 3500.02,
+        "income": 0,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1400
+      },
+      "calc": "2025/26 current tax cutoffs are inclusive at 2500 and 3500; first-band maximum on 3500.02 is 1400."
+    },
+    {
+      "id": "ns-floor-0-170",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 170,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 0, bill 170 gives 0. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-0-170.02",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 170.02,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0.02
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 0, bill 170.02 gives 0.02. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-0-1369",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 1369,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1199
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 0, bill 1369 gives 1199. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-0-1370",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 1370,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1200
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 0, bill 1370 gives 1200. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-35000-350",
+      "province": "NS",
+      "input": {
+        "income": 35000,
+        "levy": 350,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 35000, bill 350 gives 0. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-35000-351",
+      "province": "NS",
+      "input": {
+        "income": 35000,
+        "levy": 351,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 35000, bill 351 gives 1. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-35000-1300",
+      "province": "NS",
+      "input": {
+        "income": 35000,
+        "levy": 1300,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 950
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 35000, bill 1300 gives 950. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-35000-1310",
+      "province": "NS",
+      "input": {
+        "income": 35000,
+        "levy": 1310,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 35000, bill 1310 gives 960. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-39000-390",
+      "province": "NS",
+      "input": {
+        "income": 39000,
+        "levy": 390,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 39000, bill 390 gives 0. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-43000-430",
+      "province": "NS",
+      "input": {
+        "income": 43000,
+        "levy": 430,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 43000, bill 430 gives 0. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-floor-47000-470",
+      "province": "NS",
+      "input": {
+        "income": 47000,
+        "levy": 470,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 0
+      },
+      "calc": "Halifax floors REMAINING tax: min(published maximum times band share, max(0,bill-band floor)); income 47000, bill 470 gives 0. The floor is not deducted from every scheduled maximum."
+    },
+    {
+      "id": "ns-preceding-tax-1830",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 1830
+      },
+      "expect": {
+        "ns-senior-property-rebate": 365
+      },
+      "calc": "2025 NS refunds the 2024/25 table, cutoffs 2300/3300 and maxima 1100/1200/1300: prior exemption 1100; max(15,min(800,0.5*(1830-1100)))=365.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 1100
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-tax-2300",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 2300
+      },
+      "expect": {
+        "ns-senior-property-rebate": 600
+      },
+      "calc": "2025 NS refunds the 2024/25 table, cutoffs 2300/3300 and maxima 1100/1200/1300: prior exemption 1100; max(15,min(800,0.5*(2300-1100)))=600.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 1100
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-tax-2300.02",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 2300.02
+      },
+      "expect": {
+        "ns-senior-property-rebate": 550.01
+      },
+      "calc": "2025 NS refunds the 2024/25 table, cutoffs 2300/3300 and maxima 1100/1200/1300: prior exemption 1200; max(15,min(800,0.5*(2300.02-1200)))=550.01.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 1200
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-tax-3300",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 3300
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "2025 NS refunds the 2024/25 table, cutoffs 2300/3300 and maxima 1100/1200/1300: prior exemption 1200; max(15,min(800,0.5*(3300-1200)))=800.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 1200
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-tax-3300.02",
+      "province": "NS",
+      "input": {
+        "income": 0,
+        "levy": 3300.02
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "2025 NS refunds the 2024/25 table, cutoffs 2300/3300 and maxima 1100/1200/1300: prior exemption 1300; max(15,min(800,0.5*(3300.02-1300)))=800.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 1300
+        }
+      }
+    },
+    {
+      "id": "ns-current-versus-preceding",
+      "province": "NS",
+      "input": {
+        "levy": 1830,
+        "income": 35000
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 960,
+        "ns-senior-property-rebate": 475
+      },
+      "calc": "Current exemption is 1200*0.8=960; preceding is 1100*0.8=880. Rebate (1830-880)/2=475, not (1830-960)/2=435.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 880,
+          "priorPaidTax": 950
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-income-48000",
+      "province": "NS",
+      "input": {
+        "levy": 1000,
+        "income": 48000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 390
+      },
+      "calc": "2024/25 preceding income ends at 48000; at 48000, preceding exemption 220, so (1000-220)/2=390.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 220
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-income-48001",
+      "province": "NS",
+      "input": {
+        "levy": 1000,
+        "income": 48001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      },
+      "calc": "2024/25 preceding income ends at 48000; at 48001, preceding exemption 0, so (1000-0)/2=500.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 0
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-income-49000",
+      "province": "NS",
+      "input": {
+        "levy": 1000,
+        "income": 49000
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      },
+      "calc": "2024/25 preceding income ends at 48000; at 49000, preceding exemption 0, so (1000-0)/2=500.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 0
+        }
+      }
+    },
+    {
+      "id": "ns-preceding-income-49001",
+      "province": "NS",
+      "input": {
+        "levy": 1000,
+        "income": 49001
+      },
+      "expect": {
+        "ns-senior-property-rebate": 500
+      },
+      "calc": "2024/25 preceding income ends at 48000; at 49001, preceding exemption 0, so (1000-0)/2=500.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorMunicipalExemption": 0
+        }
+      }
+    },
+    {
+      "id": "ns-uncapped-non-gis",
+      "province": "NS",
+      "input": {
+        "homeValue": 10000000,
+        "income": 35000,
+        "age": 40,
+        "gis": 0
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 1120,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "2025/26 has no assessed-value cap. A non-GIS owner above 425000 still gets 1400*0.8=1120 on a 4000 bill."
+    },
+    {
+      "id": "ns-rebate-payment-0",
+      "province": "NS",
+      "input": {
+        "levy": 0,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 15
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 0: max(15,min(800,0.5*tax))=15; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-rebate-payment-29.98",
+      "province": "NS",
+      "input": {
+        "levy": 29.98,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 15
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 29.98: max(15,min(800,0.5*tax))=15; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-rebate-payment-30",
+      "province": "NS",
+      "input": {
+        "levy": 30,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 15
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 30: max(15,min(800,0.5*tax))=15; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-rebate-payment-30.02",
+      "province": "NS",
+      "input": {
+        "levy": 30.02,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 15.01
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 30.02: max(15,min(800,0.5*tax))=15.01; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-rebate-payment-1600",
+      "province": "NS",
+      "input": {
+        "levy": 1600,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 1600: max(15,min(800,0.5*tax))=800; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-rebate-payment-1600.02",
+      "province": "NS",
+      "input": {
+        "levy": 1600.02,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Qualifying 2025 provincial rebate on stated prior-paid tax 1600.02: max(15,min(800,0.5*tax))=800; minimum applies to payment, even with zero eligible paid tax."
+    },
+    {
+      "id": "ns-gis-prior-age-65",
+      "province": "NS",
+      "input": {
+        "age": 65,
+        "levy": 1600,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "Age 65 on December 31,2025 is age 64 at end of 2024. GIS claimant must already be 65 in that preceding bill year; rebate 0."
+    },
+    {
+      "id": "ns-gis-prior-age-66",
+      "province": "NS",
+      "input": {
+        "age": 66,
+        "levy": 1600,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Age 66 on December 31,2025 is age 65 at end of 2024. GIS claimant must already be 65 in that preceding bill year; rebate 800."
+    },
+    {
+      "id": "ns-allowance-minimum",
+      "province": "NS",
+      "input": {
+        "age": 60,
+        "gis": 0,
+        "allowance": 1,
+        "levy": 20,
+        "supplied": true
+      },
+      "expect": {
+        "ns-senior-property-rebate": 15
+      },
+      "calc": "Allowance at 60-64 qualifies separately from preceding-year GIS age; 20*50%=10 is raised to the 15 payment minimum."
+    },
+    {
+      "id": "ns-custom-gross",
+      "province": "NS",
+      "input": {
+        "levy": 1830,
+        "supplied": true
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 800
+      },
+      "calc": "Custom province-wide bill gets no automatic Halifax exemption; min(800,1830/2)=800."
+    },
+    {
+      "id": "ns-custom-net",
+      "province": "NS",
+      "input": {
+        "levy": 830,
+        "supplied": true,
+        "basis": "net",
+        "applied": {
+          "halifax-low-income-property-exemption": 1000,
+          "ns-senior-property-rebate": 0
+        }
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "city-bill-required",
+        "ns-senior-property-rebate": 415
+      },
+      "calc": "Gross levy restores 830+1000=1830, then prior municipal relief 1000 leaves the already-paid 830; rebate 415, with no second subtraction.",
+      "eligible": {
+        "ns-senior-property-rebate": {
+          "priorPaidTax": 830
+        }
+      }
+    },
+    {
+      "id": "ns-unrepresented-adult",
+      "province": "NS",
+      "input": {
+        "adults": 2
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": "incomplete",
+        "ns-senior-property-rebate": "incomplete"
+      },
+      "calc": "Prior gross income of the unrepresented adult is unknown; neither the municipal exemption nor default-city prior paid tax may be invented."
+    },
+    {
+      "id": "ns-all-resident-gross-income",
+      "province": "NS",
+      "input": {
+        "age": 40,
+        "ages": [40, 40],
+        "income": 37716,
+        "totalIncomes": [37716, 7062],
+        "gis": 0,
+        "homeValue": 2095740
+      },
+      "expect": {
+        "halifax-low-income-property-exemption": 560,
+        "ns-senior-property-rebate": 0
+      },
+      "calc": "All-resident gross income is 37716+7062=44778, in the 40% band through 45000. On a 4000 bill, 1400*0.4=560. First-person AFNI alone would wrongly give 840; assessment is uncapped."
     }
   ]
 }
