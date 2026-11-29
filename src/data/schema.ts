@@ -272,6 +272,22 @@ export const federalSchema = z.object({
       recoveryRate: rate,
     }),
   ).optional(),
+  publicPensionOneTimePayments: z
+    .array(
+      z.union([
+        program("oas-june-tax-free-payment", z.object({ amount, eligibilityMonth: z.number().int().min(1).max(12) })),
+        program(
+          "oas-older-seniors-taxable-grant",
+          z.object({
+            amount,
+            eligibilityMonth: z.number().int().min(1).max(12),
+            minimumYearEndAge: amount.int(),
+            latestBirthMonthAtMinimumAge: z.number().int().min(1).max(12),
+          }),
+        ),
+      ]),
+    )
+    .optional(),
   seniorCredits: z
     .object({
       age: ageCredit,

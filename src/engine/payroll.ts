@@ -252,6 +252,7 @@ export interface NetIncomeParts {
   provincialAssistance?: number;
   netFederalSupplements?: number; // line 14600, included in net income; line 25000 removes it from taxable
   oas?: number;
+  oasOneTimeTaxable?: number; // T4A code 205 / line 13000; outside the OAS repayment cap
   cppQpp?: number;
   oasRecovery?: number; // line 23500, including any supplement recovery; already in ded, never subtract twice
   retirementIncome?: number;
@@ -304,6 +305,7 @@ export function netIncomeParts(
   if (split > 0) parts.splitPension = split;
   else if (split < 0) parts.ded -= split;
   if (x.cppQpp !== undefined) parts.cppQpp = receipts.cppQpp;
+  if (receipts.oneTimeTaxable) parts.oasOneTimeTaxable = receipts.oneTimeTaxable;
   if (netFederalSupplements !== undefined) parts.netFederalSupplements = netFederalSupplements;
   // Line 14500 is Part I income for ITA 180.2; line 25000 is a later taxable-income deduction.
   if (provincialAssistance !== undefined) parts.provincialAssistance = provincialAssistance;
@@ -331,6 +333,7 @@ export function netIncomeTotal(n: NetIncomeParts): number {
     n.ded -
     n.enh +
     (n.oas ?? 0) +
+    (n.oasOneTimeTaxable ?? 0) +
     (n.cppQpp ?? 0) +
     (n.netFederalSupplements ?? 0) +
     (n.provincialAssistance ?? 0)

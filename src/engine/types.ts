@@ -165,6 +165,7 @@ export const blank = (ord: number): Person => ({ ord, oth: 0, cg: 0, ed: 0, nd: 
 export const retirementCashOf = (x: Person) => (x.retirementIncome ?? []).reduce((sum, r) => sum + r.amount, 0);
 export const cashOf = (x: Person, fed?: Federal) => {
   if (x.oas && !fed) throw new Error("OAS cash receipts require the selected year's federal data");
+  const receipts = fed ? publicPensionReceipts(fed, x) : undefined;
   return (
     x.ord +
     (x.selfEmployment ?? 0) +
@@ -174,7 +175,7 @@ export const cashOf = (x: Person, fed?: Federal) => {
     x.ed +
     x.nd +
     x.fd +
-    (fed ? publicPensionReceipts(fed, x).oas : 0) +
+    (receipts ? receipts.oas + receipts.oneTimeTaxable : 0) +
     (x.cppQpp ?? 0)
   );
 };

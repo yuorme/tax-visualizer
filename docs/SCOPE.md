@@ -138,11 +138,11 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   Alberta supplemental-credit sizing (#147) remains outside this change.
   See [verification](verification/17-senior-credits.md) and the [historical audit](verification/196-history/README.md).
 
-- OAS and CPP/QPP retirement income, **2025–2026** (#18): per-adult opt-in `oas` calculates full
+- OAS and CPP/QPP retirement income, **2019–2026** (#18, #199): per-adult opt-in `oas` calculates full
   resident OAS from published quarterly monthly amounts; `cppQpp` accepts annual gross retirement receipts.
   Both are additional cash and taxable income, so move any matching amounts out of `oth`, never copy them.
   Omitted inputs preserve legacy results; age alone does not opt in. OAS requires year-end age and birth month.
-  Receipts begin the month after turning 65; the higher published 75+ amount begins the month after turning 75.
+  Receipts begin the month after turning 65; from July 2022, the higher 75+ amount starts after the 75th birthday.
   Birthdays are resolved by month with no day-level exceptions. Full-year residence and commencement at 65
   are assumed; deferral, partial OAS, arrears and prior benefit overpayments remain unsupported.
   Current-year recovery is 15% above that year's threshold, capped at actual modelled OAS receipts plus any
@@ -153,17 +153,25 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   as their forms require. CARE's add-back does not change CCB or Quebec childcare family income.
   OAS is not a refundable credit; recovery withholding based on earlier returns is unknown, not a second charge.
   Neither receipt earns employment or pension-income credits, RRSP room, or changes payroll elections.
-  Published 2026 amounts and thresholds use provisional 2025 filing mechanics. Earlier years reject these inputs;
-  History back-fill is a separate issue to file at merge. Per-adult controls sit with #17's Retirement income receipts;
+  Published 2026 amounts and thresholds use provisional 2025 filing mechanics. All installed years accept these inputs.
+  Per-adult controls sit with #17's Retirement income receipts;
   the existing birth-year/month controls supply OAS age. Incomplete dates retain the opt-in but exclude OAS until
   complete; CPP/QPP amounts need no age. Tooltips explain coverage, birthday timing, recovery versus withholding,
   deferral/residency assumptions and avoiding duplicate Other income. The ledger identifies gross OAS, CPP/QPP,
   the recovery deduction already included in deductions, and recovery added once to federal tax. URL and saved-state
   migration preserve omission, explicit false and zero, and never move legacy Other income or infer benefits from age.
-  Selected older years retain the drafts but exclude the new fields with a notice; nominal and real history omit
-  unsupported years and state the coverage. Real history scales entered CPP/QPP; OAS uses each year's published data.
+  Nominal and real history cover all installed years, subject to the other active inputs' coverage. Real history
+  scales entered CPP/QPP; OAS and one-time payments use each year's published data and eligibility.
+  Separate programs award the 2020 tax-free $300 OAS payment to June pensioners (65th birthdays through May),
+  and the 2021 taxable $500 grant to June pensioners who are 75 by June 2022 (including year-end age 74 with
+  January–June birthdays). The grant increases income and recovery income, but never the repayment cap.
+  The tax-free payment is a cash benefit, outside net/taxable income and the repayment cap. The ledger identifies
+  both. Do not also enter the grant in Other income. CRB repayments remain unsupported in 2020–2021.
+  A visible notice on 2020–2023 OAS results identifies excluded temporary senior payments and provincial top-ups.
+  The GIS/Allowance one-time payment belongs to #203 and is not implemented by #199.
   GIS (#19), splitting (#20) and seniors' supplements (#21) are covered elsewhere.
-  See [verification and rule coverage](verification/18-oas-cpp.md).
+  See [verification and rule coverage](verification/18-oas-cpp.md) and
+  [historical calculations](verification/199-history/README.md).
 
 - Automatic pension income splitting, **2025–2026, all thirteen jurisdictions** (#20): couples with typed
   eligible pension receipts get a separate election for each province, with zero and both transfer directions
@@ -254,8 +262,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   `federal.payroll.employeeRetirement`, or an age at or below the contribution start age, uses ordinary
   CPP/QPP for that person and says so beside the results. When any person has retirement inputs, the
   historical view leaves out those years, and says which in its tooltip. Real mode needs published annual
-  CPI as well. Age/pension credits and typed retirement income also cover 2019–2026 (#196); public pensions,
-  GIS, supplements and pension splitting retain their separate coverage limits.
+  CPI as well. Age/pension credits, typed retirement income and OAS/CPP receipts also cover 2019–2026
+  (#196, #199); GIS, supplements and pension splitting retain their separate coverage limits.
   #17 omits unset retirement fields: `age: null` activates the path and throws, and any
   supplied valid age is accepted for historical payroll even at zero pay. Childcare's nullable drafts cannot
   be passed through as adult ages.
@@ -388,7 +396,7 @@ points. Individual provincial and territorial programs beyond the ones it measur
 built.
 - Federal and provincial age amounts and pension income credit: implemented for 2019–2026 above (#17, #196).
 - OAS with recovery tax and the 10% increase at 75, plus CPP/QPP retirement income: implemented for
-  2025–2026 above, including page controls. GIS and the Allowance are also implemented for 2025–2026 above,
+  2019–2026 above, including page controls. GIS and the Allowance are also implemented for 2025–2026 above,
   including page controls; historical back-fill remains separate.
 - Pension income splitting: implemented for 2025–2026 below; historical back-fill remains separate.
 - Provincial seniors' supplements (Ontario GAINS, Alberta Seniors Benefit, BC Senior's Supplement,
@@ -420,7 +428,7 @@ For now:
   credits matter for seniors but depend on what each household spends; size them with the 0.1-point rule if
   they come up again.
 - One-time government payments, such as the June 2026 GST/HST credit top-up (50% of the 2025-26 credit). The
-  model counts only recurring programs.
+  exceptions are the 2020 OAS payment and 2021 older-seniors grant described above; other one-time support is excluded.
 - Smaller programs: Manitoba's child benefit for very low incomes, Newfoundland and Labrador's prenatal–early
   childhood supplement, Nunavut's territorial workers' supplement, the Workers Benefit disability supplement,
   the Northern Ontario energy credit, Quebec's northern-village supplement.

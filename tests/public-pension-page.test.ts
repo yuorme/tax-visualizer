@@ -70,10 +70,12 @@ test("unsupported years and incomplete dates gate only new pension inputs, prese
   const person = { ...blank(0), oth: 40000, oas: true, cppQpp: 10000 };
   const birth = normalizeRetirement({ birthYear: 1950, birthMonth: 6 });
   const years = context.years.map(loadYear);
-  assert.deepEqual(publicPensionYears(years), [2025, 2026]);
-  assert.deepEqual(withSeniorIncome(person, years[0]), { ...blank(0), oth: 40000 });
-  assert.match(publicPensionGate([person], years[0], [2025, 2026]), /2025 and 2026 only.*2024 results exclude/);
-  for (const data of years.slice(1)) {
+  assert.deepEqual(publicPensionYears(years), context.years);
+  const unsupported = structuredClone(years[0]);
+  delete unsupported.federal.publicPensions;
+  assert.deepEqual(withSeniorIncome(person, unsupported), { ...blank(0), oth: 40000 });
+  assert.match(publicPensionGate([person], unsupported, [2025, 2026]), /2025 and 2026 only.*2024 results exclude/);
+  for (const data of years) {
     assert.deepEqual(withSeniorIncome(person, data), { ...blank(0), oth: 40000, cppQpp: 10000 });
     assert.match(publicPensionGate([person], data, [2025, 2026]), /Enter both birth year and month/);
     const applied = withRetirement(person, birth, data);

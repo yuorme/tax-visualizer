@@ -54,6 +54,7 @@ function assertRegisteredLedger(source: string) {
       "refundableCredits: refund,",
       "gisAllowance: gisAllowance?.total ?? 0,",
       "provincialCashSupplements: provincialSupplements?.total ?? 0,",
+      "publicPensionTaxFreePayments,",
     ],
   );
   assert.match(
@@ -216,6 +217,30 @@ for (const year of listYears()) {
     }
   });
 }
+
+test("one-time pension terms stay inside Quebec election bounds before historical splitting is enabled", () => {
+  for (const historicalYear of [2020, 2021]) {
+    // Exercise the new programs with supported search rules; #258 owns historical splitting.
+    const y = structuredClone(loadYear(2025));
+    y.federal.publicPensionOneTimePayments = loadYear(historicalYear).federal.publicPensionOneTimePayments;
+    const p = y.provinces.find(p => p.code === "QC");
+    assert.ok(p);
+    const hh = input([
+      includesRetirement(12000, 76, { oas: true, cppQpp: 12000, oth: 80000 }),
+      includesRetirement(2000, 74, { oas: true, birthMonth: 7 }),
+    ]);
+    const baseline = householdAtPensionElection(y, p, hh, { federal: 0 });
+    const limits = pensionElectionBounds(y.federal, p, hh.people);
+    const objective = quebecElectionCostBound(y, p, hh, hh.people, baseline, limits.federal, 0);
+    for (const federal of [0, 2000, 6000])
+      for (const provincial of [0, 2000, 6000]) {
+        const expected: number = householdAtPensionElection(y, p, hh, { federal, provincial }).netTotal;
+        const bound = objective(new Bound(federal), new Bound(provincial));
+        assert.ok(Math.abs(bound.center - expected) < 1e-8, `${historicalYear}: ${bound.center} != ${expected}`);
+        assert.ok(bound.low <= expected && bound.high >= expected);
+      }
+  }
+});
 
 function checkCentLattice(year: number, hh: Household, expectedPairs?: number) {
   const y = loadYear(year);

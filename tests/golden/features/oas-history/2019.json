@@ -1,0 +1,2586 @@
+{
+  "defaults": {
+    "active": 0,
+    "spouse": false,
+    "adults": 1,
+    "kids": 0,
+    "under6": 0,
+    "useBpa": false,
+    "whRate": 0,
+    "useCredits": false,
+    "homeValue": 0,
+    "rent": 0,
+    "monthlySpending": 0
+  },
+  "cases": [
+    {
+      "id": "2019-BC-ordinary",
+      "year": 2019,
+      "province": "BC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-BC-older",
+      "year": 2019,
+      "province": "BC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-BC-recovery",
+      "year": 2019,
+      "province": "BC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-AB-ordinary",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-AB-older",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-AB-recovery",
+      "year": 2019,
+      "province": "AB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-SK-ordinary",
+      "year": 2019,
+      "province": "SK",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-SK-older",
+      "year": 2019,
+      "province": "SK",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-SK-recovery",
+      "year": 2019,
+      "province": "SK",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-MB-ordinary",
+      "year": 2019,
+      "province": "MB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-MB-older",
+      "year": 2019,
+      "province": "MB",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-MB-recovery",
+      "year": 2019,
+      "province": "MB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-ordinary",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-older",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-recovery",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-ordinary",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2413.7767,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 12000.0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-older",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 910.7767,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-recovery",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 17780.7154,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 92728.33,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NB-ordinary",
+      "year": 2019,
+      "province": "NB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NB-older",
+      "year": 2019,
+      "province": "NB",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NB-recovery",
+      "year": 2019,
+      "province": "NB",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NS-ordinary",
+      "year": 2019,
+      "province": "NS",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NS-older",
+      "year": 2019,
+      "province": "NS",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NS-recovery",
+      "year": 2019,
+      "province": "NS",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-PE-ordinary",
+      "year": 2019,
+      "province": "PE",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-PE-older",
+      "year": 2019,
+      "province": "PE",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-PE-recovery",
+      "year": 2019,
+      "province": "PE",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NL-ordinary",
+      "year": 2019,
+      "province": "NL",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NL-older",
+      "year": 2019,
+      "province": "NL",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NL-recovery",
+      "year": 2019,
+      "province": "NL",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-YT-ordinary",
+      "year": 2019,
+      "province": "YT",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-YT-older",
+      "year": 2019,
+      "province": "YT",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-YT-recovery",
+      "year": 2019,
+      "province": "YT",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NT-ordinary",
+      "year": 2019,
+      "province": "NT",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NT-older",
+      "year": 2019,
+      "province": "NT",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NT-recovery",
+      "year": 2019,
+      "province": "NT",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NU-ordinary",
+      "year": 2019,
+      "province": "NU",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 7,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 19271.67,
+        "list.0.tiP": 19271.67,
+        "list.0.cash": 19271.67,
+        "list.0.fed": 2890.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 19271.67,
+        "famNet": 19271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NU-older",
+      "year": 2019,
+      "province": "NU",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-NU-recovery",
+      "year": 2019,
+      "province": "NU",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000,
+            "oth": 80728.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 100000.0,
+        "famNet": 96637.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-64-6",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 0.0,
+        "list.0.tiP": 0.0,
+        "list.0.cash": 0.0,
+        "list.0.fed": 0.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 0.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 0.0,
+        "famNet": 0.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-65-1",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 6670.22,
+        "list.0.tiP": 6670.22,
+        "list.0.cash": 6670.22,
+        "list.0.fed": 1000.533,
+        "list.0.breakdown.publicPensions.oas": 6670.22,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 6670.22,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 6670.22,
+        "famNet": 6670.22,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-65-5",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 5,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 4264.42,
+        "list.0.tiP": 4264.42,
+        "list.0.cash": 4264.42,
+        "list.0.fed": 639.663,
+        "list.0.breakdown.publicPensions.oas": 4264.42,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 4264.42,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 4264.42,
+        "famNet": 4264.42,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-65-6",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 3662.97,
+        "list.0.tiP": 3662.97,
+        "list.0.cash": 3662.97,
+        "list.0.fed": 549.4455,
+        "list.0.breakdown.publicPensions.oas": 3662.97,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 3662.97,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 3662.97,
+        "famNet": 3662.97,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-65-12",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 12,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 0.0,
+        "list.0.tiP": 0.0,
+        "list.0.cash": 0.0,
+        "list.0.fed": 0.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 0.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 0.0,
+        "famNet": 0.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-75-6",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-75-7",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 7,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-birthday-75-12",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 12,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 1090.7505,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-threshold--1",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70307.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77579.0,
+        "list.0.tiP": 77579.0,
+        "list.0.cash": 77579.0,
+        "list.0.fed": 13284.045,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77579.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 77579.0,
+        "famNet": 77579.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-cap--1",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118785.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118785.28,
+        "list.0.tiP": 118785.28,
+        "list.0.cash": 126056.8,
+        "list.0.fed": 30296.7978,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.52,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126056.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.52,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 126056.8,
+        "famNet": 118785.28,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-threshold-0",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70308.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77580.0,
+        "list.0.tiP": 77580.0,
+        "list.0.cash": 77580.0,
+        "list.0.fed": 13284.25,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77580.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 77580.0,
+        "famNet": 77580.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-cap-0",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118786.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118786.13,
+        "list.0.tiP": 118786.13,
+        "list.0.cash": 126057.8,
+        "list.0.fed": 30297.1688,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126057.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.67,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 126057.8,
+        "famNet": 118786.13,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-threshold-1",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70309.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77580.85,
+        "list.0.tiP": 77580.85,
+        "list.0.cash": 77581.0,
+        "list.0.fed": 13284.5742,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.15,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77581.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.15,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 77581.0,
+        "famNet": 77580.85,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-cap-1",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118787.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118787.13,
+        "list.0.tiP": 118787.13,
+        "list.0.cash": 126058.8,
+        "list.0.fed": 30297.4288,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126058.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.67,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 126058.8,
+        "famNet": 118787.13,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-cpp-only",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "cppQpp": 30000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 30000.0,
+        "list.0.tiP": 30000.0,
+        "list.0.cash": 30000.0,
+        "list.0.fed": 4500.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 30000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 30000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 30000.0,
+        "famNet": 30000.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-opt-out",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": false,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 12000.0,
+        "list.0.tiP": 12000.0,
+        "list.0.cash": 12000.0,
+        "list.0.fed": 1800.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 12000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "cash": 12000.0,
+        "famNet": 12000.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-ON-couple",
+      "year": 2019,
+      "province": "ON",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 92728.33
+          },
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": true,
+        "adults": 2
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 20629.725,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 0,
+        "list.1.ti": 19271.67,
+        "list.1.tiP": 19271.67,
+        "list.1.cash": 19271.67,
+        "list.1.fed": 2890.7505,
+        "list.1.breakdown.publicPensions.oas": 7271.67,
+        "list.1.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.1.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.1.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.1.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.1.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.1.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.1.breakdown.healthServicesFund.income": 0,
+        "cash": 119271.67,
+        "famNet": 115908.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-64-6",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 64,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 0.0,
+        "list.0.tiP": 0.0,
+        "list.0.cash": 0.0,
+        "list.0.fed": 0.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 0.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 0.0,
+        "famNet": 0.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-65-1",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 1,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 6670.22,
+        "list.0.tiP": 6670.22,
+        "list.0.cash": 6670.22,
+        "list.0.fed": 835.4451,
+        "list.0.breakdown.publicPensions.oas": 6670.22,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 6670.22,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 6670.22,
+        "famNet": 6670.22,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-65-5",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 5,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 4264.42,
+        "list.0.tiP": 4264.42,
+        "list.0.cash": 4264.42,
+        "list.0.fed": 534.1186,
+        "list.0.breakdown.publicPensions.oas": 4264.42,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 4264.42,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 4264.42,
+        "famNet": 4264.42,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-65-6",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 3662.97,
+        "list.0.tiP": 3662.97,
+        "list.0.cash": 3662.97,
+        "list.0.fed": 458.787,
+        "list.0.breakdown.publicPensions.oas": 3662.97,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 3662.97,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 3662.97,
+        "famNet": 3662.97,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-65-12",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 65,
+            "birthMonth": 12,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 0.0,
+        "list.0.tiP": 0.0,
+        "list.0.cash": 0.0,
+        "list.0.fed": 0.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 0.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 0.0,
+        "famNet": 0.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-75-6",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 6,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 910.7767,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-75-7",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 7,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 910.7767,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-birthday-75-12",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 75,
+            "birthMonth": 12,
+            "oas": true
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 7271.67,
+        "list.0.tiP": 7271.67,
+        "list.0.cash": 7271.67,
+        "list.0.fed": 910.7767,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 0.0,
+        "cash": 7271.67,
+        "famNet": 7271.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-threshold--1",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70307.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77579.0,
+        "list.0.tiP": 77579.0,
+        "list.0.cash": 77579.0,
+        "list.0.fed": 11092.1776,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77579.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 70307.33,
+        "cash": 77579.0,
+        "famNet": 77579.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-cap--1",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118785.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118785.28,
+        "list.0.tiP": 118785.28,
+        "list.0.cash": 126056.8,
+        "list.0.fed": 26497.627,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.52,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126056.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.52,
+        "list.0.breakdown.healthServicesFund.income": 118785.13,
+        "cash": 126056.8,
+        "famNet": 118785.28,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-threshold-0",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70308.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77580.0,
+        "list.0.tiP": 77580.0,
+        "list.0.cash": 77580.0,
+        "list.0.fed": 11092.3488,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77580.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 70308.33,
+        "cash": 77580.0,
+        "famNet": 77580.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-cap-0",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118786.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118786.13,
+        "list.0.tiP": 118786.13,
+        "list.0.cash": 126057.8,
+        "list.0.fed": 26497.9615,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126057.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.67,
+        "list.0.breakdown.healthServicesFund.income": 118786.13,
+        "cash": 126057.8,
+        "famNet": 118786.13,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-threshold-1",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 70309.33
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 77580.85,
+        "list.0.tiP": 77580.85,
+        "list.0.cash": 77581.0,
+        "list.0.fed": 11092.6442,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.15,
+        "list.0.breakdown.publicPensions.recoveryIncome": 77581.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.15,
+        "list.0.breakdown.healthServicesFund.income": 70309.33,
+        "cash": 77581.0,
+        "famNet": 77580.85,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-cap-1",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 118787.13
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 118787.13,
+        "list.0.tiP": 118787.13,
+        "list.0.cash": 126058.8,
+        "list.0.fed": 26498.1786,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 7271.67,
+        "list.0.breakdown.publicPensions.recoveryIncome": 126058.8,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 7271.67,
+        "list.0.breakdown.healthServicesFund.income": 118787.13,
+        "cash": 126058.8,
+        "famNet": 118787.13,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-cpp-only",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "cppQpp": 30000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 30000.0,
+        "list.0.tiP": 30000.0,
+        "list.0.cash": 30000.0,
+        "list.0.fed": 3757.5,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 30000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 30000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 30000.0,
+        "cash": 30000.0,
+        "famNet": 30000.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-opt-out",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": false,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": false,
+        "adults": 1
+      },
+      "expected": {
+        "list.0.ti": 12000.0,
+        "list.0.tiP": 12000.0,
+        "list.0.cash": 12000.0,
+        "list.0.fed": 1503.0,
+        "list.0.breakdown.publicPensions.oas": 0.0,
+        "list.0.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 12000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.0.breakdown.healthServicesFund.income": 12000.0,
+        "cash": 12000.0,
+        "famNet": 12000.0,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    },
+    {
+      "id": "2019-QC-couple",
+      "year": 2019,
+      "province": "QC",
+      "household": {
+        "people": [
+          {
+            "age": 74,
+            "birthMonth": 6,
+            "oas": true,
+            "oth": 92728.33
+          },
+          {
+            "age": 76,
+            "birthMonth": 6,
+            "oas": true,
+            "cppQpp": 12000
+          }
+        ],
+        "spouse": true,
+        "adults": 2
+      },
+      "expected": {
+        "list.0.ti": 96637.0,
+        "list.0.tiP": 96637.0,
+        "list.0.cash": 100000.0,
+        "list.0.fed": 17780.7154,
+        "list.0.breakdown.publicPensions.oas": 7271.67,
+        "list.0.breakdown.publicPensions.cppQpp": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.0.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.0.breakdown.publicPensions.recoveryTax": 3363.0,
+        "list.0.breakdown.publicPensions.recoveryIncome": 100000.0,
+        "list.0.breakdown.publicPensions.recoveryDeduction": 3363.0,
+        "list.0.breakdown.healthServicesFund.income": 92728.33,
+        "list.1.ti": 19271.67,
+        "list.1.tiP": 19271.67,
+        "list.1.cash": 19271.67,
+        "list.1.fed": 2413.7767,
+        "list.1.breakdown.publicPensions.oas": 7271.67,
+        "list.1.breakdown.publicPensions.cppQpp": 12000.0,
+        "list.1.breakdown.publicPensions.oneTimeTaxable": 0.0,
+        "list.1.breakdown.publicPensions.oneTimeTaxFree": 0.0,
+        "list.1.breakdown.publicPensions.recoveryTax": 0.0,
+        "list.1.breakdown.publicPensions.recoveryIncome": 19271.67,
+        "list.1.breakdown.publicPensions.recoveryDeduction": 0.0,
+        "list.1.breakdown.healthServicesFund.income": 12000.0,
+        "cash": 119271.67,
+        "famNet": 115908.67,
+        "benefits": 0.0,
+        "breakdown.publicPensionTaxFreePayments": 0.0
+      }
+    }
+  ]
+}

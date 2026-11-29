@@ -10,6 +10,7 @@ export interface HouseholdTaxTerms<Amount> {
   refundableCredits: Amount;
   gisAllowance: Amount;
   provincialCashSupplements: Amount;
+  publicPensionTaxFreePayments: Amount;
 }
 
 const refundableCreditKeys = ["incomeTested", "childcare", "seniors", "property"] as const;
@@ -38,7 +39,7 @@ export function householdBenefits<Amount>(
 ) {
   return add(
     add(add(add(terms.federalChildBenefit, terms.provincialChildBenefit), terms.refundableCredits), terms.gisAllowance),
-    terms.provincialCashSupplements,
+    add(terms.provincialCashSupplements, terms.publicPensionTaxFreePayments),
   );
 }
 

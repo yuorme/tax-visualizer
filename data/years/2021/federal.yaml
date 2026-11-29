@@ -1,5 +1,5 @@
 # Federal parameters for 2021. Recurring benefits use July 2021–June 2022 amounts, applied to current-year
-# income. Extraordinary pandemic-support payments (including the young-child supplement) are excluded.
+# income. The older-seniors grant is separate; other pandemic support (including the young-child supplement) is excluded.
 # Calendar-year carbon records are in each province.
 year: 2021
 
@@ -128,7 +128,47 @@ childcare:
     benefitChildUnder: 18
     benefitYoungUnder: 6
 
+# ESDC quarterly OAS tables; CRA resident worksheet and income guide.
+publicPensions:
+  program: oas-current-year-recovery
+  params:
+    minimumAge: 65
+    increasedAge: 75
+    effectiveMonthOffset: 1
+    quarterlyMonthly:
+      - [615.37, 615.37]
+      - [618.45, 618.45]
+      - [626.49, 626.49]
+      - [635.26, 635.26]
+    recoveryThreshold: 79845
+    recoveryRate: 0.15
+
+publicPensionOneTimePayments:
+  - program: oas-older-seniors-taxable-grant
+    params:
+      amount: 500
+      eligibilityMonth: 6
+      minimumYearEndAge: 74
+      latestBirthMonthAtMinimumAge: 6
+
+
 sources:
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-8.html
+  - label: "OAS Act: eligibility, commencement and age-75 timing"
+    url: https://laws-lois.justice.gc.ca/eng/acts/O-9/section-3.html
+  - label: "OAS history: 199-fed-t4a"
+    url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/understand-your-tax-slips/t4-slips/t4a-slip.html
+  - label: "OAS history: 199-fed-older-seniors"
+    url: https://www.canada.ca/en/employment-social-development/corporate/reports/departmental-results/2022-2023/transfer-payment-programs.html
+  - label: "OAS history: 199-fed-oas-q3"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-july-september.html
+  - label: "OAS history: 199-fed-oas-q2"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-april-june.html
+  - label: "OAS history: 199-fed-oas-q1"
+    url: https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2021-quarterly-january-march.html
   - label: "2021 FED senior credits — 196-fed-worksheet"
     url: https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-21e.pdf
   - label: "2021 FED senior credits — 196-fed-s2"
