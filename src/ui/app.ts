@@ -27,7 +27,7 @@ import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.t
 import { CalculationClient } from "./calculation-client.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
-import { detailLevels } from "./detail-levels.ts";
+import { type AdvancedSetting, detailLevels } from "./detail-levels.ts";
 import {
   type DrivingUnits,
   displayDistance,
@@ -56,6 +56,7 @@ import { provinceFlags, setProvinceFlag } from "./province-flags.ts";
 import {
   normalizeRetirement,
   normalizeRetirements,
+  RETIREMENT_DATES,
   type Retirement,
   type RetirementHistory,
   retirementActive,
@@ -748,7 +749,7 @@ const provOptions = (skip: string) =>
 const provCodes = () =>
   [...P]
     .sort((a, b) => a.c.localeCompare(b.c))
-    .map(p => `<option value="${p.c}" title="${p.n}" aria-label="${p.n}">${p.c}</option>`)
+    .map(p => `<option value="${p.c}" title="${p.n}" aria-label="${p.c} ${p.n}">${p.c}</option>`)
     .join("");
 const homeSel = $<HTMLSelectElement>("home"),
   destSel = $<HTMLSelectElement>("dest");
@@ -767,7 +768,7 @@ P.forEach(p => {
   const c = document.createElement("li");
   c.className = "col";
   c.id = `col-${p.c}`;
-  c.innerHTML = `<div class="col-plot"><span class="cv"></span><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
+  c.innerHTML = `<div class="col-plot"><span class="cv"></span><button type="button" class="net-bar" tabindex="-1"></button><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
     <div class="code" title="${p.n}"><img class="province-flag" src="${provinceFlags[p.c]}" data-province="${p.c}" alt="" aria-hidden="true" width="72" height="52">${p.c}${p.qc ? "<sup>†</sup>" : ""}</div><div class="cm"></div><div class="tag"></div>`;
   colsEl.appendChild(c);
 });
@@ -917,7 +918,15 @@ function segTip(p: ProvView, r: Result, c: Seg) {
     <span class="t-sub t-num">Net total: ${money(r.total)} · ${pct(r.avg)} of income</span>`;
 }
 
-const narrow = matchMedia("(max-width: 520px)"); // phone: compact chart labels
+// Compact chart labels when the results pane, not the window, is narrow (a phone, or a narrow desktop pane).
+const narrow = { matches: false };
+new ResizeObserver(entries => {
+  const matches = entries[0].contentRect.width <= 520;
+  if (matches !== narrow.matches) {
+    narrow.matches = matches;
+    render();
+  }
+}).observe($("results-pane"));
 const RELIEF_STATE = {
   modelled: "",
   incomplete: "Incomplete",
@@ -1251,7 +1260,24 @@ async function renderPage(revision: number) {
           : kMoney(r.total)
         : pct(r.avg);
     // Net figure: above the column, or below the benefit band when benefits exceed tax
-    cv.style.bottom = val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, top(r)))}% + 4px)`;
+    cv.style.setProperty(
+      "--cv-stack",
+      val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, top(r)))}% + 4px)`,
+    );
+    cv.style.setProperty(
+      "--cv-net",
+      val(r) < 0 ? `calc(${pos(val(r))}% - 18px)` : `calc(${pos(Math.max(0, val(r)))}% + 4px)`,
+    );
+    // Net bar: the compact (pinned) chart draws only this; elsewhere it is the keyboard stop for the column.
+    const net = qs<HTMLButtonElement>(el, ".net-bar");
+    net.style.bottom = `${pos(Math.min(0, val(r)))}%`;
+    net.style.height = `${(Math.abs(val(r)) / span) * 100}%`;
+    const role = p.c === home ? " (home)" : p.c === dest ? " (destination)" : "";
+    net.setAttribute("aria-label", `${p.n}${role}: ${money(r.total)} net tax, ${pct(r.avg)} of income`);
+    segTips.set(
+      net,
+      `<b>${p.n}${role}</b><span class="t-num">${money(r.total)} net tax · ${pct(r.avg)} of income</span><span class="t-sub t-num">Marginal rate ${pct(r.marg)}</span>`,
+    );
     qs(el, ".cm").textContent = narrow.matches ? (r.marg * 100).toFixed(1) : pct(r.marg);
     el.classList.toggle("is-home", p.c === home);
     el.classList.toggle("is-dest", p.c === dest);
@@ -1261,6 +1287,14 @@ async function renderPage(revision: number) {
       `${p.n}${p.c === home ? " (home)" : p.c === dest ? " (destination)" : ""}: net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`,
     );
   });
+  // One Tab stop for the chart: the home column; arrow keys move between columns.
+  for (const b of colsEl.querySelectorAll<HTMLElement>(".net-bar"))
+    if (document.activeElement !== b) b.tabIndex = closest(b, ".col")?.id === `col-${home}` ? 0 : -1;
+  const homeRow = rowFor(res, home).r,
+    destRow = rowFor(res, dest).r;
+  const fig = (x: Result) => (usd ? money(x.total) : pct(x.avg));
+  $("headline").innerHTML =
+    `<span class="hl-home">${prov(home).n} <b class="hl-fig">${fig(homeRow)}</b></span><span class="hl-sep">vs</span><span class="hl-dest">${prov(dest).n} <b class="hl-fig">${fig(destRow)}</b></span>`;
   if (tipFor && segTips.get(tipFor) && tipFor.closest(".col")) showTip(tipFor); // keep an open segment tip current
 
   const two = people.length === 2,
@@ -1389,10 +1423,19 @@ async function renderPage(revision: number) {
   const incSum = anyInc ? (incNet < 0 ? `−${kMoney(-incNet)}` : kMoney(incNet)) : "";
   tabSum("income", anyInc ? incSum : "none", anyInc);
   const anyRet = retAmt > 0;
+  const monthNeeded = retirements.some(e => e?.birthYear != null && e.birthMonth == null);
   tabSum(
     "retirement",
-    anyAge ? (anyRet ? `${kMoney(retAmt)} + age` : "age set") : anyRet ? kMoney(retAmt) : "none",
-    anyRet || anyAge,
+    monthNeeded
+      ? "birth month needed"
+      : anyAge
+        ? anyRet
+          ? `${kMoney(retAmt)} + age`
+          : "age set"
+        : anyRet
+          ? kMoney(retAmt)
+          : "none",
+    anyRet || anyAge || monthNeeded,
   );
   tabSum(
     "home",
@@ -1408,7 +1451,13 @@ async function renderPage(revision: number) {
   // Either switch being off changes every column, so the summary says so in the highlight colour.
   tabSum(
     "credits",
-    !useBpa && !useCredits ? "both off" : !useBpa ? "BPA off" : !useCredits ? "refunds off" : kMoney(H.r.refund),
+    !useBpa && !useCredits
+      ? "personal amounts and refunds off"
+      : !useBpa
+        ? "personal amounts off"
+        : !useCredits
+          ? "refunds off"
+          : kMoney(H.r.refund),
     !useBpa || !useCredits || H.r.refund > 0.5,
   );
   if (DRIVING) renderDriving(H);
@@ -1707,11 +1756,11 @@ function renderDetail(res: Row[], order: Row[]) {
       <p class="result-summary">${sub}</p>
     </div>
     <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th></th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
+      <thead><tr><th><span class="sr-only">Item</span></th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <div class="views">
-      <h4>Income tax detail${two ? ` for ${active ? "Partner" : "you"}` : ""}${spouseNote ? comparisonInfo("spouse and dependant amounts", spouseNote) : ""}</h4>
+      <h3>Income tax detail${two ? ` for ${active ? "Partner" : "you"}` : ""}${spouseNote ? comparisonInfo("spouse and dependant amounts", spouseNote) : ""}</h3>
       <fieldset class="seg" aria-label="Province for income tax detail">
         <button type="button" data-view="home" aria-pressed="${view !== "dest"}">${H.p.n}</button>
         <button type="button" data-view="dest" aria-pressed="${view === "dest"}">${D.p.n}</button>
@@ -2516,7 +2565,7 @@ function hideTip() {
   tip.hidden = true;
   tipFor = null;
 }
-const tipTarget = (t: EventTarget | null) => closest(t, ".info") || closest(t, ".stack i, .col .ben");
+const tipTarget = (t: EventTarget | null) => closest(t, ".info") || closest(t, ".stack i, .col .ben, .net-bar");
 document.addEventListener("pointerover", e => {
   const b = tipTarget(e.target);
   if (b && e.pointerType === "mouse") showTip(b);
@@ -2527,17 +2576,17 @@ document.addEventListener("pointerout", e => {
     hideTip();
 });
 document.addEventListener("focusin", e => {
-  const b = closest(e.target, ".info");
+  const b = closest(e.target, ".info, .net-bar");
   if (b) showTip(b);
 });
 document.addEventListener("focusout", e => {
-  if (closest(e.target, ".info")) hideTip();
+  if (closest(e.target, ".info, .net-bar")) hideTip();
 });
 document.addEventListener(
   "click",
   e => {
     const b = closest(e.target, ".info");
-    const seg = closest(e.target, ".stack i, .col .ben");
+    const seg = closest(e.target, ".stack i, .col .ben, .net-bar");
     if (b) {
       e.preventDefault();
       e.stopPropagation();
@@ -2550,6 +2599,18 @@ document.addEventListener(
 );
 document.addEventListener("keydown", e => {
   if (e.key === "Escape" && tipFor) hideTip();
+});
+colsEl.addEventListener("keydown", e => {
+  const bars = [...colsEl.querySelectorAll<HTMLElement>(".net-bar")];
+  const i = bars.indexOf(document.activeElement as HTMLElement);
+  if (i < 0) return;
+  const next =
+    e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? -1 : null;
+  if (next === null) return;
+  e.preventDefault();
+  const to = bars.at(next) ?? bars[i];
+  for (const b of bars) b.tabIndex = b === to ? 0 : -1;
+  to.focus();
 });
 addEventListener(
   "scroll",
@@ -2565,7 +2626,6 @@ addEventListener("resize", () => {
 onDoubleTap($("cg"), resetCg);
 onDoubleTap($("cg-range"), resetCg);
 fillSelects();
-narrow.addEventListener?.("change", () => render());
 homeSel.addEventListener("change", () => {
   home = homeSel.value;
   propOverride = null;
@@ -2612,5 +2672,48 @@ $("history-nominal").addEventListener("click", () => {
 });
 rentIn.value = rent.toLocaleString("en-CA");
 showTab();
-detailLevels();
+/** Advanced-level values in this scenario, per tab, for every adult: what Basic must still name. */
+function advancedSettings(): Record<string, AdvancedSetting[]> {
+  const two = people.length === 2;
+  const own = (i: number, label: string) => (two ? `${NAMES[i]} · ${label}` : label);
+  const income: AdvancedSetting[] = [],
+    retirement: AdvancedSetting[] = [],
+    homeTab: AdvancedSetting[] = [],
+    driving: AdvancedSetting[] = [];
+  people.forEach((person, i) => {
+    const portfolio = portfolioOf(i)?.view === "portfolio";
+    if (portfolio) income.push({ label: own(i, "portfolio entry"), id: "invest-view-portfolio", person: i });
+    else {
+      if (person.nd) income.push({ label: own(i, "non-eligible dividends"), id: "nd", person: i });
+      if (person.fd) income.push({ label: own(i, "foreign dividends"), id: "fd", person: i });
+    }
+    const entry = retirementOf(i);
+    if (entry && RETIREMENT_DATES.some(key => entry[key].year !== null || entry[key].month !== null))
+      retirement.push({ label: own(i, "pension and CPP/QPP dates"), id: "ret-pensionSince-month", person: i });
+    if (entry?.weights) retirement.push({ label: own(i, "monthly pay timing"), id: "", person: i });
+  });
+  // Withholding only matters when someone has foreign dividends (entered, or from a portfolio).
+  const foreign = people.some((p, i) => p.fd || portfolioOf(i)?.view === "portfolio");
+  if (whRate !== TREATY_WH && foreign) income.push({ label: "foreign withholding rate", id: "wh", person: null });
+  if (tenure === "own") {
+    if (propertyTaxBill !== null)
+      homeTab.push({ label: "your actual property tax bill", id: "property-tax-bill", person: null });
+    if (
+      propertyBillBasis === "net" ||
+      schoolTax !== null ||
+      bcNorthernRural ||
+      survivorAllowance ||
+      Object.keys(propertyReliefApplied).length ||
+      Object.keys(historicalRelief).length ||
+      Object.values(RELIEF_NUMBERS).some(field => field.get() !== null) ||
+      Object.entries(territorialReliefDefaults()).some(
+        ([key, value]) => territorialRelief[key as keyof typeof territorialRelief] !== value,
+      )
+    )
+      homeTab.push({ label: "property-tax relief details", id: "relief", person: null });
+  }
+  if (DRIVING && effOverride !== null) driving.push({ label: "fuel efficiency", id: "eff", person: null });
+  return { income, retirement, home: homeTab, driving };
+}
+detailLevels(advancedSettings, () => active);
 render();
