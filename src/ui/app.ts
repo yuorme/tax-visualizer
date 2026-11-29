@@ -27,6 +27,7 @@ import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.t
 import { CalculationClient } from "./calculation-client.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
+import { detailLevels } from "./detail-levels.ts";
 import {
   type DrivingUnits,
   displayDistance,
@@ -168,7 +169,7 @@ type Metric = "pct" | "usd";
 type Sort = "rate" | "geo";
 type View = "home" | "dest";
 /** The tabs under the basic inputs; each opens one panel (#tabbar, #panel-<tab>). */
-const TABS = ["income", "home", "credits", "driving"] as const;
+const TABS = ["income", "retirement", "home", "driving", "credits"] as const;
 type Tab = (typeof TABS)[number];
 const isTab = (t: unknown): t is Tab => TABS.some(x => x === t);
 /** Own: the home value is used (property tax). Rent: the rent is used (rent-based credits). */
@@ -716,6 +717,7 @@ function renderYearNotes() {
     .sort((a, b) => a - b)
     .map(r => `<option value="${r}">${rateFmt(r)}${r === TREATY_WH ? " (U.S. treaty)" : ""}</option>`)
     .join("");
+  $("wh").dataset.default = String(TREATY_WH); // what the Basic/Advanced indicator compares against
 }
 renderYearNotes();
 yearSelect.addEventListener("change", () => {
@@ -1375,21 +1377,23 @@ async function renderPage(revision: number) {
   // $0 or off. Income covers everyone's other and investment income, though its panel shows the selected person's.
   const otherAmt = H.r.list.reduce((a, person) => {
     const n = person.breakdown.netIncome;
-    return (
-      a +
-      (n.oth ?? 0) +
-      (n.selfEmployment ?? 0) +
-      (n.retirementIncome ?? 0) +
-      (n.oas ?? 0) +
-      (n.cppQpp ?? 0) +
-      (n.oasOneTimeTaxable ?? 0)
-    );
+    return a + (n.oth ?? 0) + (n.selfEmployment ?? 0);
+  }, 0);
+  const retAmt = H.r.list.reduce((a, person) => {
+    const n = person.breakdown.netIncome;
+    return a + (n.retirementIncome ?? 0) + (n.oas ?? 0) + (n.cppQpp ?? 0) + (n.oasOneTimeTaxable ?? 0);
   }, 0);
   const anyInc = H.r.hasInv || otherAmt > 0;
   const incNet = otherAmt + H.r.invAmt;
   const anyAge = retirements.some(retirementActive);
   const incSum = anyInc ? (incNet < 0 ? `−${kMoney(-incNet)}` : kMoney(incNet)) : "";
-  tabSum("income", anyAge ? (anyInc ? `${incSum} + age` : "age set") : anyInc ? incSum : "none", anyInc || anyAge);
+  tabSum("income", anyInc ? incSum : "none", anyInc);
+  const anyRet = retAmt > 0;
+  tabSum(
+    "retirement",
+    anyAge ? (anyRet ? `${kMoney(retAmt)} + age` : "age set") : anyRet ? kMoney(retAmt) : "none",
+    anyRet || anyAge,
+  );
   tabSum(
     "home",
     ownedValue() > 0
@@ -1401,7 +1405,12 @@ async function renderPage(revision: number) {
           : "not set",
     ownedValue() > 0 || hasPropertyBill() || rentPaid() > 0,
   );
-  tabSum("credits", !useCredits ? "off" : kMoney(H.r.refund), useCredits && H.r.refund > 0.5);
+  // Either switch being off changes every column, so the summary says so in the highlight colour.
+  tabSum(
+    "credits",
+    !useBpa && !useCredits ? "both off" : !useBpa ? "BPA off" : !useCredits ? "refunds off" : kMoney(H.r.refund),
+    !useBpa || !useCredits || H.r.refund > 0.5,
+  );
   if (DRIVING) renderDriving(H);
   $("m-pct").setAttribute("aria-pressed", String(metric === "pct"));
   $("m-usd").setAttribute("aria-pressed", String(metric === "usd"));
@@ -2603,4 +2612,5 @@ $("history-nominal").addEventListener("click", () => {
 });
 rentIn.value = rent.toLocaleString("en-CA");
 showTab();
+detailLevels();
 render();
