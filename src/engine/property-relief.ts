@@ -264,7 +264,7 @@ const BUILT_IN: BuiltIn = {
     // GIS exception is receipt, not merely a checked GIS election. The federal calculation supplies the entitlement.
     const gis = (ctx.federalBenefits ?? []).some(x => x.gis > 0);
     const { tableAward, orderAward } =
-      ctx.homeValue > q.assessmentLimit && !gis
+      q.assessmentLimit !== null && ctx.homeValue > q.assessmentLimit && !gis
         ? { tableAward: 0, orderAward: 0 }
         : halifaxAwards(q.current, ctx.grossLevy, income);
     // The assessment cap begins with the current fiscal year; it must not gate the preceding bill's exemption.

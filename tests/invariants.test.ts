@@ -338,6 +338,59 @@ function checkedMsp(p: Province, hh: Household, r: H): number {
   return total;
 }
 
+/** The ordinary generated Halifax owner has no GIS election. Check both published floors independently before
+ *  reconciling this all-resident award with #74's first-person benefit calculation. */
+function checkedHalifax(y: YearData, p: Province, hh: Household, r: H): number {
+  const id = "halifax-low-income-property-exemption";
+  const rule = p.propertyRelief?.find(c => c.program === id);
+  if (!rule || !hh.useCredits) return 0;
+  const line = r.breakdown.propertyRelief?.lines.find(l => l.program === id);
+  assert.ok(line);
+  assert.equal(hh.propertyTaxBills, undefined, "this independent check covers generated reference-city bills");
+  assert.equal(hh.propertyRates, undefined);
+  assert.ok(hh.people.every(x => x.age === undefined && !x.gis && !x.allowance));
+  const q = rule.params;
+  const income = hh.people.reduce(
+    (sum, x) =>
+      sum +
+      Math.max(
+        0,
+        x.ord +
+          (x.oth ?? 0) +
+          Math.max(0, x.cg) * y.federal.investment.capitalGainsInclusion +
+          x.ed * y.federal.investment.grossUp.eligible +
+          x.nd * y.federal.investment.grossUp.nonEligible +
+          x.fd,
+      ),
+    0,
+  );
+  if (hh.homeValue > 0 && hh.adults > r.list.length) {
+    assert.equal(line.status, "incomplete");
+    assert.equal(line.remaining, null);
+    return 0;
+  }
+  const band = q.current.bands.find(b => income <= b.through);
+  const levy = hh.homeValue * p.propertyTax.rate;
+  const taxBand = q.current.taxBands.find(b => levy <= b.through);
+  let expected = 0;
+  if (hh.homeValue > 0 && band && taxBand && (q.assessmentLimit === null || hh.homeValue <= q.assessmentLimit)) {
+    const award = (floor: number) =>
+      Math.round(Math.min(taxBand.maximum * band.share, Math.max(0, levy - floor)) * 100) / 100;
+    const guide = award(band.tableFloor),
+      order = award(band.orderFloor);
+    if (guide !== order) {
+      assert.equal(line.status, "incomplete");
+      assert.deepEqual([line.eligible.tableAward, line.eligible.orderAward, line.remaining], [guide, order, null]);
+      return 0;
+    }
+    expected = order;
+  }
+  assert.equal(line.status, "modelled");
+  assert.equal(line.remaining, expected);
+  assert.equal(line.entitled, expected);
+  return expected;
+}
+
 /** Known sourced clawback overlaps or premium steps. Every entry must still be seen. */
 const STACKED: Stacked[] = [
   {
@@ -671,10 +724,23 @@ test("swapping two unrelated adults leaves income tax and payroll unchanged (ben
     // Known exception, #74: benefits and refundable credits use only the first person's income, so the gap is
     // exactly the first person's benefits less the second's, each worked out with the other adult at $0.
     // When #74 is fixed these fail: add "ccb", "provBen" and "refund" to the keys above and delete this part.
-    const firstOnly = (x: Person) => household(y, p, { ...hh, people: [x, blank(0)] }).benefits;
+    // Halifax instead tests ALL resident gross incomes. Preserve the individual-benefit assertions after
+    // removing only its independently checked award, and require that award to be symmetric on swapping.
+    const halifaxA = checkedHalifax(y, p, hh, a),
+      halifaxB = checkedHalifax(y, p, swapped, b);
+    assert.equal(halifaxA, halifaxB, `all-resident Halifax award changed on swapping: ${where(y, p, hh)}`);
+    const firstOnly = (x: Person) => {
+      const scenario = { ...hh, people: [x, blank(0)] };
+      const r = household(y, p, scenario);
+      return r.benefits - checkedHalifax(y, p, scenario, r);
+    };
     const gap = firstOnly(hh.people[0]) - firstOnly(hh.people[1]);
-    assert.ok(close(a.benefits, firstOnly(hh.people[0])), `#74: benefits not the first person's: ${where(y, p, hh)}`);
-    assert.ok(close(a.benefits - b.benefits, gap), `#74: swap gap ${a.benefits - b.benefits} ≠ ${gap}`);
+    assert.ok(
+      close(a.benefits - halifaxA, firstOnly(hh.people[0])),
+      `#74: individual benefits not the first person's: ${where(y, p, hh)}`,
+    );
+    const individualGap = a.benefits - halifaxA - (b.benefits - halifaxB);
+    assert.ok(close(individualGap, gap), `#74: swap gap ${individualGap} ≠ ${gap}`);
     if (!close(a.benefits, b.benefits)) benefitsDiffer++;
   });
   assert.ok(benefitsDiffer > 0, "unrelated adults' benefits are now symmetric: #74 looks fixed");

@@ -194,6 +194,8 @@ test("historical notes distinguish school-tax relief and statutory NL reductions
   const mb = y.provinces.find(p => p.code === "MB");
   const nl = y.provinces.find(p => p.code === "NL");
   assert.ok(mb && nl);
+  // This specimen supplies the historical school-credit rule, before the replacement relief programs.
+  delete mb.propertyRelief;
   mb.credits = [
     {
       program: "mb-school-tax-credits",

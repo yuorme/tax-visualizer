@@ -838,7 +838,8 @@ const propertyReliefProgram = z.discriminatedUnion("program", [
   ),
   reliefProgram(
     "halifax-low-income-property-exemption",
-    z.object({ assessmentLimit: amount, current: halifaxTable, preceding: halifaxTable }),
+    // Explicit null means no assessment cap; an omitted cap is invalid.
+    z.object({ assessmentLimit: amount.nullable(), current: halifaxTable, preceding: halifaxTable }),
   ),
   reliefProgram(
     "ns-senior-property-rebate",

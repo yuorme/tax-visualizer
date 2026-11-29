@@ -20,6 +20,46 @@ lowIncomeReduction:
 # The HST fell from 15% to 14% on April 1, 2025: 15% for three months and 14% for nine is a 14.25% year.
 salesTax: {rate: 0.1425, label: "14% HST (15% before April 1)"}
 propertyTax: {rate: 0.0061, city: Halifax, estimated: true}   # carried over from 2026 (estimated); not checked against 2025 municipal rates
+# Benefit-year entitlements; the provincial rebate uses the PRECEDING bill year's municipal exemption.
+propertyRelief:
+  - program: halifax-low-income-property-exemption
+    name: Halifax property tax exemption (2025/26)
+    scope: municipal
+    # Current gross income proxies prior income of all adult residents; the reference-city bill is estimated.
+    estimated: true
+    params:
+      assessmentLimit: null   # AO10 ss.3.8-3.10 start April 1, 2026; no assessment cap for 2025/26.
+      current:
+        # Published 2025/26 Table T; AO10 midpoint floors agree with the table.
+        bands:
+          - {through: 33000, share: 1, tableFloor: 170, orderFloor: 170}
+          - {through: 37000, share: 0.8, tableFloor: 350, orderFloor: 350}
+          - {through: 41000, share: 0.6, tableFloor: 390, orderFloor: 390}
+          - {through: 45000, share: 0.4, tableFloor: 430, orderFloor: 430}
+          - {through: 49000, share: 0.2, tableFloor: 470, orderFloor: 470}
+        taxBands:
+          - {through: 2500, maximum: 1200}
+          - {through: 3500, maximum: 1300}
+          - {through: .inf, maximum: 1400}
+      preceding:
+        # 2024/25 Table T: the 2024 bill refunded by NS in program year 2025.
+        # Last printed lower endpoint overlaps the prior band; AO10's equal-increment rule resolves it above 44,000.
+        bands:
+          - {through: 32000, share: 1, tableFloor: 160, orderFloor: 160}
+          - {through: 36000, share: 0.8, tableFloor: 340, orderFloor: 340}
+          - {through: 40000, share: 0.6, tableFloor: 380, orderFloor: 380}
+          - {through: 44000, share: 0.4, tableFloor: 420, orderFloor: 420}
+          - {through: 48000, share: 0.2, tableFloor: 460, orderFloor: 460}
+        taxBands:
+          - {through: 2300, maximum: 1100}
+          - {through: 3300, maximum: 1200}
+          - {through: .inf, maximum: 1300}
+  - program: ns-senior-property-rebate
+    name: Nova Scotia seniors' property tax rebate (2025)
+    scope: provincial
+    # Current bill/income proxy the paid 2024 residential tax and historical federal GIS/Allowance eligibility.
+    estimated: true
+    params: {seniorAge: 65, gisAgeYearOffset: 1, allowanceAge: 60, rate: 0.5, minimum: 15, maximum: 800}
 childBenefit:
   name: Nova Scotia Child Benefit
   program: nova-scotia-child-benefit
@@ -31,6 +71,11 @@ credits:
 fuelTax: {gasoline: 0.155}   # $ per litre; the UARB price schedules show 15.5¢ on January 15, April 1 and September 12, 2025
 
 sources:
+  - {label: "NS Senior Citizens' Property Tax Rebate Regulations, ss.2, 3(ba), 7 (prior-year GIS age, 50%, $15/$800)", url: "https://novascotia.ca/just/regulations/regs/scproptaxrebate.htm"}
+  - {label: "Halifax Affordable Access 2025/26 guide, Table T (current exemption)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/information-guide_affordable-access-program_2025.pdf"}
+  - {label: "Halifax Affordable Access 2024/25 guide, Table T (preceding bill refunded in 2025)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide2024.pdf"}
+  - {label: "Halifax Administrative Order 10, ss.3.8-3.10 effective April 1, 2026, and s.6.1 remaining-tax floor", url: "https://cdn.halifax.ca/sites/default/files/documents/city-hall/legislation-by-laws/AO-10.pdf"}
+  - {label: "Halifax Council May 2022 report and AO10 amendment, uncapped eligibility and annual table structure", url: "https://cdn.halifax.ca/sites/default/files/documents/city-hall/regional-council/220503rc1512.pdf"}
   - label: Seniors Provincial Income Tax Refund
     url: https://www.novascotia.ca/seniors-provincial-income-tax-refund
   - label: Tax Refund for Seniors Receiving the Guaranteed Income Supplement Regulations - Income Tax Act (Nova Scotia)

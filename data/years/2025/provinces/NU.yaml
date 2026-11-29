@@ -24,7 +24,17 @@ childBenefit:
   estimated: true   # the 3% / 5% reduction rates come from Nunavut's 2026 Bill 4, not a 2025 publication
 fuelTax: {gasoline: 0.064}   # NWT Budget 2025-2026, B22; Nunavut gasoline 6.4 cents per litre
 
+propertyRelief:
+  - program: property-relief-not-modelled
+    name: Nunavut senior property tax relief (Iqaluit and general area)
+    scope: provincial
+    params:
+      reason: "Both the separate Iqaluit municipal route and the territorial general-area route excluding Iqaluit are not modelled: neither current award percentage nor cap is established."
+
 sources:
+  - {label: "Nunavut Property Tax (2026 current page)", url: "https://www.gov.nu.ca/en/taxation-and-insurance/property-tax"}
+  - {label: "Iqaluit senior citizen application, Schedule A to By-law 656", url: "https://iqaluit.ca/sites/default/files/seniorcitizenapplicationtaxes.pdf"}
+  - {label: "Nunavut Senior Citizens and People with Disabilities Property Tax Relief Policy", url: "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-04/Senior_Citizens_and_People_with_Disabilities_Property_Tax_Relief_Policy.pdf"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
   - {label: "Statement of Benefits T5007", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/tax-slips/statement-benefits-t5007.html"}
