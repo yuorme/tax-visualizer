@@ -233,9 +233,9 @@ test("Quebec single at $12,620 gets the maximum work premium and Canada Workers 
 
 test("a family with one child under 6 at low income gets the published Canada child benefit maximum", () => {
   // T4114 (July 2025 to June 2026): $7,997 for a child under 6. Alberta's family benefit adds its own amounts, so use
-  // Yukon, whose benefit is $936.96 ($78.08 a month) per child below $35,000.
+  // Yukon, whose Finance department publishes an annual maximum of $937 per child below $35,000.
   const r = compute(y, prov("YT"), single(30_000, { kids: 1, under6: 1 }));
-  assert.ok(Math.abs(r.childBen - (7997 + 936.96)) < 0.01, `child benefits ${r.childBen}`);
+  assert.ok(Math.abs(r.childBen - (7997 + 937)) < 0.01, `child benefits ${r.childBen}`);
 });
 
 test("Quebec two-parent family under the thresholds gets the published maximums", () => {

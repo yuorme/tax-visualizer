@@ -18,7 +18,7 @@ childBenefit:
   name: Yukon Child Benefit
   program: per-child-reduced
   params:
-    perChild: 936.96   # $78.08 a month
+    perChild: 937   # Yukon Finance's annual maximum for July 2025 to June 2026
     threshold: 35000   # not indexed (Yukon Child Benefit Regulation, s. 2)
     rateOneChild: 0.025
     rateMoreChildren: 0.05
@@ -37,6 +37,7 @@ propertyRelief:
       senior: {rate: 0.75, maximum: 500}
 
 sources:
+  - {label: "Yukon Finance, Yukon-specific income tax measures (annual child benefit maximum)", url: "https://yukon.ca/yukon-income-tax"}
   - {label: "Yukon Child Benefit Regulation O.I.C. 2023/90, ss. 1–2 (indexation and fixed threshold)", url: "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf"}
   - {label: "Yukon Home Owners Grant Act, RSY 2002 c.110, sections 1–9", url: "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0110/2002-0110.pdf"}
   - {"label": "Yukon Tax", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.pdf"}

@@ -779,7 +779,7 @@ Amounts, thresholds and bracket limits that are the same in both years. If one i
 | YT | `brackets[2].limit` | 173205 | 177882 | +2.7% |
 | YT | `propertyTax.rate` | 0.01076 | 0.01 | -7.1% |
 | YT | `propertyTax.city` | Whitehorse | Whitehorse (est.) |  |
-| YT | `childBenefit.params.perChild` | 918 | 936.96 | +2.1% |
+| YT | `childBenefit.params.perChild` | 918 | 937 | +2.1% |
 | YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].date` | 2024-01-01 | 2025-01-01 |  |
 | YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].adult` | 93 | 77.5 | -16.7% |
 | YT | `carbon.rebates[carbon-rebate-payments].params.payments[0].spouse` | 93 | 77.5 | -16.7% |

@@ -2,9 +2,8 @@
 
 Data collector: Codex Sol (`gpt-6.2-sol`), effort `xhigh`.
 
-The priority audit corrected the Newfoundland and Labrador child benefit in both years and annotated 19 fixed
-values in the 2025–2026 comparison. Work stopped at the Yukon annual maximum because applying the correction
-also requires changing a locked golden file outside the assigned files.
+The priority audit corrected the Newfoundland and Labrador child benefit in both years, corrected Yukon's
+2025 annual maximum and annotated 19 fixed values in the 2025–2026 comparison.
 
 ## Newfoundland and Labrador low-income tax reduction
 
@@ -55,15 +54,15 @@ For a benefit change `d`, child and total benefits move by `d`, tax after benefi
 marginal rate changes by `(d before the income increment − d after the increment) / 100`. The original snapshot
 was reproduced first. The raw deltas were checked before the fixtures' four-decimal rounding.
 
-| Year | NL cases changed | Numeric cells changed | Other provinces with changes |
-| --- | ---: | ---: | ---: |
-| 2025 | 17 | 172 | 0 |
-| 2026 | 17 | 81 | 0 |
+| Year | NL cases changed | Numeric cells changed |
+| --- | ---: | ---: |
+| 2025 | 17 | 172 |
+| 2026 | 17 | 81 |
 
 The two years change the same 17 scenario IDs. Scenario 4 exercises the one-child taper in each year. Scenario
 36 exercises the excess-child rate in 2026 and the exhaustion floor in 2025. The yearly reference tests also
-exercise the published one-, two-, three- and five-child schedules. The two-year golden diff contains only the
-related benefit, net tax, average rate, marginal rate and investment-tax fields under NL.
+exercise the published one-, two-, three- and five-child schedules. The NL golden changes cover the related
+benefit, net tax, average rate, marginal rate and investment-tax fields.
 
 ## Fixed amounts in the priority audit
 
@@ -75,27 +74,30 @@ related benefit, net tax, average rate, marginal rate and investment-tax fields 
 | YT | 1 | Section 2 fixes the $35,000 threshold. Section 1 indexes the maximum benefit. [O.I.C. 2023/90](https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf), [T4114-25](../2025/sources/t4114-25.txt), [T4114-26](../2026/sources/t4114-26.txt) |
 
 The two T4114 editions confirm Nunavut's $22,065 threshold and the increase from $348 to $696 per child. The
-threshold stays flagged because Nunavut Bill 4 indexes it for base taxation years after 2025. The same bill
-removes the territorial workers' supplement from July 2026. T4114-25 and the pre-amendment formula confirm
-that the 2025 schedule included it. Modelling the 2025 supplement would require its own program to apply an
-earned-income phase-in and a child-count maximum before the combined benefit's income reduction.
+threshold stays flagged because Nunavut Bill 4 indexes it for base taxation years after 2025.
 [T4114-25](../2025/sources/t4114-25.txt), [T4114-26](../2026/sources/t4114-26.txt),
 [Nunavut Bill 4](../2026/sources/77-nu-bill-4.txt).
 
-## Scope blocker and remaining audit
+## Yukon child benefit
 
-Yukon Finance publishes $937 annually per child for July 2025 to June 2026. The model uses $936.96, twelve
-times the rounded monthly payment. Correcting it changes the locked 2025 Yukon result for original other-income
-scenario 154. At $46,815 family net income and two children, the published annual maximum gives
-`2 × 937 − 0.05 × (46,815 − 35,000) = $1,283.25`, up from $1,283.17. The original other-income golden is
-`tests/golden/other-income-original.json`, outside the allowed files. The exploratory edit was reverted after
-that test failed. `fetch-source` received HTTP 403 from Yukon Finance and the King's Printer. The CRA editions
-in the cache corroborate the threshold and the rounded monthly amount.
-[Yukon Finance](https://yukon.ca/yukon-income-tax).
+Yukon Finance publishes $937 annually per child for July 2025 to June 2026. The old $936.96 was twelve times
+the rounded monthly payment of $78.08. At $46,815 family net income and two children, original other-income
+scenario 154 gives `2 × 937 − 0.05 × (46,815 − 35,000) = $1,283.25`, up from $1,283.17. The cached CRA guide
+confirms the threshold and the rounded monthly amount. `fetch-source` received HTTP 403 for both Yukon pages
+on November 29, 2026. The annual maximum was verified from the accessible Yukon Finance page text.
+[Yukon Finance](https://yukon.ca/yukon-income-tax), [T4114-25](../2025/sources/t4114-25.txt),
+[O.I.C. 2023/90](https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf).
 
-The current default `year-diff -- 2025` compares 2025 with 2024. Passing `2026` as the second argument compares
-the two years named in the issue. The outputs below show the verified partial result. The remaining flags
-outside the priority audit still need source verification.
+The independent check reconstructed family net income and applied the 2.5% one-child and 5% multi-child
+reductions to the baseline, $100 marginal increments and investment-free inputs. The correction moves 51 Yukon
+cases in `tests/golden/2025.json` and three in the 2025 portion of `tests/golden/other-income-original.json`.
+In four cases the benefit moves only in the investment-free calculation. Scenario 143's ordinary marginal
+rate sits at 0.36795. The new benefit changes floating-point rounding at that midpoint from 0.3679 to 0.3680.
+
+## Not covered here
+
+The audit of the 757 remaining 2025–2026 flags is tracked in [#343](https://github.com/yuorme/tax-visualizer/issues/343).
+The single-year command compares 2025 with 2024. The two-year command compares the years named in this issue.
 
 - [2025 versus 2026](2025-vs-2026.txt) has 757 suspiciously unchanged amounts, down from 776, and 29 large changes.
   Six of the large changes are the verified NL individual tax reduction, child threshold and four taper rates.

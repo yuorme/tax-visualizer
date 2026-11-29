@@ -607,7 +607,7 @@ Amounts, thresholds and bracket limits that are the same in both years. If one i
 | YT | `brackets[0].limit` | 57375 | 58523 | +2.0% |
 | YT | `brackets[1].limit` | 114750 | 117045 | +2.0% |
 | YT | `brackets[2].limit` | 177882 | 181440 | +2.0% |
-| YT | `childBenefit.params.perChild` | 936.96 | 966 | +3.1% |
+| YT | `childBenefit.params.perChild` | 937 | 966 | +3.1% |
 | YT | `seniorCredits.provisionalRules` | false | true |  |
 
 </details>
