@@ -78,7 +78,7 @@ JSON fixtures. Absence of a program in SK/MB is intentional. The historical prog
 | `nova-scotia-child-benefit` | NS L4–L6, including full/partial/zero income regions |
 | `nb-child-tax-benefit` | NB L4–L7; child benefit and working supplement combined in `provBen` |
 | `per-child-reduced` | YT/NU L4–L7, including more-than-one-child rate |
-| `nwt-child-benefit` | NT L4–L7, including mixed ages and more than four children |
+| `nwt-child-benefit-age-groups` | NT L4–L7, including mixed ages and more than four children; `nwt-*` (48 cases): every table entry, extra-child rates and income boundaries |
 | `nl-child-benefit` | NL L4–L7; preserved common-endpoint approximation |
 | `nl-child-benefit-reduction` | `nl-*`: one/two/three/four/six children, threshold, reduction and zero floor |
 | `income-band-per-child` | PE L4–L7; positive/zero results in both years |
