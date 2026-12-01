@@ -14,7 +14,12 @@ import {
   yearList,
 } from "./retirement.ts";
 import { selfEmploymentYears } from "./self-employment.ts";
-import { seniorBenefitYears, seniorSupplementCoverageNotice, seniorSupplementYears } from "./senior-benefits.ts";
+import {
+  seniorBenefitYears,
+  seniorSupplementCoverageNotice,
+  seniorSupplementYears,
+  visibleSeniorBenefitPeople,
+} from "./senior-benefits.ts";
 import { publicPensionExclusionNotice, publicPensionYears, seniorYears } from "./senior-income.ts";
 
 const installedYears = Object.values(years).sort((a, b) => a.year - b.year);
@@ -101,7 +106,10 @@ export function renderHistory(
     ),
     seniorSupplementCoverageNotice(
       comparison.rows
-        .filter(row => inputFor(years[row.year]).people.some(person => person.gis || person.allowance))
+        .filter(row => {
+          const { people, spouse } = inputFor(years[row.year]);
+          return visibleSeniorBenefitPeople(people, spouse).some(person => person.gis || person.allowance);
+        })
         .map(row => years[row.year]),
     ),
     unmodelledReliefYears.length

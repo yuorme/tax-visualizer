@@ -86,9 +86,12 @@ import {
 } from "./self-employment.ts";
 import {
   hasSeniorBenefits,
+  hasSpousalAllowanceControl,
+  hiddenAllowanceNote,
   normalizeSeniorBenefits,
   seniorBenefitGate,
   seniorBenefitYears,
+  visibleSeniorBenefitPeople,
 } from "./senior-benefits.ts";
 import { publicPensionEditor, seniorEditor } from "./senior-editor.ts";
 import {
@@ -503,6 +506,7 @@ const retirementOf = (i: number) => retirements[i] ?? null;
 /** Each person's income as the engine sees it, for reading. In the portfolio view it differs from what's in people. */
 const retirementPeople = (data: typeof Y = Y) =>
   people.map((x, i) => withRetirement(enginePerson(x, portfolioOf(i)), retirementOf(i), data));
+const visibleBenefitDrafts = (data: typeof Y = Y) => visibleSeniorBenefitPeople(retirementPeople(data), spouse);
 const enginePeople = (data: typeof Y = Y) =>
   retirementPeople(data).map(p => withSeniorIncome(withSelfEmployment(p, data), data));
 const counted = () => enginePerson(me(), portfolioOf(active));
@@ -1100,6 +1104,16 @@ async function renderPage(revision: number) {
     }
   }
   const hh = inputs();
+  const showGisAllowance = visibleSeniorBenefitPeople(hh.people, spouse).some(p => p.gis || p.allowance);
+  const hasVisibleBenefitDraft = visibleSeniorBenefitPeople(people, spouse).some(hasSeniorBenefits);
+  const latest = years[availableYears[0]];
+  const hiddenAllowanceForHistory =
+    historyOpen &&
+    !hasVisibleBenefitDraft &&
+    !hasSpousalAllowanceControl(people, spouse) &&
+    people.some(p => p.allowance) &&
+    availableYears.some(year => enginePeople(years[year]).some(p => p.allowance));
+  const seniorBenefitsForHistory = hasVisibleBenefitDraft || hiddenAllowanceForHistory;
   const offThread = spouse && adults >= 2 && people.some(x => x.retirementIncome?.some(r => r.amount > 0));
   const inputForHistory = (data: typeof Y): Household => {
     const rowPeople = enginePeople(data);
@@ -1135,7 +1149,7 @@ async function renderPage(revision: number) {
         selfEmployment: people.some(p => p.selfEmployment !== undefined),
         seniorIncome: people.some(p => p.retirementIncome !== undefined),
         publicPensions: people.some(hasPublicPensions),
-        seniorBenefits: people.some(hasSeniorBenefits),
+        seniorBenefits: seniorBenefitsForHistory,
       });
       if (revision !== renderRevision || !comparison || comparison.kind !== "history") return;
       historyResult = comparison.comparison;
@@ -1169,13 +1183,15 @@ async function renderPage(revision: number) {
         years[availableYears[0]],
         publicPensionYears(Object.values(years)),
       ),
-      people.some(hasSeniorBenefits),
-      seniorBenefitGate(
-        retirementPeople(years[availableYears[0]]),
-        years[availableYears[0]],
-        seniorBenefitYears(Object.values(years)),
-        retirements,
-      ),
+      seniorBenefitsForHistory,
+      [
+        seniorBenefitGate(visibleBenefitDrafts(latest), latest, seniorBenefitYears(Object.values(years)), retirements),
+        hiddenAllowanceForHistory
+          ? `${hiddenAllowanceNote} History limits the comparison to years with GIS and Allowance data so those programs can use the saved value.`
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
       historyResult,
     );
   const usd = metric === "usd";
@@ -1419,7 +1435,7 @@ async function renderPage(revision: number) {
   renderRetirement(H);
   const benefitNotice = $("senior-benefit-gate");
   benefitNotice.textContent = seniorBenefitGate(
-    retirementPeople(),
+    visibleBenefitDrafts(),
     Y,
     seniorBenefitYears(Object.values(years)),
     retirements,
@@ -1442,7 +1458,7 @@ async function renderPage(revision: number) {
   $("sort-rate").setAttribute("aria-pressed", String(sort === "rate"));
   $("sort-geo").setAttribute("aria-pressed", String(sort === "geo"));
 
-  renderDetail(res, order);
+  renderDetail(res, order, showGisAllowance, hasVisibleBenefitDraft);
   $<HTMLInputElement>("bpa-toggle").checked = useBpa;
   $("bpa-state").textContent = useBpa ? "Credits applied" : "Brackets only";
   save();
@@ -1555,7 +1571,7 @@ function claimText(r: Result, p: ProvView) {
 }
 /** How a comparison row is shown: tax, rate (pp), money left (income) or benefits and credits (credit). */
 type Kind = "tax" | "pp" | "income" | "credit";
-function renderDetail(res: Row[], order: Row[]) {
+function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVisibleBenefitDraft: boolean) {
   const H = rowFor(res, home),
     D = rowFor(res, dest);
   const two = people.length === 2,
@@ -1607,7 +1623,7 @@ function renderDetail(res: Row[], order: Row[]) {
     `<td class="r${x.p.d.seniorSupplements ? "" : " not-modelled"}">${x.p.d.seniorSupplements ? fmt(supplementTotal(x.r), "credit") : "not modelled"}</td>`;
   const bothModelled = !!H.p.d.seniorSupplements && !!D.p.d.seniorSupplements;
   const supplementRow =
-    any(supplementTotal) || (people.some(hasSeniorBenefits) && !bothModelled)
+    any(supplementTotal) || (hasVisibleBenefitDraft && !bothModelled)
       ? `<tr><td>Provincial seniors' supplements${comparisonInfo("Provincial seniors' supplements", retirementTooltips(Object.values(years)).seniorSupplements)}</td>${supplementCell(H)}${supplementCell(D)}${bothModelled ? dcell(-supplementTotal(hr), -supplementTotal(dr), "tax") : `<td class="r">–</td>`}</tr>`
       : null;
   let rows =
@@ -1656,7 +1672,7 @@ function renderDetail(res: Row[], order: Row[]) {
         )
       : "") +
     (any(r => r.refund) ? row(`Refundable credits`, hr.refund, dr.refund, "credit") : "") +
-    (hr.breakdown.gisAllowance || dr.breakdown.gisAllowance
+    (showGisAllowance && (hr.breakdown.gisAllowance || dr.breakdown.gisAllowance)
       ? row(
           `GIS and Allowance${comparisonInfo("GIS and Allowance in net tax", retirementTooltips(Object.values(years)).seniorBenefitTax)}`,
           hr.breakdown.gisAllowance?.total ?? 0,
@@ -1727,10 +1743,10 @@ function renderDetail(res: Row[], order: Row[]) {
         <button type="button" data-view="dest" aria-pressed="${view === "dest"}">${D.p.n}</button>
       </fieldset>
     </div>
-    ${ledgerView(V)}`;
+    ${ledgerView(V, showGisAllowance)}`;
 }
 
-function ledgerView({ p, r }: Row) {
+function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
   const two = people.length === 2,
     x = r.me.x,
     m = r.me,
@@ -1799,7 +1815,7 @@ function ledgerView({ p, r }: Row) {
   const suffix = two ? ` · ${who}` : "";
   const seniorCredits = m.breakdown.seniorCredits;
   const pension = m.breakdown.publicPensions;
-  const benefit = r.breakdown.gisAllowance?.adults[active];
+  const benefit = showGisAllowance ? r.breakdown.gisAllowance?.adults[active] : undefined;
   const benefitRows: Adj[] = benefit
     ? [
         ["Gross GIS benefit", benefit.gis],
@@ -2022,7 +2038,7 @@ const retirement = retirementEditor(
     render();
   },
 );
-const publicPensions = publicPensionEditor(me, render, () => people.length === 2 && spouse);
+const publicPensions = publicPensionEditor(me, render, () => hasSpousalAllowanceControl(people, spouse));
 const senior = seniorEditor(
   () => me().retirementIncome ?? [],
   receipts => {
