@@ -2759,7 +2759,7 @@ new ResizeObserver(([entry]) => {
   const plot = qs(results, ".cc-scroll");
   const pinned = $("province-view").hidden ? 0 : plot.offsetHeight + 8;
   document.documentElement.style.setProperty("--pin-height", `${pinned + 8}px`);
-  results.style.setProperty("--pin-top", `${pinned - results.offsetHeight}px`);
+  results.style.setProperty("--results-height", `${results.offsetHeight}px`);
 }).observe($("results"));
 fillSelects();
 homeSel.addEventListener("change", () => {

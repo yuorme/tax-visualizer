@@ -2225,8 +2225,8 @@ body[data-calculating="true"] #calculation-status {
 }
 @media (min-width: 860px) and (min-height: 461px) {
   .results:has(#history-view:not([hidden])) {
-    max-height: calc(100dvh - 24px);
-    overflow-y: auto;
+    /* A taller table scrolls with the page until its last row is in view. */
+    top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
   }
 }
 .results h2,
@@ -2638,13 +2638,13 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
 }
 
 /* One column: the comparison first, its heading scrolling away while the plot and its axis stay pinned above the
-   field being edited (app.ts sets --pin-top and --pin-height from the plot's real height). */
+   field being edited (app.ts measures the results pane and its plot). */
 @media (max-width: 859px) {
   .workspace {
     display: block;
   }
   .results {
-    top: var(--pin-top, 0);
+    top: calc(var(--pin-height, 8px) - 8px - var(--results-height, 0px));
     padding: 12px 14px 6px;
     margin-bottom: 12px;
     box-shadow: 0 3px 8px #0001;
