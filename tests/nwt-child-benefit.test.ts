@@ -84,28 +84,41 @@ test("NWT engine matches the independent form on every golden scenario, its coun
     const changed: number[] = [],
       changedOther: number[] = [];
     let maxDelta = 0;
+    // Baseline: the same territory with its child benefit disabled, so every downstream path of the live benefit
+    // (totals, average and marginal rates, investment tax) is checked against the independent form.
+    const none = { ...p, childBenefit: undefined };
     for (const s of [...(SCENARIOS as unknown as Scenario[]), ...other.scenarios]) {
       const hh = toHousehold(s);
-      const after = compute(y, p, hh);
+      const base = compute(y, none, hh),
+        after = compute(y, p, hh);
       const net = (people: NwtPerson[]) => nwtFamilyNet(year, people, hh.spouse);
+      const benefit = (people: NwtPerson[]) => nwtAnnual(net(people), hh.kids, hh.under6);
       const delta = (people: NwtPerson[]) => nwtDifference(net(people), hh.kids, hh.under6);
-      const d = delta(hh.people);
-      // A scenario's results changed if its benefit, any marginal rate or its investment-tax counterfactual moved.
+      const d = delta(hh.people),
+        b = benefit(hh.people);
+      // A case counts when its base delta is nonzero or a counterfactual delta differs from the base delta.
       let moved = Math.abs(d) > 1e-9;
       near(after.famNet, net(hh.people), "family net income");
-      near(after.provBen, nwtAnnual(net(hh.people), hh.kids, hh.under6), "published benefit");
+      near(after.provBen, b, "published benefit");
+      for (const field of ["provBen", "childBen", "benefits"] as const) near(after[field] - base[field], b, field);
+      for (const field of ["total", "netTotal"] as const) near(after[field] - base[field], -b, field);
+      near(after.avg - base.avg, base.cash > 0 ? -b / base.cash : 0, "average rate");
       for (const key of ["ord", "oth", "cg", "ed", "nd", "fd"] as const) {
         const people = hh.people.map((p, i) => (i === hh.active ? { ...p, [key]: (p[key] ?? 0) + 100 } : p));
         const variant = compute(y, p, { ...hh, people });
         near(variant.famNet, net(people), `${key} family net income`);
-        near(variant.provBen, nwtAnnual(net(people), hh.kids, hh.under6), `${key} benefit`);
+        near(variant.provBen, benefit(people), `${key} benefit`);
+        const marginalDelta =
+          key === "oth" ? after.breakdown.margOther - base.breakdown.margOther : after.margBy[key] - base.margBy[key];
+        near(marginalDelta, (b - benefit(people)) / 100, `${key} marginal clawback`);
         if (Math.abs(delta(people) - d) > 1e-9) moved = true;
         checked++;
       }
       const zero = hh.people.map(p => ({ ...p, cg: 0, ed: 0, nd: 0, fd: 0 }));
       const noInvestments = compute(y, p, { ...hh, people: zero });
       near(noInvestments.famNet, net(zero), "investment-free family net income");
-      near(noInvestments.provBen, nwtAnnual(net(zero), hh.kids, hh.under6), "investment-free benefit");
+      near(noInvestments.provBen, benefit(zero), "investment-free benefit");
+      near(after.invTax - base.invTax, benefit(zero) - b, "investment-tax difference");
       if (Math.abs(delta(zero) - d) > 1e-9) moved = true;
       checked += 2;
       if (moved) (s.id < 148 ? changed : changedOther).push(s.id);
