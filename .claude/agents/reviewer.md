@@ -6,7 +6,7 @@ description: >-
 tools: Read, Grep, Glob, Bash, WebFetch
 model: opus
 effort: high
-maxTurns: 60
+maxTurns: 100
 isolation: worktree
 ---
 

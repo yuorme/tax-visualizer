@@ -5,7 +5,7 @@ description: >-
   "Roles" assigns to Claude Code (complicated UI changes, engine refactors), and as the fallback for Codex's rows.
 model: opus
 effort: high
-maxTurns: 120
+maxTurns: 200
 isolation: worktree
 ---
 

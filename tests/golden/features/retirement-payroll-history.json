@@ -11784,6 +11784,70 @@
         "list.0.breakdown.seniorCredits.provincialApplied": 289.66,
         "list.0.prov": 1382.5
       }
+    },
+    {
+      "id": "2024-qpp-same-month-payable",
+      "year": 2024,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2024,
+              "month": 6
+            },
+            "pensionPayableFrom": {
+              "year": 2024,
+              "month": 6
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6],
+        "pensionableEarnings": 30000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 1696,
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
+    },
+    {
+      "id": "2023-qpp-future-may-delivery-june-payable",
+      "year": 2023,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2024,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2024,
+              "month": 6
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "pensionableEarnings": 60000
+      },
+      "expected": {
+        "list.0.pay.base": 3051,
+        "list.0.pay.enh": 565,
+        "breakdown.payroll.cpp": 3616,
+        "list.0.breakdown.retirementPayroll.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "list.0.breakdown.retirementPayroll.election": "stopped",
+        "list.0.breakdown.retirementPayroll.program": "qpp-no-retirement-stop"
+      }
     }
   ]
 }
