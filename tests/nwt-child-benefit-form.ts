@@ -49,7 +49,8 @@ export function nwtAnnual(net: number, kids: number, under6: number): number {
   return maximum - ((net - 30000) * maximum) / 50000;
 }
 
-// Negative control and migration audit only: the inherited, incorrect interpretation of rounded CRA amounts.
+// Negative control only: the inherited, incorrect interpretation of rounded CRA amounts (the engine's former
+// `nwt-child-benefit` program, removed in #176).
 export function nwtInherited(net: number, kids: number, under6: number, exactAnnual = false): number {
   if (!kids) return 0;
   const n = Math.min(kids, 4),
