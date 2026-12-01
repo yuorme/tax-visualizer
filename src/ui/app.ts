@@ -2511,7 +2511,7 @@ document.querySelectorAll<HTMLElement>(".scale[data-ticks]").forEach(renderScale
 // Tooltips: hover with a mouse, focus with the keyboard, or tap on touch.
 const tip = $("tip");
 let tipFor: HTMLElement | null = null;
-let tipAt = ""; // the trigger's viewport position when the tip opened
+let tipAnchorBounds: DOMRect;
 function showTip(btn: HTMLElement) {
   if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
@@ -2526,6 +2526,7 @@ function showTip(btn: HTMLElement) {
   const b = btn.getBoundingClientRect(),
     w = tip.offsetWidth,
     h = tip.offsetHeight;
+  tipAnchorBounds = b;
   const left = Math.max(12, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 12));
   // Chart segments: show above the segment so the province labels stay visible; info icons: below
   let top = seg ? b.top - h - 8 : b.bottom + 8;
@@ -2533,14 +2534,6 @@ function showTip(btn: HTMLElement) {
   if (!seg && top + h > innerHeight - 8) top = Math.max(8, b.top - h - 8);
   tip.style.left = `${left}px`;
   tip.style.top = `${top}px`;
-  tipAt = `${b.left},${b.top}`;
-}
-// A scroll event can arrive after a tap has opened the tip, for a scroll that had already happened; only dismiss
-// when something has scrolled the trigger since the tip opened.
-function tipScrolled() {
-  if (!tipFor) return false;
-  const b = tipFor.getBoundingClientRect();
-  return `${b.left},${b.top}` !== tipAt;
 }
 function hideTip() {
   if (tipFor) {
@@ -2588,7 +2581,10 @@ document.addEventListener("keydown", e => {
 addEventListener(
   "scroll",
   e => {
-    if (tipFor && !closest(e.target, ".cc-scroll") && tipScrolled()) hideTip();
+    if (!tipFor || closest(e.target, ".cc-scroll")) return;
+    // A scroll that happened before the tap can deliver its event after the tooltip opens.
+    const bounds = tipFor.getBoundingClientRect();
+    if (bounds.left !== tipAnchorBounds.left || bounds.top !== tipAnchorBounds.top) hideTip();
   },
   { passive: true, capture: true },
 );
