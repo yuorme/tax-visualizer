@@ -1,9 +1,9 @@
 {
   "cases": [
-    { "id": "blank-uses-existing-estimate", "province": "ON", "bills": {}, "property": 3800 },
+    { "id": "blank-uses-existing-estimate", "province": "ON", "bills": {}, "property": 3836.5550000000003 },
     { "id": "bill-replaces-estimate", "province": "ON", "bills": { "ON": 4200.25 }, "property": 4200.25 },
     { "id": "zero-is-an-explicit-bill", "province": "ON", "bills": { "ON": 0 }, "property": 0 },
-    { "id": "destination-retains-city-rate", "province": "MB", "bills": { "ON": 4200 }, "property": 6900 },
+    { "id": "destination-retains-city-rate", "province": "MB", "bills": { "ON": 4200 }, "property": 6607.349999999999 },
     {
       "id": "bill-wins-over-rate-override",
       "province": "ON",

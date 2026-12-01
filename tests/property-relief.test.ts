@@ -450,14 +450,12 @@ test("the default-city gate follows the supplied bill and the rate override", ()
     const hh = household();
     const credit = (over: Partial<Household>) =>
       compute(y, p, { ...hh, ...over }).credits.find(([n]) => n === "Fixture city rebate")?.[1];
-    near(credit({}) ?? Number.NaN, 0.05 * 500000 * p.propertyTax.rate, "the reference city's own estimate");
+    // Vancouver levy $1,681.97 × 5% = $84.0985, credited to cents.
+    near(credit({}) ?? Number.NaN, 84.1, "the reference city's own estimate");
     assert.equal(credit({ propertyTaxBills: { BC: 4000 } }), undefined);
     assert.equal(credit({ propertyRates: { BC: 0.01 } }), undefined);
     // Another province's bill or rate says nothing about this one.
-    near(
-      credit({ propertyTaxBills: { ON: 4000 }, propertyRates: { ON: 0.01 } }) ?? Number.NaN,
-      0.05 * 500000 * p.propertyTax.rate,
-    );
+    near(credit({ propertyTaxBills: { ON: 4000 }, propertyRates: { ON: 0.01 } }) ?? Number.NaN, 84.1);
     assert.equal(
       compute(y, p, { ...hh, propertyTaxBills: { BC: 4000 } }).breakdown.propertyRelief?.defaultCityBill,
       false,

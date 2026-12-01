@@ -212,12 +212,12 @@ for (const code of ["NS", "NL"])
       const seniorIndex = seniorFirst ? 0 : 1;
       assert.ok(recipients[seniorIndex].gis > 0, "only the age-70 owner receives GIS");
       assert.equal(recipients[1 - seniorIndex].gis, 0);
-      // NS: 300,000 x 0.0061 = 1,830; prior Halifax exemption 1,200; (1,830 - 1,200) / 2 = 315.
+      // NS: 300,000 × 0.01135 = 3,405. The prior exemption is 1,300 and half the balance exceeds the 800 cap.
       // NL: 300,000 x 0.0091 = 2,730; 25% x 2,730 = 682.50. Neither depends on adult order.
       const line = result.breakdown.propertyRelief?.lines.find(l => l.program === (code === "NS" ? N : J));
       assert.ok(line);
       assert.equal(line.status, "modelled");
-      assert.equal(line.entitled, code === "NS" ? 315 : 682.5);
+      assert.equal(line.entitled, code === "NS" ? 800 : 682.5);
       assert.equal(line.remaining, line.entitled);
     });
 
@@ -233,17 +233,19 @@ test("Halifax's current assessment cap does not erase the preceding bill year's 
   assert.equal(line.status, "modelled");
   assert.equal(line.entitled, 0, "425,001 exceeds today's 425,000 cap without GIS");
   assert.equal(line.eligible.householdIncome, 30000);
-  // Prior bill proxy: 425,001 x 0.0061 = 2,592.5061, in the 2,500–3,500 tax band.
-  // 2025/26 income 30,000 selects 100% x 1,300; the 170 remaining-tax floor does not bind.
-  // The assessment cap starts in 2026/27, so it cannot change that preceding 1,300 exemption.
-  assert.equal(line.eligible.precedingAward, 1300);
+  // Prior bill proxy: 425,001 × 0.01135 = 4,823.76135, in the highest tax band.
+  // 2025/26 income 30,000 selects 100% x 1,400; the 170 remaining-tax floor does not bind.
+  // The assessment cap starts in 2026/27, so it cannot change that preceding 1,400 exemption.
+  assert.equal(line.eligible.precedingAward, 1400);
 });
 
 test("actual federal GIS, its income definition, and ordinary Allowance feed Atlantic household credits once", () => {
   const h = seniorHousehold();
   const ns = household(year, province("NS"), h);
   assert.ok((ns.breakdown.gisAllowance?.adults[0].gis ?? 0) > 0);
-  assert.equal(ns.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, 315);
+  const rebate = ns.breakdown.propertyRelief?.lines.find(l => l.program === N);
+  assert.equal(rebate?.eligible.priorPaidTax, 2105);
+  assert.equal(rebate?.entitled, 800);
   const nl = household(year, province("NL"), h);
   assert.equal(nl.breakdown.propertyRelief?.lines[0]?.entitled, 682.5);
   assert.equal(nl.credits.filter(([n, v]) => n === province("NL").propertyRelief?.[0]?.name && v === 682.5).length, 1);
@@ -263,8 +265,10 @@ test("actual federal GIS, its income definition, and ordinary Allowance feed Atl
   };
   const nsAllowance = household(year, province("NS"), allowance);
   assert.ok((nsAllowance.breakdown.gisAllowance?.adults[1]?.allowance ?? 0) > 0);
-  // OAS + GIS + Allowance place this couple in the prior table's second band: (1,830 - 960) / 2.
-  assert.equal(nsAllowance.breakdown.propertyRelief?.lines.find(l => l.program === N)?.entitled, 435);
+  // OAS + GIS + Allowance place this couple in the prior table's second band: (3,405 - 1,040) / 2 exceeds the 800 cap.
+  const allowanceRebate = nsAllowance.breakdown.propertyRelief?.lines.find(l => l.program === N);
+  assert.equal(allowanceRebate?.eligible.priorPaidTax, 2365);
+  assert.equal(allowanceRebate?.entitled, 800);
   assert.equal(household(year, province("NS"), { ...h, useCredits: false }).breakdown.propertyRelief, undefined);
 });
 
@@ -287,25 +291,25 @@ test("Halifax band cliff is independently calculated, while missing adult income
   const h: Household = { ...seniorHousehold(), people: [blank(54000)] };
   const before = household(year, province("NS"), h);
   const after = household(year, province("NS"), { ...h, people: [blank(54001)] });
-  assert.equal(before.breakdown.propertyRelief?.lines[0]?.entitled, 480);
-  assert.equal(after.breakdown.propertyRelief?.lines[0]?.entitled, 240);
+  assert.equal(before.breakdown.propertyRelief?.lines[0]?.entitled, 520);
+  assert.equal(after.breakdown.propertyRelief?.lines[0]?.entitled, 260);
   const beforeRelief = before.breakdown.propertyRelief;
   const afterRelief = after.breakdown.propertyRelief;
   assert.ok(beforeRelief?.credited !== null && beforeRelief?.credited !== undefined);
   assert.ok(afterRelief?.credited !== null && afterRelief?.credited !== undefined);
-  assert.equal(beforeRelief.credited - afterRelief.credited, 240);
+  assert.equal(beforeRelief.credited - afterRelief.credited, 260);
   const incomplete = household(year, province("NS"), { ...h, adults: 3 }).breakdown.propertyRelief;
   assert.equal(incomplete?.lines[0]?.status, "incomplete");
   assert.match(incomplete?.lines[0]?.reason ?? "", /all adult residents/);
 });
 
 test("crossing an income band can resolve a qualified low bill at a smaller award, never a real phase-in", () => {
-  const h = { ...seniorHousehold(), homeValue: 172638, people: [blank(49000)] };
+  const h = { ...seniorHousehold(), homeValue: 93000, people: [blank(49000)] };
   const before = household(year, province("NS"), h).breakdown.propertyRelief?.lines[0];
   const after = household(year, province("NS"), { ...h, people: [blank(49001)] }).breakdown.propertyRelief?.lines[0];
-  // 1,053.0918 tax: band 3 leaves 390/470, so 663.09/583.09 qualified. Band 4's 480 fits both floors.
+  // 1,055.55 tax: band 3 leaves 390/470, so 665.55/585.55 qualified. Band 4's 480 fits both floors.
   assert.equal(before?.status, "incomplete");
-  assert.deepEqual([before?.eligible.tableAward, before?.eligible.orderAward], [663.09, 583.09]);
+  assert.deepEqual([before?.eligible.tableAward, before?.eligible.orderAward], [665.55, 585.55]);
   assert.equal(after?.entitled, 480);
 });
 
@@ -384,7 +388,7 @@ test("Halifax uses all adults' gross income, never deductions or just the spouse
   const deducted = household(year, province("NS"), { ...h, people: [{ ...blank(40000), ded: 15000 }] });
   assert.ok(deducted.famNet < 39000);
   assert.equal(deducted.breakdown.propertyRelief?.lines[0]?.eligible.householdIncome, 40000);
-  assert.equal(deducted.breakdown.propertyRelief?.lines[0]?.entitled, 960);
+  assert.equal(deducted.breakdown.propertyRelief?.lines[0]?.entitled, 1040);
   const unrelated = household(year, province("NS"), {
     ...h,
     adults: 2,

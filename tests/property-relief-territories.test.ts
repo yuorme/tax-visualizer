@@ -148,16 +148,16 @@ test("plausible wrong readings fail: no senior floor, no OAS condition, one terr
 test("Yellowknife combined relief is once, gated on custom bills and rate overrides", () => {
   const h = hh();
   const defaultBill = compute(year, province("NT"), h);
-  const custom = compute(year, province("NT"), { ...h, propertyTaxBills: { NT: 3000 } });
+  const custom = compute(year, province("NT"), { ...h, propertyTaxBills: { NT: 2865 } });
   const net = compute(year, province("NT"), {
     ...h,
-    propertyTaxBills: { NT: 1000 },
+    propertyTaxBills: { NT: 865 },
     propertyBillBasis: { NT: "net" },
     propertyReliefApplied: { NT: { [N]: 2000 } },
   });
   assert.equal(custom.total - defaultBill.total, 2000);
   assert.ok(Math.abs(net.total - defaultBill.total) < 1e-8);
-  assert.equal(net.breakdown.propertyRelief?.grossLevy, 3000);
+  assert.equal(net.breakdown.propertyRelief?.grossLevy, 2865);
   assert.equal(net.breakdown.propertyRelief?.lines[0].status, "city-bill-required");
   assert.equal(
     compute(year, province("NT"), { ...h, propertyRates: { NT: 0.01 } }).breakdown.propertyRelief?.lines[0].status,

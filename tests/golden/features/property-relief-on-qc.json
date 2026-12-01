@@ -432,7 +432,7 @@
     {
       "id": "tor-first-time-3800",
       "province": "ON",
-      "calc": "default-city levy 500,000 x 0.0076 = 3,800; first-time estimate 3,800 x 0.022/1.022 = 81.8004; at least 10",
+      "calc": "Levy 3,836.555 × 0.022/1.022 gives a first-time increase of 82.58729.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -443,13 +443,13 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
+        "toronto-property-tax-increase-cancellation": [82.58729, 82.59]
       }
     },
     {
       "id": "tor-budget-average-home-first-time",
       "province": "ON",
-      "calc": "the 2026 budget's average bill 4,252 x 0.022/1.022 = 91.53",
+      "calc": "Levy 4,292.903121 × 0.022/1.022 gives a first-time increase of 92.41083.",
       "hh": {
         "homeValue": 559473.6842105263,
         "people": [
@@ -460,13 +460,13 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [91.530333, 91.53]
+        "toronto-property-tax-increase-cancellation": [92.41083, 92.41]
       }
     },
     {
       "id": "tor-budget-average-home-carryover-268",
       "province": "ON",
-      "calc": "91.53 increase + 268 approved earlier cancelled increase still payable = 359.53 (the note's continuing claimant)",
+      "calc": "Levy 4,292.903121 × 0.022/1.022 gives a first-time increase of 92.41083, plus 268 carryover.",
       "hh": {
         "homeValue": 559473.6842105263,
         "people": [
@@ -480,13 +480,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [359.530333, 359.53]
+        "toronto-property-tax-increase-cancellation": [360.41083, 360.41]
       }
     },
     {
       "id": "tor-below-minimum-456",
       "province": "ON",
-      "calc": "levy 60,000 x 0.0076 = 456; estimate 456 x 0.022/1.022 = 9.816 is under the 10 minimum: 0",
+      "calc": "Levy 460.3866 × 0.022/1.022 gives a first-time increase of 9.910475, below the $10 minimum.",
       "hh": {
         "homeValue": 60000,
         "people": [
@@ -503,7 +503,7 @@
     {
       "id": "tor-at-minimum-465",
       "province": "ON",
-      "calc": "levy 61,200 x 0.0076 = 465.12; estimate 10.0124 reaches the 10 minimum and is the whole amount",
+      "calc": "Levy 469.594332 × 0.022/1.022 gives a first-time increase of 10.108684.",
       "hh": {
         "homeValue": 61200,
         "people": [
@@ -514,13 +514,13 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [10.012368, 10.01]
+        "toronto-property-tax-increase-cancellation": [10.108684, 10.11]
       }
     },
     {
       "id": "tor-prior-levy-3700",
       "province": "ON",
-      "calc": "levy 3,800, prior year 3,700: increase 100",
+      "calc": "Levy 3,836.555 less prior levy 3,700 gives an increase of 136.555.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -534,13 +534,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [100.0, 100.0]
+        "toronto-property-tax-increase-cancellation": [136.555, 136.56]
       }
     },
     {
       "id": "tor-prior-levy-exact-minimum",
       "province": "ON",
-      "calc": "increase 3,800 - 3,790 = 10 exactly meets the minimum",
+      "calc": "Levy 3,836.555 less prior levy 3,790 gives an increase of 46.555.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -554,13 +554,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [10, 10]
+        "toronto-property-tax-increase-cancellation": [46.555, 46.56]
       }
     },
     {
       "id": "tor-prior-levy-just-below-minimum",
       "province": "ON",
-      "calc": "increase 9.99 is under the minimum: 0",
+      "calc": "Levy 3,836.555 less prior levy 3,790.01 gives an increase of 46.545.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -574,7 +574,105 @@
         }
       },
       "expect": {
+        "toronto-property-tax-increase-cancellation": [46.545, 46.55]
+      }
+    },
+    {
+      "id": "tor-2026-minimum-exact",
+      "province": "ON",
+      "calc": "Gross levy 4,000 less 3,990.00 prior levy pays 10.00 after the $10 minimum.",
+      "hh": {
+        "homeValue": 521301.0109329854,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ],
+        "facts": {
+          "torontoPriorYearLevy": 3990
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [10, 10]
+      }
+    },
+    {
+      "id": "tor-2026-minimum-minus-cent",
+      "province": "ON",
+      "calc": "Gross levy 4,000 less 3,990.01 prior levy pays 0.00 after the $10 minimum.",
+      "hh": {
+        "homeValue": 521301.0109329854,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ],
+        "facts": {
+          "torontoPriorYearLevy": 3990.01
+        }
+      },
+      "expect": {
         "toronto-property-tax-increase-cancellation": [0, 0]
+      }
+    },
+    {
+      "id": "tor-2026-minimum-with-carryover",
+      "province": "ON",
+      "calc": "Gross levy 4,000 less 3,995.00 prior levy plus 5 carryover pays 10.00 after the $10 minimum.",
+      "hh": {
+        "homeValue": 521301.0109329854,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ],
+        "facts": {
+          "torontoPriorYearLevy": 3995,
+          "torontoCarryover": 5
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [10, 10]
+      }
+    },
+    {
+      "id": "tor-2026-published-average",
+      "province": "ON",
+      "calc": "Published average levy 4,252 × 0.022/1.022 pays 91.53 after the $10 minimum.",
+      "hh": {
+        "homeValue": 554142.9746217635,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ]
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [91.530333, 91.53]
+      }
+    },
+    {
+      "id": "tor-2026-published-average-carryover",
+      "province": "ON",
+      "calc": "Published average levy 4,252 × 0.022/1.022 plus 268 carryover pays 359.53 after the $10 minimum.",
+      "hh": {
+        "homeValue": 554142.9746217635,
+        "people": [
+          {
+            "oth": 30000,
+            "age": 70
+          }
+        ],
+        "facts": {
+          "torontoCarryover": 268
+        }
+      },
+      "expect": {
+        "toronto-property-tax-increase-cancellation": [359.530333, 359.53]
       }
     },
     {
@@ -600,7 +698,7 @@
     {
       "id": "tor-carryover-adds-to-small-increase",
       "province": "ON",
-      "calc": "increase 5 (prior 3,795) + carryover 5 = 10 meets the minimum as a sum",
+      "calc": "Levy 3,836.555 less prior levy 3,795 gives an increase of 41.555, plus 5 carryover.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -615,13 +713,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [10, 10]
+        "toronto-property-tax-increase-cancellation": [46.555, 46.56]
       }
     },
     {
       "id": "tor-prior-levy-plus-carryover",
       "province": "ON",
-      "calc": "increase 100 + carryover 268 = 368",
+      "calc": "Levy 3,836.555 less prior levy 3,700 gives an increase of 136.555, plus 268 carryover.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -636,13 +734,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [368, 368]
+        "toronto-property-tax-increase-cancellation": [404.555, 404.56]
       }
     },
     {
       "id": "tor-capped-at-the-levy",
       "province": "ON",
-      "calc": "100 + 5,000 carryover cannot exceed the levy 3,800",
+      "calc": "Levy 3,836.555 less prior levy 3,700 gives an increase of 136.555, plus 5,000 carryover, capped at the levy.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -657,13 +755,13 @@
         }
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [3800, 3800]
+        "toronto-property-tax-increase-cancellation": [3836.555, 3836.56]
       }
     },
     {
       "id": "tor-income-62000-in",
       "province": "ON",
-      "calc": "total income 62,000 meets the limit (at most 62,000)",
+      "calc": "Total income $62,000 meets the limit. Levy 3,836.555 × 0.022/1.022 gives a first-time increase of 82.58729.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -674,7 +772,7 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
+        "toronto-property-tax-increase-cancellation": [82.58729, 82.59]
       }
     },
     {
@@ -718,7 +816,7 @@
     {
       "id": "tor-couple-one-senior-in",
       "province": "ON",
-      "calc": "one spouse 65 qualifies the household; combined 62,000 is within the limit",
+      "calc": "One spouse is 65 and combined income meets the $62,000 limit. Levy 3,836.555 × 0.022/1.022 gives a first-time increase of 82.58729.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -733,7 +831,7 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
+        "toronto-property-tax-increase-cancellation": [82.58729, 82.59]
       }
     },
     {
@@ -773,7 +871,7 @@
     {
       "id": "tor-gross-wages-62000-in",
       "province": "ON",
-      "calc": "wages 62,000 (enhanced CPP deduction 0.01x58,500=585, net income 61,415): total income 62,000 meets the limit; first-time estimate 3,800 x 0.022/1.022 = 81.8004",
+      "calc": "Gross wages $62,000 meet the limit before the $585 enhanced CPP deduction. Levy 3,836.555 × 0.022/1.022 gives a first-time increase of 82.58729.",
       "hh": {
         "people": [
           {
@@ -783,13 +881,13 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
+        "toronto-property-tax-increase-cancellation": [82.58729, 82.59]
       }
     },
     {
       "id": "tor-assessment-975000-in",
       "province": "ON",
-      "calc": "assessed value at most 975,000: 975,000 qualifies; levy 7,410",
+      "calc": "The $975,000 assessment meets the limit. Levy 7,481.28225 × 0.022/1.022 gives a first-time increase of 161.045215.",
       "hh": {
         "homeValue": 975000,
         "people": [
@@ -800,7 +898,7 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [159.510763, 159.51]
+        "toronto-property-tax-increase-cancellation": [161.045215, 161.05]
       }
     },
     {
@@ -823,7 +921,7 @@
     {
       "id": "tor-age-65-in",
       "province": "ON",
-      "calc": "age 65",
+      "calc": "Age 65 meets the minimum. Levy 3,836.555 × 0.022/1.022 gives a first-time increase of 82.58729.",
       "hh": {
         "homeValue": 500000,
         "people": [
@@ -834,7 +932,7 @@
         ]
       },
       "expect": {
-        "toronto-property-tax-increase-cancellation": [81.800391, 81.8]
+        "toronto-property-tax-increase-cancellation": [82.58729, 82.59]
       }
     },
     {

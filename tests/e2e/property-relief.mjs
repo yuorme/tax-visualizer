@@ -343,13 +343,14 @@ export async function checkOntarioQuebecRelief(p) {
   // Toronto: default-city bill only, first-time basis unless last year's tax and carryover are stated.
   await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 30000) });
   assert.equal(await p.locator("#toronto-prior-levy").isVisible(), true, "Toronto inputs on the default bill");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$82", "3,800 x 0.022/1.022");
+  // The $500,000 assessment gives a $3,836.555 levy. The first-time increase is $82.587 before display rounding.
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$83", "3,836.555 × 0.022 / 1.022");
   await expectTip(p, "#relief-tip-toronto-prior", "first-time claimant", "2.2%", "$62,000");
   await expectTip(p, "#relief-tip-toronto-carryover", "first application");
   await type(p, "#toronto-prior-levy", "3700");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$100", "stated increase");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$137", "3,836.555 less 3,700");
   await type(p, "#toronto-carryover", "268");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$368", "increase plus carryover");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$405", "136.555 plus 268 carryover");
   await type(p, "#property-tax-bill", "3800");
   assert.equal(
     await amountOf(p, "Toronto property tax increase cancellation"),

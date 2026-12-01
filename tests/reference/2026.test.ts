@@ -301,3 +301,18 @@ test("2026 NL child benefit uses the July threshold and amended reduction rates"
   assert.equal(benefit(30397, 5), 4670); // 10660 − 5990
   assert.equal(benefit(38200, 5), 0);
 });
+
+test("2026 published residential levies on a $100,000 assessment", () => {
+  // Halifax urban component total per $100, Yellowknife municipal + school mills, Toronto total per $1,000,
+  // and Montreal budget Table 60's municipal residential average per $100. Sources are recorded in #87.
+  for (const [code, levy] of [
+    ["NS", 1.135 * 1000],
+    ["NT", 9.55 * 100],
+    ["ON", 7.67311 * 100],
+    ["QC", 0.6566 * 1000],
+  ] as const) {
+    const p = prov(code);
+    assert.ok(!p.propertyTax.estimated, code);
+    assert.ok(Math.abs(compute(y, p, single(0, { homeValue: 100000 })).property - levy) < 1e-8, code);
+  }
+});

@@ -270,3 +270,18 @@ test("2025 NL child benefit uses the published reduction for each household size
   assert.equal(benefit(27397, 5), 1452); // 10545 − 9093
   assert.equal(benefit(38000, 5), 0);
 });
+
+test("2025 published residential levies on a $100,000 assessment", () => {
+  // Halifax urban component total per $100, Yellowknife municipal + school mills, Toronto total per $1,000,
+  // and Montreal budget Table 56's municipal residential average per $100. Sources are recorded in #87.
+  for (const [code, levy] of [
+    ["NS", 1.115 * 1000],
+    ["NT", 10.29 * 100],
+    ["ON", 7.54087 * 100],
+    ["QC", 0.659 * 1000],
+  ] as const) {
+    const p = prov(code);
+    assert.ok(!p.propertyTax.estimated, code);
+    assert.ok(Math.abs(compute(y, p, single(0, { homeValue: 100000 })).property - levy) < 1e-8, code);
+  }
+});

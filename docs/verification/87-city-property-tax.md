@@ -3,8 +3,8 @@
 Checked December 1, 2026 (Claude Opus 5.5, medium). Each 2025 and 2026 reference-city rate was replaced with the
 city's own published owner-occupied residential rate for that tax year, built the same way as the 2019–2024
 data: the municipal rate plus every school, education or provincial rate an owner-occupier pays on the same bill.
-Extracts are cached under `docs/verification/2025/sources/` and `docs/verification/2026/sources/` (names start
-with `87-`).
+The `87-*` extracts are in `docs/verification/2025/sources/` and `docs/verification/2026/sources/`.
+The two Montreal budget tables are linked below.
 
 ## What nesto and WOWA count
 
@@ -83,6 +83,58 @@ readings. The 2026 tax notice insert says bills use that bylaw's rates.
 
 A $500,000 Halifax home: 500,000 × 0.01135 = $5,675 in 2026, against $3,050 at nesto's 0.61%. A $500,000
 Saskatoon home in 2025: 9.4485 × 0.8724 = 8.2429 mills, + 4.27 = 12.5129, × 0.8 = 10.0103 mills, so $5,005.
+
+## How the rate corrections affect the tests
+
+Codex Astra (`gpt-6.2-astra`, high) checked Halifax and Yellowknife against the cached levies, replaced both
+Montreal estimates from the budgets above and reconciled the fixtures on December 1, 2026.
+
+**Annual snapshots.** A case is one household in one jurisdiction. Renters can have a changed four-decimal rate
+with a zero bill. Owners pay the full-precision rate times the assessment, except in their home jurisdiction when
+they supply a rate. St. John's and Charlottetown keep their published rates. New Brunswick's change rounds away
+in the rate field both years, as does Alberta's in 2026, but it still changes owners' bills.
+
+- In 2025 a $300,000 Vancouver home goes from $900 to $935.481. After the $350 minimum remaining tax,
+  the ordinary grant rises from $550 to its $570 maximum. The household pays $15.481 more after the grant.
+- In 2026 a $600,000 Toronto home goes from $4,560 to $4,603.866. For the single worker earning $40,000,
+  10% of the extra bill raises the Ontario energy and property tax credit by $4.3866. The net increase is $39.4794.
+  On an extra $100 capital gain, the $50 taxable half incurs 14% federal tax, 5.05% Ontario tax,
+  5% LIFT withdrawal and 2% property-credit withdrawal, or $13.025. Subtraction of the two floating-point
+  household totals lands on opposite sides of the four-decimal rounding tie (0.1303 to 0.1302).
+- Halifax's higher levy can also change the exemption's tax band. At $300,000 in 2026 the bill rises from
+  $1,830 to $3,405. The maximum at the same income rises from $1,200 to $1,300. A 60% share gains $60.
+  The $300,000 senior GIS case in 2025 uses a $3,345 bill and the preceding table's $1,300 exemption.
+  Half of $2,045 exceeds the $800 provincial cap. In 2026 half of $3,405 less $1,300 also reaches the cap.
+  The low-bill test uses a $93,000 assessment so the two published remaining-tax floors still disagree.
+
+**Original other-income snapshots.** The annual capture command reads the 148 shared inputs. The separate
+ten-household file uses its own inputs and pre-carbon context in both years, with ordinary fuel suppressed in
+2025 only. It was refreshed in that context. Only one household owns a home. In Montreal its $750,000
+assessment gives $4,942.50 in 2025 and $4,924.50 in 2026, previously $6,750. Its benefits are unaffected.
+
+**Property bill fixture.** At $500,000 the default Toronto bill is $3,836.555. With an Ontario bill entered,
+the Winnipeg comparison still uses $500,000 × 0.0132147 = $6,607.35. The JSON stores the binary products
+at full precision for the existing strict assertions. Supplied bills, including zero, keep their original values.
+
+**Ontario and Quebec relief fixture.** Toronto first-time cancellation uses the levy times 0.022 / 1.022.
+For $500,000 it yields $82.587290, credited as $82.59. With a stated prior bill, use the increase plus carryover,
+subject to the $10 minimum and the current levy cap. Keeping the original inputs moves several former boundary
+examples. Separate cases retain the $9.99/$10 cutoff, a $5 increase plus $5 carryover, and the city's $4,252
+example with and without $268 carryover. The other Ontario and Quebec programs in this fixture use fixed bills.
+
+**Pension-splitting fixture.** In the Ontario property-cliff case the prior levy is zero. The cancellation rises
+from $3,800 to $3,836.56. The senior property credit rises from $998.42 to $1,002.08 after rounding each line
+(290 + 617 + 383.6555 − 2% × (58,000 − 43,571)). Benefits gain $40.22 to $5,217.34. Net tax falls to
+$6,234.129. The $4,000 election and its $366 saving still hold because the credits rise on both sides.
+
+**Territorial relief fixture.** All 86 cases pass a fixed levy, including the helper's $3,000 default.
+For example, at $1,200 in Yellowknife the municipal half is $600 and the territorial match is $600.
+The separate household comparison uses the actual 2026 rate. A $300,000 assessment gives $2,865.
+Two $1,000 awards leave $865. A custom gross bill of $2,865 and a net bill of $865 exercise the same city gate.
+
+**Year comparison.** The only property-rate movement beyond the year-diff threshold is Iqaluit in 2025:
+20.33 to 15.73 mills (−22.6%) for the representative residential class. The 2026 bylaw retains 15.73 mills.
+The Montreal estimate flag drops in 2025 when the city's published municipal average is used.
 
 ## 2019–2024
 
