@@ -26,7 +26,10 @@ export interface EmployeeContributionElection {
 export interface EmployeePayrollInput {
   retirementPensionSince?: PayrollMonth; // receiving either CPP or QPP continuously since this month; not pension income
   cppElection?: EmployeeContributionElection;
-  qppElection?: EmployeeContributionElection;
+  qppElection?: EmployeeContributionElection & {
+    /** First month a CPP or QPP retirement pension is payable. For this employee QPP stop only. */
+    pensionPayableFrom?: PayrollMonth;
+  };
   /** Twelve nonnegative relative weights, January first. ord is the actual annual total, allocated in this ratio.
    *  Omitted means equal monthly pay. A marginal employment dollar uses the same weights. One continuing employer,
    *  monthly pay, no disability/death or pension cancellation; not a payroll-slip/pay-period rounding calculator. */
