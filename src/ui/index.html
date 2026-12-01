@@ -5,523 +5,709 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Provincial Tax Compare {{YEAR}}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/*{{CSS}}*/
+  /*{{CSS}}*/
 </style>
 </head>
 <body>
+<button type="button" id="skip-salary">Edit employment income</button>
 <div class="wrap">
-  <header>
-    <div class="eyebrow"><label for="tax-year">Tax year</label> <select id="tax-year" class="year-select"></select> · federal + provincial brackets</div>
-    <h1>Where does the same paycheque get taxed most?</h1>
-    <p class="lede">Pick your home province, enter your household's income and spending, and see the blended tax rate in every province and territory. The comparison below shows what moving to another province would change.</p>
-    <div class="share-tools"><button type="button" class="linkbtn" id="copy-link">Copy link</button><button type="button" class="info" data-tip="This link contains your scenario inputs, including income and childcare details. Anyone with the link can see them. The address bar stays current as you edit; no account or server stores your scenario." aria-label="About sharing a scenario">i</button><span id="share-status" role="status"></span></div>
-    <div id="share-fallback" hidden><label class="lbl" for="share-url">Scenario link</label><input id="share-url" readonly autocomplete="off"></div>
+  <header class="masthead">
+    <h1><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Provincial Tax Compare</h1>
+    <div class="mast-actions"><label for="tax-year">Tax year</label><select id="tax-year" class="year-select"></select>
+      <div class="share-tools"><button type="button" class="linkbtn" id="copy-link">Copy link</button><button type="button" class="info" data-tip="This link contains your scenario inputs, including income and childcare details. Anyone with the link can see them. The address bar stays current as you edit; no account or server stores your scenario." aria-label="About sharing a scenario">i</button><span id="share-status" role="status"></span>
+      </div>
+    </div>
+    <div id="share-fallback" hidden><label class="lbl" for="share-url">Scenario link</label><input id="share-url" readonly autocomplete="off">
+    </div>
   </header>
-
-  <section class="control" aria-label="Income">
-    <div class="top-row">
-      <div class="field home-sel">
-        <label class="lbl" for="home">Home province</label>
-        <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select></div>
-      </div>
-      <fieldset class="people" id="people" aria-label="Household members"></fieldset>
-    </div>
-    <div class="control-row">
-      <div class="field">
-        <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions in the Deductions box. Net business profit goes in Self-employment income in the Income tab. Interest and rental income go under Other income there. Typed domestic pensions and withdrawals go under Retirement income." aria-label="About employment income">i</button></div>
-        <div class="money"><span>$</span><input id="income" inputmode="numeric" autocomplete="off" value="75,000"></div>
-      </div>
-      <div class="field ded">
-        <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button></div>
-        <details id="deductions" class="deductions">
-          <summary aria-labelledby="ded-label ded-total ded-edit"><span id="ded-total">$0</span><span id="ded-edit">Edit</span></summary>
-          <div class="ded-fields">
-            <div class="field">
-              <div class="lbl-row"><label class="lbl" for="rrsp">RRSP claimed</label><button type="button" class="info" data-note="rrsp" aria-label="About RRSP deductions">i</button></div>
-              <div class="money md"><span>$</span><input id="rrsp" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span></div>
-              <button type="button" class="linkbtn" id="max-rrsp">Use estimate</button>
+  <main>
+    <div class="workspace">
+      <section class="results" id="results" aria-label="Live comparison">
+        <div class="result-tools">
+          <fieldset class="seg comparison-view" aria-label="Comparison view">
+            <button type="button" id="view-provinces" aria-pressed="true">Across provinces</button>
+            <button type="button" id="view-history" aria-pressed="false">Over time</button>
+          </fieldset>
+        </div>
+        <section id="history-view" aria-label="Tax over time" hidden>
+          <div id="history-home"></div>
+          <div class="history-head">
+            <div class="lbl-row"><h2 id="history-title">Tax over time</h2><button type="button" class="info" id="history-info" aria-label="About the historical comparison">i</button>
             </div>
-            <div class="field">
-              <div class="lbl-row"><label class="lbl" for="fhsa">FHSA claimed</label><button type="button" class="info" data-note="fhsa" aria-label="About FHSA deductions">i</button></div>
-              <div class="money md"><span>$</span><input id="fhsa" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span></div>
-            </div>
-            <div class="field">
-              <div class="lbl-row"><label class="lbl" for="ded">Other deductions</label><button type="button" class="info" data-note="otherDeductions" aria-label="About other deductions">i</button></div>
-              <div class="money md"><span>$</span><input id="ded" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span></div>
-            </div>
-          </div>
-        </details>
-      </div>
-      <div class="switch-wrap">
-      <label class="switch" for="bpa-toggle">
-        <input type="checkbox" id="bpa-toggle" checked>
-        <span class="knob" aria-hidden="true"></span>
-        <span class="switch-text"><b>Basic personal amounts</b><small id="bpa-state">Credits applied</small></span>
-      </label>
-      <button type="button" class="info" data-note="bpa" aria-label="About basic personal amounts">i</button>
-      </div>
-      <div class="inc-slider">
-        <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
-        <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true"></div>
-      </div>
-    </div>
-    <div class="spend" id="spend-panel">
-      <div class="control-row">
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="spend">Taxable household spending</label><button type="button" class="info" data-note="spending" aria-label="About household spending">i</button></div>
-          <div class="money md"><span>$</span><input id="spend" inputmode="numeric" autocomplete="off" value="2,000"><span class="per">a month</span></div>
-        </div>
-        <div class="hh-sl">
-          <div class="lbl-row"><label class="lbl" for="adults">Adults</label><button type="button" class="info" data-tip="Adults living in the household. Every adult adds to the spending estimate. A second adult with no income entered is treated as a spouse with no income, so the spouse amount applies; use Add partner above to enter a second income." aria-label="About adults in household">i</button><span class="sl-val" id="adults-val">1</span></div>
-          <input type="range" id="adults" min="1" max="4" step="1" value="1">
-          <div class="sl-scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-        </div>
-        <div class="hh-sl kids">
-          <div class="lbl-row"><label class="lbl" for="kids">Children</label><button type="button" class="info" data-note="children" aria-label="About children in household">i</button><span class="sl-val" id="kids-val">0</span><span class="u6-val" id="u6-val" hidden></span></div>
-          <div class="dual" id="kids-dual">
-            <div class="dual-track" id="kids-track" aria-hidden="true"></div>
-            <input type="range" id="kids" min="0" max="6" step="1" value="0" aria-label="Number of children">
-            <input type="range" id="u6" min="0" max="6" step="1" value="0" aria-label="How many of the children are under 6" title="Children under 6" hidden>
-          </div>
-          <div class="sl-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
-        </div>
-      </div>
-      <div>
-        <input type="range" id="spend-range" min="0" max="10000" step="100" value="2000" aria-label="Monthly household spending slider">
-        <div class="scale" data-for="spend-range" data-ticks="0,2000,4000,6000,8000,10000" aria-hidden="true"></div>
-      </div>
-      <div class="field care-monthly" id="childcare-costs" hidden>
-        <div class="lbl-row"><label class="lbl" for="childcare-monthly">Childcare costs</label><button type="button" class="info" id="childcare-info" data-tip="Average monthly eligible childcare costs across the whole year, after fee subsidies and reimbursements. Do not subtract advance tax-credit payments. These costs are separate from taxable household spending." aria-label="About childcare costs">i</button></div>
-        <div class="money md"><span>$</span><input id="childcare-monthly" inputmode="decimal" autocomplete="off" value="0"><span class="per">a month</span></div>
-      </div>
-      <details id="childcare-details" class="care-details" hidden>
-        <summary>Childcare details</summary>
-        <div id="childcare-fields"></div>
-      </details>
-    </div>
-    <!-- More inputs: one tab bar, one panel open at a time, all closed by default; tapping the open tab closes it.
-         Each tab shows a short summary of its panel. The 65+ tab (#17) is added with its inputs, after Driving.
-         Driving is hidden for a year whose data has no fuel taxes. -->
-    <fieldset class="tabbar" id="tabbar" aria-label="More inputs">
-      <button type="button" id="tab-income" data-tab="income" aria-expanded="false" aria-controls="panel-income"><b class="tab-name" id="tab-income-name">Income</b><small id="tab-income-sum">none</small></button>
-      <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b class="tab-name" id="tab-home-name">Home</b><small id="tab-home-sum">not set</small></button>
-      <button type="button" id="tab-credits" data-tab="credits" aria-expanded="false" aria-controls="panel-credits"><b class="tab-name" id="tab-credits-name">Credits</b><small id="tab-credits-sum">$0</small></button>
-      <button type="button" id="tab-driving" data-tab="driving" aria-expanded="false" aria-controls="panel-driving"><b class="tab-name" id="tab-driving-name">Driving</b><small id="tab-driving-sum">none</small></button>
-    </fieldset>
-    <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
-      <!-- More income types go here, above investments, per person; pension and RRIF income follow in #17. -->
-      <div class="field business-income">
-        <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button></div>
-        <div class="money md"><span>$</span><input id="self-employment" inputmode="decimal" autocomplete="off" placeholder="0"><span class="per">a year</span></div>
-      </div>
-      <div class="panel-head"><b class="panel-title" id="other-title">Other income</b><button type="button" class="info" data-note="otherIncome" aria-label="About other income">i</button><span class="panel-sum" id="other-sum">none added</span></div>
-      <div class="invest-grid one">
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="oth" id="oth-label">Interest, rental &amp; other</label></div>
-          <div class="money sm"><span>$</span><input id="oth" class="inv" inputmode="numeric" autocomplete="off" value="0"></div>
-          <input type="range" id="oth-range" class="inv-range" data-k="oth" min="0" max="100000" step="500" value="0" aria-label="Interest, rental and other income slider">
-          <div class="scale" data-for="oth-range" data-ticks="0,~25000,50000,~75000,100000" aria-hidden="true"></div>
-        </div>
-      </div>
-      <div class="pr-note" id="oth-portfolio-status" role="status" hidden></div>
-      <div class="panel-head"><b class="panel-title" id="invest-title">Investment income</b><button type="button" class="info" data-tip="Capital gains and dividends from investments held in a non-registered (taxable) account. In Manual, interest goes under Other income above. In Portfolio, bond interest comes from the portfolio, so leave it out of Other income. Income inside a TFSA isn't taxed at all, and taxable domestic RRSP/RRIF receipts go under Retirement income. CRA taxes investment income to whoever supplied the money, regardless of whose name is on the account." aria-label="About investment income">i</button><span class="panel-sum">Non-registered accounts · <span id="invest-sum">none added</span></span></div>
-      <div class="sub-row">
-        <fieldset class="seg" aria-label="How to enter investment income">
-          <button type="button" id="invest-view-manual" data-invest-view="manual" aria-pressed="true">Manual</button>
-          <button type="button" id="invest-view-portfolio" data-invest-view="portfolio" aria-pressed="false">Portfolio</button>
-        </fieldset>
-        <button type="button" class="info" data-note="portfolioView" aria-label="About manual and portfolio entry">i</button>
-      </div>
-      <div class="pf-body" id="pf-body" hidden>
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="pf-value">Portfolio value</label><button type="button" class="info" data-note="portfolioValue" aria-label="About portfolio value">i</button></div>
-          <div class="money md"><span>$</span><input id="pf-value" inputmode="numeric" autocomplete="off" value="0"></div>
-        </div>
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="pf-yield">Average yield</label><button type="button" class="info" data-note="portfolioYield" aria-label="About average yield">i</button></div>
-          <div class="money md"><input id="pf-yield" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span></div>
-        </div>
-        <fieldset class="pf-mix" aria-labelledby="pf-mix-label">
-          <div class="lbl-row"><span class="lbl" id="pf-mix-label">Asset mix</span><button type="button" class="info" data-note="portfolioMix" aria-label="About asset mix">i</button></div>
-          <div class="pf-mix-fields">
-            <div class="field"><label class="lbl" for="pf-canadian">Canadian stocks</label><div class="money sm"><input id="pf-canadian" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span></div></div>
-            <div class="field"><label class="lbl" for="pf-foreign">U.S. &amp; intl. stocks</label><div class="money sm"><input id="pf-foreign" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span></div></div>
-            <div class="field"><label class="lbl" for="pf-bonds">Bonds</label><div class="money sm"><input id="pf-bonds" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span></div></div>
-          </div>
-          <div class="pr-note" id="pf-mix-status" role="status" hidden></div>
-        </fieldset>
-      </div>
-      <div class="invest-grid" id="invest-grid">
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="cg">Net capital gains / losses</label><button type="button" class="info" data-note="capitalGains" aria-label="About net capital gains and losses">i</button></div>
-          <div class="money sm"><span>$</span><input id="cg" class="inv" inputmode="text" autocomplete="off" value="0" title="Double-click to reset to 0"></div>
-          <div class="cg-wrap">
-            <input type="range" id="cg-range" class="inv-range" data-k="cg" min="-50000" max="50000" step="500" value="0" aria-label="Net capital gains or losses slider" title="Double-click to reset to 0">
-          </div>
-          <div class="scale" data-for="cg-range" data-ticks="-50000,~-25000,0,~25000,50000" data-signed aria-hidden="true"></div>
-        </div>
-        <div class="field manual-only">
-          <div class="lbl-row"><label class="lbl" for="ed">Eligible dividends</label><button type="button" class="info" data-note="eligibleDividends" aria-label="About eligible dividends">i</button></div>
-          <div class="money sm"><span>$</span><input id="ed" class="inv" inputmode="numeric" autocomplete="off" value="0"></div>
-          <input type="range" id="ed-range" class="inv-range" data-k="ed" min="0" max="50000" step="250" value="0" aria-label="Eligible dividends slider">
-          <div class="scale" data-for="ed-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true"></div>
-        </div>
-        <div class="field manual-only">
-          <div class="lbl-row"><label class="lbl" for="nd">Non-eligible dividends</label><button type="button" class="info" data-note="nonEligibleDividends" aria-label="About non-eligible dividends">i</button></div>
-          <div class="money sm"><span>$</span><input id="nd" class="inv" inputmode="numeric" autocomplete="off" value="0"></div>
-          <input type="range" id="nd-range" class="inv-range" data-k="nd" min="0" max="50000" step="250" value="0" aria-label="Non-eligible dividends slider">
-          <div class="scale" data-for="nd-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true"></div>
-        </div>
-        <div class="field">
-          <div class="lbl-row manual-only"><label class="lbl" for="fd">Foreign dividends</label><button type="button" class="info" data-note="foreignDividends" aria-label="About foreign dividends">i</button></div>
-          <div class="money sm manual-only"><span>$</span><input id="fd" class="inv" inputmode="numeric" autocomplete="off" value="0"></div>
-          <input type="range" id="fd-range" class="inv-range manual-only" data-k="fd" min="0" max="50000" step="250" value="0" aria-label="Foreign dividends slider">
-          <div class="scale manual-only" data-for="fd-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true"></div>
-          <div class="wh-row"><label for="wh">Tax withheld abroad</label>
-            <select id="wh" class="wh-select"></select></div>
-        </div>
-      </div>
-      <details id="retirement-details" class="care-details">
-        <summary>Age and CPP/QPP <span class="panel-sum" id="retirement-sum">not set</span></summary>
-        <div class="care-grid ret-grid">
-          <div class="field">
-            <div class="lbl-row"><label class="lbl" for="ret-birth-year">Birth year</label><button type="button" class="info" data-note="retirementAge" aria-label="About retirement-age CPP/QPP">i</button></div>
-            <div class="money sm"><input id="ret-birth-year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year"></div>
-          </div>
-          <div class="field">
-            <div class="lbl-row"><label class="lbl" for="ret-birth-month">Birth month</label></div>
-            <select id="ret-birth-month" class="wh-select"></select>
-          </div>
-        </div>
-        <div id="ret-more" hidden>
-          <div class="care-grid ret-grid">
-            <div class="field" id="ret-pensionSince-field">
-              <div class="lbl-row"><span class="lbl" id="ret-pensionSince-label">Pension since</span><button type="button" class="info" data-note="retirementPension" aria-label="About the pension start month">i</button></div>
-              <fieldset class="ret-date" aria-labelledby="ret-pensionSince-label"><select id="ret-pensionSince-month" class="wh-select" data-ret-date="pensionSince" data-ret-part="month" aria-label="Pension since: month"></select><div class="money sm"><input id="ret-pensionSince-year" data-ret-date="pensionSince" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="Pension since: year"></div></fieldset>
-            </div>
-            <div class="field" id="ret-cppStop-field">
-              <div class="lbl-row"><span class="lbl" id="ret-cppStop-label">CPP stop form delivered</span><button type="button" class="info" data-note="retirementCpp" aria-label="About CPP stop and restart forms">i</button></div>
-              <fieldset class="ret-date" aria-labelledby="ret-cppStop-label"><select id="ret-cppStop-month" class="wh-select" data-ret-date="cppStop" data-ret-part="month" aria-label="CPP stop form delivered: month"></select><div class="money sm"><input id="ret-cppStop-year" data-ret-date="cppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP stop form delivered: year"></div></fieldset>
-            </div>
-            <div class="field" id="ret-cppRestart-field">
-              <div class="lbl-row"><span class="lbl" id="ret-cppRestart-label">CPP restart form delivered</span></div>
-              <fieldset class="ret-date" aria-labelledby="ret-cppRestart-label"><select id="ret-cppRestart-month" class="wh-select" data-ret-date="cppRestart" data-ret-part="month" aria-label="CPP restart form delivered: month"></select><div class="money sm"><input id="ret-cppRestart-year" data-ret-date="cppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP restart form delivered: year"></div></fieldset>
-            </div>
-            <div class="field" id="ret-qppStop-field">
-              <div class="lbl-row"><span class="lbl" id="ret-qppStop-label">QPP stop form delivered</span><button type="button" class="info" data-note="retirementQpp" aria-label="About QPP stop and restart forms">i</button></div>
-              <fieldset class="ret-date" aria-labelledby="ret-qppStop-label"><select id="ret-qppStop-month" class="wh-select" data-ret-date="qppStop" data-ret-part="month" aria-label="QPP stop form delivered: month"></select><div class="money sm"><input id="ret-qppStop-year" data-ret-date="qppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP stop form delivered: year"></div></fieldset>
-            </div>
-            <div class="field" id="ret-qppRestart-field">
-              <div class="lbl-row"><span class="lbl" id="ret-qppRestart-label">QPP restart form delivered</span></div>
-              <fieldset class="ret-date" aria-labelledby="ret-qppRestart-label"><select id="ret-qppRestart-month" class="wh-select" data-ret-date="qppRestart" data-ret-part="month" aria-label="QPP restart form delivered: month"></select><div class="money sm"><input id="ret-qppRestart-year" data-ret-date="qppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP restart form delivered: year"></div></fieldset>
-            </div>
-          </div>
-          <div class="sub-row">
-            <fieldset class="seg" aria-label="Pay timing">
-              <button type="button" data-ret-pay="even" aria-pressed="true">Even</button>
-              <button type="button" data-ret-pay="month" aria-pressed="false">By month</button>
+            <fieldset class="seg" aria-label="Historical income basis">
+              <button type="button" id="history-real" aria-pressed="true">Same real income</button>
+              <button type="button" id="history-nominal" aria-pressed="false">Same dollars</button>
             </fieldset>
-            <button type="button" class="info" data-note="retirementPay" aria-label="About pay timing">i</button>
           </div>
-          <div class="ret-months" id="ret-months" hidden></div>
-          <div class="pr-note" id="ret-pay-status" role="status" hidden></div>
-        </div>
-        <div class="pr-note ret-status" id="retirement-status" role="status" hidden></div>
-        <button type="button" class="linkbtn" id="retirement-clear" hidden>Clear age and payroll inputs</button>
-      </details>
-      <details id="senior-details" class="care-details">
-        <summary>Retirement income</summary>
-        <div class="lbl-row senior-heading"><span class="lbl">Public pensions</span><button type="button" class="info" data-note="publicPensions" aria-label="About OAS, CPP/QPP and coverage">i</button><button type="button" class="info" data-note="oasRecovery" aria-label="About OAS recovery tax">i</button></div>
-        <div class="senior-row">
-          <label class="senior-survivor"><input id="senior-oas" type="checkbox"> Full resident OAS</label>
-          <div class="field"><label class="lbl" for="senior-cpp-qpp">Annual CPP/QPP retirement income</label><div class="money md"><span>$</span><input id="senior-cpp-qpp" inputmode="decimal" autocomplete="off"></div></div>
-        </div>
-        <div class="lbl-row senior-heading"><span class="lbl">GIS and Allowance</span><button type="button" class="info" data-note="seniorBenefits" aria-label="About GIS and Allowance eligibility and coverage">i</button><button type="button" class="info" data-note="seniorBenefitTiming" aria-label="About GIS income years and payment timing">i</button><button type="button" class="info" data-note="seniorBenefitTax" aria-label="About GIS and Allowance in net tax">i</button><button type="button" class="info" data-note="seniorSupplements" aria-label="About provincial seniors' supplements">i</button><button type="button" class="info" data-note="seniorSupplementLimits" aria-label="About what provincial seniors' supplements leave out">i</button></div>
-        <div class="senior-row">
-          <label class="senior-survivor"><input id="senior-gis" type="checkbox"> Guaranteed Income Supplement</label>
-          <label class="senior-survivor" id="senior-allowance-label" hidden><input id="senior-allowance" type="checkbox"> Spouse’s Allowance</label>
-        </div>
-        <div class="lbl-row senior-heading"><span class="lbl">Receipts</span><button type="button" class="info" data-note="seniorIncome" aria-label="About retirement income and coverage">i</button><button type="button" class="info" data-note="seniorSurvivor" aria-label="About eligible survivor receipts">i</button></div>
-        <div id="senior-rows"></div>
-        <button type="button" class="linkbtn" id="senior-add">Add receipt</button>
-      </details>
-    </section>
-    <section class="tab-panel" id="panel-home" aria-labelledby="tab-home-name" hidden>
-      <div class="sub-row">
-        <fieldset class="seg tenure" aria-label="Own or rent">
-          <button type="button" data-tenure="own" aria-pressed="true">Own</button>
-          <button type="button" data-tenure="rent" aria-pressed="false">Rent</button>
-        </fieldset>
-        <button type="button" class="info" data-tip="Own: enter your home's value, and property tax is charged at each province's typical rate. An optional annual bill replaces the estimate in your home province. Rent: enter your monthly rent, which counts only for credits based on rent. Only the one you pick is used." aria-label="About owning or renting">i</button>
-      </div>
-      <div id="own-body">
-        <div class="panel-head"><b class="panel-title">Property tax</b><button type="button" class="info" data-note="property" aria-label="About property tax">i</button><span class="panel-sum" id="prop-sum">not included</span></div>
-        <div class="prop-grid">
-          <div class="field">
-            <div class="lbl-row"><label class="lbl" for="hv">Home value</label></div>
-            <div class="money md"><span>$</span><input id="hv" inputmode="numeric" autocomplete="off" value="0"></div>
-            <input type="range" id="hv-range" class="inv-range" min="0" max="2500000" step="10000" value="0" aria-label="Home value slider">
-            <div class="scale" data-for="hv-range" data-ticks="0,500000,1000000,1500000,2000000,2500000" aria-hidden="true"></div>
-          </div>
-          <div class="field">
-            <div class="lbl-row"><label class="lbl" for="pr-rate">Municipal rate</label></div>
-            <div class="money md"><input id="pr-rate" inputmode="decimal" autocomplete="off" value="0.76"><span class="per">% a year</span></div>
-            <div class="pr-note"><span id="pr-note">Toronto</span> <button type="button" class="linkbtn" id="pr-reset" hidden>Reset</button></div>
-          </div>
-          <div class="field">
-            <div class="lbl-row"><label class="lbl" for="property-tax-bill">Your annual property tax</label><button type="button" class="info" data-tip="Optional: your annual property-tax bill replaces home value × municipal rate in your home province, including property-tax-based credits. Leave blank to use the estimate; 0 means no property tax. Every other province still uses your home value and its largest city's rate. The bill is retained when switching years or renting, but cleared when you change your home province. Enter the bill before any credits calculated here to avoid counting them twice." aria-label="About your annual property tax">i</button></div>
-            <div class="money md"><span>$</span><input id="property-tax-bill" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
-            <button type="button" class="linkbtn" id="property-tax-bill-reset" hidden>Use estimate</button>
+          <p class="ret-gate" id="history-public-pension-gate" role="status" hidden></p>
+          <table class="history-table">
+            <caption id="history-basis"></caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th></tr></thead>
+            <tbody id="history-rows"></tbody>
+          </table>
+          <p class="history-source">Source: <a id="history-source" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noopener">Statistics Canada annual CPI</a></p>
+        </section>
+        <div class="calculation-status-slot">
+          <div id="calculation-status" role="status" aria-live="polite">
           </div>
         </div>
-        <div class="prop-grid relief-grid" id="relief" hidden>
-          <div class="field relief-head">
-            <div class="lbl-row"><b class="lbl">Property-tax relief</b>
-              <button type="button" class="info" id="relief-tip-years" aria-label="About property relief years">i</button>
-              <span class="relief-tips" id="relief-tips">
-                <span class="relief-tip">Bill limit <button type="button" class="info" id="relief-tip-city" data-tip="City-level relief, such as Toronto's or Halifax's, is applied only to the default reference-city bill. A bill you enter, or a rate you override, does not identify a city, so it gets no automatic city relief. Provincial grants still apply when their inputs are given." aria-label="About the default-bill limit on city relief">i</button></span>
-                <span class="relief-tip">Benefit year <button type="button" class="info" id="relief-tip-benefit" data-tip="Relief is the entitlement for the benefit year of the tax year selected, not the cash actually received in that calendar year. Where a program is based on the previous year's income, assessment or bill, this year's figures stand in for them, so those lines are estimates." aria-label="About annual benefit-year entitlement and prior-year bases">i</button></span>
-                <span class="relief-tip" id="relief-ontario-wrap" hidden>Ontario seniors <button type="button" class="info" id="relief-tip-ontario" data-tip="Ontario's senior homeowners' property tax grant (up to $500) and the senior energy and property tax credit apply when you or your spouse were 64 on December 31 of the year before, which is age 65 in the tax year. The credit replaces the ordinary one, net of the part that overlaps the grant. Neither is on a property tax bill, and both use previous-year income and tax, so this year's stand in for them." aria-label="About Ontario's seniors' grant and credit">i</button></span>
-                <span class="relief-tip" id="relief-ns-wrap" hidden>NS rebate <button type="button" class="info" id="relief-tip-ns" data-tip="NS's 2026 rebate is 50% of eligible 2025 residential tax paid in full, up to $800, after municipal exemptions. It requires GIS eligibility at 65+ or Allowance at 60–64, using the federal benefit calculation. Registered ownership and principal residence are assumed. A default Halifax estimate uses the 2025/26 exemption for that prior bill, separately from the 2026/27 city award. The rebate is paid separately, never on the tax bill." aria-label="About Nova Scotia's seniors' property tax rebate">i</button></span>
-                <span class="relief-tip" id="relief-halifax-wrap" hidden>Halifax exemption <button type="button" class="info" id="relief-tip-halifax" data-tip="Halifax's 2026/27 exemption applies only to the default reference-city bill. It uses prior-year income of all adult residents, including roommates, with AO10 exclusions, rather than AFNI. Current gross incomes and home value stand in for that income and taxable assessment; exclusions are not modelled. Unrepresented adult incomes leave it Incomplete. The assessment cap is $425,000; GIS recipients are exempt. Disability exceptions are not modelled. On a $1,300 low-income bill the guide allows $1,130, AO10 $1,100: where floors disagree, both are qualified and neither is counted as an exact award." aria-label="About Halifax's exemption and qualified low-bill awards">i</button></span>
-                <span class="relief-tip" id="relief-stjohns-wrap" hidden>St. John's reduction <button type="button" class="info" id="relief-tip-stjohns" data-tip="St. John's reduces eligible property tax by 25% on the default reference-city bill only. Registered ownership and principal residence are assumed. You must receive GIS at 65+, or Allowance for the Survivor at 60–64. Ordinary spousal Allowance does not qualify. The separate water charge is excluded. This is the selected year's annual entitlement." aria-label="About St. John's seniors' tax reduction">i</button></span>
-                <span class="relief-tip" id="relief-yukon-wrap" hidden>Yukon grant <button type="button" class="info" id="relief-tip-yukon" data-tip="Yukon's ordinary grant is 50% of eligible tax, up to $450; below $200 tax it also leaves at least $100 payable. At age 65 during the tax year, the senior grant replaces it with 75%, up to $500, without that ordinary floor: $100 tax gives a $75 senior grant. OAS receipt and income do not gate it. One owner-occupied residence per year is assumed. Enter eligible residential tax only, excluding local improvements, arrears, fees, penalties and interest. Gross and net custom bills qualify territory-wide; record any grant already on the bill once." aria-label="About Yukon's ordinary and senior home owners' grant">i</button></span>
-                <span class="relief-tip" id="relief-yellowknife-wrap" hidden>Yellowknife relief <button type="button" class="info" id="relief-tip-yellowknife" data-tip="At age 65 during the tax year, Yellowknife exempts 50% of eligible tax up to $1,000, with an equal territorial payment in the same relief line: $3,000 tax gives $2,000 combined relief, and $1,200 tax gives $1,200. Principal residence is assumed. Only the default reference-city bill qualifies; a custom bill or rate override receives no automatic city award. Other NWT communities and disability eligibility are not modelled. Arrears, local improvements and interest are excluded." aria-label="About Yellowknife relief and its territorial match">i</button></span>
-                <span class="relief-tip" id="relief-nunavut-wrap" hidden>Nunavut relief <button type="button" class="info" id="relief-tip-nunavut" data-tip="Nunavut's general taxation area excluding Iqaluit and Iqaluit's separate municipal senior relief both remain not modelled. Their current award percentages and caps are unresolved. No dollar award is inferred, and NWT's cap is not used. The property-tax total excludes this unresolved relief." aria-label="About Nunavut's relief not modelled">i</button></span>
-                <span class="relief-tip">Deferrals <button type="button" class="info" id="relief-tip-deferral" data-tip="Property-tax deferral and loan programs are excluded: they delay paying the tax and forgive nothing, so they would not change the tax burden." aria-label="About excluded deferrals">i</button></span>
-                <span class="relief-tip">Housing allowances <button type="button" class="info" id="relief-tip-allowance" data-tip="Housing allowances, such as B.C.'s SAFER and Manitoba's Rent Assist, are not modelled (tracked in issue 216). Their value is not in these totals." aria-label="About housing allowances not modelled">i</button></span>
-              </span>
+        <section id="province-view" aria-label="Blended rate by province">
+          <div class="chart-heading"><h2>Tax across Canada</h2>
+            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="Tax breakdown shows each province's taxes stacked by kind, with marginal rates; it is the first view on a wide screen. Without it, the bars show net tax after benefits and credits, which is how a phone first shows the chart above the inputs. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
             </div>
           </div>
-          <div class="field" id="relief-none-field" hidden>
-            <div class="lbl-row"><span class="lbl">No in-scope property relief identified</span><button type="button" class="info" id="relief-tip-none" data-tip="No provincial senior property grant or renter-credit age increment, or senior grant for Moncton or Charlottetown, was identified. Repayable deferrals forgive no tax and are excluded. PE's ordinary resident credit is already embedded in the reference rate and is not subtracted again. Other municipalities may have local programs." aria-label="About New Brunswick and PE property relief coverage">i</button></div>
+          <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
+          <p class="ret-gate" id="self-employment-gate" role="status" hidden></p>
+          <p class="ret-gate" id="senior-gate" role="status" hidden></p>
+          <p class="ret-gate" id="senior-benefit-gate" role="status" hidden></p>
+          <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
+          <div class="benchmarks">
+            <div id="benchmark-home"><div id="home-picker"><label class="benchmark-label" for="home">Home province</label>
+                <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select></div>
+              </div><strong id="home-score"></strong>
+            </div>
+            <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest"></select><strong id="dest-score"></strong>
+            </div>
           </div>
-          <div class="field" id="relief-survivor-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="survivor-allowance">Receives Allowance for the Survivor</label><button type="button" class="info" id="relief-tip-survivor" data-tip="Select only if an owner or qualifying co-operative member aged 60–64 receives Allowance for the Survivor from Service Canada, confirmed by a federal letter. This single attestation applies to NS's seniors' rebate from 2021, St. John's city reduction from 2019, and Toronto's co-operative grant in 2024. Ordinary spousal Allowance is separate: NS and Toronto test its calculated federal entitlement, while St. John's does not accept it. This does not calculate Survivor Allowance cash or add it to income. Age comes from the senior editor. Registered ownership and principal residence are assumed for owners; co-operative conditions require separate confirmation." aria-label="About Survivor Allowance receipt for property relief">i</button></div>
-            <input type="checkbox" id="survivor-allowance">
+          <div class="cc-scroll">
+            <div class="plot-tools"><span id="plot-caption"></span>
+              <div class="plot-menu">
+                <details id="chart-key"><summary>Chart options</summary>
+                  <div class="key-body">
+                    <fieldset class="seg" aria-label="Show as">
+                      <button type="button" id="m-pct" aria-pressed="true">% of income</button>
+                      <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
+                    </fieldset>
+                    <fieldset class="seg" aria-label="Sort">
+                      <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
+                      <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
+                    </fieldset>
+                    <button type="button" id="chart-history" class="linkbtn">Compare over time</button>
+                  </div>
+                </details>
+              </div>
+              <span id="pin-scores"></span>
+              <label class="breakdown-option"><input id="show-composition" type="checkbox">Tax breakdown</label>
+            </div>
+            <p id="credit-notice" hidden></p>
+            <div class="legend">
+              <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
+              <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
+              <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
+              <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
+              <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
+              <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
+              <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
+              <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
+              <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
+            </div>
+            <div class="cc">
+              <div class="cc-y" id="cc-y" aria-hidden="true">
+              </div>
+              <div class="cc-plot">
+                <div class="cc-grid" id="cc-grid" aria-hidden="true">
+                </div>
+                <ul class="cc-cols" id="cols"></ul>
+              </div>
+            </div>
           </div>
-          <div class="field" id="relief-basis-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="property-bill-basis">Your bill is</label><button type="button" class="info" data-tip="Before relief (gross) is the default and how bills saved earlier are read: the grants and credits calculated here are taken off it. After relief (net) means your bill already has a grant taken off; enter each amount it reflects below, 0 if none, so it is not counted twice. Until every amount is given, that relief shows as incomplete." aria-label="About gross and net bills">i</button></div>
-            <select id="property-bill-basis" class="wh-select"><option value="gross">Before relief (gross)</option><option value="net">After relief (net)</option></select>
+        </section>
+      </section>
+      <section class="control" id="scenario-inputs" aria-label="Scenario inputs">
+        <div class="scenario-head"><h2>Your scenario</h2></div>
+        <fieldset class="people" id="people" aria-label="Household members">
+        </fieldset>
+        <div class="quick-pay">
+          <div class="field">
+            <div class="lbl-row"><label class="lbl" for="income" id="income-label">Employment income</label><button type="button" class="info" data-tip="Salary, wages, tips, bonuses and other pay from a job. It pays CPP/QPP and EI (and QPIP in Quebec) and gets the Canada employment amount. Enter it before deductions, and put RRSP contributions and other deductions under Deductions. Net business profit goes in Self-employment income under Other income. Interest and rental income go under Other income. Enter domestic pensions and withdrawals in Retirement." aria-label="About employment income">i</button>
+            </div>
+            <div class="money"><span>$</span><input id="income" inputmode="numeric" autocomplete="off" value="75,000"><span class="per">a year</span>
+            </div>
           </div>
-
-          <div id="relief-history-fields" style="display: contents"></div>
-          <div class="field" id="relief-yukonResidence-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="yukonResidence">Yukon residence route</label><button type="button" class="info" id="relief-tip-yukon-residence" data-tip="The estimate assumes normal residence from January 1 through application. Alternatively, at least 184 days in the tax year qualify; 183 days alone do not. If neither route is known, choose Unknown for Incomplete. Successive-home periods may combine only under the Act's conditions; if those conditions cannot be confirmed, choose Unknown." aria-label="About Yukon's residence conditions">i</button></div>
-            <select id="yukonResidence" class="wh-select"><option value="jan1">January 1 through application</option><option value="days">Days in the tax year</option><option value="unknown">Unknown</option></select>
+          <div class="inc-slider">
+            <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
+            <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true">
+            </div>
           </div>
-          <div class="field" id="relief-yukon-days-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="yukon-residence-days">Days of qualifying normal residence</label></div>
-            <input id="yukon-residence-days" class="wh-select" inputmode="numeric" autocomplete="off" placeholder="Required">
+          <div class="field ded">
+            <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button>
+            </div>
+            <details id="deductions" class="deductions">
+              <summary aria-labelledby="ded-label ded-total ded-edit"><span id="ded-total">$0</span> <span id="ded-edit">Edit</span></summary>
+              <div class="ded-fields">
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="rrsp">RRSP claimed</label><button type="button" class="info" data-note="rrsp" aria-label="About RRSP deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="rrsp" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                  <button type="button" class="linkbtn" id="max-rrsp">Use estimate</button>
+                </div>
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="fhsa">FHSA claimed</label><button type="button" class="info" data-note="fhsa" aria-label="About FHSA deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="fhsa" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="ded">Other deductions</label><button type="button" class="info" data-note="otherDeductions" aria-label="About other deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="ded" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
-          <div class="field" id="relief-yukonTaxStatus-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="yukonTaxStatus">Yukon tax payment</label><button type="button" class="info" id="relief-tip-yukon-payment" data-tip="The estimate assumes eligible taxes are paid. A seniors' tax-deferral agreement not in default also satisfies the grant's payment condition. Deferral itself forgives no tax: a $3,000 senior bill still has $2,500 owing after the $500 grant. Unpaid taxes without that agreement do not qualify; an unknown payment condition leaves the grant Incomplete." aria-label="About Yukon's paid tax and deferral condition">i</button></div>
-            <select id="yukonTaxStatus" class="wh-select"><option value="paid">Paid eligible taxes</option><option value="deferred">Eligible senior deferral</option><option value="unpaid">Unpaid without eligible deferral</option><option value="unknown">Unknown</option></select>
+        </div>
+        <fieldset class="tabbar" id="tabbar" aria-label="Scenario topics">
+          <button type="button" id="tab-income" data-tab="income" aria-expanded="false" aria-controls="panel-income"><b id="tab-income-name">Other income</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-income-sum"></small></button>
+          <button type="button" id="tab-retirement" data-tab="retirement" aria-expanded="false" aria-controls="panel-retirement"><b id="tab-retirement-name">Retirement</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-retirement-sum"></small></button>
+          <button type="button" id="tab-family" data-tab="family" aria-expanded="false" aria-controls="panel-family"><b id="tab-family-name">Household</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-family-sum"></small></button>
+          <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-home-sum"></small></button>
+          <button type="button" id="tab-driving" data-tab="driving" aria-expanded="false" aria-controls="panel-driving"><b id="tab-driving-name">Driving</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-driving-sum"></small></button>
+        </fieldset>
+        <div class="editor-head"><h3 id="editor-title">Other income</h3>
+          <div class="level-tools" id="level-tools">
+            <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
+            </fieldset>
+            <button type="button" class="info" id="level-info" aria-label="About Basic and Advanced">i</button>
           </div>
-          <div class="field" id="relief-yukonSurvivor-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="yukonSurvivor">Yukon survivor grant conditions</label><button type="button" class="info" id="relief-tip-yukon-survivor" data-tip="A survivor below 65 uses the senior schedule only if the deceased spouse actually received the senior grant and the survivor has not remarried. A widowed flag alone is insufficient; OAS eligibility is not required. Confirm both conditions to use this route. Unknown leaves it Incomplete rather than guessing a senior award. Otherwise the ordinary age-based schedule applies." aria-label="About Yukon's surviving spouse route">i</button></div>
-            <select id="yukonSurvivor" class="wh-select"><option value="none">No qualifying survivor claim</option><option value="confirmed">Both conditions confirmed</option><option value="unknown">Survivor conditions unknown</option></select>
+        </div>
+        <div id="advanced-note" hidden>
+          <div class="lbl-row"><span id="advanced-note-title">Set in Advanced:</span><button type="button" class="info" data-tip="Values set at the Advanced level still count at Basic. Show opens Advanced at the value, choosing its adult. Saved marks a value that doesn't change the result yet, such as a withholding rate with no foreign dividends or pension dates without a birth date; it counts once those inputs are set." aria-label="About values set in Advanced">i</button>
           </div>
-          <div class="field" id="relief-nwtOwnership-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="nwtOwnership">Yellowknife ownership</label><button type="button" class="info" id="relief-tip-yellowknife-owners" data-tip="The estimate assumes the senior claimant is the sole owner and ordinarily lives in the home. Every co-owner must instead be a senior, an eligible person with disabilities or the claimant's dependant. Prior notices of assessment may prove dependency; there is no general income taper. Choose Unknown when co-owner eligibility is not established: relief stays Incomplete." aria-label="About Yellowknife co-owner eligibility">i</button></div>
-            <select id="nwtOwnership" class="wh-select"><option value="sole">Sole senior owner</option><option value="eligible">All co-owners qualify</option><option value="ineligible">A co-owner does not qualify</option><option value="unknown">Co-owner eligibility unknown</option></select>
+          <ul id="advanced-values"></ul>
+        </div>
+        <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
+          <div class="field business-income">
+            <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button>
+            </div>
+            <div class="money md"><span>$</span><input id="self-employment" inputmode="decimal" autocomplete="off" placeholder="0"><span class="per">a year</span>
+            </div>
           </div>
-          <div class="field" id="relief-applied-yukon-home-owners-grant-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-yukon-home-owners-grant">Yukon grant on your bill</label><button type="button" class="info" id="relief-tip-yukon-applied" data-tip="Enter the whole home owners' grant already reflected on your net bill, ordinary or senior, under this one line. Enter 0 if none; a blank leaves it Incomplete. A $2,550 bill net of the $450 ordinary grant restores $3,000 gross, leaving only $50 extra for an eligible senior. A $2,500 bill net of $500 receives nothing twice." aria-label="About the Yukon grant already on a net bill">i</button></div>
-            <div class="money md"><span>$</span><input id="relief-applied-yukon-home-owners-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span></div>
+            <div class="panel-head"><b class="panel-title" id="other-title">Other income</b><button type="button" class="info" data-note="otherIncome" aria-label="About other income">i</button><span class="panel-sum" id="other-sum">none added</span>
+            </div>
+            <div class="invest-grid one">
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="oth" id="oth-label">Interest, rental &amp; other</label>
+                </div>
+                <div class="money sm"><span>$</span><input id="oth" class="inv" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <input type="range" id="oth-range" class="inv-range" data-k="oth" min="0" max="100000" step="500" value="0" aria-label="Interest, rental and other income slider">
+                <div class="scale" data-for="oth-range" data-ticks="0,~25000,50000,~75000,100000" aria-hidden="true">
+                </div>
+              </div>
+            </div>
+            <div class="pr-note" id="oth-portfolio-status" role="status" hidden>
+            </div>
+            <div class="field" id="pf-other-field" hidden>
+              <label class="lbl" for="pf-other">Other income, excluding portfolio interest</label>
+              <div class="money sm"><span>$</span><input id="pf-other" inputmode="numeric" autocomplete="off"></div>
+            </div>
+            <div class="panel-head"><b class="panel-title" id="invest-title">Investment income</b><button type="button" class="info" data-tip="Capital gains and dividends from investments held in a non-registered (taxable) account. In Manual, interest goes under Other income above. In Portfolio, bond interest comes from the portfolio, so leave it out of Other income. Income inside a TFSA isn't taxed at all, and taxable domestic RRSP/RRIF receipts go under Retirement income. CRA taxes investment income to whoever supplied the money, regardless of whose name is on the account." aria-label="About investment income">i</button><span class="panel-sum">Non-registered accounts · <span id="invest-sum">none added</span></span>
+            </div>
+            <div class="sub-row advanced-fields">
+              <fieldset class="seg" aria-label="How to enter investment income">
+                <button type="button" id="invest-view-manual" data-invest-view="manual" aria-pressed="true">Manual</button>
+                <button type="button" id="invest-view-portfolio" data-invest-view="portfolio" aria-pressed="false">Portfolio</button>
+              </fieldset>
+              <button type="button" class="info" data-note="portfolioView" aria-label="About manual and portfolio entry">i</button>
+            </div>
+            <div class="advanced-fields pf-body" id="pf-body" hidden>
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="pf-value">Portfolio value</label><button type="button" class="info" data-note="portfolioValue" aria-label="About portfolio value">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="pf-value" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+              </div>
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="pf-yield">Average yield</label><button type="button" class="info" data-note="portfolioYield" aria-label="About average yield">i</button>
+                </div>
+                <div class="money md"><input id="pf-yield" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span>
+                </div>
+              </div>
+              <fieldset class="pf-mix" aria-labelledby="pf-mix-label">
+                <div class="lbl-row"><span class="lbl" id="pf-mix-label">Asset mix</span><button type="button" class="info" data-note="portfolioMix" aria-label="About asset mix">i</button>
+                </div>
+                <div class="pf-mix-fields">
+                  <div class="field"><label class="lbl" for="pf-canadian">Canadian stocks</label><div class="money sm"><input id="pf-canadian" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span>
+                    </div>
+                  </div>
+                  <div class="field"><label class="lbl" for="pf-foreign">U.S. &amp; intl. stocks</label><div class="money sm"><input id="pf-foreign" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span>
+                    </div>
+                  </div>
+                  <div class="field"><label class="lbl" for="pf-bonds">Bonds</label><div class="money sm"><input id="pf-bonds" inputmode="decimal" autocomplete="off" value="0"><span class="per">%</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pr-note" id="pf-mix-status" role="status" hidden>
+                </div>
+              </fieldset>
+            </div>
+            <div class="invest-grid" id="invest-grid">
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="cg">Net capital gains / losses</label><button type="button" class="info" data-note="capitalGains" aria-label="About net capital gains and losses">i</button>
+                </div>
+                <div class="money sm"><span>$</span><input id="cg" class="inv" inputmode="text" autocomplete="off" value="0" title="Double-click to reset to 0">
+                </div>
+                <div class="cg-wrap">
+                  <input type="range" id="cg-range" class="inv-range" data-k="cg" min="-50000" max="50000" step="500" value="0" aria-label="Net capital gains or losses slider" title="Double-click to reset to 0">
+                </div>
+                <div class="scale" data-for="cg-range" data-ticks="-50000,~-25000,0,~25000,50000" data-signed aria-hidden="true">
+                </div>
+              </div>
+              <div class="field manual-only">
+                <div class="lbl-row"><label class="lbl" for="ed">Eligible dividends</label><button type="button" class="info" data-note="eligibleDividends" aria-label="About eligible dividends">i</button>
+                </div>
+                <div class="money sm"><span>$</span><input id="ed" class="inv" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <input type="range" id="ed-range" class="inv-range" data-k="ed" min="0" max="50000" step="250" value="0" aria-label="Eligible dividends slider">
+                <div class="scale" data-for="ed-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true">
+                </div>
+              </div>
+              <div class="field advanced-fields manual-only">
+                <div class="lbl-row"><label class="lbl" for="nd">Non-eligible dividends</label><button type="button" class="info" data-note="nonEligibleDividends" aria-label="About non-eligible dividends">i</button>
+                </div>
+                <div class="money sm"><span>$</span><input id="nd" class="inv" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <input type="range" id="nd-range" class="inv-range" data-k="nd" min="0" max="50000" step="250" value="0" aria-label="Non-eligible dividends slider">
+                <div class="scale" data-for="nd-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true">
+                </div>
+              </div>
+              <div class="field advanced-fields">
+                <div class="lbl-row manual-only"><label class="lbl" for="fd">Foreign dividends</label><button type="button" class="info" data-note="foreignDividends" aria-label="About foreign dividends">i</button>
+                </div>
+                <div class="money sm manual-only"><span>$</span><input id="fd" class="inv" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <input type="range" id="fd-range" class="inv-range manual-only" data-k="fd" min="0" max="50000" step="250" value="0" aria-label="Foreign dividends slider">
+                <div class="scale manual-only" data-for="fd-range" data-ticks="0,~12500,25000,~37500,50000" aria-hidden="true">
+                </div>
+                <div class="wh-row"><label for="wh">Tax withheld abroad</label>
+                  <select id="wh" class="wh-select"></select>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="tab-panel" id="panel-retirement" aria-labelledby="tab-retirement-name" hidden>
+          <div id="retirement-details">
+            <div class="panel-head"><b>Age and CPP/QPP</b><span class="panel-sum" id="retirement-sum"></span>
+            </div>
+            <div class="care-grid ret-grid">
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="ret-birth-year">Birth year</label><button type="button" class="info" data-note="retirementAge" aria-label="About retirement-age CPP/QPP">i</button>
+                </div>
+                <div class="money sm"><input id="ret-birth-year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year">
+                </div>
+              </div>
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="ret-birth-month">Birth month</label>
+                </div>
+                <select id="ret-birth-month" class="wh-select"></select>
+              </div>
+            </div>
+            <div id="ret-more" hidden>
+              <div class="care-grid ret-grid">
+                <div class="field" id="ret-pensionSince-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-pensionSince-label">Pension since</span><button type="button" class="info" data-note="retirementPension" aria-label="About the pension start month">i</button>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-pensionSince-label"><select id="ret-pensionSince-month" class="wh-select" data-ret-date="pensionSince" data-ret-part="month" aria-label="Pension since: month"></select><div class="money sm"><input id="ret-pensionSince-year" data-ret-date="pensionSince" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="Pension since: year">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="field advanced-fields" id="ret-cppStop-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-cppStop-label">CPP stop form delivered</span><button type="button" class="info" data-note="retirementCpp" aria-label="About CPP stop and restart forms">i</button>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-cppStop-label"><select id="ret-cppStop-month" class="wh-select" data-ret-date="cppStop" data-ret-part="month" aria-label="CPP stop form delivered: month"></select><div class="money sm"><input id="ret-cppStop-year" data-ret-date="cppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP stop form delivered: year">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="field advanced-fields" id="ret-cppRestart-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-cppRestart-label">CPP restart form delivered</span>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-cppRestart-label"><select id="ret-cppRestart-month" class="wh-select" data-ret-date="cppRestart" data-ret-part="month" aria-label="CPP restart form delivered: month"></select><div class="money sm"><input id="ret-cppRestart-year" data-ret-date="cppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP restart form delivered: year">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="field advanced-fields" id="ret-qppStop-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-qppStop-label">QPP stop form delivered</span><button type="button" class="info" data-note="retirementQpp" aria-label="About QPP stop and restart forms">i</button>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-qppStop-label"><select id="ret-qppStop-month" class="wh-select" data-ret-date="qppStop" data-ret-part="month" aria-label="QPP stop form delivered: month"></select><div class="money sm"><input id="ret-qppStop-year" data-ret-date="qppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP stop form delivered: year">
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="field advanced-fields" id="ret-qppRestart-field">
+                  <div class="lbl-row"><span class="lbl" id="ret-qppRestart-label">QPP restart form delivered</span>
+                  </div>
+                  <fieldset class="ret-date" aria-labelledby="ret-qppRestart-label"><select id="ret-qppRestart-month" class="wh-select" data-ret-date="qppRestart" data-ret-part="month" aria-label="QPP restart form delivered: month"></select><div class="money sm"><input id="ret-qppRestart-year" data-ret-date="qppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP restart form delivered: year">
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+              <div class="sub-row advanced-fields">
+                <fieldset class="seg" aria-label="Pay timing">
+                  <button type="button" data-ret-pay="even" aria-pressed="true">Even</button>
+                  <button type="button" data-ret-pay="month" aria-pressed="false">By month</button>
+                </fieldset>
+                <button type="button" class="info" data-note="retirementPay" aria-label="About pay timing">i</button>
+              </div>
+              <div class="ret-months advanced-fields" id="ret-months" hidden>
+              </div>
+              <div class="pr-note advanced-fields" id="ret-pay-status" role="status" hidden>
+              </div>
+            </div>
+            <div class="pr-note ret-status" id="retirement-status" role="status" hidden>
+            </div>
+            <button type="button" class="linkbtn" id="retirement-clear" hidden>Clear age and payroll inputs</button>
           </div>
-          <div class="field" id="relief-applied-nwt-yellowknife-senior-property-relief-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-nwt-yellowknife-senior-property-relief">Yellowknife relief on your bill</label><button type="button" class="info" id="relief-tip-yellowknife-applied" data-tip="Enter combined municipal and territorial relief already deducted from your net bill. Leave blank for none. This restores the gross levy and records relief once; a custom bill receives no automatic Yellowknife award. Do not enter the territorial match as a separate grant." aria-label="About Yellowknife relief already on a net bill">i</button></div>
-            <div class="money md"><span>$</span><input id="relief-applied-nwt-yellowknife-senior-property-relief" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
+          <div id="senior-details">
+            <div class="lbl-row senior-heading"><span class="lbl">Public pensions</span><button type="button" class="info" data-note="publicPensions" aria-label="About OAS, CPP/QPP and coverage">i</button><button type="button" class="info" data-note="oasRecovery" aria-label="About OAS recovery tax">i</button>
+            </div>
+            <div class="senior-row">
+              <label class="senior-survivor"><input id="senior-oas" type="checkbox"> Full resident OAS</label>
+              <div class="field"><label class="lbl" for="senior-cpp-qpp">Annual CPP/QPP retirement income</label><div class="money md"><span>$</span><input id="senior-cpp-qpp" inputmode="decimal" autocomplete="off">
+                </div>
+              </div>
+            </div>
+            <div class="lbl-row senior-heading"><span class="lbl">GIS and Allowance</span><button type="button" class="info" data-note="seniorBenefits" aria-label="About GIS and Allowance eligibility and coverage">i</button><button type="button" class="info" data-note="seniorBenefitTiming" aria-label="About GIS income years and payment timing">i</button><button type="button" class="info" data-note="seniorBenefitTax" aria-label="About GIS and Allowance in net tax">i</button><button type="button" class="info" data-note="seniorSupplements" aria-label="About provincial seniors' supplements">i</button><button type="button" class="info" data-note="seniorSupplementLimits" aria-label="About what provincial seniors' supplements leave out">i</button>
+            </div>
+            <div class="senior-row">
+              <label class="senior-survivor"><input id="senior-gis" type="checkbox"> Guaranteed Income Supplement</label>
+              <label class="senior-survivor" id="senior-allowance-label" hidden><input id="senior-allowance" type="checkbox"> Spouse’s Allowance</label>
+            </div>
+            <div class="lbl-row senior-heading"><span class="lbl">Pensions and withdrawals</span><button type="button" class="info" data-note="seniorIncome" aria-label="About retirement income and coverage">i</button><button type="button" class="info" data-note="seniorSurvivor" aria-label="About eligible survivor receipts">i</button>
+            </div>
+            <div id="senior-rows">
+            </div>
+            <button type="button" class="linkbtn" id="senior-add">Add pension or RRIF income</button>
           </div>
-          <div class="field" id="relief-bc-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="bc-region">B.C. region</label><button type="button" class="info" data-tip="The home owner grant is higher in northern and rural B.C. The grant is reduced for homes assessed over the threshold; the home value you enter stands in for the assessed value, so without one the grant shows as incomplete." aria-label="About the B.C. region and home value">i</button></div>
-            <select id="bc-region" class="wh-select"><option value="metro">Metro Vancouver, Capital, Fraser Valley</option><option value="rural">Northern and rural</option></select>
+        </section>
+        <section class="tab-panel" id="panel-family" aria-labelledby="tab-family-name" hidden>
+          <div class="spend" id="spend-panel">
+            <div class="control-row">
+              <div class="hh-sl">
+                <div class="lbl-row"><label class="lbl" for="adults">Adults</label><button type="button" class="info" data-tip="Adults living in the household. Every adult adds to the spending estimate. A second adult with no income entered is treated as a spouse with no income, so the spouse amount applies; use Add partner in Income to enter a second income." aria-label="About adults in household">i</button><span class="sl-val" id="adults-val">1</span>
+                </div>
+                <input type="range" id="adults" min="1" max="4" step="1" value="1">
+                <div class="sl-scale" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span>
+                </div>
+              </div>
+              <div class="hh-sl kids">
+                <div class="lbl-row"><label class="lbl" for="kids">Children</label><button type="button" class="info" data-note="children" aria-label="About children in household">i</button><span class="sl-val" id="kids-val">0</span><span class="u6-val" id="u6-val" hidden></span>
+                </div>
+                <div class="dual" id="kids-dual">
+                  <div class="dual-track" id="kids-track" aria-hidden="true">
+                  </div>
+                  <input type="range" id="kids" min="0" max="6" step="1" value="0" aria-label="Number of children">
+                  <input type="range" id="u6" min="0" max="6" step="1" value="0" aria-label="How many of the children are under 6" title="Children under 6" hidden>
+                </div>
+                <div class="sl-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <div class="lbl-row"><label class="lbl" for="spend">Taxable household spending</label><button type="button" class="info" data-note="spending" aria-label="About household spending">i</button>
+              </div>
+              <div class="money md"><span>$</span><input id="spend" inputmode="numeric" autocomplete="off" value="2,000"><span class="per">a month</span>
+              </div>
+            </div>
+            <div>
+              <input type="range" id="spend-range" min="0" max="10000" step="100" value="2000" aria-label="Monthly household spending slider">
+              <div class="scale" data-for="spend-range" data-ticks="0,2000,4000,6000,8000,10000" aria-hidden="true">
+              </div>
+            </div>
+              <div class="field care-monthly" id="childcare-costs" hidden>
+                <div class="lbl-row"><label class="lbl" for="childcare-monthly">Childcare costs</label><button type="button" class="info" id="childcare-info" data-tip="Average monthly eligible childcare costs across the whole year, after fee subsidies and reimbursements. Do not subtract advance tax-credit payments. These costs are separate from taxable household spending." aria-label="About childcare costs">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="childcare-monthly" inputmode="decimal" autocomplete="off" value="0"><span class="per">a month</span>
+                </div>
+              </div>
+              <details id="childcare-details" class="care-details" hidden>
+                <summary>Childcare details</summary>
+                <div id="childcare-fields">
+                </div>
+              </details>
+              <details id="credit-settings" class="care-details"><summary>Tax credits · <span id="credit-summary">Included</span></summary>
+              <div class="switch-wrap">
+                <label class="switch" for="bpa-toggle">
+                  <input type="checkbox" id="bpa-toggle" checked>
+                  <span class="knob" aria-hidden="true"></span>
+                  <span class="switch-text"><b>Basic personal amounts</b><small id="bpa-state">Credits applied</small></span>
+                </label>
+                <button type="button" class="info" data-note="bpa" aria-label="About basic personal amounts">i</button>
+              </div>
+              <div class="panel-head"><b class="panel-title">Refundable credits</b><button type="button" class="info" data-note="credits" aria-label="About refundable credits">i</button><span class="panel-sum" id="cred-sum">none at this income</span>
+              </div>
+              <div class="cred-body">
+                <label class="switch" for="cred-toggle">
+                  <input type="checkbox" id="cred-toggle" checked>
+                  <span class="knob" aria-hidden="true"></span>
+                  <span class="switch-text"><b>Include in totals</b><small id="cred-state">Netted off tax</small></span>
+                </label>
+                <table class="cred-list" id="cred-list"></table>
+              </div>
+              </details>
           </div>
-          <div class="field" id="relief-school-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="school-tax" id="school-tax-label">School tax on your bill</label><button type="button" class="info" data-tip="Manitoba's homeowners credit is capped by school tax, not the whole bill. Leave blank to estimate it from the home value on the default-city bill. For a bill you entered, state the school portion (shown on your tax statement). On a net bill, enter it after the advance credit." aria-label="About Manitoba school tax">i</button></div>
-            <div class="money md"><span>$</span><input id="school-tax" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
+        </section>
+        <section class="tab-panel" id="panel-home" aria-labelledby="tab-home-name" hidden>
+          <div class="sub-row">
+            <fieldset class="seg tenure" aria-label="Own or rent">
+              <button type="button" data-tenure="own" aria-pressed="true">Own</button>
+              <button type="button" data-tenure="rent" aria-pressed="false">Rent</button>
+            </fieldset>
+            <button type="button" class="info" data-tip="Own: enter your home's value, and property tax is charged at each province's typical rate. An optional annual bill replaces the estimate in your home province. Rent: enter your monthly rent, which counts only for credits based on rent. Only the one you pick is used." aria-label="About owning or renting">i</button>
           </div>
-          <div class="field" id="relief-toronto-prior-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="toronto-prior-levy">Last year's Toronto property tax</label><button type="button" class="info" id="relief-tip-toronto-prior" data-tip="Toronto cancels a low-income senior's property tax increase on the default reference-city bill only. Leave blank to estimate a first-time claimant's increase from the City's 2.2% rate increase (about $92 on a $4,252 bill). Enter last year's bill to use the real increase. The City tests combined gross income of $62,000 or less and an assessment of $975,000 or less; home value stands in for the assessment." aria-label="About Toronto's property tax increase cancellation">i</button></div>
-            <div class="money md"><span>$</span><input id="toronto-prior-levy" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
+          <div id="own-body">
+            <div class="panel-head"><b class="panel-title">Property tax</b><button type="button" class="info" data-note="property" aria-label="About property tax">i</button><span class="panel-sum" id="prop-sum">not included</span>
+            </div>
+            <div class="prop-grid">
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="hv">Home value</label>
+                </div>
+                <div class="money md"><span>$</span><input id="hv" inputmode="numeric" autocomplete="off" value="0">
+                </div>
+                <input type="range" id="hv-range" class="inv-range" min="0" max="2500000" step="10000" value="0" aria-label="Home value slider">
+                <div class="scale" data-for="hv-range" data-ticks="0,500000,1000000,1500000,2000000,2500000" aria-hidden="true">
+                </div>
+              </div>
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="pr-rate">Municipal rate</label>
+                </div>
+                <div class="money md"><input id="pr-rate" inputmode="decimal" autocomplete="off" value="0.76"><span class="per">% a year</span>
+                </div>
+                <div class="pr-note"><span id="pr-note">Toronto</span> <button type="button" class="linkbtn" id="pr-reset" hidden>Reset</button>
+                </div>
+              </div>
+              <div class="field advanced-fields">
+                <div class="lbl-row"><label class="lbl" for="property-tax-bill">Your annual property tax</label><button type="button" class="info" data-tip="Optional: your annual property-tax bill replaces home value × municipal rate in your home province, including property-tax-based credits. Leave blank to use the estimate; 0 means no property tax. Every other province still uses your home value and its largest city's rate. The bill is retained when switching years or renting, but cleared when you change your home province. Enter the bill before any credits calculated here to avoid counting them twice." aria-label="About your annual property tax">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="property-tax-bill" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+                <button type="button" class="linkbtn" id="property-tax-bill-reset" hidden>Use estimate</button>
+              </div>
+            </div>
+            <div class="prop-grid relief-grid advanced-fields" id="relief" hidden>
+              <div class="field relief-head">
+                <div class="lbl-row"><b class="lbl">Property-tax relief</b>
+                  <button type="button" class="info" id="relief-tip-years" aria-label="About property relief years">i</button>
+                  <span class="relief-tips" id="relief-tips">
+                    <span class="relief-tip">Bill limit <button type="button" class="info" id="relief-tip-city" data-tip="City-level relief, such as Toronto's or Halifax's, is applied only to the default reference-city bill. A bill you enter, or a rate you override, does not identify a city, so it gets no automatic city relief. Provincial grants still apply when their inputs are given." aria-label="About the default-bill limit on city relief">i</button></span>
+                    <span class="relief-tip">Benefit year <button type="button" class="info" id="relief-tip-benefit" data-tip="Relief is the entitlement for the benefit year of the tax year selected, not the cash actually received in that calendar year. Where a program is based on the previous year's income, assessment or bill, this year's figures stand in for them, so those lines are estimates." aria-label="About annual benefit-year entitlement and prior-year bases">i</button></span>
+                    <span class="relief-tip" id="relief-ontario-wrap" hidden>Ontario seniors <button type="button" class="info" id="relief-tip-ontario" data-tip="Ontario's senior homeowners' property tax grant (up to $500) and the senior energy and property tax credit apply when you or your spouse were 64 on December 31 of the year before, which is age 65 in the tax year. The credit replaces the ordinary one, net of the part that overlaps the grant. Neither is on a property tax bill, and both use previous-year income and tax, so this year's stand in for them." aria-label="About Ontario's seniors' grant and credit">i</button></span>
+                    <span class="relief-tip" id="relief-ns-wrap" hidden>NS rebate <button type="button" class="info" id="relief-tip-ns" data-tip="NS's 2026 rebate is 50% of eligible 2025 residential tax paid in full, up to $800, after municipal exemptions. It requires GIS eligibility at 65+ or Allowance at 60–64, using the federal benefit calculation. Registered ownership and principal residence are assumed. A default Halifax estimate uses the 2025/26 exemption for that prior bill, separately from the 2026/27 city award. The rebate is paid separately, never on the tax bill." aria-label="About Nova Scotia's seniors' property tax rebate">i</button></span>
+                    <span class="relief-tip" id="relief-halifax-wrap" hidden>Halifax exemption <button type="button" class="info" id="relief-tip-halifax" data-tip="Halifax's 2026/27 exemption applies only to the default reference-city bill. It uses prior-year income of all adult residents, including roommates, with AO10 exclusions, rather than AFNI. Current gross incomes and home value stand in for that income and taxable assessment; exclusions are not modelled. Unrepresented adult incomes leave it Incomplete. The assessment cap is $425,000; GIS recipients are exempt. Disability exceptions are not modelled. On a $1,300 low-income bill the guide allows $1,130, AO10 $1,100: where floors disagree, both are qualified and neither is counted as an exact award." aria-label="About Halifax's exemption and qualified low-bill awards">i</button></span>
+                    <span class="relief-tip" id="relief-stjohns-wrap" hidden>St. John's reduction <button type="button" class="info" id="relief-tip-stjohns" data-tip="St. John's reduces eligible property tax by 25% on the default reference-city bill only. Registered ownership and principal residence are assumed. You must receive GIS at 65+, or Allowance for the Survivor at 60–64. Ordinary spousal Allowance does not qualify. The separate water charge is excluded. This is the selected year's annual entitlement." aria-label="About St. John's seniors' tax reduction">i</button></span>
+                    <span class="relief-tip" id="relief-yukon-wrap" hidden>Yukon grant <button type="button" class="info" id="relief-tip-yukon" data-tip="Yukon's ordinary grant is 50% of eligible tax, up to $450; below $200 tax it also leaves at least $100 payable. At age 65 during the tax year, the senior grant replaces it with 75%, up to $500, without that ordinary floor: $100 tax gives a $75 senior grant. OAS receipt and income do not gate it. One owner-occupied residence per year is assumed. Enter eligible residential tax only, excluding local improvements, arrears, fees, penalties and interest. Gross and net custom bills qualify territory-wide; record any grant already on the bill once." aria-label="About Yukon's ordinary and senior home owners' grant">i</button></span>
+                    <span class="relief-tip" id="relief-yellowknife-wrap" hidden>Yellowknife relief <button type="button" class="info" id="relief-tip-yellowknife" data-tip="At age 65 during the tax year, Yellowknife exempts 50% of eligible tax up to $1,000, with an equal territorial payment in the same relief line: $3,000 tax gives $2,000 combined relief, and $1,200 tax gives $1,200. Principal residence is assumed. Only the default reference-city bill qualifies; a custom bill or rate override receives no automatic city award. Other NWT communities and disability eligibility are not modelled. Arrears, local improvements and interest are excluded." aria-label="About Yellowknife relief and its territorial match">i</button></span>
+                    <span class="relief-tip" id="relief-nunavut-wrap" hidden>Nunavut relief <button type="button" class="info" id="relief-tip-nunavut" data-tip="Nunavut's general taxation area excluding Iqaluit and Iqaluit's separate municipal senior relief both remain not modelled. Their current award percentages and caps are unresolved. No dollar award is inferred, and NWT's cap is not used. The property-tax total excludes this unresolved relief." aria-label="About Nunavut's relief not modelled">i</button></span>
+                    <span class="relief-tip">Deferrals <button type="button" class="info" id="relief-tip-deferral" data-tip="Property-tax deferral and loan programs are excluded: they delay paying the tax and forgive nothing, so they would not change the tax burden." aria-label="About excluded deferrals">i</button></span>
+                    <span class="relief-tip">Housing allowances <button type="button" class="info" id="relief-tip-allowance" data-tip="Housing allowances, such as B.C.'s SAFER and Manitoba's Rent Assist, are not modelled (tracked in issue 216). Their value is not in these totals." aria-label="About housing allowances not modelled">i</button></span>
+                  </span>
+                </div>
+              </div>
+              <div class="field" id="relief-none-field" hidden>
+                <div class="lbl-row"><span class="lbl">No in-scope property relief identified</span><button type="button" class="info" id="relief-tip-none" data-tip="No provincial senior property grant or renter-credit age increment, or senior grant for Moncton or Charlottetown, was identified. Repayable deferrals forgive no tax and are excluded. PE's ordinary resident credit is already embedded in the reference rate and is not subtracted again. Other municipalities may have local programs." aria-label="About New Brunswick and PE property relief coverage">i</button>
+                </div>
+              </div>
+              <div class="field advanced-fields" id="relief-survivor-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="survivor-allowance">Receives Allowance for the Survivor</label><button type="button" class="info" id="relief-tip-survivor" data-tip="Select only if an owner or qualifying co-operative member aged 60–64 receives Allowance for the Survivor from Service Canada, confirmed by a federal letter. This single attestation applies to NS's seniors' rebate from 2021, St. John's city reduction from 2019, and Toronto's co-operative grant in 2024. Ordinary spousal Allowance is separate: NS and Toronto test its calculated federal entitlement, while St. John's does not accept it. This does not calculate Survivor Allowance cash or add it to income. Age comes from the senior editor. Registered ownership and principal residence are assumed for owners; co-operative conditions require separate confirmation." aria-label="About Survivor Allowance receipt for property relief">i</button>
+                </div>
+                <input type="checkbox" id="survivor-allowance">
+              </div>
+              <div class="field" id="relief-basis-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="property-bill-basis">Your bill is</label><button type="button" class="info" data-tip="Before relief (gross) is the default and how bills saved earlier are read: the grants and credits calculated here are taken off it. After relief (net) means your bill already has a grant taken off; enter each amount it reflects below, 0 if none, so it is not counted twice. Until every amount is given, that relief shows as incomplete." aria-label="About gross and net bills">i</button>
+                </div>
+                <select id="property-bill-basis" class="wh-select"><option value="gross">Before relief (gross)</option><option value="net">After relief (net)</option></select>
+              </div>
+              <div id="relief-history-fields" style="display: contents">
+              </div>
+              <div class="field" id="relief-yukonResidence-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="yukonResidence">Yukon residence route</label><button type="button" class="info" id="relief-tip-yukon-residence" data-tip="The estimate assumes normal residence from January 1 through application. Alternatively, at least 184 days in the tax year qualify; 183 days alone do not. If neither route is known, choose Unknown for Incomplete. Successive-home periods may combine only under the Act's conditions; if those conditions cannot be confirmed, choose Unknown." aria-label="About Yukon's residence conditions">i</button>
+                </div>
+                <select id="yukonResidence" class="wh-select"><option value="jan1">January 1 through application</option><option value="days">Days in the tax year</option><option value="unknown">Unknown</option></select>
+              </div>
+              <div class="field" id="relief-yukon-days-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="yukon-residence-days">Days of qualifying normal residence</label>
+                </div>
+                <input id="yukon-residence-days" class="wh-select" inputmode="numeric" autocomplete="off" placeholder="Required">
+              </div>
+              <div class="field" id="relief-yukonTaxStatus-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="yukonTaxStatus">Yukon tax payment</label><button type="button" class="info" id="relief-tip-yukon-payment" data-tip="The estimate assumes eligible taxes are paid. A seniors' tax-deferral agreement not in default also satisfies the grant's payment condition. Deferral itself forgives no tax: a $3,000 senior bill still has $2,500 owing after the $500 grant. Unpaid taxes without that agreement do not qualify; an unknown payment condition leaves the grant Incomplete." aria-label="About Yukon's paid tax and deferral condition">i</button>
+                </div>
+                <select id="yukonTaxStatus" class="wh-select"><option value="paid">Paid eligible taxes</option><option value="deferred">Eligible senior deferral</option><option value="unpaid">Unpaid without eligible deferral</option><option value="unknown">Unknown</option></select>
+              </div>
+              <div class="field" id="relief-yukonSurvivor-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="yukonSurvivor">Yukon survivor grant conditions</label><button type="button" class="info" id="relief-tip-yukon-survivor" data-tip="A survivor below 65 uses the senior schedule only if the deceased spouse actually received the senior grant and the survivor has not remarried. A widowed flag alone is insufficient; OAS eligibility is not required. Confirm both conditions to use this route. Unknown leaves it Incomplete rather than guessing a senior award. Otherwise the ordinary age-based schedule applies." aria-label="About Yukon's surviving spouse route">i</button>
+                </div>
+                <select id="yukonSurvivor" class="wh-select"><option value="none">No qualifying survivor claim</option><option value="confirmed">Both conditions confirmed</option><option value="unknown">Survivor conditions unknown</option></select>
+              </div>
+              <div class="field" id="relief-nwtOwnership-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="nwtOwnership">Yellowknife ownership</label><button type="button" class="info" id="relief-tip-yellowknife-owners" data-tip="The estimate assumes the senior claimant is the sole owner and ordinarily lives in the home. Every co-owner must instead be a senior, an eligible person with disabilities or the claimant's dependant. Prior notices of assessment may prove dependency; there is no general income taper. Choose Unknown when co-owner eligibility is not established: relief stays Incomplete." aria-label="About Yellowknife co-owner eligibility">i</button>
+                </div>
+                <select id="nwtOwnership" class="wh-select"><option value="sole">Sole senior owner</option><option value="eligible">All co-owners qualify</option><option value="ineligible">A co-owner does not qualify</option><option value="unknown">Co-owner eligibility unknown</option></select>
+              </div>
+              <div class="field" id="relief-applied-yukon-home-owners-grant-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-yukon-home-owners-grant">Yukon grant on your bill</label><button type="button" class="info" id="relief-tip-yukon-applied" data-tip="Enter the whole home owners' grant already reflected on your net bill, ordinary or senior, under this one line. Enter 0 if none; a blank leaves it Incomplete. A $2,550 bill net of the $450 ordinary grant restores $3,000 gross, leaving only $50 extra for an eligible senior. A $2,500 bill net of $500 receives nothing twice." aria-label="About the Yukon grant already on a net bill">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-yukon-home-owners-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-nwt-yellowknife-senior-property-relief-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-nwt-yellowknife-senior-property-relief">Yellowknife relief on your bill</label><button type="button" class="info" id="relief-tip-yellowknife-applied" data-tip="Enter combined municipal and territorial relief already deducted from your net bill. Leave blank for none. This restores the gross levy and records relief once; a custom bill receives no automatic Yellowknife award. Do not enter the territorial match as a separate grant." aria-label="About Yellowknife relief already on a net bill">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-nwt-yellowknife-senior-property-relief" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-bc-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="bc-region">B.C. region</label><button type="button" class="info" data-tip="The home owner grant is higher in northern and rural B.C. The grant is reduced for homes assessed over the threshold; the home value you enter stands in for the assessed value, so without one the grant shows as incomplete." aria-label="About the B.C. region and home value">i</button>
+                </div>
+                <select id="bc-region" class="wh-select"><option value="metro">Metro Vancouver, Capital, Fraser Valley</option><option value="rural">Northern and rural</option></select>
+              </div>
+              <div class="field" id="relief-school-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="school-tax" id="school-tax-label">School tax on your bill</label><button type="button" class="info" data-tip="Manitoba's homeowners credit is capped by school tax, not the whole bill. Leave blank to estimate it from the home value on the default-city bill. For a bill you entered, state the school portion (shown on your tax statement). On a net bill, enter it after the advance credit." aria-label="About Manitoba school tax">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="school-tax" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-toronto-prior-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="toronto-prior-levy">Last year's Toronto property tax</label><button type="button" class="info" id="relief-tip-toronto-prior" data-tip="Toronto cancels a low-income senior's property tax increase on the default reference-city bill only. Leave blank to estimate a first-time claimant's increase from the City's 2.2% rate increase (about $92 on a $4,252 bill). Enter last year's bill to use the real increase. The City tests combined gross income of $62,000 or less and an assessment of $975,000 or less; home value stands in for the assessment." aria-label="About Toronto's property tax increase cancellation">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="toronto-prior-levy" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-toronto-carryover-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="toronto-carryover">Earlier cancelled increases still payable</label><button type="button" class="info" id="relief-tip-toronto-carryover" data-tip="Increases the City already cancelled for you in earlier years and that are still payable are cancelled again each year you reapply, on top of this year's increase. Leave blank if this is your first application: that is the first-time claimant basis, with nothing carried over." aria-label="About earlier cancelled increases">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="toronto-carryover" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-qc-years-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="qc-ownership-years">Years you have owned your home</label><button type="button" class="info" id="relief-tip-qc-years" data-tip="Quebec's grant to offset a municipal tax increase needs 65 or over and 15 consecutive years of ownership at December 31 of the year before the bill (a spouse's earlier ownership counts), and family income of $64,200 or less (line 275, both spouses). This year's income and age stand in for the previous year's, so the grant is an estimate. Without the years it shows as incomplete." aria-label="About Quebec's grant for seniors">i</button>
+                </div>
+                <div class="money md"><input id="qc-ownership-years" inputmode="numeric" autocomplete="off" placeholder="Required"><span class="per">years</span>
+                </div>
+              </div>
+              <div class="field" id="relief-qc-potential-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="qc-potential-grant">Potential grant on your municipal notice</label><button type="button" class="info" id="relief-tip-qc-potential" data-tip="The amount your municipality shows as the potential grant for the current assessment roll, at most $500 (line 41 of the claim form). It comes from the municipal tax bill or its potential-grant notice; it cannot be worked out from a home value or a bill total." aria-label="About the potential municipal grant">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="qc-potential-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-qc-preceding-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="qc-preceding-grant">Grant for the previous roll's last year</label><button type="button" class="info" id="relief-tip-qc-preceding" data-tip="The total grant awarded to all owners of the home for the last year of the previous assessment roll (line 43). That year is fixed while the current roll runs: a 2026 to 2028 roll uses 2025, and a 2025 to 2027 roll uses 2024. It is added after the $500 cap, so $500 plus $120 is $620. Enter 0 if none." aria-label="About the previous roll's grant">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="qc-preceding-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-qc-others-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="qc-other-claims">Claimed by other owners</label><button type="button" class="info" id="relief-tip-qc-others" data-tip="Each co-owner files a separate claim, and together they can claim only the whole grant once. Enter what the other owners claim on their own returns (line 45), for example $320 if your co-owner takes $320 of a $620 grant. Leave blank if you are the only claimant." aria-label="About co-owners' claims">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="qc-other-claims" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-bc-home-owner-grant-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-bc-home-owner-grant">Home owner grant on your bill</label>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-bc-home-owner-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-mb-homeowners-school-tax-credit-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-mb-homeowners-school-tax-credit">Credit advance on your bill</label>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-mb-homeowners-school-tax-credit" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-toronto-property-tax-increase-cancellation-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-toronto-property-tax-increase-cancellation">Cancellation on your bill</label><button type="button" class="info" id="relief-tip-toronto-applied" data-tip="If your Toronto bill is net of a cancelled tax increase, enter that amount so it is added back to the levy and counted once. Leave blank if your bill shows none. A bill you enter gets no automatic cancellation, because it does not identify the default reference-city bill." aria-label="About the cancellation already on a net bill">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-toronto-property-tax-increase-cancellation" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-halifax-low-income-property-exemption-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-halifax-low-income-property-exemption">Halifax exemption on your bill</label><button type="button" class="info" id="relief-tip-halifax-applied" data-tip="On a net bill, enter the Halifax exemption already deducted. Leave blank for none. It is added back to find the gross levy; a custom bill gets no automatic city award. This bill stands in for the prior year's residential tax paid in full. The NS rebate estimates that paid tax after this municipal exemption, without subtracting it twice." aria-label="About a Halifax exemption already on a net bill">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-halifax-low-income-property-exemption" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+              <div class="field" id="relief-applied-stjohns-senior-property-reduction-field" hidden>
+                <div class="lbl-row"><label class="lbl" for="relief-applied-stjohns-senior-property-reduction">St. John's reduction on your bill</label><button type="button" class="info" id="relief-tip-stjohns-applied" data-tip="On a net bill, enter the St. John's reduction already deducted. Leave blank for none. This records actual relief on your bill without adding a second city award. A bill you enter does not identify the default reference-city bill, so it gets no automatic municipal relief." aria-label="About a St. John's reduction already on a net bill">i</button>
+                </div>
+                <div class="money md"><span>$</span><input id="relief-applied-stjohns-senior-property-reduction" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="field" id="relief-toronto-carryover-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="toronto-carryover">Earlier cancelled increases still payable</label><button type="button" class="info" id="relief-tip-toronto-carryover" data-tip="Increases the City already cancelled for you in earlier years and that are still payable are cancelled again each year you reapply, on top of this year's increase. Leave blank if this is your first application: that is the first-time claimant basis, with nothing carried over." aria-label="About earlier cancelled increases">i</button></div>
-            <div class="money md"><span>$</span><input id="toronto-carryover" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
+          <div class="rent-body" id="rent-body" hidden>
+            <div class="field">
+              <div class="lbl-row"><label class="lbl" for="rent">Rent</label><button type="button" class="info" data-tip="Monthly rent, used only for credits based on rent: Ontario's energy and property tax credit, B.C.'s renter's tax credit and Manitoba's renters credit. Homeowners' credits use property tax instead." aria-label="About rent">i</button>
+              </div>
+              <div class="money md"><span>$</span><input id="rent" inputmode="numeric" autocomplete="off" value="0"><span class="per">a month</span>
+              </div>
+            </div>
           </div>
-          <div class="field" id="relief-qc-years-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="qc-ownership-years">Years you have owned your home</label><button type="button" class="info" id="relief-tip-qc-years" data-tip="Quebec's grant to offset a municipal tax increase needs 65 or over and 15 consecutive years of ownership at December 31 of the year before the bill (a spouse's earlier ownership counts), and family income of $64,200 or less (line 275, both spouses). This year's income and age stand in for the previous year's, so the grant is an estimate. Without the years it shows as incomplete." aria-label="About Quebec's grant for seniors">i</button></div>
-            <div class="money md"><input id="qc-ownership-years" inputmode="numeric" autocomplete="off" placeholder="Required"><span class="per">years</span></div>
+        </section>
+        <section class="tab-panel" id="panel-driving" aria-labelledby="tab-driving-name" hidden>
+          <div id="driving-fields">
+            <div class="panel-head"><b class="panel-title" id="driving-tax-title">Fuel tax</b><button type="button" class="info" data-note="fuel" aria-label="About gasoline taxes">i</button><span class="panel-sum" id="fuel-sum">none</span>
+            </div>
+            <div class="sub-row">
+              <fieldset class="seg" aria-label="Driving units">
+                <button type="button" data-driving-units="metric" aria-pressed="true">km · L/100 km</button>
+                <button type="button" data-driving-units="us" aria-pressed="false">mi · US mpg</button>
+              </fieldset>
+              <button type="button" class="info" data-tip="Miles use US miles per gallon. NRCan's EnerGuide labels use imperial mpg, about 20% higher than US mpg. Switching units converts both inputs without changing your results. Enter 0 for no gasoline use (for example, an electric vehicle); this displays as ∞ US mpg." aria-label="About driving units">i</button>
+            </div>
+            <div class="prop-grid">
+              <div class="field">
+                <div class="lbl-row"><label class="lbl" for="km">Distance driven</label><button type="button" class="info" data-note="distance" aria-label="About distance driven">i</button>
+                </div>
+                <div class="money md"><input id="km" inputmode="decimal" autocomplete="off" value="0"><span class="per" id="km-unit">km a year</span>
+                </div>
+                <input type="range" id="km-range" class="inv-range" min="0" value="0" aria-label="Distance driven slider">
+                <div class="scale" id="km-scale" data-for="km-range" data-plain aria-hidden="true">
+                </div>
+                <div class="pr-note"><span id="km-note"></span> <button type="button" class="linkbtn" id="km-reset" hidden>Reset</button>
+                </div>
+              </div>
+              <div class="field advanced-fields">
+                <div class="lbl-row"><label class="lbl" for="eff">Fuel efficiency</label><button type="button" class="info" data-note="efficiency" aria-label="About fuel efficiency">i</button>
+                </div>
+                <div class="money md"><input id="eff" inputmode="decimal" autocomplete="off" value="0"><span class="per" id="eff-unit">L/100 km</span>
+                </div>
+                <div class="pr-note"><span id="eff-note"></span> <button type="button" class="linkbtn" id="eff-reset" hidden>Reset</button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="field" id="relief-qc-potential-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="qc-potential-grant">Potential grant on your municipal notice</label><button type="button" class="info" id="relief-tip-qc-potential" data-tip="The amount your municipality shows as the potential grant for the current assessment roll, at most $500 (line 41 of the claim form). It comes from the municipal tax bill or its potential-grant notice; it cannot be worked out from a home value or a bill total." aria-label="About the potential municipal grant">i</button></div>
-            <div class="money md"><span>$</span><input id="qc-potential-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-qc-preceding-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="qc-preceding-grant">Grant for the previous roll's last year</label><button type="button" class="info" id="relief-tip-qc-preceding" data-tip="The total grant awarded to all owners of the home for the last year of the previous assessment roll (line 43). That year is fixed while the current roll runs: a 2026 to 2028 roll uses 2025, and a 2025 to 2027 roll uses 2024. It is added after the $500 cap, so $500 plus $120 is $620. Enter 0 if none." aria-label="About the previous roll's grant">i</button></div>
-            <div class="money md"><span>$</span><input id="qc-preceding-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-qc-others-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="qc-other-claims">Claimed by other owners</label><button type="button" class="info" id="relief-tip-qc-others" data-tip="Each co-owner files a separate claim, and together they can claim only the whole grant once. Enter what the other owners claim on their own returns (line 45), for example $320 if your co-owner takes $320 of a $620 grant. Leave blank if you are the only claimant." aria-label="About co-owners' claims">i</button></div>
-            <div class="money md"><span>$</span><input id="qc-other-claims" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-applied-bc-home-owner-grant-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-bc-home-owner-grant">Home owner grant on your bill</label></div>
-            <div class="money md"><span>$</span><input id="relief-applied-bc-home-owner-grant" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-applied-mb-homeowners-school-tax-credit-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-mb-homeowners-school-tax-credit">Credit advance on your bill</label></div>
-            <div class="money md"><span>$</span><input id="relief-applied-mb-homeowners-school-tax-credit" inputmode="decimal" autocomplete="off" placeholder="Required"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-applied-toronto-property-tax-increase-cancellation-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-toronto-property-tax-increase-cancellation">Cancellation on your bill</label><button type="button" class="info" id="relief-tip-toronto-applied" data-tip="If your Toronto bill is net of a cancelled tax increase, enter that amount so it is added back to the levy and counted once. Leave blank if your bill shows none. A bill you enter gets no automatic cancellation, because it does not identify the default reference-city bill." aria-label="About the cancellation already on a net bill">i</button></div>
-            <div class="money md"><span>$</span><input id="relief-applied-toronto-property-tax-increase-cancellation" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-applied-halifax-low-income-property-exemption-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-halifax-low-income-property-exemption">Halifax exemption on your bill</label><button type="button" class="info" id="relief-tip-halifax-applied" data-tip="On a net bill, enter the Halifax exemption already deducted. Leave blank for none. It is added back to find the gross levy; a custom bill gets no automatic city award. This bill stands in for the prior year's residential tax paid in full. The NS rebate estimates that paid tax after this municipal exemption, without subtracting it twice." aria-label="About a Halifax exemption already on a net bill">i</button></div>
-            <div class="money md"><span>$</span><input id="relief-applied-halifax-low-income-property-exemption" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
-          </div>
-          <div class="field" id="relief-applied-stjohns-senior-property-reduction-field" hidden>
-            <div class="lbl-row"><label class="lbl" for="relief-applied-stjohns-senior-property-reduction">St. John's reduction on your bill</label><button type="button" class="info" id="relief-tip-stjohns-applied" data-tip="On a net bill, enter the St. John's reduction already deducted. Leave blank for none. This records actual relief on your bill without adding a second city award. A bill you enter does not identify the default reference-city bill, so it gets no automatic municipal relief." aria-label="About a St. John's reduction already on a net bill">i</button></div>
-            <div class="money md"><span>$</span><input id="relief-applied-stjohns-senior-property-reduction" inputmode="decimal" autocomplete="off" placeholder="Optional"><span class="per">a year</span></div>
+        </section>
+      </section>
+    </div>
+    <section class="detail" id="detail" aria-label="Home and destination comparison">
+      <div class="cmp-head">
+        <div class="eyebrow" id="cmp-eyebrow">Compare</div>
+        <div class="cmp-sel">
+          <span class="cmp-province"><img id="cmp-home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><span class="cmp-home" id="cmp-home">Ontario</span></span>
+          <span class="cmp-vs">vs</span>
+          <label class="sr-only" for="dest">Destination province</label>
+          <div class="prov-control"><img id="dest-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="dest" class="prov-select"></select>
           </div>
         </div>
       </div>
-      <div class="rent-body" id="rent-body" hidden>
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="rent">Rent</label><button type="button" class="info" data-tip="Monthly rent, used only for credits based on rent: Ontario's energy and property tax credit, B.C.'s renter's tax credit and Manitoba's renters credit. Homeowners' credits use property tax instead." aria-label="About rent">i</button></div>
-          <div class="money md"><span>$</span><input id="rent" inputmode="numeric" autocomplete="off" value="0"><span class="per">a month</span></div>
-        </div>
+      <div id="detail-body">
       </div>
     </section>
-    <section class="tab-panel" id="panel-credits" aria-labelledby="tab-credits-name" hidden>
-      <div class="panel-head"><b class="panel-title">Refundable credits</b><button type="button" class="info" data-note="credits" aria-label="About refundable credits">i</button><span class="panel-sum" id="cred-sum">none at this income</span></div>
-      <div class="cred-body">
-        <label class="switch" for="cred-toggle">
-          <input type="checkbox" id="cred-toggle" checked>
-          <span class="knob" aria-hidden="true"></span>
-          <span class="switch-text"><b>Include in totals</b><small id="cred-state">Netted off tax</small></span>
-        </label>
-        <table class="cred-list" id="cred-list"></table>
-      </div>
-    </section>
-    <section class="tab-panel" id="panel-driving" aria-labelledby="tab-driving-name" hidden>
-      <div class="panel-head"><b class="panel-title" id="driving-tax-title">Fuel tax</b><button type="button" class="info" data-note="fuel" aria-label="About gasoline taxes">i</button><span class="panel-sum" id="fuel-sum">none</span></div>
-      <div class="sub-row">
-        <fieldset class="seg" aria-label="Driving units">
-          <button type="button" data-driving-units="metric" aria-pressed="true">km · L/100 km</button>
-          <button type="button" data-driving-units="us" aria-pressed="false">mi · US mpg</button>
-        </fieldset>
-        <button type="button" class="info" data-tip="Miles use US miles per gallon. NRCan's EnerGuide labels use imperial mpg, about 20% higher than US mpg. Switching units converts both inputs without changing your results. Enter 0 for no gasoline use (for example, an electric vehicle); this displays as ∞ US mpg." aria-label="About driving units">i</button>
-      </div>
-      <div class="prop-grid">
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="km">Distance driven</label><button type="button" class="info" data-note="distance" aria-label="About distance driven">i</button></div>
-          <div class="money md"><input id="km" inputmode="decimal" autocomplete="off" value="0"><span class="per" id="km-unit">km a year</span></div>
-          <input type="range" id="km-range" class="inv-range" min="0" value="0" aria-label="Distance driven slider">
-          <div class="scale" id="km-scale" data-for="km-range" data-plain aria-hidden="true"></div>
-          <div class="pr-note"><span id="km-note"></span> <button type="button" class="linkbtn" id="km-reset" hidden>Reset</button></div>
-        </div>
-        <div class="field">
-          <div class="lbl-row"><label class="lbl" for="eff">Fuel efficiency</label><button type="button" class="info" data-note="efficiency" aria-label="About fuel efficiency">i</button></div>
-          <div class="money md"><input id="eff" inputmode="decimal" autocomplete="off" value="0"><span class="per" id="eff-unit">L/100 km</span></div>
-          <div class="pr-note"><span id="eff-note"></span> <button type="button" class="linkbtn" id="eff-reset" hidden>Reset</button></div>
-        </div>
-      </div>
-    </section>
-  </section>
-
-  <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
-  <p class="ret-gate" id="self-employment-gate" role="status" hidden></p>
-  <p class="ret-gate" id="senior-gate" role="status" hidden></p>
-  <p class="ret-gate" id="senior-benefit-gate" role="status" hidden></p>
-  <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
-
-  <fieldset class="seg comparison-view" aria-label="Comparison view">
-    <button type="button" id="view-provinces" aria-pressed="true">Across provinces</button>
-    <button type="button" id="view-history" aria-pressed="false">Over time</button>
-  </fieldset>
-
-  <section id="history-view" aria-label="Tax over time" hidden>
-    <div class="history-head">
-      <div class="lbl-row"><h2 id="history-title">Tax over time</h2><button type="button" class="info" id="history-info" aria-label="About the historical comparison">i</button></div>
-      <fieldset class="seg" aria-label="Historical income basis">
-        <button type="button" id="history-real" aria-pressed="true">Same real income</button>
-        <button type="button" id="history-nominal" aria-pressed="false">Same dollars</button>
-      </fieldset>
+    <div id="tip" class="tip" role="tooltip" hidden>
     </div>
-    <p class="ret-gate" id="history-public-pension-gate" role="status" hidden></p>
-    <table class="history-table">
-      <caption id="history-basis"></caption>
-      <thead><tr><th scope="col">Year</th><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th></tr></thead>
-      <tbody id="history-rows"></tbody>
-    </table>
-    <p class="history-source">Source: <a id="history-source" href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501" target="_blank" rel="noopener">Statistics Canada annual CPI</a></p>
-  </section>
-
-  <div class="calculation-status-slot"><div id="calculation-status" role="status" aria-live="polite"></div></div>
-  <section id="province-view" aria-label="Blended rate by province">
-    <div class="chart-head">
-      <div class="lbl-row"><h2 id="chart-title">Blended rate at $100,000</h2><button type="button" class="info" data-tip="Each column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button></div>
-      <div class="legend">
-        <span><i class="sw" style="background:var(--fed)"></i>Federal</span>
-        <span><i class="sw" style="background:var(--prov)"></i>Provincial / territorial</span>
-        <span id="legend-wh" hidden><i class="sw" style="background:var(--wh)"></i>Foreign withholding</span>
-        <span><i class="sw" style="background:var(--pay)"></i>CPP/QPP, EI &amp; health</span>
-        <span id="legend-sales" hidden><i class="sw" style="background:var(--sales)"></i>Sales tax</span>
-        <span id="legend-prop" hidden><i class="sw" style="background:var(--propc)"></i>Property tax</span>
-        <span id="legend-fuel" hidden><i class="sw" style="background:var(--fuel)"></i>Fuel tax</span>
-        <span id="legend-carbon" hidden><i class="sw" style="background:var(--carbon)"></i>Carbon pricing</span>
-        <span id="legend-ben" hidden><i class="sw sw-ben"></i>Benefits &amp; credits</span>
-        <fieldset class="seg" aria-label="Show as">
-          <button type="button" id="m-pct" aria-pressed="true">% of income</button>
-          <button type="button" id="m-usd" aria-pressed="false">$ tax</button>
-        </fieldset>
-        <fieldset class="seg" aria-label="Sort">
-          <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
-          <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
-        </fieldset>
-      </div>
-    </div>
-    <div class="cc-scroll">
-      <div class="cc">
-        <div class="cc-y" id="cc-y" aria-hidden="true"></div>
-        <div class="cc-plot">
-          <div class="cc-grid" id="cc-grid" aria-hidden="true"></div>
-          <ul class="cc-cols" id="cols"></ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="detail" id="detail" aria-label="Home and destination comparison">
-    <div class="cmp-head">
-      <div class="eyebrow" id="cmp-eyebrow">Compare</div>
-      <div class="cmp-sel">
-        <span class="cmp-province"><img id="cmp-home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><span class="cmp-home" id="cmp-home">Ontario</span></span>
-        <span class="cmp-vs">vs</span>
-        <label class="sr-only" for="dest">Destination province</label>
-        <div class="prov-control"><img id="dest-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="dest" class="prov-select"></select></div>
-      </div>
-    </div>
-    <div id="detail-body"></div>
-  </section>
-  <div id="tip" class="tip" role="tooltip" hidden></div>
-
+  </main>
   <footer id="notes">
     <!-- The methodology notes are built from the year's data (src/ui/notes.ts) and inserted here. -->
-    <div id="year-notes"></div>
+    <div id="year-notes">
+    </div>
     <p id="year-sources"></p>
     <p id="default-sources">Shared spending assumptions: <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/260429/dq260429a-eng.htm" target="_blank" rel="noopener">Statistics Canada, Canadian Income Survey 2024</a> · <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/250521/dq250521a-eng.htm" target="_blank" rel="noopener">Statistics Canada, Survey of Household Spending 2023</a> · <a href="https://www.fraserinstitute.org/studies/taxes-versus-necessities-life-canadian-consumer-tax-index-2026-edition" target="_blank" rel="noopener">Fraser Institute, Canadian Consumer Tax Index 2026</a>. Portfolio assumptions: <a id="portfolio-source" href="https://www.vanguard.ca/en/product/etf/asset-allocation/9578/vanguard-balanced-etf-portfolio" target="_blank" rel="noopener">Vanguard Canada, Vanguard Balanced ETF Portfolio (holdings and yield as at Sep 30 2026)</a>.</p>
   </footer>
 </div>
 <script>
-/*{{JS}}*/
+  /*{{JS}}*/
 </script>
 </body>
 </html>

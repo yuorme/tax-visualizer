@@ -6,6 +6,7 @@ import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, rows, saved, tip } from "./senior-income.mjs";
+import { reveal } from "./topics.mjs";
 
 const adult = (age, extra = {}) => ({ ...blank(0), age, birthMonth: 6, ...extra });
 async function scenario(p, year, people, extra = {}) {
@@ -20,6 +21,7 @@ async function scenario(p, year, people, extra = {}) {
 const signed = amount => `${amount < 0 ? "−" : ""}${money(Math.abs(amount))}`;
 async function ledger(p, year, people, active = 0, extra = {}) {
   for (const code of ["ON", "QC"]) {
+    await reveal(p, "#home");
     await p.selectOption("#home", code);
     const y = loadYear(year);
     const result = compute(
@@ -84,23 +86,36 @@ export const GIS_ALLOWANCE_STEPS = [
       await load(p, { people: [{ ord: 0, oth: 0 }] });
       await open(p);
       for (const key of ["gis", "allowance"]) assert.equal(await p.isChecked(`#senior-${key}`), false);
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1950");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "6");
+      await reveal(p, "#senior-oas");
       await p.check("#senior-oas");
+      await reveal(p, "#senior-gis");
       await p.check("#senior-gis");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
       await p.click("#add-partner");
       await p.click('#people [data-i="0"]');
+      await reveal(p, "#senior-allowance");
       await p.check("#senior-allowance");
+      await reveal(p, "#senior-allowance");
       await p.uncheck("#senior-allowance");
       await p.click('#people [data-i="1"]');
       assert.equal(await p.isChecked("#senior-gis"), false);
+      await reveal(p, "#income");
       await p.fill("#income", "0");
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1963");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "6");
+      await reveal(p, "#senior-gis");
       await p.check("#senior-gis");
+      await reveal(p, "#senior-gis");
       await p.uncheck("#senior-gis");
+      await reveal(p, "#senior-allowance");
       await p.check("#senior-allowance");
+      await reveal(p, "#spend");
       await p.fill("#spend", "0");
       await settle(p);
       const state = await saved(p);
@@ -161,8 +176,10 @@ export const GIS_ALLOWANCE_STEPS = [
         } else await p.check("#spouse-toggle");
         assert.equal(await p.locator("#senior-allowance").isVisible(), true);
         assert.equal(await p.isChecked("#senior-allowance"), true);
+        await reveal(p, "#spouse-toggle");
         await p.uncheck("#spouse-toggle");
         assert.equal(await p.locator("#senior-allowance").isVisible(), false);
+        await reveal(p, "#spouse-toggle");
         await p.check("#spouse-toggle");
         assert.equal(await p.isChecked("#senior-allowance"), true);
         await p.click("#remove-partner");
@@ -193,6 +210,7 @@ export const GIS_ALLOWANCE_STEPS = [
       assert.equal(await p.locator("#senior-allowance").isVisible(), true);
       assert.equal(await p.isChecked("#senior-allowance"), true);
       assert.equal(await p.locator(".senior-benefit-ledger").count(), 1);
+      await reveal(p, "#senior-allowance");
       await p.uncheck("#senior-allowance");
       await p.click("#remove-partner");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
@@ -238,6 +256,7 @@ export const GIS_ALLOWANCE_STEPS = [
         await p.click("#view-history");
         assert.doesNotMatch(await tip(p, "#history-info"), /Enter both birth year and month/);
         await p.click("#view-provinces");
+        await reveal(p, "#ret-birth-year");
         await p.fill("#ret-birth-year", "2008");
         assert.match(await p.textContent("#senior-benefit-gate"), /too young for the retirement rules/);
         await p.click("#view-history");
@@ -330,8 +349,10 @@ export const GIS_ALLOWANCE_STEPS = [
         await open(p);
         assert.match(await p.textContent("#senior-benefit-gate"), /Enter both birth year and month/);
         await chart(p, 2025, people);
+        await reveal(p, "#ret-birth-year");
         await p.fill("#ret-birth-year", "1950");
         await chart(p, 2025, people);
+        await reveal(p, "#ret-birth-month");
         await p.selectOption("#ret-birth-month", "6");
         assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
         await p.click("#retirement-clear");
@@ -416,6 +437,7 @@ export const GIS_ALLOWANCE_STEPS = [
           }
         }
         await p.click("#view-provinces");
+        await reveal(p, "#tax-year");
         await p.selectOption("#tax-year", "2026");
         assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
       }
@@ -521,13 +543,16 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
         await tip(p, '[data-comparison-note="GIS and Allowance in net tax"]'),
         /netted off household tax once/,
       );
+      await reveal(p, "#spouse-toggle");
       await p.uncheck("#spouse-toggle");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      await reveal(p, "#spouse-toggle");
       await p.check("#spouse-toggle");
       assert.equal(await p.isChecked("#senior-allowance"), true);
       await p.click("#remove-partner");
       assert.equal(await p.locator("#senior-allowance").isVisible(), false);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2024");
       assert.equal(await p.locator("#senior-benefit-gate").isVisible(), true);
       assert.match(await p.textContent("#senior-benefit-gate"), /Yukon \(2024\)/);

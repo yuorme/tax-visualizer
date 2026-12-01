@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openCredits, openTopic, showBreakdown } from "./topics.mjs";
 
 // Runs from smoke at 375/430/desktop in both themes, using the real inputs and independently calculated amounts.
 export async function checkQuebecHealthFund(page) {
-  const tab = async name => {
-    const button = `#tabbar [data-tab="${name}"]`;
-    if ((await page.getAttribute(button, "aria-expanded")) !== "true") await page.click(button);
-  };
   const type = async (id, value) => {
     await page.fill(`#${id}`, String(value));
     await page.dispatchEvent(`#${id}`, "input");
@@ -24,13 +21,14 @@ export async function checkQuebecHealthFund(page) {
   await page.selectOption("#home", "QC");
   await page.selectOption("#dest", "ON");
   await type("income", 0);
+  await openTopic(page, "family");
   await type("spend", 0);
+  await openCredits(page);
   await page.click('label[for="bpa-toggle"]');
-  await tab("credits");
   await page.click('label[for="cred-toggle"]');
-  await tab("driving");
+  await openTopic(page, "driving");
   await type("km", 0);
-  await tab("income");
+  await openTopic(page, "income");
   for (const [year, threshold, upper, amount, total] of [
     [2019, 14915, 51855, "$101", "$6,982"],
     [2020, 15170, 52745, "$98", "$6,980"],
@@ -97,6 +95,7 @@ export async function checkQuebecHealthFund(page) {
   await page.selectOption("#tax-year", "2026");
   await type("income", 60000);
   await type("oth", 40000);
+  await showBreakdown(page);
   const payroll = page.locator("#col-QC .stack .y");
   await payroll.scrollIntoViewIfNeeded();
   // Scroll events run before animation-frame callbacks. Drain the auto-scroll's pending event before opening

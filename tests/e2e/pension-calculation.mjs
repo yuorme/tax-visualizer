@@ -3,8 +3,74 @@ import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { settle } from "./page.mjs";
 import { household, load } from "./senior-income.mjs";
+import { chartOption, openTopic } from "./topics.mjs";
 
 export const PENSION_CALCULATION_STEPS = [
+  [
+    "the current pension chart is visible while Saved comparisons are pending",
+    async page => {
+      // Hold actual comparison requests before they run. A combined chart-and-badges request would also be held.
+      await page.addInitScript(() => {
+        window.heldBadgeJobs = [];
+        window.Worker = class extends Worker {
+          postMessage(request, ...rest) {
+            if (window.holdBadges && Object.keys(request.job?.withoutValue ?? {}).length) {
+              window.heldBadgeJobs.push({ worker: this, release: () => super.postMessage(request, ...rest) });
+            } else super.postMessage(request, ...rest);
+          }
+          terminate() {
+            this.terminated = true;
+            super.terminate();
+          }
+        };
+      });
+      await load(page, {
+        year: 2026,
+        adults: 2,
+        spouse: true,
+        propertyTaxBill: 3500,
+        eff: 12,
+        km: 0,
+        whRate: 0.3,
+        people: [{ ord: 40000, fd: 3000, retirementIncome: [{ type: "rppLifetime", amount: 10000 }] }, { ord: 0 }],
+      });
+      await openTopic(page, "driving", "basic");
+      await page.evaluate(() => {
+        window.holdBadges = true;
+      });
+      const chart = page.locator("#col-ON");
+      let previous = await chart.getAttribute("aria-label");
+      for (const [i, salary] of ["50000", "60000"].entries()) {
+        await page.fill("#income", salary);
+        await page.waitForFunction(n => window.heldBadgeJobs.length === n, i + 1);
+        assert.equal(
+          await page.getAttribute("#province-view", "aria-busy"),
+          "false",
+          "chart published ahead of comparisons",
+        );
+        assert.equal(await chart.isVisible(), true);
+        const current = await chart.getAttribute("aria-label");
+        assert.notEqual(current, previous, "the visible chart includes the salary edit");
+        previous = current;
+        assert.equal(await page.getAttribute("#advanced-values", "aria-busy"), "true");
+      }
+      assert.equal(
+        await page.evaluate(() => window.heldBadgeJobs[0].worker.terminated),
+        true,
+        "new salary cancels old comparisons",
+      );
+      await page.evaluate(() => {
+        window.holdBadges = false;
+        window.heldBadgeJobs.at(-1).release();
+      });
+      await settle(page);
+      assert.equal(
+        await page.locator("#advanced-values .saved-tag").isVisible(),
+        true,
+        "zero driving leaves the efficiency override Saved",
+      );
+    },
+  ],
   [
     "pension calculation stays responsive, cancels stale work and caches display changes",
     async page => {
@@ -130,7 +196,7 @@ export const PENSION_CALCULATION_STEPS = [
         await settle(page);
         assert.equal(await page.textContent("#col-ON .cv"), `${(expected.avg * 100).toFixed(1)}${suffix}`);
         const before = await page.evaluate(() => window.workerCounts);
-        await page.click("#sort-geo");
+        await chartOption(page, "#sort-geo");
         await settle(page);
         assert.deepEqual(
           await page.evaluate(() => window.workerCounts),

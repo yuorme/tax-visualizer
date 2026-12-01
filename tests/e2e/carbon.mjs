@@ -1,13 +1,11 @@
 import assert from "node:assert/strict";
+import { openCredits, openTopic } from "./topics.mjs";
 
 const row = (p, label) =>
   p.locator("#detail-body tr").evaluateAll((rows, text) => {
     const match = rows.find(r => r.cells[0]?.textContent === text);
     return match ? [...match.cells].map(c => c.textContent) : null;
   }, label);
-const open = async (p, name) => {
-  if ((await p.getAttribute(`#tab-${name}`, "aria-expanded")) !== "true") await p.click(`#tab-${name}`);
-};
 
 export const CARBON_STEPS = [
   [
@@ -54,18 +52,18 @@ export const CARBON_STEPS = [
   [
     "carbon: no driving leaves heating and rebates; disabling credits leaves both charges",
     async p => {
-      await open(p, "driving");
+      await openTopic(p, "driving");
       await p.fill("#km", "0");
       await p.locator("#km").blur();
       assert.equal((await row(p, "Carbon charge on gasoline"))[1], "$0");
       assert.equal((await row(p, "Carbon charge on heating (estimate)"))[1], "$99");
       assert.match(await p.textContent("#cred-list"), /Canada Carbon Rebate.*\$906/);
-      await open(p, "credits");
+      await openCredits(p);
       await p.click('label[for="cred-toggle"]');
       assert.equal(await p.isChecked("#cred-toggle"), false);
       assert.doesNotMatch(await p.textContent("#cred-list"), /Canada Carbon Rebate/);
       assert.equal((await row(p, "Carbon charge on heating (estimate)"))[1], "$99");
-      await open(p, "driving");
+      await openTopic(p, "driving");
       await p.fill("#km", "10000");
       await p.locator("#km").blur();
       assert.equal((await row(p, "Carbon charge on gasoline"))[1], "$43");
