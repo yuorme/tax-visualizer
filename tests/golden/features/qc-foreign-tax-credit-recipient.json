@@ -1,0 +1,14 @@
+{
+  "year": 2025,
+  "recipient": { "oth": 18000, "ed": 4000, "fd": 12000 },
+  "donor": {},
+  "withholdingRate": 0.15,
+  "expected": {
+    "foreignCredit": 801.6419,
+    "dividendCredit": 645.84,
+    "availableTransfer": 2599.94,
+    "appliedTransfer": 925.3781,
+    "spouseSavings": 2878.1968,
+    "householdProvincialTax": 0
+  }
+}

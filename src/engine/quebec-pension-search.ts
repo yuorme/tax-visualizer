@@ -340,7 +340,8 @@ export function quebecElectionCostBound(
     );
     const qNet = electionSum(qRaw.map(v => v.max(0)));
     const qTax = qRaw.map((v, i) => bracketTax(p.brackets, v.minus(f.benefitDeduction[i]).max(0)));
-    const qPrior = qTax.map((v, i) => v.minus(reports[i].pBpaFull + Math.max(0, reports[i].pDtcFull)));
+    const qBase = qTax.map((v, i) => v.minus(reports[i].pBpaFull));
+    const qPrior = qBase.map((v, i) => v.minus(Math.max(0, reports[i].pDtcFull)));
     const pool =
       hh.useBpa && qcSenior
         ? electionSum(
@@ -356,28 +357,31 @@ export function quebecElectionCostBound(
             .max(0)
             .times(qcSenior.creditRate)
         : zero;
-    const tax = hh.useBpa ? electionSum(qPrior).minus(pool).max(0) : electionSum(qPrior.map(v => v.max(0)));
-    const individual = hh.useBpa
-      ? [
-          qPrior[0].minus(pool).minus(qPrior[1].times(-1).max(0)).max(0),
-          qPrior[1]
-            .minus(pool.minus(qPrior[0].max(0)).max(0))
-            .minus(qPrior[0].times(-1).max(0))
-            .max(0),
-        ]
-      : qPrior.map(v => v.max(0));
+    // The ledger gives spouse 1 the Schedule B credit that spouse 0's tax after dividends leaves, up to its own.
+    const poolShare1 = hh.useBpa ? pool.minus(qPrior[0].max(0)).max(0).min(qPrior[1].max(0)) : zero;
+    const poolShare = [pool.minus(poolShare1), poolShare1];
     const fedOwed = electionSum(f.basic).times(k);
-    // Federal credit plus provincial credit = withholding or the sum of the two capacities, whichever is less.
-    // Cancelling the transfer of unused withholding here also keeps the bound tight in zero-tax regions.
-    const uncredited = people.map((x, i) => {
+    // The federal claim consumes withholding first. Quebec can claim the balance up to its own limit.
+    // TP-772 line 18 is tax less line 399 (BPA and Schedule B), before the dividend credit and line 431.
+    const credits = people.map((x, i) => {
       const wh = reports[i].wh;
-      if (!wh) return zero;
+      if (!wh) return { federal: zero, provincial: zero };
       const fCutoff = x.fd / k;
       const fCap = f.basic[i].widen(error).times(x.fd).divide(f.taxable[i].widen(error).max(fCutoff), fCutoff);
+      const payable = qBase[i].minus(poolShare[i]).max(0);
       const qcFtcIncome = qRaw[i].plus(reports[i].workerDed).minus(f.benefitDeduction[i]);
-      const qCap = individual[i].widen(error).times(x.fd).divide(qcFtcIncome.widen(error).max(x.fd), x.fd);
-      return fCap.plus(qCap).times(-1).plus(wh).max(0);
+      // The ratio is at most 1, so regrouping in the payable tax moves the credit by no more than the final widening.
+      // Widening the payable tax itself would straddle zero for a spouse who owes none and blur the tax term below.
+      const qCap = payable.times(x.fd).divide(qcFtcIncome.widen(error).max(x.fd), x.fd);
+      const federal = fCap.min(wh);
+      return { federal, provincial: qCap.min(federal.times(-1).plus(wh)) };
     });
+    const qcFtc = credits.map(c => c.provincial);
+    // Schedule E line 409 reduces line 413, so an unused part transfers through line 431 like the other credits.
+    const tax = hh.useBpa
+      ? electionSum(qPrior).minus(pool).minus(electionSum(qcFtc)).max(0)
+      : electionSum(qPrior.map((v, i) => v.minus(qcFtc[i]).max(0)));
+    const withholdingAfterFederal = credits.map((c, i) => c.federal.times(-1).plus(reports[i].wh));
     const health = !scheduleF
       ? zero
       : electionSum(
@@ -394,7 +398,7 @@ export function quebecElectionCostBound(
       .plus(electionSum(f.recovery))
       .plus(health)
       .plus(payroll)
-      .plus(electionSum(uncredited));
+      .plus(electionSum(withholdingAfterFederal));
     const families = electionSum(f.net).widen(error);
     const qcFamily = qNet.widen(error);
     const { ccb, allowance } = childBenefits(families, qcFamily);
