@@ -34,11 +34,13 @@ propertyRelief:
 # the Public Utilities Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
 # Fuel tax on gasoline, $ per litre. 7.5¢ (the 14.5¢ rate less the 7¢ cut, made permanent in March 2026), then 0¢
-# from December 1, 2026 to March 31, 2027, announced October 26, 2026 with legislation to follow.
+# from December 1, 2026 to March 31, 2027: SNL 2026 c. 20 (Bill 22, assented November 20, 2026, in force December 1)
+# adds s. 51(2), exempting the s. 51(1)(e) grades (7.5¢) to March 31, 2027. Its s. 51(3) oil-price trigger applies
+# only after that date, so it doesn't affect 2026.
 fuelTax:
   gasoline:
     - {from: "2026-01-01", rate: 0.075}
-    - {from: "2026-12-01", rate: 0, note: "announced October 26, 2026, legislation pending"}
+    - {from: "2026-12-01", rate: 0, note: "SNL 2026 c. 20, to March 31, 2027"}
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 4,367.6 million
 # vehicle-km ÷ 290,098 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
 driving: {distance: 15100, estimated: true}
@@ -90,6 +92,8 @@ sources:
   - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
   - {label: "Government of Newfoundland and Labrador, Permanent Reduction of Gas Tax (March 10, 2026)", url: "https://www.gov.nl.ca/releases/2026/fin/0310n04/"}
   - {label: "Government of Newfoundland and Labrador, Gas Tax on Gasoline and Diesel to Zero Beginning December 1 (October 26, 2026)", url: "https://www.gov.nl.ca/releases/2026/fin/1026n03/"}
+  - {label: "SNL 2026 c. 20, An Act to Amend the Revenue Administration Act No. 3 (gasoline tax 0¢ from December 1, 2026 to March 31, 2027; assented November 20, 2026)", url: "https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/2620.chp.htm"}
+  - {label: "Revenue Administration Act, SNL 2009 c. R-15.01, s. 51 (gasoline tax rates)", url: "https://www.assembly.nl.ca/legislation/sr/statutes/r15-01.htm"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
 
