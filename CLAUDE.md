@@ -9,10 +9,10 @@ when the work looks quick enough to do yourself. Use the fallback column only wh
 say so in the dispatch.
 
 ## Claude subagents
-`.claude/agents/` registers `coder`, `data-collector` and `reviewer`, each in its own worktree; their bodies point
-at `docs/agents/`. Use `coder` for Claude's coder rows and as the fallback for Codex's; `data-collector` is the
-data fallback; `reviewer` runs Claude's reviews. Pass `model` and `effort` on every Agent call, taken from the tier
-table in `AGENTS.md`; the frontmatter values are only defaults.
+`.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
+brief names the base branch and you don't create one. Their bodies point at `docs/agents/`. Use `coder` for Claude's
+coder rows and as the fallback for Codex's; `data-collector` is the data fallback; `reviewer` runs Claude's reviews.
+Pass `model` and `effort` on every Agent call, taken from AGENTS.md's tier table; frontmatter values are defaults.
 
 ## Dispatching Codex
 As orchestrator, follow `docs/agents/orchestrator.md`. Create and lock the worktree yourself

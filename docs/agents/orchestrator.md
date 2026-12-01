@@ -14,18 +14,18 @@ Access comes first:
   instead.
 
 Dispatching:
-- Before dispatch, split any issue that adds or changes separate rules in more than three provinces or territories:
-  first a shared issue for research and the engine shape, then one issue per group from AGENTS.md's regions (BC, AB,
-  SK, MB; ON, QC; Atlantic; territories). Don't split one calculation applied the same way everywhere. Only one open
-  pull request may change existing goldens, so run those issues one at a time.
+- Before dispatch, split issues. Separate rules in more than three provinces or territories become a shared research
+  and engine-shape issue plus one per AGENTS.md region group (BC, AB, SK, MB; ON, QC; Atlantic; territories). A UI
+  issue adding more than one new interaction pattern becomes stacked issues, one pattern each. Don't split one
+  calculation applied the same way everywhere. Only one open pull request may change existing goldens at a time.
 - Pick issues labelled `ready-for-agent` whose `blocked_by` issues are closed. Assign the agent from the Roles table
   and the model and effort from the tier table.
 - Write each brief as a self-contained spec: the issue number, the role file, the files the agent owns, tier and
   effort, the base branch for stacked work, and the evidence that proves it's done (checks passed, the pull request
   number, the year-diff output for data). Point at the issue rather than pasting it.
-- Agents commit, push, open their own pull requests and post their own review verdicts. Don't do those steps for
-  them; if one can't, that's an access block (above).
-- Start every independent agent, then wait. Don't poll: run each so you're notified when it exits, until then.
+- Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
+- Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
+  agent stopped at its turn limit once if it committed or found something since its last stop; otherwise report it.
 
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
