@@ -161,11 +161,11 @@ const ledger = p =>
   p.$$eval("#cred-list tr", rows => rows.map(r => [r.cells[0].textContent.trim(), r.cells[1]?.textContent.trim()]));
 const amountOf = async (p, name) => (await ledger(p)).find(([n]) => n === name)?.[1];
 
-/** Home at its Advanced level, where the bill and relief fields are, for an owner. */
+/** Open the relief fields and verify the scenario restored the owner's tenure. */
 async function openHome(p) {
   await openTopic(p, "home", "advanced");
-  await p.click('[data-tenure="own"]');
   await settle(p);
+  assert.equal(await p.getAttribute('[data-tenure="own"]', "aria-pressed"), "true", "homeowner scenario");
 }
 
 /** Opens one info button by keyboard focus, as the responsive checks do, and checks the text and that it fits. */
