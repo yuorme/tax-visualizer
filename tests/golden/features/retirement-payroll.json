@@ -7207,6 +7207,190 @@
         "list.0.breakdown.retirementPayroll.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         "list.0.breakdown.retirementPayroll.election": "ineligible-stop"
       }
+    },
+    {
+      "id": "2025-qpp-april-delivery-june-payable",
+      "year": 2025,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 4
+            },
+            "pensionPayableFrom": {
+              "year": 2025,
+              "month": 6
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "pensionableEarnings": 60000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 3616,
+        "list.0.breakdown.retirementPayroll.election": "ineligible-stop"
+      }
+    },
+    {
+      "id": "2025-qpp-may-delivery-june-payable",
+      "year": 2025,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "retirementPensionSince": {
+            "year": 2025,
+            "month": 6
+          },
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2025,
+              "month": 6
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5],
+        "pensionableEarnings": 25000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 1376,
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
+    },
+    {
+      "id": "2025-qpp-may-delivery-july-payable",
+      "year": 2025,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2025,
+              "month": 7
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "pensionableEarnings": 60000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 3616,
+        "list.0.breakdown.retirementPayroll.election": "ineligible-stop"
+      }
+    },
+    {
+      "id": "2025-qpp-december-delivery-january-payable",
+      "year": 2025,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 12
+            },
+            "pensionPayableFrom": {
+              "year": 2026,
+              "month": 1
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "pensionableEarnings": 60000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 3616,
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
+    },
+    {
+      "id": "2026-qpp-prior-december-january-payable",
+      "year": 2026,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 67,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 12
+            },
+            "pensionPayableFrom": {
+              "year": 2026,
+              "month": 1
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [],
+        "pensionableEarnings": 0
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 0,
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
+    },
+    {
+      "id": "2026-qpp-may-delivery-june-payable",
+      "year": 2026,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "qppElection": {
+            "stop": {
+              "year": 2026,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2026,
+              "month": 6
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5],
+        "pensionableEarnings": 25000
+      },
+      "expected": {
+        "breakdown.payroll.cpp": 1354.5,
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
     }
   ]
 }
