@@ -484,16 +484,6 @@ const STACKED: Stacked[] = [
   },
   {
     code: "NL",
-    year: 2025,
-    why:
-      "#77: a single parent with 5 children at $37,000 to $38,500 of net income, about 109%. The NL Child Benefit " +
-      "falls by about 50 cents a dollar here under the estimated straight-line taper in data/years/2025 (without " +
-      "it the rate is about 59%). Not excused as a rule: when #77 corrects the taper this entry stops matching, " +
-      "and the test says to remove it",
-    applies: s => singleParent(s.to, 5) && netWithin(s, 37_000, 38_500),
-  },
-  {
-    code: "NL",
     year: 2024,
     // CRA GST calculation sheet (2023 base year), T4114-24, 5000-S6-24, RC4210-24 and NL428-24;
     // all cached under docs/verification/2024/sources. Keep the existing other-year exceptions unchanged.

@@ -233,9 +233,9 @@ test("Quebec single at $12,620 gets the maximum work premium and Canada Workers 
 
 test("a family with one child under 6 at low income gets the published Canada child benefit maximum", () => {
   // T4114 (July 2025 to June 2026): $7,997 for a child under 6. Alberta's family benefit adds its own amounts, so use
-  // Yukon, whose benefit is $936.96 ($78.08 a month) per child below $35,000.
+  // Yukon, whose Finance department publishes an annual maximum of $937 per child below $35,000.
   const r = compute(y, prov("YT"), single(30_000, { kids: 1, under6: 1 }));
-  assert.ok(Math.abs(r.childBen - (7997 + 936.96)) < 0.01, `child benefits ${r.childBen}`);
+  assert.ok(Math.abs(r.childBen - (7997 + 937)) < 0.01, `child benefits ${r.childBen}`);
 });
 
 test("Quebec two-parent family under the thresholds gets the published maximums", () => {
@@ -257,4 +257,16 @@ test("2025 NWT mixed-age annual entitlement matches the published separate table
   assert.equal(benefit(30000, 6, 5), 3464); // 2445 + 367 + 652
   assert.equal(benefit(30000, 6, 1), 3064); // 815 + 1956 + 293
   assert.equal(benefit(80000, 3, 2), 0);
+});
+
+test("2025 NL child benefit uses the published reduction for each household size", () => {
+  // NLR 9/24, section 3 and T4114-25. Foreign interest sets net income without CPP or EI deductions.
+  const benefit = (income: number, kids: number) =>
+    compute(y, prov("NL"), single(0, { people: [{ ...blank(0), fd: income }], whRate: 0, kids })).provBen;
+  assert.equal(benefit(17397, 5), 10545);
+  assert.equal(benefit(27397, 1), 258); // 1868 − 1610
+  assert.equal(benefit(27397, 2), 530); // 3848 − 3318
+  assert.equal(benefit(27397, 3), 824); // 5975 − 5151
+  assert.equal(benefit(27397, 5), 1452); // 10545 − 9093
+  assert.equal(benefit(38000, 5), 0);
 });

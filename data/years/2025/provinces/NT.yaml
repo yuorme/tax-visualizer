@@ -16,6 +16,7 @@ propertyTax: {rate: 0.0100, city: "Yellowknife (est.)", estimated: true, rough: 
 childBenefit:
   name: NWT Child Benefit
   program: nwt-child-benefit-age-groups
+  # Not indexed for July 2025 to June 2026 (NWT Finance annual table and CRA T4114-25).
   params:
     # Exact annual amounts from NWT Finance; count each age group separately.
     # T4114-25 confirms continuity for July 2025 to June 2026; apply to current-year income.

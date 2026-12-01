@@ -16,6 +16,7 @@ claimants:
 childAmount: {perChild: 1200, ages: under6}    # $100 a month
 lowIncomeReduction:
   program: family-low-income-reduction
+  # Not indexed under s. 22A of the Nova Scotia Income Tax Act. The amounts are in s. 35(4).
   params: {individual: 300, spouse: 300, child: 165, rate: 0.05, threshold: 15000}
 # The HST fell from 15% to 14% on April 1, 2025: 15% for three months and 14% for nine is a 14.25% year.
 salesTax: {rate: 0.1425, label: "14% HST (15% before April 1)"}
@@ -71,6 +72,7 @@ credits:
 fuelTax: {gasoline: 0.155}   # $ per litre; the UARB price schedules show 15.5¢ on January 15, April 1 and September 12, 2025
 
 sources:
+  - {label: "Nova Scotia Income Tax Act, ss. 22A and 35(4) (low-income tax reduction outside general indexation)", url: "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf"}
   - {label: "NS Senior Citizens' Property Tax Rebate Regulations, ss.2, 3(ba), 7 (prior-year GIS age, 50%, $15/$800)", url: "https://novascotia.ca/just/regulations/regs/scproptaxrebate.htm"}
   - {label: "Halifax Affordable Access 2025/26 guide, Table T (current exemption)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/information-guide_affordable-access-program_2025.pdf"}
   - {label: "Halifax Affordable Access 2024/25 guide, Table T (preceding bill refunded in 2025)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/affordable-access-information-guide2024.pdf"}
