@@ -29,3 +29,25 @@ Keep the Claude session open so the exit notification can start a new turn. Then
 finished while you were paused, and continue from the queue. Tell the user when you expect to resume. Codex
 agents keep running through a Claude pause, and their completions can also wake the session. Arm only one wait
 at a time.
+
+## When Codex's weekly limit is near
+
+Codex writes `rate_limits` into its session logs, `~/.codex/sessions/**/rollout-*.jsonl`. The weekly window is
+the `primary` or `secondary` entry with `window_minutes == 10080`. This prints its `used_percent` and `resets_at`
+(epoch seconds) from the newest log that has one, the way `~/.claude/statusline.sh` reads it:
+
+```bash
+for f in $(ls -t ~/.codex/sessions/*/*/*/rollout-*.jsonl | head -20); do
+  w=$(grep '"rate_limits"' "$f" | tail -1 | jq -r '[.. | objects | select(has("rate_limits")) | .rate_limits
+    | .primary, .secondary | select(. != null and .window_minutes == 10080)] | first // empty
+    | "\(.used_percent) \(.resets_at)"')
+  [ -n "$w" ] && { echo "$w"; break; }
+done
+```
+
+Check it before each Codex dispatch. When a Codex run reports its usage limit, or the window reaches 95%, stop
+dispatching new Codex work. Claude only finishes in-flight issues, their fix rounds and reviews; no new issue
+starts until the reset. A Strong review never steps down (AGENTS.md). Arm one background wait, as above, that
+exits 60 s after the weekly `resets_at`, tell the user when you expect to resume, then re-check and continue
+from the queue. The wait may run for days and needs the Claude session open; if it closes, the next
+`/orchestrator` session checks the limit on start.
