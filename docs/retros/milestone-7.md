@@ -56,15 +56,15 @@ Review rounds to approval: 4.
   says to for Codex. The `isolation: worktree` setting then gave each agent a second one. The coder's work landed
   in the harness's worktree under another branch name, and the reviewer couldn't run commands in the orchestrator's.
 - **Usage limits:** the orchestrator halted once at Claude's usage limit until the user returned. A session-only
-  hourly check-in now covers this.
+  hourly check-in covered the rest of the milestone; CLAUDE.md now has an exact wait until the reset (see below).
 - **CI:** each `check` run on #348 took 19–26 minutes, and every review round waited on it. Its end-to-end step
   grew from 4m51s on November 5 to 15m26s on December 1, before the refactor merged.
 
 ## Proposed process changes
 
 1. **Resume an agent stopped at its turn limit.** There were 3 turn-limit stops, and each waited for the
-   orchestrator. Resume an agent that hits its turn limit once, by yourself, if it committed or found something new
-   since its last stop; otherwise report it. This is folded into the existing "start, then wait" bullet in
+   orchestrator. Resume an agent that hits its turn limit once, without asking, if it committed or reported a new
+   finding since its last stop; otherwise report it. This is folded into the existing "start, then wait" bullet in
    `docs/agents/orchestrator.md`.
 2. **Claude subagents take the harness's worktree.** The coder ended up with 2 worktrees and the reviewer was
    blocked from the one made for it. CLAUDE.md now says the brief names the base branch and the orchestrator
@@ -73,3 +73,8 @@ Review rounds to approval: 4.
    needed 270 coder tool calls, 4 review rounds and two turn-limit stops, and rounds 2–3 were about one pattern,
    the "Saved" status. The existing split rule in `docs/agents/orchestrator.md` now also covers UI issues that add
    more than one new interaction pattern: stack them, one pattern each. It merges into the existing bullet.
+
+Also carried here: #357's usage-limit pause and resume, first drafted in PR #358 as 52 lines in the orchestrator skill.
+The skill only points at `docs/agents/orchestrator.md`, so rules there would drift from what Codex reads. The policy
+went to `docs/agents/orchestrator.md`, deferring to AGENTS.md's fallbacks. The readings and the wait went to CLAUDE.md,
+which now also says the skill and agent files only point. Tighter wording elsewhere pays for the lines.

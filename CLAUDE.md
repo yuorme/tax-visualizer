@@ -10,31 +10,33 @@ say so in the dispatch.
 
 ## Claude subagents
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
-brief names the base branch and you don't create one. Their bodies point at `docs/agents/`. Use `coder` for Claude's
-coder rows and as the fallback for Codex's; `data-collector` is the data fallback; `reviewer` runs Claude's reviews.
-Pass `model` and `effort` on every Agent call, taken from AGENTS.md's tier table; frontmatter values are defaults.
+brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
+so rules go there. Use `coder` for Claude's coder rows and Codex's fallback, `data-collector` for the data fallback and
+`reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call from AGENTS.md's tier table.
 
 ## Dispatching Codex
-As orchestrator, follow `docs/agents/orchestrator.md`. Create and lock the worktree yourself
-(`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to `<scratchpad>/<name>.md`,
-and start Codex with a Bash call that uses `run_in_background`, so you're notified on exit and never poll:
+Create and lock the worktree (`git worktree add .claude/worktrees/<name> -b <branch> origin/main`), write the brief to
+`<scratchpad>/<name>.md`, and start Codex in a `run_in_background` Bash call so you're notified on exit, never polling:
 `fnm exec --using=26 codex exec --approve-for-me -m <id> -c model_reasoning_effort='"<level>"'
 -c model_auto_compact_token_limit=350000 -c sandbox_workspace_write.network_access=true -C <worktree>
--o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`,
-resolving Sol/Astra via AGENTS.md's mapping and taking effort from its table. With network on, Codex runs
-`npm ci`, `gh`, `git push` and `fetch-source` itself, and gets `git commit` and browser commands through escalation
-(tested November 2026). So its brief says to do its own git, pull request and verdict steps; don't do them for it.
-Read only `<name>.out`; `grep -m1 'session id' <name>.log` and `grep -A1 'tokens used' <name>.log` give the rest;
-on a resumed session that is a running total, so record each round's difference.
-Send review fixes to the same session, from inside the worktree, so it keeps its context: `codex exec resume <id>`
-with the same `-m`, `-c` and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'`
-(`resume` takes neither `--approve-for-me` nor `-C`). Codex reviews start a fresh session with
-no shared coder context in a detached reviewer worktree, using the same launch command and `docs/agents/reviewer.md`.
-A UI review that didn't run the browser steps itself doesn't count. The plugin's `task` command runs with approvals
-off, so don't use it for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
+-o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
+from AGENTS.md. With network on, Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates `git commit`
+and browser commands, so its brief has it do its own git, pull request and verdict steps. Read only `<name>.out`;
+`grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
+Send review fixes to the same session from inside the worktree: `codex exec resume <id>` with the same `-m`, `-c`
+and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (no `--approve-for-me`
+or `-C`). Codex reviews start a fresh session in a detached worktree with `docs/agents/reviewer.md`; a UI review must
+run the browser steps itself. Don't use the plugin's `task` command (approvals off) for issue work or reviews;
+`/codex:rescue` is for an ad-hoc second opinion in the current checkout.
+
+## Usage limits
+The status line writes `~/.claude/rate-limits.json`: `five_hour` and `seven_day`, each with `used_percentage` and
+`resets_at` (epoch seconds; once it has passed, the window is at 0%). Codex's weekly window is the newest `rate_limits`
+record with `window_minutes == 10080` in `~/.codex/sessions/**/rollout-*.jsonl`. Read both before each dispatch and
+fix round. At 90% of Claude's five-hour window or 95% of Codex's weekly one, start one `run_in_background` wait that
+exits 60 s after its `resets_at`, keep the session open, and re-check when it wakes you.
 
 ## Permissions
-- `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user
-  rather than working around it. You may not edit your own permission settings.
-- Committing `.claude/settings.json` on a branch and switching back to `main` drops the rule from the working copy
-  until that pull request merges.
+`.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather
+than working around it; you may not edit your own permissions. Committing that file on a branch and switching back
+to `main` drops the rule from the working copy until that pull request merges.
