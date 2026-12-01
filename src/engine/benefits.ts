@@ -169,15 +169,6 @@ export function provincialChildBenefit(
       const olderAmount = q.over6[Math.min(older, 4)] + Math.max(0, older - 4) * q.over6More;
       return taper(youngAmount + olderAmount, famNet, q.fullUpTo, q.endsAt);
     }
-    case "nwt-child-benefit": {
-      const q = b.params,
-        n = Math.min(kids, 4),
-        extra = Math.max(0, kids - 4);
-      const u6 = q.under6[n] + extra * q.under6More,
-        o6 = q.over6[n] + extra * q.over6More;
-      const amt = o6 + ((u6 - o6) * kidsU6) / kids; // blend for families with children of both ages
-      return famNet <= q.fullUpTo ? amt : taper(amt, famNet, q.fullUpTo, q.endsAt);
-    }
     case "nl-child-benefit": {
       const q = b.params;
       let amt = 0;

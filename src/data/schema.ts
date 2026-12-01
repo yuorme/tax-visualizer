@@ -587,17 +587,6 @@ const childBenefit = z.discriminatedUnion("program", [
       endsAt: amount,
     }),
   ),
-  program(
-    "nwt-child-benefit",
-    z.object({
-      under6: z.array(amount).length(5),
-      under6More: amount,
-      over6: z.array(amount).length(5),
-      over6More: amount,
-      fullUpTo: amount,
-      endsAt: amount,
-    }),
-  ),
   program("nl-child-benefit", z.object({ perChild: z.array(amount).length(4), fullUpTo: amount, endsAt: amount })),
   program(
     "nl-child-benefit-periods",
