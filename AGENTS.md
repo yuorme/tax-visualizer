@@ -174,8 +174,7 @@ the golden-test requirements above; the reviewer's model alone does not require 
 The user merges instead, and the orchestrator labels the pull request `needs-human` and says so, when:
 - its issue is labelled `needs-human`, or
 - it makes significant layout changes, or
-- it changes this merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/agents/`, `.claude/skills/`,
-  `.claude/settings.json` or `.codex/`.
+- it changes this merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/` or `.codex/`.
 
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
