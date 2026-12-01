@@ -6,6 +6,7 @@
 // checkTerritorialRelief adds #226's Yukon, Yellowknife and unresolved Nunavut paths.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 /** #226: territorial schedules, explicit unknowns, unresolved NU awards, net bills and persistence. */
 export async function checkTerritorialRelief(p) {
@@ -160,8 +161,9 @@ const ledger = p =>
   p.$$eval("#cred-list tr", rows => rows.map(r => [r.cells[0].textContent.trim(), r.cells[1]?.textContent.trim()]));
 const amountOf = async (p, name) => (await ledger(p)).find(([n]) => n === name)?.[1];
 
+/** Home at its Advanced level, where the bill and relief fields are, for an owner. */
 async function openHome(p) {
-  if (!(await p.locator("#own-body").isVisible())) await p.click('#tabbar [data-tab="home"]');
+  await openTopic(p, "home", "advanced");
   await p.click('[data-tenure="own"]');
   await settle(p);
 }

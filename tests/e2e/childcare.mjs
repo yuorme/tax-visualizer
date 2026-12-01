@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { openCredits, openTopic } from "./topics.mjs";
 
 const fill = async (p, id, value) => {
-  if (id === "oth" && !(await p.locator("#oth").isVisible())) await p.click("#tab-income");
+  if (id === "oth") await openTopic(p, "income");
+  if (id === "childcare-monthly" || id.startsWith("care-")) await openTopic(p, "family");
   if (id.startsWith("care-")) await open(p, "#childcare-details");
   if (/^care-(earnings|claim)-/.test(id)) await open(p, "#care-adjustments");
   if (id.startsWith("care-earnings-")) {
@@ -331,7 +333,7 @@ export const CHILDCARE_STEPS = [
   [
     "refund switch controls applied childcare credits without changing federal deductions",
     async p => {
-      await p.click("#tab-credits");
+      await openCredits(p);
       await p.click("label[for=cred-toggle]");
       assert.equal(await qcCell(p), "$0");
       assert.equal(await cell(p, "Your federal childcare deduction"), "$3,000");

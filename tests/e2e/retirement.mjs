@@ -8,6 +8,7 @@ import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
+import { openTopic } from "./topics.mjs";
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 const NEWEST = Math.max(...listYears());
@@ -37,10 +38,8 @@ async function load(p, state = {}) {
   await p.reload();
   await settle(p);
 }
-const open = async p => {
-  if ((await p.getAttribute("#tab-income", "aria-expanded")) !== "true") await p.click("#tab-income");
-  if (!(await p.$eval("#retirement-details", el => el.open))) await p.locator("#retirement-details > summary").click();
-};
+/** Retirement at its Advanced level, where the pension, stop and restart dates and pay timing are. */
+const open = p => openTopic(p, "retirement", "advanced");
 const setBirth = async (p, year, month) => {
   await p.fill("#ret-birth-year", String(year));
   await p.locator("#ret-birth-year").blur();
@@ -99,14 +98,14 @@ async function historyTip(p) {
 
 export const RETIREMENT_STEPS = [
   [
-    "retirement: the section starts closed and empty, and opening it changes nothing",
+    "retirement: the topic starts empty, and opening it at either level changes nothing",
     async p => {
       await load(p);
       const before = await shownRate(p, "ON");
       const results = await p.textContent("#detail-body");
-      assert.equal(await p.textContent("#tab-income-sum"), "none");
-      await p.click("#tab-income");
-      assert.equal(await p.$eval("#retirement-details", el => el.open), false);
+      assert.equal(await p.textContent("#tab-retirement-sum"), "Age & pensions");
+      await openTopic(p, "retirement");
+      assert.equal(await p.getAttribute("#basic-level", "aria-pressed"), "true", "a new scenario starts at Basic");
       assert.equal(await p.textContent("#retirement-sum"), "not set");
       await open(p);
       assert.equal(await p.locator("#ret-more").isVisible(), false, "later fields wait for a birth date");
@@ -127,6 +126,7 @@ export const RETIREMENT_STEPS = [
       await settle(p);
       assert.equal(await shownRate(p, "ON"), before, "a birth year alone stays on ordinary payroll");
       assert.equal(await p.textContent("#retirement-sum"), "incomplete");
+      assert.equal(await p.textContent("#tab-retirement-sum"), "Birth month needed");
       assert.match(await p.textContent("#retirement-status"), /both the birth year and month/);
       await p.selectOption("#ret-birth-month", "6");
       await settle(p);
@@ -136,13 +136,16 @@ export const RETIREMENT_STEPS = [
       assert.notEqual(await shownRate(p, "ON"), before, "past the CPP stopping age");
       assert.equal(await p.textContent("#retirement-sum"), `age ${NEWEST - 1955} in ${NEWEST}`);
       assert.match(await p.textContent("#retirement-status"), /CPP applies to 0 of 12 months/);
-      assert.equal(await p.textContent("#tab-income-sum"), "age set");
+      assert.equal(await p.textContent("#tab-retirement-sum"), "Age set");
+      await openTopic(p, "income");
       await p.fill("#oth", "12,000");
       await p.locator("#oth").blur();
       await settle(p);
-      assert.equal(await p.textContent("#tab-income-sum"), "$12k + age");
+      assert.equal(await p.textContent("#tab-income-sum"), "$12k");
+      assert.equal(await p.textContent("#tab-retirement-sum"), "Age set", "other income stays in its own topic");
       await p.fill("#oth", "0");
       await p.locator("#oth").blur();
+      await open(p);
       assert.equal(await p.locator("#ret-more").isVisible(), true);
       await p.selectOption("#ret-birth-month", "");
       await settle(p);
@@ -410,7 +413,7 @@ export const RETIREMENT_STEPS = [
         await p.reload();
         await settle(p);
         assert.equal(await shownRate(p, "ON"), ordinary, value);
-        assert.equal(await p.textContent("#tab-income-sum"), "none", value);
+        assert.equal(await p.textContent("#tab-retirement-sum"), "Age & pensions", value);
       }
       await load(p, { retirement: "junk" });
       assert.deepEqual((await saved(p)).retirement, []);

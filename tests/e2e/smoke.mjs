@@ -992,7 +992,15 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
   const states = [];
   for (const [name, step, options = {}] of steps) {
     counts.states++;
-    const problems = (await step(page)) ?? [];
+    let problems;
+    try {
+      page.setDefaultTimeout(4000);
+      problems = (await step(page)) ?? [];
+    } catch (e) {
+      problems = [`THREW: ${String(e.message).split("\n")[0]}`];
+      states.push({ name, problems, capture: {}, inspect: { labels: Array(13).fill("XX"), hints: [], scrollWidth: 0 }, axe: [] });
+      break;
+    }
     await settle(page);
     const scanContrast = contrast && options.contrast !== false;
     if (scanContrast) counts.contrast++;
@@ -1076,6 +1084,7 @@ for (const width of [1000, 430, 375]) {
   const [a, b] = [await run({ width, before: noDriving }), await run({ width, html: legacy })];
   check(`${width}px light`, width, a);
   a.states.forEach(({ name, capture: built }, i) => {
+    if (!built.detail || !b.states[i]) return;
     const s = {
       ...built,
       detail: asLegacy(built.detail, width),

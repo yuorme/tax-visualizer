@@ -6,6 +6,7 @@ import { childcareOf, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 // The UI module includes constructor parameter properties, which Node's native type stripping cannot load.
 const { ChildcareModel } = await tsImport("../../src/ui/childcare.ts", import.meta.url);
@@ -120,7 +121,7 @@ export const HISTORY_STEPS = [
   [
     "history: other income follows real and nominal inputs without employee payroll",
     async p => {
-      await p.click("#tab-income");
+      await openTopic(p, "income");
       await p.fill("#oth", "12,000");
       await p.locator("#oth").blur();
       const problems = await checkRows(p, "real");

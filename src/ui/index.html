@@ -166,11 +166,18 @@
           <button type="button" id="tab-home" data-tab="home" aria-expanded="false" aria-controls="panel-home"><b id="tab-home-name">Home</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-home-sum"></small></button>
           <button type="button" id="tab-driving" data-tab="driving" aria-expanded="false" aria-controls="panel-driving"><b id="tab-driving-name">Driving</b><span class="custom-marker" hidden>Saved detail</span><small id="tab-driving-sum"></small></button>
         </fieldset>
-        <div class="editor-head"><h3 id="editor-title">Income</h3>
-          <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
-          </fieldset>
+        <div class="editor-head"><h3 id="editor-title">Other income</h3>
+          <div class="level-tools" id="level-tools">
+            <fieldset class="seg" id="level" aria-label="Input detail for this topic"><button type="button" id="basic-level" aria-pressed="true">Basic</button><button type="button" id="advanced-level" aria-pressed="false">Advanced</button>
+            </fieldset>
+            <button type="button" class="info" id="level-info" aria-label="About Basic and Advanced">i</button>
+          </div>
         </div>
-        <div id="topic-note"><span id="topic-hint"></span> <button type="button" class="linkbtn" id="show-setting" hidden>Show</button></div>
+        <div id="advanced-note" hidden>
+          <div class="lbl-row"><span id="advanced-note-title">Set in Advanced:</span><button type="button" class="info" data-tip="Values set at the Advanced level still count at Basic. Show opens Advanced at the value, choosing its adult. Saved marks a value that doesn't change the result yet, such as a withholding rate with no foreign dividends or pension dates without a birth date; it counts once those inputs are set." aria-label="About values set in Advanced">i</button>
+          </div>
+          <ul id="advanced-values"></ul>
+        </div>
         <section class="tab-panel" id="panel-income" aria-labelledby="tab-income-name" hidden>
           <div class="field business-income">
             <div class="lbl-row"><label class="lbl" for="self-employment">Self-employment income</label><button type="button" class="info" data-note="selfEmployment" aria-label="About self-employment income">i</button>

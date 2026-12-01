@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 const fill = async (p, id, amount) => {
   await p.fill(`#${id}`, amount);
   await p.locator(`#${id}`).blur();
-};
-const openIncome = async p => {
-  if ((await p.getAttribute("#tab-income", "aria-expanded")) !== "true") await p.click("#tab-income");
 };
 const pressed = (p, id) => p.getAttribute(`#${id}`, "aria-pressed");
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
@@ -16,7 +14,8 @@ const results = async p => ({
   columns: await p.locator("#cols .col").evaluateAll(cols => cols.map(c => c.getAttribute("aria-label"))),
   detail: await p.textContent("#detail-body"),
 });
-/** Replaces the page's state, as a returning visitor's saved scenario would. */
+/** Replaces the page's state, as a returning visitor's saved scenario would, and shows Other income's Advanced
+ *  level, where the portfolio and the other dividends are. */
 const load = async (p, state) => {
   await p.evaluate(state => {
     localStorage.setItem("taxcmp", JSON.stringify(state));
@@ -24,6 +23,7 @@ const load = async (p, state) => {
   }, state);
   await p.reload();
   await settle(p);
+  await openTopic(p, "income", "advanced");
 };
 const person = { ord: 75000, oth: 1200, cg: 2500, ed: 300, nd: 400, fd: 500, ded: 0 };
 const base = { v: 3, year: 2026, adults: 1, home: "ON", dest: "AB", tab: "income" };
@@ -335,7 +335,7 @@ export const PORTFOLIO_RESPONSIVE_STEPS = [
     "layout: the portfolio view fits, with a long value and a flagged mix",
     async p => {
       await p.click("#view-provinces");
-      await openIncome(p);
+      await openTopic(p, "income", "advanced");
       await p.click("#invest-view-portfolio");
       await settle(p);
       await fill(p, "pf-value", "99,999,999");

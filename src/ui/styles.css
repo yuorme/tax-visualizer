@@ -2374,10 +2374,35 @@ body {
   border-top: 1px solid var(--rule);
   padding-top: 16px;
 }
-#topic-note {
-  color: var(--muted);
+.level-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#advanced-note {
+  margin: -4px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  border-radius: 0 5px 5px 0;
   font-size: 13px;
-  margin: -6px 0 0;
+}
+#advanced-note-title {
+  font-weight: 600;
+}
+#advanced-values {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+#advanced-values .linkbtn {
+  font-size: 13px;
+}
+.saved-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
 }
 .tab-panel {
   padding: 0;
@@ -2386,7 +2411,9 @@ body {
 .tab-panel.basic .advanced-fields,
 #results [hidden],
 #people[hidden],
-#tabbar [hidden] {
+#tabbar [hidden],
+#level-tools[hidden],
+#advanced-note[hidden] {
   display: none;
 }
 .control .tab-panel .field,
@@ -2913,9 +2940,6 @@ button.code {
 }
 #credit-settings .cred-body {
   margin-top: 8px;
-}
-.tab-panel.basic :is(.care-exceptions, .care-quebec, .care-adjustments) {
-  display: none;
 }
 @container editor (min-width: 300px) {
   #tabbar {
