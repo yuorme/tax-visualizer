@@ -1,19 +1,20 @@
-import { computeAll, PensionSearchCache } from "../engine/household.ts";
-import { type CalculationAnswer, type CalculationJob, calculateJob } from "./calculation-jobs.ts";
+import { PensionSearchCache } from "../engine/household.ts";
+import {
+  type CalculationAnswer,
+  type CalculationJob,
+  calculateJob,
+  calculateProvinces,
+  type ProvinceJob,
+} from "./calculation-jobs.ts";
 
 export type CalculationRequest = { job: CalculationJob; workerCount: number; source?: Blob };
 export type CalculationReply = { answer: CalculationAnswer } | { error: string };
 
-type ProvinceJob = Extract<CalculationJob, { kind: "provinces" }>;
 type ProvinceAnswer = Extract<CalculationAnswer, { kind: "provinces" }>;
 
 const workers: Worker[] = [];
 const searchCache = new PensionSearchCache();
 let childWorkerUrl: string | undefined;
-
-function calculateProvinces(job: ProvinceJob): ProvinceAnswer {
-  return { kind: "provinces", results: computeAll(job.year, job.household, searchCache) };
-}
 
 function dispatch(worker: Worker, job: ProvinceJob): Promise<ProvinceAnswer> {
   return new Promise((resolve, reject) => {
@@ -53,8 +54,9 @@ async function calculateInPool(job: ProvinceJob, workerCount: number, source: Bl
     workers[i] ??= new Worker(url);
     return dispatch(workers[i], shard);
   });
-  replies.push(Promise.resolve().then(() => calculateProvinces(local)));
-  const results = new Map((await Promise.all(replies)).flatMap(({ results }) => results.map(r => [r.p.code, r])));
+  replies.push(Promise.resolve().then(() => calculateProvinces(local, searchCache)));
+  const answers = await Promise.all(replies);
+  const results = new Map(answers.flatMap(({ results }) => results.map(r => [r.p.code, r])));
   return {
     kind: "provinces",
     results: year.provinces.map(p => {
@@ -69,11 +71,11 @@ self.onmessage = async (event: MessageEvent<CalculationRequest>) => {
   const { job, workerCount, source } = event.data;
   try {
     const answer =
-      job.kind === "history"
+      job.kind !== "provinces"
         ? calculateJob(job)
         : job.year.provinces.length > 1 && workerCount > 1 && source && typeof Worker !== "undefined"
           ? await calculateInPool(job, workerCount, source)
-          : calculateProvinces(job);
+          : calculateProvinces(job, searchCache);
     self.postMessage({ answer } satisfies CalculationReply);
   } catch (error) {
     for (const worker of workers.splice(0)) worker.terminate();
