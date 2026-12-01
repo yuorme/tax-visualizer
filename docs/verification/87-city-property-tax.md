@@ -43,7 +43,7 @@ placeholder).
 | Winnipeg* | 0.0138 | 0.0123975 | 0.0132147 | (municipal + Winnipeg SD mills) × 45% portion |
 | Toronto | 0.0076 | 0.00754087 | 0.00767311 | city + education + City Building Fund |
 | Montreal | 0.0090 | 0.006590 | 0.006566 | municipal only; see below |
-| Moncton | 0.0136 | 0.013808 | 0.013808 | city 1.3614 + provincial assessment tax 0.0194 per $100 |
+| Moncton* | 0.0136 | 0.013808 | 0.013808 | city 1.3614 + provincial assessment tax 0.0194 per $100 |
 | Halifax† | 0.0061 | 0.01115 | 0.01135 | urban general + transit + climate + area and provincial rates |
 | St. John's | 0.0091 | 0.0091 | 0.0091 | 9.1 mills with water and sewer (unchanged) |
 | Charlottetown | 0.0167 | 0.0167 | 0.0167 | unchanged; 0.67 municipal + 1.00 net provincial |
@@ -63,7 +63,8 @@ applies to high-value homes and is not a flat rate.
 **Moncton** (corrected after review): Real Property Tax Act s. 5(2.01)–(2.02) levies $0.0194 per $100 on all
 residential and non-residential property every year from 2011. The residential tax credit offsets only the
 $0.5617 provincial residential rate (Service New Brunswick's assessment report, p. 18, lists both on the tax
-notice). An owner-occupier therefore pays $1.3614 + $0.0194 = $1.3808 per $100 in both years.
+notice). An owner-occupier therefore pays $1.3614 + $0.0194 = $1.3808 per $100 in both years. No publication
+states that combined rate, so both years are marked estimated (derived), like Yellowknife's sum.
 
 **Halifax** uses the 2024 data's components. For 2025/26 the archived rates page gives 0.661 + 0.092 + 0.017 =
 0.770 municipal, plus supplementary education 0.015, right of way 0.010, hydrants 0.015 and provincial 0.305:
@@ -107,8 +108,9 @@ Montreal estimates from the budgets above and reconciled the fixtures on Decembe
 
 **Annual snapshots.** A case is one household in one jurisdiction. Renters can have a changed four-decimal rate
 with a zero bill. Owners pay the full-precision rate times the assessment, except in their home jurisdiction when
-they supply a rate. St. John's and Charlottetown keep their published rates. New Brunswick's change rounds away
-in the rate field both years, as does Alberta's in 2026, but it still changes owners' bills.
+they supply a rate. St. John's and Charlottetown keep their published rates. In this first round New Brunswick's
+change (1.36% to 1.3614%) rounded away in the four-decimal rate field both years, as does Alberta's in 2026, but it
+still changed owners' bills. The review round's 1.3808% moves the stored rate from 0.0136 to 0.0138 in both years.
 
 - In 2025 a $300,000 Vancouver home goes from $900 to $935.481. After the $350 minimum remaining tax,
   the ordinary grant rises from $550 to its $570 maximum. The household pays $15.481 more after the grant.
@@ -181,14 +183,18 @@ No hand-calculated fixture uses the default Moncton rate. In the browser legacy 
 Moncton levy rises $156 (750,000 × 0.000208 against the legacy 1.36%), moving the NB chart label from 31.1% to 31.2%.
 
 **Estimate flags.** Halifax 2026 and Yellowknife in both years are now `estimated: true`; the reference tests
-assert those levies separately from the published ones and add Moncton's 1.3808 to the published list. NWT's
+assert those levies separately from the published ones. Moncton's 1.3808 is also a sum of separately published
+figures, so a second review round marked it estimated and moved it to the summed-component tests. NWT's
 continuity test again asserts that its property rate is estimated.
 
 **Notes wording.** Estimated rates now read "estimates derived from published <year> municipal rates" instead
 of "not yet checked", which was true only of the carried-over nesto values. The notes tests assert the whole
 rate list and caveat for each year, and a synthetic two-territory placeholder keeps the rough-estimate wording
 covered. Percentages now round decimal halves up, so Yellowknife's 0.955% shows as 0.96% and Halifax's 1.115%
-as 1.12% (binary floating point previously rounded both down).
+as 1.12% (binary floating point previously rounded both down). After the second review the rounding is a shared
+`roundPercent` that shifts by a decimal exponent, so 1.005% also rounds to 1.01%. The comparison table, the
+province card and the rate input label use it too (`propRateFmt` in app.ts), so every surface shows the same figure.
+A notes test checks each year's city rates against it and that app.ts formats every property rate through it.
 
 **Pension-splitting calculator.** `20-pension-splitting/calculate.py` now uses the $3,836.56 Toronto levy and
 rounds the senior credit to cents (290 + 617 + 383.6555 − 288.58 = 1,002.08), giving benefits of $5,217.34 and

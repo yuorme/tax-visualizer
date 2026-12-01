@@ -38,7 +38,8 @@ def checks():
     sales_credit = max(0, 756 - .04 * (58000 - 36309))
     homeowner = 500 - .0333 * (58000 - 45000)
     # Toronto's 2026 residential total 0.767311% on $500,000 (#87): $3,836.555, a $3,836.56 levy; 10% of it in the
-    # senior OEPTC. The credit and the first-time cancellation (zero prior levy) are each rounded to cents.
+    # senior OEPTC. The fixture states a $0 prior-year levy, so the whole levy is the cancelled increase; the
+    # credit and the cancellation are each rounded to cents.
     levy = 3836.56
     senior_oeptc = round(290 + 617 + .1 * 3836.555 - .02 * (58000 - 43571), 2)
     cancellation = levy

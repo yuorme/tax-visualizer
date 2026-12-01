@@ -6,7 +6,14 @@ import test from "node:test";
 import { listYears, loadYear } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
 import { DEFAULT_INCOME, spendEst } from "../src/ui/defaults.ts";
-import { footerNotes, type PageDefaults, portfolioTooltips, retirementTooltips, tooltips } from "../src/ui/notes.ts";
+import {
+  footerNotes,
+  type PageDefaults,
+  portfolioTooltips,
+  retirementTooltips,
+  roundPercent,
+  tooltips,
+} from "../src/ui/notes.ts";
 import { portfolioAssumptions } from "../src/ui/portfolio.ts";
 
 // The page's own starting values, so the notes are checked against what the page uses.
@@ -296,12 +303,12 @@ for (const [year, { has, not }] of Object.entries(PROGRAMS))
 // Real data: every listed city rate appears with its own value; derived rates are named once, in province order.
 const PROPERTY_NOTES = {
   2025: {
-    list: "Home value × the typical residential rate in each province's largest city for 2025: Vancouver 0.31%, Whitehorse 1.12%, Calgary 0.62%, Yellowknife 1.03%, Saskatoon 1.00%, Winnipeg 1.24%, Iqaluit 1.57%, Toronto 0.75%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.12% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg and Iqaluit rates are estimates derived from published 2025 municipal rates. Land transfer tax is a one-time cost and isn't included.",
-    tip: "from 0.31% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg and Iqaluit rates are estimates derived from published 2025 municipal rates. Editing",
+    list: "Home value × the typical residential rate in each province's largest city for 2025: Vancouver 0.31%, Whitehorse 1.12%, Calgary 0.62%, Yellowknife 1.03%, Saskatoon 1.00%, Winnipeg 1.24%, Iqaluit 1.57%, Toronto 0.75%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.12% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit and Moncton rates are estimates derived from published 2025 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.31% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit and Moncton rates are estimates derived from published 2025 municipal rates. Editing",
   },
   2026: {
-    list: "Home value × the typical residential rate in each province's largest city for 2026: Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%, Saskatoon 1.05%, Winnipeg 1.32%, Iqaluit 1.57%, Toronto 0.77%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.14% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit and Halifax rates are estimates derived from published 2026 municipal rates. Land transfer tax is a one-time cost and isn't included.",
-    tip: "from 0.34% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit and Halifax rates are estimates derived from published 2026 municipal rates. Editing",
+    list: "Home value × the typical residential rate in each province's largest city for 2026: Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%, Saskatoon 1.05%, Winnipeg 1.32%, Iqaluit 1.57%, Toronto 0.77%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.14% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit, Moncton and Halifax rates are estimates derived from published 2026 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.34% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit, Moncton and Halifax rates are estimates derived from published 2026 municipal rates. Editing",
   },
 };
 for (const [year, { list, tip }] of Object.entries(PROPERTY_NOTES))
@@ -310,6 +317,37 @@ for (const [year, { list, tip }] of Object.entries(PROPERTY_NOTES))
     assert.ok(text.includes(list), `missing: ${list}`);
     assert.ok(text.includes(tip), `missing: ${tip}`);
     assert.doesNotMatch(text, /territorial rates are rough estimates|use a rough|not yet checked/);
+  });
+
+test("property-rate rounding is decimal-safe: halves round up despite binary floating point", () => {
+  // 0.01005 × 100 is 1.0049999999999999 and 0.00955 × 100 is 0.9550000000000001 in binary; both must round as decimals.
+  for (const [rate, shown] of [
+    [0.01005, 1.01],
+    [0.00955, 0.96],
+    [0.01115, 1.12],
+    [0.013808, 1.38],
+    [0.00311827, 0.31],
+    [0.0167, 1.67],
+  ] as const)
+    assert.equal(roundPercent(rate, 2), shown, String(rate));
+  assert.equal(roundPercent(0.01, 1), 1);
+});
+
+for (const year of listYears())
+  test(`${year}: the notes and the comparison table round every city rate the same way`, () => {
+    // The comparison table, the province card and the rate input label in app.ts format property rates with
+    // propRateFmt, which is roundPercent to two decimals with trailing zeros dropped; the notes use two fixed decimals.
+    const y = loadYear(year);
+    const text = render(y);
+    for (const p of y.provinces) {
+      if (p.propertyTax.rough) continue;
+      const city = p.propertyTax.city.replace(/ \(est\.\)$/, "");
+      assert.ok(text.includes(`${city} ${roundPercent(p.propertyTax.rate, 2).toFixed(2)}%`), `${year} ${city}`);
+    }
+    const app = fs.readFileSync(new URL("../src/ui/app.ts", import.meta.url), "utf8");
+    assert.match(app, /const propRateFmt = \(r: number\) => `\$\{roundPercent\(r, 2\)\}%`;/);
+    assert.equal(app.match(/propRateFmt\(/g)?.length, 4, "every property-rate display uses propRateFmt");
+    assert.doesNotMatch(app, /rateFmt\((?:[a-z]+\.)?(?:propRate|d\.propertyTax\.rate)/);
   });
 
 test("rough property tax placeholders are listed apart and flagged in the tooltip", () => {

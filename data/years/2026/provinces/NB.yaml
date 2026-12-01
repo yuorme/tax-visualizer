@@ -17,9 +17,10 @@ lowIncomeReduction:
   params: {amount: 818, rate: 0.03, threshold: 22358}
   estimated: true   # 2025 figures indexed by 2%
 salesTax: {rate: 0.15, label: "15% HST"}
-# Owner-occupied: Moncton's $1.3614 per $100 plus the provincial $0.0194 cost-of-assessment tax (Real Property
-# Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully offset by the residential tax credit.
-propertyTax: {rate: 0.013808, city: Moncton}
+# Estimated (derived): owner-occupied Moncton pays the city's $1.3614 per $100 plus the provincial $0.0194
+# cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully
+# offset by the residential tax credit. No combined rate is published.
+propertyTax: {rate: 0.013808, city: Moncton, estimated: true}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (8.0¢ a litre on gasoline): an allowance that
 # the Energy and Utilities Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.

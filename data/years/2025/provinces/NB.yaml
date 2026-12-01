@@ -17,9 +17,10 @@ lowIncomeReduction:
   # fit: 21,920 + 802 / 0.03 and 21,920 + 1,604 / 0.03)
   params: {amount: 802, rate: 0.03, threshold: 21920}
 salesTax: {rate: 0.15, label: "15% HST"}
-# Owner-occupied: Moncton's $1.3614 per $100 plus the provincial $0.0194 cost-of-assessment tax (Real Property
-# Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully offset by the residential tax credit.
-propertyTax: {rate: 0.013808, city: Moncton}
+# Estimated (derived): owner-occupied Moncton pays the city's $1.3614 per $100 plus the provincial $0.0194
+# cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully
+# offset by the residential tax credit. No combined rate is published.
+propertyTax: {rate: 0.013808, city: Moncton, estimated: true}
 childBenefit:
   name: NB Child Tax Benefit
   program: nb-child-tax-benefit

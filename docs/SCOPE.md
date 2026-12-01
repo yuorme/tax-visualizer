@@ -501,8 +501,9 @@ Marked `estimated: true` in the data files where they appear:
 - New Brunswick low-income reduction uses 2025 figures indexed by 2%. Newfoundland and Labrador's individual and
   family thresholds provisionally use 2025 figures indexed by 1.1%, pending the 2026 return form.
 - Reference-city property tax rates for Saskatoon and Winnipeg (taxable share of value), Iqaluit (residential
-  class 7/8 as a proxy), Halifax (sum of the 2026/27 component rates) and Yellowknife (municipal plus school
-  by-law mills), each derived from published 2026 rates. See [verification](verification/87-city-property-tax.md).
+  class 7/8 as a proxy), Halifax (sum of the 2026/27 component rates), Yellowknife (municipal plus school
+  by-law mills) and Moncton (city rate plus the provincial assessment tax), each derived from published 2026
+  rates. See [verification](verification/87-city-property-tax.md).
 - Quebec living-alone amount applied to any household with one adult.
 - Quebec living-alone line 275 income base provisionally continues the 2025 Schedule B pending the 2026 form;
   the 2026 amounts are published.
