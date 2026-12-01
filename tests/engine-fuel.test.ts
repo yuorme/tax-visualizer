@@ -201,7 +201,7 @@ test("2026 notes describe the fuel taxes, their mid-year changes and the startin
     "federal 10¢, 0¢ from April 20 (suspended to January 31, 2027)",
     "Alberta 13¢, 0¢ from October 1",
     "PEI 8.47¢, 0¢ from September 26",
-    "Newfoundland and Labrador 7.5¢, 0¢ from December 1 (announced October 26, 2026, legislation pending)",
+    "Newfoundland and Labrador 7.5¢, 0¢ from December 1 (SNL 2026 c. 20, to March 31, 2027)",
     "British Columbia 8.5¢ (Vancouver area)",
     "for a 2026 average of federal 2.99¢, Alberta 9.72¢, PEI 6.22¢ and Newfoundland and Labrador 6.86¢",
     "GST, HST and QST on gasoline are part of taxable spending",
