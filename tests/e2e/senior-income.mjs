@@ -5,6 +5,7 @@ import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
+import { openCredits, openTopic, reveal } from "./topics.mjs";
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 const birth = { birthYear: 1960, birthMonth: 12 };
@@ -41,13 +42,9 @@ async function load(p, state = {}, hash = "") {
   await p.reload();
   await settle(p);
 }
+/** Opens Retirement, where age, public pensions, GIS and pension receipts are (all at its Basic level). */
 async function open(p) {
-  await p.$eval("#senior-details", el => {
-    el.open = true;
-  });
-  await p.$eval("#retirement-details", el => {
-    el.open = true;
-  });
+  await openTopic(p, "retirement");
 }
 const household = (people, active = 0, extra = {}) => ({
   people,
@@ -103,14 +100,19 @@ export const SENIOR_STEPS = [
       await load(p);
       await open(p);
       assert.equal(await p.locator("#senior-rows > div").count(), 0);
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1960");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "12");
       for (const [i, receipt] of receipts.entries()) {
         await p.click("#senior-add");
+        await reveal(p, `#senior-type-${i}`);
         await p.selectOption(`#senior-type-${i}`, receipt.type);
+        await reveal(p, `#senior-amount-${i}`);
         await p.fill(`#senior-amount-${i}`, String(receipt.amount));
         if (receipt.survivorEligible !== undefined) {
           // Exercise explicit false as well as true.
+          await reveal(p, `#senior-survivor-${i}`);
           await p.check(`#senior-survivor-${i}`);
           if (!receipt.survivorEligible) await p.uncheck(`#senior-survivor-${i}`);
         }
@@ -119,13 +121,20 @@ export const SENIOR_STEPS = [
       assert.deepEqual((await saved(p)).people[0].retirementIncome, receipts);
       await p.click("#add-partner");
       assert.equal(await p.locator("#senior-rows > div").count(), 0);
+      await reveal(p, "#income");
       await p.fill("#income", "0");
+      await reveal(p, "#oth");
       await p.fill("#oth", "120000");
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1950");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "1");
       await p.click("#senior-add");
+      await reveal(p, "#senior-type-0");
       await p.selectOption("#senior-type-0", "rrspWithdrawal");
+      await reveal(p, "#senior-amount-0");
       await p.fill("#senior-amount-0", "5000");
+      await reveal(p, "#spend");
       await p.fill("#spend", "0");
       await settle(p);
       const state = await saved(p);
@@ -196,8 +205,10 @@ export const SENIOR_STEPS = [
       const federal = p.locator("#detail-body .ledger").first();
       assert.equal(await federal.locator("tr").last().locator("td").last().textContent(), "$1,862");
       assert.match(await federal.textContent(), /Less age\/pension credits/);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2026");
       assert.equal(await federal.locator("tr").last().locator("td").last().textContent(), "$1,728");
+      await openCredits(p);
       await p.click('label[for="bpa-toggle"]');
       await chart(
         p,
@@ -245,6 +256,7 @@ export const SENIOR_STEPS = [
         await load(p, { people, active, adults: people.length, retirement: people.map(() => birth) });
         const y = loadYear(2025);
         for (const province of y.provinces) {
+          await reveal(p, "#home");
           await p.selectOption("#home", province.code);
           await settle(p);
           const credit = compute(y, province, household(people, active)).me.breakdown.seniorCredits;
@@ -281,31 +293,39 @@ export const SENIOR_STEPS = [
       await open(p);
       assert.match(await p.textContent("#senior-gate"), /Enter both birth year and month/);
       await chart(p, 2025, [{ ...blank(0), oth: 30000 }]);
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1960");
       await chart(p, 2025, [{ ...blank(0), oth: 30000 }]);
+      await reveal(p, "#senior-survivor-0");
       await p.check("#senior-survivor-0");
       await chart(p, 2025, [
         { ...blank(0), oth: 30000, retirementIncome: [{ type: "rrif", amount: 10000, survivorEligible: true }] },
       ]);
       assert.equal(await p.locator("#senior-gate").isVisible(), false);
       for (const invalid of ["-1", "abc", "1e309"]) {
+        await reveal(p, "#senior-amount-0");
         await p.fill("#senior-amount-0", invalid);
         assert.equal(await p.getAttribute("#senior-amount-0", "aria-invalid"), "true");
         assert.equal((await saved(p)).people[0].retirementIncome[0].amount, 10000);
       }
+      await reveal(p, "#senior-amount-0");
       await p.fill("#senior-amount-0", "10000.25");
+      await reveal(p, "#senior-amount-0");
       await p.fill("#senior-amount-0", "abc");
       await p.locator("#senior-type-0").focus();
+      await reveal(p, "#senior-type-0");
       await p.selectOption("#senior-type-0", "rrspAnnuity");
       await settle(p);
       assert.equal(await p.inputValue("#senior-amount-0"), "abc", "type changes preserve the invalid amount draft");
       assert.equal(await p.getAttribute("#senior-amount-0", "aria-invalid"), "true");
       assert.equal(await p.$eval("#senior-amount-0", input => input.validity.customError), true);
       assert.equal((await saved(p)).people[0].retirementIncome[0].amount, 10000.25);
+      await reveal(p, "#senior-amount-0");
       await p.fill("#senior-amount-0", "0");
       assert.equal(await p.getAttribute("#senior-amount-0", "aria-invalid"), "false");
       assert.equal(await p.$eval("#senior-amount-0", input => input.validationMessage), "");
       assert.equal((await saved(p)).people[0].retirementIncome[0].amount, 0);
+      await reveal(p, "#senior-type-0");
       await p.selectOption("#senior-type-0", "rrspWithdrawal");
       assert.equal(Object.hasOwn((await saved(p)).people[0].retirementIncome[0], "survivorEligible"), false);
       assert.equal(await p.locator("#senior-survivor-0").isVisible(), false);
@@ -402,6 +422,7 @@ export const SENIOR_RESPONSIVE_STEPS = [
         [],
       );
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2024");
       assert.equal(await p.locator("#senior-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);

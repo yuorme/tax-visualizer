@@ -1,12 +1,18 @@
 import type { CpiData } from "../data/cpi.ts";
 import type { YearData } from "../data/schema.ts";
 import type { HistoryMode } from "../engine/history.ts";
-import { computeAll } from "../engine/household.ts";
+import { compute, computeAll, type PensionSearchCache, type Result } from "../engine/household.ts";
 import type { Household } from "../engine/types.ts";
 import { type Retirement, retirementHistory } from "./retirement.ts";
 
+export type ProvinceJob = {
+  kind: "provinces";
+  year: YearData;
+  household: Household;
+};
 export type CalculationJob =
-  | { kind: "provinces"; year: YearData; household: Household }
+  | ProvinceJob
+  | { kind: "badges"; year: YearData; baseline: string[]; withoutValue: Record<string, Household> }
   | {
       kind: "history";
       years: YearData[];
@@ -21,9 +27,41 @@ export type CalculationJob =
       seniorBenefits: boolean;
     };
 
+/** Compare the actual income, taxes and benefits, including offsetting ledger lines. The engine also returns
+ *  echoed inputs, election diagnostics and rates on a hypothetical next dollar. Those are not amounts incurred. */
+export function ledgerAmounts(r: Result) {
+  return JSON.stringify([
+    r.list.map(({ x: _input, breakdown, ...ledger }) => {
+      const { retirementPayroll, ...details } = breakdown;
+      // Pensionable pay and overpayments are amounts in the payroll detail. A changed eligibility message alone
+      // (for example an ineligible stop election) does not change that ledger.
+      return [ledger, details, retirementPayroll?.pensionableEarnings, retirementPayroll?.overpayment];
+    }),
+    r.sales,
+    r.property,
+    r.fuel?.total,
+    r.carbon?.total,
+    r.ccb,
+    r.provBen,
+    r.credits,
+    r.benefits,
+    r.total,
+  ]);
+}
+
+export function calculateProvinces(job: ProvinceJob, cache?: PensionSearchCache) {
+  return { kind: job.kind, results: computeAll(job.year, job.household, cache) };
+}
+
 /** Identical engine entry points in a browser worker and in correctness tests; no DOM access. */
 export function calculateJob(job: CalculationJob) {
-  if (job.kind === "provinces") return { kind: job.kind, results: computeAll(job.year, job.household) };
+  if (job.kind === "provinces") return calculateProvinces(job);
+  if (job.kind === "badges") {
+    const activeValues = Object.keys(job.withoutValue).filter(key =>
+      job.year.provinces.some((p, i) => ledgerAmounts(compute(job.year, p, job.withoutValue[key])) !== job.baseline[i]),
+    );
+    return { kind: job.kind, activeValues };
+  }
   return {
     kind: job.kind,
     comparison: retirementHistory(

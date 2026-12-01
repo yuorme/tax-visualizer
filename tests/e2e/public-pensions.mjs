@@ -6,9 +6,11 @@ import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, rows, saved, tip } from "./senior-income.mjs";
+import { reveal } from "./topics.mjs";
 
 async function ledger(p, year, people, active = 0) {
   for (const code of ["ON", "QC"]) {
+    await reveal(p, "#home");
     await p.selectOption("#home", code);
     const data = loadYear(year);
     const result = compute(
@@ -74,20 +76,32 @@ export const PUBLIC_PENSION_STEPS = [
     async p => {
       await load(p);
       await open(p);
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1950");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "6");
+      await reveal(p, "#senior-oas");
       await p.check("#senior-oas");
+      await reveal(p, "#senior-cpp-qpp");
       await p.fill("#senior-cpp-qpp", "12345.67");
       await p.click("#add-partner");
       assert.equal(await p.isChecked("#senior-oas"), false);
       assert.equal(await p.inputValue("#senior-cpp-qpp"), "");
+      await reveal(p, "#income");
       await p.fill("#income", "0");
+      await reveal(p, "#oth");
       await p.fill("#oth", "120000");
+      await reveal(p, "#spend");
       await p.fill("#spend", "0");
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1960");
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "12");
+      await reveal(p, "#senior-oas");
       await p.check("#senior-oas");
+      await reveal(p, "#senior-oas");
       await p.uncheck("#senior-oas");
+      await reveal(p, "#senior-cpp-qpp");
       await p.fill("#senior-cpp-qpp", "0");
       const state = await saved(p);
       assert.equal(state.people[0].oas, true);
@@ -122,6 +136,7 @@ export const PUBLIC_PENSION_STEPS = [
       await p.click('#people [data-i="0"]');
       assert.equal(await p.isChecked("#senior-oas"), true);
       assert.equal(await p.inputValue("#senior-cpp-qpp"), "12,345.67");
+      await reveal(p, "#senior-cpp-qpp");
       await p.fill("#senior-cpp-qpp", "bad");
       await p.click('#people [data-i="1"]');
       assert.equal(await p.inputValue("#senior-cpp-qpp"), "0");
@@ -169,21 +184,26 @@ export const PUBLIC_PENSION_STEPS = [
       assert.match(await p.textContent("#public-pension-gate"), /Enter both birth year and month/);
       const person = { ...blank(0), oth: 30000, cppQpp: 10000 };
       await chart(p, 2025, [person]);
+      await reveal(p, "#ret-birth-year");
       await p.fill("#ret-birth-year", "1950");
       await chart(p, 2025, [person]);
+      await reveal(p, "#ret-birth-month");
       await p.selectOption("#ret-birth-month", "6");
       assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
       await chart(p, 2025, [{ ...person, age: 75, birthMonth: 6, oas: true }]);
       for (const invalid of ["-1", "abc", "1e309", "1.234"]) {
+        await reveal(p, "#senior-cpp-qpp");
         await p.fill("#senior-cpp-qpp", invalid);
         await p.locator("#senior-cpp-qpp").blur();
         assert.equal(await p.inputValue("#senior-cpp-qpp"), invalid);
         assert.equal(await p.getAttribute("#senior-cpp-qpp", "aria-invalid"), "true");
         assert.equal((await saved(p)).people[0].cppQpp, 10000);
       }
+      await reveal(p, "#senior-cpp-qpp");
       await p.fill("#senior-cpp-qpp", "0");
       assert.equal((await saved(p)).people[0].cppQpp, 0);
       assert.equal(await p.getAttribute("#senior-cpp-qpp", "aria-invalid"), "false");
+      await reveal(p, "#senior-cpp-qpp");
       await p.fill("#senior-cpp-qpp", "");
       assert.equal(Object.hasOwn((await saved(p)).people[0], "cppQpp"), false);
       await p.click("#retirement-clear");
@@ -284,6 +304,7 @@ export const PUBLIC_PENSION_STEPS = [
           );
         }
         await p.click("#view-provinces");
+        await reveal(p, "#tax-year");
         await p.selectOption("#tax-year", "2026");
         assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
         await chart(p, 2026, [{ ...person, ...(oas ? { age: 76, birthMonth: 6 } : {}) }]);
@@ -327,6 +348,7 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       }
       const expected = await notice.textContent();
       await p.click("#view-provinces");
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2026");
       assert.equal(await notice.isVisible(), false);
       assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
@@ -399,8 +421,10 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
         assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width);
       }
       await ledger(p, 2025, [{ ...person, age: 75, birthMonth: 6 }]);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2024");
       assert.equal(await p.locator("#public-pension-gate").isVisible(), false);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2021");
       assert.equal(await p.locator("#public-pension-gate").isVisible(), true);
       assert.match(
