@@ -895,7 +895,7 @@ function advancedValues(hh: Household, alternatives: AdvancedAlternatives): Adva
     if (person.nd) add("income", "nd", () => withPerson({ ...person, nd: 0 }), "Non-eligible dividends", i);
     if (person.fd) add("income", "fd", () => withPerson({ ...person, fd: 0 }), "Foreign dividends", i);
     if (!retirement) continue;
-    for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart"] as const) {
+    for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart", "qppPayableFrom"] as const) {
       const date = retirement[key];
       if (date.year !== null || date.month !== null)
         add(

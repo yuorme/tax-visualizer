@@ -82,6 +82,41 @@ const expectedRate = (year, code, person) => {
   );
   return `${(r.avg * 100).toFixed(1)}%`;
 };
+/** Issue #270's worker: 66 at the end of 2025, $60,000 paid evenly, a May 2025 RR-50-V and entitlement from June. */
+const EXAMPLE_KM = 15000;
+const EXAMPLE = { year: 2025, home: "QC", dest: "ON", people: [{ ord: 60000 }], km: EXAMPLE_KM };
+const EXAMPLE_ENTRY = {
+  birthYear: 1959,
+  birthMonth: 1,
+  qppStop: { year: 2025, month: 5 },
+  qppPayableFrom: { year: 2025, month: 6 },
+};
+const examplePerson = (year = 2025) => ({
+  ...blank(60000),
+  age: year - 1959,
+  birthMonth: 1,
+  employeePayroll: { qppElection: { stop: EXAMPLE_ENTRY.qppStop, pensionPayableFrom: EXAMPLE_ENTRY.qppPayableFrom } },
+});
+const exampleInput = person => ({
+  ...household(person),
+  driving: { km: EXAMPLE_KM, lPer100km: loadYear(2025).federal.driving.efficiency },
+});
+const exampleResult = () => {
+  const y = loadYear(2025);
+  return compute(
+    y,
+    y.provinces.find(x => x.code === "QC"),
+    exampleInput(examplePerson()),
+  );
+};
+const EXAMPLE_QPP = Math.round(exampleResult().me.pay.base + exampleResult().me.pay.enh);
+/** The home province's QPP, base plus enhanced, from the Payroll table of the results. */
+async function shownQpp(p) {
+  const text = (await p.textContent("#detail-body")).replace(/\s+/g, " ");
+  const found = /QPP base \([^)]*\) ?\$([\d,]+) ?QPP enhanced ?\$([\d,]+)/.exec(text);
+  assert.ok(found, "the Payroll table lists QPP base and enhanced");
+  return Number(found[1].replace(/,/g, "")) + Number(found[2].replace(/,/g, ""));
+}
 const historyRows = p =>
   p.locator("#history-rows tr").evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));
 async function historyTip(p) {
@@ -357,6 +392,85 @@ export const RETIREMENT_STEPS = [
     },
   ],
   [
+    "retirement: a QPP stop qualified by entitlement the next month (#270) and its payable date's own round trip",
+    async p => {
+      await load(p, EXAMPLE);
+      await open(p);
+      await setBirth(p, 1959, 1);
+      assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), false, "no payable date before a stop");
+      await setDate(p, "qppStop", 2025, 5);
+      assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), true);
+      assert.match(await p.textContent("#retirement-status"), /no effect/, "no pension date: the stop is ineligible");
+      assert.equal(await shownQpp(p), 3616);
+      await setDate(p, "qppPayableFrom", 2025, 6);
+      assert.match(await p.textContent("#retirement-status"), /QPP applies to 5 of 12 months.*stop election is valid/);
+      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      assert.equal(EXAMPLE_QPP, 1376, "issue #270's figure, independent of the page");
+      assert.equal(await shownRate(p, "QC"), `${(exampleResult().avg * 100).toFixed(1)}%`);
+      assert.deepEqual(
+        (await saved(p)).retirement[0],
+        {
+          ...EXAMPLE_ENTRY,
+          pensionSince: { year: null, month: null },
+          cppStop: { year: null, month: null },
+          cppRestart: { year: null, month: null },
+          qppRestart: { year: null, month: null },
+          weights: null,
+        },
+        "no receipt date is invented",
+      );
+      // A June first payment is a separate fact: it alone wouldn't qualify a May form, and it changes nothing here.
+      await setDate(p, "pensionSince", 2025, 6);
+      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      await p.selectOption("#ret-qppPayableFrom-month", "");
+      await settle(p);
+      assert.equal(await shownQpp(p), 3616, "half a payable date never reaches the engine");
+      assert.deepEqual((await saved(p)).retirement[0].qppPayableFrom, { year: 2025, month: null });
+      assert.deepEqual((await saved(p)).retirement[0].pensionSince, { year: 2025, month: 6 });
+      await p.selectOption("#ret-qppPayableFrom-month", "6");
+      await settle(p);
+      const entered = (await saved(p)).retirement;
+      const hash = await p.evaluate(() => location.hash);
+      await p.evaluate(hash => {
+        localStorage.clear();
+        history.replaceState(null, "", location.pathname + hash);
+      }, hash);
+      await p.reload();
+      await settle(p);
+      assert.deepEqual((await saved(p)).retirement, entered, "shared link keeps both dates");
+      await open(p);
+      for (const [id, value] of [
+        ["#ret-qppPayableFrom-year", "2025"],
+        ["#ret-qppPayableFrom-month", "6"],
+        ["#ret-pensionSince-year", "2025"],
+        ["#ret-pensionSince-month", "6"],
+      ])
+        assert.equal(await p.inputValue(id), value, id);
+      assert.equal(await shownQpp(p), EXAMPLE_QPP);
+      await p.selectOption("#ret-qppStop-month", "");
+      await settle(p);
+      assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), false, "it goes with the stop");
+      assert.deepEqual((await saved(p)).retirement[0].qppPayableFrom, { year: 2025, month: 6 }, "but is kept");
+    },
+  ],
+  [
+    "retirement: history rows apply the payable-from date on its calendar month",
+    async p => {
+      await load(p, { ...EXAMPLE, retirement: [EXAMPLE_ENTRY], historyOpen: true, historyMode: "nominal" });
+      const rows = await historyRows(p);
+      const expected = (year, person) => {
+        const input = exampleInput(person);
+        const r = historyComparison([loadYear(year)], loadCpi(), input, ["QC"], "nominal").rows[0].provinces[0];
+        return [String(year), money(r.income), money(r.tax), rate(r.rate)];
+      };
+      const row = year => rows.find(row => row[0] === String(year));
+      for (const year of [2025, NEWEST]) assert.deepEqual(row(year), expected(year, examplePerson(year)), `${year}`);
+      // Without the payable date the stop is ineligible, so a row that matched it would have dropped the field.
+      const unstopped = { ...examplePerson(2025), employeePayroll: { qppElection: { stop: EXAMPLE_ENTRY.qppStop } } };
+      assert.notDeepEqual(row(2025), expected(2025, unstopped));
+    },
+  ],
+  [
     "retirement: a saved page and a shared link restore every field; damaged ones fall back safely",
     async p => {
       await load(p);
@@ -367,6 +481,7 @@ export const RETIREMENT_STEPS = [
       await setDate(p, "cppRestart", NEWEST, 2);
       await setDate(p, "qppStop", NEWEST, 3);
       await setDate(p, "qppRestart", NEWEST + 1, 1);
+      await setDate(p, "qppPayableFrom", NEWEST, 4);
       await p.click('[data-ret-pay="month"]');
       await p.fill("#ret-weight-11", "0.5");
       await p.locator("#ret-weight-11").blur();
@@ -391,6 +506,9 @@ export const RETIREMENT_STEPS = [
       assert.equal(await p.inputValue("#ret-cppStop-year"), "2025");
       assert.equal(await p.inputValue("#ret-cppStop-month"), "6");
       assert.equal(await p.inputValue("#ret-weight-11"), "0.5");
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-year"), String(NEWEST));
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "4");
+      assert.equal(await p.inputValue("#ret-pensionSince-month"), "7", "the receipt date keeps its own month");
 
       await load(p);
       const ordinary = await shownRate(p, "ON");
@@ -435,7 +553,14 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       await setDate(p, "qppStop", NEWEST, 3);
       await p.click('[data-ret-pay="month"]');
       await settle(p);
-      for (const id of ["#ret-cppRestart-year", "#ret-qppRestart-month", "#ret-weight-11", "#retirement-clear"])
+      for (const id of [
+        "#ret-cppRestart-year",
+        "#ret-qppRestart-month",
+        "#ret-qppPayableFrom-month",
+        "#ret-qppPayableFrom-year",
+        "#ret-weight-11",
+        "#retirement-clear",
+      ])
         assert.equal(await p.locator(id).isVisible(), true, id);
       const width = p.viewportSize().width;
       const boxes = await p
@@ -456,6 +581,39 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       await settle(p);
       await tip.focus();
       assert.equal(await p.locator("#tip").isVisible(), true);
+      const box = await p.locator("#tip").boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");
+      assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
+      await p.keyboard.press("Escape");
+      await tip.blur();
+    },
+    { contrast: true },
+  ],
+  [
+    "layout: the pension payable-from date shows only with a QPP stop, and #270's example shows $1,376 of QPP",
+    async p => {
+      await load(p, { ...EXAMPLE, retirement: [{ ...EXAMPLE_ENTRY, qppStop: { year: null, month: 5 } }] });
+      await open(p);
+      const field = p.locator("#ret-qppPayableFrom-field");
+      assert.equal(await field.isVisible(), false, "half a stop date: no payable date");
+      assert.equal(await shownQpp(p), 3616);
+      await setDate(p, "qppStop", 2025, 5);
+      assert.equal(await field.isVisible(), true);
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "6", "a hidden payable date is kept");
+      assert.equal(await shownQpp(p), 1376);
+      const width = p.viewportSize().width;
+      const right = await field.evaluate(el =>
+        Math.max(...[...el.querySelectorAll("*")].map(child => child.getBoundingClientRect().right)),
+      );
+      assert.ok(right <= width, `the payable date ends at ${right}, past ${width}`);
+      assert.equal((await inspect(p)).scrollWidth <= width, true);
+      const tip = p.getByRole("button", { name: "About the pension payable-from month", exact: true });
+      await tip.scrollIntoViewIfNeeded();
+      await settle(p);
+      await tip.focus();
+      const text = await p.textContent("#tip");
+      assert.match(text, /not the month the first payment arrives/);
+      assert.match(text, /the following month/);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
