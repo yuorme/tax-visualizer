@@ -998,8 +998,9 @@ table.cmp .worse {
 }
 .deductions summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
+  gap: 0 12px;
   cursor: pointer;
 }
 .control > .control-row:has(.deductions[open]) {
@@ -1151,8 +1152,7 @@ table.cmp .worse {
   border-radius: 0 6px 6px 0;
 }
 /* A later button paints over an earlier one's ring, unless the focused button is raised above it. */
-.seg button:focus-visible,
-.tabbar button:focus-visible {
+.seg button:focus-visible {
   z-index: 1;
 }
 .seg button[aria-pressed="true"] {
@@ -1896,73 +1896,65 @@ footer a {
   }
 }
 
-/* More inputs: a bar of tabs, each with a short summary, opening one panel at a time below it.
-   Tabs share the bar's width equally, however many there are. */
+/* Scenario topics: a grid of cards, each with a short summary, opening one topic's editor below them. Three to a
+   row when the editor is wide enough (the last two share a row), otherwise two. */
 .tabbar {
   margin: 0;
   padding: 0;
+  border: 0;
   min-inline-size: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 .tabbar button {
-  display: grid;
-  gap: 1px;
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 5px;
   min-width: 0;
-  padding: 7px 3px 8px;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  border-radius: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   background: transparent;
   color: var(--ink);
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .tabbar button[hidden] {
   display: none;
 }
-/* Rounded like .seg's ends, for the same reason. The last tab is the last one showing: Driving can be hidden. */
-.tabbar button:first-child {
-  border-left: 0;
-  border-radius: 7px 0 0 7px;
-}
-.tabbar button:nth-last-child(1 of :not([hidden])) {
-  border-radius: 0 7px 7px 0;
-}
-.tab-name {
-  font-size: 13px;
-  font-weight: 650;
+.tabbar button b {
+  font-size: 14px;
 }
 .tabbar small {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-num);
-  font-size: 10.5px;
+  width: 100%;
+  font: 12px / 1.5 var(--font-body);
   color: var(--muted);
 }
-.tabbar .set small {
-  color: var(--prov);
-}
-/* A gradient bar, not an inset shadow: a shadow would bend up around an end tab's rounded corner. */
 .tabbar button[aria-expanded="true"] {
-  background: linear-gradient(var(--prov), var(--prov)) bottom / 100% 3px no-repeat var(--bg);
+  border-color: var(--accent);
+  background: var(--tint);
 }
-/* Touch screens keep :hover on the last tab tapped, which would leave a closed tab looking open */
+/* Touch screens keep :hover on the last card tapped, which would leave it looking open */
 @media (hover: hover) {
-  .tabbar button:hover {
+  .tabbar button:not([aria-expanded="true"]):hover {
     background-color: var(--bg);
   }
 }
-.tab-panel {
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 2px 14px 8px;
+@container editor (min-width: 300px) {
+  .tabbar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .tabbar button {
+    grid-column: span 2;
+  }
+  .tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2),
+  .tabbar:has(#tab-driving[hidden]) button {
+    grid-column: span 3;
+  }
 }
 .panel-head {
   display: flex;
@@ -1993,11 +1985,6 @@ footer a {
 }
 .rent-body {
   margin: 14px 0 8px;
-}
-@media (max-width: 560px) {
-  .tab-panel {
-    padding: 2px 12px 8px;
-  }
 }
 
 .comparison-view {
@@ -2334,37 +2321,6 @@ body {
 .results .seg button {
   min-height: 32px;
 }
-#tabbar {
-  border: 0;
-  grid-auto-flow: row;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-#tabbar button,
-#tabbar button:first-child,
-#tabbar button:last-child {
-  display: flex;
-  align-content: center;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0 5px;
-  text-align: left;
-  padding: 8px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 6px;
-}
-#tabbar button[aria-expanded="true"] {
-  border-color: var(--accent);
-  background: var(--tint);
-}
-#tabbar button b {
-  font-size: 14px;
-}
-#tabbar small {
-  width: 100%;
-  font: 12px / 1.5 var(--font-body);
-  white-space: normal;
-}
 .custom-marker {
   font-size: 10px;
   font-weight: 700;
@@ -2404,14 +2360,9 @@ body {
   letter-spacing: 0.04em;
   color: var(--muted);
 }
-.tab-panel {
-  padding: 0;
-  border: 0;
-}
 .tab-panel.basic .advanced-fields,
 #results [hidden],
 #people[hidden],
-#tabbar [hidden],
 #level-tools[hidden],
 #advanced-note[hidden] {
   display: none;
@@ -2801,13 +2752,13 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   #compare-dest {
     font-size: 12px;
   }
-  #tabbar small {
+  .tabbar small {
     font-size: 11px;
   }
   .results .cc {
     --plot-h: clamp(75px, 11vh, 98px);
   }
-  #tabbar button {
+  .tabbar button {
     padding: 6px 8px;
   }
   .control {
@@ -2927,9 +2878,25 @@ button.code {
 .quick-pay > :where(.field) {
   min-width: 0;
 }
+/* Deductions sit beside the income box and its slider; opened, or in a narrow editor (beside the chart on a small
+   desktop), they move below them. */
+.quick-pay .ded {
+  grid-area: 1 / 2;
+}
 .quick-pay .inc-slider,
 .quick-pay .ded:has(details[open]) {
   grid-column: 1 / -1;
+}
+.quick-pay .ded:has(details[open]) {
+  grid-row: auto;
+}
+@container editor (max-width: 330px) {
+  .quick-pay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quick-pay .ded {
+    grid-area: auto;
+  }
 }
 #credit-settings {
   border-top: 1px solid var(--rule);
@@ -2940,18 +2907,6 @@ button.code {
 }
 #credit-settings .cred-body {
   margin-top: 8px;
-}
-@container editor (min-width: 300px) {
-  #tabbar {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-  #tabbar button {
-    grid-column: span 2;
-  }
-  #tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2),
-  #tabbar:has(#tab-driving[hidden]) button {
-    grid-column: span 3;
-  }
 }
 
 @media (max-width: 859px) {

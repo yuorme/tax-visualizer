@@ -113,7 +113,7 @@ export const RETIREMENT_STEPS = [
       assert.equal(await shownRate(p, "ON"), before);
       assert.equal(await p.textContent("#detail-body"), results);
       assert.deepEqual((await saved(p)).retirement, []);
-      assert.ok(!(await p.evaluate(() => location.hash)).includes("retirement"));
+      assert.ok(!new URLSearchParams((await p.evaluate(() => location.hash)).slice(1)).has("retirement"));
       assert.equal(await p.locator("#retirement-gate").isVisible(), false);
     },
   ],

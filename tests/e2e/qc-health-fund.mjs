@@ -21,6 +21,7 @@ export async function checkQuebecHealthFund(page) {
   await page.selectOption("#home", "QC");
   await page.selectOption("#dest", "ON");
   await type("income", 0);
+  await openTopic(page, "family");
   await type("spend", 0);
   await openCredits(page);
   await page.click('label[for="bpa-toggle"]');

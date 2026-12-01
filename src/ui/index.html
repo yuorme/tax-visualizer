@@ -54,7 +54,7 @@
         </div>
         <section id="province-view" aria-label="Blended rate by province">
           <div class="chart-heading"><h2>Tax across Canada</h2>
-            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="The default bars show net tax after benefits and credits. Select Tax breakdown to inspect the components and marginal rates. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
+            <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="Tax breakdown shows each province's taxes stacked by kind, with marginal rates; it is the first view on a wide screen. Without it, the bars show net tax after benefits and credits, which is how a phone first shows the chart above the inputs. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
             </div>
           </div>
           <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
@@ -64,7 +64,7 @@
           <p class="ret-gate" id="public-pension-gate" role="status" hidden></p>
           <div class="benchmarks">
             <div id="benchmark-home"><div id="home-picker"><label class="benchmark-label" for="home">Home province</label>
-                <div class="prov-control"><img id="home-flag" class="province-flag" alt="" width="72" height="52"><select id="home" class="prov-select"></select></div>
+                <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select></div>
               </div><strong id="home-score"></strong>
             </div>
             <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest"></select><strong id="dest-score"></strong>
@@ -125,38 +125,38 @@
             <div class="money"><span>$</span><input id="income" inputmode="numeric" autocomplete="off" value="75,000"><span class="per">a year</span>
             </div>
           </div>
-            <div class="field ded">
-              <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button>
-              </div>
-              <details id="deductions" class="deductions">
-                <summary><span id="ded-total">$0</span> <span id="ded-edit">Edit<span class="sr-only"> deductions</span></span></summary>
-                <div class="ded-fields">
-                  <div class="field">
-                    <div class="lbl-row"><label class="lbl" for="rrsp">RRSP claimed</label><button type="button" class="info" data-note="rrsp" aria-label="About RRSP deductions">i</button>
-                    </div>
-                    <div class="money md"><span>$</span><input id="rrsp" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
-                    </div>
-                    <button type="button" class="linkbtn" id="max-rrsp">Use estimate</button>
-                  </div>
-                  <div class="field">
-                    <div class="lbl-row"><label class="lbl" for="fhsa">FHSA claimed</label><button type="button" class="info" data-note="fhsa" aria-label="About FHSA deductions">i</button>
-                    </div>
-                    <div class="money md"><span>$</span><input id="fhsa" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
-                    </div>
-                  </div>
-                  <div class="field">
-                    <div class="lbl-row"><label class="lbl" for="ded">Other deductions</label><button type="button" class="info" data-note="otherDeductions" aria-label="About other deductions">i</button>
-                    </div>
-                    <div class="money md"><span>$</span><input id="ded" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
-                    </div>
-                  </div>
-                </div>
-              </details>
-            </div>
           <div class="inc-slider">
             <input type="range" id="slider" min="0" max="250000" step="1000" value="75000" aria-label="Employment income slider">
             <div class="scale" data-for="slider" data-ticks="0,50000,100000,150000,200000,250000" aria-hidden="true">
             </div>
+          </div>
+          <div class="field ded">
+            <div class="lbl-row"><span class="lbl" id="ded-label">Deductions</span><button type="button" class="info" data-note="deductions" aria-label="About deductions">i</button>
+            </div>
+            <details id="deductions" class="deductions">
+              <summary><span id="ded-total">$0</span> <span id="ded-edit">Edit<span class="sr-only"> deductions</span></span></summary>
+              <div class="ded-fields">
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="rrsp">RRSP claimed</label><button type="button" class="info" data-note="rrsp" aria-label="About RRSP deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="rrsp" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                  <button type="button" class="linkbtn" id="max-rrsp">Use estimate</button>
+                </div>
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="fhsa">FHSA claimed</label><button type="button" class="info" data-note="fhsa" aria-label="About FHSA deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="fhsa" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <div class="lbl-row"><label class="lbl" for="ded">Other deductions</label><button type="button" class="info" data-note="otherDeductions" aria-label="About other deductions">i</button>
+                  </div>
+                  <div class="money md"><span>$</span><input id="ded" inputmode="numeric" autocomplete="off" value="0"><span class="per">a year</span>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </div>
         <fieldset class="tabbar" id="tabbar" aria-label="Scenario topics">

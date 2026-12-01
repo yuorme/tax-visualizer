@@ -3,6 +3,7 @@ import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { settle } from "./page.mjs";
 import { household, load } from "./senior-income.mjs";
+import { chartOption } from "./topics.mjs";
 
 export const PENSION_CALCULATION_STEPS = [
   [
@@ -130,7 +131,7 @@ export const PENSION_CALCULATION_STEPS = [
         await settle(page);
         assert.equal(await page.textContent("#col-ON .cv"), `${(expected.avg * 100).toFixed(1)}${suffix}`);
         const before = await page.evaluate(() => window.workerCounts);
-        await page.click("#sort-geo");
+        await chartOption(page, "#sort-geo");
         await settle(page);
         assert.deepEqual(
           await page.evaluate(() => window.workerCounts),

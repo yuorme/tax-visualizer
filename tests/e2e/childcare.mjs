@@ -18,7 +18,13 @@ const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 const cell = (p, label, column = 1) =>
   p.locator("tr.care-breakdown").filter({ hasText: label }).first().locator("td").nth(column).textContent();
 const open = async (p, selector) => {
+  await openTopic(p, "family");
   if (!(await p.$eval(selector, el => el.open))) await p.locator(`${selector} > summary`).click();
+};
+/** Checks, unchecks or selects a childcare control, in Household, where childcare is. */
+const care = async (p, action, selector, ...args) => {
+  await openTopic(p, "family");
+  await p[action](selector, ...args);
 };
 
 const setCount = async (p, count) =>
@@ -114,14 +120,14 @@ export const CHILDCARE_STEPS = [
           .getAttribute("data-tip"),
         /Your partner is the selected claimant as the lower-net-income adult/,
       );
-      await p.selectOption("#care-mode", "manual");
+      await care(p, "selectOption", "#care-mode", "manual");
       assert.equal(await p.getAttribute("#care-claim-0", "aria-invalid"), "false");
       assert.equal(await p.getAttribute("#care-claim-1", "aria-invalid"), "false");
       await fill(p, "care-claim-0", 0);
       assert.equal(await cell(p, "Federal calculation"), "Details needed");
       await fill(p, "care-claim-1", 0);
       assert.equal(await cell(p, "Federal calculation"), "Calculated");
-      await p.selectOption("#care-mode", "automatic");
+      await care(p, "selectOption", "#care-mode", "automatic");
     },
   ],
   [
@@ -145,7 +151,7 @@ export const CHILDCARE_STEPS = [
       await fill(p, "oth", 9000);
       assert.equal(await cell(p, "Federal calculation"), "Details needed");
       assert.equal(await cell(p, "Partner's federal childcare deduction"), "$0");
-      await p.uncheck("#care-override-1");
+      await care(p, "uncheck", "#care-override-1");
       assert.equal(await cell(p, "Partner's federal childcare deduction"), "$10,000");
       await fill(p, "oth", 0);
       await fill(p, "income", 30000);
@@ -160,7 +166,7 @@ export const CHILDCARE_STEPS = [
       assert.equal(await p.inputValue("#care-earnings-1"), "0");
       assert.equal(await p.locator("#care-override-1").isChecked(), true);
       assert.equal(await cell(p, "Partner's federal childcare deduction"), "$0");
-      await p.uncheck("#care-override-1");
+      await care(p, "uncheck", "#care-override-1");
       assert.equal(await cell(p, "Partner's federal childcare deduction"), "$12,000");
       await fill(p, "oth", 0);
       await fill(p, "income", 30000);
@@ -202,7 +208,7 @@ export const CHILDCARE_STEPS = [
       await fill(p, "care-earnings-1", 0);
       assert.equal(await cell(p, "Partner's federal childcare deduction"), "$0");
       assert.equal(await qcCell(p), "$8,400");
-      await p.uncheck("#care-override-1");
+      await care(p, "uncheck", "#care-override-1");
       await p.selectOption("#home", "ON");
       await p.selectOption("#dest", "QC");
       assert.equal(await p.locator(".care-quebec").count(), 0);
@@ -265,7 +271,7 @@ export const CHILDCARE_STEPS = [
     "manual verified claims replace automatic claims and remain separate from other deductions",
     async p => {
       await open(p, "#care-adjustments");
-      await p.selectOption("#care-mode", "manual");
+      await care(p, "selectOption", "#care-mode", "manual");
       await fill(p, "care-claim-1", "");
       await fill(p, "care-claim-0", 3000);
       assert.equal(await cell(p, "Federal calculation"), "Details needed");
@@ -286,8 +292,8 @@ export const CHILDCARE_STEPS = [
       assert.equal(await cell(p, "Federal calculation"), "Details needed");
       assert.equal(await cell(p, "Your federal childcare deduction"), "$0");
       assert.equal(await qcCell(p), "$8,400");
-      await p.selectOption("#care-mode", "automatic");
-      await p.selectOption("#care-mode", "manual");
+      await care(p, "selectOption", "#care-mode", "automatic");
+      await care(p, "selectOption", "#care-mode", "manual");
       await p.reload();
       await open(p, "#childcare-details");
       assert.equal(await p.inputValue("#care-claim-0"), "-3000");
@@ -316,13 +322,13 @@ export const CHILDCARE_STEPS = [
       await fill(p, "care-age-0", 15);
       assert.equal(await qcCell(p), "$0");
       await open(p, "#care-exceptions-0");
-      await p.check("#care-dtc-0");
+      await care(p, "check", "#care-dtc-0");
       assert.equal(await qcCell(p), "$0");
       await open(p, "#care-quebec-0");
-      await p.check("#care-severe-0");
+      await care(p, "check", "#care-severe-0");
       assert.equal(await qcCell(p), "$7,000");
-      await p.uncheck("#care-severe-0");
-      await p.uncheck("#care-dtc-0");
+      await care(p, "uncheck", "#care-severe-0");
+      await care(p, "uncheck", "#care-dtc-0");
       await p.selectOption("#tax-year", "2025");
       assert.equal(await qcCell(p), "$7,000");
       await p.selectOption("#tax-year", "2026");

@@ -19,6 +19,7 @@ import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
 import { HISTORY_STEPS } from "./history.mjs";
+import { LAYOUT_STEPS } from "./layout.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
 import { ALLOWED_HOSTS, openPage, settle } from "./page.mjs";
@@ -900,6 +901,17 @@ const SHARE_STEPS = [
         await settle(recipient.page);
         assert.deepEqual(await recipient.page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp"))), expected);
         assert.deepEqual(await capture(recipient.page), expectedResults);
+        // A shared link opens each topic whose advanced values it sets at Advanced, and leaves the others at Basic.
+        for (const [topic, level] of [
+          ["home", "advanced"],
+          ["income", "advanced"],
+          ["driving", "advanced"],
+          ["retirement", "basic"],
+        ]) {
+          await openTopic(recipient.page, topic);
+          assert.equal((await topicState(recipient.page)).level, level, `shared ${topic} opens at ${level}`);
+          if (topic === "home") assert.equal(await recipient.page.locator("#property-tax-bill").isVisible(), true);
+        }
         assert.deepEqual(recipient.errors, []);
         assert.deepEqual(recipient.blocked, []);
       } finally {
@@ -1278,6 +1290,7 @@ const responsive = [
   ...SENIOR_SUPPLEMENT_RESPONSIVE_STEPS,
   ...PENSION_SPLIT_RESPONSIVE_STEPS,
   ...CALCULATION_PENDING_STEPS,
+  ...LAYOUT_STEPS,
   [
     "layout: driving units show equivalent values without clipping",
     async p => {
