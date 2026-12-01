@@ -750,13 +750,9 @@ test("with no income there is no income tax and no payroll", () => {
  *  higher) and it phases out over a shorter range, so the CWB alone can fall. Total benefits still never fall. */
 const CHILD_EXCEPTIONS = new Set(["QC: canada-workers-benefit"]);
 
-// Alberta Personal Income Tax Act s.30.2: the working component is the lesser of the family's maximum for its
-// child count and 15% of earnings over the floor, less the child count's phase-out rate times net income over
-// the working threshold. With low earnings but higher net income, an extra child's higher phase-out rate can
-// outweigh its gain: nothing while the phase-in is below both maxima, the uncapped excess while it sits between
-// them (#185), and the gap between maxima above both, where only the $10 minimum near exhaustion can decline.
-// Whatever the region, admit only a decline that equals the statutory amounts exactly, minimum included, with
-// the base component fully phased out for both counts.
+// Alberta Personal Income Tax Act s.30.2(2) caps the earnings phase-in at each child count's maximum before
+// subtracting its income-based reduction. Between the maxima, an extra child's higher reduction can outweigh
+// the gain from the higher cap (#185). Subsection (4) raises a positive annual benefit below $10 to $10.
 function albertaWorkingReduction(y: YearData, p: Province, hh: Household, a: H, b: H): boolean {
   const program = p.childBenefit;
   if (
@@ -831,7 +827,7 @@ test("Alberta working-reduction exception admits declines with the phase-in betw
   ];
   for (const pt of points) {
     const y = YEARS.find(x => x.year === pt.year);
-    if (!y) continue;
+    assert.ok(y, `missing Alberta regression year ${pt.year}`);
     const p = y.provinces.find(x => x.code === "AB");
     assert.ok(p?.childBenefit?.program === "alberta-child-family-benefit-by-child", `${pt.year} AB program`);
     const shape = (oth: number, kids: number): Household => ({
@@ -856,7 +852,7 @@ test("Alberta working-reduction exception admits declines with the phase-in betw
     assert.ok(Math.abs(a.famNet - pt.net) < EPS, `net income ${a.famNet}: ${label}`);
     const q = p.childBenefit.params,
       phaseIn = q.workingRate * (pt.earned - q.workingFloor);
-    assert.ok(phaseIn >= Math.min(q.working[pt.kids - 1], q.working[pt.kids]), `not between maxima: ${label}`);
+    assert.ok(q.working[pt.kids - 1] < phaseIn && phaseIn < q.working[pt.kids], `not between maxima: ${label}`);
     assert.ok(Math.abs(a.provBen - pt.before) < 0.005, `before ${a.provBen} ≠ ${pt.before}: ${label}`);
     assert.ok(Math.abs(b.provBen - pt.after) < 0.005, `after ${b.provBen} ≠ ${pt.after}: ${label}`);
     assert.ok(albertaWorkingReduction(y, p, hh, a, b), `lawful decline rejected: ${label}`);
