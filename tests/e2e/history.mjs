@@ -6,6 +6,7 @@ import { childcareOf, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { settle } from "./page.mjs";
+import { openTopic, reveal } from "./topics.mjs";
 
 // The UI module includes constructor parameter properties, which Node's native type stripping cannot load.
 const { ChildcareModel } = await tsImport("../../src/ui/childcare.ts", import.meta.url);
@@ -20,6 +21,7 @@ export async function checkHistoryCoverageNotes(p) {
   for (const mode of ["real", "nominal"]) {
     await p.click(`#history-${mode}`);
     for (const province of codes) {
+      await reveal(p, "#home");
       await p.selectOption("#home", province);
       await settle(p);
       assert.ok(
@@ -120,7 +122,8 @@ export const HISTORY_STEPS = [
   [
     "history: other income follows real and nominal inputs without employee payroll",
     async p => {
-      await p.click("#tab-income");
+      await openTopic(p, "income");
+      await reveal(p, "#oth");
       await p.fill("#oth", "12,000");
       await p.locator("#oth").blur();
       const problems = await checkRows(p, "real");
@@ -136,8 +139,10 @@ export const HISTORY_STEPS = [
     "history: nominal includes every year and follows household inputs",
     async p => {
       await p.click("#history-nominal");
+      await reveal(p, "#income");
       await p.fill("#income", "120,000");
       await p.dispatchEvent("#income", "input");
+      await reveal(p, "#home");
       await p.selectOption("#home", "QC");
       const problems = await checkRows(p, "nominal");
       if (!(await p.textContent("#history-title")).includes("Quebec"))
@@ -151,29 +156,37 @@ export const HISTORY_STEPS = [
   [
     "history: childcare follows age and earnings edits immediately",
     async p => {
+      await reveal(p, "#oth");
       await p.fill("#oth", "0");
       await p.locator("#oth").blur();
+      await reveal(p, "#home");
       await p.selectOption("#home", "ON");
       await p.locator("#kids").evaluate(el => {
         el.value = "1";
         el.dispatchEvent(new Event("input", { bubbles: true }));
       });
+      await reveal(p, "#childcare-monthly");
       await p.fill("#childcare-monthly", "500");
       await p.locator("#childcare-monthly").blur();
       if (!(await p.$eval("#childcare-details", el => el.open)))
         await p.locator("#childcare-details > summary").click();
+      await reveal(p, "#care-age-0");
       await p.fill("#care-age-0", "4");
       await p.locator("#care-age-0").blur();
+      await reveal(p, "#care-expenses-0");
       await p.fill("#care-expenses-0", "6000");
       await p.locator("#care-expenses-0").blur();
       const problems = await checkRows(p, "nominal");
+      await reveal(p, "#income");
       await p.fill("#income", "3,000");
       await p.dispatchEvent("#income", "input");
       problems.push(...(await checkRows(p, "nominal")));
       // $3,000 employment permits $2,000 childcare; adding $3,000 other income raises the default to $4,000.
+      await reveal(p, "#oth");
       await p.fill("#oth", "3,000");
       await p.locator("#oth").blur();
       problems.push(...(await checkRows(p, "nominal")));
+      await reveal(p, "#care-age-0");
       await p.fill("#care-age-0", "20");
       await p.locator("#care-age-0").blur();
       problems.push(...(await checkRows(p, "nominal")));
@@ -235,10 +248,12 @@ export const HISTORY_STEPS = [
         ["nominal", 0],
       ]) {
         await p.click(`#history-${mode}`);
+        await reveal(p, "#childcare-monthly");
         await p.fill("#childcare-monthly", String(monthly));
         for (const age of [4, 20]) {
           if (!(await p.$eval("#childcare-details", el => el.open)))
             await p.locator("#childcare-details > summary").click();
+          await reveal(p, "#care-age-0");
           await p.fill("#care-age-0", String(age));
           problems.push(
             ...(

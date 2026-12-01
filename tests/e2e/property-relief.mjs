@@ -6,6 +6,7 @@
 // checkTerritorialRelief adds #226's Yukon, Yellowknife and unresolved Nunavut paths.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 /** #226: territorial schedules, explicit unknowns, unresolved NU awards, net bills and persistence. */
 export async function checkTerritorialRelief(p) {
@@ -160,10 +161,11 @@ const ledger = p =>
   p.$$eval("#cred-list tr", rows => rows.map(r => [r.cells[0].textContent.trim(), r.cells[1]?.textContent.trim()]));
 const amountOf = async (p, name) => (await ledger(p)).find(([n]) => n === name)?.[1];
 
+/** Open the relief fields and verify the scenario restored the owner's tenure. */
 async function openHome(p) {
-  if (!(await p.locator("#own-body").isVisible())) await p.click('#tabbar [data-tab="home"]');
-  await p.click('[data-tenure="own"]');
+  await openTopic(p, "home", "advanced");
   await settle(p);
+  assert.equal(await p.getAttribute('[data-tenure="own"]', "aria-pressed"), "true", "homeowner scenario");
 }
 
 /** Opens one info button by keyboard focus, as the responsive checks do, and checks the text and that it fits. */

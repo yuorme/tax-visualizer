@@ -5,6 +5,7 @@ import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
+import { reveal } from "./topics.mjs";
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 async function load(p, state = {}, hash) {
@@ -73,13 +74,17 @@ export const SELF_EMPLOYMENT_STEPS = [
     "business: inputs for both adults, clear versus zero, local storage and shared links",
     async p => {
       await load(p, { people: [{ ord: 30000 }] });
+      await reveal(p, "#self-employment");
       await p.fill("#self-employment", "45,000.25");
       await p.locator("#self-employment").blur();
       await p.click("#add-partner");
+      await reveal(p, "#income");
       await p.fill("#income", "10000");
+      await reveal(p, "#self-employment");
       await p.fill("#self-employment", "15000");
       await p.locator("#self-employment").blur();
       // Adding an adult changes the spending estimate; retain a zero-spending fixture.
+      await reveal(p, "#spend");
       await p.fill("#spend", "0");
       await settle(p);
       const people = [
@@ -96,8 +101,10 @@ export const SELF_EMPLOYMENT_STEPS = [
       assert.deepEqual((await saved(p)).people, people, "saved state restores both profits");
       await load(p, { people: [{ ord: 999999 }] }, hash);
       assert.deepEqual((await saved(p)).people, people, "URL overrides recipient storage");
+      await reveal(p, "#self-employment");
       await p.fill("#self-employment", "0");
       assert.equal((await saved(p)).people[0].selfEmployment, 0);
+      await reveal(p, "#self-employment");
       await p.fill("#self-employment", "");
       assert.equal(Object.hasOwn((await saved(p)).people[0], "selfEmployment"), false);
       await p.click("#remove-partner");
@@ -155,6 +162,7 @@ export const SELF_EMPLOYMENT_STEPS = [
     async p => {
       await load(p, { people: [{ ord: 30000, selfEmployment: 45000 }] });
       for (const value of ["-1", "no", "Infinity", "1e6", "12,34", "20.001"]) {
+        await reveal(p, "#self-employment");
         await p.fill("#self-employment", value);
         await p.locator("#self-employment").blur();
         assert.equal(await p.getAttribute("#self-employment", "aria-invalid"), "true");
@@ -235,10 +243,13 @@ export const SELF_EMPLOYMENT_STEPS = [
     "business: childcare defaults follow profit and preserve an explicit zero override",
     async p => {
       await load(p, { people: [{ ord: 0, selfEmployment: 12000 }], kids: 1, under6: 1 });
+      await reveal(p, "#childcare-monthly");
       await p.fill("#childcare-monthly", "500");
       if (!(await p.$eval("#childcare-details", el => el.open)))
         await p.locator("#childcare-details > summary").click();
+      await reveal(p, "#care-age-0");
       await p.fill("#care-age-0", "4");
+      await reveal(p, "#care-expenses-0");
       await p.fill("#care-expenses-0", "6000");
       await p.locator("#care-expenses-0").blur();
       const people = [{ ...blank(0), selfEmployment: 12000 }];
@@ -255,15 +266,20 @@ export const SELF_EMPLOYMENT_STEPS = [
       };
       await chart(p, 2025, people, extra);
       await p.locator("#care-adjustments > summary").click();
+      await reveal(p, "#care-override-0");
       await p.check("#care-override-0");
       assert.equal(await p.inputValue("#care-earnings-0"), "12,000");
+      await reveal(p, "#care-earnings-0");
       await p.fill("#care-earnings-0", "0");
+      await reveal(p, "#self-employment");
       await p.fill("#self-employment", "15000");
       await chart(p, 2025, [{ ...blank(0), selfEmployment: 15000 }], {
         ...extra,
         childcare: { ...extra.childcare, earnedIncome: [0] },
       });
+      await reveal(p, "#care-override-0");
       await p.uncheck("#care-override-0");
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2024");
       await p.click("#view-history");
       await p.click("#history-nominal");
@@ -355,6 +371,7 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       await p.locator('[data-note="selfEmployment"]').blur();
       await tip(p, '[aria-label="About self-employment contributions"]');
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+      await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2024");
       assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);

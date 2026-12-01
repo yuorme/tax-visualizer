@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright";
+import { COMPARE_STEPS as STEPS } from "./compare-steps.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const ref = process.argv.slice(2).find(a => !a.startsWith("-")) ?? "origin/main";
@@ -24,67 +25,6 @@ const MAX_LINES = 12; // diff lines printed per difference
 
 const sh = (cmd, args, cwd = root) =>
   execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
-
-const STEPS = [
-  ["default", async () => {}],
-  [
-    "income 28k, 1 child, rent",
-    async p => {
-      await p.fill("#income", "28,000");
-      await p.dispatchEvent("#income", "input");
-      await p.$eval("#kids", el => {
-        el.value = 1;
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-      await p.$eval("#cred-panel", el => {
-        el.open = true;
-      });
-      await p.fill("#rent", "1,200");
-      await p.dispatchEvent("#rent", "input");
-    },
-  ],
-  [
-    "partner, BC home, $ view",
-    async p => {
-      await p.click("#add-partner");
-      await p.selectOption("#home", "BC");
-      await p.click("#m-usd");
-    },
-  ],
-  [
-    "investments, Quebec destination",
-    async p => {
-      await p.$eval("#invest", el => {
-        el.open = true;
-      });
-      await p.fill("#cg", "20,000");
-      await p.dispatchEvent("#cg", "input");
-      await p.selectOption("#dest", "QC");
-      await p.click("#m-pct");
-    },
-  ],
-  [
-    "home value, taxable spending, sort",
-    async p => {
-      await p.$eval("#prop-panel", el => {
-        el.open = true;
-      });
-      await p.fill("#hv", "750,000");
-      await p.dispatchEvent("#hv", "input");
-      if (await p.$("#frug")) {
-        await p.$eval("#frug", el => {
-          el.value = -20;
-          el.dispatchEvent(new Event("input", { bubbles: true }));
-        });
-      } else {
-        const current = Number((await p.inputValue("#spend")).replace(/[^\d]/g, ""));
-        await p.fill("#spend", String(current * 0.8));
-        await p.locator("#spend").blur();
-      }
-      await p.click("#sort-geo");
-    },
-  ],
-];
 
 /** Visible text, one line per entry, and every control's state, one line per control. */
 const capture = p =>
