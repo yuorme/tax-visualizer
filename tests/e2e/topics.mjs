@@ -29,6 +29,16 @@ export async function setLevel(p, level) {
   if ((await button.getAttribute("aria-pressed")) !== "true") await button.click();
 }
 
+/** Opens the topic whose panel holds `selector`, at Advanced when the field is an advanced one (a field outside the
+ *  topics, such as pay, needs nothing). For flows that move between topics field by field. */
+export async function reveal(p, selector) {
+  const where = await p.$eval(selector, el => ({
+    topic: el.closest(".tab-panel")?.id.replace(/^panel-/, "") ?? null,
+    advanced: !!el.closest(".advanced-fields"),
+  }));
+  if (where.topic) await openTopic(p, where.topic, where.advanced ? "advanced" : undefined);
+}
+
 /** The open topic and its level, as the page shows them. */
 export const topicState = p =>
   p.evaluate(() => ({

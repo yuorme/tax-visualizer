@@ -413,7 +413,9 @@ export const RETIREMENT_STEPS = [
         await p.reload();
         await settle(p);
         assert.equal(await shownRate(p, "ON"), ordinary, value);
-        assert.equal(await p.textContent("#tab-retirement-sum"), "Age & pensions", value);
+        // The damaged entry keeps only its valid birth month, which the topic names as incomplete.
+        const summary = value === damaged ? "Birth year needed" : "Age & pensions";
+        assert.equal(await p.textContent("#tab-retirement-sum"), summary, value);
       }
       await load(p, { retirement: "junk" });
       assert.deepEqual((await saved(p)).retirement, []);
