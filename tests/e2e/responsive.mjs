@@ -5,13 +5,14 @@ import { listYears } from "../../src/data/load.ts";
 import { expectChildcareFits } from "./childcare.mjs";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
+import { chartOption, openCredits, openTopic, setLevel, showBreakdown } from "./topics.mjs";
 
 const fill = async (p, selector, value) => {
   await p.fill(selector, value);
   await p.locator(selector).blur();
 };
-const openTab = async (p, name) => {
-  if ((await p.getAttribute(`#tab-${name}`, "aria-expanded")) !== "true") await p.click(`#tab-${name}`);
+const openTab = async (p, name, level) => {
+  await openTopic(p, name, level);
   assert.equal(await p.locator(`#panel-${name}`).isVisible(), true);
 };
 const openDetails = async (p, selector) => {
@@ -81,8 +82,9 @@ async function expectComparisonTip(p, name, pattern) {
 
 // Segmented groups: bordered, rounded rows of adjoining buttons. An outline isn't part of any box the page reports, so
 // the ring's box is worked out from the button's. Square-cornered ancestors may clip around it, but a rounded one
-// can't: a ring inside its box still loses its corners.
-const SEGMENTED = ".seg, .tabbar";
+// can't: a ring inside its box still loses its corners. The topic cards (#tabbar) are separate rounded buttons, not a
+// segmented row, so only their rings are checked.
+const SEGMENTED = ".seg, #tabbar";
 
 /** Checks each showing button in every segmented group; `seen` names them, as `<group label> <button index>`. */
 const inspectSegmented = p =>
@@ -98,12 +100,15 @@ const inspectSegmented = p =>
       const buttons = [...group.querySelectorAll("button")];
       const showing = buttons.filter(b => b.checkVisibility());
       if (!showing.length) continue;
+      const segmented = group.matches(".seg");
       const box = getComputedStyle(group);
-      const radius = group.matches(".seg") ? 7 : 8;
-      if (box.borderTopLeftRadius !== `${radius}px`) problems.push(`${label}: radius ${box.borderTopLeftRadius}`);
-      if (box.borderTopWidth !== "1px" || box.borderTopStyle !== "solid") problems.push(`${label}: border changed`);
-      if (group.scrollWidth > group.clientWidth || group.scrollHeight > group.clientHeight)
-        problems.push(`${label}: its buttons overflow the outline`);
+      const radius = 7;
+      if (segmented) {
+        if (box.borderTopLeftRadius !== `${radius}px`) problems.push(`${label}: radius ${box.borderTopLeftRadius}`);
+        if (box.borderTopWidth !== "1px" || box.borderTopStyle !== "solid") problems.push(`${label}: border changed`);
+        if (group.scrollWidth > group.clientWidth || group.scrollHeight > group.clientHeight)
+          problems.push(`${label}: its buttons overflow the outline`);
+      }
       showing.forEach((button, i) => {
         const name = `${label} ${buttons.indexOf(button)}`;
         seen.push(name);
@@ -112,21 +117,22 @@ const inspectSegmented = p =>
         // End buttons' fills stop at the inner edge of the group's rounded border, since nothing clips them now.
         const first = i === 0;
         const last = i === showing.length - 1;
-        for (const [corner, rounded] of [
-          ["TopLeft", first],
-          ["BottomLeft", first],
-          ["TopRight", last],
-          ["BottomRight", last],
-        ]) {
-          const expected = rounded ? `${radius - 1}px` : "0px";
-          const actual = style[`border${corner}Radius`];
-          if (actual !== expected) problems.push(`${name}: ${corner} radius ${actual}, expected ${expected}`);
-        }
+        if (segmented)
+          for (const [corner, rounded] of [
+            ["TopLeft", first],
+            ["BottomLeft", first],
+            ["TopRight", last],
+            ["BottomRight", last],
+          ]) {
+            const expected = rounded ? `${radius - 1}px` : "0px";
+            const actual = style[`border${corner}Radius`];
+            if (actual !== expected) problems.push(`${name}: ${corner} radius ${actual}, expected ${expected}`);
+          }
         if (!button.matches(":focus-visible")) problems.push(`${name}: keyboard focus isn't focus-visible`);
         if (style.outlineStyle !== "solid" || style.outlineWidth !== "2px" || style.outlineColor !== focusColor)
           problems.push(`${name}: ring is ${style.outlineStyle} ${style.outlineWidth} ${style.outlineColor}`);
         // Flex and grid items paint in order, so a next button with a fill would cover this ring's edge.
-        if (style.zIndex === "auto") problems.push(`${name}: the next button paints over its ring`);
+        if (segmented && style.zIndex === "auto") problems.push(`${name}: the next button paints over its ring`);
         const grow = Number.parseFloat(style.outlineOffset) + Number.parseFloat(style.outlineWidth);
         const rect = button.getBoundingClientRect();
         const ring = {
@@ -322,8 +328,11 @@ export const RESPONSIVE_STEPS = [
     "layout: latest year with fuel tax",
     async p => {
       await p.selectOption("#tax-year", String(Math.max(...listYears())));
-      await p.click("#tab-driving"); // the year-switch setup leaves Driving open; close it
+      await openTab(p, "income"); // the year-switch setup leaves Driving open
+      await showBreakdown(p);
       assert.equal(await p.locator("#legend-fuel").isVisible(), true);
+      // Phones lead with net bars; leave the chart as a phone visitor first sees it.
+      if (p.viewportSize().width < 860) await p.uncheck("#show-composition");
     },
   ],
   [
@@ -351,6 +360,7 @@ export const RESPONSIVE_STEPS = [
     async p => {
       await p.click('[data-tenure="own"]');
       await fill(p, "#hv", "750,000");
+      await setLevel(p, "advanced");
       await fill(p, "#property-tax-bill", "12,345.67");
       assert.equal(await p.locator("#property-tax-bill").inputValue(), "12,345.67");
       assert.equal(await p.locator("#pr-rate").isDisabled(), true);
@@ -361,8 +371,8 @@ export const RESPONSIVE_STEPS = [
   [
     "layout: credits and dollar chart",
     async p => {
-      await openTab(p, "credits");
-      await p.click("#m-usd");
+      await openCredits(p);
+      await chartOption(p, "#m-usd");
       assert.equal(await p.locator("#cred-list").isVisible(), true);
     },
   ],
@@ -372,7 +382,7 @@ export const RESPONSIVE_STEPS = [
       await openTab(p, "driving");
       await fill(p, "#km", "25,000");
       assert.equal(await p.locator("#km-reset").isVisible(), true);
-      await p.click("#m-pct");
+      await chartOption(p, "#m-pct");
     },
   ],
   [
@@ -388,6 +398,7 @@ export const RESPONSIVE_STEPS = [
     "layout: childcare rows and Quebec fields",
     async p => {
       await p.selectOption("#home", "QC");
+      await openTab(p, "family");
       await p.locator("#kids").evaluate(el => {
         el.value = "2";
         el.dispatchEvent(new Event("input", { bubbles: true }));
@@ -452,19 +463,21 @@ export const RESPONSIVE_STEPS = [
         for (const name of result.seen) seen.add(name);
       };
       await p.click("#view-provinces");
-      await openTab(p, "income");
+      await openTab(p, "income", "advanced");
       await scan();
-      await openDetails(p, "#retirement-details");
+      await openTab(p, "retirement", "advanced");
       await fill(p, "#ret-birth-year", "1960");
       await p.selectOption("#ret-birth-month", "6");
       await settle(p);
       await scan();
       await p.click("#retirement-clear");
-      await p.locator("#retirement-details > summary").click();
       await openTab(p, "home");
       await scan();
       await openTab(p, "driving");
       await scan();
+      if (!(await p.$eval("#chart-key", el => el.open))) await p.click("#chart-key > summary");
+      await scan();
+      await p.click("#chart-key > summary");
       await p.click("#view-history");
       await scan();
       // Every bundled year has Driving, so set the attribute app.ts sets for a year without it. The last tab then

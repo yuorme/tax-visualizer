@@ -89,3 +89,9 @@ export async function contrastViolations(page, colorScheme) {
     { nodes, known },
   );
 }
+
+/** Runs every axe-core rule (WCAG and best practice) on the page as it is now: each violation's rule and elements. */
+export async function axeViolations(page) {
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  return violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(" ")).join(", ")}`);
+}

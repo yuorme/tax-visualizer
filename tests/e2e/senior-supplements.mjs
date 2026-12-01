@@ -5,6 +5,7 @@ import { money } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
+import { openCredits } from "./topics.mjs";
 
 const adult = (age, extra = {}) => ({ ...blank(0), age, birthMonth: 6, ...extra });
 async function scenario(p, year, people, extra = {}) {
@@ -235,7 +236,7 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
         assert.equal(await notice.getAttribute("role"), "status");
         assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       }
-      await p.click("#tab-credits");
+      await openCredits(p);
       await p.click('label[for="cred-toggle"]');
       await settle(p);
       assert.equal(await p.isChecked("#cred-toggle"), false);

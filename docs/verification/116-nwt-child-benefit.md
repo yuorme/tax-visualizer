@@ -72,6 +72,20 @@ the locked snapshot, verified the unrounded change against the independent arith
 listed benefit-dependent paths under NT. It then checked every unrelated province, field and input was preserved.
 It did not run either capture command. The committed regression suite retains all prior assertions and tolerances.
 
+### Issue 176: removing the inherited engine program
+
+After #171 no year selects `nwt-child-benefit` (2019–2026 all use `nwt-child-benefit-age-groups`), so #176 removed
+its engine case, schema entry and page-note wording. The audit test above built its "before" side from that engine
+program. Its baseline is now the same household with the territory's child benefit disabled, and the independent
+benefit `b` (from the form) replaces `d` in the downstream rules listed above. `provBen`, `childBen` and `benefits`
+add `b`; `total` and `netTotal` subtract it; `avg` subtracts `b / cash`. `margBy.*` and `breakdown.margOther`
+add the clawback `(b_at_base - b_at_bumped_income) / 100`, and `invTax` adds `b_without_investments - b_at_base`.
+`famNet` and `provBen` are also checked at each $100 bump and the no-investment counterfactual (still 2,528
+comparisons). Dropping the benefit clawback from `breakdown.margOther` as a scratch mutation fails this test by 7.188
+points. The 44 affected IDs per year and the $652.44 maximum now come from the form alone. A case counts when its base
+`d` is nonzero, or when a bumped or no-investment `d` differs from the base `d`. This reproduces cases 39, 62, 98,
+110 and 114. The form's inherited blend remains as a negative control. No golden file changed.
+
 ## Reconciliation with issue 116
 
 The base checkout was `2f35cab2c1a7e2789d5201785354c1db3833e87d` (also `origin/main` at dispatch).

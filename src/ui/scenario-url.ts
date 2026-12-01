@@ -144,7 +144,7 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     metric: ["pct", "usd"],
     tenure: ["own", "rent"],
     propertyBillBasis: ["gross", "net"],
-    tab: [null, "income", "home", "credits", "driving"],
+    tab: [null, "income", "home", "credits", "driving", "retirement", "family"],
     drivingUnits: ["metric", "us"],
     home: context.provinces,
     dest: context.provinces,

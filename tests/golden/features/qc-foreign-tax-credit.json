@@ -1,0 +1,138 @@
+[
+  {
+    "id": "foreign-income-share",
+    "donor": {
+      "oth": 14000,
+      "ed": 10000,
+      "fd": 12000
+    },
+    "spouseOtherIncome": 40000,
+    "withholdingRate": 0.15,
+    "expected": {
+      "2019": {
+        "fFtc": 629.2214,
+        "line409": 1109.4422,
+        "dividendCreditUsed": 1625.64,
+        "transfer": 0,
+        "householdTax": 4654.2178
+      },
+      "2020": {
+        "fFtc": 576.7591,
+        "line409": 1097.5477,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 4598.2523
+      },
+      "2021": {
+        "fFtc": 550.5731,
+        "line409": 1088.6834,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 4548.3166
+      },
+      "2022": {
+        "fFtc": 523.8897,
+        "line409": 1069.9146,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 4442.5854
+      },
+      "2023": {
+        "fFtc": 496.6636,
+        "line409": 954.6874,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 3791.4726
+      },
+      "2024": {
+        "fFtc": 464.7792,
+        "line409": 917.8372,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 3583.8828
+      },
+      "2025": {
+        "fFtc": 409.9184,
+        "line409": 896.0985,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 3461.4215
+      },
+      "2026": {
+        "fFtc": 360.5993,
+        "line409": 880.0161,
+        "dividendCreditUsed": 1614.6,
+        "transfer": 0,
+        "householdTax": 3370.8239
+      }
+    }
+  },
+  {
+    "id": "line-431-transfer",
+    "donor": {
+      "oth": 4000,
+      "ed": 20000,
+      "fd": 12000
+    },
+    "spouseOtherIncome": 40000,
+    "withholdingRate": 0.15,
+    "expected": {
+      "2019": {
+        "fFtc": 160.7849,
+        "line409": 1169.6284,
+        "dividendCreditUsed": 3080.0216,
+        "transfer": 171.2584,
+        "householdTax": 3538.3916
+      },
+      "2020": {
+        "fFtc": 112.895,
+        "line409": 1158.7706,
+        "dividendCreditUsed": 3051.4294,
+        "transfer": 177.7706,
+        "householdTax": 3492.4294
+      },
+      "2021": {
+        "fFtc": 88.9913,
+        "line409": 1150.6789,
+        "dividendCreditUsed": 3030.1211,
+        "transfer": 199.0789,
+        "householdTax": 3441.7211
+      },
+      "2022": {
+        "fFtc": 64.6335,
+        "line409": 1133.5459,
+        "dividendCreditUsed": 2985.0041,
+        "transfer": 244.1959,
+        "householdTax": 3334.3541
+      },
+      "2023": {
+        "fFtc": 39.7803,
+        "line409": 1017.9028,
+        "dividendCreditUsed": 2680.4772,
+        "transfer": 548.7228,
+        "householdTax": 2645.6572
+      },
+      "2024": {
+        "fFtc": 10.6748,
+        "line409": 984.2642,
+        "dividendCreditUsed": 2591.8958,
+        "transfer": 637.3042,
+        "householdTax": 2434.8558
+      },
+      "2025": {
+        "fFtc": 0,
+        "line409": 964.4202,
+        "dividendCreditUsed": 2539.6398,
+        "transfer": 689.5602,
+        "householdTax": 2310.4998
+      },
+      "2026": {
+        "fFtc": 0,
+        "line409": 949.7394,
+        "dividendCreditUsed": 2500.9806,
+        "transfer": 728.2194,
+        "householdTax": 2218.5006
+      }
+    }
+  }
+]

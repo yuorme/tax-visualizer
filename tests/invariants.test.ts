@@ -750,29 +750,24 @@ test("with no income there is no income tax and no payroll", () => {
  *  higher) and it phases out over a shorter range, so the CWB alone can fall. Total benefits still never fall. */
 const CHILD_EXCEPTIONS = new Set(["QC: canada-workers-benefit"]);
 
-// Alberta A30 s.30.2: with low earnings but high investment income, an extra child's higher working
-// reduction can exceed the unchanged phase-in amount. Admit only the exact statutory reduction and minimum.
-function albertaWorkingReduction(y: YearData, p: Province, hh: Household, a: H, b: H): boolean {
+// Alberta Personal Income Tax Act s.30.2(2) caps the earnings phase-in at each child count's maximum before
+// subtracting its income-based reduction. Between the maxima, an extra child's higher reduction can outweigh
+// the gain from the higher cap (#185). Subsection (4) applies the $10 minimum to the positive combined benefit.
+function albertaWorkingReduction(p: Province, hh: Household, a: H, b: H): boolean {
   const program = p.childBenefit;
-  if (
-    (y.year !== 2023 && y.year !== 2024 && y.year !== 2025 && y.year !== 2026) ||
-    p.code !== "AB" ||
-    program?.program !== "alberta-child-family-benefit-by-child"
-  )
-    return false;
+  if (p.code !== "AB" || program?.program !== "alberta-child-family-benefit-by-child") return false;
   if (hh.kids < 1 || hh.kids >= 4 || Math.abs(a.famNet - b.famNet) > EPS) return false;
   const q = program.params;
   const i = hh.kids - 1;
-  const netOver = a.famNet - q.workingThreshold;
-  if (netOver <= 0) return false;
+  const netOver = Math.max(0, a.famNet - q.workingThreshold);
   const baseOver = Math.max(0, a.famNet - q.baseThreshold);
-  if (q.base[i] > q.baseRate[i] * baseOver || q.base[i + 1] > q.baseRate[i + 1] * baseOver) return false;
   const earned = hh.people[0].ord + (hh.spouse ? (hh.people[1]?.ord ?? 0) : 0);
   const phaseIn = q.workingRate * Math.max(0, earned - q.workingFloor);
-  if (phaseIn <= 0 || phaseIn >= Math.min(q.working[i], q.working[i + 1])) return false;
   const expected = (index: number) => {
-    const work = Math.max(0, phaseIn - q.workingPhaseOut[index] * netOver);
-    return work > 0 ? Math.max(q.minAnnual, work) : 0;
+    const base = Math.max(0, q.base[index] - q.baseRate[index] * baseOver);
+    const work = Math.max(0, Math.min(q.working[index], phaseIn) - q.workingPhaseOut[index] * netOver);
+    const total = base + work;
+    return total > 0 ? Math.max(q.minAnnual, total) : 0;
   };
   const before = expected(i),
     after = expected(i + 1);
@@ -794,7 +789,7 @@ test("another child never raises income tax and benefit declines follow document
       assert.ok(b.benefits >= a.benefits - EPS, `total benefits fell: ${step}`);
       for (const key of keysOf(la, lb)) {
         if (lineOf(lb, key) >= lineOf(la, key) - EPS) continue;
-        if (key === "alberta-child-family-benefit-by-child" && albertaWorkingReduction(y, p, hh, a, b)) {
+        if (key === "alberta-child-family-benefit-by-child" && albertaWorkingReduction(p, hh, a, b)) {
           albertaReductionYears.add(y.year);
           continue;
         }
@@ -807,4 +802,67 @@ test("another child never raises income tax and benefit declines follow document
   for (const year of [2023, 2024, 2025, 2026])
     if (YEARS.some(y => y.year === year))
       assert.ok(albertaReductionYears.has(year), `${year} Alberta working-reduction exception is still seen`);
+});
+
+test("Alberta working-reduction exception requires both statutory amounts when adding a child (#185)", () => {
+  // Single parent with other income topping up family net income. Expected amounts are annual, before rounding.
+  const points = [
+    // 2025, 1→2: min(767, 768) − 3.40% × 49 → min(1,465, 768) − 6.49% × 49
+    { year: 2025, kids: 1, net: 46_240, earned: 7_880, before: 765.334, after: 764.8199 },
+    // 2025, 2→3: min(1,465, 1,467) − 6.49% × 200 → min(1,883, 1,467) − 8.34% × 200
+    { year: 2025, kids: 2, net: 46_391, earned: 12_540, before: 1_452.02, after: 1_450.32 },
+    // 2024, 1→2: min(752, 753) − 3.40% × 49 → min(1,437, 753) − 6.49% × 49
+    { year: 2024, kids: 1, net: 45_334, earned: 7_780, before: 750.334, after: 749.8199 },
+    // 2024, 2→3: 1,437 − 6.49% × 4.80 → 1,437.015 − 8.34% × 4.80 plus 2,939 − 16.09% × 18,265.80 of base.
+    { year: 2024, kids: 2, net: 45_289.8, earned: 12_340.1, before: 1_436.68848, after: 1_436.64746 },
+    // 2023, 1→2: min(722, 723) − 3.40% × 49 → min(1,379, 723) − 6.49% × 49
+    { year: 2023, kids: 1, net: 43_509, earned: 7_580, before: 720.334, after: 719.8199 },
+    // 2023, 2→3: 1,379 − 6.49% × 21,248 = 0.0048 pays the $10 minimum; 1,772 − 8.34% × 21,248 is exhausted.
+    { year: 2023, kids: 2, net: 64_708, earned: 15_000, before: 10, after: 0, bothCapped: true },
+    // Same schedule in 2020–2022: 681 − 3.40% × 49 → 681.75 − 6.49% × 49.
+    ...[2020, 2021, 2022].map(year => ({
+      year,
+      kids: 1,
+      net: 41_049,
+      earned: 7_305,
+      before: 679.334,
+      after: 678.5699,
+    })),
+  ];
+  for (const pt of points) {
+    const y = YEARS.find(x => x.year === pt.year);
+    assert.ok(y, `missing Alberta regression year ${pt.year}`);
+    const p = y.provinces.find(x => x.code === "AB");
+    assert.ok(p?.childBenefit?.program === "alberta-child-family-benefit-by-child", `${pt.year} AB program`);
+    const shape = (oth: number, kids: number): Household => ({
+      people: [{ ...blank(pt.earned), oth }],
+      active: 0,
+      spouse: false,
+      adults: 1,
+      kids,
+      under6: 0,
+      useBpa: true,
+      whRate: 0,
+      useCredits: true,
+      homeValue: 0,
+      rent: 0,
+      monthlySpending: 0,
+    });
+    const oth = pt.net - household(y, p, shape(0, pt.kids)).famNet;
+    const hh = shape(oth, pt.kids);
+    const a = household(y, p, hh),
+      b = household(y, p, shape(oth, pt.kids + 1));
+    const label = where(y, p, hh);
+    assert.ok(Math.abs(a.famNet - pt.net) < EPS, `net income ${a.famNet}: ${label}`);
+    const q = p.childBenefit.params,
+      phaseIn = q.workingRate * (pt.earned - q.workingFloor);
+    assert.ok(q.working[pt.kids - 1] < phaseIn, `before maximum must bind: ${label}`);
+    if ("bothCapped" in pt) assert.ok(phaseIn > q.working[pt.kids], `after maximum must bind: ${label}`);
+    else assert.ok(phaseIn < q.working[pt.kids], `after maximum must exceed phase-in: ${label}`);
+    assert.ok(Math.abs(a.provBen - pt.before) < EPS, `before ${a.provBen} ≠ ${pt.before}: ${label}`);
+    assert.ok(Math.abs(b.provBen - pt.after) < EPS, `after ${b.provBen} ≠ ${pt.after}: ${label}`);
+    assert.ok(albertaWorkingReduction(p, hh, a, b), `lawful decline rejected: ${label}`);
+    assert.ok(!albertaWorkingReduction(p, hh, { ...a, provBen: a.provBen + 0.01 }, b), `off-statute before: ${label}`);
+    assert.ok(!albertaWorkingReduction(p, hh, a, { ...b, provBen: b.provBen - 0.01 }), `off-statute after: ${label}`);
+  }
 });
