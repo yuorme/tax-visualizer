@@ -4,8 +4,8 @@ import { blank, compute } from "../../src/engine/index.ts";
 import { money } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
-import { openCredits } from "./topics.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
+import { openCredits } from "./topics.mjs";
 
 const adult = (age, extra = {}) => ({ ...blank(0), age, birthMonth: 6, ...extra });
 async function scenario(p, year, people, extra = {}) {

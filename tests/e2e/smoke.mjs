@@ -41,6 +41,7 @@ import { COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } fr
 import { SELF_EMPLOYMENT_RESPONSIVE_STEPS, SELF_EMPLOYMENT_STEPS } from "./self-employment.mjs";
 import { SENIOR_RESPONSIVE_STEPS, SENIOR_STEPS } from "./senior-income.mjs";
 import { SENIOR_SUPPLEMENT_RESPONSIVE_STEPS, SENIOR_SUPPLEMENT_STEPS } from "./senior-supplements.mjs";
+import { chartOption, openCredits, openTopic, TOPICS, topicState } from "./topics.mjs";
 
 const started = Date.now();
 const read = f => fs.readFileSync(new URL(f, import.meta.url), "utf8");
@@ -99,9 +100,9 @@ const FLAG_STEPS = [
       assert.equal(await p.inputValue("#dest"), "QC");
       await expectProvinceFlags(p);
       await p.selectOption("#tax-year", String(Math.min(...listYears())));
-      await p.click("#sort-geo");
+      await chartOption(p, "#sort-geo");
       await expectProvinceFlags(p);
-      await p.click("#sort-rate");
+      await chartOption(p, "#sort-rate");
       await expectProvinceFlags(p);
       await p.click("#view-history");
       assert.equal(await p.getAttribute("#home-flag", "src"), flagUrl("ON"));
@@ -119,45 +120,37 @@ const FLAG_STEPS = [
 ];
 
 // The same steps run on the built page and the legacy one, which differ in how optional inputs are revealed: the
-// built page has a tab bar (#tabbar) that opens one panel at a time; the legacy page has a <details> per section.
+// built page opens one scenario topic at a time (#tabbar), each at a Basic or Advanced level; the legacy page has a
+// <details> per section.
 const tabbed = async p => (await p.$("#tabbar")) !== null;
-/** Opens a tab on the built page, unless it's open already (clicking the open tab would close it). */
-async function openTab(p, tab) {
-  const button = `#tabbar [data-tab="${tab}"]`;
-  if ((await p.getAttribute(button, "aria-expanded")) !== "true") await p.click(button);
-}
+const openTab = openTopic;
 const openDetails = (p, id) =>
   p.$eval(`#${id}`, el => {
     el.open = true;
   });
-/** The tab bar as the page shows it: the tabs marked open, and the panels not hidden. */
-const tabState = p =>
-  p.evaluate(() => ({
-    expanded: [...document.querySelectorAll("#tabbar [aria-expanded]")]
-      .filter(b => b.getAttribute("aria-expanded") !== "false")
-      .map(b => b.dataset.tab),
-    shown: [...document.querySelectorAll(".tab-panel")].filter(el => !el.hidden).map(el => el.id),
-  }));
-/** A problem message unless exactly `tab` is open (or none, for null), with only its panel showing. */
-async function expectTab(p, tab, when) {
-  const { expanded, shown } = await tabState(p);
-  const want = tab ? { expanded: [tab], shown: [`panel-${tab}`] } : { expanded: [], shown: [] };
-  return JSON.stringify({ expanded, shown }) === JSON.stringify(want)
+/** A problem message unless exactly `tab` is open, with only its panel showing, at `level` (when given). */
+async function expectTab(p, tab, when, level) {
+  const { open, panels, level: shownLevel } = await topicState(p);
+  const got = { open, panels, ...(level && { level: shownLevel }) };
+  const want = { open: [tab], panels: [`panel-${tab}`], ...(level && { level }) };
+  return JSON.stringify(got) === JSON.stringify(want)
     ? []
-    : [`${when}: expected ${tab ? `only the ${tab} tab` : "no tab"} open, got ${JSON.stringify({ expanded, shown })}`];
+    : [`${when}: expected only the ${tab} topic open${level ? ` at ${level}` : ""}, got ${JSON.stringify(got)}`];
 }
 
 // Each step may return a list of problems found on the built page, which fail the run.
 const STEPS = [
-  ["default", async p => ((await tabbed(p)) ? expectTab(p, null, "on first load") : [])],
+  ["default", async p => ((await tabbed(p)) ? expectTab(p, "income", "on first load", "basic") : [])],
   [
-    "a tab opens, and closes when tapped again",
+    "a topic opens, and stays open when tapped again",
     async p => {
       if (!(await tabbed(p))) return [];
-      await p.click('#tabbar [data-tab="income"]');
-      const opened = await expectTab(p, "income", "after tapping Income");
-      await p.click('#tabbar [data-tab="income"]');
-      return [...opened, ...(await expectTab(p, null, "after tapping the open Income tab"))];
+      await p.click("#tab-retirement");
+      const opened = await expectTab(p, "retirement", "after tapping Retirement", "basic");
+      await p.click("#tab-retirement");
+      const kept = await expectTab(p, "retirement", "after tapping the open Retirement topic");
+      await p.click("#tab-income");
+      return [...opened, ...kept, ...(await expectTab(p, "income", "after tapping Other income"))];
     },
   ],
   [
@@ -176,7 +169,7 @@ const STEPS = [
       } else await openDetails(p, "cred-panel");
       await p.fill("#rent", "1,200");
       await p.dispatchEvent("#rent", "input");
-      if (await tabbed(p)) await openTab(p, "credits");
+      if (await tabbed(p)) await openCredits(p);
     },
   ],
   [
@@ -184,13 +177,13 @@ const STEPS = [
     async p => {
       await p.click("#add-partner");
       await p.selectOption("#home", "BC");
-      await p.click("#m-usd");
+      await chartOption(p, "#m-usd");
     },
   ],
   [
     "investments, Quebec destination",
     async p => {
-      if (await tabbed(p)) await openTab(p, "income");
+      if (await tabbed(p)) await openTab(p, "income", "advanced");
       else await openDetails(p, "invest");
       for (const [id, v] of [
         ["cg", "20,000"],
@@ -201,7 +194,7 @@ const STEPS = [
         await p.dispatchEvent(`#${id}`, "input");
       }
       await p.selectOption("#dest", "QC");
-      await p.click("#m-pct");
+      await chartOption(p, "#m-pct");
     },
   ],
   [
@@ -220,22 +213,24 @@ const STEPS = [
           el.dispatchEvent(new Event("input", { bubbles: true }));
         });
       } else {
+        await openTab(p, "family");
         const current = Number((await p.inputValue("#spend")).replace(/[^\d]/g, ""));
         await p.fill("#spend", String(current * 0.8));
         await p.locator("#spend").blur();
       }
-      await p.click("#sort-geo");
+      await chartOption(p, "#sort-geo");
     },
   ],
 ];
 
-/** Sets the built page's distance driven to 0, so it has no fuel tax, like the legacy page; leaves every tab closed. */
+/** Sets the built page's distance driven to 0, so it has no fuel tax, like the legacy page; leaves Other income open,
+ *  as a new visit has it. */
 async function noDriving(p) {
   if (!(await tabbed(p))) return;
-  await p.click('#tabbar [data-tab="driving"]');
+  await openTab(p, "driving");
   await p.fill("#km", "0");
   await p.dispatchEvent("#km", "input");
-  await p.click('#tabbar [data-tab="driving"]');
+  await openTab(p, "income");
 }
 
 // Fuel tax checks, from the page's starting values (Ontario home, Alberta destination). Expected distances are the
@@ -268,10 +263,10 @@ const FUEL_STEPS = [
     async p => {
       const problems = [];
       const tabs = await p.$$eval("#tabbar [data-tab]", bs => bs.map(b => b.dataset.tab));
-      if (tabs.indexOf("driving") !== tabs.indexOf("credits") + 1)
-        problems.push(`the Driving tab should come right after Credits, got ${tabs.join(", ")}`);
-      await openTab(p, "driving");
-      problems.push(...(await expectTab(p, "driving", "after tapping Driving")));
+      if (JSON.stringify(tabs) !== JSON.stringify(TOPICS))
+        problems.push(`the topics should be ${TOPICS.join(", ")}, got ${tabs.join(", ")}`);
+      await openTab(p, "driving", "advanced");
+      problems.push(...(await expectTab(p, "driving", "after tapping Driving", "advanced")));
       problems.push(...(await expectValue(p, "#km", "16,200", "Ontario home")));
       problems.push(...(await expectValue(p, "#eff", "9.0", "starting efficiency")));
       const row = await fuelRow(p);
@@ -328,7 +323,7 @@ const PROPERTY_STEPS = [
   [
     "property bill: optional override affects only home province",
     async p => {
-      await openTab(p, "home");
+      await openTab(p, "home", "advanced");
       await type(p, "#hv", "500000");
       await type(p, "#pr-rate", "1");
       const before = await propertyRow(p);
@@ -399,7 +394,7 @@ const PROPERTY_STEPS = [
     "Manitoba bill or rate override needs a school tax for the homeowners credit",
     async p => {
       const problems = [];
-      await openTab(p, "home");
+      await openTab(p, "home", "advanced");
       await p.selectOption("#tax-year", "2026"); // an earlier step left the page on 2025
       await p.selectOption("#home", "MB");
       await type(p, "#pr-rate", "");
@@ -618,14 +613,14 @@ const OTHER_STEPS = [
     "other income: not working income for the Canada Workers Benefit",
     async p => {
       await type(p, "#oth", "15,000");
-      await openTab(p, "credits");
+      await openCredits(p);
       const problems = [];
       if ((await creditNames(p)).includes("Canada Workers Benefit"))
         problems.push("the Canada Workers Benefit is paid on $15,000 of other income");
       await type(p, "#income", "15,000");
       await openTab(p, "income");
       await type(p, "#oth", "0");
-      await openTab(p, "credits");
+      await openCredits(p);
       if (!(await creditNames(p)).includes("Canada Workers Benefit"))
         problems.push("no Canada Workers Benefit on $15,000 of employment income (the check above proves nothing)");
       return problems;
@@ -744,6 +739,8 @@ const LEGACY_WORDING = [
   ["#13", /([Tt]axable income is \$[\d,]+: )(\$[\d,]+) employment income\b/g, "$1$2 employment & other"],
   ["#13", /^Employment income\t/gm, "Employment & other income\t"],
   ["#13", /^Interest, rental & other income\t[^\n]*\n/gm, ""],
+  // #347: the comparison table's first column header is named, so the table has no empty header cell
+  ["#347", /^TAX OR BENEFIT\t/gm, ""],
 ];
 const wordingSeen = LEGACY_WORDING.map(() => new Set());
 /** The built page's comparison text in the legacy page's wording; notes which entries matched in which run. */
@@ -913,12 +910,13 @@ const SHARE_STEPS = [
   [
     "history mode, disabled credits, zero overrides and drafts also reproduce",
     async p => {
-      await openTab(p, "credits");
+      await openCredits(p);
       await p.click("label[for=cred-toggle]");
       assert.equal(await p.isChecked("#cred-toggle"), false);
-      await openTab(p, "home");
+      await openTab(p, "home", "advanced");
       await type(p, "#property-tax-bill", "0");
       await p.click('[data-tenure="rent"]');
+      await openTab(p, "family");
       await p.$eval("#childcare-details", el => {
         el.open = true;
       });
@@ -998,7 +996,13 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
       problems = (await step(page)) ?? [];
     } catch (e) {
       problems = [`THREW: ${String(e.message).split("\n")[0]}`];
-      states.push({ name, problems, capture: {}, inspect: { labels: Array(13).fill("XX"), hints: [], scrollWidth: 0 }, axe: [] });
+      states.push({
+        name,
+        problems,
+        capture: {},
+        inspect: { labels: Array(13).fill("XX"), hints: [], scrollWidth: 0 },
+        axe: [],
+      });
       break;
     }
     await settle(page);
