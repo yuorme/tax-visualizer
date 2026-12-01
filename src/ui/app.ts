@@ -2160,6 +2160,7 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     [benefit ? "OAS / supplement recovery tax" : "OAS recovery tax", n.oasRecovery ?? 0],
   ]);
   const lowIncomeRow: Adj = [`Less low-income tax reduction`, -m.lowRed];
+  const foreignRow: Adj = [`Less foreign tax credit`, -m.pFtc];
   const lowIncomeAfterForeign = p.d.claimants?.lowIncomeReduction?.order === "after-foreign-tax-credit";
   const pRows = present([
     useBpa && [
@@ -2181,6 +2182,8 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     ],
     [`Less family tax benefit`, -m.breakdown.familyTaxBenefit.applied],
     !p.d.postDividendSurtax && [`${p.n} surtax`, m.surtax],
+    // TP-1 applies the foreign tax credit (line 409) before the dividend credit (415) and the line 431 transfer.
+    p.qc && foreignRow,
     [`Less dividend tax credit`, -m.pDtc],
     ["Less partner's unused Quebec credit transferred", -seniorCredits.quebecTransferApplied],
     !!p.d.postDividendSurtax && [`${p.n} surtax`, m.surtax],
@@ -2188,7 +2191,7 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     [`Less Ontario tax reduction`, -m.onRed],
     [`Less LIFT credit`, -m.lift],
     [`Less BC tax reduction`, -m.bcRed],
-    [`Less foreign tax credit`, -m.pFtc],
+    !p.qc && foreignRow,
     lowIncomeAfterForeign && lowIncomeRow,
     ["Less provincial age tax credit", -seniorCredits.ageTaxApplied],
     [`Temporary deficit reduction levy`, m.breakdown.provincialLevy],
