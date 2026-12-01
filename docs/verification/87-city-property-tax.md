@@ -157,7 +157,7 @@ rebate is ($1,816 − $1,200) / 2 = $308 and the 2025 rebate is ($1,784 − $1,1
 tooltip uses a $115,000 assessment. Its $1,305.25 levy leaves $1,135.25 or $1,105.25 after the two floors.
 
 For the legacy comparison, apply each city's levy change to its prior net tax for the same $750,000 home,
-then divide by $143,000 household income. The smoke test records the arithmetic for the eight chart labels
+then divide by $143,000 household income. The smoke test records the arithmetic for the nine chart labels
 that move at one-decimal precision. The Vancouver bill is $2,522.955 and Montreal's is $4,924.50.
 Vancouver's $570 grant still applies. Net household tax is $29,893.7328 versus $40,180.4323, a difference
 of $10,286.6995 or 7.2 percentage points. Subtracting each net tax from income leaves $113,106 and
@@ -177,7 +177,8 @@ move `property`, `gross` and `total` (39 also move the averages). Sample: 2026 c
 1,500,000 × 0.013808 = $20,712, up $291 (= 1,500,000 × 0.000194) from $20,421, and gross and total rise by
 the same $291. The original other-income file moved 20 NB cases (30 fields) across both years: every
 display rate, and the one homeowner's $750,000 bill, which rises by $145.50 (750,000 × 0.000194) in each year.
-No hand-calculated fixture uses the default Moncton rate.
+No hand-calculated fixture uses the default Moncton rate. In the browser legacy comparison the $750,000 home's
+Moncton levy rises $156 (750,000 × 0.000208 against the legacy 1.36%), moving the NB chart label from 31.1% to 31.2%.
 
 **Estimate flags.** Halifax 2026 and Yellowknife in both years are now `estimated: true`; the reference tests
 assert those levies separately from the published ones and add Moncton's 1.3808 to the published list. NWT's

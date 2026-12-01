@@ -339,16 +339,24 @@ test("a single estimated property tax rate is named, and stays in the list", () 
   for (const p of y.provinces) p.propertyTax.estimated = p.code === "ON";
   const text = render(y);
   assert.ok(text.includes("Iqaluit 1.57%, Toronto 0.77%, Montreal"));
-  assert.ok(text.includes("St. John's 0.91%. The Toronto rate is an estimate derived from published 2026 municipal rates."));
-  assert.ok(text.includes("1.67% in Charlottetown; the Toronto rate is an estimate derived from published 2026 municipal"));
+  assert.ok(
+    text.includes("St. John's 0.91%. The Toronto rate is an estimate derived from published 2026 municipal rates."),
+  );
+  assert.ok(
+    text.includes("1.67% in Charlottetown; the Toronto rate is an estimate derived from published 2026 municipal"),
+  );
 });
 
 test("when every provincial property tax rate is estimated, the notes say so once", () => {
   const y = structuredClone(loadYear(2026));
   for (const p of y.provinces) p.propertyTax.estimated = true;
   const text = render(y);
-  assert.ok(text.includes("St. John's 0.91%. Provincial rates are estimates derived from published 2026 municipal rates."));
-  assert.ok(text.includes("1.67% in Charlottetown; provincial rates are estimates derived from published 2026 municipal"));
+  assert.ok(
+    text.includes("St. John's 0.91%. Provincial rates are estimates derived from published 2026 municipal rates."),
+  );
+  assert.ok(
+    text.includes("1.67% in Charlottetown; provincial rates are estimates derived from published 2026 municipal"),
+  );
 });
 
 for (const year of listYears())

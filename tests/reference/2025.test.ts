@@ -288,9 +288,7 @@ test("2025 published residential levies on a $100,000 assessment", () => {
 
 test("2025 residential levies summed from published components are marked estimated", () => {
   // Yellowknife's municipal + school by-law mills; no combined rate is published. Sources are recorded in #87.
-  for (const [code, levy] of [
-    ["NT", (6.99 + 3.3) * 100],
-  ] as const) {
+  for (const [code, levy] of [["NT", (6.99 + 3.3) * 100]] as const) {
     const p = prov(code);
     assert.equal(p.propertyTax.estimated, true, code);
     assert.ok(Math.abs(compute(y, p, single(0, { homeValue: 100000 })).property - levy) < 1e-8, code);
