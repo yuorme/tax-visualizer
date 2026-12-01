@@ -40,7 +40,7 @@ propertyRelief:
 fuelTax:
   gasoline:
     - {from: "2026-01-01", rate: 0.075}
-    - {from: "2026-12-01", rate: 0, note: "announced October 26, 2026, legislation pending"}
+    - {from: "2026-12-01", rate: 0, note: "SNL 2026 c. 20, to March 31, 2027"}
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 4,367.6 million
 # vehicle-km ÷ 290,098 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
 driving: {distance: 15100, estimated: true}

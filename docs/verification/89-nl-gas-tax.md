@@ -23,10 +23,7 @@ No rate or date in `data/years/2026/provinces/NL.yaml` changes, so no golden res
   paragraph (e), "all other grades of gasoline", is $0.075 a litre; (c) is diesel at $0.095. Paragraph (e) is the
   ordinary road gasoline the data models, so the 7.5¢ rate before December 1 is confirmed too.
 
-## Pending
-
-The page note on the December 1 entry still reads "announced October 26, 2026, legislation pending". Changing it
-also means changing the expected text in `tests/engine-fuel.test.ts` (line 204), which this branch doesn't own yet.
+The December 1 page note and its assertion in `tests/engine-fuel.test.ts` now cite the Act and the end date.
 
 ## Out of scope here
 
