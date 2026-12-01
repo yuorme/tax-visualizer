@@ -20,7 +20,9 @@ lowIncomeReduction:
   params: {individual: 300, spouse: 300, child: 165, rate: 0.05, threshold: 15000}
 # The HST fell from 15% to 14% on April 1, 2025: 15% for three months and 14% for nine is a 14.25% year.
 salesTax: {rate: 0.1425, label: "14% HST (15% before April 1)"}
-propertyTax: {rate: 0.0061, city: Halifax, estimated: true}   # carried over from 2026 (estimated); not checked against 2025 municipal rates
+# Halifax 2025/26, as for 2024: urban general 0.661 + local transit 0.092 + climate 0.017, plus supplementary
+# education 0.015, right of way 0.010, hydrants 0.015 and provincial 0.305 per $100 = 1.115. See docs/verification/87-city-property-tax.md.
+propertyTax: {rate: 0.01115, city: Halifax}
 # Benefit-year entitlements; the provincial rebate uses the PRECEDING bill year's municipal exemption.
 propertyRelief:
   - program: halifax-low-income-property-exemption
@@ -99,7 +101,7 @@ sources:
   - {label: "CRA, T4114 (Nova Scotia child benefit, July 2025 to June 2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-25e.pdf"}
   - {label: "CRA, RC4210 (Nova Scotia affordable living tax credit, 2025-2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-25e.txt"}
   - {label: "Nova Scotia Finance, HST transitional rules (rate 14% from April 1, 2025)", url: "https://novascotia.ca/finance/en/home/taxation/tax101/docs/hst-transitional-rules.pdf"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate, carried over to 2025)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "Halifax, 2025/26 tax rates (page archived August 29, 2025)", url: "http://web.archive.org/web/20250829172403/https://www.halifax.ca/home-property/property-taxes/tax-rates"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Statistics Canada 25-10-0060-01 household energy consumption, selected CSV rows"

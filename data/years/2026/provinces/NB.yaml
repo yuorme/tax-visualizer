@@ -17,7 +17,7 @@ lowIncomeReduction:
   params: {amount: 818, rate: 0.03, threshold: 22358}
   estimated: true   # 2025 figures indexed by 2%
 salesTax: {rate: 0.15, label: "15% HST"}
-propertyTax: {rate: 0.0136, city: Moncton}
+propertyTax: {rate: 0.013614, city: Moncton}   # owner-occupied: municipal rate only (provincial rate is zero)
 # NRCan also lists a Provincial Clean Fuels Adjuster here (8.0¢ a litre on gasoline): an allowance that
 # the Energy and Utilities Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
@@ -51,7 +51,8 @@ sources:
   - {"label": "2026 New Brunswick Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nb/td1nb-26e.pdf"}
   - {label: "CRA NB 2025 guide, claimant and transfer rules", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/new-brunswick/5004-pc.html"}
   - {label: "CRA NB428 2025, reduction order and unused balance", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.pdf"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of Moncton, budget information: 2026 tax rate $1.3614 per $100", url: "https://www.moncton.ca/en/budget"}
+  - {label: "New Brunswick, Summary of Tax Expenditures 2024: residential property tax credit implements the zero provincial rate on owner-occupied homes", url: "https://www2.gnb.ca/content/dam/gnb/Departments/fin/pdf/Taxes-Impots/summary-nb-tax-expenditures-2024.pdf"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
 

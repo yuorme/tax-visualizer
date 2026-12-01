@@ -13,7 +13,9 @@ claimants:
   childAmount: {claimant: lower-taxable-income, transfer: schedule-2, estimated: true}
 childAmount: {perChild: 8358, ages: all}
 salesTax: {rate: 0.11, label: "5% GST + 6% PST"}
-propertyTax: {rate: 0.0134, city: Saskatoon}
+# Derived, as for 2024: ((city + library 10.0051 mills) x residential factor 0.8809 + school 4.27) x 80% / 1000.
+# The 80% taxable share is applied to the home value; reassessment phase-in is ignored. See docs/verification/87-city-property-tax.md.
+propertyTax: {rate: 0.0104668, city: Saskatoon, estimated: true}
 fuelTax: {gasoline: 0.15}   # $ per litre
 # Starting distance: the average per light vehicle in the 2009 Canadian Vehicle Survey (the last one), 11,007.3 million
 # vehicle-km ÷ 717,639 vehicles up to 4.5 tonnes (Tables 4-1 and 3-1), to the nearest 100 km.
@@ -39,7 +41,9 @@ sources:
   - {label: "CRA SK 2025 guide, claimant and transfer rules", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/saskatchewan/5008-pc.html"}
   - {label: "CRA TD1SK 2026, child claimant and eligible-dependant exclusion (line 8), transfer (line 11)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1sk/td1sk-26e.pdf"}
   - {label: "CRA SK(S2) 2025, shared unused-base calculation, lines 6–13", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5008-s2/5008-s2-25e.pdf"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of Saskatoon, Historical Tax Rate 2018-2026 (2026 combined 10.0051 mills, residential factor 0.8809)", url: "https://www.saskatoon.ca/sites/default/files/media/documents/Historical%20tax%20Rate%202018-2026.pdf"}
+  - {label: "City of Saskatoon, Guide to 2026 Property Tax Notice (2026 residential education 4.27 mills)", url: "https://www.saskatoon.ca/sites/default/files/media/documents/2026-Guide%20to%20tax-web%20FINAL.pdf"}
+  - {label: "City of Saskatoon, 2024 property tax notice guide (residential taxable at 80% of assessed value)", url: "https://www.saskatoon.ca/sites/default/files/documents/assessment-tax-tool/2024-Guide%20to%20tax-web-FINAL.pdf"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
 

@@ -12,7 +12,7 @@ basicPersonalAmount: 22769
 dividendTaxCredit: {eligible: 0.0812, nonEligible: 0.0218}
 spouseAmount: {max: 22769, threshold: 0}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.0066, city: Calgary}
+propertyTax: {rate: 0.0066499, city: Calgary}   # residential city 0.0038906 + provincial education 0.0027593
 # Fuel tax on gasoline, $ per litre. The fuel tax relief program sets the rate each quarter from the price of WTI
 # crude: the full 13¢ until September 30, 2026, then nil from October 1 (WTI averaged over US$90).
 fuelTax:
@@ -59,7 +59,7 @@ sources:
   - {"label": "2026 Alberta Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1ab/td1ab-26e.pdf"}
   - {label: "Alberta Personal Income Tax Act, section 30.2(2) and (4) (child-count reduction rates and combined annual minimum)", url: "https://kings-printer.alberta.ca/documents/Acts/A30.pdf"}
   - {label: "Alberta, Child and Family Benefit (July 2026–June 2027 maxima, thresholds and working phase-in)", url: "https://www.alberta.ca/alberta-child-and-family-benefit"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of Calgary, property tax rates and bill calculation: 2026 residential total 0.0066499", url: "https://www.calgary.ca/property-owners/taxes/bill-rate-calculation.html"}
   - {label: "Alberta Treasury Board and Finance, Historical fuel tax rates (September 22, 2026)", url: "https://open.alberta.ca/dataset/7769b631-d034-4690-9b3c-f9b1b00e2dfb/resource/30ef4caa-9321-4085-9a0e-0a606c2dacd2/download/tbf-tra-historical-fuel-tax-rates.pdf"}
   - {label: "Alberta, Tax, levy, and prescribed interest rates (fuel tax from October 1, 2026)", url: "https://www.alberta.ca/about-tax-levy-rates-prescribed-interest-rates"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}

@@ -29,7 +29,10 @@ quebec:
   # The 2026 Schedule B is not yet available; see docs/verification/188-qc-living-alone.md.
   livingAlone: {max: 2172, rate: 0.1875, threshold: 42955, estimated: true}
 salesTax: {rate: 0.14975, label: "5% GST + 9.975% QST"}
-propertyTax: {rate: 0.0090, city: Montreal, note: school tax may be extra}
+# Estimated: the 2025 estimate 0.6675 per $100 x (1 + 3.8% average residential tax increase)
+# / (1 + 9.6% average value growth for 5-or-fewer-dwelling homes on the 2026 roll) = 0.6322.
+# The official 2026 rate table could not be retrieved; municipal taxes only. See docs/verification/87-city-property-tax.md.
+propertyTax: {rate: 0.006322, city: Montreal, note: school tax may be extra, estimated: true}
 # Fuel tax on gasoline, $ per litre: Quebec's 19.2¢, plus the 3¢ ARTM tax in the Montreal region. Quebec's
 # cap-and-trade cost in the pump price isn't a tax and isn't counted.
 fuelTax:
@@ -99,7 +102,9 @@ sources:
   - {label: "Finances Quebec, 2025 and 2026 childcare expense limits and income rates, Tables 3 and 5", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf"}
   - {label: "Revenu Québec, 2026 tax rates", url: "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/"}
   - {label: "CGTSIM, Understanding school tax (Montreal school tax is billed separately by the CGTSIM)", url: "https://www.cgtsim.qc.ca/en/understanding-school-tax/"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "Ville de Montréal, 2026 budget release (average residential property tax increase 3.8%)", url: "https://montreal.ca/communiques-de-presse/depot-du-budget-2026-et-du-pdi-2026-2035-ladministration-martinez-ferrada-assume-ses-responsabilites"}
+  - {label: "Ville de Montréal, 2026-2028 assessment rolls release (homes of five dwellings or fewer up 9.6%)", url: "https://montreal.ca/communiques-de-presse/depot-des-roles-devaluation-fonciere-de-lagglomeration-de-montreal-pour-2026-2027-2028"}
+  - {label: "Ville de Montréal, 2025 Tax Rates by borough (base for the 2026 estimate; archived September 16, 2025)", url: "http://web.archive.org/web/20250916021325id_/https://mtl.ged.montreal.ca/constellio/resource/6cff634d-2d3e-4e1a-932d-bf99c72ae516/annotation%3Dfalse%3BcacheRandomizer%3D-3596638246420940998%3BcontentId%3D00000098394%3BjpegConversion%3Dfalse%3BmetadataCode%3Dcontent%3Bpreview%3Dfalse%3BrecordId%3D00000098388%3Bthumbnail%3Dfalse%3Bversion%3D1.0%3Bz-filename%3D2025_tax_rates.pdf"}
   - {label: "ARTM, Budget 2026 (ARTM gasoline tax: $0.03 a litre in its territory)", url: "https://www.artm.quebec/wp-content/uploads/2025/12/RP_Budget_2026.pdf"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}

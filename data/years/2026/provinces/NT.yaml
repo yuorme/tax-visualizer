@@ -12,7 +12,7 @@ dividendTaxCredit: {eligible: 0.115, nonEligible: 0.06}
 spouseAmount: {max: 18198, threshold: 0}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.0100, city: "Yellowknife (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+propertyTax: {rate: 0.00955, city: Yellowknife}   # residential 6.65 municipal + 2.90 school mills
 propertyRelief:
   - program: nwt-yellowknife-senior-property-relief
     name: Yellowknife seniors' property tax relief
@@ -38,6 +38,8 @@ childBenefit:
     fullUpTo: 30000
     endsAt: 80000
 sources:
+  - {label: "Yellowknife By-law 5137, 2026 Municipal Tax Levy (residential 6.65 mills)", url: "https://www.yellowknife.ca/sites/default/files/2026-07/By-law%20No.%205137.pdf"}
+  - {label: "Yellowknife By-law 5138, 2026 School Tax Levy (residential 2.90 mills)", url: "https://www.yellowknife.ca/sites/default/files/2026-07/By-law%20No.%205138.pdf"}
   - {label: "Yellowknife By-law 4207, s.8 (half the eligible bill, municipal cap)", url: "https://www.yellowknife.ca/sites/default/files/bylaws/6d2daf6e-ba0b-46ea-9077-ca152d7c1b47.pdf"}
   - {label: "NWT Senior Citizens and Disabled Persons Property Tax Relief Act, ss.1–3 (age, co-owners, equal territorial payment)", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-and-disabled-persons-property-tax-relief/senior-citizens-and-disabled-persons-property-tax-relief.a.pdf"}
   - {label: "Yellowknife 2026 Property Tax Guide, p.5 (combined annual relief)", url: "https://www.yellowknife.ca/2026-property-tax-guide"}

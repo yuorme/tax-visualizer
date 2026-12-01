@@ -17,7 +17,7 @@ lowIncomeReduction:
   # fit: 21,920 + 802 / 0.03 and 21,920 + 1,604 / 0.03)
   params: {amount: 802, rate: 0.03, threshold: 21920}
 salesTax: {rate: 0.15, label: "15% HST"}
-propertyTax: {rate: 0.0136, city: Moncton, estimated: true}   # carried over from 2026 (estimated); not checked against 2025 municipal rates
+propertyTax: {rate: 0.013614, city: Moncton}   # owner-occupied: municipal rate only (provincial rate is zero)
 childBenefit:
   name: NB Child Tax Benefit
   program: nb-child-tax-benefit
@@ -51,7 +51,8 @@ sources:
   - {label: "CRA, 2025 tax rates and income brackets", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/last-year.html"}
   - {label: "CRA, T4114 (NB child tax benefit and working income supplement, July 2025 to June 2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-25e.pdf"}
   - {label: "CRA, RC4210 (NB HST credit, 2025-2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-25e.txt"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate, carried over to 2025)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of Moncton, budget information: 2025 tax rate $1.3614 per $100", url: "https://www.moncton.ca/en/budget"}
+  - {label: "New Brunswick, Summary of Tax Expenditures 2024: residential property tax credit implements the zero provincial rate on owner-occupied homes", url: "https://www2.gnb.ca/content/dam/gnb/Departments/fin/pdf/Taxes-Impots/summary-nb-tax-expenditures-2024.pdf"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Statistics Canada 25-10-0060-01 household energy consumption, selected CSV rows"
