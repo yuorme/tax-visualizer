@@ -27,7 +27,129 @@ const box = (p, selector) =>
     return { top, bottom, left, right };
   });
 
+async function showSaved(p, name, id) {
+  const state = await saved(p);
+  const results = await p.textContent("#detail-body");
+  await p.getByRole("button", { name: `Show ${name}`, exact: true }).click();
+  await settle(p);
+  assert.equal((await topicState(p)).level, "advanced");
+  assert.equal(await p.evaluate(() => document.activeElement.id), id);
+  assert.equal(await saved(p), state, "Show preserves the scenario");
+  assert.equal(await p.textContent("#detail-body"), results, "Show preserves results");
+}
+
 export const LAYOUT_STEPS = [
+  [
+    "layout: shared manual scenarios retain their portfolio settings in Advanced",
+    async p => {
+      await fresh(p);
+      await openTopic(p, "income", "advanced");
+      await p.click("#invest-view-portfolio");
+      await type(p, "#pf-value", "100000");
+      await type(p, "#pf-yield", "7");
+      await p.click("#invest-view-manual");
+      await setLevel(p, "basic");
+      const values = [
+        { label: "Portfolio value", saved: true, show: true },
+        { label: "Average yield", saved: true, show: true },
+      ];
+      assert.deepEqual((await advancedNotice(p))?.values, values);
+      await p.evaluate(() => localStorage.clear());
+      await p.reload();
+      await settle(p);
+      assert.equal((await topicState(p)).level, "advanced", "recipient opens at Advanced");
+      assert.deepEqual((await advancedNotice(p))?.values, values);
+      await showSaved(p, "Average yield", "pf-yield");
+      assert.equal(await p.inputValue("#pf-yield"), "7");
+      assert.equal(await p.getAttribute("#invest-view-manual", "aria-pressed"), "true");
+    },
+  ],
+  [
+    "layout: Show exposes a saved manual dividend or owner bill without changing modes",
+    async p => {
+      await fresh(p);
+      await openTopic(p, "income", "advanced");
+      await type(p, "#fd", "2500");
+      await p.click("#invest-view-portfolio");
+      await setLevel(p, "basic");
+      await showSaved(p, "Foreign dividends", "fd");
+      assert.equal(await p.inputValue("#fd"), "2,500");
+      assert.equal(await p.getAttribute("#invest-view-portfolio", "aria-pressed"), "true");
+      await openTopic(p, "home", "advanced");
+      await type(p, "#property-tax-bill", "3500");
+      await p.click('[data-tenure="rent"]');
+      await setLevel(p, "basic");
+      await showSaved(p, "Your annual property tax", "property-tax-bill");
+      assert.equal(await p.inputValue("#property-tax-bill"), "3,500");
+      assert.equal(await p.getAttribute('[data-tenure="rent"]', "aria-pressed"), "true");
+      assert.equal(await p.isVisible("#hv"), false, "other owner fields stay hidden");
+    },
+  ],
+  [
+    "layout: the stop date counts only when complete and covered by payroll",
+    async p => {
+      await fresh(p);
+      await openTopic(p, "retirement", "advanced");
+      await type(p, "#ret-birth-year", "1960");
+      await p.selectOption("#ret-birth-month", "1");
+      await type(p, "#ret-cppStop-year", "2025");
+      const stop = p.getByRole("listitem").filter({ hasText: "CPP stop form delivered" });
+      await setLevel(p, "basic");
+      assert.equal(await stop.locator(".saved-tag").isVisible(), true, "year alone is a draft");
+      await setLevel(p, "advanced");
+      await p.selectOption("#ret-cppStop-month", "6");
+      await setLevel(p, "basic");
+      assert.equal(await stop.isVisible(), true);
+      assert.equal(await stop.locator(".saved-tag").isVisible(), false, "whole date reaches payroll");
+      await type(p, "#ret-birth-year", "2015");
+      assert.equal(await stop.locator(".saved-tag").isVisible(), true, "ordinary youth payroll ignores the date");
+    },
+  ],
+  [
+    "layout: Basic includes pension start and municipal rate; renter relief is Advanced",
+    async p => {
+      await fresh(p);
+      await openTopic(p, "retirement", "basic");
+      await type(p, "#ret-birth-year", "1960");
+      await p.selectOption("#ret-birth-month", "1");
+      assert.equal(await p.isVisible("#ret-pensionSince-month"), true);
+      assert.equal(await p.isVisible("#ret-cppStop-month"), false);
+      await openTopic(p, "home", "basic");
+      assert.equal(await p.isVisible("#pr-rate"), true);
+      assert.equal(await p.isVisible("#property-tax-bill"), false);
+      await p.selectOption("#tax-year", "2024");
+      await p.selectOption("#home", "ON");
+      await p.click('[data-tenure="rent"]');
+      await settle(p);
+      assert.equal(await p.isVisible("#survivor-allowance"), false);
+      await setLevel(p, "advanced");
+      assert.equal(await p.isVisible("#survivor-allowance"), true);
+    },
+  ],
+  [
+    "layout: desktop history stays in view beside December pay",
+    async p => {
+      const original = p.viewportSize();
+      if (original.width < DESKTOP) return;
+      await p.setViewportSize({ width: 1280, height: 800 });
+      try {
+        await fresh(p);
+        await p.click("#view-history");
+        await openTopic(p, "retirement", "advanced");
+        await type(p, "#ret-birth-year", "1960");
+        await p.selectOption("#ret-birth-month", "1");
+        await p.click('[data-ret-pay="month"]');
+        await p.focus("#ret-weight-11");
+        await settle(p);
+        const pane = await box(p, "#results");
+        const field = await box(p, "#ret-weight-11");
+        assert.ok(field.top >= 0 && field.bottom <= 800 && field.right < pane.left, "December pay is beside history");
+        assert.ok(pane.top >= 0 && pane.bottom <= 800, `history pane at ${pane.top} to ${pane.bottom}`);
+      } finally {
+        await p.setViewportSize(original);
+      }
+    },
+  ],
   [
     "layout: a new visit opens Other income at Basic, with no accessibility violations",
     async p => {

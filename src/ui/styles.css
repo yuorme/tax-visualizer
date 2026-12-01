@@ -624,7 +624,7 @@ tfoot tr:last-child td {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 }
 /* Portfolio view: dividends come from the portfolio. Gains and the withholding rate still apply, so they stay. */
-.invest-grid.portfolio-view .manual-only {
+.invest-grid.portfolio-view .manual-only:not(.inspected-field, .inspected-field *) {
   display: none;
 }
 /* The value gets the wider column: a full eight-digit amount has to fit beside the yield on a 375px phone. */
@@ -2223,8 +2223,11 @@ body[data-calculating="true"] #calculation-status {
   border-radius: 12px;
   background: var(--surface);
 }
-.results:has(#history-view:not([hidden])) {
-  position: static;
+@media (min-width: 860px) and (min-height: 461px) {
+  .results:has(#history-view:not([hidden])) {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+  }
 }
 .results h2,
 .scenario-head h2,
@@ -2326,6 +2329,22 @@ body[data-calculating="true"] #calculation-status {
 #level-tools[hidden],
 #advanced-note[hidden] {
   display: none;
+}
+/* Show can focus a retained field while its part of the scenario is inactive. Open just the path to that field
+   for the duration of focus. The hidden attributes still describe which controls apply to the calculation. */
+#scenario-inputs .tab-panel [hidden]:has(.inspected-field) {
+  display: contents;
+}
+#scenario-inputs [hidden]:has(.inspected-field) :not(:has(.inspected-field), .inspected-field, .inspected-field *) {
+  display: none;
+}
+#scenario-inputs .inspected-field[hidden] {
+  display: grid;
+}
+.inspected-field::before {
+  content: "Saved";
+  color: var(--muted);
+  font-size: 12px;
 }
 .control .tab-panel .field,
 .tab-panel select,
@@ -2629,6 +2648,9 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
     padding: 12px 14px 6px;
     margin-bottom: 12px;
     box-shadow: 0 3px 8px #0001;
+  }
+  .results:has(#history-view:not([hidden])) {
+    position: static;
   }
   html {
     scroll-padding-top: var(--pin-height, 0px);

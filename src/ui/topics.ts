@@ -22,8 +22,8 @@ const ADVANCED: Partial<Record<Topic, string>> = {
   income:
     "Advanced adds portfolio entry, non-eligible and foreign dividends, and the tax withheld abroad. Values set there still count at Basic, and are named here.",
   retirement:
-    "Advanced adds the CPP/QPP pension start, stop and restart dates, and monthly pay timing. Values set there still count at Basic, and are named here.",
-  home: "Advanced adds the municipal rate, your actual property tax bill and the property-tax relief details. Values set there still count at Basic, and are named here.",
+    "Advanced adds CPP/QPP stop and restart dates and monthly pay timing. Values set there still count at Basic, and are named here.",
+  home: "Advanced adds your actual property tax bill and the property-tax relief details. Values set there still count at Basic, and are named here.",
   driving: "Advanced adds your vehicle's fuel efficiency. A value set there still counts at Basic, and is named here.",
 };
 
@@ -57,7 +57,7 @@ export function applies(el: HTMLElement) {
   return true;
 }
 /** Whether the field is on screen: shown at this level, for this adult, and not folded inside a closed disclosure. */
-const onScreen = (el: HTMLElement | null) => !!el?.checkVisibility() && !el.closest("details:not([open])");
+const onScreen = (el: HTMLElement) => el.checkVisibility() && !el.closest("details:not([open]), .inspected-field");
 
 export class TopicEditor {
   topic: Topic = "income";
@@ -137,29 +137,30 @@ export class TopicEditor {
           saved.textContent = "Saved";
           item.append(" ", saved);
         }
-        // A field its own conditions hide (relief for another province, say) can't be shown until they change.
-        if ((v.owner !== undefined && v.owner !== this.active()) || applies(byId(v.id))) {
-          const show = document.createElement("button");
-          show.type = "button";
-          show.className = "linkbtn";
-          show.dataset.show = String(i);
-          show.textContent = "Show";
-          show.setAttribute("aria-label", `Show ${v.label}`);
-          item.append(" ", show);
-        }
+        const show = document.createElement("button");
+        show.type = "button";
+        show.className = "linkbtn";
+        show.dataset.show = String(i);
+        show.textContent = "Show";
+        show.setAttribute("aria-label", `Show ${v.label}`);
+        item.append(" ", show);
         return item;
       }),
     );
   }
 
-  /** Opens the value's level and adult, unfolds its disclosures and focuses it (or the Advanced button, when the
-   *  value's own field is hidden because it doesn't apply yet). */
+  /** Show the original input, including an inactive draft, without changing which inputs reach the calculation. */
   private show(value: AdvancedValue) {
     this.levels.set(this.topic, true);
     if (value.owner !== undefined && value.owner !== this.active()) this.select(value.owner);
     const field = byId(value.id);
     for (let d = field.closest("details"); d; d = d.parentElement?.closest("details") ?? null) d.open = true;
     this.render();
-    (field.checkVisibility() ? field : byId("advanced-level")).focus();
+    if (!field.checkVisibility()) {
+      const group = field.closest(".field");
+      group?.classList.add("inspected-field");
+      field.addEventListener("blur", () => group?.classList.remove("inspected-field"), { once: true });
+    }
+    field.focus();
   }
 }

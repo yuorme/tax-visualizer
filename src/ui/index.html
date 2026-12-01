@@ -114,7 +114,7 @@
           </div>
         </section>
       </section>
-      <section class="control" aria-label="Scenario inputs">
+      <section class="control" id="scenario-inputs" aria-label="Scenario inputs">
         <div class="scenario-head"><h2>Your scenario</h2></div>
         <fieldset class="people" id="people" aria-label="Household members">
         </fieldset>
@@ -301,7 +301,7 @@
                 <select id="ret-birth-month" class="wh-select"></select>
               </div>
             </div>
-            <div id="ret-more" class="advanced-fields" hidden>
+            <div id="ret-more" hidden>
               <div class="care-grid ret-grid">
                 <div class="field" id="ret-pensionSince-field">
                   <div class="lbl-row"><span class="lbl" id="ret-pensionSince-label">Pension since</span><button type="button" class="info" data-note="retirementPension" aria-label="About the pension start month">i</button>
@@ -310,28 +310,28 @@
                     </div>
                   </fieldset>
                 </div>
-                <div class="field" id="ret-cppStop-field">
+                <div class="field advanced-fields" id="ret-cppStop-field">
                   <div class="lbl-row"><span class="lbl" id="ret-cppStop-label">CPP stop form delivered</span><button type="button" class="info" data-note="retirementCpp" aria-label="About CPP stop and restart forms">i</button>
                   </div>
                   <fieldset class="ret-date" aria-labelledby="ret-cppStop-label"><select id="ret-cppStop-month" class="wh-select" data-ret-date="cppStop" data-ret-part="month" aria-label="CPP stop form delivered: month"></select><div class="money sm"><input id="ret-cppStop-year" data-ret-date="cppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP stop form delivered: year">
                     </div>
                   </fieldset>
                 </div>
-                <div class="field" id="ret-cppRestart-field">
+                <div class="field advanced-fields" id="ret-cppRestart-field">
                   <div class="lbl-row"><span class="lbl" id="ret-cppRestart-label">CPP restart form delivered</span>
                   </div>
                   <fieldset class="ret-date" aria-labelledby="ret-cppRestart-label"><select id="ret-cppRestart-month" class="wh-select" data-ret-date="cppRestart" data-ret-part="month" aria-label="CPP restart form delivered: month"></select><div class="money sm"><input id="ret-cppRestart-year" data-ret-date="cppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="CPP restart form delivered: year">
                     </div>
                   </fieldset>
                 </div>
-                <div class="field" id="ret-qppStop-field">
+                <div class="field advanced-fields" id="ret-qppStop-field">
                   <div class="lbl-row"><span class="lbl" id="ret-qppStop-label">QPP stop form delivered</span><button type="button" class="info" data-note="retirementQpp" aria-label="About QPP stop and restart forms">i</button>
                   </div>
                   <fieldset class="ret-date" aria-labelledby="ret-qppStop-label"><select id="ret-qppStop-month" class="wh-select" data-ret-date="qppStop" data-ret-part="month" aria-label="QPP stop form delivered: month"></select><div class="money sm"><input id="ret-qppStop-year" data-ret-date="qppStop" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP stop form delivered: year">
                     </div>
                   </fieldset>
                 </div>
-                <div class="field" id="ret-qppRestart-field">
+                <div class="field advanced-fields" id="ret-qppRestart-field">
                   <div class="lbl-row"><span class="lbl" id="ret-qppRestart-label">QPP restart form delivered</span>
                   </div>
                   <fieldset class="ret-date" aria-labelledby="ret-qppRestart-label"><select id="ret-qppRestart-month" class="wh-select" data-ret-date="qppRestart" data-ret-part="month" aria-label="QPP restart form delivered: month"></select><div class="money sm"><input id="ret-qppRestart-year" data-ret-date="qppRestart" data-ret-part="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="Year" aria-label="QPP restart form delivered: year">
@@ -339,16 +339,16 @@
                   </fieldset>
                 </div>
               </div>
-              <div class="sub-row">
+              <div class="sub-row advanced-fields">
                 <fieldset class="seg" aria-label="Pay timing">
                   <button type="button" data-ret-pay="even" aria-pressed="true">Even</button>
                   <button type="button" data-ret-pay="month" aria-pressed="false">By month</button>
                 </fieldset>
                 <button type="button" class="info" data-note="retirementPay" aria-label="About pay timing">i</button>
               </div>
-              <div class="ret-months" id="ret-months" hidden>
+              <div class="ret-months advanced-fields" id="ret-months" hidden>
               </div>
-              <div class="pr-note" id="ret-pay-status" role="status" hidden>
+              <div class="pr-note advanced-fields" id="ret-pay-status" role="status" hidden>
               </div>
             </div>
             <div class="pr-note ret-status" id="retirement-status" role="status" hidden>
@@ -465,7 +465,7 @@
                 <div class="scale" data-for="hv-range" data-ticks="0,500000,1000000,1500000,2000000,2500000" aria-hidden="true">
                 </div>
               </div>
-              <div class="field advanced-fields">
+              <div class="field">
                 <div class="lbl-row"><label class="lbl" for="pr-rate">Municipal rate</label>
                 </div>
                 <div class="money md"><input id="pr-rate" inputmode="decimal" autocomplete="off" value="0.76"><span class="per">% a year</span>
@@ -504,7 +504,7 @@
                 <div class="lbl-row"><span class="lbl">No in-scope property relief identified</span><button type="button" class="info" id="relief-tip-none" data-tip="No provincial senior property grant or renter-credit age increment, or senior grant for Moncton or Charlottetown, was identified. Repayable deferrals forgive no tax and are excluded. PE's ordinary resident credit is already embedded in the reference rate and is not subtracted again. Other municipalities may have local programs." aria-label="About New Brunswick and PE property relief coverage">i</button>
                 </div>
               </div>
-              <div class="field" id="relief-survivor-field" hidden>
+              <div class="field advanced-fields" id="relief-survivor-field" hidden>
                 <div class="lbl-row"><label class="lbl" for="survivor-allowance">Receives Allowance for the Survivor</label><button type="button" class="info" id="relief-tip-survivor" data-tip="Select only if an owner or qualifying co-operative member aged 60–64 receives Allowance for the Survivor from Service Canada, confirmed by a federal letter. This single attestation applies to NS's seniors' rebate from 2021, St. John's city reduction from 2019, and Toronto's co-operative grant in 2024. Ordinary spousal Allowance is separate: NS and Toronto test its calculated federal entitlement, while St. John's does not accept it. This does not calculate Survivor Allowance cash or add it to income. Age comes from the senior editor. Registered ownership and principal residence are assumed for owners; co-operative conditions require separate confirmation." aria-label="About Survivor Allowance receipt for property relief">i</button>
                 </div>
                 <input type="checkbox" id="survivor-allowance">

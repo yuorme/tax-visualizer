@@ -56,8 +56,6 @@ import { provinceFlags, setProvinceFlag } from "./province-flags.ts";
 import {
   normalizeRetirement,
   normalizeRetirements,
-  payHasTotal,
-  RETIREMENT_DATES,
   type Retirement,
   type RetirementHistory,
   retirementActive,
@@ -826,17 +824,36 @@ function advancedValues(): AdvancedValues {
   for (const [i, person] of people.entries()) {
     const portfolio = portfolioOf(i);
     const inPortfolio = portfolio?.view === "portfolio";
-    if (inPortfolio) add("income", "pf-value", portfolio.value > 0, "Portfolio entry", i);
+    if (portfolio) {
+      if (portfolio.value || inPortfolio || portfolio.other !== null)
+        add("income", "pf-value", inPortfolio && portfolio.value > 0, "Portfolio value", i);
+      const defaults = defaultPortfolio(PORTFOLIO);
+      for (const [key, id] of PF_PERCENTS)
+        if (portfolio[key] !== defaults[key]) add("income", id, inPortfolio && portfolio.value > 0, undefined, i);
+    }
     // Manual dividends are kept while the portfolio replaces them, so they still need naming.
     if (person.nd) add("income", "nd", !inPortfolio, "Non-eligible dividends", i);
     if (person.fd) add("income", "fd", !inPortfolio, "Foreign dividends", i);
     const entry = retirementOf(i);
     if (!entry) continue;
-    for (const key of RETIREMENT_DATES)
-      if (entry[key].year !== null || entry[key].month !== null)
-        add("retirement", `ret-${key}-month`, retirementActive(entry), $(`ret-${key}-label`).textContent ?? key, i);
-    if (entry.weights)
-      add("retirement", "ret-weight-0", retirementActive(entry) && payHasTotal(entry.weights), "Monthly pay timing", i);
+    const payroll = engine[i].employeePayroll;
+    for (const [key, included] of [
+      ["cppStop", payroll?.cppElection?.stop],
+      ["cppRestart", payroll?.cppElection?.restart],
+      ["qppStop", payroll?.qppElection?.stop],
+      ["qppRestart", payroll?.qppElection?.restart],
+    ] as const) {
+      const date = entry[key];
+      if (date.year !== null || date.month !== null)
+        add(
+          "retirement",
+          `ret-${key}-${date.month === null ? "year" : "month"}`,
+          !!included,
+          $(`ret-${key}-label`).textContent ?? key,
+          i,
+        );
+    }
+    if (entry.weights) add("retirement", "ret-weight-0", !!payroll?.monthlyEarningsWeights, "Monthly pay timing", i);
   }
   if (whRate !== TREATY_WH)
     add(
@@ -846,7 +863,7 @@ function advancedValues(): AdvancedValues {
     );
   const owner = tenure === "own";
   if (propertyTaxBill !== null) add("home", "property-tax-bill", owner);
-  if (propOverride !== null) add("home", "pr-rate", owner && propertyTaxBill === null && homeValue > 0);
+
   // Relief facts count while their field applies: the home province's programs this year, for this tenure.
   const relief = (id: string) => add("home", id, applies($(id)));
   if (propertyBillBasis === "net") relief("property-bill-basis");
