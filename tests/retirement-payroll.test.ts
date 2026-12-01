@@ -146,8 +146,52 @@ test("malformed timing fails instead of silently choosing a contribution period"
     { employeePayroll: { monthlyEarningsWeights: [NaN, ...Array<number>(11).fill(1)] } },
     { employeePayroll: { retirementPensionSince: { year: 2025, month: 0 } } },
     { employeePayroll: { qppElection: { stop: { year: 2025, month: 13 } } } },
+    {
+      employeePayroll: {
+        qppElection: { stop: { year: 2025, month: 5 }, pensionPayableFrom: { year: 2025, month: 0 } },
+      },
+    },
   ])
     assert.throws(() => payrollOf(fed, null, { ...good, ...bad }), RangeError);
+});
+
+test("May QPP delivery accepts entitlement through June only, independently of the CPP receipt test", () => {
+  const y = years[2025];
+  const qc = y.provinces.find(p => p.code === "QC");
+  assert.ok(qc);
+  const stop = { year: 2025, month: 5 };
+  const retirementPensionSince = { year: 2025, month: 6 };
+  const person = { ...blank(60000), age: 66, birthMonth: 1 };
+  const payroll = { retirementPensionSince, qppElection: { stop }, cppElection: { stop } };
+  const legacy = employeeRetirementPayrollOf(y.federal, qc, { ...person, employeePayroll: payroll });
+  assert.ok(legacy);
+  assert.equal(legacy.retirement.election, "ineligible-stop");
+  assert.equal(legacy.base + legacy.enh, 3616);
+  for (const month of [4, 5, 6, 7]) {
+    const x = {
+      ...person,
+      employeePayroll: { ...payroll, qppElection: { stop, pensionPayableFrom: { year: 2025, month } } },
+    };
+    const qpp = employeeRetirementPayrollOf(y.federal, qc, x);
+    assert.ok(qpp);
+    assert.equal(qpp.retirement.election, month <= 6 ? "stopped" : "ineligible-stop");
+    assert.equal(qpp.base + qpp.enh, month <= 6 ? 1376 : 3616);
+    assert.equal(employeeRetirementPayrollOf(y.federal, null, x)?.retirement.election, "ineligible-stop");
+  }
+});
+
+test("next-month entitlement preserves the QPP age and introduction boundaries", () => {
+  for (const year of [2023, 2024]) {
+    const y = loadYear(year);
+    const qc = y.provinces.find(p => p.code === "QC");
+    assert.ok(qc);
+    const qppElection = { stop: { year, month: 5 }, pensionPayableFrom: { year, month: 6 } };
+    const person = { ...blank(60000), age: 65, birthMonth: 5, employeePayroll: { qppElection } };
+    const atBirthday = employeeRetirementPayrollOf(y.federal, qc, person);
+    assert.equal(atBirthday?.retirement.election, year === 2024 ? "stopped" : "ineligible-stop");
+    const beforeBirthday = employeeRetirementPayrollOf(y.federal, qc, { ...person, birthMonth: 6 });
+    assert.equal(beforeBirthday?.retirement.election, "ineligible-stop");
+  }
 });
 
 test("defaults retain exact legacy payroll in all years; equal weights preserve full-year contributions", () => {

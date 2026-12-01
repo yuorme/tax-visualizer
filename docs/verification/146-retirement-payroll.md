@@ -2,13 +2,14 @@
 
 The engine supports retirement-age employee payroll in the **2019–2026 data**. The historical back-fill is audited in
 [the #239 verification note](239-history/README.md); the original implementation below audits 2025–2026.
-The page inputs are implemented. This does not implement age/pension credits (#17), retirement pension income,
+The page implements the original receipt-based inputs. Issue #270 adds an engine input for QPP pension entitlement.
+The original payroll feature does not implement age/pension credits (#17), retirement pension income,
 OAS/GIS (#18/#19), or self-employment (#14). Existing inputs without the new fields retain their exact
 calculation, including all historical years and their locked fixtures.
 
 ## Evidence and coverage
 
-All evidence was read from the repository cache; no publication was fetched during this implementation.
+The original #146 implementation used the repository cache. For #270 we re-fetched the enacted statute (see below).
 The filenames below are relative to `docs/verification/138-senior-credit-rules/sources/` unless specified.
 Their headers record the original official URL, retrieval date and hash.
 
@@ -91,12 +92,13 @@ No 2026 CCB value is asserted by this audit: the independent benefit examples us
   contributing months (March–October); keeping only the latest stop would incorrectly give ten.
 - Each plan owns its election. CPP uses CPT30, QPP uses RR-50-V. Receiving a QPP pension can qualify a
   CPP election, and vice versa; neither election supplies the other plan's election.
-- Election-month inputs attest receipt of the pension by the delivery date and delivery after the
-  birthday where relevant. QPP requires the day **after** the 65th birthday; a December 31 birthday
+- When qualifying through receipt, election-month inputs attest receipt of the pension by delivery.
+  The separate QPP payable-date input is described below. Delivery also attests to meeting the day-level
+  birthday condition where relevant. RR-50-V specifies the day **after** the 65th birthday; a December 31 birthday
   cannot produce a December RR-50 delivery. Without days, the UI must explain this attestation and
   record January for that case. A CPP election in the 70th birthday month is unnecessary for the
   calculated stop and is treated as ineligible under this after-birthday convention.
-- Underage, premature, non-recipient and pre-introduction QPP stop elections are ignored, with
+- Underage, premature and pre-introduction QPP stops, and stops without qualifying pension timing, are ignored, with
   `election: "ineligible-stop"` in the breakdown. An invalid same-year (or earlier) revocation leaves
   a valid stop in force and reports `"ineligible-restart"`. The status describes election validity,
   not whether it has already taken effect; inspect `contributoryMonths` for the selected year's effect.
@@ -133,6 +135,74 @@ The new types are already re-exported by the existing `export *` in `src/engine/
 The UI branch must preserve every field in saved-state/URL serialization and history inputs. This branch
 owns neither UI nor codec files. The employee timing object is a deliberate seam for #14: self-employment
 must have its own income, elections and contribution calculation, never reuse this timing automatically.
+
+## QPP pension payable at delivery or the following month (#270)
+
+**Decision.** The 2024–2026 employee QPP program accepts an optional
+`employeePayroll.qppElection.pensionPayableFrom: { year, month }`. It records the first calendar month
+of continuous entitlement to a CPP or QPP retirement pension. A stop qualifies through either receipt by
+delivery (the existing test) or a pension payable by delivery or in the next calendar month. When payable
+from the delivery month itself, the caller attests the pension was payable at delivery. Each date documents
+its own fact. A June first payment alone supplies no entitlement date for a May delivery. CPP continues to
+use receipt by delivery. The existing program already covers the full election period from 2024, so this
+additional input needs no annual data or program change. Historical wages remain compulsory through 2023.
+
+Section 50.0.2(b) of the Act respecting the Québec Pension Plan allows the following-month entitlement.
+Its third paragraph makes the stop effective on the first day of the month after sending the employer
+the form. The age test and the existing 2024 delivery-year floor still apply, including the unresolved
+December 2023 transition described in the historical note. The statute governs the payable-date option.
+RR-50-V describes current receipt. Re-fetching the enactment with `npm run fetch-source` reproduced the
+original PDF hash and the cached pages. [2024, c. 11, s. 162, pp. 131–132](2024/sources/239-qc-election-law.txt)
+and [section 9 and the historical review](239-history/QC.md).
+
+**Independent boundary calculations.** The new Quebec goldens use age 66 and $60,000 earned in twelve
+$5,000 payments. For the same worker in the year after December delivery, age is 67. Schedule U uses the
+full $3,500 exemption. All these earnings are below YMPE, so annual QPP is pensionable wages less the
+exemption (floored at zero), times the combined base and first additional rates. The existing independent
+worksheets also check the components. [2024 rates and forms](239-history/QC.md),
+[2025 Schedule U](2025/sources/qc-schedule-u-2025.txt) and
+[T4127 for 2025–2026 rates](138-senior-credit-rules/sources/t4127-2026.txt).
+
+| Delivery and entitlement | Contributing wages and annual QPP |
+| --- | --- |
+| June 2024 delivery, already payable in June | Through June, ($30,000 − $3,500) × 6.4% = $1,696. |
+| April 2025 delivery, payable in June | Two months early. Full year, ($60,000 − $3,500) × 6.4% = $3,616. |
+| May 2025 delivery, payable in June (#270) | Through May, ($25,000 − $3,500) × 6.4% = $1,376 ($1,161 base + $215 enhanced). |
+| May 2025 delivery, payable in July | Moving entitlement one month later gives full-year QPP of $3,616. |
+| December 2025 delivery, payable in January 2026 | Valid at delivery. All 2025 wages count ($3,616). January effect leaves $0 for 2026. |
+| May 2026 delivery, payable in June | Through May, ($25,000 − $3,500) × 6.3% = $1,354.50. |
+
+**Review-round goldens.** Three further cases lock paths that the first round covered only by targeted assertions.
+Each was computed by hand from the cited rates before running the engine.
+
+- *2023 return, May 2024 delivery, June 2024 entitlement, no receipt date.* The 2023 program has no stop, so
+  wages stay compulsory for all twelve months. 2023 QPP is 5.4% base and 1% first additional on the full $3,500
+  exemption and a $66,600 YMPE: $56,500 × 5.4% = $3,051 base, $56,500 × 1% = $565 first additional, $3,616 in
+  all. The status still describes validity at delivery. At May 2024 the worker is 67, it is within the 2024
+  introduction year, and June is the month after delivery, so it reports `stopped`. Dropping the entitlement
+  date from the historical forwarding call turns it into `ineligible-stop`, which this case now rejects.
+- *Paired May 2025 delivery, April 2025 entitlement, June 2025 first payment, both plans' stops supplied.* The
+  inputs are identical in both provinces. In Quebec, entitlement already began before delivery, which
+  s. 50.0.2(b) accepts. The stop takes effect in June, so January–May count: ($25,000 − $3,500) × 5.4% = $1,161
+  base and $21,500 × 1% = $215 first additional, $1,376 in all. In Ontario, CPT30 requires receiving the pension
+  by delivery. The first payment arrives in June, after May, and the QPP entitlement date does not qualify a
+  CPP election. All twelve months count: ($60,000 − $3,500) × 4.95% = $2,796.75 base and $56,500 × 1% = $565
+  first additional, $3,361.75 in all (5.95% combined). The earnings stay below the 2025 YMPE of $71,300, so
+  neither case reaches the second additional contribution.
+
+Against the engine, three scratch mutations each failed exactly the matching new golden. These were: forwarding
+the historical election without its entitlement date, rejecting entitlement that began before delivery, and
+letting the QPP payable date qualify a CPP election. The second and third also fail the targeted May-delivery
+test. Sources: [2023 Quebec employer guide §4.1](2023/sources/239-qc-employer-guide.txt) (6.40%, $3,500, $66,600),
+[2025 Schedule U](2025/sources/qc-schedule-u-2025.txt) and
+[2025 federal Schedule 8](138-senior-credit-rules/sources/federal-s8-2025.txt) for the CPP rates.
+
+**UI follow-up.** In each person's QPP stop section, add an optional “CPP or QPP retirement pension payable
+from” year and month using the existing date control (years 1900–2100, January–December). With a complete
+stop and payable date, copy the pair to `qppElection.pensionPayableFrom`. Omit it for blank or partial input.
+Keep the current receipt field mapped to `retirementPensionSince`. Preserve both dates separately in saved
+state, share links and history. The tooltip should distinguish the first month of entitlement from the
+first payment and explain when a QPP stop takes effect.
 
 ## Calculation and annual settlement
 
