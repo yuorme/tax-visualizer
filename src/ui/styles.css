@@ -1713,6 +1713,21 @@ table.cmp .worse {
   display: flex;
   align-items: center;
 }
+@media (max-width: 400px) {
+  .ledgers {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -12px;
+  }
+  .bracket-ledger :is(th, td) {
+    padding-inline: 2px;
+  }
+  .bracket-ledger :is(th, td):first-child {
+    padding-inline-start: 5px; /* leave room for the active bracket stripe */
+  }
+  .bracket-ledger tbody td:first-child {
+    font-family: var(--font-body);
+  }
+}
 table {
   border-collapse: collapse;
   width: 100%;
