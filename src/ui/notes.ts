@@ -448,7 +448,7 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
   const abBenefit = prov("AB").childBenefit;
   const nsBenefit = prov("NS").childBenefit;
   const nwtBenefit = need(prov("NT").childBenefit, "NWT child benefit");
-  if (nwtBenefit.program !== "nwt-child-benefit" && nwtBenefit.program !== "nwt-child-benefit-age-groups")
+  if (nwtBenefit.program !== "nwt-child-benefit-age-groups")
     throw new Error("page notes: unsupported NWT child benefit");
   const nwt = nwtBenefit.params;
   const nlProgram = need(prov("NL").childBenefit, "NL child benefit");
@@ -492,7 +492,7 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
           `Nova Scotia pays annual amounts of ${list(nsBenefit.params.perChild.map(money))} for the first, second and each additional child below ${money(nsBenefit.params.fullBelow)} of family net income. From that threshold to below ${money(nsBenefit.params.partialBelow)}, the first child's amount stays whole and later children's amounts are paid at ${rate(nsBenefit.params.partialOtherRate)}. The benefit ends at the upper threshold.`,
         ]
       : []),
-    `${nwtBenefit.program === "nwt-child-benefit-age-groups" ? "The NWT benefit counts children under six and aged 6–17 separately, then adds the two annual table entitlements." : "The NWT benefit blends the age-specific table amounts by the share of children under six."} It pays the full amount up to ${money(nwt.fullUpTo)} of family net income and uses ${nwtBenefit.estimated ? "an estimated" : "the published"} straight-line taper to ${money(nwt.endsAt)}, where the benefit reaches zero.`,
+    `The NWT benefit counts children under six and aged 6–17 separately, then adds the two annual table entitlements. It pays the full amount up to ${money(nwt.fullUpTo)} of family net income and uses ${nwtBenefit.estimated ? "an estimated" : "the published"} straight-line taper to ${money(nwt.endsAt)}, where the benefit reaches zero.`,
     ...(nlProgram.program === "nl-child-benefit"
       ? [
           `Newfoundland and Labrador's child benefit uses ${nlProgram.estimated ? "an estimated" : "the published"} straight-line taper between ${money(nlProgram.params.fullUpTo)} and ${money(nlProgram.params.endsAt)} of family net income. Nunavut's uses the ${rate(nub.rateOneChild)} / ${rate(nub.rateMoreChildren)} rates in ${need(nu.rateSource, "Nunavut child benefit rate source")}.`,
