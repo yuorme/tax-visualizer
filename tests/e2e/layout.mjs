@@ -53,12 +53,17 @@ export const LAYOUT_STEPS = [
       assert.equal(await p.locator("#col-ON .stack").isVisible(), desktop);
       assert.equal(await p.locator("#col-ON .net-bar").isVisible(), !desktop);
       if (!desktop) {
-        const before = await box(p, "#results");
+        const top = () =>
+          p.$eval("#results", el => {
+            scrollTo(0, 0);
+            return el.getBoundingClientRect().top;
+          });
+        const before = await top();
         await p.check("#show-composition");
         await settle(p);
         assert.equal(await p.locator(".legend").isVisible(), true, "one tap opens the breakdown");
         assert.equal(await p.locator("#col-ON .stack").isVisible(), true);
-        assert.equal((await box(p, "#results")).top, before.top, "the breakdown opens in place");
+        assert.equal(await top(), before, "the breakdown opens in place");
         await p.uncheck("#show-composition");
         await settle(p);
       }

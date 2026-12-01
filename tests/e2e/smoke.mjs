@@ -1316,7 +1316,7 @@ const responsive = [
     "layout: driving units show equivalent values without clipping",
     async p => {
       await p.click("#view-provinces");
-      await openTab(p, "driving");
+      await openTab(p, "driving", "advanced");
       await type(p, "#km", "16,200");
       await type(p, "#eff", "9");
       const before = await drivingResults(p);

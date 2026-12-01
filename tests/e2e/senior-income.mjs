@@ -5,7 +5,7 @@ import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
-import { openTopic, reveal } from "./topics.mjs";
+import { openCredits, openTopic, reveal } from "./topics.mjs";
 
 const saved = p => p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
 const birth = { birthYear: 1960, birthMonth: 12 };
@@ -208,6 +208,7 @@ export const SENIOR_STEPS = [
       await reveal(p, "#tax-year");
       await p.selectOption("#tax-year", "2026");
       assert.equal(await federal.locator("tr").last().locator("td").last().textContent(), "$1,728");
+      await openCredits(p);
       await p.click('label[for="bpa-toggle"]');
       await chart(
         p,
