@@ -1,0 +1,73 @@
+Title: House of Assembly
+URL: https://www.assembly.nl.ca/HouseBusiness/Bills/ga51session1/
+Fetched: 2026-11-30
+SHA-256 of the original: cba609729a235504feeedb4c3d01b520b04269dc87d0df34b8fdf62375259b36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Progress of Bills
+
+View other sessions
+
+51st GENERAL ASSEMBLY
+FIRST SESSION
+
+PROGRESS OF BILLS as of November 26, 2026
+
+Prepared by
+The Clerk of the House of Assembly
+Confederation Building
+St. John's, Newfoundland
+
+Adj. = Adjourned
+Dist. = Distributed in the House
+RSC = Referred to Standing Committee
+RRSC = Report received from Standing Committee
+RFOP = Removed from the Order Paper
+* Date refers to Committee of the Whole unless otherwise indicated
+
+No. | Bill | First Reading | Second Reading | Committee* | Amendments | Third Reading | Royal Assent | Act
+1. | Disability Advocate Act | March 2, 2026 | March 19, 2026 | March 19, 2026 | Yes. | March 19, 2026 | April 20, 2026 | c.D-24.1
+2. | Seniors' Advocate Act | March 3, 2026 | June 1, 2026 | June 1, 2026 | No. | June 2, 2026 | June 2, 2026 | c.S-13.0003
+3. | Interim Supply Act, 2026 | March 9, 2026 | March 9, 2026 | March 9, 2026 | No. | March 9, 2026 | March 17, 2026 | c.1
+4. | Revenue Administration Act (Amdt.) | March 3, 2026 | April 28, 2026 | May 4, 2026 | No. | May 4, 2026 | June 2, 2026 | c.3
+5. | Revenue Administration Act No. 2 (Amdt.) | March 3, 2026 | March 12, 2026 | March 30, 2026 | No. | March 30, 2026 | March 30, 2026 | c.2
+6. | Pensions Benefit Act, 1997 (Amdt.) | March 3, 2026 | March 18, 2026 | April 1, 2026 | No. | April 1, 2026 | June 2, 2026 | c.4
+7. | Endangered Species Act (Amdt.) | March 3, 2026 | March 12, 2026 | March 17, 2026 | No. | March 17, 2026 | June 2, 2026 | c.5
+8. | Wild Life Act (Amdt.) | March 3, 2026 | April 1, 2026 | April 2, 2026 | No. | April 2, 2026 | June 2, 2026 | c.6
+9. | Future Fund Act (Amdt.) | March 9, 2026 | April 23, 2026 | May 5, 2026 | Yes. | May 5, 2026 | June 2, 2026 | c.7
+10. | Workplace Health, Safety and Compensation Act, 2022 (Amdt.) | March 9, 2026 | May 6, 2026 | May 6, 2026 | No. | May 7, 2026 | June 2, 2026 | c.8
+11. | Student Financial Assistance Act, 2019 (Amdt.) | March 19, 2026 | May 28, 2026 | May 28, 2026 | No. | June 2, 2026 | June 2, 2026 | c.9
+12. | Children's Law Act and the Family Law Act (Amdt.) | April 21, 2026 | April 28, 2026 | May 7, 2026 | No. | May 7, 2026 | June 2, 2026 | c.10
+13. | Forestry Act (Amdt.) | April 27, 2026 | May 27, 2026 | May 27, 2026 | No. | June 2, 2026 | June 2, 2026 | c.11
+14. | Supply Act, 2026 | May 27, 2026 | May 27, 2026 | May 27, 2026 | No. | May 27, 2026 | June 2, 2026 | c.12
+15. | Loan Act, 2026 | May 25, 2026 | May 25, 2026 | May 25, 2026 | No. | May 25, 2026 | June 2, 2026 | c.13
+16. | Income Tax Act, 2000 (Amdt.) | May 19, 2026 | May 26, 2026 | May 26, 2026 | No. | June 2, 2026 | June 2, 2026 | c.14
+17. | Income Tax Act, 2000 No. 2 (Amdt.) | May 19, 2026 | May 26, 2026 | May 26, 2026 | No. | June 2, 2026 | June 2, 2026 | c.15
+18. | Attorney General Statutes Amendment Act, 2026 | May 19, 2026 | May 28, 2026 | May 28, 2026 | No. | June 2, 2026 | June 2, 2026 | c.16
+19. | Pharmaceutical Services Act (Amdt.) | May 27, 2026 | May 28, 2026 | May 28, 2026 | No. | June 2, 2026 | June 2, 2026 | c.17
+20. | Liquor Control Act (Amdt.) | June 1, 2026 | June 1, 2026 | June 2, 2026 | No. | June 2, 2026 | June 2, 2026 | c.18
+21. | Judicature Act (Amdt.) | June 1, 2026 | June 1, 2026 | June 2, 2026 | No. | June 2, 2026 | June 2, 2026 | c.19
+22. | Revenue Administration Act No. 3 (Amdt.) | October 27, 2026 | November 17, 2026 | November 19, 2026 | No. | November 19, 2026 | November 20, 2026 | c.20
+23. | Regulatory Improvement and Efficiency Act | October 27, 2026 | November 17, 2026 | November 17, 2026 | No. | November 26, 2026 | November 26, 2026
+24. | Resource Enforcement Act | October 27, 2026 | October 28, 2026 | October 28, 2026 | No. | November 26, 2026 | November 26, 2026
+25. | Social Workers Act (Amdt.) | October 27, 2026 | October 27, 2026 | October 28, 2026 | No. | November 26, 2026 | November 26, 2026
+26. | Fair Registration Practices Act (Amdt.) | October 27, 2026 | October 27, 2026 | October 29, 2026 | No. | October 29, 2026 | November 26, 2026
+27. | Civil Forfeiture Act | October 27, 2026 | November 5, 2026 | November 5, 2026 | No. | November 26, 2026 | November 26, 2026
+28. | Status of Women and Gender Equality Advisory Council Act | October 27, 2026 | November 3, 2026 | November 5, 2026 | No. | November 26, 2026 | November 26, 2026
+29. | Cities Act | November 2, 2026 | November 16, 2026 | November 16, 2026 | No. | November 19, 2026 | November 26, 2026
+30. | Registered Professional Planners Act | November 2, 2026 | November 4, 2026 | November 4, 2026 | No. | November 19, 2026 | November 26, 2026
+31. | Workplace Health, Safety and Compensation Act, 2022 No. 2 (Amdt.) | November 3, 2026 | November 5, 2026 | November 16, 2026 | No. | November 26, 2026 | November 26, 2026
+32. | Workplace Health, Safety and Compensation Act, 2022 No. 3 (Amdt.) | November 3, 2026 | November 5, 2026 | November 16, 2026 | No. | November 26, 2026 | November 26, 2026
+33. | Cannabis Control Act (Amdt.) | November 3, 2026 | November 19, 2026 | November 19, 2026 | No. | November 26, 2026 | November 26, 2026
+34. | Evidence Act (Amdt.) | November 3, 2026
+35. | Tobacco and Vapour Products Control Act (Amdt.) | November 16, 2026 | Novemeber 17, 2026 | November 17, 2026 | No.
+36. | Pension Benefits Act, 1997 No. 2 (Amdt.) | November 16, 2026 | November 24, 2026 | November 24, 2026 | No. | November 26, 2026 | November 26, 2026
+37. | Highway Traffic Act (Amdt.) | November 16, 2026
+38. | International Recovery of Child Support and Family Maintenance Convention Act | November 16, 2026 | November 19, 2026 | November 19, 2026 | No. | November 26, 2026 | November 26, 2026
+39. | Safer Communities and Neighbourhoods Act (Amdt.) | November 16, 2026 | November 23, 2026 | November 23, 2026 | No. | November 26, 2026 | November 26, 2026
+40. | Personal Health Information Act (Amdt.) | November 19, 2026 | November 24, 2026 | November 24, 2026 | No. | November 26, 2026 | November 26, 2026
+41. | Judicature Act No. 2 (Amdt.) | November 19, 2026 | November 24, 2026 | November 24, 2026 | No. | November 26, 2026 | November 26, 2026
+42. | House of Assembly Accountability, Integrity and Administration Act (Amdt.) | November 23, 2026
+43. | Electoral Boundaries Act (Amdt.) | November 23, 2026 | November 26, 2026 | November 26, 2026 | No. | November 26, 2026 | November 26, 2026
+44. | Police Act

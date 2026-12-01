@@ -1,0 +1,47 @@
+Title: Statutes of Newfoundland and Labrador 2026 Chapter 19
+URL: https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/2620.chp.htm
+Fetched: 2026-11-30
+SHA-256 of the original: 11ec763646ebb1a3c7b3e519eb2061b7eed07f19e2b37ecab02e60d9449f76b2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+CHAPTER 20
+
+AN ACT TO AMEND THE REVENUE ADMINISTRATION ACT NO. 3
+
+(Assented to November 20, 2026)
+
+Analysis
+
+1. S.51 Amdt.
+Tax levied on gasoline
+
+2. S.108 Amdt.
+Regulations re: gasoline tax
+
+3. Commencement
+
+Be it enacted by the Lieutenant-Governor and House of Assembly in Legislative Session convened, as follows:
+
+SNL2009 cR-15.01
+as amended
+
+1. Section 51 of the Revenue Administration Act is amended by renumbering it as subsection 51(1) and adding immediately after that subsection the following:
+
+(2) Notwithstanding paragraphs (1)(c) and (e), a person who acquires gasoline at a retail sale in the province on or before March 31, 2027, shall not pay tax on the grades of gasoline referred to in paragraphs (1)(c) and (e).
+
+(3) Notwithstanding paragraphs (1)(c) and (e), where, after March 31, 2027, the market price of oil for a calendar quarter, as determined in accordance with subsection (4), is equal to or greater than the prescribed amount, a person who acquires gasoline at a retail sale in the province shall not pay tax during that calendar quarter on the grades of gasoline referred to in paragraphs (1)(c) and (e).
+
+(4) For the purposes of subsection (3), the market price of oil for a calendar quarter is the simple average of the Brent-Europe spot prices for the most recent 20 trading days, ending before the 16 th day of the calendar month that immediately precedes the calendar quarter expressed in United States dollars rounded to the nearest cent.
+
+(5) In this section, "calendar quarter" means a period of 3 months beginning on the first day of January, April, July and October in each calendar year.
+
+2. Section 108 of the Act is amended by adding immediately after paragraph (k) the following:
+
+(k.1) prescribing the amount for the purposes of subsection 51(3);
+
+Commencement
+
+3. This Act comes into force on December 1, 2026.
+
+©King's Printer
