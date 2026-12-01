@@ -1756,13 +1756,32 @@ footer a {
     font-size: 11px;
   }
 }
+/* Negative values turn sideways below their bars once the pane is too narrow to fit them side by side. */
+@container comparison (max-width: 680px) {
+  .cc {
+    --negative-label-size: 10px;
+    /* Reserve room below the plot for the longest sideways number, including fallback monospace fonts. */
+    --negative-label-room: calc(var(--negative-label-length, 0) * var(--negative-label-size) * 0.7);
+  }
+  .cc-y .key {
+    margin-top: var(--negative-label-room);
+  }
+  .cv.is-negative {
+    bottom: calc(var(--value-position) - 4px);
+    transform: translate(-50%, 100%);
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    font-size: var(--negative-label-size);
+    letter-spacing: normal;
+  }
+  .code {
+    margin-top: calc(6px + var(--negative-label-room));
+  }
+}
 /* Size all thirteen labels for the comparison pane. */
 @container comparison (max-width: 520px) {
   .cc {
     --flag-row: 0px;
-    --negative-label-size: 10px;
-    /* Reserve room below the plot for the longest sideways number, including fallback monospace fonts. */
-    --negative-label-room: calc(var(--negative-label-length, 0) * var(--negative-label-size) * 0.7);
     min-width: 0;
     grid-template-columns: 30px minmax(0, 1fr);
     column-gap: 4px;
@@ -1774,9 +1793,6 @@ footer a {
   .cc-y {
     font-size: 10px;
   }
-  .cc-y .key {
-    margin-top: var(--negative-label-room);
-  }
   .stack {
     width: min(72%, 30px);
   }
@@ -1787,20 +1803,11 @@ footer a {
     font-size: 9.5px;
     letter-spacing: -0.02em;
   }
-  .cv.is-negative {
-    bottom: calc(var(--value-position) - 4px);
-    transform: translate(-50%, 100%);
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
-    font-size: var(--negative-label-size);
-    letter-spacing: normal;
-  }
   .cm {
     font-size: 9px;
     letter-spacing: -0.02em;
   }
   .code {
-    margin-top: calc(6px + var(--negative-label-room));
     font-size: 12px;
   }
   .code .province-flag {
