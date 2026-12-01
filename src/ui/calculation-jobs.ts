@@ -9,10 +9,10 @@ export type ProvinceJob = {
   kind: "provinces";
   year: YearData;
   household: Household;
-  withoutValue?: Record<string, Household>;
 };
 export type CalculationJob =
   | ProvinceJob
+  | { kind: "badges"; year: YearData; baseline: string[]; withoutValue: Record<string, Household> }
   | {
       kind: "history";
       years: YearData[];
@@ -29,9 +29,14 @@ export type CalculationJob =
 
 /** Compare the actual income, taxes and benefits, including offsetting ledger lines. The engine also returns
  *  echoed inputs, election diagnostics and rates on a hypothetical next dollar. Those are not amounts incurred. */
-function amounts(r: Result) {
+export function ledgerAmounts(r: Result) {
   return JSON.stringify([
-    r.list.map(p => [p.cash, p.fed, p.prov, p.wh, p.payroll, p.pay]),
+    r.list.map(({ x: _input, breakdown, ...ledger }) => {
+      const { retirementPayroll, ...details } = breakdown;
+      // Pensionable pay and overpayments are amounts in the payroll detail. A changed eligibility message alone
+      // (for example an ineligible stop election) does not change that ledger.
+      return [ledger, details, retirementPayroll?.pensionableEarnings, retirementPayroll?.overpayment];
+    }),
     r.sales,
     r.property,
     r.fuel?.total,
@@ -45,22 +50,18 @@ function amounts(r: Result) {
 }
 
 export function calculateProvinces(job: ProvinceJob, cache?: PensionSearchCache) {
-  const results = computeAll(job.year, job.household, cache);
-  const activeValues: string[] = [];
-  const alternatives = Object.entries(job.withoutValue ?? {});
-  if (alternatives.length) {
-    const baseline = results.map(({ r }) => amounts(r));
-    for (const [key, household] of alternatives) {
-      if (results.some(({ p }, i) => amounts(compute(job.year, p, household, cache)) !== baseline[i]))
-        activeValues.push(key);
-    }
-  }
-  return { kind: job.kind, results, activeValues };
+  return { kind: job.kind, results: computeAll(job.year, job.household, cache) };
 }
 
 /** Identical engine entry points in a browser worker and in correctness tests; no DOM access. */
 export function calculateJob(job: CalculationJob) {
   if (job.kind === "provinces") return calculateProvinces(job);
+  if (job.kind === "badges") {
+    const activeValues = Object.keys(job.withoutValue).filter(key =>
+      job.year.provinces.some((p, i) => ledgerAmounts(compute(job.year, p, job.withoutValue[key])) !== job.baseline[i]),
+    );
+    return { kind: job.kind, activeValues };
+  }
   return {
     kind: job.kind,
     comparison: retirementHistory(

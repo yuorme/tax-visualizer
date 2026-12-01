@@ -74,8 +74,9 @@ export async function chartOption(p, selector) {
 
 /** The open topic's notice of advanced values it isn't showing: its title, and each value's name, whether it is
  *  marked Saved (doesn't change the result yet) and whether it has a Show action. null when there is no notice. */
-export const advancedNotice = p =>
-  p.evaluate(() => {
+export async function advancedNotice(p) {
+  await p.waitForFunction(() => document.getElementById("advanced-values").getAttribute("aria-busy") !== "true");
+  return p.evaluate(() => {
     const note = document.getElementById("advanced-note");
     if (note.hidden) return null;
     return {
@@ -87,3 +88,4 @@ export const advancedNotice = p =>
       })),
     };
   });
+}

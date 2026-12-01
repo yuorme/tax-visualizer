@@ -59,7 +59,6 @@ async function calculateInPool(job: ProvinceJob, workerCount: number, source: Bl
   const results = new Map(answers.flatMap(({ results }) => results.map(r => [r.p.code, r])));
   return {
     kind: "provinces",
-    activeValues: [...new Set(answers.flatMap(a => a.activeValues))],
     results: year.provinces.map(p => {
       const result = results.get(p.code);
       if (!result) throw new Error(`Missing calculation results for ${p.code}`);
@@ -72,7 +71,7 @@ self.onmessage = async (event: MessageEvent<CalculationRequest>) => {
   const { job, workerCount, source } = event.data;
   try {
     const answer =
-      job.kind === "history"
+      job.kind !== "provinces"
         ? calculateJob(job)
         : job.year.provinces.length > 1 && workerCount > 1 && source && typeof Worker !== "undefined"
           ? await calculateInPool(job, workerCount, source)

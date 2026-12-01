@@ -51,7 +51,13 @@ export async function openPage(browser, { width, height = 1000, colorScheme = "l
 /** Waits for the page to finish re-rendering and for any fonts the new text needs (call after each interaction). */
 export async function settle(page) {
   await page.waitForTimeout(50);
-  await page.waitForFunction(() => document.body.dataset.calculating !== "true", undefined, { timeout: 120000 });
+  await page.waitForFunction(
+    () =>
+      document.body.dataset.calculating !== "true" &&
+      document.getElementById("advanced-values")?.getAttribute("aria-busy") !== "true",
+    undefined,
+    { timeout: 120000 },
+  );
   await page.evaluate(async () => {
     document.body.getBoundingClientRect(); // force layout, so font loads for new text have started
     await document.fonts.ready;

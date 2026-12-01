@@ -41,6 +41,55 @@ async function showSaved(p, name, id) {
 
 export const LAYOUT_STEPS = [
   [
+    "layout: Portfolio entry counts when bracket tax and personal credits offset",
+    async p => {
+      await load(p, {
+        year: 2026,
+        useCredits: false,
+        people: [{ ord: 0, ed: 500 }],
+        portfolios: [{ view: "portfolio", value: 10000, yieldPct: 5, canadian: 0, foreign: 0, bonds: 100 }],
+      });
+      await openTopic(p, "income", "basic");
+      const federal = p.locator(".bracket-ledger").first();
+      const amounts = async () => [
+        await federal.locator("tr.top td").nth(2).textContent(),
+        await federal
+          .getByRole("row", { name: /^Bracket tax/ })
+          .locator("td")
+          .last()
+          .textContent(),
+        await federal
+          .getByRole("row", { name: /^Less personal amount/ })
+          .locator("td")
+          .last()
+          .textContent(),
+        await federal.locator("tfoot tr:last-child td:last-child").textContent(),
+      ];
+      assert.deepEqual(await amounts(), ["$500", "$70", "−$70", "$0"]);
+      const entry = (await advancedNotice(p)).values.find(v => v.label === "Portfolio entry");
+      assert.equal(entry?.saved, false, "the calculated federal ledger changes even with zero net tax");
+      await setLevel(p, "advanced");
+      await p.click("#invest-view-manual");
+      await settle(p);
+      assert.deepEqual(await amounts(), ["$690", "$97", "−$97", "$0"]);
+    },
+  ],
+  [
+    "layout: partner stock allocation notices preserve geographic names",
+    async p => {
+      await load(p, {
+        adults: 2,
+        people: [{ ord: 0 }, { ord: 0 }],
+        portfolios: [null, { view: "manual", canadian: 0, foreign: 0 }],
+      });
+      await openTopic(p, "income", "basic");
+      assert.deepEqual(
+        (await advancedNotice(p)).values.map(v => v.label),
+        ["Partner · Canadian stocks", "Partner · U.S. & intl. stocks"],
+      );
+    },
+  ],
+  [
     "layout: shared manual scenarios retain their portfolio settings in Advanced",
     async p => {
       await fresh(p);
@@ -155,6 +204,7 @@ export const LAYOUT_STEPS = [
       await setLevel(p, "advanced");
       await p.selectOption("#ret-cppStop-month", "6");
       await setLevel(p, "basic");
+      await settle(p);
       assert.equal(await stop.isVisible(), true);
       assert.match(await p.textContent("#retirement-status"), /no effect/);
       assert.equal(await stop.locator(".saved-tag").isVisible(), true, "no pension start makes the stop ineligible");

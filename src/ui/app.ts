@@ -24,7 +24,7 @@ import {
 } from "../engine/index.ts";
 import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.ts";
 import { CalculationClient } from "./calculation-client.ts";
-import { calculateProvinces, type ProvinceJob } from "./calculation-jobs.ts";
+import { calculateProvinces, ledgerAmounts, type ProvinceJob } from "./calculation-jobs.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import {
@@ -547,6 +547,8 @@ const inputs = (withCare = true): Household => ({
 });
 let lastProvinceCalculation: { key: string; answer: ReturnType<typeof calculateProvinces> } | undefined;
 const calculator = new CalculationClient();
+const badgeCalculator = new CalculationClient();
+let badgeHouseholdKey: string | undefined;
 let renderRevision = 0;
 const rowFor = (res: Row[], c: string) =>
   must(
@@ -848,10 +850,10 @@ function creditExceptions() {
 
 /** Inventory the configured fields independently of the open topic. Each supplies the same engine input a user
  *  would get by clearing just that setting or restoring its default. Never edit the live scenario to compare it. */
-function advancedValues(hh: Household, withoutValue: Record<string, Household>): AdvancedValues {
+type AdvancedAlternatives = Record<string, () => Household>;
+function advancedValues(hh: Household, alternatives: AdvancedAlternatives): AdvancedValues {
   const values = noAdvancedValues();
-  const current = JSON.stringify(hh);
-  function add(topic: Topic, id: string, without: Household, name?: string, owner?: number) {
+  function add(topic: Topic, id: string, without: () => Household, name?: string, owner?: number) {
     const field = $(id);
     const label =
       name ??
@@ -859,10 +861,10 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
         ? (field.labels?.[0]?.textContent?.trim() ?? id)
         : id);
     const owned = owner !== undefined && people.length > 1;
-    const text = owned && !/^[A-Z]{2}/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
+    const text = owned && !/^(Canadian\b|[A-Z][A-Z.])/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
     const value = { id, owner, label: owned ? `${NAMES[owner]} · ${text}` : text };
     values[topic].push(value);
-    if (JSON.stringify(without) !== current) withoutValue[valueKey(value)] = without;
+    alternatives[valueKey(value)] = without;
   }
   for (const [i, person] of people.entries()) {
     const portfolio = portfolioOf(i);
@@ -879,7 +881,7 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
     }
     if (portfolio) {
       const defaults = defaultPortfolio(PORTFOLIO);
-      const without = (change: Partial<Portfolio>) => withPerson(person, { ...portfolio, ...change });
+      const without = (change: Partial<Portfolio>) => () => withPerson(person, { ...portfolio, ...change });
       if (portfolio.view === "portfolio")
         add("income", "invest-view-portfolio", without({ view: "manual" }), "Portfolio entry", i);
       if (portfolio.value) add("income", "pf-value", without({ value: 0 }), "Portfolio value", i);
@@ -890,8 +892,8 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
       for (const [key, id] of PF_PERCENTS)
         if (portfolio[key] !== defaults[key]) add("income", id, without({ [key]: defaults[key] }), undefined, i);
     }
-    if (person.nd) add("income", "nd", withPerson({ ...person, nd: 0 }), "Non-eligible dividends", i);
-    if (person.fd) add("income", "fd", withPerson({ ...person, fd: 0 }), "Foreign dividends", i);
+    if (person.nd) add("income", "nd", () => withPerson({ ...person, nd: 0 }), "Non-eligible dividends", i);
+    if (person.fd) add("income", "fd", () => withPerson({ ...person, fd: 0 }), "Foreign dividends", i);
     if (!retirement) continue;
     for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart"] as const) {
       const date = retirement[key];
@@ -899,7 +901,7 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
         add(
           "retirement",
           `ret-${key}-${date.month === null ? "year" : "month"}`,
-          withPerson(person, portfolio, { ...retirement, [key]: { year: null, month: null } }),
+          () => withPerson(person, portfolio, { ...retirement, [key]: { year: null, month: null } }),
           $(`ret-${key}-label`).textContent ?? key,
           i,
         );
@@ -908,15 +910,15 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
       add(
         "retirement",
         "ret-weight-0",
-        withPerson(person, portfolio, { ...retirement, weights: null }),
+        () => withPerson(person, portfolio, { ...retirement, weights: null }),
         "Monthly pay timing",
         i,
       );
   }
-  if (whRate !== TREATY_WH) add("income", "wh", { ...hh, whRate: TREATY_WH });
+  if (whRate !== TREATY_WH) add("income", "wh", () => ({ ...hh, whRate: TREATY_WH }));
   const draft = propertyDraft();
   const relief = (id: string, reset: Partial<typeof draft>) =>
-    add("home", id, { ...hh, ...propertyInputs({ ...draft, ...reset }) });
+    add("home", id, () => ({ ...hh, ...propertyInputs({ ...draft, ...reset }) }));
   if (propertyTaxBill !== null) relief("property-tax-bill", { propertyTaxBill: null });
   if (propertyBillBasis === "net") relief("property-bill-basis", { propertyBillBasis: "gross" });
   if (schoolTax !== null) relief("school-tax", { schoolTax: null });
@@ -933,8 +935,9 @@ function advancedValues(hh: Household, withoutValue: Record<string, Household>):
   for (const [id, field] of Object.entries(RELIEF_NUMBERS)) if (field.get() !== null) relief(id, { [field.key]: null });
   for (const [id, value] of Object.entries(territorialReliefDefaults()))
     if (territorialRelief[id] !== value) relief(id, { territorialRelief: { ...territorialRelief, [id]: value } });
-  if (hh.driving && effOverride !== null)
-    add("driving", "eff", { ...hh, driving: { ...hh.driving, lPer100km: defaultEff() } });
+  const driving = hh.driving;
+  if (driving && effOverride !== null)
+    add("driving", "eff", () => ({ ...hh, driving: { ...driving, lPer100km: defaultEff() } }));
   return values;
 }
 /** Shows another adult's inputs (from a hidden value's Show action). */
@@ -1232,10 +1235,42 @@ function render() {
     hideTip();
     document.body.dataset.calculating = "true";
     $("calculation-status").textContent = "Calculation unavailable";
+    $("advanced-values").setAttribute("aria-busy", "false");
     for (const id of ["province-view", "history-view", "detail"]) $(id).setAttribute("aria-busy", "false");
     console.error(error);
   });
 }
+
+/** Run comparisons after publishing the chart. Only the current edit may evaluate its input builders or publish badges. */
+async function updateBadges(revision: number, alternatives: AdvancedAlternatives, current: string, res: Row[]) {
+  if (revision !== renderRevision) return;
+  try {
+    const withoutValue: Record<string, Household> = {};
+    for (const [key, build] of Object.entries(alternatives)) {
+      const without = build();
+      if (JSON.stringify(without) !== current) withoutValue[key] = without;
+    }
+    if (Object.keys(withoutValue).length) {
+      const answer = await badgeCalculator.calculate({
+        kind: "badges",
+        year: Y,
+        withoutValue,
+        baseline: res.map(({ r }) => ledgerAmounts(r)),
+      });
+      if (revision !== renderRevision || answer?.kind !== "badges") return;
+      topics.activeValues = new Set(answer.activeValues);
+    } else {
+      badgeCalculator.cancel();
+      topics.activeValues = new Set();
+    }
+    topics.render();
+  } catch (error) {
+    if (revision === renderRevision) console.error("Saved value comparison failed", error);
+  } finally {
+    if (revision === renderRevision) $("advanced-values").setAttribute("aria-busy", "false");
+  }
+}
+
 async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
@@ -1285,11 +1320,17 @@ async function renderPage(revision: number) {
     }
   }
   const hh = inputs();
-  const withoutValue: Record<string, Household> = {};
-  configuredValues = advancedValues(hh, withoutValue);
+  const current = JSON.stringify(hh);
+  const householdKey = `${YEAR}:${current}`;
+  const alternatives: AdvancedAlternatives = {};
+  configuredValues = advancedValues(hh, alternatives);
+  const hasBadges = Object.keys(alternatives).length > 0;
+  if (!hasBadges || householdKey !== badgeHouseholdKey) badgeCalculator.cancel();
+  badgeHouseholdKey = householdKey;
+  $("advanced-values").setAttribute("aria-busy", String(hasBadges));
   topics.activeValues = undefined;
   topics.render();
-  const provinceJob: ProvinceJob = { kind: "provinces", year: Y, household: hh, withoutValue };
+  const provinceJob: ProvinceJob = { kind: "provinces", year: Y, household: hh };
   const showGisAllowance = visibleSeniorBenefitPeople(hh.people, spouse).some(p => p.gis || p.allowance);
   const hasVisibleBenefitDraft = visibleSeniorBenefitPeople(people, spouse).some(hasSeniorBenefits);
   const latest = years[availableYears[0]];
@@ -1323,7 +1364,6 @@ async function renderPage(revision: number) {
     const answer = await calculator.calculate(provinceJob);
     if (revision !== renderRevision || !answer || answer.kind !== "provinces") return;
     res = P.map((p, i) => ({ p, r: answer.results[i].r }));
-    topics.activeValues = new Set(answer.activeValues);
     if (historyOpen) {
       const comparison = await calculator.calculate({
         kind: "history",
@@ -1343,12 +1383,10 @@ async function renderPage(revision: number) {
     }
   } else {
     calculator.cancel();
-    const key = JSON.stringify([YEAR, hh, withoutValue]);
-    if (lastProvinceCalculation?.key !== key)
-      lastProvinceCalculation = { key, answer: calculateProvinces(provinceJob) };
+    if (lastProvinceCalculation?.key !== householdKey)
+      lastProvinceCalculation = { key: householdKey, answer: calculateProvinces(provinceJob) };
     const { answer } = lastProvinceCalculation;
     res = P.map((p, i) => ({ p, r: answer.results[i].r }));
-    topics.activeValues = new Set(answer.activeValues);
   }
   if (historyOpen)
     renderHistory(
@@ -1690,6 +1728,7 @@ async function renderPage(revision: number) {
   save();
   topics.render();
   busy(false);
+  if (hasBadges) window.setTimeout(() => void updateBadges(revision, alternatives, current, res), 0);
 }
 
 /** The retirement-age section for the selected person, and the notice beside results missing some of what's entered. */
@@ -2468,7 +2507,7 @@ for (const [key, id] of PF_PERCENTS) {
   });
 }
 for (const input of [pfValueIn, pfOtherIn, ...PF_PERCENTS.map(([, id]) => $<HTMLInputElement>(id))]) {
-  input.addEventListener("blur", () => render());
+  input.addEventListener("blur", renderPortfolio);
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") input.blur();
   });

@@ -153,9 +153,13 @@ export class TopicEditor {
       label.textContent = v.label;
       show.dataset.show = String(i);
       show.setAttribute("aria-label", `Show ${v.label}`);
-      if (this.activeValues && !this.activeValues.has(key)) {
-        if (!saved.parentElement) item.insertBefore(saved, show);
-      } else saved.remove();
+      // A blur can start another render between pointerdown and click on Show. Reserve the previous badge's
+      // space until its new status arrives so the button stays under the pointer.
+      saved.style.visibility = this.activeValues ? "" : "hidden";
+      if (this.activeValues) {
+        if (this.activeValues.has(key)) saved.remove();
+        else if (!saved.parentElement) item.insertBefore(saved, show);
+      }
       if (list.children[i] !== item) list.insertBefore(item, list.children[i] ?? null);
     });
   }
