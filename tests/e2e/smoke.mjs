@@ -1029,7 +1029,10 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
 function check(label, width, { states, errors, blocked }) {
   if (errors.length) fail(`script errors: ${errors.join("; ")}`, label);
   for (const url of blocked)
-    fail(`requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`, label);
+    fail(
+      `requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`,
+      label,
+    );
   for (const { name, problems, inspect: s, axe } of states) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
