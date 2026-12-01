@@ -750,8 +750,13 @@ test("with no income there is no income tax and no payroll", () => {
  *  higher) and it phases out over a shorter range, so the CWB alone can fall. Total benefits still never fall. */
 const CHILD_EXCEPTIONS = new Set(["QC: canada-workers-benefit"]);
 
-// Alberta A30 s.30.2: with low earnings but high investment income, an extra child's higher working
-// reduction can exceed the unchanged phase-in amount. Admit only the exact statutory reduction and minimum.
+// Alberta Personal Income Tax Act s.30.2: the working component is the lesser of the family's maximum for its
+// child count and 15% of earnings over the floor, less the child count's phase-out rate times net income over
+// the working threshold. With low earnings but higher net income, an extra child's higher phase-out rate can
+// outweigh its gain: nothing while the phase-in is below both maxima, the uncapped excess while it sits between
+// them (#185), and the gap between maxima above both, where only the $10 minimum near exhaustion can decline.
+// Whatever the region, admit only a decline that equals the statutory amounts exactly, minimum included, with
+// the base component fully phased out for both counts.
 function albertaWorkingReduction(y: YearData, p: Province, hh: Household, a: H, b: H): boolean {
   const program = p.childBenefit;
   if (
@@ -769,9 +774,9 @@ function albertaWorkingReduction(y: YearData, p: Province, hh: Household, a: H, 
   if (q.base[i] > q.baseRate[i] * baseOver || q.base[i + 1] > q.baseRate[i + 1] * baseOver) return false;
   const earned = hh.people[0].ord + (hh.spouse ? (hh.people[1]?.ord ?? 0) : 0);
   const phaseIn = q.workingRate * Math.max(0, earned - q.workingFloor);
-  if (phaseIn <= 0 || phaseIn >= Math.min(q.working[i], q.working[i + 1])) return false;
+  if (phaseIn <= 0) return false;
   const expected = (index: number) => {
-    const work = Math.max(0, phaseIn - q.workingPhaseOut[index] * netOver);
+    const work = Math.max(0, Math.min(q.working[index], phaseIn) - q.workingPhaseOut[index] * netOver);
     return work > 0 ? Math.max(q.minAnnual, work) : 0;
   };
   const before = expected(i),
@@ -807,4 +812,55 @@ test("another child never raises income tax and benefit declines follow document
   for (const year of [2023, 2024, 2025, 2026])
     if (YEARS.some(y => y.year === year))
       assert.ok(albertaReductionYears.has(year), `${year} Alberta working-reduction exception is still seen`);
+});
+
+test("Alberta working-reduction exception admits declines with the phase-in between the two maxima (#185)", () => {
+  // Single parent, earnings `earned`, other income topping family net income up to `net`. `before` and `after` are
+  // s.30.2 worked by hand: min(maximum, 15% × (earned − 2,760)) − phase-out rate × (net − working threshold); the
+  // base component is fully phased out for both counts. Each phase-in is at or above the smaller maximum, which the
+  // guard before #185 rejected; the first point is the PR #183 review's example.
+  const points = [
+    // 2025, 1→2: min(767, 768) − 3.40% × 49 → min(1,465, 768) − 6.49% × 49
+    { year: 2025, kids: 1, net: 46_240, earned: 7_880, before: 765.33, after: 764.82 },
+    // 2025, 2→3: min(1,465, 1,467) − 6.49% × 200 → min(1,883, 1,467) − 8.34% × 200
+    { year: 2025, kids: 2, net: 46_391, earned: 12_540, before: 1_452.02, after: 1_450.32 },
+    // 2024, 1→2: min(752, 753) − 3.40% × 49 → min(1,437, 753) − 6.49% × 49
+    { year: 2024, kids: 1, net: 45_334, earned: 7_780, before: 750.33, after: 749.82 },
+    // 2023, 1→2: min(722, 723) − 3.40% × 49 → min(1,379, 723) − 6.49% × 49
+    { year: 2023, kids: 1, net: 43_509, earned: 7_580, before: 720.33, after: 719.82 },
+  ];
+  for (const pt of points) {
+    const y = YEARS.find(x => x.year === pt.year);
+    if (!y) continue;
+    const p = y.provinces.find(x => x.code === "AB");
+    assert.ok(p?.childBenefit?.program === "alberta-child-family-benefit-by-child", `${pt.year} AB program`);
+    const shape = (oth: number, kids: number): Household => ({
+      people: [{ ...blank(pt.earned), oth }],
+      active: 0,
+      spouse: false,
+      adults: 1,
+      kids,
+      under6: 0,
+      useBpa: true,
+      whRate: 0,
+      useCredits: true,
+      homeValue: 0,
+      rent: 0,
+      monthlySpending: 0,
+    });
+    const oth = pt.net - household(y, p, shape(0, pt.kids)).famNet;
+    const hh = shape(oth, pt.kids);
+    const a = household(y, p, hh),
+      b = household(y, p, shape(oth, pt.kids + 1));
+    const label = where(y, p, hh);
+    assert.ok(Math.abs(a.famNet - pt.net) < EPS, `net income ${a.famNet}: ${label}`);
+    const q = p.childBenefit.params,
+      phaseIn = q.workingRate * (pt.earned - q.workingFloor);
+    assert.ok(phaseIn >= Math.min(q.working[pt.kids - 1], q.working[pt.kids]), `not between maxima: ${label}`);
+    assert.ok(Math.abs(a.provBen - pt.before) < 0.005, `before ${a.provBen} ≠ ${pt.before}: ${label}`);
+    assert.ok(Math.abs(b.provBen - pt.after) < 0.005, `after ${b.provBen} ≠ ${pt.after}: ${label}`);
+    assert.ok(albertaWorkingReduction(y, p, hh, a, b), `lawful decline rejected: ${label}`);
+    // Still tight: the same step with the result nudged a cent off the statute is not admitted.
+    assert.ok(!albertaWorkingReduction(y, p, hh, a, { ...b, provBen: b.provBen - 0.01 }), `off-statute: ${label}`);
+  }
 });
