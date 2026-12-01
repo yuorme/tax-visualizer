@@ -15,6 +15,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright";
+import { COMPARE_STEPS as STEPS } from "./compare-steps.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const ref = process.argv.slice(2).find(a => !a.startsWith("-")) ?? "origin/main";
@@ -24,90 +25,6 @@ const MAX_LINES = 12; // diff lines printed per difference
 
 const sh = (cmd, args, cwd = root) =>
   execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
-
-/** Makes a field visible on either page: opens the topic (or tab) holding it, then Advanced if the page has levels.
- *  Topics differ between pages, so `tabs` lists the candidates; the first the page has is used. */
-async function reveal(p, selector, ...tabs) {
-  if (await p.locator(selector).isVisible()) return;
-  for (const tab of tabs) {
-    const button = p.locator(`#tab-${tab}`);
-    if (!(await button.count()) || !(await button.isVisible())) continue;
-    if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
-    break;
-  }
-  if (!(await p.locator(selector).isVisible()) && (await p.locator("#advanced-level").isVisible()))
-    await p.click("#advanced-level");
-}
-/** Presses a chart control, opening Chart options first where the page has them. */
-async function chart(p, selector) {
-  if (!(await p.locator(selector).isVisible()) && (await p.$("#chart-key"))) await p.click("#chart-key > summary");
-  await p.click(selector);
-}
-
-const STEPS = [
-  ["default", async () => {}],
-  [
-    "income 28k, 1 child, rent",
-    async p => {
-      await p.fill("#income", "28,000");
-      await p.dispatchEvent("#income", "input");
-      await p.$eval("#kids", el => {
-        el.value = 1;
-        el.dispatchEvent(new Event("input", { bubbles: true }));
-      });
-      await reveal(p, '[data-tenure="rent"]', "home");
-      await p.click('[data-tenure="rent"]');
-      await p.fill("#rent", "1,200");
-      await p.dispatchEvent("#rent", "input");
-    },
-  ],
-  [
-    "partner, BC home, $ view",
-    async p => {
-      await p.click("#add-partner");
-      await p.selectOption("#home", "BC");
-      await chart(p, "#m-usd");
-    },
-  ],
-  [
-    "investments, Quebec destination",
-    async p => {
-      await reveal(p, "#cg", "income");
-      await p.fill("#cg", "20,000");
-      await p.dispatchEvent("#cg", "input");
-      await reveal(p, "#fd", "income");
-      await p.fill("#fd", "8,000");
-      await p.dispatchEvent("#fd", "input");
-      await p.selectOption("#dest", "QC");
-      await chart(p, "#m-pct");
-    },
-  ],
-  [
-    "home value, taxable spending, sort",
-    async p => {
-      await reveal(p, '[data-tenure="own"]', "home");
-      await p.click('[data-tenure="own"]');
-      await p.fill("#hv", "750,000");
-      await p.dispatchEvent("#hv", "input");
-      await reveal(p, "#spend", "family");
-      const current = Number((await p.inputValue("#spend")).replace(/[^\d]/g, ""));
-      await p.fill("#spend", String(current * 0.8));
-      await p.locator("#spend").blur();
-      await chart(p, "#sort-geo");
-    },
-  ],
-  [
-    "property bill and fuel efficiency",
-    async p => {
-      await reveal(p, "#property-tax-bill", "home");
-      await p.fill("#property-tax-bill", "4,200");
-      await p.locator("#property-tax-bill").blur();
-      await reveal(p, "#eff", "driving");
-      await p.fill("#eff", "12");
-      await p.locator("#eff").blur();
-    },
-  ],
-];
 
 /** Visible text, one line per entry, and every control's state, one line per control. */
 const capture = p =>

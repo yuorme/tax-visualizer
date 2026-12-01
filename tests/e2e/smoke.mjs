@@ -17,6 +17,7 @@ import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
 import { CHART_LABEL_STEPS } from "./chart-labels.mjs";
 import { CHILDCARE_STEPS } from "./childcare.mjs";
+import { COMPARE_STEPS } from "./compare-steps.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
 import { HISTORY_STEPS } from "./history.mjs";
@@ -1277,6 +1278,29 @@ for (const [label, steps] of [
   check(`1000px light, ${label}`, 1000, await run({ width: 1000, steps }));
   console.log(`1000px light: ${steps.length} ${label} states checked`);
 }
+
+// Run the comparison tool's actual steps against the pre-topic page, including its disclosures and frugality slider.
+await run({
+  width: 375,
+  html: legacy,
+  steps: [
+    ...COMPARE_STEPS,
+    [
+      "comparison tool edits legacy inputs",
+      async page => {
+        for (const [id, amount] of [
+          ["rent", 1200],
+          ["cg", 20000],
+          ["fd", 8000],
+          ["hv", 750000],
+          ["frug", -20],
+        ]) {
+          assert.equal(Number((await page.inputValue(`#${id}`)).replaceAll(",", "")), amount, id);
+        }
+      },
+    ],
+  ],
+});
 
 // The first step establishes income/driving values; the previous year's step checks all 13 chart values and
 // year-specific notes, sources and controls. Only this representative switch repeats across viewport/theme pairs.
