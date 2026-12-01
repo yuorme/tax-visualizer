@@ -132,6 +132,21 @@ For example, at $1,200 in Yellowknife the municipal half is $600 and the territo
 The separate household comparison uses the actual 2026 rate. A $300,000 assessment gives $2,865.
 Two $1,000 awards leave $865. A custom gross bill of $2,865 and a net bill of $865 exercise the same city gate.
 
+**Browser comparisons.** For the $500,000 Toronto home, a $3,700 prior levy gives a $136.555 increase.
+Adding $268 of carryover gives $404.555. The page displays $83 for a first-time claim, $137 with the prior
+levy, and $405 with both. For Halifax the $300,000 assessment puts both years in the $1,300 exemption band.
+At $35,000 income the 2025 exemption is 80% of that band ($1,040). Both years' senior rebates reach $800.
+At $160,000 the rebates stay below the cap, so the tests can distinguish the preceding exemptions. The 2026
+rebate is ($1,816 − $1,200) / 2 = $308 and the 2025 rebate is ($1,784 − $1,100) / 2 = $342. The low-bill
+tooltip uses a $115,000 assessment. Its $1,305.25 levy leaves $1,135.25 or $1,105.25 after the two floors.
+
+For the legacy comparison, apply each city's levy change to its prior net tax for the same $750,000 home,
+then divide by $143,000 household income. The smoke test records the arithmetic for the eight chart labels
+that move at one-decimal precision. The Vancouver bill is $2,522.955 and Montreal's is $4,924.50.
+Vancouver's $570 grant still applies. Net household tax is $29,893.7328 versus $40,180.4323, a difference
+of $10,286.6995 or 7.2 percentage points. Subtracting each net tax from income leaves $113,106 and
+$102,820 to the nearest dollar. The page rounds differences after subtracting the full-precision amounts.
+
 **Year comparison.** The only property-rate movement beyond the year-diff threshold is Iqaluit in 2025:
 20.33 to 15.73 mills (−22.6%) for the representative residential class. The 2026 bylaw retains 15.73 mills.
 The Montreal estimate flag drops in 2025 when the city's published municipal average is used.
