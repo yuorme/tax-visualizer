@@ -2784,6 +2784,7 @@ document.querySelectorAll<HTMLElement>(".scale[data-ticks]").forEach(renderScale
 const tip = $("tip");
 let tipFor: HTMLElement | null = null;
 let tipAnchorBounds: DOMRect;
+let tipPageScroll = [0, 0]; // document scroll offsets when the tip opened
 function showTip(btn: HTMLElement) {
   if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
@@ -2799,6 +2800,7 @@ function showTip(btn: HTMLElement) {
     w = tip.offsetWidth,
     h = tip.offsetHeight;
   tipAnchorBounds = b;
+  tipPageScroll = [scrollX, scrollY];
   const left = Math.max(12, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 12));
   // Chart segments: show above the segment so the province labels stay visible; info icons: below
   let top = seg ? b.top - h - 8 : b.bottom + 8;
@@ -2855,9 +2857,16 @@ addEventListener(
   "scroll",
   e => {
     if (!tipFor || closest(e.target, ".cc-scroll")) return;
-    // A scroll that happened before the tap can deliver its event after the tooltip opens.
+    // A scroll that happened before the tap can deliver its event after the tooltip opens, so dismiss only when
+    // the page or the trigger has moved since then. The page check covers a trigger pinned in place (mobile chart).
     const bounds = tipFor.getBoundingClientRect();
-    if (bounds.left !== tipAnchorBounds.left || bounds.top !== tipAnchorBounds.top) hideTip();
+    if (
+      scrollX !== tipPageScroll[0] ||
+      scrollY !== tipPageScroll[1] ||
+      bounds.left !== tipAnchorBounds.left ||
+      bounds.top !== tipAnchorBounds.top
+    )
+      hideTip();
   },
   { passive: true, capture: true },
 );
