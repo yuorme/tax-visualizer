@@ -4,7 +4,7 @@ import { oasRecoveryTax, publicPensionReceipts } from "./public-pensions.ts";
 import { selfEmploymentContributions, validateSelfEmployment } from "./self-employment.ts";
 import { validateSeniorInputs } from "./senior-credits.ts";
 import {
-  type EmployeeContributionElection,
+  type EmployeePayrollInput,
   type PayrollMonth,
   type Person,
   retirementCashOf,
@@ -73,18 +73,24 @@ function employeeElection(
   year: number,
   age: number,
   birthMonth: number,
-  pensionSince: PayrollMonth | undefined,
-  election: EmployeeContributionElection | undefined,
+  input: EmployeePayrollInput | undefined,
   rule: RetirementRule,
 ): { status: RetirementPayroll["election"]; from?: number; to?: number } {
+  const election = rule.program === "cpp-employee-retirement" ? input?.cppElection : input?.qppElection;
   if (!election) return { status: "none" as const };
   if (rule.program === "qpp-no-retirement-stop") {
     if (election.stop.year <= year || !rule.params.futureElection) return { status: "ineligible-stop" as const };
     // Status describes validity at the original delivery date. Historical wages remain compulsory.
-    const future = employeeElection(year, age, birthMonth, pensionSince, election, rule.params.futureElection);
+    const future = employeeElection(year, age, birthMonth, input, rule.params.futureElection);
     return { status: future.status };
   }
   const stop = election.stop;
+  const deliveryMonth = monthIndex(stop);
+  const received = input?.retirementPensionSince;
+  const payable = rule.program === "qpp-employee-retirement" ? input?.qppElection?.pensionPayableFrom : undefined;
+  // R-9 s. 50.0.2(b) allows a pension payable by the following month. Receipt alone attests only to its own date.
+  const eligiblePension =
+    (received && monthIndex(received) <= deliveryMonth) || (payable && monthIndex(payable) <= deliveryMonth + 1);
   const ageAtStop = age - (year - stop.year) - (stop.month < birthMonth ? 1 : 0);
   const params = rule.params;
   const eligibleAge =
@@ -92,14 +98,13 @@ function employeeElection(
       ? ageAtStop < params.mandatoryStopAge
       : age - (year - stop.year) <= params.mandatoryStopAge;
   if (
-    !pensionSince ||
-    monthIndex(pensionSince) > monthIndex(stop) ||
+    !eligiblePension ||
     stop.year < (params.electionsFromYear ?? -Infinity) ||
     ageAtStop < params.electionFromAge ||
     !eligibleAge
   )
     return { status: "ineligible-stop" as const };
-  const from = monthIndex(stop) + params.electionEffectiveMonthOffset;
+  const from = deliveryMonth + params.electionEffectiveMonthOffset;
   if (!election.restart) return { from, status: "stopped" as const };
   if (election.restart.year - stop.year < params.restartAfterCalendarYears)
     return { from, status: "ineligible-restart" as const };
@@ -129,6 +134,7 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
     throw new RangeError("Retirement payroll does not support childhood or the year contributions first start");
   const input = x.employeePayroll;
   if (input?.retirementPensionSince) validMonth(input.retirementPensionSince);
+  if (input?.qppElection?.pensionPayableFrom !== undefined) validMonth(input.qppElection.pensionPayableFrom);
   for (const election of [input?.cppElection, input?.qppElection]) {
     if (!election) continue;
     validMonth(election.stop);
@@ -145,14 +151,7 @@ function retirementContributions(fed: Federal, x: Person, qc: boolean, earnings:
     !Number.isFinite(earnings)
   )
     throw new RangeError("Employee earnings need 12 finite nonnegative monthly weights with a positive total");
-  const election = employeeElection(
-    fed.year,
-    x.age,
-    x.birthMonth,
-    input?.retirementPensionSince,
-    qc ? input?.qppElection : input?.cppElection,
-    rule,
-  );
+  const election = employeeElection(fed.year, age, birthMonth, input, rule);
   const months = Array.from({ length: monthsInYear }, (_, i) => i + 1).filter(month => {
     const withinAge =
       rule.program === "cpp-employee-retirement"
