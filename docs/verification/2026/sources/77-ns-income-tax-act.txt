@@ -1,0 +1,245 @@
+Title: Nova Scotia Income Tax Act, sections 22A and 35 (indexation and low-income reduction)
+URL: https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf
+Fetched: 2026-11-29
+SHA-256 of the original: 0264112ce483a3054e061a75968d6f6616c5d2619addddcb5e114460f84814d4
+Publication date modified: 2026-09-23
+PDF pages: 36-37,42-44 of 118
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 36 of 118 ---
+
+34 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+Income not earned in Province
+20 There may be deducted in computing an individual’s tax payable
+under this Part for a taxation year the amount determined by the formula
+A × B
+where
+A is the provincial percentage; and
+B is the amount that the individual may deduct for the taxation year
+under section 120.2 of the Federal Act for the purpose of computing the indi-
+vidual’s tax payable under Part I of the Federal Act. 2000, c. 4, s. 61.
+Deduction for taxable dividends
+21 For the purpose of computing the tax payable under this Part for a
+taxation year by an individual who was resident in the Province on the last day of
+the taxation year, there may be deducted an amount equal to
+(a) 1.5% of the total of the amount required under paragraph
+82(1)(a) and subparagraph 82(1)(b)(i) of the Federal Act to be included in
+computing the individual’s income for the year for taxation years after
+December 31, 2024; and
+(aa) repealed 2025, c. 6, s. 30.
+(b) 8.85% of the total of the amount required under paragraph
+82(1)(a.1) and subparagraph 82(1)(b)(ii) of the Federal Act to be included in
+computing the individual’s income for the year. 2007, c. 9, s. 15; 2011, c. 8, s. 7;
+2015, c. 6, s. 20; 2025, c. 6, s. 30.
+Deduction for employment out of Canada
+22 For the purposes of computing tax payable under this Part by an indi-
+vidual who was resident in the Province on the last day of the taxation year, there
+may be deducted an amount equal to the provincial percentage of the amount that
+the individual may deduct under section 122.3 of the Federal Act for that taxation
+year. 2000, c. 4, s. 61; 2005, c. 6, s. 13.
+2025 and subsequent taxation years
+22A (1) In this Section,
+(a) “consumer price index” means the consumer price
+index for the Province published under the Statistics Act (Canada);
+(b) “relevant Section” means Section 8, subsection 10B(1),
+10C(1) or 10D(1), Section 10F and subsection 10G(1).
+(2) For the purpose of calculating the tax payable by an individual
+for the 2026 taxation year and subsequent taxation years, an amount expressed in
+dollars in a relevant Section must be adjusted so that the amount referred to in the
+relevant Section is the total of
+(a) the amount that would be used under the relevant Sec-
+tion for the immediately preceding taxation year before it had been
+rounded to a whole dollar; and
+
+--- PDF page 37 of 118 ---
+
+R.S., c. 217 income tax 35
+SEPTEMBER 3, 2026
+(b) the product obtained by multiplying the amount
+referred to in clause (a) by
+(i) the consumer price index amount calculated for
+the period as determined under the regulations, or
+(ii) the amount determined by an order of the Gov-
+ernor in Council.
+(3) Where an amount to which subsection (2) applies is not a mul-
+tiple of one dollar when adjusted as provided in that subsection, it must be rounded
+to the nearest dollar or, where equidistant, must be rounded to the higher dollar.
+(4) This Section does not apply to the amount “$30,828” in the
+description of C in subsection 10G(1). 2024, c. 3, s. 62; 2025, c. 6, s. 31.
+Subdivision d - Restrictions on Credits
+and Other Rules
+Part-year residents
+23 (1) Notwithstanding Sections 10 to 19, but subject to subsection
+(2), where an individual is resident in Canada throughout part of a taxation year and
+throughout another part of the taxation year is non-resident, for the purpose of com-
+puting the individual’s tax payable under this Act for the taxation year
+(a) the amount deductible for the taxation year under each
+of Sections 10 to 19 with respect to the part of the taxation year that is
+not included in the period or periods in the taxation year throughout
+which the individual is resident in Canada is to be computed as
+though that part were the whole taxation year; and
+(b) the individual is allowed
+(i) under subsections 10(3) and (5), Sections 10H,
+10I, 11, 12, 12A, 12B, 14, 15, 17 and 18 only the deductions
+that can reasonably be considered wholly applicable to the
+period or periods in the taxation year throughout which the
+individual is resident in Canada, computed as though that
+period or those periods were the whole taxation year, and
+(ii) under subsections 10(1) and (2) and Sections
+10B to 10G, 13 and 19, only such part of the deductions that
+can reasonably be considered applicable to the period or peri-
+ods in the taxation year throughout which the individual is
+resident in Canada, computed as though that period or those
+periods were the whole taxation year.
+(2) The amount deductible for the taxation year by the individual
+under each provision referred to in subsection (1) cannot exceed the amount that
+would have been deductible under that provision if the individual had been resident
+in Canada throughout the taxation year. 2007, c. 9, s. 16; 2008, c. 2, s. 14; 2009, c. 5, s. 16;
+2017, c. 6, s. 14.
+
+--- PDF page 42 of 118 ---
+
+40 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+mined in respect thereof under paragraphs 122.3(1)(c)
+and (d) of the Federal Act for the year,
+is of
+(ii) the amount, if any, by which,
+(A) if the individual was resident in Canada
+throughout the year, the individual’s income earned in
+the year in the Province computed without reference to
+paragraph 20(1)(ww) of the Federal Act, and
+(B) if the individual was non-resident at any
+time in the year, the individual’s income earned in the
+year in the Province that is included in the amount
+determined under paragraph 114(a) of the Federal Act
+in respect of the individual for the year,
+exceeds
+(C) the amount in subclause
+126(1)(b)(ii)(A)(III) of the Federal Act.
+(2) For the purpose of subsection (1) and clause 43(b), the non-
+business-income tax paid by a taxpayer to the government of a country other than
+Canada in respect of the taxpayer’s income for a taxation year is the non-business-
+income tax paid by the taxpayer to the government of that country in respect of that
+year as determined under the definition “non-business-income tax” in subsection
+126(7) of the Federal Act.
+(3) For the purpose of this Section and Section 43,
+(a) the government of a country other than Canada
+includes the government of a state, province or other political subdi-
+vision of that country;
+(b) where a taxpayer’s income for a taxation year is in
+whole or in part from sources in more than one country other than
+Canada, subsection 34(1) and Section 43 shall be read as providing
+for separate deductions in respect of each of the countries other than
+Canada; and
+(c) if any income from a source in a particular country
+would be tax-exempt income but for the fact that a portion of the
+income is subject to an income or profits tax imposed by the govern-
+ment of a country other than Canada, the portion is deemed to be
+income from a separate source in the particular country.
+(4) For the purpose of this Section and Section 43, the definitions
+of “qualifying incomes”, “qualifying losses” and “tax-exempt income” in subsec-
+tion 126(7) of the Federal Act apply. 2003, c. 4, s. 18; 2026, c. 3, s. 61.
+Subdivision i - Low Income Tax Reduction
+Low income deduction
+35 (1) In this Section,
+
+--- PDF page 43 of 118 ---
+
+R.S., c. 217 income tax 41
+SEPTEMBER 3, 2026
+(a) “adjusted income” of an individual for a taxation year
+commencing after December 31, 2017, means the total of all amounts
+each of which would be the income for the year of the individual or
+the individual’s qualified relation for the year both calculated as if no
+amount were
+(i) included under paragraph 56(1)(q.1) or subsec-
+tion 56(6) of the Federal Act, in respect of any gain from a
+disposition of property to which section 79 of the Federal Act
+applies, or in respect of a gain described in subsection
+40(3.21) of the Federal Act, or
+(ii) deductible under paragraph 20(1)(ww) or 60(y)
+or (z) of the Federal Act,
+in computing that income.[;]
+(b) “eligible individual”, for a taxation year, means an
+individual, other than a trust, who is resident in the Province on
+December 31st of the taxation year and includes an individual who
+died in the taxation year and was a resident of the Province on the day
+of death, and is
+(i) married or in a common-law partnership,
+(ii) a parent of a child, or
+(iii) nineteen years of age or over;
+(c) “qualified dependant” of an individual for a taxation
+year means a person who is
+(i) a person in respect of whom the individual or
+the individual’s qualified relation for the year is the only per-
+son who deducts an amount under Sections 10 or 10B to 10I
+for the year, or
+(ii) a child of the individual residing with the indi-
+vidual at the end of the year,
+and who is not
+(iii) an eligible individual for the year,
+(iv) the qualified relation of an individual for the
+year, or
+(v) a person in respect of whom an amount is
+deemed under this Section to be paid by any other individual
+for the year;
+(d) “qualified relation” of an individual for a taxation year
+means the person who, at the end of the year, is the individual’s
+cohabiting spouse or common-law partner, within the meaning
+assigned by section 122.6 of the Federal Act, and includes a cohabit-
+ing spouse or common-law partner who died during the taxation year
+and who was resident in the Province on his or her day of death.
+(2) For the purpose of this Section, the income of a person who is
+non-resident at any time in a taxation year is deemed to be equal to the amount that
+would, if the person were resident in Canada throughout the year, be the person’s
+income for the year.
+
+--- PDF page 44 of 118 ---
+
+42 income tax R.S., c. 217
+SEPTEMBER 3, 2026
+(3) Notwithstanding subsection (1), a person is deemed not to be
+an eligible individual for a taxation year or a qualified relation or qualified depend-
+ant of an individual for a taxation year where the person
+(a) is, at the end of the year, a person described in para-
+graph 149(1)(a) or (b) of the Federal Act; or
+(b) is, at the end of the year, confined to a prison or similar
+institution and has been so confined for a period of, or periods the
+total of which in the year was more than, six months.
+(4) Subject to subsection (5), where an eligible individual for a
+taxation year files with the individual’s return of income, other than a return filed
+under paragraph 128(2)(e) of the Federal Act, under this Act for the year a pre-
+scribed form, containing prescribed information, the amount, if any, by which the
+total of
+(a) $300;
+(b) $300 for a person who is the qualified relation of the
+individual for the year;
+(c) $300, if the individual has no qualified relation for the
+year and is entitled to deduct an amount for the year under subsection
+118(1) of the Federal Act by reason of paragraph (b) thereof in
+respect of a qualified dependant of the individual for the year; and
+(d) the product obtained when $165 is multiplied by the
+number of qualified dependants of the individual for the year, other
+than a qualified dependant in respect of whom an amount is included
+by reason of clause (c) in computing an amount deemed to be paid
+pursuant to this subsection for the year,
+exceeds
+(e) 5% of the amount, if any, by which
+(i) the individual’s adjusted income for the year,
+exceeds
+(ii) $15,000,
+may be deducted from tax otherwise payable under Sections 7 to 34 for a taxation
+year.
+(5) Notwithstanding subsection (4), where an individual is a qual-
+ified relation of another individual for a taxation year, only one of those individuals
+may apply under subsection (4) for the year.
+(6) The Governor in Council may make regulations adjusting
+annually the dollar amounts set out in subsection (4). 2005, c. 6, s. 15; 2006, c. 2, s. 23;
+2007, c. 9, s. 18; 2008, c. 2, s. 19; 2011, c. 8, s. 8; 2017, c. 6, s. 21; 2025, c. 6, s. 33.
+Regulations
+35A The Governor in Council may make regulations
+(a) defining a credit for recipients of the Guaranteed Income
+Supplement;
