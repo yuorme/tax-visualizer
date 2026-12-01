@@ -1,6 +1,7 @@
 // Focused browser assertions for #145, run by smoke.mjs at every viewport/theme pair.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 export async function checkManitobaFamilyLedger(page) {
   await page.selectOption("#home", "MB");
@@ -10,7 +11,7 @@ export async function checkManitobaFamilyLedger(page) {
     await settle(page);
   };
   await type("#income", "0");
-  await page.click('#tabbar [data-tab="income"]');
+  await openTopic(page, "income");
   await type("#oth", "40000");
   await page.$eval("#adults", el => {
     el.value = "2";
@@ -57,6 +58,7 @@ export async function checkManitobaFamilyLedger(page) {
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });
   // Reveal the existing age editor through paid care, then retain the age with no childcare claim.
+  await openTopic(page, "family");
   await type("#childcare-monthly", "100");
   await page.$eval("#childcare-details", el => {
     el.open = true;

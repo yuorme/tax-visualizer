@@ -26,7 +26,7 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   tax and the retirement UI retain their separate coverage limits below. Quebec HSF includes ordinary business
   profit after its allowed payroll deductions in 2019–2026.
   Unsupported years reject even an explicit zero; omitted inputs preserve historical results.
-  Each adult enters profit in the existing Income tab; saved scenarios and versioned links retain it separately
+  Each adult enters profit in the Other income topic; saved scenarios and versioned links retain it separately
   from employment. Empty means omitted; explicit zero stays zero. Malformed amounts are ignored on restore.
   Unsupported selected years retain the input but exclude profit with a visible notice, like retirement inputs.
   History omits years without self-employment data in both modes and retains the retirement entry-age guard.
@@ -262,7 +262,8 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
 - CPP/QPP base and enhanced contributions, EI or EI plus QPIP, Ontario Health Premium, the 2% payroll tax in the
   Northwest Territories and Nunavut. EI and territorial payroll tax are on employment income only.
   CPP/QPP and Quebec QPIP also apply to the new business-profit input for 2025–2026.
-- Retirement-age employee CPP/QPP for 2019–2026 (#146, #239), entered per adult in the Income tab: birth year and month,
+- Retirement-age employee CPP/QPP for 2019–2026 (#146, #239), entered per adult in the Retirement topic (dates and pay
+  timing at its Advanced level): birth year and month,
   continuous retirement-pension receipt, independent CPP/QPP stop/restart elections, and monthly
   earnings weights (equal monthly pay by default). CPP includes the 70th birthday month. QPP has no upper
   age or employee stop election in 2019–2023; from 2024 it includes the whole year turning 72.

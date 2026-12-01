@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { COLUMN_COUNT, COLUMNS, inspect } from "./rules.mjs";
 import { load } from "./senior-income.mjs";
+import { showBreakdown } from "./topics.mjs";
 
 export const CHART_LABEL_STEPS = [
   [
@@ -12,6 +13,8 @@ export const CHART_LABEL_STEPS = [
   `chart labels: ${name}`,
   async p => {
     await load(p, state);
+    // Every column's value shows with the breakdown (phones label only home and destination on their net bars).
+    await showBreakdown(p);
     const { labels: codes } = await inspect(p);
     for (const code of codes) assert.match(code, /^[A-Z]{2}$/);
     const labels = await p.locator(`${COLUMNS} .cv`).evaluateAll(elements =>
@@ -35,6 +38,7 @@ export const CHART_LABEL_STEPS = [
       const prev = labels[i];
       return left < prev.right && right > prev.left && top < prev.bottom && bottom > prev.top;
     });
+    if (p.viewportSize().width < 860) await p.uncheck("#show-composition");
     return collisions.length
       ? [`${collisions.length} of ${COLUMN_COUNT - 1} adjacent pairs of chart value labels overlap`]
       : [];

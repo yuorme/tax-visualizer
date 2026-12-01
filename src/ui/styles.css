@@ -1,11 +1,14 @@
-/* Layout: one working column — inputs on top, ranked stacked bars, then a home-vs-destination comparison. */
+/* Layout: the scenario editor beside the live comparison (results pinned above the editor on phones), then the
+   home-vs-destination comparison, ledgers and notes. */
 :root {
-  --bg: #f6f7f5;
+  --accent: #175a50;
+  --tint: #e6f1eb;
+  --bg: #f5f4ef;
   --surface: #ffffff;
-  --ink: #17201f;
-  --muted: #5d6865;
+  --ink: #1a302d;
+  --muted: #52635e;
   --faint: #6d7774; /* lighter than muted, for de-emphasised rows; still 4.5:1 on --surface */
-  --rule: #d9dedb;
+  --rule: #d4dcd5;
   --track: #e9ece9;
   --fed: #3e5a66; /* federal share */
   --prov: #c2432f; /* provincial share, maple */
@@ -19,25 +22,27 @@
   --carbon: #647f23;
   --gain: #2f7d4f;
   --loss: #b8323a;
-  --focus: #1f6f8b;
-  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --font-num: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --focus: #136358;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Helvetica Neue", Arial, sans-serif;
+  --font-num: ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121615;
-    --surface: #1a1f1e;
-    --ink: #e8ecea;
-    --muted: #9aa5a1;
-    --faint: #7f8986;
-    --rule: #2c3331;
+    --accent: #9bd6bc;
+    --tint: #263e35;
+    --bg: #131d1b;
+    --surface: #1b2825;
+    --ink: #edf4ed;
+    --muted: #b1c0b8;
+    --faint: #9aa5a1;
+    --rule: #3b4c43;
     --track: #232a28;
     --fed: #7fa3b3;
     --prov: #ec6f58;
     --prov-soft: #3a211c;
     --prov-text: #ec6f58;
-    --focus: #6cc0dd;
+    --focus: #9bd6bc;
     --wh: #d6b25a;
     --sales: #a898e6;
     --pay: #5cc4b5;
@@ -50,18 +55,20 @@
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121615;
-  --surface: #1a1f1e;
-  --ink: #e8ecea;
-  --muted: #9aa5a1;
-  --faint: #7f8986;
-  --rule: #2c3331;
+  --accent: #9bd6bc;
+  --tint: #263e35;
+  --bg: #131d1b;
+  --surface: #1b2825;
+  --ink: #edf4ed;
+  --muted: #b1c0b8;
+  --faint: #9aa5a1;
+  --rule: #3b4c43;
   --track: #232a28;
   --fed: #7fa3b3;
   --prov: #ec6f58;
   --prov-soft: #3a211c;
   --prov-text: #ec6f58;
-  --focus: #6cc0dd;
+  --focus: #9bd6bc;
   --wh: #d6b25a;
   --sales: #a898e6;
   --pay: #5cc4b5;
@@ -76,6 +83,7 @@
   box-sizing: border-box;
 }
 body {
+  margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
@@ -83,17 +91,13 @@ body {
   line-height: 1.5;
 }
 .wrap {
-  max-width: 920px;
+  max-width: 1536px;
   margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 48px;
+  padding-left: max(clamp(12px, 3vw, 48px), env(safe-area-inset-left, 0px));
+  padding-right: max(clamp(12px, 3vw, 48px), env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
   display: grid;
   gap: 22px;
-}
-header {
-  display: grid;
-  gap: 6px;
 }
 .year-select {
   font: inherit;
@@ -110,28 +114,16 @@ header {
   text-transform: uppercase;
   color: var(--muted);
 }
-h1 {
-  font-family: var(--font-display);
-  font-stretch: 78%;
-  font-weight: 800;
-  font-size: clamp(30px, 6vw, 46px);
-  line-height: 1.02;
-  margin: 0;
-  letter-spacing: -0.01em;
-  text-wrap: balance;
-}
-.lede {
-  margin: 0;
-  color: var(--muted);
-  max-width: 62ch;
-}
 
-/* Income control */
+/* Scenario editor */
 .control {
+  container: editor / inline-size;
+  grid-area: editor;
+  min-width: 0;
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 18px;
+  border-radius: 12px;
+  padding: clamp(16px, 1.6vw, 26px);
   display: grid;
   gap: 14px;
 }
@@ -177,29 +169,6 @@ h1 {
 }
 .money:focus-within {
   border-color: var(--focus);
-}
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.chip {
-  font-family: var(--font-num);
-  font-size: 13px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--rule);
-  background: transparent;
-  color: var(--ink);
-  cursor: pointer;
-}
-.chip:hover {
-  border-color: var(--muted);
-}
-.chip[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
-  border-color: var(--ink);
 }
 input[type="range"] {
   width: 100%;
@@ -283,12 +252,6 @@ input[type="range"] {
   font-size: 13.5px;
   font-weight: 650;
 }
-.stat b {
-  font-family: var(--font-num);
-  font-size: 19px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
 .info {
   flex: none;
   position: relative;
@@ -317,12 +280,6 @@ input[type="range"] {
   position: absolute;
   right: 0;
   transform: translateY(-50%);
-}
-.stat span {
-  font-size: 11.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--muted);
 }
 /* Each investment field is five rows (label, amount, slider, extra, hint) sharing the grid's rows,
    so amounts, sliders and hints line up across columns. */
@@ -667,7 +624,7 @@ tfoot tr:last-child td {
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
 }
 /* Portfolio view: dividends come from the portfolio. Gains and the withholding rate still apply, so they stay. */
-.invest-grid.portfolio-view .manual-only {
+.invest-grid.portfolio-view .manual-only:not(.inspected-field, .inspected-field *) {
   display: none;
 }
 /* The value gets the wider column: a full eight-digit amount has to fit beside the yield on a 375px phone. */
@@ -679,6 +636,7 @@ tfoot tr:last-child td {
   margin-top: 14px;
 }
 .pf-body[hidden],
+#pf-other-field[hidden],
 #pf-mix-status[hidden],
 #oth-portfolio-status[hidden] {
   display: none;
@@ -740,18 +698,6 @@ tfoot tr:last-child td {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: end;
-  gap: 12px 20px;
-}
-.home-sel {
-  display: grid;
-  gap: 4px;
-  order: 2;
-  margin-left: auto;
-}
 .prov-select {
   font: inherit;
   font-size: 15px;
@@ -764,9 +710,6 @@ tfoot tr:last-child td {
   min-width: 0;
   max-width: 100%;
   cursor: pointer;
-}
-.home-sel .prov-select {
-  justify-self: end;
 }
 .prov-control {
   position: relative;
@@ -998,8 +941,9 @@ table.cmp .worse {
 }
 .deductions summary {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 12px;
+  gap: 0 12px;
   cursor: pointer;
 }
 .control > .control-row:has(.deductions[open]) {
@@ -1095,20 +1039,6 @@ table.cmp .worse {
   outline-offset: 2px;
 }
 
-/* Chart */
-.chart-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: end;
-  gap: 10px;
-}
-.chart-head h2 {
-  font-family: var(--font-display);
-  font-stretch: 85%;
-  font-size: 20px;
-  margin: 0;
-}
 .legend {
   display: flex;
   gap: 14px;
@@ -1151,8 +1081,7 @@ table.cmp .worse {
   border-radius: 0 6px 6px 0;
 }
 /* A later button paints over an earlier one's ring, unless the focused button is raised above it. */
-.seg button:focus-visible,
-.tabbar button:focus-visible {
+.seg button:focus-visible {
   z-index: 1;
 }
 .seg button[aria-pressed="true"] {
@@ -1687,17 +1616,6 @@ table.cmp .worse {
   font-stretch: 85%;
   font-size: 22px;
 }
-.stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 14px 18px;
-}
-.stat {
-  display: grid;
-  gap: 2px;
-  border-top: 1px solid var(--rule);
-  padding-top: 8px;
-}
 .ledgers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -1770,21 +1688,15 @@ footer a {
   .control {
     padding: 16px 14px;
   }
-  /* People on the left, home province on the right, on one row */
-  .top-row {
+  /* People on the left,
+  home province on the right {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
     gap: 10px;
   }
-  .home-sel {
-    margin-left: 0;
-  }
   .lbl {
     letter-spacing: 0.05em;
-  }
-  .home-sel .lbl {
-    text-align: right;
   }
   .person {
     min-width: 92px;
@@ -1845,13 +1757,32 @@ footer a {
     font-size: 11px;
   }
 }
-/* Chart: all 13 columns fit on a phone; labels drop the % sign and shrink */
-@media (max-width: 520px) {
+/* Negative values turn sideways below their bars once the pane is too narrow to fit them side by side. */
+@container comparison (max-width: 680px) {
   .cc {
-    --flag-row: 0px;
     --negative-label-size: 10px;
     /* Reserve room below the plot for the longest sideways number, including fallback monospace fonts. */
     --negative-label-room: calc(var(--negative-label-length, 0) * var(--negative-label-size) * 0.7);
+  }
+  .cc-y .key {
+    margin-top: var(--negative-label-room);
+  }
+  .cv.is-negative {
+    bottom: calc(var(--value-position) - 4px);
+    transform: translate(-50%, 100%);
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    font-size: var(--negative-label-size);
+    letter-spacing: normal;
+  }
+  .code {
+    margin-top: calc(6px + var(--negative-label-room));
+  }
+}
+/* Size all thirteen labels for the comparison pane. */
+@container comparison (max-width: 520px) {
+  .cc {
+    --flag-row: 0px;
     min-width: 0;
     grid-template-columns: 30px minmax(0, 1fr);
     column-gap: 4px;
@@ -1863,9 +1794,6 @@ footer a {
   .cc-y {
     font-size: 10px;
   }
-  .cc-y .key {
-    margin-top: var(--negative-label-room);
-  }
   .stack {
     width: min(72%, 30px);
   }
@@ -1876,20 +1804,11 @@ footer a {
     font-size: 9.5px;
     letter-spacing: -0.02em;
   }
-  .cv.is-negative {
-    bottom: calc(var(--value-position) - 4px);
-    transform: translate(-50%, 100%);
-    writing-mode: vertical-rl;
-    text-orientation: sideways;
-    font-size: var(--negative-label-size);
-    letter-spacing: normal;
-  }
   .cm {
     font-size: 9px;
     letter-spacing: -0.02em;
   }
   .code {
-    margin-top: calc(6px + var(--negative-label-room));
     font-size: 12px;
   }
   .code .province-flag {
@@ -1903,7 +1822,7 @@ footer a {
     padding-bottom: 4px;
   }
 }
-@media (max-width: 400px) {
+@container comparison (max-width: 400px) {
   .cc {
     grid-template-columns: 26px minmax(0, 1fr);
     column-gap: 3px;
@@ -1930,73 +1849,65 @@ footer a {
   }
 }
 
-/* More inputs: a bar of tabs, each with a short summary, opening one panel at a time below it.
-   Tabs share the bar's width equally, however many there are. */
+/* Scenario topics: a grid of cards, each with a short summary, opening one topic's editor below them. Three to a
+   row when the editor is wide enough (the last two share a row), otherwise two. */
 .tabbar {
   margin: 0;
   padding: 0;
+  border: 0;
   min-inline-size: 0;
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  border: 1px solid var(--rule);
-  border-radius: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
 }
 .tabbar button {
-  display: grid;
-  gap: 1px;
-  justify-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 5px;
   min-width: 0;
-  padding: 7px 3px 8px;
-  border: 0;
-  border-left: 1px solid var(--rule);
-  border-radius: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
   background: transparent;
   color: var(--ink);
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 .tabbar button[hidden] {
   display: none;
 }
-/* Rounded like .seg's ends, for the same reason. The last tab is the last one showing: Driving can be hidden. */
-.tabbar button:first-child {
-  border-left: 0;
-  border-radius: 7px 0 0 7px;
-}
-.tabbar button:nth-last-child(1 of :not([hidden])) {
-  border-radius: 0 7px 7px 0;
-}
-.tab-name {
-  font-size: 13px;
-  font-weight: 650;
+#tabbar b {
+  font-size: 14px;
 }
 .tabbar small {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-num);
-  font-size: 10.5px;
+  width: 100%;
+  font: 12px / 1.5 var(--font-body);
   color: var(--muted);
 }
-.tabbar .set small {
-  color: var(--prov);
-}
-/* A gradient bar, not an inset shadow: a shadow would bend up around an end tab's rounded corner. */
 .tabbar button[aria-expanded="true"] {
-  background: linear-gradient(var(--prov), var(--prov)) bottom / 100% 3px no-repeat var(--bg);
+  border-color: var(--accent);
+  background: var(--tint);
 }
-/* Touch screens keep :hover on the last tab tapped, which would leave a closed tab looking open */
+/* Touch screens keep :hover on the last card tapped, which would leave it looking open */
 @media (hover: hover) {
-  .tabbar button:hover {
+  .tabbar button:not([aria-expanded="true"]):hover {
     background-color: var(--bg);
   }
 }
-.tab-panel {
-  border: 1px solid var(--rule);
-  border-radius: 8px;
-  padding: 2px 14px 8px;
+@container editor (min-width: 300px) {
+  .tabbar {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .tabbar button {
+    grid-column: span 2;
+  }
+  .tabbar:not(:has(#tab-driving[hidden])) button:nth-last-child(-n + 2),
+  .tabbar:has(#tab-driving[hidden]) button {
+    grid-column: span 3;
+  }
 }
 .panel-head {
   display: flex;
@@ -2027,11 +1938,6 @@ footer a {
 }
 .rent-body {
   margin: 14px 0 8px;
-}
-@media (max-width: 560px) {
-  .tab-panel {
-    padding: 2px 12px 8px;
-  }
 }
 
 .comparison-view {
@@ -2223,4 +2129,665 @@ body[data-calculating="true"] #calculation-status {
   box-shadow: 0 3px 12px rgb(0 0 0 / 0.15);
   pointer-events: none;
   z-index: 30;
+}
+
+/* Masthead: title, tax year and the scenario link on one line */
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 23px 0 18px;
+  border-bottom: 2px solid var(--ink);
+}
+.masthead h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 500 clamp(22px, 3vw, 36px) / 1.15 var(--font-display);
+  letter-spacing: -0.045em;
+}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px;
+  border-radius: 5px;
+  background: var(--accent);
+}
+.brand-mark i {
+  width: 4px;
+  height: 55%;
+  background: var(--bg);
+}
+.brand-mark i:nth-child(2) {
+  height: 80%;
+}
+.brand-mark i:last-child {
+  height: 100%;
+}
+.mast-actions,
+.scenario-head,
+.editor-head,
+.plot-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mast-actions,
+.year-select {
+  font-size: 13px;
+}
+#share-fallback {
+  width: 100%;
+}
+/* Keyboard users can skip straight to the pay box; the link shows only while focused. */
+#skip-salary {
+  position: fixed;
+  top: 4px;
+  left: 4px;
+  z-index: 40;
+}
+#skip-salary:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Workspace: the editor on the left, the comparison on the right, staying in view while the editor scrolls */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(340px, 0.85fr) minmax(0, 1.65fr);
+  grid-template-areas: "editor results";
+  gap: clamp(12px, 1.6vw, 28px);
+  align-items: start;
+}
+.results {
+  container: comparison / inline-size;
+  grid-area: results;
+  position: sticky;
+  top: 12px;
+  z-index: 4;
+  min-width: 0;
+  padding: clamp(16px, 2vw, 32px);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+@media (min-width: 860px) and (min-height: 461px) {
+  .results:has(#history-view:not([hidden])) {
+    /* A taller table scrolls with the page until its last row is in view. */
+    top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
+  }
+}
+.results h2,
+.scenario-head h2,
+.editor-head h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.scenario-head h2 {
+  font-size: clamp(24px, 2.2vw, 34px);
+}
+.editor-head h3 {
+  font-size: 25px;
+}
+.control .seg button,
+.results .seg button {
+  min-height: 32px;
+}
+.seg button[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--tint);
+}
+
+/* Editor: pay and deductions, the topic cards, then the open topic at its level */
+.quick-pay {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: start;
+  gap: 8px;
+}
+.quick-pay > :where(.field) {
+  min-width: 0;
+}
+/* Deductions sit beside the income box and its slider; opened, or in a narrow editor (beside the chart on a small
+   desktop), they move below them. */
+.quick-pay .ded {
+  grid-area: 1 / 2;
+}
+.quick-pay .inc-slider,
+.quick-pay .ded:has(details[open]) {
+  grid-column: 1 / -1;
+}
+.quick-pay .ded:has(details[open]) {
+  grid-row: auto;
+}
+@container editor (max-width: 312px) {
+  .quick-pay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quick-pay .ded {
+    grid-area: auto;
+  }
+}
+.custom-marker {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.editor-head {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+.level-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+/* The open topic's advanced values that aren't on screen, each with a Show action */
+#advanced-note {
+  margin: -4px 0 0;
+  padding: 8px 10px;
+  border-left: 3px solid var(--accent);
+  background: var(--tint);
+  border-radius: 0 5px 5px 0;
+  font-size: 13px;
+}
+#advanced-note-title {
+  font-weight: 600;
+}
+#advanced-values {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+#advanced-values .linkbtn {
+  font-size: 13px;
+}
+.saved-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.tab-panel.basic .advanced-fields,
+#results [hidden],
+#people[hidden],
+#level-tools[hidden],
+#advanced-note[hidden] {
+  display: none;
+}
+/* Show can focus a retained field while its part of the scenario is inactive. Open just the path to that field
+   for the duration of focus. The hidden attributes still describe which controls apply to the calculation. */
+#scenario-inputs .tab-panel [hidden]:has(.inspected-field) {
+  display: contents;
+}
+#scenario-inputs [hidden]:has(.inspected-field) :not(:has(.inspected-field), .inspected-field, .inspected-field *) {
+  display: none;
+}
+#scenario-inputs .inspected-field[hidden] {
+  display: grid;
+}
+.control .tab-panel .field,
+.tab-panel select,
+.people,
+.workspace .control .money {
+  min-width: 0;
+  max-width: 100%;
+}
+.control .prop-grid,
+.control .invest-grid.one {
+  grid-template-columns: minmax(0, 1fr);
+}
+.control .invest-grid:not(.one) {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+}
+.control .senior-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+.control .care-details,
+.control .business-income,
+.control .switch-wrap {
+  margin: 16px 0;
+}
+.control .switch-wrap {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+}
+.workspace .control .money {
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: var(--bg);
+}
+.workspace .control .money:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.workspace .control .money input {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+}
+.workspace .control .money input:not([type="range"]) {
+  font-weight: 500;
+}
+.workspace .control .money .per {
+  flex-shrink: 0;
+}
+.control .lbl {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.control .inc-slider,
+.control .hh-sl {
+  width: 100%;
+}
+.control .spend {
+  border: 0;
+  padding-top: 0;
+}
+.control .spend .control-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+}
+.people .person,
+.people .person.add {
+  min-width: 0;
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+.person[aria-pressed="true"] {
+  box-shadow: none;
+  background: var(--tint);
+  border-color: var(--accent);
+}
+/* Household's quiet disclosure for basic personal amounts and refundable credits */
+#credit-settings {
+  border-top: 1px solid var(--rule);
+}
+#credit-settings > summary {
+  padding-block: 10px;
+  cursor: pointer;
+}
+#credit-settings .cred-body {
+  margin-top: 8px;
+}
+
+/* Comparison: view switch, heading, home and destination figures, then the plot and its options */
+.result-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.result-tools .comparison-view {
+  margin: 0;
+}
+.chart-heading h2 {
+  font-size: clamp(30px, 3.6vw, 56px);
+}
+.results .chart-heading .lbl-row {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.benchmarks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 18px 0 16px;
+  background: var(--tint);
+  border-radius: 7px;
+}
+.benchmarks > div {
+  min-width: 0;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: baseline;
+  align-content: start;
+  gap: 3px;
+}
+.benchmarks > div + div {
+  border-left: 1px solid var(--rule);
+}
+.benchmark-label {
+  font: 500 10px / 1.15 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.065em;
+  color: var(--muted);
+}
+#home,
+#compare-dest {
+  width: min(100%, 200px);
+  min-width: 0;
+  font: 600 13px / 1.3 var(--font-body);
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 3px 0;
+}
+#home {
+  padding-left: 24px;
+}
+.benchmarks strong {
+  width: 100%;
+  font: 500 clamp(28px, 3.5vw, 52px) / 1.12 var(--font-display);
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+#home-picker {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+}
+#home-picker .province-flag {
+  width: 16px;
+  left: 5px;
+}
+#history-home {
+  margin-block: 12px;
+  width: fit-content;
+}
+.plot-tools {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  font-size: 12px;
+}
+#plot-caption {
+  font: 600 12px / 1.3 var(--font-body);
+  color: var(--muted);
+}
+.plot-menu {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+}
+#chart-key summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 600;
+}
+.key-body {
+  padding: 12px;
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  right: 0;
+  width: min(360px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  box-shadow: 0 6px 18px #0002;
+}
+.key-body .seg {
+  width: fit-content;
+  margin-top: 10px;
+}
+#chart-history {
+  margin-top: 12px;
+}
+.breakdown-option {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#pin-scores {
+  display: none;
+}
+#credit-notice {
+  margin: 4px 0;
+  font-weight: 600;
+}
+.legend {
+  gap: 6px 14px;
+}
+.results .legend {
+  margin-block: 8px;
+}
+.results .cc {
+  min-width: 0;
+  --plot-h: clamp(155px, 23vh, 245px);
+}
+.results .cc-scroll {
+  margin: 0;
+  overflow: visible;
+}
+/* Net bars (the phone's first view): net tax from zero, home and destination in their own colours. Each province's
+   code is a button, the chart's one Tab stop, that shows its figures. */
+.net-bar {
+  display: none;
+  position: absolute;
+  left: 16%;
+  width: 68%;
+  min-height: 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in srgb, var(--accent) 54%, var(--rule));
+  cursor: help;
+}
+.net-view .net-bar {
+  display: block;
+}
+.net-view .is-home .net-bar {
+  background: var(--prov);
+}
+.net-view .is-dest .net-bar {
+  background: var(--accent);
+}
+.net-view .net-bar.hot {
+  outline: 2px solid var(--ink);
+}
+.net-view .stack,
+.net-view .ben,
+.net-view .legend,
+.net-view .cm,
+.net-view .cc-y .key {
+  display: none;
+}
+button.code {
+  border: 0;
+  padding: 0 1px;
+  background: transparent;
+  color: inherit;
+  cursor: help;
+  font-family: inherit;
+}
+.calculation-status-slot {
+  min-height: 0;
+  height: 0;
+}
+body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notice) {
+  visibility: hidden;
+}
+.detail {
+  margin-top: 22px;
+}
+.cmp-sel,
+.cmp-sel .prov-control {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* One column: the comparison first, its heading scrolling away while the plot and its axis stay pinned above the
+   field being edited (app.ts measures the results pane and its plot). */
+@media (max-width: 859px) {
+  .workspace {
+    display: block;
+  }
+  .results {
+    top: calc(var(--pin-height, 8px) - 8px - var(--results-height, 0px));
+    padding: 12px 14px 6px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 8px #0001;
+  }
+  .results:has(#history-view:not([hidden])) {
+    position: static;
+  }
+  html {
+    scroll-padding-top: var(--pin-height, 0px);
+  }
+  .results .cc {
+    --plot-h: clamp(75px, 12vh, 125px);
+    padding-top: 18px;
+  }
+  .control {
+    padding: 15px;
+  }
+  .benchmarks {
+    margin: 10px 0;
+  }
+  .benchmarks > div {
+    padding: 7px 9px;
+  }
+  .benchmarks strong {
+    margin-top: auto;
+    font-size: 28px;
+  }
+  .chart-heading h2 {
+    font-size: 29px;
+  }
+  .results .chart-heading .lbl-row,
+  .plot-menu {
+    font-size: 12px;
+  }
+  .plot-tools {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 6px;
+  }
+  .plot-tools .plot-menu,
+  .plot-tools .breakdown-option {
+    justify-self: end;
+  }
+  #pin-scores {
+    display: block;
+    font-weight: 600;
+    font-size: 12px;
+  }
+}
+@media (max-width: 520px) {
+  .wrap {
+    gap: 10px;
+  }
+  .masthead {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 12px 0 10px;
+  }
+  .masthead:has(#share-status:not(:empty)) {
+    flex-wrap: wrap;
+  }
+  .masthead h1 {
+    gap: 6px;
+    white-space: nowrap;
+    font-size: clamp(16px, 4.6vw, 20px);
+  }
+  .brand-mark {
+    width: 22px;
+    height: 22px;
+    padding: 4px;
+  }
+  .mast-actions {
+    flex: none;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .mast-actions > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .mast-actions .share-tools {
+    gap: 4px;
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+  #share-status:empty {
+    display: none;
+  }
+  .control {
+    gap: 10px;
+  }
+  .tabbar small {
+    font-size: 11px;
+  }
+  .tabbar button {
+    padding: 6px 8px;
+  }
+  .result-tools {
+    margin-bottom: 8px;
+  }
+  .result-tools .comparison-view button {
+    padding-inline: 7px;
+  }
+  .benchmarks > div {
+    grid-template-rows: auto auto auto;
+    padding: 6px 8px;
+  }
+  #home-picker {
+    grid-row: span 2;
+  }
+  #home,
+  #compare-dest {
+    font-size: 12px;
+  }
+  #results:has(#m-usd[aria-pressed="true"]) .benchmarks strong {
+    font-size: clamp(18px, 4.8vw, 25px);
+    overflow-wrap: anywhere;
+  }
+  #plot-caption {
+    font-size: 11px;
+  }
+  .results .cc {
+    --plot-h: clamp(75px, 11vh, 98px);
+    padding-top: 22px;
+  }
+  .results .cc-cols {
+    gap: 1px;
+  }
+  .cc-y .key,
+  .cm {
+    font-size: 8px;
+  }
+  .net-view .col:not(.is-home, .is-dest) .cv {
+    display: none;
+  }
+}
+/* Short screens (a phone on its side, or with the keyboard up) need the room more than a pinned chart. */
+@media (max-height: 460px) {
+  .results {
+    position: static;
+  }
+  html {
+    scroll-padding-top: 0;
+  }
 }
