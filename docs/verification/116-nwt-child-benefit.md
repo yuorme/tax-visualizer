@@ -72,6 +72,17 @@ the locked snapshot, verified the unrounded change against the independent arith
 listed benefit-dependent paths under NT. It then checked every unrelated province, field and input was preserved.
 It did not run either capture command. The committed regression suite retains all prior assertions and tolerances.
 
+### Issue 176: removing the inherited engine program
+
+After #171 no year selects `nwt-child-benefit` (2019–2026 all use `nwt-child-benefit-age-groups`), so #176 removed
+its engine case, schema entry and page-note wording. The audit test above built its "before" side from that engine
+program; it now checks the engine only against the independent form: `famNet` and `provBen` at the original input,
+each $100 bump and the no-investment counterfactual (still 2,528 comparisons). The 44 affected IDs per year and the
+$652.44 maximum are now derived from the form alone: a case counts when `d`, any bumped `d` or the no-investment `d`
+differs from the base `d`, which reproduces cases 39, 62, 98, 110 and 114. The before/after deltas of the other
+fields were verified when #116 merged and are recorded in the inventory below. The form's inherited blend remains as
+a negative control. No golden file changed.
+
 ## Reconciliation with issue 116
 
 The base checkout was `2f35cab2c1a7e2789d5201785354c1db3833e87d` (also `origin/main` at dispatch).

@@ -5,7 +5,6 @@ import { loadYear } from "../src/data/load.ts";
 import { blank, compute, type Household } from "../src/engine/index.ts";
 import { type Scenario, toHousehold } from "./golden/adapter.ts";
 import { SCENARIOS } from "./golden/scenarios.mjs";
-import { snapshot } from "./golden/snapshot.mjs";
 import { type NwtPerson, nwtAnnual, nwtDifference, nwtFamilyNet, nwtInherited } from "./nwt-child-benefit-form.ts";
 
 interface Feature {
@@ -73,72 +72,43 @@ const affected = [
   103, 107, 110, 111, 114, 116, 119, 121, 123, 127, 128, 133, 141, 143,
 ];
 
-test("NWT independent audit reconciles both sets of 44 legacy corrections and all counterfactuals", () => {
+// The engine's pre-#116 `nwt-child-benefit` program was removed in #176; the before/after engine comparison is
+// recorded in docs/verification/116-nwt-child-benefit.md. The independent form still reproduces the 44 corrections.
+test("NWT engine matches the independent form on every golden scenario, its counterfactuals and the 44 corrections", () => {
   const other: { scenarios: Scenario[] } = JSON.parse(
     fs.readFileSync(new URL("./golden/other-income-original.json", import.meta.url), "utf8"),
   );
   let checked = 0;
   for (const year of [2025, 2026] as const) {
     const { y, p } = data(year);
-    const inherited = {
-      ...p,
-      childBenefit: {
-        name: "NWT Child Benefit",
-        program: "nwt-child-benefit" as const,
-        params: {
-          under6: [0, 814.92, 1467, 1996.92, 2445],
-          under6More: 366.96,
-          over6: [0, 651.96, 1173.96, 1596.96, 1956],
-          over6More: 292.92,
-          fullUpTo: 30000,
-          endsAt: 80000,
-        },
-      },
-    };
     const changed: number[] = [],
       changedOther: number[] = [];
     let maxDelta = 0;
     for (const s of [...(SCENARIOS as unknown as Scenario[]), ...other.scenarios]) {
       const hh = toHousehold(s);
-      const before = compute(y, inherited, hh),
-        after = compute(y, p, hh);
+      const after = compute(y, p, hh);
       const net = (people: NwtPerson[]) => nwtFamilyNet(year, people, hh.spouse);
       const delta = (people: NwtPerson[]) => nwtDifference(net(people), hh.kids, hh.under6);
       const d = delta(hh.people);
-      near(before.famNet, net(hh.people), "family net income before correction");
-      near(after.famNet, net(hh.people), "family net income after correction");
-      near(before.provBen, nwtInherited(net(hh.people), hh.kids, hh.under6), "inherited benefit");
+      // A scenario's results changed if its benefit, any marginal rate or its investment-tax counterfactual moved.
+      let moved = Math.abs(d) > 1e-9;
+      near(after.famNet, net(hh.people), "family net income");
       near(after.provBen, nwtAnnual(net(hh.people), hh.kids, hh.under6), "published benefit");
-      for (const field of ["provBen", "childBen", "benefits"] as const) near(after[field] - before[field], d, field);
-      for (const field of ["total", "netTotal"] as const) near(after[field] - before[field], -d, field);
-      near(after.avg - before.avg, before.cash > 0 ? -d / before.cash : 0, "average rate");
       for (const key of ["ord", "oth", "cg", "ed", "nd", "fd"] as const) {
         const people = hh.people.map((p, i) => (i === hh.active ? { ...p, [key]: (p[key] ?? 0) + 100 } : p));
         const variant = compute(y, p, { ...hh, people });
         near(variant.famNet, net(people), `${key} family net income`);
         near(variant.provBen, nwtAnnual(net(people), hh.kids, hh.under6), `${key} benefit`);
-        const marginalDelta =
-          key === "oth"
-            ? after.breakdown.margOther - before.breakdown.margOther
-            : after.margBy[key] - before.margBy[key];
-        near(marginalDelta, (d - delta(people)) / 100, `${key} marginal difference`);
+        if (Math.abs(delta(people) - d) > 1e-9) moved = true;
         checked++;
       }
       const zero = hh.people.map(p => ({ ...p, cg: 0, ed: 0, nd: 0, fd: 0 }));
       const noInvestments = compute(y, p, { ...hh, people: zero });
       near(noInvestments.famNet, net(zero), "investment-free family net income");
       near(noInvestments.provBen, nwtAnnual(net(zero), hh.kids, hh.under6), "investment-free benefit");
-      near(after.invTax - before.invTax, delta(zero) - d, "investment-tax difference");
+      if (Math.abs(delta(zero) - d) > 1e-9) moved = true;
       checked += 2;
-      // Everything outside the listed benefit-dependent paths must remain exactly equal.
-      const a = snapshot(before),
-        b = snapshot(after);
-      if (JSON.stringify(a) !== JSON.stringify(b)) (s.id < 148 ? changed : changedOther).push(s.id);
-      for (const key of ["provBen", "childBen", "benefits", "total", "netTotal", "avg", "marg", "margBy", "invTax"]) {
-        delete a[key];
-        delete b[key];
-      }
-      assert.deepEqual(a, b, `unaffected NWT fields, ${year} scenario ${s.id}`);
+      if (moved) (s.id < 148 ? changed : changedOther).push(s.id);
       if (s.id < 148) maxDelta = Math.max(maxDelta, d);
     }
     assert.deepEqual(changed, affected, `${year} matches #116's 44 scenario IDs`);
