@@ -40,7 +40,7 @@ placeholder).
 | Saskatoon* | 0.0134 | 0.0100103 | 0.0104668 | (city/library mills × residential factor + 4.27 school) × 80% |
 | Winnipeg* | 0.0138 | 0.0123975 | 0.0132147 | (municipal + Winnipeg SD mills) × 45% portion |
 | Toronto | 0.0076 | 0.00754087 | 0.00767311 | city + education + City Building Fund |
-| Montreal* | 0.0090 | 0.006675 | 0.006322 | municipal only; see below |
+| Montreal | 0.0090 | 0.006590 | 0.006566 | municipal only; see below |
 | Moncton | 0.0136 | 0.013614 | 0.013614 | city rate; provincial rate is zero for owner-occupiers |
 | Halifax | 0.0061 | 0.01115 | 0.01135 | urban general + transit + climate + area and provincial rates |
 | St. John's | 0.0091 | 0.0091 | 0.0091 | 9.1 mills with water and sewer (unchanged) |
@@ -49,8 +49,8 @@ placeholder).
 | Iqaluit* | 0.0100 | 0.01573 | 0.01573 | By-laws 1008 and 1029, residential 7/8 |
 | Whitehorse | 0.0100 | 0.01123 | 0.01097 | Bylaws 2025-02 and 2026-02; Yukon has no school levy |
 
-\* Estimated, as in 2024: the formula applies a taxable share to the home value (Saskatoon, Winnipeg), takes a
-class as a proxy (Iqaluit) or averages boroughs (Montreal).
+\* Estimated, as in 2024: the formula applies a taxable share to the home value (Saskatoon, Winnipeg), or uses a
+residential class as a proxy (Iqaluit).
 
 **Halifax** uses the 2024 data's components. For 2025/26 the archived rates page gives 0.661 + 0.092 + 0.017 =
 0.770 municipal, plus supplementary education 0.015, right of way 0.010, hydrants 0.015 and provincial 0.305:
@@ -58,13 +58,17 @@ class as a proxy (Iqaluit) or averages boroughs (Montreal).
 (0.015/0.039), which may be a copy error; the published value is used. For 2026/27: 0.798 (confirmed by the
 budget-at-a-glance sheet) + 0.015 + 0.008 + 0.014 + 0.300 = 1.135.
 
-**Montreal** 2025 starts from the city's 2025 rate sheet: city-wide general 0.4638 + ARTM 0.0072 + roads 0.0024
-+ water 0.0813 = 0.5547 per $100, plus each borough's historic-debt and borough taxes. The budget's
-assessment-weighted city average (used for 2021–2024) could not be retrieved, so the unweighted mean of the 19
-boroughs, 0.6675, stands in for it; on 2024's table the same method gives 0.7131 against the published 0.7043.
-The 2026 rate sheet and budget sit behind a document viewer that refused automated access, so 2026 is the 2025
-estimate × 1.038 (average residential tax increase) / 1.096 (average value growth for homes of five dwellings or
-fewer on the new roll) = 0.6322. The school tax remains excluded, with the existing note, as in 2021–2024.
+**Montreal** uses the published citywide municipal residential average in the final “Ville de Montréal” row.
+The 2025 budget gives $0.6590 per $100 of assessment and the 2026 budget gives $0.6566.
+School tax is billed separately and is excluded, consistent with 2021–2024. A $500,000 assessment therefore
+gives $3,295 and $3,283. The citywide figures replace the WIP borough average and assessment-growth projection.
+Both tables were read on December 1, 2026. Direct PDF downloads with `fetch-source` returned HTTP 403 for both.
+
+- [2025 budget, Table 56, council PDF page 160](https://ville.montreal.qc.ca/documents/Adi_Public/CG/CG_ODJ_LPP_EXTRA_2024-12-12_09h30_FR.pdf#page=160)
+- [2026 budget, Table 60, council PDF page 161](https://ville.montreal.qc.ca/documents/Adi_Public/CG/CG_ODJ_LPP_EXTRA_2026-01-29_09h30_FR.pdf#page=161)
+
+**Yellowknife** residential municipal and education mill rates sum to 6.99 + 3.30 = 10.29 in 2025 and
+6.65 + 2.90 = 9.55 in 2026. Dividing each by 1,000 gives the rate per dollar of assessed value.
 
 **Charlottetown** keeps the treatment in `86-charlottetown-owner-credit.md`. The city's budget releases say
 residential rates did not increase for 2025-26 and did not change for 2026-27, so 2024's official 0.67 municipal

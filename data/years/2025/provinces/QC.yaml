@@ -22,10 +22,8 @@ quebec:
   workerDeduction: {rate: 0.06, max: 1420}
   livingAlone: {max: 2128, rate: 0.1875, threshold: 42090}
 salesTax: {rate: 0.14975, label: "5% GST + 9.975% QST"}
-# Estimated: 2025 city-wide residential rates (general 0.4638 + ARTM 0.0072 + roads 0.0024 + water 0.0813)
-# plus the unweighted mean over the 19 boroughs of historic-debt and borough taxes, 0.6675 per $100.
-# Municipal taxes only, as in 2021-2024; the school tax is billed separately. See docs/verification/87-city-property-tax.md.
-propertyTax: {rate: 0.006675, city: Montreal, note: school tax may be extra, estimated: true}
+# Municipal residential average from the city's budget, Table 56. School tax is billed separately.
+propertyTax: {rate: 0.006590, city: Montreal, note: school tax is billed separately}
 childBenefit:
   name: Family allowance
   program: quebec-family-allowance
@@ -100,7 +98,7 @@ sources:
   - {label: "CFFP, Guide des mesures fiscales: solidarity tax credit (cross-check of Table 4)", url: "https://cffp.recherche.usherbrooke.ca/outils-ressources/guide-mesures-fiscales/credit-impot-solidarite/"}
   - {label: "Revenu Québec, 2025 tax rates", url: "https://www.revenuquebec.ca/en/citizens/income-tax-return/completing-your-income-tax-return/income-tax-rates/"}
   - {label: "CGTSIM, Understanding school tax (Montreal school tax is billed separately by the CGTSIM)", url: "https://www.cgtsim.qc.ca/en/understanding-school-tax/"}
-  - {label: "Ville de Montréal, 2025 Tax Rates by borough (residential immovables; archived September 16, 2025)", url: "http://web.archive.org/web/20250916021325id_/https://mtl.ged.montreal.ca/constellio/resource/6cff634d-2d3e-4e1a-932d-bf99c72ae516/annotation%3Dfalse%3BcacheRandomizer%3D-3596638246420940998%3BcontentId%3D00000098394%3BjpegConversion%3Dfalse%3BmetadataCode%3Dcontent%3Bpreview%3Dfalse%3BrecordId%3D00000098388%3Bthumbnail%3Dfalse%3Bversion%3D1.0%3Bz-filename%3D2025_tax_rates.pdf"}
+  - {label: "Ville de Montréal, Budget 2025, Table 56, municipal residential average", url: "https://ville.montreal.qc.ca/documents/Adi_Public/CG/CG_ODJ_LPP_EXTRA_2024-12-12_09h30_FR.pdf#page=160"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
 
