@@ -1,6 +1,7 @@
 // Focused browser assertions for #164, run by smoke.mjs at every viewport/theme pair.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
+import { openTopic } from "./topics.mjs";
 
 const REDUCTION = "Less low-income tax reduction";
 const FOREIGN = "Less foreign tax credit";
@@ -22,7 +23,7 @@ export async function checkLedgerOrder(page) {
     await settle(page);
   };
   await type("income", 0);
-  await page.click('#tabbar [data-tab="income"]');
+  await openTopic(page, "income", "advanced");
   await type("fd", 12000);
   for (const [year, other, provinces] of CASES) {
     await page.selectOption("#tax-year", year);

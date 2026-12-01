@@ -5,6 +5,11 @@ provincial income tax, CPP/QPP, EI and health premiums, sales tax and property t
 refundable credits. Enter a household once and see every province side by side, plus a detailed comparison of
 your home province with a destination.
 
+The editor starts with pay and deductions, then five topics: Other income, Retirement, Household, Home and Driving.
+Each topic with rare inputs and overrides has a Basic/Advanced switch, kept for the visit; values set in Advanced are
+named while hidden, and a shared link opens the topics it sets them in at Advanced. The chart stays beside the editor
+on a desktop, and pinned above it on a phone.
+
 The app is a single static page. There is no server and no database: the tax parameters for each year are
 plain YAML files in `data/`, versioned with the code.
 
@@ -106,7 +111,7 @@ src/engine/             the tax engine: pure functions, no DOM
   household.ts          spouse and dependant amounts, benefits, credits, sales and property tax, marginal rates
   benefits.ts           Canada Child Benefit and provincial child benefits
   credits.ts            refundable credits
-src/ui/                 page markup, styles and the page logic (app.ts)
+src/ui/                 page markup, styles and the page logic (app.ts; topics.ts for the topics and levels)
 scripts/build.ts        bundles everything into dist/index.html with esbuild
 tests/                  see "How the numbers are checked"
 legacy/                 the original single-file app, kept as the reference for the golden tests
@@ -157,7 +162,10 @@ adding year checks inside an existing one. Values that are estimates rather than
   A compact responsive flow checks each panel, expanded childcare controls, invalid drafts, history and a year switch
   across all six width/theme pairs. Contrast scans cover these visual states at 375 px in light and dark mode.
   Numeric permutations are not repeated across the whole matrix; add new visual states to `tests/e2e/responsive.mjs`
-  when a feature introduces distinct controls or styling. The runner reports page, state and contrast-scan counts.
+  when a feature introduces distinct controls or styling. `tests/e2e/layout.mjs` covers the workspace itself: the
+  pinned phone chart, topic levels, the advanced-value notice, chart keyboard use and a full axe scan at 375 px.
+  Browser helpers open a named topic at a level (`openTopic` in `tests/e2e/topics.mjs`) before using its fields.
+  The runner reports page, state and contrast-scan counts.
 
 ## Adding a year
 

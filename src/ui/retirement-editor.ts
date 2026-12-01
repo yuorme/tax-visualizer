@@ -24,7 +24,7 @@ const monthValue = (value: string) => (value === "" ? null : Number(value));
 const yearText = (year: number | null) => (year === null ? "" : String(year));
 
 export function retirementEditor(selected: () => Retirement | null, change: (entry: Retirement | null) => void) {
-  const section = element<HTMLDetailsElement>("retirement-details");
+  const section = element("retirement-details");
   const birthYear = element<HTMLInputElement>("ret-birth-year");
   const birthMonth = element<HTMLSelectElement>("ret-birth-month");
   const more = element("ret-more");
