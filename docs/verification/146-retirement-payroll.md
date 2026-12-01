@@ -172,6 +172,31 @@ worksheets also check the components. [2024 rates and forms](239-history/QC.md),
 | December 2025 delivery, payable in January 2026 | Valid at delivery. All 2025 wages count ($3,616). January effect leaves $0 for 2026. |
 | May 2026 delivery, payable in June | Through May, ($25,000 − $3,500) × 6.3% = $1,354.50. |
 
+**Review-round goldens.** Three further cases lock paths that the first round covered only by targeted assertions.
+Each was computed by hand from the cited rates before running the engine.
+
+- *2023 return, May 2024 delivery, June 2024 entitlement, no receipt date.* The 2023 program has no stop, so
+  wages stay compulsory for all twelve months. 2023 QPP is 5.4% base and 1% first additional on the full $3,500
+  exemption and a $66,600 YMPE: $56,500 × 5.4% = $3,051 base, $56,500 × 1% = $565 first additional, $3,616 in
+  all. The status still describes validity at delivery. At May 2024 the worker is 67, it is within the 2024
+  introduction year, and June is the month after delivery, so it reports `stopped`. Dropping the entitlement
+  date from the historical forwarding call turns it into `ineligible-stop`, which this case now rejects.
+- *Paired May 2025 delivery, April 2025 entitlement, June 2025 first payment, both plans' stops supplied.* The
+  inputs are identical in both provinces. In Quebec, entitlement already began before delivery, which
+  s. 50.0.2(b) accepts. The stop takes effect in June, so January–May count: ($25,000 − $3,500) × 5.4% = $1,161
+  base and $21,500 × 1% = $215 first additional, $1,376 in all. In Ontario, CPT30 requires receiving the pension
+  by delivery. The first payment arrives in June, after May, and the QPP entitlement date does not qualify a
+  CPP election. All twelve months count: ($60,000 − $3,500) × 4.95% = $2,796.75 base and $56,500 × 1% = $565
+  first additional, $3,361.75 in all (5.95% combined). The earnings stay below the 2025 YMPE of $71,300, so
+  neither case reaches the second additional contribution.
+
+Against the engine, three scratch mutations each failed exactly the matching new golden. These were: forwarding
+the historical election without its entitlement date, rejecting entitlement that began before delivery, and
+letting the QPP payable date qualify a CPP election. The second and third also fail the targeted May-delivery
+test. Sources: [2023 Quebec employer guide §4.1](2023/sources/239-qc-employer-guide.txt) (6.40%, $3,500, $66,600),
+[2025 Schedule U](2025/sources/qc-schedule-u-2025.txt) and
+[2025 federal Schedule 8](138-senior-credit-rules/sources/federal-s8-2025.txt) for the CPP rates.
+
 **UI follow-up.** In each person's QPP stop section, add an optional “CPP or QPP retirement pension payable
 from” year and month using the existing date control (years 1900–2100, January–December). With a complete
 stop and payable date, copy the pair to `qppElection.pensionPayableFrom`. Omit it for blank or partial input.

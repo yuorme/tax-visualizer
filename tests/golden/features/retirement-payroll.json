@@ -7391,6 +7391,92 @@
         "breakdown.payroll.cpp": 1354.5,
         "list.0.breakdown.retirementPayroll.election": "stopped"
       }
+    },
+    {
+      "id": "2025-qpp-may-delivery-april-payable-june-receipt",
+      "year": 2025,
+      "province": "QC",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "retirementPensionSince": {
+            "year": 2025,
+            "month": 6
+          },
+          "cppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            }
+          },
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2025,
+              "month": 4
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5],
+        "pensionableEarnings": 25000
+      },
+      "expected": {
+        "list.0.pay.base": 1161,
+        "list.0.pay.enh": 215,
+        "breakdown.payroll.cpp": 1376,
+        "list.0.breakdown.retirementPayroll.contributoryMonths": [1, 2, 3, 4, 5],
+        "list.0.breakdown.retirementPayroll.election": "stopped"
+      }
+    },
+    {
+      "id": "2025-cpp-may-delivery-april-qpp-payable-june-receipt",
+      "year": 2025,
+      "province": "ON",
+      "person": {
+        "ord": 60000,
+        "age": 66,
+        "birthMonth": 1,
+        "employeePayroll": {
+          "retirementPensionSince": {
+            "year": 2025,
+            "month": 6
+          },
+          "cppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            }
+          },
+          "qppElection": {
+            "stop": {
+              "year": 2025,
+              "month": 5
+            },
+            "pensionPayableFrom": {
+              "year": 2025,
+              "month": 4
+            }
+          }
+        }
+      },
+      "audit": {
+        "contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "pensionableEarnings": 60000
+      },
+      "expected": {
+        "list.0.pay.base": 2796.75,
+        "list.0.pay.enh": 565,
+        "breakdown.payroll.cpp": 3361.75,
+        "list.0.breakdown.retirementPayroll.contributoryMonths": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        "list.0.breakdown.retirementPayroll.election": "ineligible-stop"
+      }
     }
   ]
 }
