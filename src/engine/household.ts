@@ -255,29 +255,39 @@ function optimizeQuebecPension(
     return { federal, provincial };
   }
   const best = minimizeJointPensionElections(bounds.federal, bounds.provincial, cost, evaluate, tolerance);
-  const { federal } = best;
-  let { provincial } = best;
+  let { federal, provincial } = best;
   let value = best.sample.value;
-  // One interpolation can land directly at a binding Schedule Q foreign-credit limit.
+  // Check the foreign-credit boundary at the incumbent and the federal election limits. A federal election changes
+  // the withholding left for Schedule Q. The provincial credit and the usable tax after dividends can bind separately.
   // Both adjacent cents are ordinary candidates, regardless of how far the slope stays linear.
   const [hi, lo] = bounds.provincial;
   const results = best.sample.result.list;
   if (hi + lo && value <= baseline.netTotal - tolerance && results.some(r => r.wh > r.fFtc)) {
     const q = Math.round(provincial * 100);
     const step = q < hi ? 1 : -1;
-    const adjacent = evaluate(federal, (q + step) / 100).result.list;
-    for (const [i, r] of results.entries()) {
-      const remaining = r.wh - r.fFtc;
-      const capacity = r.breakdown.provincialFtcCapacity;
-      const change = adjacent[i].breakdown.provincialFtcCapacity - capacity;
-      if (remaining <= 0 || change === 0) continue;
-      const crossing = q + (step * (remaining - capacity)) / change;
-      for (const cents of [Math.floor(crossing), Math.ceil(crossing)]) {
-        if (!(cents >= -lo && cents <= hi)) continue;
-        const candidate = evaluate(federal, cents / 100).value;
-        if (candidate < value) {
-          value = candidate;
-          provincial = cents / 100;
+    // With line 431 disabled, only tax left after the full dividend credit can produce household savings.
+    const usableCapacity = (r: PersonResult) =>
+      hh.useBpa
+        ? r.breakdown.provincialFtcCapacity
+        : Math.min(r.breakdown.provincialFtcCapacity, r.pr.tax - r.pDtcFull);
+    for (const f of new Set([federal, bounds.federal[0] / 100, -bounds.federal[1] / 100])) {
+      const here = f === best.federal ? results : evaluate(f, best.provincial).result.list;
+      const adjacent = evaluate(f, (q + step) / 100).result.list;
+      for (const [i, r] of here.entries()) {
+        const remaining = r.wh - r.fFtc;
+        if (remaining <= 0) continue;
+        const capacity = usableCapacity(r);
+        const change = usableCapacity(adjacent[i]) - capacity;
+        if (change === 0) continue;
+        const crossing = q + (step * (remaining - capacity)) / change;
+        for (const cents of [Math.floor(crossing), Math.ceil(crossing)]) {
+          if (!(cents >= -lo && cents <= hi)) continue;
+          const candidate = evaluate(f, cents / 100).value;
+          if (candidate < value) {
+            value = candidate;
+            federal = f;
+            provincial = cents / 100;
+          }
         }
       }
     }

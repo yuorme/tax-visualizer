@@ -1,0 +1,27 @@
+Title: Foreign Tax Credit TP-772-V
+URL: https://web.archive.org/web/20240126211446id_/https://www.revenuquebec.ca/en/online-services/forms-and-publications/current-details/tp-772-v/
+Fetched: 2026-11-30
+SHA-256 of the original: 66d6324cd2f4b23c6cfa4c6b216535de22709492416edb620ac7319d93cd20e3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Foreign Tax Credit
+TP-772-V
+
+This form must be enclosed with your income tax return if you are an individual or a trust claiming the foreign tax credit.
+
+Note
+
+To complete the form, save it to your computer and open it in Adobe Reader.
+
+End of note
+Note
+
+Our downloadable documents may not comply with Web accessibility standards. If you are having problems using them, please contact us.
+
+End of note
+
+## 2020-12 version
+
+Fillable PDF Document (227 KB) / TP-772-V / 2020-12 version
+PDF Document (77 KB) / TP-772-V / 2020-12 version

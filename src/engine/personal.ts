@@ -114,8 +114,8 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     fLeft -= v;
     return v;
   };
-  const tp = (a: number) => {
-    const v = Math.min(pLeft, Math.max(0, a));
+  const tp = (a: number, reserved = 0) => {
+    const v = Math.min(Math.max(0, pLeft - reserved), Math.max(0, a));
     pLeft -= v;
     return v;
   };
@@ -178,6 +178,25 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     x.ed * inv.grossUp.eligible * p.dividendTaxCredit.eligible +
     x.nd * inv.grossUp.nonEligible * p.dividendTaxCredit.nonEligible;
   const fDtc = tf(fDtcFull);
+  // Foreign tax credit: federal first, limited to basic federal tax × the foreign share of net income (the Quebec
+  // abatement is a separate 16.5% of basic federal tax and doesn't reduce that limit), then provincial.
+  const wh = x.fd * s.whRate,
+    share = ti > 0 ? x.fd / ti : 0; // T2209 note 3 deducts line 25000 from net income
+  const fedBasic = fLeft;
+  const fFtc = Math.min(wh, fedBasic * share, fedBasic * k);
+  const provincialFtcIncome = Math.max(0, provincialUnfloored - otherPaymentsDeduction);
+  const provincialShare = provincialFtcIncome > 0 ? x.fd / provincialFtcIncome : 0;
+  // T2036 line 5 (and TP-772 line 59) also caps the credit at tax otherwise payable when foreign income exceeds
+  // net income.
+  const ftcOn = (payable: number) => {
+    const capacity = Math.min(payable * provincialShare, payable);
+    return { capacity, credit: Math.min(wh - fFtc, capacity) };
+  };
+  // Quebec: Schedule E line 409 comes before line 413. TP-772 lines 10–18 limit it by line 401 less line 399, before
+  // the dividend credit (line 415) and line 431, so any credit the dividend credit then leaves unused transfers.
+  const quebecFtc = qc ? ftcOn(pLeft) : undefined;
+  // Reserve line 409 when allocating later credits. Subtract the allowed FTC once in the common tax subtotal below.
+  const line409 = quebecFtc?.credit ?? 0;
   // Surtax (Ontario) is charged on provincial tax after non-refundable credits but BEFORE the dividend tax
   // credit (form ON428), which is why it raises Ontario's top dividend rates.
   let surtax = 0,
@@ -189,9 +208,9 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     surtax = p.surtax.reduce((a, [thr, r]) => a + r * Math.max(0, base - thr), 0);
     pLeft += surtax;
   }
-  const pDtc = tp(pDtcFull);
+  const pDtc = tp(pDtcFull, line409);
   // Quebec TP-1 line 431 is a dollar transfer after line 430, not another Schedule 2 base.
-  const qcTransfer = tp(ctx.senior?.quebecTransfer ?? 0);
+  const qcTransfer = tp(ctx.senior?.quebecTransfer ?? 0, line409);
   // Historical PE428 adds surtax after the dividend credit, before the low-income reduction.
   if (p.postDividendSurtax) {
     const q = p.postDividendSurtax.params;
@@ -242,20 +261,12 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     bcRed = Math.min(provPre, Math.max(0, q.max - q.rate * Math.max(0, net - q.threshold)));
     provPre -= bcRed;
   }
-  // Foreign tax credit: federal first, limited to basic federal tax × the foreign share of net income (the Quebec
-  // abatement is a separate 16.5% of basic federal tax and doesn't reduce that limit), then provincial.
-  const wh = x.fd * s.whRate,
-    share = ti > 0 ? x.fd / ti : 0; // T2209 note 3 deducts line 25000 from net income
-  const fedBasic = fLeft;
-  const fFtc = Math.min(wh, fedBasic * share, fedBasic * k);
-  const provincialFtcIncome = Math.max(0, provincialUnfloored - otherPaymentsDeduction);
-  const provincialShare = provincialFtcIncome > 0 ? x.fd / provincialFtcIncome : 0;
-  // T2036 line 5 also caps the credit at tax otherwise payable when foreign income exceeds net income.
-  const provincialFtcCapacity = Math.min(provPre * provincialShare, provPre);
-  const pFtc = Math.min(wh - fFtc, provincialFtcCapacity);
+  // Other provinces: T2036 limits the provincial credit by tax after the dividend credit and reductions above.
+  const { capacity: provincialFtcCapacity, credit: pFtc } = quebecFtc ?? ftcOn(provPre);
+  const taxAfterForeign = Math.max(0, provPre - pFtc);
   // NB/NL/NS apply reductions after FTC. Allocation changes the amount, never the form's order.
   const afterForeign = lowRule?.order === "after-foreign-tax-credit";
-  if (afterForeign) lowRed = Math.min(provPre - pFtc, lowFull);
+  if (afterForeign) lowRed = Math.min(taxAfterForeign, lowFull);
   // NL428 adds the temporary deficit levy after all credits, including the provincial foreign tax credit.
   const levyBand = p.additionalTax?.params.bands.findLast(([from]) => tiP > from);
   const provincialLevy = levyBand ? Math.min(levyBand[3], levyBand[1] + levyBand[2] * (tiP - levyBand[0])) : 0;
@@ -264,9 +275,9 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
     s.useBpa && ageTax && x.age !== undefined && x.age >= ageTax.minimumAge && tiP < ageTax.threshold
       ? ageTax.amount
       : 0;
-  const ageTaxApplied = Math.min(provPre - pFtc - (afterForeign ? lowRed : 0), ageTaxFull);
+  const ageTaxApplied = Math.min(taxAfterForeign - (afterForeign ? lowRed : 0), ageTaxFull);
   const fedTax = fedBasic * k - fFtc + recovery,
-    prov = provPre - pFtc - (afterForeign ? lowRed : 0) + provincialLevy - ageTaxApplied;
+    prov = taxAfterForeign - (afterForeign ? lowRed : 0) + provincialLevy - ageTaxApplied;
   const ohp = healthPremium(p, ti);
   const healthFund = healthServicesFund(p, healthServicesIncome(fed, x), healthServicesDeduction(p, pay.enh, self));
   // TP-1 line 446 joins contributions after income tax/credits (432), once, in the page's payroll subtotal.
@@ -356,7 +367,10 @@ export function personTax(fed: Federal, p: Province, x: Person, sp: Extra, ctx: 
         quebecPoolBase: ctx.senior?.quebecPoolBase ?? 0,
         quebecTransfer: ctx.senior?.quebecTransfer ?? 0,
         quebecTransferApplied: qcTransfer,
-        quebecUnused: qc ? Math.max(0, pBpaFull + (ctx.senior?.quebecPoolBase ?? 0) * prr + pDtcFull - pr.tax) : 0,
+        // A negative line 430: line 413 (after the line 409 foreign tax credit) less the dividend credit.
+        quebecUnused: qc
+          ? Math.max(0, pBpaFull + (ctx.senior?.quebecPoolBase ?? 0) * prr + pFtc + pDtcFull - pr.tax)
+          : 0,
       },
       healthServicesFund: healthFund,
       totalBeforeHealthServicesFund,
