@@ -661,8 +661,10 @@ above that total less $1, so the search can resolve all 360,001,200,001 pairs at
   The unrounded support is `2,000 − .0547 × (46,250 − 46,200) = $1,997.265`. The region
   keeps the $1,997.27 branch as well as the $1,997.26 branch. The oracle's rounded total is
   **$7,695.66**.
-- The foreign-credit reproduction's $0.60 election on both axes saves about $2.18 × 10⁻⁹ in
-  raw arithmetic. Zero remains within tolerance at **$20,418.49**. A separate test checks
+- In #262, the foreign-credit reproduction's $0.60 election on both axes saved about $2.18 × 10⁻⁹.
+  After #213 corrected the credit order, the raw saving is about $1.227 × 10⁻⁹.
+  See the [revised derivation](213-qc-foreign-tax-credit.md#pension-election).
+  Zero remains within tolerance at **$20,418.49**. A separate test checks
   that a $1.01 saving stays searchable and that the search can discard a $0.99 saving.
 
 The household total and Quebec bound use the same signed registry of tax and benefit sources.

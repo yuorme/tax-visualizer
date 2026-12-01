@@ -450,7 +450,8 @@ test("a raw nanodollar Quebec foreign-credit gain keeps the no-split election", 
   });
   const { automatic, baseline, min } = checkCentLattice(2026, hh, 3721);
   const rawSaving = baseline.netTotal - min;
-  assert.ok(rawSaving > 2e-9 && rawSaving < 3e-9);
+  // #213 applies the Quebec credit before the dividend credit, which shrinks the raw gain but keeps it above zero.
+  assert.ok(rawSaving > 1e-9 && rawSaving < 2e-9);
   assert.equal(automatic.netTotal, baseline.netTotal);
   assert.equal(automatic.breakdown.pensionSplit?.saving, 0);
 });
