@@ -1,4 +1,4 @@
-// Browser checks for dist/index.html (run `npm run build` first), using page.mjs for reduced motion and loaded fonts.
+// Browser checks for dist/index.html (run `npm run build` first), using page.mjs for reduced motion and ready fonts.
 // - Legacy comparisons retain all three widths: visible text and percent formatting depend on the viewport.
 // - Every detailed functional sequence runs once at 1000px light, including every available tax year.
 // - A compact visual sequence covers desktop/430/375px in both themes. It exposes each panel, expanded childcare
@@ -987,7 +987,6 @@ const SHARE_STEPS = [
 const failures = new Map();
 const fail = (msg, where) => failures.set(msg, [...(failures.get(msg) ?? []), where]);
 const knownSeen = new Map(KNOWN.map(k => [k.id, 0]));
-let fontsMissing = false;
 const counts = { pages: 0, states: 0, contrast: 0 };
 
 const browser = await chromium.launch();
@@ -995,8 +994,7 @@ const browser = await chromium.launch();
 /** Opens a page, walks it through STEPS, and records what each check needs after every step. */
 async function run({ width, colorScheme = "light", html, contrast = false, steps = STEPS, before = async () => {} }) {
   counts.pages++;
-  const { page, errors, blocked, fontsLoaded, close } = await openPage(browser, { width, colorScheme, html });
-  if (!fontsLoaded) fontsMissing = true;
+  const { page, errors, blocked, close } = await openPage(browser, { width, colorScheme, html });
   await before(page);
   await settle(page);
   const states = [];
@@ -1031,7 +1029,7 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
 function check(label, width, { states, errors, blocked }) {
   if (errors.length) fail(`script errors: ${errors.join("; ")}`, label);
   for (const url of blocked)
-    fail(`requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ")})`, label);
+    fail(`requested ${url}: the page must be self-contained (allowed hosts: ${ALLOWED_HOSTS.join(", ") || "none"})`, label);
   for (const { name, problems, inspect: s, axe } of states) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
@@ -1321,8 +1319,6 @@ for (const width of [1000, 430, 375]) {
 await browser.close();
 console.log(`coverage: ${counts.pages} pages, ${counts.states} states, ${counts.contrast} contrast scans`);
 
-if (fontsMissing)
-  console.warn("warning: the web fonts didn't load (offline?), so widths were measured in fallback fonts");
 for (const k of STRICT ? [] : KNOWN) {
   const n = knownSeen.get(k.id);
   if (n) console.warn(`known failure, not counted (${k.id}, ${n} findings): ${k.what}`);

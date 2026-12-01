@@ -13,21 +13,19 @@
 // server, and every other request the page makes is seen here. Requests to ALLOWED_HOSTS go out to the network;
 // anything else is aborted and recorded in `blocked` (the single-file check fails on it).
 //
-// The page loads its fonts from Google Fonts, and text measures differently until they arrive, so the helper waits
-// for document.fonts.ready after loading and `settle` waits again after each interaction. `fontsLoaded` says
-// whether the web fonts actually arrived (false when offline: the page then renders in fallback fonts).
+// The page uses system fonts only. The helper still waits for document.fonts.ready after loading, and `settle` after
+// each interaction, so text is measured once the fonts it needs are ready.
 import fs from "node:fs";
 
 export const BUILT_HTML = fs.readFileSync(new URL("../../dist/index.html", import.meta.url), "utf8");
 export const PAGE_URL = "https://page.test/";
 
-// External hosts the page may load from. Only Google Fonts, for the two web fonts; #44 would inline them, and then
-// this list should become empty.
-export const ALLOWED_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
+// External hosts the page may load from: none, the page is self-contained.
+export const ALLOWED_HOSTS = [];
 
 /**
  * Opens `html` (the built page by default) in a new browser context with the given viewport width and colour
- * scheme, reduced motion, and empty storage, and waits until its fonts have loaded.
+ * scheme, reduced motion, and empty storage, and waits until its fonts are ready.
  * @param {import("playwright").Browser} browser
  * @param {{ width: number, height?: number, colorScheme?: "light" | "dark", html?: string }} options
  */
@@ -47,8 +45,7 @@ export async function openPage(browser, { width, height = 1000, colorScheme = "l
   // A new browser context has empty storage; leave subsequent reloads intact to test persistence.
   await page.goto(PAGE_URL);
   await settle(page);
-  const fontsLoaded = await page.evaluate(() => [...document.fonts].some(f => f.status === "loaded"));
-  return { page, errors, blocked, fontsLoaded, close: () => context.close() };
+  return { page, errors, blocked, close: () => context.close() };
 }
 
 /** Waits for the page to finish re-rendering and for any fonts the new text needs (call after each interaction). */
