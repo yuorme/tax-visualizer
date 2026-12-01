@@ -69,6 +69,37 @@ for (const c of examples) {
   }
 }
 
+const recipientCase: {
+  year: number;
+  recipient: Partial<Person>;
+  donor: Partial<Person>;
+  withholdingRate: number;
+  expected: Record<string, number>;
+} = JSON.parse(
+  fs.readFileSync(new URL("./golden/features/qc-foreign-tax-credit-recipient.json", import.meta.url), "utf8"),
+);
+
+for (const recipientIndex of [0, 1]) {
+  test(`Quebec line 431 golden: adult ${recipientIndex + 1} claims their own foreign credit before the transfer`, () => {
+    const c = recipientCase;
+    const people = recipientIndex === 0 ? [c.recipient, c.donor] : [c.donor, c.recipient];
+    const h = calculate(c.year, people, c.withholdingRate);
+    const r = h.list[recipientIndex];
+    assert.ok(h.claim);
+    assert.deepEqual(
+      {
+        foreignCredit: round(r.pFtc),
+        dividendCredit: round(r.pDtc),
+        availableTransfer: round(r.breakdown.seniorCredits.quebecTransfer),
+        appliedTransfer: round(r.breakdown.seniorCredits.quebecTransferApplied),
+        spouseSavings: round(h.claim.saved),
+        householdProvincialTax: round(h.prov),
+      },
+      c.expected,
+    );
+  });
+}
+
 test("only the allowed line 409 enters the transfer, up to the spouse's remaining tax", () => {
   const donor = { oth: 4000, ed: 20000, fd: 12000 };
   const spouse = { oth: 18952 + 100 };

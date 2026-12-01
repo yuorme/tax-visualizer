@@ -53,8 +53,8 @@ examples all use withholding of 15% or less and have no employment or worker ded
 
 ## Hand calculations and new goldens
 
-The two households each have one spouse with $40,000 other income and no dividend or foreign credit.
-All incomes are in the first bracket in every year. The new fixture holds 16 cases and 80 expectations.
+The two annual examples each have one spouse with $40,000 other income and no dividend or foreign credit.
+All incomes are in the first bracket in every year. The annual fixture holds 16 cases and 80 expectations.
 Each runs in both adult orders. The 2026 computations below use the published BPA and dividend parameters.
 
 **Income-share limit.** The filer receives $14,000 other income, $10,000 eligible dividends and $12,000
@@ -76,6 +76,16 @@ Line 431 reduces the spouse's $2,946.72 tax to **$2,218.5006**. In 2019 the same
 The fixture locks federal FTC, line 409, own dividend credit used, transferable amount and household
 Quebec tax. Each expected value comes from these first-bracket calculations with its year's two BPAs,
 two first-bracket rates and eligible dividend credit rates. The test also checks the recipient's applied amount.
+
+**Recipient's own credits before line 431.** A separate 2025 golden uses a zero-income donor. The recipient
+has $18,000 other income, $4,000 eligible dividends and $12,000 foreign dividends with 15% withheld.
+Net income is `18,000 + 4,000 × 1.38 + 12,000 = 35,520`. Line 18 is `(35,520 − 18,571) × .14 = 2,372.86`.
+The recipient's own BPA, federal spouse amount and dividend credit exhaust federal basic tax, leaving the
+full $1,800 withholding for TP-772. Line 409 is limited to `2,372.86 × 12,000 / 35,520 = 801.6419`.
+Line 415 uses `5,520 × .117 = 645.84`. Of the donor's `18,571 × .14 = 2,599.94` available,
+the recipient applies `2,372.86 − 801.6419 − 645.84 = 925.3781` on line 431. Quebec tax is zero.
+Including federal spouse relief gives `925.3781 + 16,129 × .145 × .835 = 2,878.1968` in spouse savings.
+The golden checks these six amounts with either adult as the recipient.
 
 **Boundaries.** Before the foreign credit the second 2026 filer's signed balance is $221.52.
 With withholding of $200, $221.52, $222.52 and $400, the potential transfer is respectively $0, $0, $1
