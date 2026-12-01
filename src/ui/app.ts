@@ -2511,6 +2511,7 @@ document.querySelectorAll<HTMLElement>(".scale[data-ticks]").forEach(renderScale
 // Tooltips: hover with a mouse, focus with the keyboard, or tap on touch.
 const tip = $("tip");
 let tipFor: HTMLElement | null = null;
+let tipAt = ""; // the trigger's viewport position when the tip opened
 function showTip(btn: HTMLElement) {
   if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
@@ -2532,6 +2533,14 @@ function showTip(btn: HTMLElement) {
   if (!seg && top + h > innerHeight - 8) top = Math.max(8, b.top - h - 8);
   tip.style.left = `${left}px`;
   tip.style.top = `${top}px`;
+  tipAt = `${b.left},${b.top}`;
+}
+// A scroll event can arrive after a tap has opened the tip, for a scroll that had already happened; only dismiss
+// when something has scrolled the trigger since the tip opened.
+function tipScrolled() {
+  if (!tipFor) return false;
+  const b = tipFor.getBoundingClientRect();
+  return `${b.left},${b.top}` !== tipAt;
 }
 function hideTip() {
   if (tipFor) {
@@ -2579,7 +2588,7 @@ document.addEventListener("keydown", e => {
 addEventListener(
   "scroll",
   e => {
-    if (tipFor && !closest(e.target, ".cc-scroll")) hideTip();
+    if (tipFor && !closest(e.target, ".cc-scroll") && tipScrolled()) hideTip();
   },
   { passive: true, capture: true },
 );
