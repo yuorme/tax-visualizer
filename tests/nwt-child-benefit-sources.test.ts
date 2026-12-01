@@ -35,7 +35,7 @@ for (const year of [2025, 2026]) {
     assert.ok(p);
     assert.equal(p.childBenefit?.program, "nwt-child-benefit-age-groups");
     assert.ok(!p.childBenefit?.estimated);
-    assert.ok(!p.propertyTax.estimated);
+    assert.equal(p.propertyTax.estimated, true);
     assert.equal(p.driving?.estimated, true);
     assert.ok(p.sources);
     assert.ok(p.sources.some(s => s.url.endsWith(`/t4114-${String(year).slice(-2)}e.pdf`)));

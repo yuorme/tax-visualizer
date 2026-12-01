@@ -17,7 +17,9 @@ lowIncomeReduction:
   # fit: 21,920 + 802 / 0.03 and 21,920 + 1,604 / 0.03)
   params: {amount: 802, rate: 0.03, threshold: 21920}
 salesTax: {rate: 0.15, label: "15% HST"}
-propertyTax: {rate: 0.013614, city: Moncton}   # owner-occupied: municipal rate only (provincial rate is zero)
+# Owner-occupied: Moncton's $1.3614 per $100 plus the provincial $0.0194 cost-of-assessment tax (Real Property
+# Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully offset by the residential tax credit.
+propertyTax: {rate: 0.013808, city: Moncton}
 childBenefit:
   name: NB Child Tax Benefit
   program: nb-child-tax-benefit
@@ -53,6 +55,8 @@ sources:
   - {label: "CRA, RC4210 (NB HST credit, 2025-2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-25e.txt"}
   - {label: "City of Moncton, budget information: 2025 tax rate $1.3614 per $100", url: "https://www.moncton.ca/en/budget"}
   - {label: "New Brunswick, Summary of Tax Expenditures 2024: residential property tax credit implements the zero provincial rate on owner-occupied homes", url: "https://www2.gnb.ca/content/dam/gnb/Departments/fin/pdf/Taxes-Impots/summary-nb-tax-expenditures-2024.pdf"}
+  - {label: "New Brunswick Real Property Tax Act, s. 5(2.01)-(2.02) ($0.0194 per $100 on all real property, 2011 on)", url: "https://laws.gnb.ca/en/pdf/cs/R-2.pdf"}
+  - {label: "Service New Brunswick, Evaluation of Property Tax Assessment Methodology, p. 18 (cost of assessment 0.0194; owner-occupied credit offsets the 0.5617 provincial rate)", url: "https://www2.snb.ca/content/dam/snb/assessment/evaluation-property-tax-assessment-methodology-nb.pdf"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Statistics Canada 25-10-0060-01 household energy consumption, selected CSV rows"

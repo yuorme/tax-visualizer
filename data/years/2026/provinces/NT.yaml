@@ -12,7 +12,9 @@ dividendTaxCredit: {eligible: 0.115, nonEligible: 0.06}
 spouseAmount: {max: 18198, threshold: 0}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.00955, city: Yellowknife}   # residential 6.65 municipal + 2.90 school mills
+# Estimated: the sum of the 2026 residential municipal (6.65 mills) and school (2.90 mills) levy by-laws;
+# the city publishes no combined rate.
+propertyTax: {rate: 0.00955, city: Yellowknife, estimated: true}
 propertyRelief:
   - program: nwt-yellowknife-senior-property-relief
     name: Yellowknife seniors' property tax relief

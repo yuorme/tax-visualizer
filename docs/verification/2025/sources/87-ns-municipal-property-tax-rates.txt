@@ -1,0 +1,34 @@
+Title: Municipal Property Tax Rates
+URL: https://data.novascotia.ca/api/views/ure8-3w7m/rows.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: a7f4ba697278d00a8bfeefab5f7f96616ad1cd0d797ff97bb2e1c330e3a264fd
+Publication date modified: 2026-12-01
+PDF pages: 1 of 108
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 108 ---
+
+Area Area Type Year Residential
+CAPE BRETON MUN-
+Suburban
+Cape Breton Regional 2025/2026 1.5945
+CITY OF SYDNEY Cape Breton Regional 2025/2026 1.936
+DOMINION Cape Breton Regional 2025/2026 1.736
+GLACE BAY Cape Breton Regional 2025/2026 1.7624
+LOUISBOURG Cape Breton Regional 2025/2026 1.7919
+NEW WATERFORD Cape Breton Regional 2025/2026 1.7492
+NORTH SYDNEY Cape Breton Regional 2025/2026 1.7746
+SYDNEY MINES Cape Breton Regional 2025/2026 1.6596
+BEDFORD Halifax Regional 2025/2026 1.115
+COUNTY RURAL Halifax Regional 2025/2026 0.965
+COUNTY SUBURBAN Halifax Regional 2025/2026 1.082
+COUNTY URBAN Halifax Regional 2025/2026 1.115
+DARTMOUTH Halifax Regional 2025/2026 1.115
+HALIFAX Halifax Regional 2025/2026 1.115
+LIVERPOOL Region of Queens 2025/2026 1.885
+QUEENS COUNTY Region of Queens 2025/2026 1.04
+WEST HANTS West Hants Regional Municipality 2025/2026 0.7831
+WINDSOR West Hants Regional Municipality 2025/2026 0.7831
+HANTSPORT West Hants Regional Municipality 2025/2026 0.7831
+Page 1 of10812/01/2026Municipal Property Tax Rates

@@ -255,7 +255,7 @@ test("2026: notes quote the year's figures", () => {
     "from 5% GST in Alberta and the territories to 15% HST in New Brunswick, Newfoundland and Labrador and PEI",
     "from 0.34% in Vancouver to 1.67% in Charlottetown",
     "the Northwest Territories and Nunavut withhold a 2% payroll tax",
-    "Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.95%",
+    "Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%",
     "its April 2026 budget increase to $13,094, effective January 1, 2026",
     "$2,000 for one person, $2,800 for two, $3,500 for three, $4,000 for four, $4,500 for five and $4,900 for six",
     "(15% for the U.S. under the tax treaty)",
@@ -293,26 +293,45 @@ for (const [year, { has, not }] of Object.entries(PROGRAMS))
     for (const s of not) assert.ok(!text.includes(s), `should not include: ${s}`);
   });
 
-for (const [year, vancouver, whitehorse, yellowknife] of [
-  [2025, "0.31%", "1.12%", "1.03%"],
-  [2026, "0.34%", "1.10%", "0.95%"],
-] as const)
-  test(`${year}: published city rates and the three estimated rates are listed separately in the notes`, () => {
-    const text = render(loadYear(year));
-    const estimates = "Saskatoon, Winnipeg and Iqaluit rates are estimates";
-    assert.ok(text.includes(`Vancouver ${vancouver}, Whitehorse ${whitehorse}`));
-    assert.ok(text.includes(`Yellowknife ${yellowknife}`));
-    assert.ok(text.includes(`St. John's 0.91%. The ${estimates}`));
-    assert.ok(text.includes(`from ${vancouver} in Vancouver to 1.67% in Charlottetown; the ${estimates}`));
-    assert.doesNotMatch(text, /territorial rates are rough estimates|use a rough 1.0% estimate/);
+// Real data: every listed city rate appears with its own value; derived rates are named once, in province order.
+const PROPERTY_NOTES = {
+  2025: {
+    list: "Home value × the typical residential rate in each province's largest city for 2025: Vancouver 0.31%, Whitehorse 1.12%, Calgary 0.62%, Yellowknife 1.03%, Saskatoon 1.00%, Winnipeg 1.24%, Iqaluit 1.57%, Toronto 0.75%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.12% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg and Iqaluit rates are estimates derived from published 2025 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.31% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg and Iqaluit rates are estimates derived from published 2025 municipal rates. Editing",
+  },
+  2026: {
+    list: "Home value × the typical residential rate in each province's largest city for 2026: Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%, Saskatoon 1.05%, Winnipeg 1.32%, Iqaluit 1.57%, Toronto 0.77%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.14% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit and Halifax rates are estimates derived from published 2026 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.34% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit and Halifax rates are estimates derived from published 2026 municipal rates. Editing",
+  },
+};
+for (const [year, { list, tip }] of Object.entries(PROPERTY_NOTES))
+  test(`${year}: notes list every city rate and name the derived estimates`, () => {
+    const text = render(loadYear(Number(year)));
+    assert.ok(text.includes(list), `missing: ${list}`);
+    assert.ok(text.includes(tip), `missing: ${tip}`);
+    assert.doesNotMatch(text, /territorial rates are rough estimates|use a rough|not yet checked/);
   });
+
+test("rough property tax placeholders are listed apart and flagged in the tooltip", () => {
+  // Synthetic: no current year has a rough rate, so two territories are made placeholders to keep the wording covered.
+  const y = structuredClone(loadYear(2026));
+  for (const p of y.provinces) {
+    delete p.propertyTax.estimated;
+    if (p.code === "YT" || p.code === "NU") Object.assign(p.propertyTax, { rate: 0.01, rough: true, estimated: true });
+  }
+  const text = render(y);
+  assert.ok(text.includes("Halifax 1.14% and St. John's 0.91%. Whitehorse and Iqaluit use a rough 1.0% estimate."));
+  assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown; territorial rates are rough estimates."));
+  assert.ok(!text.includes("Whitehorse 1.00%") && !text.includes("Iqaluit 1.00%"));
+});
 
 test("published city rates carry no estimate caveat", () => {
   const y = structuredClone(loadYear(2026));
   for (const p of y.provinces) delete p.propertyTax.estimated;
   const text = render(y);
-  assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown."));
-  assert.doesNotMatch(text, /not yet checked against 2026 municipal rates/);
+  assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown. Editing"));
+  assert.ok(text.includes("Halifax 1.14% and St. John's 0.91%. Land transfer tax"));
+  assert.doesNotMatch(text, /derived from published 2026 municipal rates/);
 });
 
 test("a single estimated property tax rate is named, and stays in the list", () => {
@@ -320,16 +339,16 @@ test("a single estimated property tax rate is named, and stays in the list", () 
   for (const p of y.provinces) p.propertyTax.estimated = p.code === "ON";
   const text = render(y);
   assert.ok(text.includes("Iqaluit 1.57%, Toronto 0.77%, Montreal"));
-  assert.ok(text.includes("St. John's 0.91%. The Toronto rate is an estimate, not yet checked against 2026 municipal"));
-  assert.ok(text.includes("1.67% in Charlottetown; the Toronto rate is an estimate, not yet checked against 2026"));
+  assert.ok(text.includes("St. John's 0.91%. The Toronto rate is an estimate derived from published 2026 municipal rates."));
+  assert.ok(text.includes("1.67% in Charlottetown; the Toronto rate is an estimate derived from published 2026 municipal"));
 });
 
 test("when every provincial property tax rate is estimated, the notes say so once", () => {
   const y = structuredClone(loadYear(2026));
   for (const p of y.provinces) p.propertyTax.estimated = true;
   const text = render(y);
-  assert.ok(text.includes("St. John's 0.91%. Provincial rates are estimates, not yet checked against 2026 municipal"));
-  assert.ok(text.includes("1.67% in Charlottetown; provincial rates are estimates, not yet checked against 2026"));
+  assert.ok(text.includes("St. John's 0.91%. Provincial rates are estimates derived from published 2026 municipal rates."));
+  assert.ok(text.includes("1.67% in Charlottetown; provincial rates are estimates derived from published 2026 municipal"));
 });
 
 for (const year of listYears())

@@ -37,13 +37,17 @@ def checks():
     geb = 890 - .05 * (58000 - 46432)
     sales_credit = max(0, 756 - .04 * (58000 - 36309))
     homeowner = 500 - .0333 * (58000 - 45000)
-    senior_oeptc = 290 + 617 + 380 - .02 * (58000 - 43571)
-    cancellation = 3800
+    # Toronto's 2026 residential total 0.767311% on $500,000 (#87): $3,836.555, a $3,836.56 levy; 10% of it in the
+    # senior OEPTC. The credit and the first-time cancellation (zero prior levy) are each rounded to cents.
+    levy = 3836.56
+    senior_oeptc = round(290 + 617 + .1 * 3836.555 - .02 * (58000 - 43571), 2)
+    cancellation = levy
     benefits = geb + sales_credit + homeowner + senior_oeptc + cancellation
     # Recipient's $202 Ontario bracket tax is entirely removed by Ontario's tax reduction.
     donor_provincial = 53891 * .0505 + (54000 - 53891) * .0915
     out['2026-ON-property-cliff'] = 58000 * .14 + donor_provincial + 600 - benefits
-    assert abs(out['2026-ON-property-cliff'] - 6274.349) < 1e-8
+    assert senior_oeptc == 1002.08 and abs(benefits - 5217.34) < 1e-8
+    assert abs(out['2026-ON-property-cliff'] - 6234.129) < 1e-8
     # The two Quebec elections at the retirement cap, and the repayment/pool interaction.
     assert 3000 - 3470 / 1.25 == 224
     assert abs(3000 - 3541 / 1.25 - 167.2) < 1e-8

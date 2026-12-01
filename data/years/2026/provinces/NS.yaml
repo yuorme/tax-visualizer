@@ -22,7 +22,8 @@ lowIncomeReduction:
 salesTax: {rate: 0.14, label: "14% HST"}
 # Halifax 2026/27, as for 2024: urban general 0.687 + local transit 0.095 + climate 0.016 (= 0.798), plus
 # supplementary education 0.015, right of way 0.008, hydrants 0.014 and provincial 0.300 per $100 = 1.135.
-propertyTax: {rate: 0.01135, city: Halifax}
+# Estimated: the sum of the city's published 2026/27 rates; no combined total is published yet.
+propertyTax: {rate: 0.01135, city: Halifax, estimated: true}
 # Benefit-year entitlements; the provincial rebate uses the PRECEDING bill year's municipal exemption.
 propertyRelief:
   - program: halifax-low-income-property-exemption

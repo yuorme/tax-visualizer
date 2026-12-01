@@ -272,16 +272,27 @@ test("2025 NL child benefit uses the published reduction for each household size
 });
 
 test("2025 published residential levies on a $100,000 assessment", () => {
-  // Halifax urban component total per $100, Yellowknife municipal + school mills, Toronto total per $1,000,
-  // and Montreal budget Table 56's municipal residential average per $100. Sources are recorded in #87.
+  // Nova Scotia's published Halifax total per $100, Toronto's total per $1,000, Montreal budget Table 56's municipal residential
+  // average per $100, and Moncton's $1.3614 plus New Brunswick's $0.0194 assessment tax per $100. Sources: #87.
   for (const [code, levy] of [
     ["NS", 1.115 * 1000],
-    ["NT", 10.29 * 100],
     ["ON", 7.54087 * 100],
     ["QC", 0.659 * 1000],
+    ["NB", (1.3614 + 0.0194) * 1000],
   ] as const) {
     const p = prov(code);
     assert.ok(!p.propertyTax.estimated, code);
+    assert.ok(Math.abs(compute(y, p, single(0, { homeValue: 100000 })).property - levy) < 1e-8, code);
+  }
+});
+
+test("2025 residential levies summed from published components are marked estimated", () => {
+  // Yellowknife's municipal + school by-law mills; no combined rate is published. Sources are recorded in #87.
+  for (const [code, levy] of [
+    ["NT", (6.99 + 3.3) * 100],
+  ] as const) {
+    const p = prov(code);
+    assert.equal(p.propertyTax.estimated, true, code);
     assert.ok(Math.abs(compute(y, p, single(0, { homeValue: 100000 })).property - levy) < 1e-8, code);
   }
 });

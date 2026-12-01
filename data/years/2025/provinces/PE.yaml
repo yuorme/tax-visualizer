@@ -55,7 +55,6 @@ sources:
   - {label: "CRA, RC4210 (PEI sales tax credit, 2025-2026)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-25e.txt"}
   - {label: "City of Charlottetown, 2025-26 budget release (no increase to residential tax rates; March 31, 2025)", url: "https://www.charlottetown.ca/news/current_news/charlottetown_approves__181-_million_budget/"}
   - {label: "Town of Stratford, 2024 PEI municipal comparisons (Charlottetown municipal resident rate 0.67)", url: "https://stratford.civicweb.net/document/145695/Property%20Tax%20rate%20info%20PEI%20Muncipalities.pdf?handle=B3C35C69B38A44879CD6127A49CE7B5C"}
-  - {label: "WOWA, Charlottetown property tax (2025 municipal component 0.67%; secondary corroboration)", url: "https://wowa.ca/taxes/charlottetown-property-tax"}
   - {label: "PEI Real Property Tax Act, ss. 4 and 5 (May 2026 consolidation; provincial levy and resident credit)", url: "https://www.princeedwardisland.ca/sites/default/files/6e87/R-05-Real%20Property%20Tax%20Act.pdf"}
   - {label: "Town of Stratford, municipal rates (2025 provincial levy 1.50% and resident credit 0.50%)", url: "https://townofstratford.ca/about-stratford/municipal-tax-rates/"}
   - {label: "PEI Property Taxes and Charges (current non-commercial provincial levy 1.70% and resident credit 0.70%)", url: "https://www.princeedwardisland.ca/en/information/finance-and-affordability/property-taxes-and-charges"}

@@ -13,8 +13,8 @@ what it includes. Its figures match a mix of years and components:
 
 - **Halifax 0.61%** matches no 2025/26 or 2026/27 component. It is closest to the 2023/24 suburban and rural
   general rate (0.616), which leaves out local transit, the climate rate and the provincial education rate.
-- **Moncton 1.36%** is the city's own rate ($1.3614 per $100 in 2025 and 2026), which is the whole bill for an
-  owner-occupied home: New Brunswick's residential property tax credit sets the provincial rate to zero.
+- **Moncton 1.36%** is the city's own rate ($1.3614 per $100 in 2025 and 2026). It leaves out New Brunswick's
+  $0.0194 cost-of-assessment tax, which owner-occupiers also pay (see Moncton below).
 - **Vancouver 0.30%** is the 2024 total ($2.96818 per $1,000), two years stale.
 - **Montreal 0.90%** is above every borough's total municipal rate (0.62–0.75 per $100 in 2025), even with the
   school tax added.
@@ -24,9 +24,11 @@ WOWA's "cities near Charlottetown" table lists the final 2026 rate a property pa
 - **Halifax 1.127%** is 2026/27's municipal 0.798 + provincial 0.300 + supplementary education 0.015 + hydrant
   0.014; it leaves out the 0.008 right-of-way rate.
 - **Moncton 1.9231%** is the city's 1.3614 plus New Brunswick's 0.5617 provincial rate, which applies only to
-  non-owner-occupied homes. The owner-occupied rate is 1.3614%.
+  non-owner-occupied homes; it too leaves out the $0.0194 assessment tax. The owner-occupied rate is 1.3808%.
 
-Neither source is consistent enough to use, so neither is cited now.
+Neither source is consistent enough to use. nesto is no longer cited, and PEI's WOWA citation, kept in the
+first round as secondary corroboration for Charlottetown, has been dropped: the city's releases and the 2024
+official rate carry the figure.
 
 ## Rates by city
 
@@ -35,28 +37,40 @@ placeholder).
 
 | City | Old | 2025 | 2026 | Built from |
 |---|---|---|---|---|
-| Vancouver | 0.0030 | 0.00311827 | 0.00336394 | all Class 1 levies; 2026 from the May 5, 2026 council report, Appendix A |
+| Vancouver | 0.0030 | 0.00311827 | 0.00336394 | flat Class 1 levies (see below); 2026 from the May 5, 2026 council report |
 | Calgary | 0.0066 | 0.0061803 | 0.0066499 | city + provincial education |
 | Saskatoon* | 0.0134 | 0.0100103 | 0.0104668 | (city/library mills × residential factor + 4.27 school) × 80% |
 | Winnipeg* | 0.0138 | 0.0123975 | 0.0132147 | (municipal + Winnipeg SD mills) × 45% portion |
 | Toronto | 0.0076 | 0.00754087 | 0.00767311 | city + education + City Building Fund |
 | Montreal | 0.0090 | 0.006590 | 0.006566 | municipal only; see below |
-| Moncton | 0.0136 | 0.013614 | 0.013614 | city rate; provincial rate is zero for owner-occupiers |
-| Halifax | 0.0061 | 0.01115 | 0.01135 | urban general + transit + climate + area and provincial rates |
+| Moncton | 0.0136 | 0.013808 | 0.013808 | city 1.3614 + provincial assessment tax 0.0194 per $100 |
+| Halifax† | 0.0061 | 0.01115 | 0.01135 | urban general + transit + climate + area and provincial rates |
 | St. John's | 0.0091 | 0.0091 | 0.0091 | 9.1 mills with water and sewer (unchanged) |
 | Charlottetown | 0.0167 | 0.0167 | 0.0167 | unchanged; 0.67 municipal + 1.00 net provincial |
-| Yellowknife | 0.0100 | 0.01029 | 0.00955 | municipal + school levy by-laws |
+| Yellowknife* | 0.0100 | 0.01029 | 0.00955 | municipal + school levy by-laws |
 | Iqaluit* | 0.0100 | 0.01573 | 0.01573 | By-laws 1008 and 1029, residential 7/8 |
 | Whitehorse | 0.0100 | 0.01123 | 0.01097 | Bylaws 2025-02 and 2026-02; Yukon has no school levy |
 
 \* Estimated, as in 2024: the formula applies a taxable share to the home value (Saskatoon, Winnipeg), or uses a
-residential class as a proxy (Iqaluit).
+residential class as a proxy (Iqaluit). Yellowknife is also marked estimated: the city publishes only the two
+by-law rates, never their sum. † Halifax 2025 is Nova Scotia's published total; 2026 is a sum of the city's
+component rates, with no published total yet, so it is marked estimated.
+
+**Vancouver**'s flat rate leaves out the province's additional school tax (0.2% of the residential value
+between $3 million and $4 million and 0.4% above $4 million in 2026; council report, page 4), which only
+applies to high-value homes and is not a flat rate.
+
+**Moncton** (corrected after review): Real Property Tax Act s. 5(2.01)–(2.02) levies $0.0194 per $100 on all
+residential and non-residential property every year from 2011. The residential tax credit offsets only the
+$0.5617 provincial residential rate (Service New Brunswick's assessment report, p. 18, lists both on the tax
+notice). An owner-occupier therefore pays $1.3614 + $0.0194 = $1.3808 per $100 in both years.
 
 **Halifax** uses the 2024 data's components. For 2025/26 the archived rates page gives 0.661 + 0.092 + 0.017 =
 0.770 municipal, plus supplementary education 0.015, right of way 0.010, hydrants 0.015 and provincial 0.305:
 1.115. The page prints the hydrant rate with the same residential/commercial pair as supplementary education
 (0.015/0.039), which may be a copy error; the published value is used. For 2026/27: 0.798 (confirmed by the
-budget-at-a-glance sheet) + 0.015 + 0.008 + 0.014 + 0.300 = 1.135.
+budget-at-a-glance sheet) + 0.015 + 0.008 + 0.014 + 0.300 = 1.135. Nova Scotia's municipal rate table
+publishes Halifax's 2025/2026 residential total as 1.115, so 2025 cites it directly; it has no 2026/27 row.
 
 **Montreal** uses the published citywide municipal residential average in the final “Ville de Montréal” row.
 The 2025 budget gives $0.6590 per $100 of assessment and the 2026 budget gives $0.6566.
@@ -68,7 +82,8 @@ Both tables were read on December 1, 2026. Direct PDF downloads with `fetch-sour
 - [2026 budget, Table 60, council PDF page 161](https://ville.montreal.qc.ca/documents/Adi_Public/CG/CG_ODJ_LPP_EXTRA_2026-01-29_09h30_FR.pdf#page=161)
 
 **Yellowknife** residential municipal and education mill rates sum to 6.99 + 3.30 = 10.29 in 2025 and
-6.65 + 2.90 = 9.55 in 2026. Dividing each by 1,000 gives the rate per dollar of assessed value.
+6.65 + 2.90 = 9.55 in 2026. Dividing each by 1,000 gives the rate per dollar of assessed value. Both years are
+marked estimated because the sum is not published.
 
 **Charlottetown** keeps the treatment in `86-charlottetown-owner-credit.md`. The city's budget releases say
 residential rates did not increase for 2025-26 and did not change for 2026-27, so 2024's official 0.67 municipal
@@ -82,6 +97,7 @@ readings. The 2026 tax notice insert says bills use that bylaw's rates.
 ## Sample recalculation
 
 A $500,000 Halifax home: 500,000 × 0.01135 = $5,675 in 2026, against $3,050 at nesto's 0.61%. A $500,000
+Moncton home: 500,000 × 0.013808 = $6,904 in either year, against $6,807 at the city rate alone. A $500,000
 Saskatoon home in 2025: 9.4485 × 0.8724 = 8.2429 mills, + 4.27 = 12.5129, × 0.8 = 10.0103 mills, so $5,005.
 
 ## How the rate corrections affect the tests
@@ -151,8 +167,35 @@ $102,820 to the nearest dollar. The page rounds differences after subtracting th
 20.33 to 15.73 mills (−22.6%) for the representative residential class. The 2026 bylaw retains 15.73 mills.
 The Montreal estimate flag drops in 2025 when the city's published municipal average is used.
 
+## Review round: Moncton, estimate flags and wording
+
+Claude Opus 5.5 (medium) addressed the Codex Astra review on December 1, 2026.
+
+**Annual snapshots, Moncton only.** Both years were re-captured; only New Brunswick cells moved: 148 cases
+(346 fields) in each year. Every case's display rate goes from 0.0136 to 0.0138; the 40 homeowner cases also
+move `property`, `gross` and `total` (39 also move the averages). Sample: 2026 case 15 owns a $1,500,000 home;
+1,500,000 × 0.013808 = $20,712, up $291 (= 1,500,000 × 0.000194) from $20,421, and gross and total rise by
+the same $291. The original other-income file moved 20 NB cases (30 fields) across both years: every
+display rate, and the one homeowner's $750,000 bill, which rises by $145.50 (750,000 × 0.000194) in each year.
+No hand-calculated fixture uses the default Moncton rate.
+
+**Estimate flags.** Halifax 2026 and Yellowknife in both years are now `estimated: true`; the reference tests
+assert those levies separately from the published ones and add Moncton's 1.3808 to the published list. NWT's
+continuity test again asserts that its property rate is estimated.
+
+**Notes wording.** Estimated rates now read "estimates derived from published <year> municipal rates" instead
+of "not yet checked", which was true only of the carried-over nesto values. The notes tests assert the whole
+rate list and caveat for each year, and a synthetic two-territory placeholder keeps the rough-estimate wording
+covered. Percentages now round decimal halves up, so Yellowknife's 0.955% shows as 0.96% and Halifax's 1.115%
+as 1.12% (binary floating point previously rounded both down).
+
+**Pension-splitting calculator.** `20-pension-splitting/calculate.py` now uses the $3,836.56 Toronto levy and
+rounds the senior credit to cents (290 + 617 + 383.6555 − 288.58 = 1,002.08), giving benefits of $5,217.34 and
+the fixture's $6,234.129.
+
 ## 2019–2024
 
 The 2019–2024 files do not share nesto's error. Each cites the city's own publication for that year (budget
 books, rate pages, mill-rate by-laws) and builds the rate the same way as above. The only nesto citations in
-`data/` were the 2025 and 2026 files.
+`data/` were the 2025 and 2026 files. One exception: the 2019–2024 Moncton rates also use the city rate alone
+and leave out the $0.0194 assessment tax, in force since 2011. That needs a separate history correction.

@@ -12,7 +12,9 @@ dividendTaxCredit: {eligible: 0.115, nonEligible: 0.06}
 spouseAmount: {max: 17842, threshold: 0}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.01029, city: Yellowknife}   # residential 6.99 municipal + 3.30 school mills
+# Estimated: the sum of the 2025 residential municipal (6.99 mills) and school (3.30 mills) levy by-laws;
+# the city publishes no combined rate.
+propertyTax: {rate: 0.01029, city: Yellowknife, estimated: true}
 childBenefit:
   name: NWT Child Benefit
   program: nwt-child-benefit-age-groups

@@ -1,0 +1,961 @@
+Title: CHAPTER R-2 CHAPITRE R-2
+URL: https://laws.gnb.ca/en/pdf/cs/R-2.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 554be8dff228fac399a04975c8f2c49f1e4679ddd265536ffa059a5982135805
+Publication date modified: 2026-06-26
+PDF pages: 1-12 of 73
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 73 ---
+
+CHAPTER R-2 CHAPITRE R-2
+Real Property Tax Act Loi sur l’impôt foncier
+Chapter Outline Sommaire
+Definitions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .1
+Commissioner — Commissaire
+Minister — Ministre
+mobile home — maison mobile
+non-residential property — bien non résidentiel
+real property — bien réel
+real property tax notice — avis d’impôt foncier
+real property tax roll — rôle d’impôts fonciers
+registered mail — courrier recommandé
+residential property — bien résidentiel
+rural community — communauté rurale
+tax arrears — arriérés d’impôts
+taxes — impôts ou taxes
+Définitions. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .1
+arriérés d’impôts — tax arrears
+avis d’impôt foncier — real property tax notice
+bien non résidentiel — non-residential property
+bien réel — real property
+bien résidentiel — residential property
+Commissaire — Commissioner
+communauté rurale — rural community
+courrier recommandé — registered mail
+impôts ou taxes — taxes
+maison mobile — mobile home
+Ministre — Minister
+rôle d’impôts fonciers — real property tax roll
+Administration. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .2 Application de la Loi. . . . . . . . . . . . . . . . . . . . . . . . . . . . .2
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .3
+Financing of rural district and rural community. . . . . . . . . . . . .4 Financement du district rural et de la communauté rurale. . . . . . .4
+Real property tax rates. . . . . . . . . . . . . . . . . . . . . . . . . . . .5 Taux prélevé sur les biens réels. . . . . . . . . . . . . . . . . . . . . . .5
+Accountability for real property tax rates and other rates. . . . . .5.01
+assessment base — assiette fiscale
+local service district tax base — assiette fiscale de district de
+services locaux
+municipal tax base — assiette fiscale municipale
+provincial tax base — assiette fiscale provinciale
+rate — taux
+rural community tax base — assiette fiscale de la
+communauté rurale
+Responsabilisation en matière de taux d’impôt foncier et d’autres
+taux. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.01
+assiette fiscale — assessment base
+assiette fiscale du district de services locaux — local service
+district tax base
+assiette fiscale de la communauté rurale — rural community
+tax base
+assiette fiscale municipale — municipal tax base
+assiette fiscale provinciale — provincial tax base
+taux — rate
+Provincial rate stabilizer – 2027 and subsequent years. . . . . .5.011
+provincial rate — taux provincial
+provincial tax base — assiette fiscale provinciale
+value of new construction — valeur des nouvelles
+constructions
+Stabilisateur du taux provincial pour l’année 2027 et les années
+subséquentes. . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.011
+assiette fiscale provinciale — provincial tax base
+taux provincial — provincial rate
+valeur des nouvelles constructions — value of new
+construction
+Tax deferral seniors. . . . . . . . . . . . . . . . . . . . . . . . . . . .5.02 Report de l’impôt pour les personnes âgées. . . . . . . . . . . . . .5.02
+1
+
+--- PDF page 2 of 73 ---
+
+base year — année de base
+real and true value — valeur réelle et exacte
+année de base — base year
+valeur réelle et exacte — real and true value
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.1 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.1
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.2 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.2
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.3 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .5.3
+Tax collection. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .6 Perception des impôts. . . . . . . . . . . . . . . . . . . . . . . . . . . .6
+Assessment and tax roll. . . . . . . . . . . . . . . . . . . . . . . . . . .7 Rôle d évaluation et d’impôt. . . . . . . . . . . . . . . . . . . . . . . .7
+Duty to pay taxes and penalties. . . . . . . . . . . . . . . . . . . . . . .8 Obligation de payer l’impôt et les pénalités. . . . . . . . . . . . . . .8
+Penalties on municipal tax. . . . . . . . . . . . . . . . . . . . . . . .8.1 Pénalités à l’égard de l’impôt municipal. . . . . . . . . . . . . . . .8.1
+Penalties on rural community tax. . . . . . . . . . . . . . . . . . . .8.11 Pénalités à l’égard de l’impôt levé par les communautés rurales. 8.11
+Collection of penalties by Minister. . . . . . . . . . . . . . . . . . .8.2 Pénalités perçues par le Ministre. . . . . . . . . . . . . . . . . . . . .8.2
+Payment of taxes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .10 Paiement des impôts. . . . . . . . . . . . . . . . . . . . . . . . . . . .10
+Equalized payment plan. . . . . . . . . . . . . . . . . . . . . . . . .10.1 Plan de versements égaux . . . . . . . . . . . . . . . . . . . . . . . .10.1
+Liens. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11 Privilèges. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11
+Apportionment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11.1 Répartition. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .11.1
+Tax sale proceedings. . . . . . . . . . . . . . . . . . . . . . . . . . . .12 Procédure relative à la vente pour impôt. . . . . . . . . . . . . . . . .12
+Application of section 12 to municipal tax and penalties collected
+by a municipality. . . . . . . . . . . . . . . . . . . . . . . . . . .12.1
+Application de l’article 12 à l’impôt municipal et ses pénalités
+perçus par la municipalité. . . . . . . . . . . . . . . . . . . . . .12.1
+Section 12 not applicable to rural community tax and penalties
+collected by a rural community. . . . . . . . . . . . . . . . . . .12.2
+Inapplication de l’article 12 aux impôts et pénalités que perçoit la
+communauté rurale. . . . . . . . . . . . . . . . . . . . . . . . . .12.2
+Redemption. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13 Rachat. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .13
+Delivery of deed to purchaser. . . . . . . . . . . . . . . . . . . . . . .14 Délivrance de l’acte de transfert à l’acheteur . . . . . . . . . . . . . .14
+Irregularity in sale. . . . . . . . . . . . . . . . . . . . . . . . . . . .14.1 Irrégularité dans la vente. . . . . . . . . . . . . . . . . . . . . . . . .14.1
+Idem. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15 Idem. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .15
+Purchase by Minister at tax sale. . . . . . . . . . . . . . . . . . . . . .16 Achat par le Ministre. . . . . . . . . . . . . . . . . . . . . . . . . . . .16
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .17
+Repealed. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18 Abrogé. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .18
+Issuance of tax certificate by Minister. . . . . . . . . . . . . . . . . .19 Délivrance d’un certificat d’impôt par le Ministre. . . . . . . . . . .19
+Issuance of tax certificate by a municipality that collects tax and
+penalties under subsection 6(2). . . . . . . . . . . . . . . . . . .19.1
+Délivrance d’un certificat d’impôt par une municipalité qui
+perçoit l’impôt et les pénalités en vertu du paragraphe 6(2). . 19.1
+Issuance of tax certificate by a rural community that collects tax
+and penalties under subsection 6(4). . . . . . . . . . . . . . . .19.2
+Délivrance d’un certificat d’impôt par une communauté rurale
+qui perçoit l’impôt et les pénalités en vertu du paragraphe
+6(4). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19.2
+Insurance policy. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .20 Police d’assurance. . . . . . . . . . . . . . . . . . . . . . . . . . . . .20
+Payment by insurer to a municipality that collects tax and
+penalties under subsection 6(2). . . . . . . . . . . . . . . . . . .20.1
+Paiement par l’assureur à une municipalité qui perçoit l’impôt et
+les pénalités en vertu du paragraphe 6(2). . . . . . . . . . . . .20.1
+Payment by insurer to a rural community that collects tax and
+penalties under subsection 6(4). . . . . . . . . . . . . . . . . . .20.2
+Paiement par l’assureur à une communauté rurale qui perçoit
+l’impôt et les pénalités en vertu du paragraphe 6(4). . . . . . .20.2
+Adjustment in taxes. . . . . . . . . . . . . . . . . . . . . . . . . . . . .21 Redressement des impôts. . . . . . . . . . . . . . . . . . . . . . . . .21
+Tax adjustments and rebate of municipal tax. . . . . . . . . . . . .21.1 Redressements et décharges de l’impôt municipal. . . . . . . . . .21.1
+Tax adjustments and rebate of rural community tax. . . . . . . . .21.2
+Redressements et décharges de l’impôt levé par la communauté
+rurale. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .21.2
+Payment of collected tax to Consolidated Fund. . . . . . . . . . . .22 Sommes perçues versées au Fonds consolidé. . . . . . . . . . . . . .22
+Limitation on municipality and rural community. . . . . . . . . . . .23
+Restriction applicable aux municipalités et aux communautés
+rurales. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .23
+Evidence. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .24 Preuve. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .24
+Offences and penalty. . . . . . . . . . . . . . . . . . . . . . . . . . . .25 Infractions et peines. . . . . . . . . . . . . . . . . . . . . . . . . . . .25
+Regulations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .26 Règlements. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .26
+Ch. R-2 Loi sur l’impôt foncier
+2
+
+--- PDF page 3 of 73 ---
+
+Definitions Définitions
+1 In this Act 1 Dans la présente loi
+“business assessment” Repealed: 1982, c.56, s.1
+“Commissioner” means the Provincial Tax Commis‐
+sioner provided for under the Revenue Administration
+Act; (Commissaire)
+“Minister” means the Minister of Finance and Treas‐
+ury Board and includes anyone designated by him to act
+on his behalf; (Ministre)
+“mobile home” means a mobile home liable to assess‐
+ment and taxation under the Assessment Act; (maison
+mobile)
+“non-residential property” means non-residential
+property liable to taxation under the Assessment Act;
+(bien non résidentiel)
+“real property” means real property liable to taxation
+under the Assessment Act; (bien réel)
+“real property tax notice” means the real property tax
+notice mailed by the Minister setting out the taxes im‐
+posed under section 5 and any other information the
+Minister considers necessary; (avis d’impôt foncier)
+“real property tax roll” means the roll setting out the
+persons in whose names real property is assessed under
+the Assessment Act and containing information prescri‐
+bed by regulation; (rôle d’impôts fonciers)
+“registered mail” includes certified mail and courier
+service; (courrier recommandé)
+“residential property” means residential property lia‐
+ble to taxation under the Assessment Act; (bien résiden‐
+tiel)
+“rural community” includes a regional municipality
+incorporated or continued under the Local Governance
+Act; (communauté rurale)
+“tax arrears” means taxes for which penalties are pay‐
+able under this Act; (arriérés d’impôts)
+« arriérés d’impôts » désigne les impôts pour lesquels
+des pénalités sont payables en vertu de la présente loi;
+(tax arrears)
+« avis d’impôt foncier » s’entend de l’avis qu’expédie
+par la poste le Ministre indiquant les impôts levés en
+vertu de l’article 5 et renfermant les autres renseigne‐
+ments que le Ministre estime nécessaires; (real property
+tax notice)
+« bien non résidentiel » désigne un bien non résiden‐
+tiel imposable en application de la Loi sur l’évaluation;
+(non-residential property)
+« bien réel » désigne un bien réel imposable en vertu
+de la Loi sur l’évaluation; (real property)
+« bien résidentiel » désigne un bien résidentiel impo‐
+sable en application de la Loi sur l’évaluation; (residen‐
+tial property)
+« Commissaire » désigne le Commissaire de l’impôt
+provincial prévu à la Loi sur l’administration du revenu;
+(Commissioner)
+« communauté rurale » s’entend également d’une mu‐
+nicipalité régionale constituée ou prorogée en vertu de la
+Loi sur la gouvernance locale; (rural community)
+« courrier recommandé » s’entend également du cour‐
+rier certifié et des services de messageries; (registered
+mail)
+« évaluation commerciale » Abrogé : 1982, ch. 56,
+art. 1
+« impôts » ou « taxes » désigne les impôts levés en
+application de la présente loi; (taxes)
+« maison mobile » désigne une maison mobile qui
+peut être évaluée et taxée en application de la Loi sur
+l’évaluation; (mobile home)
+« Ministre » désigne le ministre des Finances et du
+Conseil du Trésor et comprend toute personne qu’il dési‐
+gne pour le représenter. (Minister)
+« rôle d’impôts fonciers » s’entend du rôle indiquant
+toutes les personnes au nom desquelles sont évalués des
+Real Property Tax Act Chap. R-2
+3
+
+--- PDF page 4 of 73 ---
+
+“taxes” means taxes imposed under this Act. (impôts
+ou taxes)
+1966, c.151, s.1; 1977, c.44, s.1; 1978, c.D-11.2, s.35;
+1982, c.56, s.1; 1986, c.68, s.1; 1993, c.11, s.1; 1996,
+c.46, s.1; 2017, c.20, s.152; 2019, c.11, s.3; 2019, c.29,
+s.135
+biens réels en vertu de la Loi sur l’évaluation et renfer‐
+mant les renseignements prescrits par règlement; (real
+property tax roll)
+1966, ch. 151, art. 1; 1977, ch. 44, art. 1; 1978,
+ch. D-11.2, art. 35; 1982, ch. 56, art. 1; 1986, ch. 68,
+art. 1; 1993, ch. 11, art. 1; 1996, ch. 46, art. 1; 2017,
+ch. 20, art. 152; 2019, ch. 11, art. 3; 2019, ch. 29,
+art. 135
+Administration Application de la Loi
+2(1) The Minister shall administer this Act and may
+designate persons to act on his behalf.
+2(1) Le Ministre est chargé de l’application de la pré‐
+sente loi et peut désigner des personnes pour le représen‐
+ter.
+2(2) The Commissioner may act on behalf of the Min‐
+ister in all matters relating to this Act and the regulations
+and for the purposes of this Act and the regulations is a
+person designated to act on behalf of the Minister.
+1966, c.151, s.2; 1996, c.46, s.2
+2(2) Le Commissaire peut représenter le Ministre dans
+toutes les questions qui concernent la présente loi et les
+règlements et il est aux fins de la présente loi et des rè‐
+glements une personne désignée pour représenter le Mi‐
+nistre.
+1966, ch. 151, art. 2; 1996, ch. 46, art. 2
+Repealed Abrogé
+3 Repealed: 1992, c.5, s.22
+1966, c.151, s.3; 1972, c.60, s.1; 1982, c.56, s.2; 1986,
+c.8, s.110; 1989, c.55, s.45; 1992, c.2, s.53; 1992, c.5,
+s.22
+3 Abrogé : 1992, ch. 5, art. 22
+1966, ch. 151, art. 3; 1972, ch. 60, art. 1; 1982, ch. 56,
+art. 2; 1986, ch. 8, art. 110; 1989, ch. 55, art. 45; 1992,
+ch. 2, art. 53; 1992, ch. 5, art. 22
+Financing of rural district and rural community
+2021, c.44, s.5
+Financement du district rural et de la communauté
+rurale
+2021, ch. 44, art. 5
+4(1) Each year the Minister of Local Government shall
+fix a rate of tax to be levied
+4(1) Le ministre des Gouvernements locaux fixe cha‐
+que année le taux de l’impôt exigible
+(a) on all real property within a rural district for the
+provision of services, including the costs of adminis‐
+tration attributable to those services, for that rural dis‐
+trict, and
+a) sur tous les biens réels de chaque district rural,
+aux fins d’assurer pour ce district la fourniture des
+services qu’il dispense, laquelle comprend les frais
+d’administration afférents à ces services;
+(b) on all real property within a rural community
+under the Local Governance Act for the provision of
+services, including the costs of administration attribut‐
+able to those services, for that rural community by the
+Minister of Local Government.
+b) sur tous les biens réels de chaque communauté
+rurale établie en vertu de la Loi sur la gouvernance
+locale, aux fins d’assurer pour cette communauté ru‐
+rale la fourniture des services qu’il dispense, laquelle
+comprend les frais d’administration afférents à ces
+services.
+Ch. R-2 Loi sur l’impôt foncier
+4
+
+--- PDF page 5 of 73 ---
+
+4(2) For the year 2010, the rate to be used in subsec‐
+tion (1) shall be the rate determined under subsection
+5.01(2) or fixed under paragraph 5.01(3)(e), as the case
+may be.
+1966, c.151, s.4; 1982, c.56, s.3; 1986, c.8, s.110; 1989,
+c.55, s.45; 1992, c.2, s.53; 1994, c.93, s.7; 1996, c.77,
+s.7; 1998, c.41, s.99; 2000, c.26, s.257; 2005, c.7, s.72;
+2006, c.16, s.156; 2009, c.15, s.1; 2010, c.35, s.1; 2011,
+c.46, s.5; 2012, c.39, s.130; 2017, c.20, s.152; 2020,
+c.25, s.97; 2021, c.44, s.5; 2023, c.40, s.28
+4(2) Pour l’année 2010, le taux à utiliser au paragraphe
+(1) est le taux calculé en vertu du paragraphe 5.01(2) ou
+fixé en vertu de l’alinéa 5.01(3)e), selon le cas.
+1966, ch. 151, art. 4; 1982, ch. 56, art. 3; 1986, ch. 8,
+art. 110; 1989, ch. 55, art. 45; 1992, ch. 2, art. 53; 1994,
+ch. 93, art. 7; 1996, ch. 77, art. 7; 1998, ch. 41, art. 99;
+2000, ch. 26, art. 257; 2005, ch. 7, art. 72; 2006, ch. 16,
+art. 156; 2009, ch. 15, art. 1; 2010, ch. 35, art. 1; 2011,
+ch. 46, art. 5; 2012, ch. 39, art. 130; 2017, ch. 20,
+art. 152; 2020, ch. 25, art. 97; 2021, ch. 44, art. 5; 2023,
+ch. 40, art. 28
+Real property tax rates Taux prélevé sur les biens réels
+5(1) Subject to subsections (1.01) to (1.092) and (4),
+each year there shall be a tax on all real property
+5(1) Sous réserve des paragraphes (1.01) à (1.092)
+et (4), un impôt est levé chaque année sur tout bien réel
+(a) at the rate of one dollar and fifty cents on each
+one hundred dollars valuation of real property being
+residential property; or
+a) à raison de un dollar et cinquante cents par tran‐
+che de cent dollars d’évaluation sur un bien réel qui
+est un bien résidentiel; ou
+(b) at the rate of two dollars and twenty-five cents
+on each one hundred dollars valuation of real property
+being non-residential property.
+b) à raison de deux dollars et vingt-cinq cents par
+tranche de cent dollars d’évaluation sur un bien réel
+qui est un bien non résidentiel.
+5(1.01) For the years 2011 and 2012, the rates of tax to
+be used in subsection (1) are:
+5(1.01) Pour les années 2011 et 2012, les taux de l’im‐
+pôt à utiliser au paragraphe (1) sont comme suit :
+(a) $1.4573 on each one hundred dollars valuation
+of real property being residential property; and
+a) 1,4573 $ par tranche de cent dollars d’évaluation
+sur un bien réel qui est un bien résidentiel;
+(b) $2.1860 on each one hundred dollars valuation
+of real property being non-residential property.
+b) 2,1860 $ par tranche de cent dollars d’évaluation
+sur un bien réel qui est un bien non résidentiel.
+5(1.02) For the year 2013, the rates of tax to be used in
+subsection (1) are:
+5(1.02) Pour l’année 2013, les taux de l’impôt à utili‐
+ser au paragraphe (1) sont fixés à :
+(a) $1.3973 on each $100 valuation of real property
+being residential property; and
+a) 1,3973 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel;
+(b) $2.1035 on each $100 valuation of real property
+being non-residential property.
+b) 2,1035 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien non résidentiel.
+5(1.03) For the year 2014, the rates of tax to be used in
+subsection (1) are:
+5(1.03) Pour l’année 2014, les taux de l’impôt à utili‐
+ser au paragraphe (1) sont fixés à :
+(a) $1.3373 on each $100 valuation of real property
+being residential property; and
+a) 1,3373 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel;
+(b) $2.0210 on each $100 valuation of real property
+being non-residential property.
+b) 2,0210 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien non résidentiel.
+Real Property Tax Act Chap. R-2
+5
+
+--- PDF page 6 of 73 ---
+
+5(1.04) For the year 2015, the rates of tax to be used in
+subsection (1) are:
+5(1.04) Pour l’année 2015, les taux de l’impôt à utili‐
+ser au paragraphe (1) sont fixés à :
+(a) $1.2773 on each $100 valuation of real property
+being residential property; and
+a) 1,2773 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel;
+(b) $2.1860 on each $100 valuation of real property
+being non-residential property.
+b) 2,1860 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien non résidentiel.
+5(1.05) For the years 2016 to 2021, inclusive, the rates
+of tax to be used in paragraph (1)(a) are:
+5(1.05) Pour les années 2016 à 2021 inclusivement, les
+taux de l’impôt qui s’appliquent à l’alinéa (1)a) sont
+fixés à :
+(a) $1.1233 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 1,1233 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas a)
+à f) de la définition « biens résidentiels » à l’arti‐
+cle 1 de la Loi sur l’évaluation;
+(b) $1.2173 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,2173 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas g)
+à n) de la définition « biens résidentiels » à l’article
+1 de la Loi sur l’évaluation.
+5(1.06) For the years 2016 to 2021, inclusive, the rate
+of tax to be used in paragraph (1)(b) is $2.1860 on each
+$100 valuation of real property being non-residential
+property.
+5(1.06) Pour les années 2016 à 2021 inclusivement, le
+taux de l’impôt qui s’applique à l’alinéa (1)b) est fixé à
+2,1860 $ par tranche de 100 $ d’évaluation sur un bien
+réel qui est un bien non résidentiel.
+5(1.07) For the year 2022, the rates of tax to be used in
+paragraph (1)(a) are:
+5(1.07) Pour l’année 2022, les taux de l’impôt qui
+s’appliquent à l’alinéa (1)a) sont fixés comme suit :
+(a) $0.9361 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 0,9361 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas a) à f) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation;
+(b) $1.1564 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,1564 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas g) à n) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation.
+5(1.071) For the year 2022, the rate of tax to be used
+in paragraph (1)(b) is $2.0760 on each $100 valuation of
+real property being non-residential property.
+5(1.071) Pour l’année 2022, le taux de l’impôt qui
+s’applique à l’alinéa (1)b) est fixé à 2,0760 $ par tranche
+de 100 $ d’évaluation sur un bien réel qui est un bien
+non résidentiel.
+5(1.08) Repealed: 2022, c.49, s.1 5(1.08) Abrogé : 2022, ch. 49, art. 1
+5(1.081) Repealed: 2022, c.49, s.1 5(1.081) Abrogé : 2022, ch. 49, art. 1
+5(1.09) For the year 2023, the rates of tax to be used in
+paragraph (1)(a) are:
+5(1.09) Pour l’année 2023, les taux de l’impôt qui
+s’appliquent à l’alinéa (1)a) sont fixés à :
+Ch. R-2 Loi sur l’impôt foncier
+6
+
+--- PDF page 7 of 73 ---
+
+(a) $0.5617 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 0,5617 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas a) à f) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation;
+(b) $1.0345 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,0345 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas g) à n) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation.
+5(1.0901) For the years 2024 to 2026, inclusive, the
+rates of tax to be used in paragraph (1)(a) are:
+5(1.0901) Pour les années 2024 à 2026 inclusivement,
+les taux de l’impôt qui s’appliquent à l’alinéa (1)a) sont
+fixés comme suit :
+(a) $0.5617 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) and (h) and (i) of the definition “residential
+property” in section 1 of the Assessment Act; and
+a) 0,5617 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas a)
+à f) ainsi que h) et i) de la définition de « biens rési‐
+dentiels » figurant à l’article 1 de la Loi sur l’évalua‐
+tion;
+(b) $1.0345 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+and (j) to (n) of the definition “residential property” in
+section 1 of the Assessment Act.
+b) 1,0345 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas g)
+et j) à n) de la définition de « biens résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation.
+5(1.091) For the years 2023 to 2026, inclusive, the rate
+of tax to be used in paragraph (1)(b) is $1.8560 on each
+$100 valuation of real property being non-residential
+property.
+5(1.091) Pour les années 2023 à 2026 inclusivement,
+le taux de l’impôt qui s’applique à l’alinéa (1)b) est fixé
+à 1,8560 $ par tranche de 100 $ d’évaluation sur un bien
+réel qui est un bien non résidentiel.
+5(1.092) For the year 2027 and every subsequent year,
+the rates of tax to be used in paragraphs (1)(a) and (b)
+shall be determined in accordance with section 5.011.
+5(1.092) Pour l’année 2027 et les années subsé‐
+quentes, les taux d’imposition à utiliser aux fins d’appli‐
+cation des alinéas (1)a) et b) sont fixés conformément à
+l’article 5.011.
+5(1.1) Repealed: 1982, c.56, s.4 5(1.1) Abrogé : 1982, ch. 56, art. 4
+5(1.2) Repealed: 1979, c.61, s.1 5(1.2) Abrogé : 1979, ch. 61, art. 1
+5(2) In addition to the tax imposed under subsec‐
+tion (1) and subject to subsections (2.0001) and (2.1),
+5(2) En plus de l’impôt levé en application du paragra‐
+phe (1) et sous réserve des paragraphes (2.0001) et (2.1),
+(a) each year, every municipality shall, by resolu‐
+tion of its council adopted under subsection 99(2) of
+the Local Governance Act, impose a tax on all real
+property that is within the municipality at the follow‐
+ing rates:
+a) une municipalité lève annuellement par voie de
+résolution de son conseil adoptée en vertu du paragra‐
+phe 99(2) de la Loi sur la gouvernance locale un im‐
+pôt sur tous les biens réels situés sur son territoire :
+(i) for the residential property that is within the
+municipality, at the rate fixed by the municipality;
+and
+(i) pour les biens résidentiels, au taux qu’elle
+fixe,
+(ii) for the following real property: (ii) pour les biens non résidentiels,
+Real Property Tax Act Chap. R-2
+7
+
+--- PDF page 8 of 73 ---
+
+(A) for the non-residential property referred to
+in paragraph (a) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the municipality, at the
+rate fixed by the municipality of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i); and
+(A) s’agissant de ceux que vise l’alinéa a) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’elle fixe, lequel est d’au moins 1,4 et
+d’au plus 1,7 fois celui qu’elle fixe en applica‐
+tion du sous-alinéa (i),
+(B) for the non-residential property referred to
+in paragraph (b) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the municipality, at the
+rate fixed by the municipality of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i);
+(B) s’agissant de ceux que vise l’alinéa b) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’elle fixe, lequel est d’au moins 1,4 et
+d’au plus 1,7 fois celui qu’elle fixe en applica‐
+tion du sous-alinéa (i);
+(a.1) each year, every rural community shall, by res‐
+olution of its council adopted under subsection 99(2)
+of the Local Governance Act, impose a tax on all real
+property that is within the rural community at the fol‐
+lowing rates:
+a.1) une communauté rurale lève annuellement par
+voie de résolution de son conseil adoptée en vertu du
+paragraphe 99(2) de la Loi sur la gouvernance locale
+un impôt sur tous les biens réels situés sur son terri‐
+toire :
+(i) for the residential property that is within the
+rural community, at the rate fixed by the rural com‐
+munity; and
+(i) pour les biens résidentiels, au taux qu’elle
+fixe,
+(ii) for the following real property: (ii) pour les biens non résidentiels,
+(A) for the non-residential property referred to
+in paragraph (a) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural community, at
+the rate fixed by the rural community of not less
+than 1.4 times and not more than 1.7 times the
+rate fixed under subparagraph (i); and
+(A) s’agissant de ceux que vise l’alinéa a) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’elle fixe, lequel est d’au moins 1,4 et
+d’au plus 1,7 fois celui qu’elle fixe en applica‐
+tion du sous-alinéa (i),
+(B) for the non-residential property referred to
+in paragraph (b) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural community, at
+the rate fixed by the rural community of not less
+than 1.4 times and not more than 1.7 times the
+rate fixed under subparagraph (i);
+(B) s’agissant de ceux que vise l’alinéa b) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’elle fixe, lequel est d’au moins 1,4 et
+d’au plus 1,7 fois celui qu’elle fixe en applica‐
+tion du sous-alinéa (i);
+(b) Repealed: 1992, c.5, s.22 b) Abrogé : 1992, ch. 5, art. 22
+(c) for the purposes of subsection 176.8(1) of the
+Local Governance Act, each year, the Minister of Lo‐
+cal Government shall impose a tax on all real property
+that is within a rural district at the following rates:
+c) aux fins d’application du paragraphe 176.8(1) de
+la Loi sur la gouvernance locale, le ministre des Gou‐
+vernements locaux lève annuellement un impôt sur
+tous les biens réels situés sur le territoire d’un district
+rural :
+Ch. R-2 Loi sur l’impôt foncier
+8
+
+--- PDF page 9 of 73 ---
+
+(i) for the residential property that is within the
+rural district, at the rate fixed by that Minister; and
+(i) pour les biens résidentiels, au taux qu’il fixe,
+(ii) for the following real property: (ii) pour les biens non résidentiels,
+(A) for the non-residential property referred to
+in paragraph (a) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural district, at the
+rate fixed by that Minister of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i); and
+(A) s’agissant de ceux que vise l’alinéa a) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’il fixe, lequel est d’au moins 1,4 et d’au
+plus 1,7 fois celui qu’il fixe en application du
+sous-alinéa (i),
+(B) for the non-residential property referred to
+in paragraph (b) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural district, at the
+rate fixed by that Minister of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i);
+(B) s’agissant de ceux que vise l’alinéa b) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’il fixe, lequel est d’au moins 1,4 et d’au
+plus 1,7 fois celui qu’il fixe en application du
+sous-alinéa (i);
+(d) for the purposes of section 110 of the Local
+Governance Act, each year, the Minister of Local
+Government shall impose a tax on all real property
+that is within a rural community at the following
+rates:
+d) aux fins d’application de l’article 110 de la Loi
+sur la gouvernance locale, le ministre des Gouverne‐
+ments locaux lève annuellement un impôt sur tous les
+biens réels situés sur le territoire d’une communauté
+rurale :
+(i) for the residential property that is within the
+rural community, at the rate fixed by that Minister;
+and
+(i) pour les biens résidentiels, au taux qu’il fixe,
+(ii) for the following real property: (ii) pour les biens non résidentiels,
+(A) for the non-residential property referred to
+in paragraph (a) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural community, at
+the rate fixed by that Minister of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i); and
+(A) s’agissant de ceux que vise l’alinéa a) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’il fixe, lequel est d’au moins 1,4 et d’au
+plus 1,7 fois celui qu’il fixe en application du
+sous-alinéa (i),
+(B) for the non-residential property referred to
+in paragraph (b) of the definition “non-
+residential property” in section 1 of the Assess‐
+ment Act that is within the rural community, at
+the rate fixed by that Minister of not less than
+1.4 times and not more than 1.7 times the rate
+fixed under subparagraph (i).
+(B) s’agissant de ceux que vise l’alinéa b) de
+la définition de « biens non résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation, au
+taux qu’il fixe, lequel est d’au moins 1,4 et d’au
+plus 1,7 fois celui qu’il fixe en application du
+sous-alinéa (i).
+5(2.0001) For the year 2027 and every subsequent
+year,
+5(2.0001) Pour l’année 2027 et les années subsé‐
+quentes :
+Real Property Tax Act Chap. R-2
+9
+
+--- PDF page 10 of 73 ---
+
+(a) the rate fixed under clause (2)(a)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(a)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(a)(i),
+a) le taux d’imposition fixé en application de la di‐
+vision (2)a)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)a)(i) sans dépas‐
+ser le double de celui-ci;
+(b) the rate fixed under clause (2)(a.1)(ii)(A) or (B)
+is not less than the rate fixed under subparagraph
+(2)(a.1)(i) and not more than 2.0 times the rate fixed
+under subparagraph (2)(a.1)(i),
+b) le taux d’imposition fixé en application de la di‐
+vision (2)a.1)(ii)(A) ou (B) est égal ou supérieur à ce‐
+lui fixé en application du sous-alinéa (2)a.1)(i) sans
+dépasser le double de celui-ci;
+(c) the rate fixed under clause (2)(c)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(c)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(c)(i), and
+c) le taux d’imposition fixé en application de la di‐
+vision (2)c)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)c)(i) sans dépas‐
+ser le double de celui-ci;
+(d) the rate fixed under clause (2)(d)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(d)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(d)(i).
+d) le taux d’imposition fixé en application de la di‐
+vision (2)d)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)d)(i) sans dépas‐
+ser le double de celui-ci.
+5(2.001) The tax imposed by a municipality under
+paragraph (2)(a) is due and owing to that municipality.
+5(2.001) L’impôt levé par une municipalité en applica‐
+tion de l’alinéa (2)a) est dû et payable à cette municipali‐
+té.
+5(2.002) Any tax imposed under paragraph (2)(a) be‐
+fore the commencement of this subsection shall be
+deemed to be a tax imposed by resolution under para‐
+graph (2)(a) by the municipality where the real property
+is located, is due and owing to that municipality and is
+valid for all purposes, and any reference in this Act to
+the tax imposed by a municipality under paragraph (2)(a)
+is deemed to include such tax.
+5(2.002) Tout impôt levé en application de l’ali‐
+néa (2)a) avant l’entrée en vigueur du présent paragraphe
+est réputé être un impôt levé par voie de résolution en
+application de l’alinéa (2)a) par la municipalité où les
+biens réels sont situés, est dû et payable à cette munici‐
+palité et est valide à toutes fins, et tout renvoi dans la
+présente loi à l’impôt levé par une municipalité en appli‐
+cation de l’alinéa (2)a) est réputé inclure cet impôt.
+5(2.003) The tax imposed by a rural community under
+paragraph (2)(a.1) is due and owing to that rural com‐
+munity.
+5(2.003) L’impôt levé par une communauté rurale en
+application de l’alinéa (2)a.1) est dû et payable à cette
+communauté rurale.
+5(2.01) In addition to the tax imposed under subsec‐
+tions (1) and (2) and subject to subsections (2.02) and
+(2.1) there shall be a tax on all real property within a mu‐
+nicipality, a rural district and a rural community under
+the Local Governance Act at the rate of two cents on
+each one hundred dollars valuation of real property be‐
+ing residential property or non-residential property.
+5(2.01) En plus de l’impôt levé en application des pa‐
+ragraphes (1) et (2) et sous réserve des paragraphes
+(2.02) et (2.1), il est levé un impôt de deux cents par
+tranche de cent dollars d’évaluation sur tous les biens
+réels situés dans une municipalité, dans un district rural
+ou dans une communauté rurale établie en vertu de la
+Loi sur la gouvernance locale, qu’il s’agisse de biens ré‐
+sidentiels ou de biens non résidentiels.
+5(2.02) For the year 2011 and every subsequent year,
+the rate of tax to be used in subsection (2.01) is
+$0.0194 on each one hundred dollars valuation of real
+property being residential property or non-residential
+property.
+5(2.02) Pour l’année 2011 et les années subséquentes,
+le taux de l’impôt à utiliser au paragraphe (2.01) est de
+0,0194 $ par tranche de cent dollars d’évaluation sur les
+biens réels, qu’il s’agisse de biens résidentiels ou de
+biens non résidentiels.
+Ch. R-2 Loi sur l’impôt foncier
+10
+
+--- PDF page 11 of 73 ---
+
+5(2.1) A tax imposed under subsections (2) and (2.01)
+does not apply to any wire, cable, pole, tower, installa‐
+tion or thing, or any structure other than buildings,
+owned or used by a person owning or operating a cable
+television, a telephone, an electric light, a telegraph or a
+telecommunication system or any electric power distri‐
+bution system including the New Brunswick Power Cor‐
+poration.
+5(2.1) L’impôt levé en vertu des paragraphes (2) et
+(2.01) ne s’applique pas aux fils, câbles, poteaux, pylô‐
+nes, installations ou choses, ou aux constructions autres
+que des bâtiments, possédés ou utilisés par une personne
+qui possède ou exploite un réseau téléphonique, télégra‐
+phique, de câblodistribution, d’éclairage électrique, de
+télécommunications ou de distribution d’énergie électri‐
+que, y compris la Société d’énergie du Nouveau-
+Brunswick.
+5(3) Repealed: 1982, c.56, s.4 5(3) Abrogé : 1982, ch. 56, art. 4
+5(4) The rate of tax referred to in subsection (1) of all
+real property that is the subject of a credit under sec‐
+tion 2 or 2.1 of the Residential Property Tax Relief Act
+shall
+5(4) Le taux de l’impôt visé au paragraphe (1) et frap‐
+pant tout bien réel pour lequel un crédit est accordé en
+application de l’article 2 ou 2.1 de la Loi sur le dégrève‐
+ment d’impôt applicable aux résidences,
+(a) on January 1, 1975, be reduced from one dollar
+and fifty cents to one dollar and twelve and one-half
+cents;
+a) est réduit de un dollar et cinquante cents à un dol‐
+lar et douze cents et demi, le 1er janvier 1975;
+(b) on January 1, 1976, be reduced from one dollar
+and twelve and one-half cents to seventy-five cents;
+b) est réduit de un dollar et douze cents et demi à
+soixante-quinze cents, le 1er janvier 1976;
+(c) on January 1, 1977, be reduced from seventy-
+five cents to thirty-seven and one-half cents;
+c) est réduit de soixante-quinze cents à trente-sept
+cents et demi, le 1er janvier 1977;
+(d) on January 1, 1978, be abolished. d) est supprimé le 1er janvier 1978.
+5(4.1) Notwithstanding subsection (4) and notwith‐
+standing any amount credited under the Residential
+Property Tax Relief Act,
+5(4.1) Nonobstant le paragraphe (4) et nonobstant tout
+crédit alloué au titre de la Loi sur le dégrèvement d’im‐
+pôt applicable aux résidences,
+(a) for the year 1978, there shall be a tax at the rate
+of thirty cents,
+a) le taux de l’impôt pour l’année 1978 est de trente
+cents,
+(b) for the years 1979 to 1983, inclusive, there shall
+be a tax at the rate of forty cents,
+b) le taux de l’impôt pour les années 1979 à
+1983 inclusivement est de quarante cents,
+(c) subject to subsections (4.11) to (4.41), for the
+year 1984, and each subsequent year thereafter, there
+shall be a tax at the rate of sixty-five cents,
+c) le taux de l’impôt sous réserve des paragraphes
+(4.11) à (4.41), pour l’année 1984 et chaque année
+suivante est de soixante-cinq cents,
+on each one hundred dollars valuation in respect of real
+property referred to in subsection (4) that are in those
+areas of the Province not being within a municipality.
+par tranche de cent dollars d’évaluation pour les biens
+réels visés au paragraphe (4) qui sont situés dans les ré‐
+gions de la province ne se trouvant pas dans une munici‐
+palité.
+5(4.101) Despite subsection (4), and despite any
+amount credited under the Residential Property Tax Re‐
+lief Act, for the year 2023 and every subsequent year,
+there shall be a tax at the rate of $0.4115 on each
+$100 valuation in respect of real property referred to in
+5(4.101) Par dérogation au paragraphe (4) et malgré
+tout crédit alloué au titre de la Loi sur le dégrèvement
+d’impôt applicable aux résidences, pour l’année 2023 et
+les années subséquentes, un impôt est levé au taux
+de 0,4115 $ par tranche de 100 $ d’évaluation sur les
+Real Property Tax Act Chap. R-2
+11
+
+--- PDF page 12 of 73 ---
+
+subsection (4) that are in those areas of a municipality
+for which the roads, streets or highways are under the
+control of the Minister of Transportation and Infrastruc‐
+ture and have not vested in the municipality under the
+provisions of section 32 of the Highway Act.
+biens réels visés au paragraphe (4) qui sont situés dans
+les secteurs d’une municipalité où les chemins, les routes
+et les rues relèvent du ministre des Transports et de l’In‐
+frastructure et ne sont pas dévolus à la municipalité au
+titre des dispositions de l’article 32 de la Loi sur la voi‐
+rie.
+5(4.11) For the years 2011 and 2012, the rate of tax to
+be used in paragraph (4.1)(c) is $0.6315 on each one
+hundred dollars valuation in respect of real property re‐
+ferred to in subsection (4) that are in those areas of the
+Province not being within a municipality.
+5(4.11) Pour les années 2011 et 2012, le taux de l’im‐
+pôt à utiliser à l’alinéa (4.1)c) est de 0,6315 $ par tranche
+de cent dollars d’évaluation pour les biens réels visés au
+paragraphe (4) qui sont situés dans les régions de la pro‐
+vince ne se trouvant pas dans une municipalité.
+5(4.12) For the year 2013, the rate of tax to be used in
+paragraph (4.1)(c) is $0.5765 on each $100 valuation in
+respect of real property referred to in subsection (4) that
+are in those areas of the Province not being within a mu‐
+nicipality.
+5(4.12) Pour l’année 2013, le taux de l’impôt à utiliser
+à l’alinéa (4.1)c) est de 0,5765 $ par tranche de 100 $
+d’évaluation pour les biens réels visés au paragraphe (4)
+qui sont situés dans les régions de la province ne se trou‐
+vant pas dans une municipalité.
+5(4.13) For the year 2014, the rate of tax to be used in
+paragraph (4.1)(c) is $0.5215 on each $100 valuation in
+respect of real property referred to in subsection (4) that
+are in those areas of the Province not being within a mu‐
+nicipality.
+5(4.13) Pour l’année 2014, le taux de l’impôt à utiliser
+à l’alinéa (4.1)c) est de 0,5215 $ par tranche de 100 $
+d’évaluation pour les biens réels visés au paragraphe (4)
+qui sont situés dans les régions de la province ne se trou‐
+vant pas dans une municipalité.
+5(4.14) For the year 2015, the rate of tax to be used in
+paragraph (4.1)(c) is $0.4665 on each $100 valuation in
+respect of real property referred to in subsection (4) that
+are in those areas of the Province not being within a mu‐
+nicipality.
+5(4.14) Pour l’année 2015, le taux de l’impôt à utiliser
+à l’alinéa (4.1)c) est de 0,4665 $ par tranche de 100 $
+d’évaluation pour les biens réels visés au paragraphe (4)
+qui sont situés dans les régions de la province ne se trou‐
+vant pas dans une municipalité.
+5(4.15) For the year 2016 and every subsequent year,
+the rate of tax to be used in paragraph (4.1)(c) is
+$0.4115 on each $100 valuation in respect of real prop‐
+erty referred to in subsection (4) that are in those areas of
+the Province not being within a municipality.
+5(4.15) Pour l’année 2016 et les années subséquentes,
+le taux de l’impôt à utiliser à l’alinéa (4.1)c) est de
+0,4115 $ par tranche de 100 $ d’évaluation pour les
+biens réels visés au paragraphe (4) qui sont situés dans
+les régions de la province ne se trouvant pas dans une
+municipalité.
+5(4.2) If a rural community is responsible under sub‐
+section 3(1.1) of the Police Act for providing police ser‐
+vices to the rural community or an area of the rural com‐
+munity, the rate under paragraph (4.1)(c) shall be
+reduced by twenty cents for real property situated in the
+rural community or any area of the rural community for
+which the rural community is responsible for providing
+the service.
+5(4.2) Si une communauté rurale est chargée, en vertu
+du paragraphe 3(1.1) de la Loi sur la police, d’établir des
+services de police dans la communauté rurale ou dans un
+secteur de la communauté rurale, le taux en vertu de
+l’alinéa (4.1)c) est réduit de vingt cents pour les biens
+réels situés dans la communauté rurale ou dans un sec‐
+teur de la communauté rurale pour lequel la communauté
+rurale est chargée de fournir le service.
+5(4.21) For the year 2013 and every subsequent year
+and despite subsection (4.2), if a rural community is re‐
+sponsible under subsection 3(1.1) of the Police Act for
+providing police services to the rural community or an
+area of the rural community, the rate of tax to be used in
+paragraph (4.1)(c) shall be $0.4115 on each $100 valua‐
+5(4.21) Pour l’année 2013 et les années subséquentes
+et par dérogation au paragraphe (4.2), si une communau‐
+té rurale est chargée, en vertu du paragraphe 3(1.1) de la
+Loi sur la police, d’établir des services de police dans la
+communauté rurale ou dans un secteur de la communau‐
+té rurale, le taux de l’impôt à utiliser à l’alinéa (4.1)c) est
+Ch. R-2 Loi sur l’impôt foncier
+12
