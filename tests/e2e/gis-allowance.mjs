@@ -172,6 +172,45 @@ export const GIS_ALLOWANCE_STEPS = [
     },
   ],
   [
+    "GIS: hidden Allowance suppresses empty results and explains coverage only for a checked draft",
+    async p => {
+      await scenario(p, 2024, [adult(66, { allowance: true })], { dest: "YT" });
+      await open(p);
+      assert.equal(await p.locator("#senior-allowance").isVisible(), false);
+      assert.equal(await p.locator(".senior-benefit-ledger").count(), 0, "no empty ledger from a hidden draft");
+      assert.equal(await p.locator('[data-comparison-note="GIS and Allowance in net tax"]').count(), 0);
+      assert.equal(await p.locator('[data-comparison-note="Provincial seniors\' supplements"]').count(), 0);
+      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
+      assert.match(await tip(p, '[data-note="seniorBenefits"]'), /hidden.*Manitoba.*55 PLUS.*Toronto/i);
+      await p.click("#view-history");
+      assert.equal(await p.locator("#history-public-pension-gate").isVisible(), false);
+      assert.match(await p.textContent("#history-basis"), /GIS and Allowance: 2019–2026 only/);
+      assert.match(await tip(p, "#history-info"), /hidden.*Manitoba.*55 PLUS.*Toronto/i);
+
+      await p.click("#view-provinces");
+      await p.click("#add-partner");
+      await p.click('#people [data-i="0"]');
+      assert.equal(await p.locator("#senior-allowance").isVisible(), true);
+      assert.equal(await p.isChecked("#senior-allowance"), true);
+      assert.equal(await p.locator(".senior-benefit-ledger").count(), 1);
+      await p.uncheck("#senior-allowance");
+      await p.click("#remove-partner");
+      assert.equal(await p.locator("#senior-allowance").isVisible(), false);
+      assert.equal((await saved(p)).people[0].allowance, false);
+      assert.equal(await p.locator('[data-comparison-note="Provincial seniors\' supplements"]').count(), 0);
+      assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
+      await p.click("#view-history");
+      assert.doesNotMatch(await p.textContent("#history-basis"), /GIS and Allowance/);
+      assert.doesNotMatch(await tip(p, "#history-info"), /GIS and Allowance are modelled|hidden.*55 PLUS/i);
+      await p.click("#view-provinces");
+      await p.click("#add-partner");
+      await p.click('#people [data-i="0"]');
+      assert.equal(await p.locator("#senior-allowance").isVisible(), true);
+      assert.equal(await p.isChecked("#senior-allowance"), false);
+      assert.equal((await saved(p)).people[0].allowance, false);
+    },
+  ],
+  [
     "GIS: zero payments are omitted from the benefits tooltip and young birth dates get the correct notice",
     async p => {
       await scenario(p, 2025, [adult(76, { oth: 10000, gis: true, oas: false })]);
@@ -181,7 +220,12 @@ export const GIS_ALLOWANCE_STEPS = [
       assert.match(await p.textContent("#tip"), /Netted off the tax above/);
       await p.keyboard.press("Escape");
       for (const key of ["gis", "allowance"]) {
-        await load(p, { people: [{ ord: 0, [key]: true }], retirement: [{ birthYear: 2007, birthMonth: 6 }] });
+        const people = [blank(0), ...(key === "allowance" ? [blank(0)] : [])];
+        await load(p, {
+          people: [{ ...people[0], [key]: true }, ...people.slice(1)],
+          adults: people.length,
+          retirement: [{ birthYear: 2007, birthMonth: 6 }],
+        });
         await open(p);
         assert.equal(await p.inputValue("#ret-birth-year"), "2007");
         assert.equal(await p.inputValue("#ret-birth-month"), "6");
@@ -190,7 +234,7 @@ export const GIS_ALLOWANCE_STEPS = [
           /too young for the retirement rules modelled in 2025/,
         );
         assert.doesNotMatch(await p.textContent("#senior-benefit-gate"), /Enter both birth year and month/);
-        await chart(p, 2025, [blank(0)]);
+        await chart(p, 2025, people);
         await p.click("#view-history");
         assert.doesNotMatch(await tip(p, "#history-info"), /Enter both birth year and month/);
         await p.click("#view-provinces");
@@ -281,12 +325,13 @@ export const GIS_ALLOWANCE_STEPS = [
     "GIS: incomplete birth dates retain opt-ins and pre-19 URLs and saves preserve results",
     async p => {
       for (const key of ["gis", "allowance"]) {
-        await load(p, { people: [{ ord: 0, oth: 30000, [key]: true }] });
+        const people = [{ ...blank(0), oth: 30000 }, ...(key === "allowance" ? [blank(0)] : [])];
+        await load(p, { people: [{ ...people[0], [key]: true }, ...people.slice(1)], adults: people.length });
         await open(p);
         assert.match(await p.textContent("#senior-benefit-gate"), /Enter both birth year and month/);
-        await chart(p, 2025, [{ ...blank(0), oth: 30000 }]);
+        await chart(p, 2025, people);
         await p.fill("#ret-birth-year", "1950");
-        await chart(p, 2025, [{ ...blank(0), oth: 30000 }]);
+        await chart(p, 2025, people);
         await p.selectOption("#ret-birth-month", "6");
         assert.equal(await p.locator("#senior-benefit-gate").isVisible(), false);
         await p.click("#retirement-clear");
@@ -359,10 +404,16 @@ export const GIS_ALLOWANCE_STEPS = [
               return [String(row.year), money(r.income), signed(r.tax), rate(r.rate)];
             });
           assert.deepEqual(await rows(p), expected);
-          assert.match(await p.textContent("#history-basis"), /GIS and Allowance: 2019–2026 only/);
+          const basis = await p.textContent("#history-basis");
           const text = await tip(p, "#history-info");
-          assert.match(text, /earlier years are left out, not complete senior-tax comparisons/);
-          assert.match(text, /income-year proxy/);
+          if (person.gis === undefined) {
+            assert.doesNotMatch(basis, /GIS and Allowance/);
+            assert.doesNotMatch(text, /earlier years are left out, not complete senior-tax comparisons/);
+          } else {
+            assert.match(basis, /GIS and Allowance: 2019–2026 only/);
+            assert.match(text, /earlier years are left out, not complete senior-tax comparisons/);
+            assert.match(text, /income-year proxy/);
+          }
         }
         await p.click("#view-provinces");
         await p.selectOption("#tax-year", "2026");

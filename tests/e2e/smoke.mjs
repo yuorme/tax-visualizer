@@ -15,6 +15,7 @@ import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
+import { CHART_LABEL_STEPS } from "./chart-labels.mjs";
 import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
@@ -447,7 +448,14 @@ FUEL_STEPS.push([
     const problems = [];
     await p.click("#eff-reset");
     const initial = await drivingResults(p);
+    const slider = p.locator("#km-range");
+    const ticks = p.locator("#km-scale span");
+    assert.equal(await slider.getAttribute("step"), "500");
+    assert.deepEqual(await ticks.allTextContents(), ["0", "10k", "20k", "30k", "40k", "50k"]);
     await p.click('[data-driving-units="us"]');
+    assert.deepEqual(await ticks.allTextContents(), ["0", "5k", "10k", "15k", "20k", "25k", "30k"]);
+    assert.equal(await slider.inputValue(), "9000");
+    assert.equal(await slider.getAttribute("aria-valuetext"), "9,000 mi");
     problems.push(...(await expectValue(p, "#km", "9,196.294", "Quebec distance in miles")));
     problems.push(...(await expectValue(p, "#eff", "26.134954", "US mpg")));
     for (const selector of ["#km", "#eff"])
@@ -503,14 +511,21 @@ FUEL_STEPS.push([
     await p.click("#eff-reset");
     if ((await drivingSaved(p)).km !== null || (await drivingSaved(p)).eff !== null)
       problems.push("Reset in US units did not restore default tracking");
-    await p.focus("#km-range");
-    await p.keyboard.press("End");
-    if (Math.abs((await drivingSaved(p)).km - 50000) > 1e-8)
-      problems.push("US distance slider no longer represents its 50,000 km maximum");
-    if (!(await p.getAttribute("#km-range", "aria-valuetext")).endsWith(" mi"))
-      problems.push("US distance slider has no accessible miles value");
-    await p.keyboard.press("Home");
+    await slider.press("End");
+    problems.push(...(await expectValue(p, "#km", "31,000", "US slider maximum")));
+    await slider.press("Home");
     problems.push(...(await expectNoFuelRow(p, "US slider at zero")));
+    await slider.press("ArrowRight");
+    problems.push(...(await expectValue(p, "#km", "500", "one US slider step")));
+    assert.equal(await slider.getAttribute("aria-valuetext"), "500 mi");
+    assert.equal((await drivingSaved(p)).km, 804.672);
+    const link = p.url();
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
+    assert.equal(p.url(), link);
+    problems.push(...(await expectValue(p, "#km", "500", "shared US slider distance")));
+    assert.equal(await slider.inputValue(), "500");
+    assert.equal((await drivingSaved(p)).km, 804.672);
     if (!((await p.getAttribute('[aria-label="About driving units"]', "data-tip")) ?? "").includes("imperial mpg"))
       problems.push("unit tooltip lacks the imperial gallon distinction");
     return problems;
@@ -849,7 +864,7 @@ const SHARE_STEPS = [
           rent: 1500,
           tenure: "own",
           tab: "home",
-          km: 16093.44,
+          km: 50000,
           eff: 7.840486111111111,
           drivingUnits: "us",
           historyOpen: false,
@@ -888,6 +903,9 @@ const SHARE_STEPS = [
       await p.reload();
       await settle(p);
       const expected = await p.evaluate(() => JSON.parse(localStorage.getItem("taxcmp")));
+      assert.equal(expected.km, 50000);
+      assert.equal(await p.inputValue("#km"), "31,068.56");
+      assert.equal(await p.inputValue("#km-range"), "31000");
       const expectedResults = await capture(p);
       const link = p.url();
       const recipient = await openPage(browser, { width: 1000 });
@@ -900,6 +918,8 @@ const SHARE_STEPS = [
         await recipient.page.reload();
         await settle(recipient.page);
         assert.deepEqual(await recipient.page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp"))), expected);
+        assert.equal(await recipient.page.inputValue("#km"), "31,068.56");
+        assert.equal(await recipient.page.inputValue("#km-range"), "31000");
         assert.deepEqual(await capture(recipient.page), expectedResults);
         // A shared link opens each topic whose advanced values it sets at Advanced, and leaves the others at Basic.
         for (const [topic, level] of [
@@ -1297,12 +1317,22 @@ const responsive = [
     async p => {
       await p.click("#view-provinces");
       await openTab(p, "driving");
-      await type(p, "#km", "16,093.44");
+      await type(p, "#km", "16,200");
       await type(p, "#eff", "9");
       const before = await drivingResults(p);
       await p.click('[data-driving-units="us"]');
-      const problems = await expectValue(p, "#km", "10,000", "responsive US miles");
+      const problems = await expectValue(p, "#km", "10,066.213", "responsive US miles");
+      problems.push(...(await expectValue(p, "#km-range", "10000", "responsive miles thumb")));
       problems.push(...(await expectValue(p, "#eff", "26.134954", "responsive US mpg")));
+      const ticks = p.locator("#km-scale span");
+      assert.deepEqual(await ticks.allTextContents(), ["0", "5k", "10k", "15k", "20k", "25k", "30k"]);
+      assert.ok(
+        await ticks.evaluateAll(spans => {
+          const boxes = spans.map(span => span.getBoundingClientRect());
+          return boxes.slice(1).every((box, i) => boxes[i].right <= box.left);
+        }),
+        "miles tick labels overlap",
+      );
       if (JSON.stringify(before) !== JSON.stringify(await drivingResults(p)))
         problems.push("responsive unit toggle changed tax results");
       for (const selector of ["#km", "#eff"])
@@ -1311,6 +1341,7 @@ const responsive = [
       return problems;
     },
   ],
+  ...CHART_LABEL_STEPS,
 ];
 for (const width of [1000, 430, 375]) {
   for (const colorScheme of ["light", "dark"]) {

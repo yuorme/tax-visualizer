@@ -1,0 +1,61 @@
+Title: NLR 16/26, Child and Parental Benefits Regulations (July 2026 taper)
+URL: https://www.assembly.nl.ca/legislation/sr/annualregs/2026/nr260016.htm
+Fetched: 2026-11-29
+SHA-256 of the original: 3235893575d77d628256509fee2e9a332f7fb8644ba451f21979d88e8b6c06cb
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+NEWFOUNDLAND AND LABRADOR
+REGULATION 16/26
+
+Child and Parental Benefits Regulations (Amendment)
+under the
+Income Tax Act, 2000
+(O.C. 2026-085)
+
+(Filed May 1, 2026)
+
+Under the authority of section 68 of the Income Tax Act, 2000, the Lieutenant-Governor in Council makes the following regulations.
+
+Dated at St. John’s, May 1, 2026.
+
+Karen Stone KC
+Clerk of the Executive Council
+
+REGULATIONS
+
+Analysis
+
+1. S.7 R&S
+
+Benefit reduction
+calculation
+
+2. Commencement
+
+NLR 43/09
+as amended
+
+1. Section 7 of the Child and Parental Benefits Regulations is repealed and the following substituted:
+
+Benefit reduction calculation
+
+7. Where the adjusted income of an eligible individual for a base taxation year, in relation to a month
+
+(a) is less than or equal to $20,397, the benefit reduction "E" shall equal zero; and
+
+(b) is greater than $20,397, the benefit reduction "E" shall be calculated by multiplying the difference between the adjusted income and $20,397 by
+
+(i) 10.61% where there is one qualified dependent,
+
+(ii) 21.86% where there are 2 qualified dependents,
+
+(iii) 33.94% where there are 3 qualified dependents, and
+
+(iv) the total of 33.94%, and the product obtained by multiplying the number of qualified dependents in excess of 3 by 12.98%.
+
+Commencement
+
+2. These regulations come into force on July 1, 2026.
+
+©King's Printer

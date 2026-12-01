@@ -493,10 +493,13 @@ Marked `estimated: true` in the data files where they appear:
   child age cutoff, claimant restrictions and credit ordering provisionally continue 2025. These are not verified
   2026 filing rules; CRA's 2026 return forms publish in January 2027. The worksheet's "born in 2004" child cutoff
   is inconsistent with the Act's eligibility condition and the 2025 filing guide; it is not used as filing evidence.
-- Newfoundland and Labrador child benefit: estimated straight-line taper between published start and end incomes.
-  NWT's separate age-group amounts and linear reduction are published by NWT Finance; CRA's T4114-26 confirms
+- Newfoundland and Labrador child benefit: statutory reduction rates vary with the number of children. The 2025
+  annual maxima are derived from the CRA's rounded monthly amounts. The 2026 per-child amounts are differences
+  between the province's published cumulative annual maxima.
+- NWT's separate age-group amounts and linear reduction are published by NWT Finance. CRA's T4114-26 confirms
   continuity for July 2026 to June 2027 (see [verification](verification/116-nwt-child-benefit.md)).
-- New Brunswick low-income reduction and Newfoundland and Labrador family threshold (2025 indexed by 2%).
+- New Brunswick low-income reduction uses 2025 figures indexed by 2%. Newfoundland and Labrador's individual and
+  family thresholds provisionally use 2025 figures indexed by 1.1%, pending the 2026 return form.
 - Property tax rates for Whitehorse, Yellowknife and Iqaluit (rough 1%).
 - Quebec living-alone amount applied to any household with one adult.
 - Quebec living-alone line 275 income base provisionally continues the 2025 Schedule B pending the 2026 form;

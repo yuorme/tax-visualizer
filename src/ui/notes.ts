@@ -325,10 +325,8 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
     .map(short);
   const nb = prov("NB"),
     nl = prov("NL");
-  const indexed = [
-    nb.lowIncomeReduction?.estimated && `${nb.name}'s`,
-    nl.lowIncomeReduction?.estimated && `${nl.name}'s family threshold`,
-  ].filter(x => typeof x === "string");
+  const nlReduction = nl.lowIncomeReduction;
+  const nlIndexation = nl.sources?.find(source => source.url.includes("/t4032nl-july/"));
   const lastYearIndexed = `${year - 1} figures indexed by ${rate(F.indexation)}`;
   const kidPhrases = [
     ...P.filter(p => p.childAmount?.ages === "all").map(
@@ -361,7 +359,10 @@ export function footerNotes(y: YearData, page: PageDefaults): string {
     ),
     // The reduction is gone once net income passes the threshold by max ÷ rate.
     `BC applies its tax reduction (up to ${money(bcRed.max)}, phased out between ${money(bcRed.threshold)} and ${money(bcRed.threshold + bcRed.max / bcRed.rate)} of net income).`,
-    `Low-income tax reductions are applied in ${list(lowIncome)}${indexed.length ? ` (${list(indexed)} ${indexed.length > 1 ? "are" : "is"} ${lastYearIndexed})` : ""}.`,
+    `Low-income tax reductions are applied in ${list(lowIncome)}${nb.lowIncomeReduction?.estimated ? ` (${nb.name}'s is based on ${lastYearIndexed})` : ""}.`,
+    nlReduction?.program === "nl-low-income-reduction" && nlReduction.estimated
+      ? `${nl.name}'s individual (${money(nlReduction.params.thresholdIndividual)}) and family (${money(nlReduction.params.thresholdFamily)}) thresholds are provisional. They use the ${year - 1} figures with ${nlIndexation?.label ?? "provincial indexation"}.`
+      : "",
     kidPhrases.length
       ? `${list(kidPhrases)} ${P.some(p => p.claimants?.childAmount) ? "follow each program's rules for who can claim them and whether unused amounts can transfer to a spouse" : "are claimed by the parent who claims the children"}.`
       : "",

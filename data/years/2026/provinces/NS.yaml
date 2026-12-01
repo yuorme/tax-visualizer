@@ -17,6 +17,7 @@ claimants:
 childAmount: {perChild: 1200, ages: under6}
 lowIncomeReduction:
   program: family-low-income-reduction
+  # Not indexed under s. 22A of the Nova Scotia Income Tax Act. The amounts are in s. 35(4).
   params: {individual: 300, spouse: 300, child: 165, rate: 0.05, threshold: 15000}
 salesTax: {rate: 0.14, label: "14% HST"}
 propertyTax: {rate: 0.0061, city: Halifax}
@@ -77,6 +78,7 @@ credits:
     program: ns-affordable-living-tax-credit
     params: {base: 255, child: 60, rate: 0.05, threshold: 30000}
 sources:
+  - {label: "Nova Scotia Income Tax Act, ss. 22A and 35(4) (low-income tax reduction outside general indexation)", url: "https://nslegislature.ca/sites/default/files/legc/statutes/income%20tax.pdf"}
   - {label: "NS Senior Citizens' Property Tax Rebate Regulations, ss.2, 3(ba), 7 (age year and minimum payment)", url: "https://novascotia.ca/just/regulations/regs/scproptaxrebate.htm"}
   - {label: "Nova Scotia, Property Tax Rebate for Seniors (2026 benefit / 2025 paid taxes)", url: "https://beta.novascotia.ca/apply-property-tax-rebate-property-tax-rebate-seniors"}
   - {label: "Halifax, Affordable Access 2026/27 guide, Table T (minimum-payable row conflicts with AO10)", url: "https://cdn.halifax.ca/sites/default/files/documents/about-halifax/cc_affordable-access-program_2026-guidebook.pdf"}
