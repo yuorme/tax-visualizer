@@ -1,6 +1,7 @@
-# Monthly updates: minor and patch versions grouped into one pull request per ecosystem (Biome in its own, since its
-# minor releases add lint rules that can fail CI), each major version in its own pull request (it may change output;
-# see AGENTS.md). Version updates wait until a release is 14 days old; security fixes arrive as they're published.
+# Monthly updates group npm packages at all version levels. Review each major in the group for changes to dist/index.html.
+# Biome is reviewed separately because its minor releases can add lint rules that fail CI.
+# GitHub Actions minor and patch updates are grouped. Each Actions major gets its own pull request.
+# The 14-day cooldown applies to version updates. Security fixes arrive as they're published.
 # Dependencies are pinned exactly, so each update is a deliberate version bump. Before merging an npm update:
 # - an upgrade of a package in package.json's allowScripts (esbuild, fsevents) needs
 #   `npm install-scripts approve <pkg>` and `npm install-scripts prune`, committed to the same branch;
@@ -21,7 +22,6 @@ updates:
       npm:
         patterns: ["*"]
         exclude-patterns: ["@biomejs/*"]
-        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
