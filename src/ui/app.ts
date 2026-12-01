@@ -9,7 +9,6 @@ import {
   blank,
   cashOf,
   childcareOf,
-  compute,
   deductionsOf,
   type Household,
   hasInv,
@@ -25,6 +24,7 @@ import {
 } from "../engine/index.ts";
 import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.ts";
 import { CalculationClient } from "./calculation-client.ts";
+import { calculateProvinces, type ProvinceJob } from "./calculation-jobs.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import {
@@ -105,7 +105,7 @@ import {
   seniorYears,
   withSeniorIncome,
 } from "./senior-income.ts";
-import { type AdvancedValues, applies, isTopic, noAdvancedValues, type Topic, TopicEditor } from "./topics.ts";
+import { type AdvancedValues, isTopic, noAdvancedValues, type Topic, TopicEditor, valueKey } from "./topics.ts";
 
 const availableYears = Object.keys(years)
   .map(Number)
@@ -213,7 +213,12 @@ let homeValue = 0,
   rent = 0,
   tenure: Tenure = "own",
   useCredits = true;
-const topics = new TopicEditor(advancedValues, () => active, showPerson);
+let configuredValues = noAdvancedValues();
+const topics = new TopicEditor(
+  () => configuredValues,
+  () => active,
+  showPerson,
+);
 // Driving: a typed distance or efficiency, or null to use the starting value (the home province's average distance,
 // the national average efficiency). The Driving topic is available with fuel or carbon pricing data.
 let kmOverride: number | null = null,
@@ -230,7 +235,7 @@ let sort: Sort = "rate",
   spend = spendEst(1);
 const ownedValue = () => (tenure === "own" ? homeValue : 0);
 const rentPaid = () => (tenure === "rent" ? rent : 0);
-const hasPropertyBill = () => tenure === "own" && propertyTaxBill !== null;
+const hasPropertyBill = (bill = propertyTaxBill) => tenure === "own" && bill !== null;
 const byCode = (c: string) => P.find(p => p.c === c);
 /** Relief programs the home province's data declares for this year (a "not modelled" declaration is not a program). */
 const reliefPrograms = () =>
@@ -258,19 +263,20 @@ const BILL_RELIEF_BLANK_IS_ZERO = [
   "halifax-low-income-property-exemption",
   "stjohns-senior-property-reduction",
 ];
-const netBill = () => hasPropertyBill() && propertyBillBasis === "net" && reliefPrograms().length > 0;
+const netBill = (bill = propertyTaxBill, basis = propertyBillBasis) =>
+  hasPropertyBill(bill) && basis === "net" && reliefPrograms().length > 0;
 const reliefCanBeOnBill = (id: string) =>
   BILL_RELIEF.includes(id) &&
   (id !== "mb-school-tax-percentage-rebate" ||
     reliefPrograms().some(r => r.program === "mb-school-tax-percentage-rebate" && r.params.onBill));
 /** Amount already on a net bill for each program; a bill line left blank is omitted, so its relief is incomplete,
  *  except one that may be left blank. */
-const appliedAmounts = () =>
+const appliedAmounts = (applied: Record<string, number>) =>
   Object.fromEntries(
     reliefPrograms().flatMap(r =>
       reliefCanBeOnBill(r.program)
-        ? r.program in propertyReliefApplied
-          ? [[r.program, propertyReliefApplied[r.program]]]
+        ? r.program in applied
+          ? [[r.program, applied[r.program]]]
           : BILL_RELIEF_BLANK_IS_ZERO.includes(r.program)
             ? [[r.program, 0]]
             : []
@@ -359,12 +365,47 @@ for (const f of HISTORY_RELIEF_FIELDS)
   });
 
 /** Toronto's cancellation applies to the default reference-city bill only, so its inputs matter only there. */
-const torontoInputs = () =>
+const torontoInputs = (bill = propertyTaxBill) =>
   (hasProgram("toronto-property-tax-increase-cancellation") ||
     hasProgram("toronto-property-tax-increase-cancellation-pre2020-ownership")) &&
-  !hasPropertyBill() &&
+  !hasPropertyBill(bill) &&
   propOverride == null;
-const reliefFacts = () => {
+const propertyDraft = () => ({
+  propertyTaxBill,
+  propertyBillBasis,
+  propertyReliefApplied,
+  historicalRelief,
+  territorialRelief,
+  survivorAllowance,
+  schoolTax,
+  bcNorthernRural,
+  yukonResidenceDays,
+  torontoPriorLevy,
+  torontoCarryover,
+  qcOwnershipYears,
+  qcPotentialGrant,
+  qcPrecedingGrant,
+  qcOtherClaims,
+});
+function propertyInputs(
+  {
+    propertyTaxBill,
+    propertyBillBasis,
+    propertyReliefApplied,
+    historicalRelief,
+    territorialRelief,
+    survivorAllowance,
+    schoolTax,
+    bcNorthernRural,
+    yukonResidenceDays,
+    torontoPriorLevy,
+    torontoCarryover,
+    qcOwnershipYears,
+    qcPotentialGrant,
+    qcPrecedingGrant,
+    qcOtherClaims,
+  } = propertyDraft(),
+) {
   const qc =
     hasProgram("qc-senior-municipal-tax-increase-grant") ||
     hasProgram("qc-senior-municipal-tax-increase-grant-legacy-carryover");
@@ -387,8 +428,8 @@ const reliefFacts = () => {
     schoolTax !== null
       ? { schoolTax }
       : {}),
-    ...(torontoInputs() && torontoPriorLevy !== null ? { torontoPriorYearLevy: torontoPriorLevy } : {}),
-    ...(torontoInputs() && torontoCarryover !== null ? { torontoCarryover } : {}),
+    ...(torontoInputs(propertyTaxBill) && torontoPriorLevy !== null ? { torontoPriorYearLevy: torontoPriorLevy } : {}),
+    ...(torontoInputs(propertyTaxBill) && torontoCarryover !== null ? { torontoCarryover } : {}),
     ...(qc && qcOwnershipYears !== null ? { qcOwnershipYears } : {}),
     ...(qc && qcPotentialGrant !== null ? { qcPotentialGrant } : {}),
     ...(qc && qcPrecedingGrant !== null ? { qcPrecedingRollGrant: qcPrecedingGrant } : {}),
@@ -420,24 +461,54 @@ const reliefFacts = () => {
           : [];
     }),
   );
+  const net = netBill(propertyTaxBill, propertyBillBasis);
   return {
-    MB: historical,
-    QC: historical,
-    ON: { ...historical, survivorAllowance },
-    NS: { ...historical, survivorAllowance },
-    NL: { survivorAllowance },
-    [home]: { ...historical, ...facts },
+    propertyTaxBills: tenure === "own" && propertyTaxBill !== null ? { [home]: propertyTaxBill } : undefined,
+    propertyBillBasis: net ? { [home]: "net" as const } : undefined,
+    propertyReliefApplied: net ? { [home]: appliedAmounts(propertyReliefApplied) } : undefined,
+    propertyReliefFacts: {
+      MB: historical,
+      QC: historical,
+      ON: { ...historical, survivorAllowance },
+      NS: { ...historical, survivorAllowance },
+      NL: { survivorAllowance },
+      [home]: { ...historical, ...facts },
+    },
   };
-};
+}
 /** The relief inputs that are one typed number each (Toronto and Quebec, #224), by input id; null is not stated. */
 const RELIEF_NUMBERS = {
-  "yukon-residence-days": { get: () => yukonResidenceDays, set: (v: number | null) => (yukonResidenceDays = v) },
-  "toronto-prior-levy": { get: () => torontoPriorLevy, set: (v: number | null) => (torontoPriorLevy = v) },
-  "toronto-carryover": { get: () => torontoCarryover, set: (v: number | null) => (torontoCarryover = v) },
-  "qc-ownership-years": { get: () => qcOwnershipYears, set: (v: number | null) => (qcOwnershipYears = v) },
-  "qc-potential-grant": { get: () => qcPotentialGrant, set: (v: number | null) => (qcPotentialGrant = v) },
-  "qc-preceding-grant": { get: () => qcPrecedingGrant, set: (v: number | null) => (qcPrecedingGrant = v) },
-  "qc-other-claims": { get: () => qcOtherClaims, set: (v: number | null) => (qcOtherClaims = v) },
+  "yukon-residence-days": {
+    key: "yukonResidenceDays",
+    get: () => yukonResidenceDays,
+    set: (v: number | null) => (yukonResidenceDays = v),
+  },
+  "toronto-prior-levy": {
+    key: "torontoPriorLevy",
+    get: () => torontoPriorLevy,
+    set: (v: number | null) => (torontoPriorLevy = v),
+  },
+  "toronto-carryover": {
+    key: "torontoCarryover",
+    get: () => torontoCarryover,
+    set: (v: number | null) => (torontoCarryover = v),
+  },
+  "qc-ownership-years": {
+    key: "qcOwnershipYears",
+    get: () => qcOwnershipYears,
+    set: (v: number | null) => (qcOwnershipYears = v),
+  },
+  "qc-potential-grant": {
+    key: "qcPotentialGrant",
+    get: () => qcPotentialGrant,
+    set: (v: number | null) => (qcPotentialGrant = v),
+  },
+  "qc-preceding-grant": {
+    key: "qcPrecedingGrant",
+    get: () => qcPrecedingGrant,
+    set: (v: number | null) => (qcPrecedingGrant = v),
+  },
+  "qc-other-claims": { key: "qcOtherClaims", get: () => qcOtherClaims, set: (v: number | null) => (qcOtherClaims = v) },
 };
 /** The province with this code; home and dest always hold one. */
 const prov = (c: string) => must(byCode(c), `province ${c}`);
@@ -470,27 +541,13 @@ const inputs = (withCare = true): Household => ({
   rent: rentPaid(),
   monthlySpending: effSpend(),
   propertyRates: propOverride != null ? { [home]: propOverride } : undefined,
-  propertyTaxBills: tenure === "own" && propertyTaxBill !== null ? { [home]: propertyTaxBill } : undefined,
-  propertyBillBasis: netBill() ? { [home]: "net" } : undefined,
-  propertyReliefApplied: netBill() ? { [home]: appliedAmounts() } : undefined,
-  propertyReliefFacts: reliefFacts(),
+  ...propertyInputs(),
   driving: DRIVING ? { km: kmNow(), lPer100km: effNow() } : undefined,
   childcare: withCare ? care.claimInput() : undefined,
 });
-const calculationCache = new Map<string, Result>();
+let lastProvinceCalculation: { key: string; answer: ReturnType<typeof calculateProvinces> } | undefined;
 const calculator = new CalculationClient();
 let renderRevision = 0;
-const calc = (p: ProvView) => {
-  const hh = inputs();
-  const key = `${YEAR}:${p.c}:${JSON.stringify(hh)}`;
-  let result = calculationCache.get(key);
-  if (!result) {
-    result = compute(Y, p.d, hh);
-    if (calculationCache.size >= 64) calculationCache.clear();
-    calculationCache.set(key, result);
-  }
-  return result;
-};
 const rowFor = (res: Row[], c: string) =>
   must(
     res.find(y => y.p.c === c),
@@ -505,8 +562,8 @@ const retirementOf = (i: number) => retirements[i] ?? null;
 const retirementPeople = (data: typeof Y = Y) =>
   people.map((x, i) => withRetirement(enginePerson(x, portfolioOf(i)), retirementOf(i), data));
 const visibleBenefitDrafts = (data: typeof Y = Y) => visibleSeniorBenefitPeople(retirementPeople(data), spouse);
-const enginePeople = (data: typeof Y = Y) =>
-  retirementPeople(data).map(p => withSeniorIncome(withSelfEmployment(p, data), data));
+const yearIncome = (p: Person, data: typeof Y) => withSeniorIncome(withSelfEmployment(p, data), data);
+const enginePeople = (data: typeof Y = Y) => retirementPeople(data).map(p => yearIncome(p, data));
 const counted = () => enginePerson(me(), portfolioOf(active));
 const isNum = (v: unknown): v is number => typeof v === "number";
 /** A person read back from saved state, keeping only valid amounts. */
@@ -628,21 +685,7 @@ function scenarioState() {
     metric,
     homeValue,
     propOverride,
-    propertyTaxBill,
-    propertyBillBasis,
-    propertyReliefApplied,
-    schoolTax,
-    historicalRelief,
-    bcNorthernRural,
-    survivorAllowance,
-    territorialRelief,
-    yukonResidenceDays,
-    torontoPriorLevy,
-    torontoCarryover,
-    qcOwnershipYears,
-    qcPotentialGrant,
-    qcPrecedingGrant,
-    qcOtherClaims,
+    ...propertyDraft(),
     rent,
     tenure,
     useCredits,
@@ -803,79 +846,95 @@ function creditExceptions() {
   return [!useBpa && "Personal amounts off", !useCredits && "Refundable credits off"].filter(Boolean).join(" · ");
 }
 
-/** The advanced-level values this scenario sets, by topic and for both adults, named as their editors label them.
- *  `counts` is false for a value its prerequisites leave out of the result for now. */
-function advancedValues(): AdvancedValues {
+/** Inventory the configured fields independently of the open topic. Each supplies the same engine input a user
+ *  would get by clearing just that setting or restoring its default. Never edit the live scenario to compare it. */
+function advancedValues(hh: Household, withoutValue: Record<string, Household>): AdvancedValues {
   const values = noAdvancedValues();
-  const two = people.length > 1;
-  function add(topic: Topic, id: string, counts: boolean, name?: string, owner?: number) {
+  const current = JSON.stringify(hh);
+  function add(topic: Topic, id: string, without: Household, name?: string, owner?: number) {
     const field = $(id);
     const label =
       name ??
       (field instanceof HTMLInputElement || field instanceof HTMLSelectElement
         ? (field.labels?.[0]?.textContent?.trim() ?? id)
         : id);
-    // "Partner · foreign dividends": the adult, then the field as it would read mid-sentence (acronyms kept).
-    const owned = owner !== undefined && two;
+    const owned = owner !== undefined && people.length > 1;
     const text = owned && !/^[A-Z]{2}/.test(label) ? label[0].toLowerCase() + label.slice(1) : label;
-    values[topic].push({ id, owner, counts, label: owned ? `${NAMES[owner]} · ${text}` : text });
+    const value = { id, owner, label: owned ? `${NAMES[owner]} · ${text}` : text };
+    values[topic].push(value);
+    if (JSON.stringify(without) !== current) withoutValue[valueKey(value)] = without;
   }
-  const engine = enginePeople();
   for (const [i, person] of people.entries()) {
     const portfolio = portfolioOf(i);
-    const inPortfolio = portfolio?.view === "portfolio";
-    if (portfolio) {
-      if (portfolio.value || inPortfolio || portfolio.other !== null)
-        add("income", "pf-value", inPortfolio && portfolio.value > 0, "Portfolio value", i);
-      const defaults = defaultPortfolio(PORTFOLIO);
-      for (const [key, id] of PF_PERCENTS)
-        if (portfolio[key] !== defaults[key]) add("income", id, inPortfolio && portfolio.value > 0, undefined, i);
+    const retirement = retirementOf(i);
+    function withPerson(p = person, pf = portfolio, ret = retirement) {
+      const adapted = withRetirement(enginePerson(p, pf), ret, Y);
+      const rowPeople = hh.people.map((other, j) => (j === i ? yearIncome(adapted, Y) : other));
+      const result = { ...hh, people: rowPeople };
+      if (hh.childcare) {
+        const base = householdAtPensionElection(Y, prov(home).d, { ...result, childcare: undefined }, { federal: 0 });
+        result.childcare = care.claimInput(base.list.map(p => childcareEarnings(p.x)));
+      }
+      return result;
     }
-    // Manual dividends are kept while the portfolio replaces them, so they still need naming.
-    if (person.nd) add("income", "nd", !inPortfolio, "Non-eligible dividends", i);
-    if (person.fd) add("income", "fd", !inPortfolio, "Foreign dividends", i);
-    const entry = retirementOf(i);
-    if (!entry) continue;
-    const payroll = engine[i].employeePayroll;
-    for (const [key, included] of [
-      ["cppStop", payroll?.cppElection?.stop],
-      ["cppRestart", payroll?.cppElection?.restart],
-      ["qppStop", payroll?.qppElection?.stop],
-      ["qppRestart", payroll?.qppElection?.restart],
-    ] as const) {
-      const date = entry[key];
+    if (portfolio) {
+      const defaults = defaultPortfolio(PORTFOLIO);
+      const without = (change: Partial<Portfolio>) => withPerson(person, { ...portfolio, ...change });
+      if (portfolio.view === "portfolio")
+        add("income", "invest-view-portfolio", without({ view: "manual" }), "Portfolio entry", i);
+      if (portfolio.value) add("income", "pf-value", without({ value: 0 }), "Portfolio value", i);
+      if (portfolio.other !== null) {
+        const id = portfolio.view === "portfolio" ? "oth" : "pf-other";
+        add("income", id, without({ other: null }), "Other income, excluding portfolio interest", i);
+      }
+      for (const [key, id] of PF_PERCENTS)
+        if (portfolio[key] !== defaults[key]) add("income", id, without({ [key]: defaults[key] }), undefined, i);
+    }
+    if (person.nd) add("income", "nd", withPerson({ ...person, nd: 0 }), "Non-eligible dividends", i);
+    if (person.fd) add("income", "fd", withPerson({ ...person, fd: 0 }), "Foreign dividends", i);
+    if (!retirement) continue;
+    for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart"] as const) {
+      const date = retirement[key];
       if (date.year !== null || date.month !== null)
         add(
           "retirement",
           `ret-${key}-${date.month === null ? "year" : "month"}`,
-          !!included,
+          withPerson(person, portfolio, { ...retirement, [key]: { year: null, month: null } }),
           $(`ret-${key}-label`).textContent ?? key,
           i,
         );
     }
-    if (entry.weights) add("retirement", "ret-weight-0", !!payroll?.monthlyEarningsWeights, "Monthly pay timing", i);
+    if (retirement.weights)
+      add(
+        "retirement",
+        "ret-weight-0",
+        withPerson(person, portfolio, { ...retirement, weights: null }),
+        "Monthly pay timing",
+        i,
+      );
   }
-  if (whRate !== TREATY_WH)
-    add(
-      "income",
-      "wh",
-      engine.some(p => (p.fd ?? 0) > 0),
-    );
-  const owner = tenure === "own";
-  if (propertyTaxBill !== null) add("home", "property-tax-bill", owner);
-
-  // Relief facts count while their field applies: the home province's programs this year, for this tenure.
-  const relief = (id: string) => add("home", id, applies($(id)));
-  if (propertyBillBasis === "net") relief("property-bill-basis");
-  if (schoolTax !== null) relief("school-tax");
-  if (bcNorthernRural) relief("bc-region");
-  if (survivorAllowance) relief("survivor-allowance");
-  for (const key of Object.keys(propertyReliefApplied)) relief(`relief-applied-${key}`);
-  for (const key of Object.keys(historicalRelief)) relief(`history-relief-${key}`);
-  for (const [id, field] of Object.entries(RELIEF_NUMBERS)) if (field.get() !== null) relief(id);
+  if (whRate !== TREATY_WH) add("income", "wh", { ...hh, whRate: TREATY_WH });
+  const draft = propertyDraft();
+  const relief = (id: string, reset: Partial<typeof draft>) =>
+    add("home", id, { ...hh, ...propertyInputs({ ...draft, ...reset }) });
+  if (propertyTaxBill !== null) relief("property-tax-bill", { propertyTaxBill: null });
+  if (propertyBillBasis === "net") relief("property-bill-basis", { propertyBillBasis: "gross" });
+  if (schoolTax !== null) relief("school-tax", { schoolTax: null });
+  if (bcNorthernRural) relief("bc-region", { bcNorthernRural: false });
+  if (survivorAllowance) relief("survivor-allowance", { survivorAllowance: false });
+  for (const key of Object.keys(propertyReliefApplied)) {
+    const { [key]: _cleared, ...rest } = propertyReliefApplied;
+    relief(`relief-applied-${key}`, { propertyReliefApplied: rest });
+  }
+  for (const key of Object.keys(historicalRelief)) {
+    const { [key]: _cleared, ...rest } = historicalRelief;
+    relief(`history-relief-${key}`, { historicalRelief: rest });
+  }
+  for (const [id, field] of Object.entries(RELIEF_NUMBERS)) if (field.get() !== null) relief(id, { [field.key]: null });
   for (const [id, value] of Object.entries(territorialReliefDefaults()))
-    if (territorialRelief[id as keyof typeof territorialRelief] !== value) relief(id);
-  if (DRIVING && effOverride !== null) add("driving", "eff", kmNow() > 0);
+    if (territorialRelief[id] !== value) relief(id, { territorialRelief: { ...territorialRelief, [id]: value } });
+  if (hh.driving && effOverride !== null)
+    add("driving", "eff", { ...hh, driving: { ...hh.driving, lPer100km: defaultEff() } });
   return values;
 }
 /** Shows another adult's inputs (from a hidden value's Show action). */
@@ -1181,7 +1240,6 @@ async function renderPage(revision: number) {
   // Editors follow the newest input immediately; only calculated ledgers wait for the worker.
   renderPeople();
   if (DRIVING) renderDrivingInputs();
-  topics.render();
   $("ded-label").textContent = people.length === 2 ? `${active ? "Partner's" : "Your"} deductions` : "Deductions";
   $("ded-total").textContent = money(deductionsOf(me()));
   renderPortfolio();
@@ -1227,6 +1285,11 @@ async function renderPage(revision: number) {
     }
   }
   const hh = inputs();
+  const withoutValue: Record<string, Household> = {};
+  configuredValues = advancedValues(hh, withoutValue);
+  topics.activeValues = undefined;
+  topics.render();
+  const provinceJob: ProvinceJob = { kind: "provinces", year: Y, household: hh, withoutValue };
   const showGisAllowance = visibleSeniorBenefitPeople(hh.people, spouse).some(p => p.gis || p.allowance);
   const hasVisibleBenefitDraft = visibleSeniorBenefitPeople(people, spouse).some(hasSeniorBenefits);
   const latest = years[availableYears[0]];
@@ -1257,9 +1320,10 @@ async function renderPage(revision: number) {
   if (offThread) {
     busy(true);
     save();
-    const answer = await calculator.calculate({ kind: "provinces", year: Y, household: hh });
+    const answer = await calculator.calculate(provinceJob);
     if (revision !== renderRevision || !answer || answer.kind !== "provinces") return;
     res = P.map((p, i) => ({ p, r: answer.results[i].r }));
+    topics.activeValues = new Set(answer.activeValues);
     if (historyOpen) {
       const comparison = await calculator.calculate({
         kind: "history",
@@ -1279,7 +1343,12 @@ async function renderPage(revision: number) {
     }
   } else {
     calculator.cancel();
-    res = P.map(p => ({ p, r: calc(p) }));
+    const key = JSON.stringify([YEAR, hh, withoutValue]);
+    if (lastProvinceCalculation?.key !== key)
+      lastProvinceCalculation = { key, answer: calculateProvinces(provinceJob) };
+    const { answer } = lastProvinceCalculation;
+    res = P.map((p, i) => ({ p, r: answer.results[i].r }));
+    topics.activeValues = new Set(answer.activeValues);
   }
   if (historyOpen)
     renderHistory(
@@ -2343,6 +2412,7 @@ const PF_PERCENTS = [
   ["yieldPct", "pf-yield"],
 ] as const;
 const pfValueIn = $<HTMLInputElement>("pf-value");
+const pfOtherIn = $<HTMLInputElement>("pf-other");
 function setPortfolio(change: Partial<Portfolio>) {
   portfolios[active] = { ...(portfolioOf(active) ?? defaultPortfolio(PORTFOLIO)), ...change };
   render();
@@ -2355,6 +2425,7 @@ function renderPortfolio() {
   $("pf-body").hidden = !isPortfolio;
   $("invest-grid").classList.toggle("portfolio-view", isPortfolio);
   if (document.activeElement !== pfValueIn) pfValueIn.value = entry.value.toLocaleString("en-CA");
+  if (document.activeElement !== pfOtherIn) pfOtherIn.value = entry.other?.toLocaleString("en-CA") ?? "";
   for (const [key, id] of PF_PERCENTS) {
     const input = $<HTMLInputElement>(id);
     if (document.activeElement !== input) input.value = String(entry[key]);
@@ -2385,6 +2456,10 @@ pfValueIn.addEventListener("input", () => {
   const value = parseAmount(pfValueIn.value);
   if (value !== null) setPortfolio({ value });
 });
+pfOtherIn.addEventListener("input", () => {
+  const other = parseAmount(pfOtherIn.value);
+  if (other !== null) setPortfolio({ other });
+});
 for (const [key, id] of PF_PERCENTS) {
   const input = $<HTMLInputElement>(id);
   input.addEventListener("input", () => {
@@ -2392,7 +2467,7 @@ for (const [key, id] of PF_PERCENTS) {
     if (value !== null) setPortfolio({ [key]: value });
   });
 }
-for (const input of [pfValueIn, ...PF_PERCENTS.map(([, id]) => $<HTMLInputElement>(id))]) {
+for (const input of [pfValueIn, pfOtherIn, ...PF_PERCENTS.map(([, id]) => $<HTMLInputElement>(id))]) {
   input.addEventListener("blur", () => render());
   input.addEventListener("keydown", e => {
     if (e.key === "Enter") input.blur();

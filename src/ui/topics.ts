@@ -27,14 +27,13 @@ const ADVANCED: Partial<Record<Topic, string>> = {
   driving: "Advanced adds your vehicle's fuel efficiency. A value set there still counts at Basic, and is named here.",
 };
 
-/** One advanced value the scenario sets: the field that edits it, its name, its adult (none for the household), and
- *  whether it changes the result yet (a withholding rate with no foreign dividends, say, doesn't). */
+/** One configured advanced field, qualified by its adult when it belongs to a person. */
 export interface AdvancedValue {
   id: string;
   label: string;
   owner?: number;
-  counts: boolean;
 }
+export const valueKey = (v: Pick<AdvancedValue, "id" | "owner">) => `${v.owner ?? "household"}:${v.id}`;
 export type AdvancedValues = Record<Topic, AdvancedValue[]>;
 export const noAdvancedValues = (): AdvancedValues => ({
   income: [],
@@ -50,19 +49,30 @@ const byId = <T extends HTMLElement = HTMLElement>(id: string) => {
   return el as T;
 };
 
-/** Whether the field's own conditions show it, whatever the level: the attribute `hidden` means "doesn't apply". */
-export function applies(el: HTMLElement) {
-  for (let node: HTMLElement | null = el; node && !node.classList.contains("tab-panel"); node = node.parentElement)
-    if (node.hidden) return false;
-  return true;
-}
 /** Whether the field is on screen: shown at this level, for this adult, and not folded inside a closed disclosure. */
 const onScreen = (el: HTMLElement) => el.checkVisibility() && !el.closest("details:not([open]), .inspected-field");
+
+function noticeRow() {
+  const item = document.createElement("li");
+  const label = document.createTextNode("");
+  const saved = document.createElement("span");
+  saved.className = "saved-tag";
+  saved.textContent = "Saved";
+  const show = document.createElement("button");
+  show.type = "button";
+  show.className = "linkbtn";
+  show.textContent = "Show";
+  item.append(label, " ", show);
+  return { item, label, saved, show };
+}
 
 export class TopicEditor {
   topic: Topic = "income";
   private readonly levels = new Map<Topic, boolean>(); // true: Advanced
   private unseen: AdvancedValue[] = [];
+  private readonly rows = new Map<string, ReturnType<typeof noticeRow>>();
+  /** Undefined until the current scenario's calculation has finished. */
+  activeValues?: Set<string>;
 
   /**
    * @param values the advanced values the scenario sets, by topic
@@ -127,26 +137,27 @@ export class TopicEditor {
     const note = byId("advanced-note");
     note.hidden = this.unseen.length === 0;
     byId("advanced-note-title").textContent = advanced ? "Also set:" : "Set in Advanced:";
-    byId("advanced-values").replaceChildren(
-      ...this.unseen.map((v, i) => {
-        const item = document.createElement("li");
-        item.append(v.label);
-        if (!v.counts) {
-          const saved = document.createElement("span");
-          saved.className = "saved-tag";
-          saved.textContent = "Saved";
-          item.append(" ", saved);
-        }
-        const show = document.createElement("button");
-        show.type = "button";
-        show.className = "linkbtn";
-        show.dataset.show = String(i);
-        show.textContent = "Show";
-        show.setAttribute("aria-label", `Show ${v.label}`);
-        item.append(" ", show);
-        return item;
-      }),
-    );
+    // Keep each Show button attached through blur: formatting the previous input can render between down and click.
+    const list = byId("advanced-values");
+    const keys = new Set(this.unseen.map(valueKey));
+    for (const [key, row] of this.rows) {
+      if (keys.has(key)) continue;
+      row.item.remove();
+      this.rows.delete(key);
+    }
+    this.unseen.forEach((v, i) => {
+      const key = valueKey(v);
+      const row = this.rows.get(key) ?? noticeRow();
+      this.rows.set(key, row);
+      const { label, show, saved, item } = row;
+      label.textContent = v.label;
+      show.dataset.show = String(i);
+      show.setAttribute("aria-label", `Show ${v.label}`);
+      if (this.activeValues && !this.activeValues.has(key)) {
+        if (!saved.parentElement) item.insertBefore(saved, show);
+      } else saved.remove();
+      if (list.children[i] !== item) list.insertBefore(item, list.children[i] ?? null);
+    });
   }
 
   /** Show the original input, including an inactive draft, without changing which inputs reach the calculation. */

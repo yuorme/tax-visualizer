@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 import { axeViolations } from "./rules.mjs";
+import { load } from "./senior-income.mjs";
 import { advancedNotice, openCredits, openTopic, setLevel, topicState } from "./topics.mjs";
 
 const DESKTOP = 860; // the workspace puts results beside the editor from this width (styles.css, app.ts)
@@ -61,7 +62,56 @@ export const LAYOUT_STEPS = [
       assert.deepEqual((await advancedNotice(p))?.values, values);
       await showSaved(p, "Average yield", "pf-yield");
       assert.equal(await p.inputValue("#pf-yield"), "7");
+      await showSaved(p, "Portfolio value", "pf-value");
+      assert.equal(await p.inputValue("#pf-value"), "100,000", "the next Show works with one click");
       assert.equal(await p.getAttribute("#invest-view-manual", "aria-pressed"), "true");
+    },
+  ],
+  [
+    "layout: Manual can inspect and edit the other income retained in Portfolio",
+    async p => {
+      await fresh(p);
+      await openTopic(p, "income", "advanced");
+      await type(p, "#oth", "1500");
+      await p.click("#invest-view-portfolio");
+      await type(p, "#oth", "11223");
+      await p.click("#invest-view-manual");
+      await setLevel(p, "basic");
+      const label = "Other income, excluding portfolio interest";
+      assert.deepEqual((await advancedNotice(p))?.values, [{ label, saved: true, show: true }]);
+      await showSaved(p, label, "pf-other");
+      assert.equal(await p.inputValue("#pf-other"), "11,223");
+      const result = await p.textContent("#detail-body");
+      await type(p, "#pf-other", "11224");
+      assert.equal(await p.getAttribute("#invest-view-manual", "aria-pressed"), "true");
+      assert.equal(await p.inputValue("#oth"), "1,500");
+      assert.equal(await p.textContent("#detail-body"), result);
+      await p.click("#invest-view-portfolio");
+      assert.equal(await p.inputValue("#oth"), "11,224");
+    },
+  ],
+  [
+    "layout: Survivor Allowance counts when a comparison province awards relief",
+    async p => {
+      await load(p, {
+        year: 2026,
+        home: "NL",
+        people: [{ ord: 0 }],
+        homeValue: 300000,
+        retirement: [{ birthYear: 1964, birthMonth: 6 }],
+      });
+      await openTopic(p, "home", "advanced");
+      await p.check("#survivor-allowance");
+      await p.selectOption("#home", "AB");
+      await setLevel(p, "basic");
+      const label = "Receives Allowance for the Survivor";
+      assert.deepEqual((await advancedNotice(p))?.values, [{ label, saved: false, show: true }]);
+      assert.match(await p.getAttribute("#col-NL", "aria-label"), /total \$1,349\b/);
+      await p.selectOption("#compare-dest", "NL");
+      await showSaved(p, label, "survivor-allowance");
+      await p.uncheck("#survivor-allowance");
+      await settle(p);
+      assert.match(await p.getAttribute("#col-NL", "aria-label"), /total \$2,031\b/);
     },
   ],
   [
@@ -94,13 +144,27 @@ export const LAYOUT_STEPS = [
       await p.selectOption("#ret-birth-month", "1");
       await type(p, "#ret-cppStop-year", "2025");
       const stop = p.getByRole("listitem").filter({ hasText: "CPP stop form delivered" });
+      const payroll = p
+        .locator("#detail-body h4")
+        .filter({ hasText: /^Payroll/ })
+        .first()
+        .locator("+ table tfoot .r");
+      const fullPayroll = await payroll.textContent();
       await setLevel(p, "basic");
       assert.equal(await stop.locator(".saved-tag").isVisible(), true, "year alone is a draft");
       await setLevel(p, "advanced");
       await p.selectOption("#ret-cppStop-month", "6");
       await setLevel(p, "basic");
       assert.equal(await stop.isVisible(), true);
-      assert.equal(await stop.locator(".saved-tag").isVisible(), false, "whole date reaches payroll");
+      assert.match(await p.textContent("#retirement-status"), /no effect/);
+      assert.equal(await stop.locator(".saved-tag").isVisible(), true, "no pension start makes the stop ineligible");
+      assert.equal(await payroll.textContent(), fullPayroll);
+      await type(p, "#ret-pensionSince-year", "2025");
+      await p.selectOption("#ret-pensionSince-month", "1");
+      await settle(p);
+      assert.match(await p.textContent("#retirement-status"), /stop election is valid/);
+      assert.equal(await stop.locator(".saved-tag").isVisible(), false);
+      assert.notEqual(await payroll.textContent(), fullPayroll, "a valid stop changes the actual payroll");
       await type(p, "#ret-birth-year", "2015");
       assert.equal(await stop.locator(".saved-tag").isVisible(), true, "ordinary youth payroll ignores the date");
     },

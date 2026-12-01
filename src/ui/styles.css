@@ -636,6 +636,7 @@ tfoot tr:last-child td {
   margin-top: 14px;
 }
 .pf-body[hidden],
+#pf-other-field[hidden],
 #pf-mix-status[hidden],
 #oth-portfolio-status[hidden] {
   display: none;
@@ -2340,11 +2341,6 @@ body[data-calculating="true"] #calculation-status {
 }
 #scenario-inputs .inspected-field[hidden] {
   display: grid;
-}
-.inspected-field::before {
-  content: "Saved";
-  color: var(--muted);
-  font-size: 12px;
 }
 .control .tab-panel .field,
 .tab-panel select,
