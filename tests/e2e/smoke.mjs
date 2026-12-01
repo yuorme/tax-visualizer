@@ -44,6 +44,7 @@ import { COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } fr
 import { SELF_EMPLOYMENT_RESPONSIVE_STEPS, SELF_EMPLOYMENT_STEPS } from "./self-employment.mjs";
 import { SENIOR_RESPONSIVE_STEPS, SENIOR_STEPS } from "./senior-income.mjs";
 import { SENIOR_SUPPLEMENT_RESPONSIVE_STEPS, SENIOR_SUPPLEMENT_STEPS } from "./senior-supplements.mjs";
+import { TOOLTIP_TOUCH_STEPS } from "./tooltip-touch.mjs";
 import { chartOption, openCredits, openTopic, TOPICS, topicState } from "./topics.mjs";
 
 const started = Date.now();
@@ -1311,6 +1312,7 @@ const responsive = [
   // Interactions and tooltip geometry repeat across widths/themes; text-only conditional variants run once above.
   // One representative open tooltip adds contrast coverage; subsequent interactions use the same styling.
   ...COMPARISON_STEPS.slice(0, 3).map(([name, step], i) => [name, step, { contrast: i === 0 }]),
+  ...TOOLTIP_TOUCH_STEPS,
   ...PORTFOLIO_RESPONSIVE_STEPS,
   ...RETIREMENT_RESPONSIVE_STEPS,
   ...SELF_EMPLOYMENT_RESPONSIVE_STEPS,
