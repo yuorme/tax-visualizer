@@ -62,7 +62,7 @@ function assertRequiredCheckpoints(plan) {
   const namesAt = (width, theme) => statesAt(plan, width, theme).map(state => state.name);
   const detail = "comparison: three views share a destination and restore the detailed ledgers";
   const afterTax = "Nationwide: after-tax income bars, scores, sorting and shared link";
-  const history = "history: yearly stacks, after-tax income and accessible figures in both dollar bases";
+  const history = "history: home and destination pairs, differences and accessible figures in all modes and bases";
   const negativeAfterTax = [
     "Nationwide: negative after-tax ticks and labels fit with $1,000 monthly spending",
     "Nationwide: negative after-tax ticks and labels fit with $150,000 monthly spending",

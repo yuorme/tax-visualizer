@@ -19,7 +19,7 @@ export type CalculationJob =
       cpi: CpiData;
       retirement: (Retirement | null)[];
       inputs: Record<number, Household>;
-      home: string;
+      codes: string[];
       mode: HistoryMode;
       selfEmployment: boolean;
       seniorIncome: boolean;
@@ -69,7 +69,7 @@ export function calculateJob(job: CalculationJob) {
       job.cpi,
       job.retirement,
       data => job.inputs[data.year],
-      job.home,
+      job.codes,
       job.mode,
       job.selfEmployment,
       job.seniorIncome,

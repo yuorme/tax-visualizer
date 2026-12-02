@@ -59,7 +59,7 @@ const person = blank(100000);
 const inputFor = (entries: (Retirement | null)[]) => (y: YearData) =>
   household([withRetirement(person, entries[0] ?? null, y)]);
 const history = (entries: (Retirement | null)[], home = "ON", mode: "real" | "nominal" = "nominal") =>
-  retirementHistory(years, cpi, entries, inputFor(entries), home, mode);
+  retirementHistory(years, cpi, entries, inputFor(entries), [home], mode);
 const rowYears = (r: { rows: { year: number }[] }) => r.rows.map(row => row.year);
 
 test("absent or incomplete inputs leave the very same person, so the engine stays on its legacy path", () => {
@@ -178,7 +178,7 @@ test("history rows keep the payable-from date on its calendar month", () => {
   const value = entry({ birthYear: 1959, birthMonth: 1, qppStop: { year: 2025, month: 5 } });
   const rows = (v: Retirement) => {
     const input = (y: YearData) => household([withRetirement(blank(60000), v, y)]);
-    return retirementHistory(years, cpi, [v], input, "QC", "nominal").rows;
+    return retirementHistory(years, cpi, [v], input, ["QC"], "nominal").rows;
   };
   const without = rows(value);
   const withPayable = rows({ ...value, qppPayableFrom: { year: 2025, month: 6 } });
@@ -248,7 +248,7 @@ test("with no retirement inputs, history is exactly the single engine call it re
       cpi,
       entries,
       () => household([person]),
-      "ON",
+      ["ON"],
       "real",
     );
     assert.deepEqual(rows, legacy);
@@ -268,7 +268,7 @@ test("retirement inputs include every configured historical year", () => {
   assert.equal(historyRetirementNote(result, retirementYears(years)), "");
   const removed = structuredClone(data(2019));
   delete removed.federal.payroll.employeeRetirement;
-  const missing = retirementHistory([removed, data(2026)], cpi, [entry()], inputFor([entry()]), "ON", "nominal");
+  const missing = retirementHistory([removed, data(2026)], cpi, [entry()], inputFor([entry()]), ["ON"], "nominal");
   assert.deepEqual(rowYears(missing), [2026]);
   assert.deepEqual(missing.noData, [2019]);
   assert.match(historyRetirementNote(missing, [2026]), /only for 2026, so 2019 are left out/);
@@ -302,7 +302,7 @@ test("either person's coverage decides a history row", () => {
     cpi,
     entries,
     y => household([withRetirement(person, entries[0], y), withRetirement(blank(0), entries[1], y)]),
-    "ON",
+    ["ON"],
     "nominal",
   );
   assert.deepEqual(rowYears(result), [2026]);
@@ -340,7 +340,7 @@ test("the history calculation job preserves the real-dollar retirement tax break
     cpi,
     retirement,
     inputs: Object.fromEntries(selectedYears.map(y => [y.year, input(y)])),
-    home: "ON",
+    codes: ["ON", "QC"],
     mode: "real",
     selfEmployment: false,
     seniorIncome: false,
@@ -348,14 +348,20 @@ test("the history calculation job preserves the real-dollar retirement tax break
     seniorBenefits: false,
   });
   assert.equal(answer.kind, "history");
-  assert.deepEqual(answer.comparison, retirementHistory(selectedYears, cpi, retirement, input, "ON", "real"));
+  assert.deepEqual(answer.comparison, retirementHistory(selectedYears, cpi, retirement, input, ["ON", "QC"], "real"));
   assert.deepEqual(rowYears(answer.comparison), [2024, 2025]);
   for (const { year, factor, provinces } of answer.comparison.rows) {
     const y = data(year);
-    const province = y.provinces.find(p => p.code === "ON");
-    assert.ok(province);
-    const expected = compute(y, province, scaleHousehold(input(y), factor));
-    assert.equal(provinces[0].breakdown.payroll, expected.payroll / factor);
+    assert.deepEqual(
+      provinces.map(p => p.code),
+      ["ON", "QC"],
+    );
+    for (const { code, breakdown } of provinces) {
+      const province = y.provinces.find(p => p.code === code);
+      assert.ok(province);
+      const expected = compute(y, province, scaleHousehold(input(y), factor));
+      assert.equal(breakdown.payroll, expected.payroll / factor);
+    }
   }
 });
 

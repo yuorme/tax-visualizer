@@ -134,6 +134,8 @@ export function historyComparison(
           name: province.name,
           income: result.cash / factor,
           tax: result.total / factor,
+          gross: result.gross / factor,
+          afterTax: result.breakdown.left / factor,
           rate: result.avg,
           breakdown: {
             fed: result.fed / factor,

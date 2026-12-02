@@ -1040,6 +1040,7 @@ function provinceColumn({ p, r }: Row): ChartColumn {
     id: `col-${p.c}`,
     code: p.c,
     label: p.c,
+    role: p.c === home ? "home" : p.c === dest ? "dest" : undefined,
     name: p.n,
     income: r.cash,
     tax: r.total,
@@ -1061,7 +1062,6 @@ function provinceColumn({ p, r }: Row): ChartColumn {
       marginal: r.marg,
       quebec: p.qc,
       base: r.base,
-      role: p.c === home ? "home" : p.c === dest ? "dest" : undefined,
       benefitLabel:
         r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments
           ? "benefits and credits"
@@ -1285,8 +1285,8 @@ async function renderPage(revision: number) {
   setProvinceFlag($<HTMLImageElement>("dest-flag"), dest);
   const historyOpen = resultsView === "history";
   const nationwide = resultsView === "nationwide";
-  const homeContainer = $(historyOpen ? "history-home" : "benchmark-home");
-  if ($("home-picker").parentElement !== homeContainer) homeContainer.prepend($("home-picker"));
+  const pickerHost = $(historyOpen ? "history-pickers" : "single-year-header");
+  if ($("province-pickers").parentElement !== pickerHost) pickerHost.append($("province-pickers"));
   $("single-year-header").hidden = historyOpen;
   qs($("single-year-header"), ".chart-heading").hidden = !nationwide;
   $("home-score").hidden = $("dest-score").hidden = !nationwide;
@@ -1381,7 +1381,7 @@ async function renderPage(revision: number) {
         cpi,
         retirement: retirements,
         inputs: Object.fromEntries(Object.values(years).map(y => [y.year, inputForHistory(y)])),
-        home,
+        codes: [home, dest],
         mode: historyMode,
         selfEmployment: people.some(p => p.selfEmployment !== undefined),
         seniorIncome: people.some(p => p.retirementIncome !== undefined),
@@ -1402,8 +1402,9 @@ async function renderPage(revision: number) {
     ? renderHistory(
         inputForHistory,
         retirements,
-        home,
+        [home, dest],
         historyMode,
+        metric,
         people.some(p => p.selfEmployment !== undefined),
         selfEmploymentGate(
           retirementPeople(years[availableYears[0]]),
@@ -1454,7 +1455,7 @@ async function renderPage(revision: number) {
   const measure = afterTax ? "Annual after-tax income" : usd ? "Annual net tax" : "Net share of income";
   const display = showStack ? "Tax components" : measure;
   $("plot-caption").textContent = historyOpen
-    ? measure
+    ? display
     : `${display} · ${YEAR} · ${sort === "rate" ? rankLabel : "West to east"}`;
   const val = (r: Result) => (afterTax ? r.breakdown.left : usd ? r.total : r.avg);
   // Lower tax or higher after-tax income first, with west-to-east ties.
@@ -1588,7 +1589,7 @@ async function renderPage(revision: number) {
   $("pin-scores").textContent = `${home} ${homeScore} · ${dest} ${destScore}`;
   const exclusions = creditExceptions();
   const noticeAnchor = historyOpen
-    ? $("history-home")
+    ? $("history-pickers")
     : nationwide
       ? qs($("results"), ".plot-tools")
       : $("single-year-header");
@@ -2804,7 +2805,7 @@ document.addEventListener("keydown", e => {
 addEventListener(
   "scroll",
   e => {
-    if (!tipFor || closest(e.target, ".cc-scroll")) return;
+    if (!tipFor || (closest(e.target, ".cc-scroll") && !closest(e.target, "#history-chart .plot-viewport"))) return;
     // A scroll that happened before the tap can deliver its event after the tooltip opens, so dismiss only when
     // the page or the trigger has moved since then. The page check covers a trigger pinned in place (mobile chart).
     const bounds = tipFor.getBoundingClientRect();

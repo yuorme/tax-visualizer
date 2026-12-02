@@ -107,7 +107,7 @@ test("history tax components match the single-year result and sum to net tax in 
       const data = years.find(y => y.year === year);
       assert.ok(data);
       const scaled = scaleHousehold(household, factor);
-      for (const { code, tax, breakdown } of provinces) {
+      for (const { code, tax, gross, afterTax, breakdown } of provinces) {
         const province: Province | undefined = data.provinces.find(p => p.code === code);
         assert.ok(province);
         const result = compute(data, province, scaled);
@@ -129,6 +129,8 @@ test("history tax components match the single-year result and sum to net tax in 
         );
         const sum = Object.values(breakdown).reduce((total, component) => total + component, 0);
         assert.ok(Math.abs(sum - tax) < 1e-8, `${label}: components add up to ${sum}, net tax is ${tax}`);
+        assert.ok(Math.abs(gross - (sum - breakdown.benefits)) < 1e-8, `${label}: gross excludes benefits`);
+        assert.ok(Math.abs(afterTax - (result.cash / factor - tax)) < 1e-8, `${label}: cash left after net tax`);
       }
     }
   }
@@ -210,7 +212,7 @@ test("history golden: independently calculated progressive tax and monetary conv
         ...comparison,
         rows: comparison.rows.map(row => ({
           ...row,
-          provinces: row.provinces.map(({ breakdown: _breakdown, ...province }) => province),
+          provinces: row.provinces.map(({ code, name, income, tax, rate }) => ({ code, name, income, tax, rate })),
         })),
       },
       expected[mode],
@@ -218,6 +220,9 @@ test("history golden: independently calculated progressive tax and monetary conv
     // The first $50,000 is taxed at 10%, the next $50,000 at 20%. The old real row earns $50,000 before conversion.
     // Alberta sales tax is $1,000 × 12 × 5% and property tax is $200,000 × 1%, in the displayed dollars.
     for (const row of comparison.rows) {
+      const gross = mode === "real" && row.year === 2019 ? 12600 : 17600;
+      assert.equal(row.provinces[0].gross, gross);
+      assert.equal(row.provinces[0].afterTax, 100000 - gross);
       assert.deepEqual(row.provinces[0].breakdown, {
         fed: mode === "real" && row.year === 2019 ? 10000 : 15000,
         prov: 0,

@@ -29,6 +29,8 @@ export const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;
 export const kMoney = (v: number) =>
   v >= 1000 ? `$${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : `$${Math.round(v)}`;
 export const money = (n: number) => `$${Math.round(n).toLocaleString("en-CA")}`;
+/** The historical table rounds the magnitude before displaying the sign, including negative half-dollars. */
+export const historyMoney = (n: number) => (n < 0 ? "−" : "") + money(Math.abs(n));
 /** A rate with up to two decimals and no trailing zeros: 14%, 20.5%, 4.95%. */
 export const rate = (r: number) => `${+(r * 100).toFixed(2)}%`;
 function healthFundNote(y: YearData): string {

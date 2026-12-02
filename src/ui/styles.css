@@ -2436,9 +2436,8 @@ body[data-calculating="true"] #calculation-status {
   width: 16px;
   left: 5px;
 }
-#history-home {
+#history-pickers .benchmarks {
   margin-block: 12px;
-  width: fit-content;
 }
 .plot-tools {
   position: relative;
@@ -2759,6 +2758,50 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
 /* Over Time scrolls with the page on phones, so it can use the taller plot at every width. */
 #history-chart .cc {
   --plot-h: clamp(155px, 23vh, 245px);
+}
+/* Only the years pan. The axis, chart options and legend stay in view. */
+#history-chart .plot-viewport {
+  overflow-x: auto;
+  margin-top: -22px;
+  padding-top: 22px;
+}
+#history-chart .cc-plot {
+  min-width: max-content;
+}
+#history-chart .cc-cols {
+  grid-auto-columns: minmax(3.25rem, 1fr);
+  gap: 0;
+}
+#history-chart .col {
+  grid-template-rows: var(--plot-h) auto;
+  margin-inline: 1px 5px;
+}
+#history-chart .col.is-home {
+  margin-inline: 5px 1px;
+}
+#history-chart .code {
+  min-height: 24px;
+  width: 100%;
+  font-size: 13px;
+}
+#history-chart .cv {
+  font-size: 11px;
+  letter-spacing: normal;
+}
+#chart-years {
+  display: none;
+}
+#history-chart #chart-years {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  text-align: center;
+  font: 600 12px / 1.6 var(--font-num);
+  color: var(--muted);
+}
+#history-chart #chart-years span {
+  margin: 4px 5px;
+  border-top: 1px solid var(--rule);
 }
 #history-chart .net-bar {
   left: 50%;

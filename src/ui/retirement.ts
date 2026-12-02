@@ -250,7 +250,7 @@ export function retirementHistory(
   cpi: CpiData,
   entries: (Retirement | null)[],
   inputFor: (data: YearData) => Household,
-  home: string,
+  codes: string[],
   mode: HistoryMode,
   selfEmployment = false,
   seniorIncome = false,
@@ -266,9 +266,9 @@ export function retirementHistory(
     entries.every(entry => ["inactive", "applied"].includes(retirementCoverage(entry, data)));
   const left = (reason: RetirementCoverage) =>
     sorted.filter(data => entries.some(entry => retirementCoverage(entry, data) === reason)).map(data => data.year);
-  const parts = sorted.filter(covered).map(data => historyComparison([data], cpi, inputFor(data), [home], mode));
+  const parts = sorted.filter(covered).map(data => historyComparison([data], cpi, inputFor(data), codes, mode));
   return {
-    baseYear: historyComparison([], cpi, inputFor(sorted[0]), [home], mode).baseYear,
+    baseYear: historyComparison([], cpi, inputFor(sorted[0]), codes, mode).baseYear,
     omittedYears: parts.flatMap(part => part.omittedYears),
     rows: parts.flatMap(part => part.rows),
     noData: left("no-data"),

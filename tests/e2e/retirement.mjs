@@ -6,7 +6,7 @@ import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
-import { focusTooltip, settle } from "./page.mjs";
+import { focusTooltip, homeHistoryRows as historyRows, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { openTopic } from "./topics.mjs";
 
@@ -125,8 +125,6 @@ async function shownQpp(p) {
   assert.ok(found, "the Payroll table lists QPP base and enhanced");
   return Number(found[1].replace(/,/g, "")) + Number(found[2].replace(/,/g, ""));
 }
-const historyRows = p =>
-  p.locator("#history-rows tr").evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));
 async function historyTip(p) {
   await focusTooltip(p, p.locator("#history-info"));
   const text = await p.textContent("#tip");
@@ -395,7 +393,7 @@ export const RETIREMENT_STEPS = [
       assert.match(await p.textContent("#history-empty"), /No year in this view covers/);
       assert.equal(await p.locator("#history-chart .col").count(), 0);
       assert.equal(await p.locator("#history-chart .cc").isVisible(), false);
-      assert.equal(await p.textContent("#history-title"), "Ontario over time");
+      assert.equal(await p.textContent("#history-title"), "Ontario and Quebec over time");
       await p.click("#view-provinces");
       await settle(p);
       assert.equal(await p.locator("#province-view").isVisible(), true);

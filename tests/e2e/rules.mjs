@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 
 // Chart columns: every child of the chart's list (#cols) is one column, and its label is the column's .code
 // element. The label may carry a <sup> footnote marker (the † on Quebec's column), which isn't part of the code.
-// Nationwide has one short code per jurisdiction. Over Time uses the years in the accessible results table.
+// Nationwide has one code per jurisdiction. Over Time repeats the selected pair for each accessible table year.
 export const COLUMNS = "#cols > *";
 export const COLUMN_LABEL = ".code";
 export const COLUMN_COUNT = 13;
@@ -56,10 +56,13 @@ export const inspect = page =>
           text: el.textContent.trim().replace(/\s+/g, " ").slice(0, 120),
           known: known.find(k => el.matches(k.selector))?.id ?? null,
         }));
-      const historyYears = document.querySelector("#history-chart #cols")
-        ? [...document.querySelectorAll("#history-rows th")].map(th => th.textContent)
+      const historyPairs = document.querySelector("#history-chart #cols")
+        ? [...document.querySelectorAll("#history-rows th")].flatMap(th =>
+            ["home", "dest"].map(id => `col-${th.textContent}-${document.getElementById(id).value}`),
+          )
         : null;
-      return { scrollWidth: document.documentElement.scrollWidth, labels, historyYears, hints };
+      const columnIds = [...document.querySelectorAll(COLUMNS)].map(col => col.id);
+      return { scrollWidth: document.documentElement.scrollWidth, labels, historyPairs, columnIds, hints };
     },
     { COLUMNS, COLUMN_LABEL, HINT_TEXT, HINT_ALLOWED_IN, known: KNOWN.filter(k => k.rule === "hint") },
   );

@@ -1158,8 +1158,12 @@ function check(label, width, result) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
     if (width < PHONE && s.scrollWidth > width) fail(`page scrolls sideways (${s.scrollWidth}px wide)`, where);
-    if (s.historyYears) {
-      if (s.labels.join() !== s.historyYears.join()) fail("chart years differ from the accessible results", where);
+    if (s.historyPairs) {
+      if (
+        s.columnIds.join() !== s.historyPairs.join() ||
+        s.labels.join() !== s.historyPairs.map(id => id.slice(-2)).join()
+      )
+        fail("chart pairs differ from the selected provinces and accessible years", where);
     } else {
       if (s.labels.length !== COLUMN_COUNT)
         fail(`chart has ${s.labels.length} columns, expected ${COLUMN_COUNT}`, where);

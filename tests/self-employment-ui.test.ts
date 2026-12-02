@@ -108,14 +108,14 @@ test("business history filters before computing and preserves each row's age and
     rent: 0,
     monthlySpending: 0,
   });
-  const nominal = retirementHistory(years, loadCpi(), [entry], inputFor, "ON", "nominal", true);
+  const nominal = retirementHistory(years, loadCpi(), [entry], inputFor, ["ON"], "nominal", true);
   assert.deepEqual(
     nominal.rows.map(r => r.year),
     [2026],
   );
   assert.deepEqual(nominal.young, [2019, 2020, 2021, 2022, 2023, 2024, 2025]);
   assert.deepEqual(nominal.noSelfEmploymentData, []);
-  assert.equal(retirementHistory(years, loadCpi(), [entry], inputFor, "ON", "real", true).rows.length, 0);
+  assert.equal(retirementHistory(years, loadCpi(), [entry], inputFor, ["ON"], "real", true).rows.length, 0);
 });
 
 test("childcare includes profit and history can supply row earnings without losing explicit overrides", () => {
