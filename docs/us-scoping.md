@@ -67,9 +67,9 @@ Redistributing upstream code, a translated formula library or copied parameter f
 licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine licence][agpl]
 
 - **Precomputed households.** An upstream result table gives exact results only at the households it contains.
-  Two independent pay fields make a general lookup
-  expensive. Even one joint status × 101 pay levels per adult × 4 child profiles × 50 states × 2 years gives
-  4,080,400 rows. Eight 4-byte amounts per row take about 131 MB before compression, keys or other inputs.
+  Two independent pay fields make a general lookup expensive. Even one joint status × 101 pay levels per adult
+  × 4 child profiles × 50 states × 2 years gives 4,080,400 rows. Eight 4-byte amounts per row take about 131 MB
+  before compression, keys or other inputs.
   Interpolation across an EITC table step or payroll ceiling can change both the tax and the ordering. Snapping pay
   to a row changes the household. Use precomputed households only as regression fixtures. [IRS tables][1040]
 - **Reduced parameters plus executable rules (recommended).** Inline the rules and parameters needed for the
@@ -101,8 +101,8 @@ Call the first release **estimated yearly tax on a wage household**. Assume full
 work in the same state, one ordinary private-sector covered job per earner, adults under 65, one US tax unit
 and the federal standard deduction. Enter each earner's annual wages separately, assumed equal across income
 and payroll tax bases. Ask for adult and dependent ages and qualifying-child eligibility, plus owner/renter,
-pre-tax taxable spending and the owner's annual property tax bill. Show these assumptions with the result. Explain which
-filing or income profiles the model supports before comparing totals.
+taxable spending before sales tax and the owner's annual property tax bill. Show these assumptions with the result.
+Explain which filing or income profiles the model supports before comparing totals.
 
 - **Federal income tax.** Single, qualifying head of household or married filing jointly. Apply the deduction, tax
   schedule/table and applicable minimum tax. Include earned income credit (EITC), child tax credit (CTC) and
@@ -122,8 +122,8 @@ filing or income profiles the model supports before comparing totals.
   [Oregon transit][transit]
 - **Local income tax.** Accept separate county and city effective rates. The US engine multiplies each by the sum
   of the earners' annual gross wages before deductions. Show both amounts so the user can see what each adds.
-- **Sales tax.** The user enters one combined state and local rate. The engine applies it once to annual pre-tax
-  taxable spending (monthly spending × 12). The project collects neither state sales rates nor local rates at
+- **Sales tax.** The user enters one combined state and local rate. The engine applies it once to annual taxable
+  spending before sales tax (monthly spending × 12). The project collects neither state sales rates nor local rates at
   launch. Purchases with special rates or exemptions can only be approximated through the spending and rate inputs.
 - **Property tax.** Owners enter an annual USD property-tax bill for the state being compared, after any relief
   already on the bill. The engine includes it once. Renters have zero direct owner tax. An owner's blank bill is
@@ -274,7 +274,7 @@ feature merge. [Data splits and stacked branches][orchestrator] · [Classes and 
 
 Stack the four P9 issues in order. Each branch owns one new interaction pattern and its browser checks.
 
-- **P9a. Switch countries** (Normal, after P2 and a verified US engine). Add the country toggle and version
+- **P9a. Switch countries** (Normal, after P2 and P5–P8). Add the country toggle and version
   scenario links. Test restoration of each draft and of older Canadian links.
 - **P9b. Edit a US wage household** (Complex, stacked on P9a). Enter earner wages, filing status, ages and
   dependents. Verify that edits recalculate the selected state.
@@ -282,9 +282,10 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
   rate fields, taxable spending, tenure and owner bill. Test labels, validation and save/restore including zero.
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
-- **P10. Verify state-year publication** (Normal, after P4–P9d for each state-year). Check editable inputs,
-  references, negative totals, missing inputs and offline performance. Target all 100 state-years and publish
-  only those that pass. California can advance to M4 while the other states finish verification.
+- **P10. Verify state-year publication** (Normal, after P9a–P9c for California and P4–P9d for other states).
+  Check editable inputs, references, negative totals, missing inputs and offline performance. Target all 100 state-years
+  and publish only those that pass. Once verified, California can advance to M4 while P9d and the other states'
+  checks proceed.
 
 ### M4. Ship the first state–province comparison
 
