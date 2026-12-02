@@ -1,9 +1,9 @@
-import cpi from "virtual:cpi";
-import years from "virtual:years";
+import { cpi, years } from "../canada/browser.ts";
+import type { CanadianLine } from "../canada/results.ts";
 import type { YearData } from "../data/schema.ts";
 import type { HistoryMode } from "../engine/history.ts";
 import type { Household } from "../engine/types.ts";
-import type { ChartColumn } from "./chart.ts";
+import type { ChartColumn } from "./chart-model.ts";
 import { $ } from "./dom.ts";
 import { money, rate } from "./notes.ts";
 import {
@@ -151,21 +151,24 @@ export function renderHistory(
     info.dataset.tip += ` GIS and the Allowance are modelled for ${yearList(seniorBenefitYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. Each year uses its published quarterly rates and the entered birth dates. Real mode scales entered income before the engine applies the same income-year proxy for both historical income years; actual prior-year income is not available.`;
   if (benefitNotice) info.dataset.tip += ` ${benefitNotice}`;
   info.dataset.tip += coverageNote(home, comparison.rows[0]?.year ?? installedYears[0].year);
-  const columns: ChartColumn[] = comparison.rows.flatMap(({ year, provinces }) =>
+  const columns: ChartColumn<CanadianLine>[] = comparison.rows.flatMap(({ year, provinces }) =>
     provinces.map(result => ({
-      ...result,
+      income: result.income,
+      netTax: result.tax,
+      effectiveRate: result.rate,
+      amount: (key: CanadianLine) => result.breakdown[key],
       id: `col-${year}-${result.code}`,
       name: `${result.name} · ${year}`,
       label: String(year),
       // Both operands already use the selected dollar basis. Benefits are signed offsets in the breakdown.
-      gross: result.tax - result.breakdown.benefits,
+      grossTax: result.tax - result.breakdown.benefits,
       afterTax: result.income - result.tax,
     })),
   );
   body.innerHTML = columns
     .map(result => {
-      const tax = result.tax < 0 ? `−${money(-result.tax)}` : money(result.tax);
-      return `<tr data-year="${result.label}"><th scope="row">${result.label}</th><td>${money(result.income)}</td><td>${tax}</td><td>${rate(result.rate)}</td></tr>`;
+      const tax = result.netTax < 0 ? `−${money(-result.netTax)}` : money(result.netTax);
+      return `<tr data-year="${result.label}"><th scope="row">${result.label}</th><td>${money(result.income)}</td><td>${tax}</td><td>${rate(result.effectiveRate)}</td></tr>`;
     })
     .join("");
   const empty = $("history-empty");
