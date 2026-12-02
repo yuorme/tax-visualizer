@@ -36,6 +36,7 @@ childBenefit:
     workingPhaseOut: [0.034, 0.0649, 0.0834, 0.0895]
     minAnnual: 10   # not indexed (Alberta Personal Income Tax Act, s. 30.2(4), fixed positive annual minimum)
 sources:
+  - {label: "Alberta Seniors Benefit General Regulation, ss. 1(2)(c) and 6(2)", url: "https://kings-printer.alberta.ca/documents/Regs/1994_213.pdf"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
   - {label: "Microsoft Word - _2005 Seniors Report ISBN 0-7785-3717-X Website.doc", url: "https://www.oag.ab.ca/wp-content/uploads/2020/05/2005_-_May_2005_Seniors_Care_Report_xhOqJxi.pdf"}
@@ -81,8 +82,8 @@ seniorSupplements:
     name: Alberta Seniors Benefit
     params:
       minimumAge: 65
-      employmentExemption: 3600
-      minimum: 10
+      employmentExemption: 3600   # not indexed (Seniors Benefit General Regulation, Alta. Reg. 213/94, s. 1(2)(c))
+      minimum: 10   # not indexed (Seniors Benefit General Regulation, Alta. Reg. 213/94, s. 6(2))
       precision: 4
       periods:
         - from: 1

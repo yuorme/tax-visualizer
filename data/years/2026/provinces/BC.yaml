@@ -30,11 +30,20 @@ creditsUseRent: true
 childBenefit:
   name: B.C. family benefit
   program: bc-family-benefit
-  params: {max: [1750, 1100, 900], min: [775, 750, 725], singleParent: 500, rate: 0.04, threshold: 30176, minThreshold: 96562}
+  params:
+    max: [1750, 1100, 900]   # not indexed (B.C. Income Tax Act, s. 13.092(2)(a), (8))
+    min: [775, 750, 725]    # not indexed (B.C. Income Tax Act, s. 13.092(2)(b), (8))
+    singleParent: 500      # not indexed (B.C. Income Tax Act, s. 13.092(2)(a), (8))
+    rate: 0.04
+    threshold: 30176
+    minThreshold: 96562
 credits:
   - name: B.C. renter's tax credit
     program: bc-renters-tax-credit
-    params: {max: 400, rate: 0.02, threshold: 66189}
+    params:
+      max: 400   # not indexed (B.C. Income Tax Act, ss. 8.3(5) and 4.52(1)(e.1))
+      rate: 0.02
+      threshold: 66189
 # Property-tax relief (#22, #223), 2026 only. Derivations and limits: docs/verification/22-property-tax-relief.md.
 propertyRelief:
   - name: B.C. home owner grant
@@ -43,23 +52,25 @@ propertyRelief:
     estimated: true   # the entered home value stands in for the assessed value; any household member 65+ selects the senior schedule
     params:
       seniorAge: 65
-      standard: {ordinary: 570, senior: 845}          # Schedules 1 and 2: Metro Vancouver, Capital and Fraser Valley regions
-      northernRural: {ordinary: 770, senior: 1045}    # Schedules 3 and 4
-      minimumRemaining: {ordinary: 350, senior: 100}  # the schedule's "property taxes minus" amount below the full grant
+      standard: {ordinary: 570, senior: 845}   # not indexed (Home Owner Grant Act, 2025–2026 Schedules 1 and 2)
+      northernRural: {ordinary: 770, senior: 1045}   # not indexed (Home Owner Grant Act, 2025–2026 Schedules 3 and 4)
+      minimumRemaining: {ordinary: 350, senior: 100}   # not indexed (Home Owner Grant Act, Schedules 1–4 tax floors)
       valueThreshold: 2075000                         # 2026 threshold, B.C. Reg. 100/2002 s.22 and the 2026 news release
-      reductionPerThousand: 5                         # Act s.2(3), applied after the schedule
+      reductionPerThousand: 5   # not indexed (Home Owner Grant Act, s. 2(3), after the schedule)
   - name: B.C. low-income grant supplement
     program: bc-low-income-grant-supplement
     scope: provincial
     estimated: true   # current-year net income stands in for the previous year's (#21 decision); child-care and disability deductions omitted
     params:
       seniorAge: 65
-      fullIncomeLimit: 30000   # B.C. Reg. 100/2002 s.16: adjusted net income up to this restores the whole reduction
-      halfIncomeLimit: 32000   # s.17: over the first limit and up to this restores half
+      fullIncomeLimit: 30000   # not indexed (Home Owner Grant Regulation, s. 16(1)(b))
+      halfIncomeLimit: 32000   # not indexed (Home Owner Grant Regulation, s. 17(1)(b))
       halfShare: 0.5
-      minimumPayable: 25       # s.18
-      deductions: {partner: 3000, perSenior: 3000, perChild: 3000}   # s.11(2)-(3), before the child-care reduction
+      minimumPayable: 25   # not indexed (Home Owner Grant Regulation, s. 18)
+      deductions: {partner: 3000, perSenior: 3000, perChild: 3000}   # not indexed (Home Owner Grant Regulation, s. 11(2)–(3), before the child-care reduction)
 sources:
+  - {label: "CRA, T4114 (B.C. family benefit, July 2026 to June 2027)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-26e.pdf"}
+  - {label: "B.C. Income Tax Act, ss. 4.301, 4.32, 4.52, 8.3 and 13.092", url: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96215_01"}
   - {label: "B.C. Home Owner Grant Act, s.2 and Schedules 1-4", url: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/96194_01"}
   - {label: "B.C. Home Owner Grant Regulation, ss.11 and 16-18 (B.C. Reg. 100/2002)", url: "https://www.bclaws.gov.bc.ca/civix/document/id/complete/statreg/100_2002"}
   - {label: "B.C. Government news release: Home Owner Grant threshold, 2026 (amounts unchanged)", url: "https://news.gov.bc.ca/releases/2025FIN0049-001293"}
@@ -88,7 +99,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 5927, threshold: 44119, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}   # not indexed (B.C. Income Tax Act, ss. 4.32(1) and 4.52(1))
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
@@ -97,13 +108,13 @@ seniorSupplements:
   - program: bc-senior-supplement
     name: BC Senior's Supplement
     params:
-      single: 99.3
-      couple: 110.25
-      allowance: 99.83
+      single: 99.3   # not indexed (B.C. Senior’s Supplement rate tables, July 2025 and October 2026)
+      couple: 110.25   # not indexed (B.C. Senior’s Supplement rate tables, July 2025 and October 2026)
+      allowance: 99.83   # not indexed (B.C. Senior’s Supplement rate tables, July 2025 and October 2026)
       allowanceProtection: 100
-      minimum: 1
+      minimum: 1   # not indexed (B.C. Senior’s Supplement rates by income and marital status, Table 1)
     # Allowance protection $100 is inferred from published mixed-couple rows; continue ordinary receipt from first GIS month.
     estimated: true
     reporting:
       kind: t5007
-      exemptThrough: 500
+      exemptThrough: 500   # not indexed (CRA T5007 Guide, slips exception, and B.C. T5007 client guidance)

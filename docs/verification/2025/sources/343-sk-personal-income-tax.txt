@@ -1,0 +1,89 @@
+Title: 2025 Personal Income Tax Structure
+URL: https://www.saskatchewan.ca/Residents/Taxes-and-Investments/Personal-Income-Tax/2025-personal-income-tax-structure
+Fetched: 2026-12-01
+SHA-256 of the original: d22b1bbb3f1886909b7a7957ea19e2b9dcad2c1287b2e6ae9ad892566f7439db
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2025 Personal Income Tax Structure
+
+- Personal Income Tax
+- 2026 Personal Income Tax Structure
+- 2025 Personal Income Tax Structure
+
+### For more information about Saskatchewan personal income tax, please contact:
+
+Canada Revenue Agency
+1-800-959-5525
+
+### Contact Us
+
+#### Taxation and Intergovernmental Affairs Branch
+
+Phone | 306-787-6722
+
+More
+
+Mailing Address | 9th Floor, 2350 Albert Street, Regina, SK, S4P 4A6
+
+View all contacts in the directory
+
+### Share
+
+Print this page
+
+2025 Personal Income Tax Rates and Credit Amounts
+
+Saskatchewan
+Tax Rates on Taxable Income | 10.5% on first $53,463
+12.5% on next $99,287
+14.5% on any remainder
+Tax Credit Amounts
+Basic personal amount | $19,491
+Spousal/Equivalent amount Net income threshold | $19,491 $21,440
+Dependent child amount | $7,704
+Senior supplement | $2,028
+Age amount Net income threshold | $5,785 $43,066
+Disability amount | $13,986
+Disability supplement | $13,986
+Caregiver amount Net income threshold | $13,986 $33,094
+Infirm dependant amount Net income threshold | $13,986 $21,924
+Medical expense tax credit 3 per cent of net income ceiling | $2,681
+Pension income maximum | $1,000
+Charitable gift threshold | $200
+CPP/EI contributions | actual amount
+Student loan interest | actual amount
+
+To determine your 2025 provincial income tax, add up the tax credit amounts that you are eligible to claim and multiply the total by 10.5% (the lowest provincial tax rate). Then subtract the result from gross provincial tax (which is determined by applying the provincial tax rate structure to taxable income) to arrive at basic provincial tax.
+
+Notes on provincial tax credits
+
+The provincial amounts for the CPP credit, EI credit and student loan interest credit are the same as the federal amounts.
+
+To determine the amount to claim for the spousal (or equivalent) credit, subtract your spouse's (or dependant's) net income from $21,440. Claim the remainder or $19,491, whichever is less.
+
+To claim the senior supplement credit, you must be 65 years of age or over on December 31, 2025. You may claim the $2,028 senior supplement amount even if you have claimed $0 for the age amount.
+
+To claim the dependent child credit, the child must be 18 years of age or younger on December 31, 2025 and must have lived with you on December 31, 2025. This amount cannot be claimed in respect of a child who has been claimed as an equivalent-to-spouse by anyone. Claim $7,704 for each child that meets all of these criteria. The lower income spouse should claim all the children in the family; any unused amount may then be transferred to the higher income spouse.
+
+The tax credit for the first $200 of charitable donations is determined at the 10.5% rate while the tax credit for donations in excess of $200 are determined at 14.5% (the highest provincial tax rate).
+
+## Related Items
+
+- Canada Revenue Agency
+
+Find out more about personal income tax on the Canada Revenue Agency website.
+
+- Personal Income Tax Credits
+
+Further information on Saskatchewan Personal Income Tax Credits
+
+- Federal Income Tax Act
+
+A Government of Canada Act respecting income taxes
+
+- The Income Tax Act, 2000
+
+A Government of Saskatchewan Act respecting income tax
+
+- PDF
