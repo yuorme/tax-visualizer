@@ -11,7 +11,8 @@ Access comes first:
   model) or is denied a permission, stop orchestrating; don't relay its steps, work around the block or switch agents.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
 - At a usage limit, AGENTS.md decides between waiting and the fallback; at Codex's, Claude takes over only in-flight
-  issues, fix rounds and reviews, never new ones. To wait, re-check after the reset, resume, and tell the user when.
+  issues, fix rounds and reviews, never new ones. Hand off only once the running round has pushed. To wait,
+  re-check after the reset, resume, and tell the user when.
 
 Dispatching:
 - Before dispatch, split issues. Separate rules in more than three provinces or territories become a shared research

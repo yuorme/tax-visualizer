@@ -33,7 +33,9 @@ Steps:
    changed rule paths the way a plausible misreading would, and run only the affected test files. Start with paths no
    golden case locks. A survivor is a should-fix unless no supported year can reach it. Stop at the budget and say
    which changed paths weren't tried.
-7. Check that the change does what the task asked and nothing more.
+7. Check that the change does what the task asked and nothing more. The project wants solid estimates, not cent
+   accuracy: display rounding past the shown precision and differences under $1 are minor unless they reorder a
+   comparison.
 
 Throwaway scripts go in files under `$TMPDIR`, not heredocs. Send long output to a file and read only its summary
 or failures; sample large fixtures by script instead of reading them.
