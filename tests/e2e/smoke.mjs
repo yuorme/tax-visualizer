@@ -9,6 +9,7 @@
 // Known failures (rules.KNOWN) are reported but don't fail the run; `npm run e2e -- --strict` fails on them too.
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 import { listYears, loadYear } from "../../src/data/load.ts";
 import { compute } from "../../src/engine/index.ts";
@@ -50,7 +51,9 @@ import { chartOption, openCredits, openTopic, TOPICS, topicState } from "./topic
 const started = Date.now();
 const read = f => fs.readFileSync(new URL(f, import.meta.url), "utf8");
 const legacy = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>${read("../../legacy/tax-compare.html")}</body></html>`;
-const STRICT = process.argv.includes("--strict");
+const {
+  values: { strict: STRICT, shard, inventory: inventoryOnly },
+} = parseArgs({ options: { strict: { type: "boolean" }, shard: { type: "string" }, inventory: { type: "boolean" } } });
 const PHONE = 500; // widths below this are phones, where the page must not scroll sideways
 
 const flagUrl = code =>
@@ -1010,11 +1013,23 @@ const failures = new Map();
 const fail = (msg, where) => failures.set(msg, [...(failures.get(msg) ?? []), where]);
 const knownSeen = new Map(KNOWN.map(k => [k.id, 0]));
 const counts = { pages: 0, states: 0, contrast: 0 };
-
-const browser = await chromium.launch();
+const inventory = [];
+const report = message => {
+  if (!inventoryOnly) console.log(message);
+};
 
 /** Opens a page, walks it through STEPS, and records what each check needs after every step. */
 async function run({ width, colorScheme = "light", html, contrast = false, steps = STEPS, before = async () => {} }) {
+  const shouldScan = options => contrast && options?.contrast !== false;
+  if (inventoryOnly) {
+    inventory.push({
+      page: html === undefined ? "built" : "legacy",
+      width,
+      colorScheme,
+      states: steps.map(([name, , options]) => ({ name, contrast: shouldScan(options) })),
+    });
+    return;
+  }
   counts.pages++;
   const { page, errors, blocked, close } = await openPage(browser, { width, colorScheme, html });
   await before(page);
@@ -1024,7 +1039,7 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
     counts.states++;
     const problems = (await step(page)) ?? [];
     await settle(page);
-    const scanContrast = contrast && options.contrast !== false;
+    const scanContrast = shouldScan(options);
     if (scanContrast) counts.contrast++;
     const axe = scanContrast ? await contrastViolations(page, colorScheme) : [];
     states.push({ name, problems, capture: await capture(page), inspect: await inspect(page), axe });
@@ -1034,7 +1049,9 @@ async function run({ width, colorScheme = "light", html, contrast = false, steps
 }
 
 /** Applies the checks that don't depend on the legacy page to one run of the built page. */
-function check(label, width, { states, errors, blocked }) {
+function check(label, width, result) {
+  if (inventoryOnly) return;
+  const { states, errors, blocked } = result;
   if (errors.length) fail(`script errors: ${errors.join("; ")}`, label);
   for (const url of blocked)
     fail(
@@ -1058,55 +1075,66 @@ function check(label, width, { states, errors, blocked }) {
   }
 }
 
-for (const width of [1000, 430, 375]) {
-  for (const colorScheme of ["light", "dark"]) {
-    const family = await run({
-      width,
-      colorScheme,
-      steps: [["Manitoba family ledger, ages 17–19 and persistence", checkManitobaFamilyLedger]],
-    });
-    check(`${width}px ${colorScheme}, Manitoba family benefit`, width, family);
-    const healthFund = await run({
-      width,
-      colorScheme,
-      steps: [["Quebec Health Services Fund inputs, totals and historical coverage", checkQuebecHealthFund]],
-    });
-    check(`${width}px ${colorScheme}, Quebec Health Services Fund`, width, healthFund);
-    const spouseSavings = await run({
-      width,
-      colorScheme,
-      steps: [["Quebec line 431 is included in the spouse savings tooltip", checkQuebecSpouseSavings]],
-    });
-    check(`${width}px ${colorScheme}, Quebec spouse savings`, width, spouseSavings);
-    const propertyRelief = await run({
-      width,
-      colorScheme,
-      steps: [
-        ["Property relief: tooltips, bill basis, school tax, ledger statuses and saved state", checkPropertyRelief],
-        [
-          "Property relief for Ontario seniors, Toronto and Quebec: tooltips, inputs and saved state",
-          checkOntarioQuebecRelief,
+async function featureChecks() {
+  for (const width of [1000, 430, 375]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const family = await run({
+        width,
+        colorScheme,
+        steps: [["Manitoba family ledger, ages 17–19 and persistence", checkManitobaFamilyLedger]],
+      });
+      check(`${width}px ${colorScheme}, Manitoba family benefit`, width, family);
+      const healthFund = await run({
+        width,
+        colorScheme,
+        steps: [["Quebec Health Services Fund inputs, totals and historical coverage", checkQuebecHealthFund]],
+      });
+      check(`${width}px ${colorScheme}, Quebec Health Services Fund`, width, healthFund);
+      const spouseSavings = await run({
+        width,
+        colorScheme,
+        steps: [["Quebec line 431 is included in the spouse savings tooltip", checkQuebecSpouseSavings]],
+      });
+      check(`${width}px ${colorScheme}, Quebec spouse savings`, width, spouseSavings);
+      const propertyRelief = await run({
+        width,
+        colorScheme,
+        steps: [
+          ["Property relief: tooltips, bill basis, school tax, ledger statuses and saved state", checkPropertyRelief],
+          [
+            "Property relief for Ontario seniors, Toronto and Quebec: tooltips, inputs and saved state",
+            checkOntarioQuebecRelief,
+          ],
+          ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
+          ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
+          [
+            "Historical property relief: advance, carryover, January eligibility and co-operative grant",
+            checkHistoricalRelief,
+          ],
         ],
-        ["Atlantic property relief: tooltips, qualified awards, net bills and saved state", checkAtlanticRelief],
-        ["Territorial property relief: tooltips, unknowns, net bills and saved state", checkTerritorialRelief],
-        [
-          "Historical property relief: advance, carryover, January eligibility and co-operative grant",
-          checkHistoricalRelief,
-        ],
-      ],
-    });
-    check(`${width}px ${colorScheme}, property relief`, width, propertyRelief);
-    const ledgerOrder = await run({
-      width,
-      colorScheme,
-      steps: [["Low-income reduction and foreign tax credit ledger order", checkLedgerOrder]],
-    });
-    check(`${width}px ${colorScheme}, ledger order`, width, ledgerOrder);
+      });
+      check(`${width}px ${colorScheme}, property relief`, width, propertyRelief);
+      const ledgerOrder = await run({
+        width,
+        colorScheme,
+        steps: [["Low-income reduction and foreign tax credit ledger order", checkLedgerOrder]],
+      });
+      check(`${width}px ${colorScheme}, ledger order`, width, ledgerOrder);
+    }
   }
+
+  for (const width of [1000, 430, 375]) {
+    const [a, b] = [await run({ width, before: noDriving }), await run({ width, html: legacy })];
+    if (!inventoryOnly) checkLegacy(width, a, b);
+  }
+  if (inventoryOnly) return;
+  LEGACY_WORDING.forEach(([issue, pattern], i) => {
+    if (wordingSeen[i].size !== 3)
+      fail(`legacy wording entry ${issue} ${pattern} no longer matches: remove it from LEGACY_WORDING`, "legacy runs");
+  });
 }
 
-for (const width of [1000, 430, 375]) {
-  const [a, b] = [await run({ width, before: noDriving }), await run({ width, html: legacy })];
+function checkLegacy(width, a, b) {
   check(`${width}px light`, width, a);
   a.states.forEach(({ name, capture: built }, i) => {
     const s = {
@@ -1250,58 +1278,57 @@ for (const width of [1000, 430, 375]) {
   });
   console.log(`${width}px light: ${a.states.length} states checked`);
 }
-LEGACY_WORDING.forEach(([issue, pattern], i) => {
-  if (wordingSeen[i].size !== 3)
-    fail(`legacy wording entry ${issue} ${pattern} no longer matches: remove it from LEGACY_WORDING`, "legacy runs");
-});
-// Keep complete sequences intact: their later steps depend on state established by earlier steps.
-for (const [label, steps] of [
-  ["fuel tax", FUEL_STEPS],
-  ["property bill", PROPERTY_STEPS],
-  ["other income", OTHER_STEPS],
-  ["year selector", YEAR_STEPS],
-  ["deductions", DEDUCTION_STEPS],
-  ["portfolio", PORTFOLIO_STEPS],
-  ["retirement-age payroll", RETIREMENT_STEPS],
-  ["self-employment", SELF_EMPLOYMENT_STEPS],
-  ["senior income", SENIOR_STEPS],
-  ["public pensions", PUBLIC_PENSION_STEPS],
-  ["GIS and Allowance", GIS_ALLOWANCE_STEPS],
-  ["provincial seniors' supplements", SENIOR_SUPPLEMENT_STEPS],
-  ["pension calculation", PENSION_CALCULATION_STEPS],
-  ["history", HISTORY_STEPS],
-  ["carbon pricing", CARBON_STEPS],
-  ["childcare", CHILDCARE_STEPS],
-  ["shareable links", SHARE_STEPS],
-  ["province flags", FLAG_STEPS],
-  ["comparison explanation variants", COMPARISON_STEPS.slice(3)],
-]) {
-  check(`1000px light, ${label}`, 1000, await run({ width: 1000, steps }));
-  console.log(`1000px light: ${steps.length} ${label} states checked`);
-}
 
-// Run the comparison tool's actual steps against the pre-topic page, including its disclosures and frugality slider.
-await run({
-  width: 375,
-  html: legacy,
-  steps: [
-    ...COMPARE_STEPS,
-    [
-      "comparison tool edits legacy inputs",
-      async page => {
-        for (const [id, amount] of [
-          ["rent", 1200],
-          ["cg", 20000],
-          ["fd", 8000],
-          ["hv", 750000],
-          ["frug", -20],
-        ]) {
-          assert.equal(Number((await page.inputValue(`#${id}`)).replaceAll(",", "")), amount, id);
-        }
-      },
+async function desktopChecks() {
+  // Keep complete sequences intact: their later steps depend on state established by earlier steps.
+  for (const [label, steps] of [
+    ["fuel tax", FUEL_STEPS],
+    ["property bill", PROPERTY_STEPS],
+    ["other income", OTHER_STEPS],
+    ["year selector", YEAR_STEPS],
+    ["deductions", DEDUCTION_STEPS],
+    ["portfolio", PORTFOLIO_STEPS],
+    ["retirement-age payroll", RETIREMENT_STEPS],
+    ["self-employment", SELF_EMPLOYMENT_STEPS],
+    ["senior income", SENIOR_STEPS],
+    ["public pensions", PUBLIC_PENSION_STEPS],
+    ["GIS and Allowance", GIS_ALLOWANCE_STEPS],
+    ["provincial seniors' supplements", SENIOR_SUPPLEMENT_STEPS],
+    ["pension calculation", PENSION_CALCULATION_STEPS],
+    ["history", HISTORY_STEPS],
+    ["carbon pricing", CARBON_STEPS],
+    ["childcare", CHILDCARE_STEPS],
+    ["shareable links", SHARE_STEPS],
+    ["province flags", FLAG_STEPS],
+    ["comparison explanation variants", COMPARISON_STEPS.slice(3)],
+  ]) {
+    check(`1000px light, ${label}`, 1000, await run({ width: 1000, steps }));
+    report(`1000px light: ${steps.length} ${label} states checked`);
+  }
+
+  // Run the comparison tool's actual steps against the pre-topic page, including its disclosures and frugality slider.
+  await run({
+    width: 375,
+    html: legacy,
+    steps: [
+      ...COMPARE_STEPS,
+      [
+        "comparison tool edits legacy inputs",
+        async page => {
+          for (const [id, amount] of [
+            ["rent", 1200],
+            ["cg", 20000],
+            ["fd", 8000],
+            ["hv", 750000],
+            ["frug", -20],
+          ]) {
+            assert.equal(Number((await page.inputValue(`#${id}`)).replaceAll(",", "")), amount, id);
+          }
+        },
+      ],
     ],
-  ],
-});
+  });
+}
 
 // The first step establishes income/driving values; the previous year's step checks all 13 chart values and
 // year-specific notes, sources and controls. Only this representative switch repeats across viewport/theme pairs.
@@ -1354,25 +1381,45 @@ const responsive = [
   ],
   ...CHART_LABEL_STEPS,
 ];
-for (const width of [1000, 430, 375]) {
-  for (const colorScheme of ["light", "dark"]) {
-    const result = await run({ width, colorScheme, contrast: width === 375, steps: responsive });
-    check(`${width}px ${colorScheme}, responsive`, width, result);
-    console.log(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
+async function responsiveChecks() {
+  for (const width of [1000, 430, 375]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const result = await run({ width, colorScheme, contrast: width === 375, steps: responsive });
+      check(`${width}px ${colorScheme}, responsive`, width, result);
+      report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
+    }
   }
 }
-await browser.close();
-console.log(`coverage: ${counts.pages} pages, ${counts.states} states, ${counts.contrast} contrast scans`);
 
-for (const k of STRICT ? [] : KNOWN) {
-  const n = knownSeen.get(k.id);
-  if (n) console.warn(`known failure, not counted (${k.id}, ${n} findings): ${k.what}`);
-  else console.warn(`note: known failure "${k.id}" no longer occurs; remove it from KNOWN in rules.mjs`);
+const shards = new Map([
+  ["features", featureChecks],
+  ["desktop", desktopChecks],
+  ["responsive", responsiveChecks],
+]);
+assert.ok(shard === undefined || shards.has(shard), `Expected --shard to be one of: ${[...shards.keys()].join(", ")}`);
+const browser = inventoryOnly ? null : await chromium.launch();
+try {
+  for (const [name, checks] of shards) if (shard === undefined || name === shard) await checks();
+} finally {
+  await browser?.close();
 }
-for (const [msg, where] of failures) console.error(`FAIL ${msg}\n  seen in: ${[...new Set(where)].join("; ")}`);
-const seconds = ((Date.now() - started) / 1000).toFixed(1);
-if (failures.size) {
-  console.error(`${failures.size} failure(s) in ${seconds}s`);
-  process.exit(1);
+
+if (inventoryOnly) {
+  console.log(JSON.stringify(inventory));
+} else {
+  console.log(`coverage: ${counts.pages} pages, ${counts.states} states, ${counts.contrast} contrast scans`);
+
+  for (const k of STRICT ? [] : KNOWN) {
+    const n = knownSeen.get(k.id);
+    if (n) console.warn(`known failure, not counted (${k.id}, ${n} findings): ${k.what}`);
+    else if (shard === undefined)
+      console.warn(`note: known failure "${k.id}" no longer occurs; remove it from KNOWN in rules.mjs`);
+  }
+  for (const [msg, where] of failures) console.error(`FAIL ${msg}\n  seen in: ${[...new Set(where)].join("; ")}`);
+  const seconds = ((Date.now() - started) / 1000).toFixed(1);
+  if (failures.size) {
+    console.error(`${failures.size} failure(s) in ${seconds}s`);
+    process.exit(1);
+  }
+  console.log(`smoke test passed in ${seconds}s`);
 }
-console.log(`smoke test passed in ${seconds}s`);
