@@ -66,10 +66,11 @@ The orchestrator locks and cleans up worktrees (`docs/agents/orchestrator.md`).
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
 (GitHub retargets it to `main` when the parent merges), and say so in "Blocked by".
 
-A data year can be split across parallel data-collectors by region (federal; BC, AB, SK, MB; ON, QC; Atlantic;
-territories), each owning its own `data/years/<year>/` files on its own branch. One of them, usually federal, is
-told to merge the others' branches when they finish, then writes the reference tests, captures the golden
-results and opens the one pull request that gets reviewed. Collectors cache what they read with
+Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
+collector), each owning its own files on its own branch and reviewed on its own; group a large set's
+jurisdictions into one milestone per region (Milestone 10 retro). The federal collector merges the reviewed branches
+when they finish, then writes the reference tests, captures the golden results and opens the one pull request
+that gets the full review. Collectors cache what they read with
 `npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.
 
 See [Milestone retros](retros.md#milestone-retros) when writing a milestone retro.

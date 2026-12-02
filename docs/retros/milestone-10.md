@@ -78,7 +78,7 @@ example) and two approved pilot integration (#444, #442).
   sales component, CA renter-credit facts, Delaware's employer-size rule, Mississippi's care credit, saver's-credit and
   TIN facts). Each needed an orchestrator decision and a resume. The collector role file and my briefs both said to stop
   on any gap.
-- **Resumed sessions grew large.** Fix rounds on resumed collector sessions added 0.5–1.2M tokens each (#419 round
+- **Regional sessions grew large.** Fix rounds on resumed collector sessions added 0.5–1.2M tokens each (#419 round
   3 took the West session from 1.29M to 2.04M). The same kind of round in a fresh session cost 0.12–0.18M
   (#418, #419 and #417 final rounds).
 - **Orchestrator misread.** I briefed NY IT-196 line 42 as $25,200; the reviewer meant $26,400, which the coder
@@ -99,9 +99,15 @@ collector's local check missed.
    a whole rule can't be expressed. It also records the user's rule to collect, for the assigned year and
    jurisdictions, parameters for dependent-care and narrow-population credits the engine doesn't model yet. This
    replaces the old "stop and report" sentence.
-2. **Fresh sessions past 400k tokens** (resumed fix rounds cost 0.5–1.2M; fresh ones 0.12–0.18M).
-   `docs/agents/orchestrator.md` now sends findings to the author's session only until it passes 400k tokens,
-   merged into the existing mechanical-fix rule.
+2. **Smaller collector sessions: one per jurisdiction, fresh past 400k tokens** (regional sessions reached
+   1.3–2.2M, and each resumed fix round reloaded that context for 0.5–1.2M; fresh rounds cost 0.12–0.18M).
+   Neighbouring jurisdictions share little tax structure, so a regional session mostly carried unrelated context;
+   the user's existing preference for one collector per province (back-fills) already pointed this way, and the
+   orchestrator didn't apply it to the US. `docs/agents/orchestrator.md` now splits collection one collector per
+   jurisdiction, each reviewed on its own, with one milestone per region for large sets, replacing the region-group
+   split; it also sends findings to the author's session only until it passes 400k tokens. The trade-off is more
+   sessions, briefs and reviews, each re-reading the contract (about 70k tokens before work starts, from #422's
+   first run), and Ohio's and Pennsylvania's single-jurisdiction local-income issues still took 0.5–0.6M.
 3. **Stored-only data never blocks** (2 of 9 follow-up rounds were driven only by it).
    `docs/agents/reviewer.md` now lists findings in not-yet-modelled entries as deferred unless a value is plainly
    wrong: they don't block approval, and the pull request that first uses that data must resolve them.
