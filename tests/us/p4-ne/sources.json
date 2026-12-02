@@ -710,5 +710,69 @@
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-pa-estimated-2026": {
+    "label": "2026 Instructions for Estimating PA Personal Income Tax - For Individuals Only (REV-413 (I))",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-base": {
+    "label": "Gross Compensation",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "current guide",
+    "url": "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-forgiveness": {
+    "label": "Tax Forgiveness",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "current guide",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/tax-forgiveness",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-working-credit": {
+    "label": "Working Pennsylvanians Tax Credit",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2025 law, current",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/working-pennsylvanians-tax-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-payroll-2026": {
+    "label": "CONTRIBUTION RATE CHART",
+    "publisher": "Pennsylvania Department of Labor and Industry",
+    "vintage": "2026",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-housing-eligibility": {
+    "label": "Property Tax/Rent Rebate Program",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2025 claim paid2026",
+    "url": "https://www.pa.gov/agencies/revenue/ptrr",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-sales": {
+    "label": "Sales, Use and Hotel Occupancy Tax",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/sales-use-and-hotel-occupancy-tax",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-acs-2025": {
+    "label": "ACS1 2025 Pennsylvania housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }

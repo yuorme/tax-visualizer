@@ -178,6 +178,22 @@ owner and $450 tenant schedule. Its amount schedule and same-year income/residen
 not labelled enacted tax-year2026 amounts. The sales approximation follows the orchestrator's direction above.
 Jersey City's employer-only payroll tax is excluded; a complete official statewide employee-local zero is missing.
 
+## Pennsylvania
+
+2026 estimated instructions verify 3.07% wages. PA includes traditional401k deferrals and excludes qualifying125
+health reductions; no general standard/itemized deduction or personal exemption. Schedule SP forgiveness uses
+combined spouse eligibility income where required, $6,500 unmarried / $13,000 married plus $9,500 per child, and
+10-point phaseout steps per $250 or fraction. Nontaxable withholding-plan health payments are added back for
+eligibility. Official published examples allow partial forgiveness through $34,250 for married/two children and
+$27,750 for unmarried/two children.
+
+The new Working Pennsylvanians refundable credit is **10% of same-year federal EITC**; the current webpage's $805
+maximum is based on 2025 federal parameters and is not imposed as a 2026 cap. Employee UI is 0.07% uncapped;
+the employer's $10,000 wage base does not apply. Gross wages conservatively approximate any unverified125 payroll
+exclusion. Ordinary under65 non-disabled non-widowed households cannot claim PTRR; widow/disability extensions
+need facts outside the current household contract. All PA local income remains explicitly missing for its
+separate collector. Sales state rate is verified against Revenue; weighted local/combined defaults use TF.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
