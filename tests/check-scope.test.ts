@@ -214,6 +214,64 @@ test("local scope checks the whole repository when called from a subdirectory", 
   assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "docs")), false);
 });
 
+const deploymentScenarios = [
+  { name: "app push followed by a docs push", pushes: ["app", "docs"], completion: [0, 1], published: [0] },
+  { name: "two app pushes", pushes: ["app", "app"], completion: [0, 1], published: [1] },
+  { name: "app, docs, then app pushes", pushes: ["app", "docs", "app"], completion: [0, 1, 2], published: [2] },
+  { name: "out-of-order completion", pushes: ["app", "docs", "app"], completion: [2, 1, 0], published: [2] },
+];
+
+function pushedRevisions(f: ReturnType<typeof fixture>, pushes: string[]) {
+  let before = f.base;
+  return pushes.map((kind, index) => {
+    f.write(kind === "app" ? "src/app.ts" : "docs/updates.md", `Change ${index}\n`);
+    const sha = f.commit();
+    const docs = f.push(before, sha);
+    assert.equal(docs, kind === "docs");
+    before = sha;
+    return { sha, docs };
+  });
+}
+
+const eligibility = (f: ReturnType<typeof fixture>, base: string, head: string) =>
+  execFileSync(process.execPath, [script, "--deploy", base, head], { cwd: f.repo, encoding: "utf8" });
+
+for (const { name, pushes, completion, published } of deploymentScenarios) {
+  test(`deploy scope handles ${name}`, t => {
+    const f = fixture(t);
+    const revisions = pushedRevisions(f, pushes);
+    const live = revisions.at(-1)?.sha ?? f.base;
+    for (const index of completion) {
+      const { sha, docs } = revisions[index];
+      if (!docs) assert.equal(eligibility(f, sha, live), `deploy=${published.includes(index)}\n`);
+    }
+  });
+}
+
+test("deploy scope checks each main commit and distinguishes a revert from docs-only history", t => {
+  const f = fixture(t);
+  const [{ sha: app }] = pushedRevisions(f, ["app"]);
+  f.write("src/app.ts", "Changed again\n");
+  f.commit();
+  f.git("restore", "--source", app, "src/app.ts");
+  f.write("docs/revert.md");
+  const head = f.commit();
+  assert.equal(f.push(app, head), true, "endpoint diff alone sees only Markdown");
+  assert.equal(eligibility(f, app, head), "deploy=false\n");
+});
+
+test("deploy scope checks docs merges against their first parent on main", t => {
+  const f = fixture(t);
+  const [{ sha: app }] = pushedRevisions(f, ["app"]);
+  f.git("checkout", "-b", "docs", f.base);
+  f.write("docs/updates.md");
+  const docs = f.commit();
+  f.git("checkout", "main");
+  f.git("merge", "--no-ff", "docs", "-m", "Merge docs");
+  assert.equal(eligibility(f, app, "main"), "deploy=true\n");
+  assert.equal(eligibility(f, docs, "main"), "deploy=false\n", "only a main revision can publish");
+});
+
 interface Step {
   id?: string;
   uses?: string;
@@ -233,6 +291,7 @@ interface Job {
   if?: Step["if"];
   outputs?: { docs_only: string };
   env?: Record<string, string>;
+  permissions?: Record<string, string>;
   concurrency?: Concurrency;
   steps: Step[];
 }
@@ -268,7 +327,8 @@ function active(
     ref = mainRef,
     check = "success",
     cacheHit = "",
-  }: { docs: string; ref?: string; check?: string; cacheHit?: string },
+    publish = "",
+  }: { docs: string; ref?: string; check?: string; cacheHit?: string; publish?: string },
 ) {
   if (typeof condition !== "string") return condition ?? true;
   const expression = condition
@@ -278,7 +338,7 @@ function active(
     vm.runInNewContext(expression, {
       github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
       needs: { scope: { outputs: { docs_only: docs } }, check: { outputs: { docs_only: docs }, result: check } },
-      steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } } },
+      steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } }, current: { outputs: { deploy: publish } } },
       success: () => true,
       failure: () => false,
       cancelled: () => false,
@@ -392,45 +452,61 @@ test("docs and full pushes validate independently while updates to the same PR s
   }
 });
 
-test("Pages deploys one at a time and only after checking the live main head", t => {
-  const { deploy } = ci.jobs;
+const { deploy } = ci.jobs;
+const [checkout, setup, current, deployment] = deploy.steps;
+test("Pages deploys one at a time and checks main after checking out the artifact revision", () => {
   assert.deepEqual(deploy.concurrency, { group: "pages-deploy", queue: "max" });
-  const [current, deployment] = deploy.steps;
+  assert.equal(deploy.permissions?.contents, "read");
+  assert.ok(checkout.uses?.startsWith("actions/checkout@"));
+  assert.deepEqual(checkout.with, { "fetch-depth": 0 });
+  assert.ok(setup.uses?.startsWith("actions/setup-node@"));
+  assert.equal(setup.with?.["node-version-file"], ".node-version");
   assert.equal(current.id, "current");
   assert.equal(current.if, undefined);
   assert.ok(current.run);
   assert.ok(deployment.uses?.startsWith("actions/deploy-pages@"));
   assert.equal(deployment.if, "steps.current.outputs.deploy == 'true'");
+});
 
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "tax-check-deploy-"));
-  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const output = path.join(root, "output");
-  for (const [head, apiStatus, expectedOutput] of [
-    ["current-sha", 0, "deploy=true\n"],
-    ["newer-sha", 0, ""],
-    ["", 1, ""],
-  ] as const) {
-    fs.writeFileSync(output, "");
-    const mock = `gh() {
-      [[ "$*" == 'api repos/owner/repo/git/ref/heads/main --jq .object.sha' ]] || return 2
-      echo "$MOCK_HEAD"
-      return "$MOCK_STATUS"
-    }`;
-    const result: SpawnSyncReturns<string> = spawnSync("bash", ["-e", "-c", `${mock}\n${current.run}`], {
-      env: {
-        ...process.env,
-        GITHUB_REPOSITORY: "owner/repo",
-        GITHUB_SHA: "current-sha",
-        GITHUB_OUTPUT: output,
-        MOCK_HEAD: head,
-        MOCK_STATUS: String(apiStatus),
-      },
-      encoding: "utf8",
-    });
-    assert.ifError(result.error);
-    assert.equal(result.status, apiStatus, result.stderr);
-    assert.equal(fs.readFileSync(output, "utf8"), expectedOutput);
-  }
+function runDeployGuard(f: ReturnType<typeof fixture>, sha: string) {
+  assert.ok(current.run);
+  f.git("checkout", "--detach", sha);
+  f.write("scripts/check-scope.mjs", fs.readFileSync(script, "utf8"));
+  const output = path.resolve(f.repo, "..", "output.txt");
+  fs.writeFileSync(output, "");
+  const result: SpawnSyncReturns<string> = spawnSync("bash", ["-e", "-c", `node() { "$NODE" "$@"; }\n${current.run}`], {
+    cwd: f.repo,
+    env: { ...process.env, NODE: process.execPath, GITHUB_SHA: sha, GITHUB_OUTPUT: output },
+    encoding: "utf8",
+  });
+  assert.ifError(result.error);
+  return { result, output: fs.readFileSync(output, "utf8") };
+}
+
+for (const { name, pushes, completion, published } of deploymentScenarios) {
+  test(`Pages workflow handles ${name}`, t => {
+    const f = fixture(t);
+    const revisions = pushedRevisions(f, pushes);
+    f.git("remote", "add", "origin", ".");
+    const deployments = [];
+    for (const index of completion) {
+      const { sha, docs } = revisions[index];
+      f.git("update-ref", "refs/remotes/origin/main", f.base); // stale checkout before the locked fetch
+      if (!active(deploy.if, { docs: String(docs) })) continue;
+      const { result, output } = runDeployGuard(f, sha);
+      assert.equal(result.status, 0, result.stderr);
+      assert.match(output, /^deploy=(true|false)\n$/);
+      if (active(deployment.if, { docs: String(docs), publish: output.trim().split("=")[1] })) deployments.push(index);
+    }
+    assert.deepEqual(deployments, published);
+  });
+}
+
+test("Pages workflow fails before publication when the live main fetch fails", t => {
+  const f = fixture(t);
+  const { result, output } = runDeployGuard(f, f.base);
+  assert.notEqual(result.status, 0);
+  assert.equal(output, "");
 });
 
 for (const [description, condition] of [
