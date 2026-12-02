@@ -3,6 +3,8 @@ import years from "virtual:years";
 import type { YearData } from "../data/schema.ts";
 import type { HistoryMode } from "../engine/history.ts";
 import type { Household } from "../engine/types.ts";
+import type { ChartColumn } from "./chart.ts";
+import { $ } from "./dom.ts";
 import { money, rate } from "./notes.ts";
 import {
   historyRetirementNote,
@@ -82,12 +84,11 @@ export function renderHistory(
   const ageing = byBirthYear
     ? " Age credits and retirement-age CPP/QPP use each person's age in that year, from the birth year entered, and keep pension and election dates on their calendar dates."
     : "";
-  const title = document.getElementById("history-title");
-  const body = document.getElementById("history-rows");
-  const basis = document.getElementById("history-basis");
-  const info = document.getElementById("history-info");
-  const publicPensionNotice = document.getElementById("history-public-pension-gate");
-  if (!title || !body || !basis || !info || !publicPensionNotice) throw new Error("Missing history view");
+  const title = $("history-title");
+  const body = $("history-rows");
+  const basis = $("history-basis");
+  const info = $("history-info");
+  const publicPensionNotice = $("history-public-pension-gate");
   const unmodelledReliefYears = comparison.rows
     .filter(row => {
       const input = inputFor(years[row.year]);
@@ -150,17 +151,31 @@ export function renderHistory(
     info.dataset.tip += ` GIS and the Allowance are modelled for ${yearList(seniorBenefitYears(installedYears))} only; earlier years are left out, not complete senior-tax comparisons. Each year uses its published quarterly rates and the entered birth dates. Real mode scales entered income before the engine applies the same income-year proxy for both historical income years; actual prior-year income is not available.`;
   if (benefitNotice) info.dataset.tip += ` ${benefitNotice}`;
   info.dataset.tip += coverageNote(home, comparison.rows[0]?.year ?? installedYears[0].year);
-  const rows = comparison.rows
-    .map(row => {
-      const result = row.provinces[0];
+  const columns: ChartColumn[] = comparison.rows.flatMap(({ year, provinces }) =>
+    provinces.map(result => ({
+      ...result,
+      id: `col-${year}-${result.code}`,
+      name: `${result.name} · ${year}`,
+      label: String(year),
+      // Both operands already use the selected dollar basis. Benefits are signed offsets in the breakdown.
+      gross: result.tax - result.breakdown.benefits,
+      afterTax: result.income - result.tax,
+    })),
+  );
+  body.innerHTML = columns
+    .map(result => {
       const tax = result.tax < 0 ? `−${money(-result.tax)}` : money(result.tax);
-      return `<tr data-year="${row.year}"><th scope="row">${row.year}</th><td>${money(result.income)}</td><td>${tax}</td><td>${rate(result.rate)}</td></tr>`;
+      return `<tr data-year="${result.label}"><th scope="row">${result.label}</th><td>${money(result.income)}</td><td>${tax}</td><td>${rate(result.rate)}</td></tr>`;
     })
     .join("");
-  body.innerHTML =
-    rows ||
-    `<tr><td colspan="4">No year in this view covers these ${selfEmployment ? "self-employment and retirement-age" : "retirement-age"} inputs</td></tr>`;
-  const source = document.getElementById("history-source") as HTMLAnchorElement;
+  const empty = $("history-empty");
+  $("history-table").hidden = columns.length === 0;
+  empty.hidden = columns.length > 0;
+  empty.textContent = empty.hidden
+    ? ""
+    : `No year in this view covers these ${selfEmployment ? "self-employment and retirement-age" : "retirement-age"} inputs`;
+  const source = $<HTMLAnchorElement>("history-source");
   source.href = cpi.sources[0].url;
   source.textContent = cpi.series;
+  return columns;
 }

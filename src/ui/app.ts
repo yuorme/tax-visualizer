@@ -25,8 +25,10 @@ import {
 import type { TerritorialPropertyReliefFacts } from "../engine/property-relief.ts";
 import { CalculationClient } from "./calculation-client.ts";
 import { calculateProvinces, ledgerAmounts, type ProvinceJob } from "./calculation-jobs.ts";
+import { type ChartColumn, chartTips, renderChart, type SegmentKey } from "./chart.ts";
 import { ChildcareEditor, childcareComparison } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
+import { $, closest, must, qs } from "./dom.ts";
 import {
   type DrivingUnits,
   displayDistance,
@@ -38,7 +40,18 @@ import {
   metricEfficiency,
 } from "./driving-units.ts";
 import { renderHistory } from "./history.ts";
-import { cents, footerNotes, portfolioTooltips, retirementTooltips, roundPercent, share, tooltips } from "./notes.ts";
+import {
+  cents,
+  footerNotes,
+  kMoney,
+  signedMoney as money,
+  pct,
+  portfolioTooltips,
+  retirementTooltips,
+  roundPercent,
+  share,
+  tooltips,
+} from "./notes.ts";
 import {
   defaultPortfolio,
   enginePerson,
@@ -52,7 +65,7 @@ import {
   portfolioAmounts,
   portfolioAssumptions,
 } from "./portfolio.ts";
-import { provinceFlags, setProvinceFlag } from "./province-flags.ts";
+import { setProvinceFlag } from "./province-flags.ts";
 import {
   normalizeRetirement,
   normalizeRetirements,
@@ -159,19 +172,6 @@ const provinceViews = (): ProvView[] =>
   }));
 let P = provinceViews();
 
-/** Fails loudly when the page markup lacks something the script expects. */
-function must<T>(v: T | null | undefined, what: string): T {
-  if (v == null) throw new Error(`Missing ${what}`);
-  return v;
-}
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => must(document.getElementById(id), `#${id}`) as T;
-/** The first element under root that matches sel. */
-const qs = <T extends Element = HTMLElement>(root: ParentNode, sel: string) => must(root.querySelector<T>(sel), sel);
-/** The element at or above an event target that matches sel (none for the document, window or a text node). */
-const closest = <T extends Element = HTMLElement>(t: EventTarget | null, sel: string) =>
-  t instanceof Element ? t.closest<T>(sel) : null;
-const money = (n: number) => (Math.round(n) < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-CA");
-const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;
 const rateFmt = (r: number) => `${+(r * 100).toFixed(2)}%`;
 const NAMES = ["You", "Partner"];
 
@@ -812,50 +812,7 @@ function fillSelects() {
   destSel.innerHTML = provOptions(home);
   destSel.value = dest;
 }
-// Build columns once
-// Safari drops list semantics from a <ul> with list-style: none unless the role is explicit
-const colsEl = $("cols");
-colsEl.setAttribute("role", "list");
-const chartEl = qs(document, ".cc");
-P.forEach(p => {
-  const c = document.createElement("li");
-  c.className = "col";
-  c.id = `col-${p.c}`;
-  c.innerHTML = `<div class="col-plot"><span class="cv"></span><span class="net-bar"></span><div class="stack"><i class="f"></i><i class="p"></i><i class="y"></i><i class="w"></i><i class="s"></i><i class="h"></i><i class="g"></i><i class="c"></i></div><i class="ben"></i></div>
-    <button type="button" class="code" tabindex="${p.c === home ? 0 : -1}" title="${p.n}"><img class="province-flag" src="${provinceFlags[p.c]}" data-province="${p.c}" alt="" aria-hidden="true" width="72" height="52">${p.c}${p.qc ? "<sup>†</sup>" : ""}</button><div class="cm"></div><div class="tag"></div>`;
-  colsEl.appendChild(c);
-});
-
-// Arrow keys follow the displayed order. Tab enters and leaves the chart once.
-colsEl.addEventListener("focusin", event => {
-  const selected = closest(event.target, "button.code");
-  if (selected)
-    for (const button of colsEl.querySelectorAll<HTMLButtonElement>("button.code"))
-      button.tabIndex = button === selected ? 0 : -1;
-});
-colsEl.addEventListener("keydown", event => {
-  const buttons = [...colsEl.querySelectorAll<HTMLButtonElement>("button.code")];
-  if (!(event.target instanceof HTMLButtonElement)) return;
-  const index = buttons.indexOf(event.target);
-  if (index < 0) return;
-  const positions: Record<string, number> = {
-    ArrowLeft: (index + buttons.length - 1) % buttons.length,
-    ArrowRight: (index + 1) % buttons.length,
-    Home: 0,
-    End: buttons.length - 1,
-  };
-  if (Object.hasOwn(positions, event.key)) {
-    event.preventDefault();
-    buttons[positions[event.key]].focus();
-  }
-});
 $("skip-salary").addEventListener("click", () => $("income").focus());
-
-// Axis starts at 40% and only widens (in 5-point steps) when a column needs more room.
-const AXIS_BASE = 0.4;
-function axisMax(top: number) {
-  return Math.max(AXIS_BASE, (Math.ceil((top * 100 + 1) / 5) * 5) / 100);
-}
 
 function creditExceptions() {
   return [!useBpa && "Personal amounts off", !useCredits && "Refundable credits off"].filter(Boolean).join(" · ");
@@ -1009,41 +966,6 @@ function renderPeople() {
   $("people").innerHTML = html;
 }
 
-const kMoney = (v: number) => (v >= 1000 ? `$${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : `$${Math.round(v)}`);
-const compactAmount = new Intl.NumberFormat("en-CA", { notation: "compact", maximumFractionDigits: 0 });
-const compactTick = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
-/** Chart segments: federal, provincial, payroll, withheld, sales, property, fuel and carbon costs,
- *  and the benefits band. Each is also the segment element's class name. */
-type Seg = "f" | "p" | "y" | "w" | "s" | "h" | "g" | "c" | "ben";
-const SEG_NAMES: Record<Seg, string> = {
-  f: "Federal income tax",
-  p: "Provincial / territorial income tax",
-  y: "CPP/QPP, EI & health premiums",
-  w: "Foreign tax withheld",
-  s: "Sales tax",
-  h: "Property tax",
-  g: "Fuel tax",
-  c: "Carbon pricing",
-  ben: "Benefits and credits",
-};
-const SEG_KEYS: Exclude<Seg, "ben">[] = ["f", "p", "y", "w", "s", "h", "g", "c"];
-const segAmt = (r: Result, c: Seg) =>
-  ({
-    f: r.fed,
-    p: r.prov,
-    y: r.payroll,
-    w: r.wh,
-    s: r.sales,
-    h: r.property,
-    g: fuelAmt(r),
-    c: carbonAmt(r),
-    ben: r.benefits,
-  })[c];
 /** Fuel tax a year (0 for a year without fuel data). */
 const fuelAmt = (r: Result) => r.fuel?.total ?? 0;
 const carbonAmt = (r: Result) => r.carbon?.total ?? 0;
@@ -1055,19 +977,15 @@ function fuelParts(p: ProvView, r: Result) {
   if (f.regionalName) parts.push(`${f.regionalName} ${cents(f.perLitre.regional)}`);
   return `${Math.round(f.litres).toLocaleString("en-CA")} litres at ${cents(f.perLitre.total)} a litre: ${parts.join(", ")}`;
 }
-/** Tooltip HTML for each chart segment, set on every render. Info buttons use their data-tip text instead. */
-const segTips = new WeakMap<Element, string>();
-function segTip(p: ProvView, r: Result, c: Seg) {
-  const amt = segAmt(r, c);
-  const share = r.base > 0 ? amt / r.base : 0;
+function provinceSegmentNote(p: ProvView, r: Result, kind: SegmentKey) {
   const two = people.length === 2;
   const each = (fn: (y: PersonResult) => string) =>
     two ? r.list.map((y, i) => `${NAMES[i]} ${fn(y)}`).join(", ") : fn(r.list[0]);
   let sub = "";
-  if (c === "f") {
+  if (kind === "fed") {
     sub = `Top federal bracket reached: ${each(y => rateFmt(y.f.marg))}`;
     if (p.qc) sub += `. After the ${rateFmt(F.quebecAbatement)} Quebec abatement`;
-  } else if (c === "p") {
+  } else if (kind === "prov") {
     sub = `Top ${p.n} bracket reached: ${each(y => rateFmt(y.pr.marg))}`;
     const { surtax, provReductions } = r.breakdown;
     if (surtax > 0.5) sub += `. Includes ${money(surtax)} ${p.n} surtax`;
@@ -1075,7 +993,7 @@ function segTip(p: ProvView, r: Result, c: Seg) {
       sub += `. Includes temporary deficit reduction levy: ${each(y => money(y.breakdown.provincialLevy))}`;
     if (provReductions > 0.5)
       sub += `. After ${money(provReductions)} of ${p.c === "BC" ? "BC tax reduction" : "Ontario tax reduction and LIFT credit"}`;
-  } else if (c === "y") {
+  } else if (kind === "payroll") {
     const t = r.breakdown.payroll;
     sub = [
       `${p.qc ? "QPP" : "CPP"} ${money(t.cpp)}`,
@@ -1088,20 +1006,20 @@ function segTip(p: ProvView, r: Result, c: Seg) {
     ]
       .filter(Boolean)
       .join(" · ");
-  } else if (c === "w") {
+  } else if (kind === "wh") {
     sub = `Withheld abroad on foreign dividends; ${money(r.breakdown.ftc)} of it is credited back against Canadian tax`;
-  } else if (c === "s") {
+  } else if (kind === "sales") {
     sub = `${p.d.salesTax.label} on ${money(effSpend())} a month of taxable spending`;
-  } else if (c === "h") {
+  } else if (kind === "property") {
     sub =
       p.c === home && hasPropertyBill()
         ? `${money(r.property)} annual property tax (your bill)`
         : `${propRateFmt(r.propRate, p.c)} on a ${money(ownedValue())} home${p.c === home && propOverride != null ? " (your rate)" : ` (${p.d.propertyTax.city} rate)`}`;
-  } else if (c === "g") {
+  } else if (kind === "fuel") {
     sub = `${fuelParts(p, r)}, averaged over ${YEAR}`;
-  } else if (c === "c") {
+  } else if (kind === "carbon") {
     sub = `Gasoline ${money(r.carbon?.gasoline ?? 0)} at ${cents(r.carbon?.perLitre ?? 0)} a litre, averaged over ${YEAR}; estimated household heating ${money(r.carbon?.heating ?? 0)}. Cash rebates are included in benefits and credits`;
-  } else if (c === "ben") {
+  } else if (kind === "benefits") {
     const parts: string[] = [];
     if (r.ccb > 0.5) parts.push(`Canada Child Benefit ${money(r.ccb)}`);
     if (r.provBen > 0.5) parts.push(`${p.d.childBenefit?.name ?? "Provincial child benefit"} ${money(r.provBen)}`);
@@ -1114,9 +1032,43 @@ function segTip(p: ProvView, r: Result, c: Seg) {
       parts.push(`Tax-free OAS one-time payment ${money(r.breakdown.publicPensionTaxFreePayments)}`);
     sub = `${parts.join(" · ")}. Netted off the tax above`;
   }
-  return `<b>${p.n} · ${SEG_NAMES[c]}</b><span class="t-num">${c === "ben" ? "−" : ""}${money(amt)} a year · ${pct(share)} of income</span>
-    <span class="t-sub">${sub}.</span>
-    <span class="t-sub t-num">Net total: ${money(r.total)} · ${pct(r.avg)} of income</span>`;
+  return sub;
+}
+
+function provinceColumn({ p, r }: Row): ChartColumn {
+  return {
+    id: `col-${p.c}`,
+    code: p.c,
+    label: p.c,
+    name: p.n,
+    income: r.cash,
+    tax: r.total,
+    rate: r.avg,
+    gross: r.gross,
+    afterTax: r.breakdown.left,
+    breakdown: {
+      fed: r.fed,
+      prov: r.prov,
+      payroll: r.payroll,
+      wh: r.wh,
+      sales: r.sales,
+      property: r.property,
+      fuel: fuelAmt(r),
+      carbon: carbonAmt(r),
+      benefits: -r.benefits,
+    },
+    province: {
+      marginal: r.marg,
+      quebec: p.qc,
+      base: r.base,
+      role: p.c === home ? "home" : p.c === dest ? "dest" : undefined,
+      benefitLabel:
+        r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments
+          ? "benefits and credits"
+          : "child benefits",
+      note: kind => provinceSegmentNote(p, r, kind),
+    },
+  };
 }
 
 // Tax breakdown: the stacked components lead beside the desktop editor; on phones, where the plot is pinned above the
@@ -1339,6 +1291,12 @@ async function renderPage(revision: number) {
   qs($("single-year-header"), ".chart-heading").hidden = !nationwide;
   $("home-score").hidden = $("dest-score").hidden = !nationwide;
   $("cmp-eyebrow").hidden = resultsView !== "detail";
+  const chartHost = $(historyOpen ? "history-chart" : "province-view");
+  if ($("chart-surface").parentElement !== chartHost) {
+    hideTip();
+    chartOptions.open = false;
+    chartHost.append($("chart-surface"));
+  }
   $("history-view").hidden = !historyOpen;
   $("province-view").hidden = !nationwide;
   $("detail").hidden = resultsView !== "detail";
@@ -1440,160 +1398,73 @@ async function renderPage(revision: number) {
     const { answer } = lastProvinceCalculation;
     res = P.map((p, i) => ({ p, r: answer.results[i].r }));
   }
-  if (historyOpen)
-    renderHistory(
-      inputForHistory,
-      retirements,
-      home,
-      historyMode,
-      people.some(p => p.selfEmployment !== undefined),
-      selfEmploymentGate(
-        retirementPeople(years[availableYears[0]]),
-        years[availableYears[0]],
-        selfEmploymentYears(Object.values(years)),
-      ),
-      people.some(p => p.retirementIncome !== undefined),
-      seniorGate(
-        retirementPeople(years[availableYears[0]]),
-        years[availableYears[0]],
-        seniorYears(Object.values(years)),
-        retirements.some(retirementActive),
-      ),
-      people.some(hasPublicPensions),
-      publicPensionGate(
-        retirementPeople(years[availableYears[0]]),
-        years[availableYears[0]],
-        publicPensionYears(Object.values(years)),
-      ),
-      seniorBenefitsForHistory,
-      [
-        seniorBenefitGate(visibleBenefitDrafts(latest), latest, seniorBenefitYears(Object.values(years)), retirements),
-        hiddenAllowanceForHistory
-          ? `${hiddenAllowanceNote} History limits the comparison to years with GIS and Allowance data so those programs can use the saved value.`
-          : "",
-      ]
-        .filter(Boolean)
-        .join(" "),
-      historyResult,
-    );
+  const historyColumns = historyOpen
+    ? renderHistory(
+        inputForHistory,
+        retirements,
+        home,
+        historyMode,
+        people.some(p => p.selfEmployment !== undefined),
+        selfEmploymentGate(
+          retirementPeople(years[availableYears[0]]),
+          years[availableYears[0]],
+          selfEmploymentYears(Object.values(years)),
+        ),
+        people.some(p => p.retirementIncome !== undefined),
+        seniorGate(
+          retirementPeople(years[availableYears[0]]),
+          years[availableYears[0]],
+          seniorYears(Object.values(years)),
+          retirements.some(retirementActive),
+        ),
+        people.some(hasPublicPensions),
+        publicPensionGate(
+          retirementPeople(years[availableYears[0]]),
+          years[availableYears[0]],
+          publicPensionYears(Object.values(years)),
+        ),
+        seniorBenefitsForHistory,
+        [
+          seniorBenefitGate(
+            visibleBenefitDrafts(latest),
+            latest,
+            seniorBenefitYears(Object.values(years)),
+            retirements,
+          ),
+          hiddenAllowanceForHistory
+            ? `${hiddenAllowanceNote} History limits the comparison to years with GIS and Allowance data so those programs can use the saved value.`
+            : "",
+        ]
+          .filter(Boolean)
+          .join(" "),
+        historyResult,
+      )
+    : undefined;
   const usd = metric === "usd";
   const afterTax = metric === "after-tax";
-  const showStack = composition.checked && !afterTax;
+  const showStack = (historyOpen || composition.checked) && !afterTax;
   $("results").classList.toggle("net-view", !showStack);
   $("results").classList.toggle("after-tax-view", afterTax);
   $("province-view").setAttribute("aria-label", afterTax ? "After-tax income by province" : "Blended rate by province");
-  $("breakdown-option").hidden = afterTax;
+  $("breakdown-option").hidden = afterTax || historyOpen;
+  $("chart-sort").hidden = $("chart-history").hidden = $("pin-scores").hidden = historyOpen;
   $("after-tax-breakdown-note").hidden = !afterTax;
   const rankLabel = afterTax ? "Best first" : "Lowest first";
   $("sort-rate").textContent = rankLabel;
   const measure = afterTax ? "Annual after-tax income" : usd ? "Annual net tax" : "Net share of income";
   const display = showStack ? "Tax components" : measure;
-  $("plot-caption").textContent = `${display} · ${YEAR} · ${sort === "rate" ? rankLabel : "West to east"}`;
+  $("plot-caption").textContent = historyOpen
+    ? measure
+    : `${display} · ${YEAR} · ${sort === "rate" ? rankLabel : "West to east"}`;
   const val = (r: Result) => (afterTax ? r.breakdown.left : usd ? r.total : r.avg);
-  const top = (r: Result) => (usd ? r.gross : r.grossAvg); // height of a tax breakdown column
-  // Include both zero and the most negative bar, if any.
-  let lo = 0,
-    hi: number,
-    ticks: number[] = [];
-  const minNet = Math.min(0, ...res.map(x => val(x.r)));
-  if (usd || afterTax) {
-    const maxValue = Math.max(1, ...res.map(x => (afterTax ? val(x.r) : x.r.gross)));
-    const step =
-      [500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000].find(
-        st => Math.ceil((maxValue * 1.04) / st) + Math.ceil((-minNet * 1.04) / st) <= 6,
-      ) || (afterTax ? Math.max(1e6, 10 ** Math.ceil(Math.log10((maxValue - minNet) / 4))) : 1e6);
-    hi = Math.ceil((maxValue * 1.04) / step) * step;
-    lo = -Math.ceil((-minNet * 1.04) / step) * step;
-    for (let t = lo; t <= hi + 1e-6; t += step) ticks.push(t);
-  } else {
-    hi = axisMax(Math.max(...res.map(x => x.r.grossAvg)));
-    lo = minNet < 0 ? -Math.ceil((-minNet + 0.01) * 10) / 10 : 0;
-    for (let i = Math.round(lo * 10); i <= Math.round(hi * 10); i++) ticks.push(i / 10);
-    if (hi - ticks[ticks.length - 1] > 0.051) ticks.push(hi); // skip an end label that would crowd the last 10% mark
-  }
-  const span = hi - lo,
-    pos = (v: number) => ((v - lo) / span) * 100;
-  const yLabel = (t: number) => {
-    if (afterTax) return compactTick.format(t).replace("-", "−");
-    if (Math.abs(t) < 1e-9) return usd ? "$0" : "0%";
-    const sign = t < 0 ? "−" : "";
-    return usd ? sign + kMoney(Math.abs(t)) : `${sign}${Math.round(Math.abs(t) * 100)}%`;
-  };
-  $("cc-y").innerHTML =
-    ticks.map(t => `<span style="top:calc(var(--plot-h) * ${1 - (t - lo) / span})">${yLabel(t)}</span>`).join("") +
-    `<span class="key" style="top:calc(var(--plot-h) + 24px + var(--flag-row))">marg.</span>`;
-  $("cc-grid").innerHTML = ticks
-    .map(t => `<i class="${Math.abs(t) < 1e-9 ? "base" : ""}" style="bottom:${pos(t)}%"></i>`)
-    .join("");
-
   // Lower tax or higher after-tax income first, with west-to-east ties.
   const direction = afterTax ? -1 : 1;
   const order = [...res].sort((a, b) => (sort === "rate" ? direction * (val(a.r) - val(b.r)) : 0) || a.p.geo - b.p.geo);
-  let longestNegativeLabel = 0;
-  order.forEach(({ p, r }) => {
-    const el = $(`col-${p.c}`);
-    colsEl.appendChild(el);
-    const net = val(r);
-    const netBar = qs(el, ".net-bar");
-    netBar.style.bottom = `${pos(Math.min(0, net))}%`;
-    netBar.style.height = `${(Math.abs(net) / span) * 100}%`;
-    const description = afterTax
-      ? `${p.n} · Total income ${money(r.cash)} · Net tax ${money(r.total)} · After-tax income ${money(net)}`
-      : `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
-    const inspect = qs(el, ".code");
-    inspect.setAttribute("aria-label", `${p.c}${p.qc ? "†" : ""} · ${description}`);
-    segTips.set(inspect, description);
-    segTips.set(netBar, description);
-    if (!afterTax) {
-      const stack = qs(el, ".stack");
-      stack.style.bottom = `${pos(0)}%`;
-      stack.style.height = `${(Math.max(0, top(r)) / span) * 100}%`;
-      let last: Seg = "f";
-      SEG_KEYS.forEach(c => {
-        const seg = qs(el, `.${c}`),
-          v = segAmt(r, c);
-        seg.style.height = `${r.gross > 0 ? (v / r.gross) * 100 : 0}%`;
-        segTips.set(seg, segTip(p, r, c));
-        if (v > 0.5) last = c;
-      });
-      for (const c of SEG_KEYS) qs(el, `.${c}`).classList.toggle("end", c === last);
-      // Benefits are a band from the net level up to the top of the column.
-      const ben = qs(el, ".ben");
-      ben.style.bottom = `${pos(net)}%`;
-      ben.style.height = `${((top(r) - net) / span) * 100}%`;
-      ben.hidden = r.benefits < 0.5;
-      segTips.set(ben, segTip(p, r, "ben"));
-    }
-    const cv = qs(el, ".cv");
-    cv.textContent = afterTax
-      ? `${net < 0 ? "−" : ""}${narrowPlot ? "" : "$"}${compactAmount.format(Math.abs(net))}`
-      : narrowPlot
-        ? usd
-          ? `${(r.total < 0 ? "−" : "") + Math.round(Math.abs(r.total) / 1000)}k`
-          : (r.avg * 100).toFixed(1)
-        : usd
-          ? r.total < 0
-            ? `−${kMoney(-r.total)}`
-            : kMoney(r.total)
-          : pct(r.avg);
-    // Negative labels follow the lower end of the bar or benefit band.
-    const negative = net < 0;
-    cv.classList.toggle("is-negative", negative);
-    const labelTop = showStack ? top(r) : net;
-    cv.style.setProperty("--value-position", `${pos(negative ? net : Math.max(0, labelTop))}%`);
-    if (negative) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);
-    qs(el, ".cm").textContent = narrowPlot ? (r.marg * 100).toFixed(1) : pct(r.marg);
-    el.classList.toggle("is-home", p.c === home);
-    el.classList.toggle("is-dest", p.c === dest);
-    qs(el, ".tag").textContent = p.c === home ? "home" : p.c === dest ? "dest." : "";
-    const roleLabel = p.c === home ? " (home)" : p.c === dest ? " (destination)" : "";
-    const summary = afterTax
-      ? `after-tax income ${money(net)}`
-      : `net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`;
-    el.setAttribute("aria-label", `${p.n}${roleLabel}: ${summary}`);
-  });
-  chartEl.style.setProperty("--negative-label-length", String(longestNegativeLabel));
-  if (tipFor && segTips.get(tipFor) && tipFor.closest(".col")) showTip(tipFor); // keep an open segment tip current
+  const columns = historyColumns ?? order.map(provinceColumn);
+  renderChart(columns, metric, showStack, narrowPlot);
+  $("chart-surface").hidden = columns.length === 0;
+  if (tipFor && !tipFor.isConnected) hideTip();
+  else if (tipFor && chartTips.has(tipFor) && tipFor.closest(".col")) showTip(tipFor);
 
   const two = people.length === 2,
     x = counted();
@@ -1628,12 +1499,13 @@ async function renderPage(revision: number) {
     setAside && "Manual dividends not counted",
   ].filter(Boolean);
   $("invest-sum").textContent = investParts.length ? investParts.join(" · ") : "none added";
-  $("legend-wh").hidden = !(enginePeople().some(y => y.fd > 0) && whRate > 0);
-  $("legend-sales").hidden = !(effSpend() > 0);
-  $("legend-prop").hidden = !(ownedValue() > 0);
-  $("legend-fuel").hidden = !res.some(y => fuelAmt(y.r) > 0.5);
-  $("legend-carbon").hidden = !res.some(y => carbonAmt(y.r) > 0.5);
-  $("legend-ben").hidden = !anyBen;
+  const hasSegment = (key: SegmentKey) => columns.some(col => Math.abs(col.breakdown[key]) > 0.5);
+  $("legend-wh").hidden = historyOpen ? !hasSegment("wh") : !(enginePeople().some(y => y.fd > 0) && whRate > 0);
+  $("legend-sales").hidden = historyOpen ? !hasSegment("sales") : !(effSpend() > 0);
+  $("legend-prop").hidden = historyOpen ? !hasSegment("property") : !(ownedValue() > 0);
+  $("legend-fuel").hidden = !hasSegment("fuel");
+  $("legend-carbon").hidden = !hasSegment("carbon");
+  $("legend-ben").hidden = !hasSegment("benefits");
   // Refundable credits panel: the home province's credits
   $<HTMLInputElement>("cred-toggle").checked = useCredits;
   $("cred-state").textContent = useCredits ? "Netted off tax" : "Not counted";
@@ -2864,7 +2736,7 @@ let tipPageScroll = [0, 0]; // document scroll offsets when the tip opened
 function showTip(btn: HTMLElement) {
   if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
-  const seg = segTips.get(btn);
+  const seg = chartTips.get(btn);
   if (seg) tip.innerHTML = seg;
   else tip.textContent = btn.dataset.tip ?? "";
   tip.hidden = false;

@@ -235,7 +235,8 @@ export const SELF_EMPLOYMENT_STEPS = [
         ["2026"],
       );
       await p.click("#history-real");
-      assert.match(await p.textContent("#history-rows"), /No year in this view covers/);
+      assert.ok(await p.locator("#history-empty").isVisible());
+      assert.match(await p.textContent("#history-empty"), /No year in this view covers/);
     },
   ],
   [

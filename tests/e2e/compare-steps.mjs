@@ -101,4 +101,11 @@ export const COMPARE_STEPS = [
       }
     },
   ],
+  [
+    "detailed comparison",
+    async p => {
+      const detail = p.locator("#view-detail");
+      if (await detail.count()) await detail.click();
+    },
+  ],
 ];
