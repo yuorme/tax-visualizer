@@ -11,7 +11,7 @@ say so in the dispatch.
 ## Claude subagents
 `.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
 brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
-so rules go there. Use `coder` for Claude's coder rows and Codex's fallback, `data-collector` for the data fallback and
+so rules go there. Use `coder` as the fallback for Codex's coder rows, `data-collector` for the data fallback and
 `reviewer` for Claude's reviews. Pass `model` and `effort` on every Agent call from AGENTS.md's tier table.
 
 ## Dispatching Codex
