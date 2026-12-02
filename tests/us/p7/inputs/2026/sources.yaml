@@ -1,0 +1,71 @@
+# P7 payroll projection. Unused contract fields explicitly unavailable. See imports.json.
+p4-ne-ny-disability:
+  label: p4-ne-ny-disability
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-2026:
+  label: p4-ne-ny-pfl-2026
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-leave:
+  label: "Vacation and Sick Leave: no mandated private-sector paid leave"
+  publisher: Texas Workforce Commission
+  url: https://efte.twc.texas.gov/vacation_and_sick_leave.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-ui:
+  label: "Unemployment Benefits Handbook: employers pay; employees do not contribute"
+  publisher: Texas Workforce Commission
+  url: https://www.twc.texas.gov/files/jobseekers/unemployment-benefits-handbook-twc.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll:
+  label: Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+  publisher: California EDD
+  url: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll-overview:
+  label: Payroll Taxes Resources
+  publisher: California EDD
+  url: https://edd.ca.gov/payroll_taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-wages:
+  label: "Info Sheet: Taxbility of Employee Benefits (DE 231EB) Rev. 12 (6-17)"
+  publisher: California EDD
+  url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231eb.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p7-dc-pfl:
+  label: "About the DC Office of Paid Family Leave: employer-only funding"
+  publisher: DC Department of Employment Services
+  url: https://does.dc.gov/page/about-dc-office-paid-family-leave
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p7-dc-pfl-2026:
+  label: "2026 Program Changes: employee contributions remain zero"
+  publisher: DC DOES Office of Paid Family Leave
+  url: https://dcpaidfamilyleave.dc.gov/program-updates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p7-fixture-scaffold:
+  label: P7 unused fixture scaffolding; not evidence of tax coverage
+  publisher: Provincial Tax Compare test fixtures
+  url: https://github.com/yuorme/tax-visualizer/blob/feat/427-us-payroll-engine/docs/verification/2026/us/p7.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
