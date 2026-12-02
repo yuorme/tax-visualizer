@@ -1,0 +1,65 @@
+Title: Census Vintage 2025 taxable city populations and county parts
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+Fetched: 2026-12-02
+SHA-256 of the original: e3508f5201465913476d4ddf91740f191f7977c9f2614a2a7e30b5fd22027934
+Extraction: original identifying columns and 2025 population; summary levels 157 county-parts and 162 city totals for all 24 Michigan income-tax cities, Kansas City MO and St. Louis MO. No numeric transformations.
+
+SUMLEV,STATE,COUNTY,PLACE,COUSUB,NAME,POPESTIMATE2025
+162,26,000,00980,00000,Albion city,7474
+162,26,000,05920,00000,Battle Creek city,52021
+162,26,000,07520,00000,Benton Harbor city,8803
+162,26,000,08300,00000,Big Rapids city,8623
+162,26,000,22000,00000,Detroit city,649095
+162,26,000,24120,00000,East Lansing city,49355
+162,26,000,29000,00000,Flint city,79306
+162,26,000,34000,00000,Grand Rapids city,201183
+162,26,000,34640,00000,Grayling city,1969
+162,26,000,36280,00000,Hamtramck city,27261
+162,26,000,38180,00000,Highland Park city,8248
+162,26,000,39720,00000,Hudson city,2347
+162,26,000,40860,00000,Ionia city,12208
+162,26,000,41420,00000,Jackson city,31022
+162,26,000,46000,00000,Lansing city,113884
+162,26,000,46040,00000,Lapeer city,9201
+162,26,000,56320,00000,Muskegon city,37224
+162,26,000,56360,00000,Muskegon Heights city,9770
+162,26,000,65440,00000,Pontiac city,62077
+162,26,000,65820,00000,Port Huron city,28273
+162,26,000,65860,00000,Portland city,3770
+162,26,000,70520,00000,Saginaw city,42863
+162,26,000,75700,00000,Springfield city,5246
+162,26,000,82960,00000,Walker city,25881
+157,26,021,07520,00000,Benton Harbor city,8803
+157,26,025,00980,00000,Albion city,7474
+157,26,025,05920,00000,Battle Creek city,52021
+157,26,025,75700,00000,Springfield city,5246
+157,26,037,24120,00000,East Lansing city (pt.),2451
+157,26,037,46000,00000,Lansing city (pt.),0
+157,26,039,34640,00000,Grayling city,1969
+157,26,045,46000,00000,Lansing city (pt.),5113
+157,26,049,29000,00000,Flint city,79306
+157,26,065,24120,00000,East Lansing city (pt.),46904
+157,26,065,46000,00000,Lansing city (pt.),108771
+157,26,067,40860,00000,Ionia city,12208
+157,26,067,65860,00000,Portland city,3770
+157,26,075,41420,00000,Jackson city,31022
+157,26,081,34000,00000,Grand Rapids city,201183
+157,26,081,82960,00000,Walker city,25881
+157,26,087,46040,00000,Lapeer city,9201
+157,26,091,39720,00000,Hudson city,2347
+157,26,107,08300,00000,Big Rapids city,8623
+157,26,121,56320,00000,Muskegon city,37224
+157,26,121,56360,00000,Muskegon Heights city,9770
+157,26,125,65440,00000,Pontiac city,62077
+157,26,145,70520,00000,Saginaw city,42863
+157,26,147,65820,00000,Port Huron city,28273
+157,26,163,22000,00000,Detroit city,649095
+157,26,163,36280,00000,Hamtramck city,27261
+157,26,163,38180,00000,Highland Park city,8248
+162,29,000,38000,00000,Kansas City city,521220
+162,29,000,65000,00000,St. Louis city,278144
+157,29,037,38000,00000,Kansas City city (pt.),99
+157,29,047,38000,00000,Kansas City city (pt.),144263
+157,29,095,38000,00000,Kansas City city (pt.),320794
+157,29,165,38000,00000,Kansas City city (pt.),56064
+157,29,510,65000,00000,St. Louis city,278144

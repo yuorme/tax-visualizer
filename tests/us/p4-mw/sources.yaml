@@ -593,3 +593,115 @@ p4-mw-local-inventory:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-mi-withholding:
+  label: Michigan Treasury 2026 income withholding parameters
+  publisher: Michigan Department of Treasury
+  url: https://www.michigan.gov/taxes/business-taxes/withholding/calendar-year-tax-information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-usda:
+  label: Michigan State Income Tax Withholding
+  publisher: USDA National Finance Center
+  url: https://help.nfc.usda.gov/bulletins/2026/1781704387.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-guide:
+  label: TAXPAYER’S GUIDETAXPAYER’S GUIDE
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/publications/TaxpayerGuide.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-homestead-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-520
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-homestead-formula:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-522
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-resource-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-508
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-resource-definition:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-510
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-cpi:
+  label: BLS Consumer Expenditures 2025, CPI technical note
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-value:
+  label: Property Notice Information
+  publisher: City of Grand Rapids
+  url: https://www.grandrapidsmi.gov/departments/assessor/real-property-tax/property-notice-information/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-fuel-law:
+  label: Michigan Legislature
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-207-1008
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-comparison:
+  label: Other Michigan Cities with Income Tax
+  publisher: City of Grand Rapids
+  url: https://www.grandrapidsmi.gov/departments/fiscal-services/income-tax/other-michigan-cities-with-income-tax/
+  vintage: current
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-saginaw:
+  label: "MAIL TO:"
+  publisher: City of Saginaw
+  url: https://www.saginaw-mi.com/DocumentCenter/View/4689/SagIns1040---2025?bidId=
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-battle-creek:
+  label: TAX RATES AND
+  publisher: City of Battle Creek
+  url: https://www.battlecreekmi.gov/DocumentCenter/View/18605/2025-Battle-Creek-1040-Part-2-Attachments-PDF
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-ionia:
+  label: 2011 Tax Book.pmd
+  publisher: City of Ionia
+  url: https://ci.ionia.mi.us/DocumentCenter/View/2311/Employer-Withholding-Tax-Forms-and-Instructions-2026-PDF
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mi-city-east-lansing:
+  label: Income Tax
+  publisher: City of East Lansing
+  url: https://www.cityofeastlansing.com/1812/Income-Tax
+  vintage: current
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-place-2025:
+  label: Census Vintage 2025 taxable city populations and county parts
+  publisher: U.S. Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

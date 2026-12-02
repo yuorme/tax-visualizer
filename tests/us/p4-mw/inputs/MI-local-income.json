@@ -1,0 +1,2171 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MI",
+  "sources": {
+    "p4-mw-county-2025": {
+      "label": "county-2025",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-place-2025": {
+      "label": "Census Vintage 2025 taxable city populations and county parts",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mi-city-comparison": {
+      "label": "Other Michigan Cities with Income Tax",
+      "publisher": "City of Grand Rapids",
+      "url": "https://www.grandrapidsmi.gov/departments/fiscal-services/income-tax/other-michigan-cities-with-income-tax/",
+      "vintage": "current",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mi-city-battle-creek": {
+      "label": "TAX RATES AND",
+      "publisher": "City of Battle Creek",
+      "url": "https://www.battlecreekmi.gov/DocumentCenter/View/18605/2025-Battle-Creek-1040-Part-2-Attachments-PDF",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-mw-mi-city-saginaw": {
+      "label": "MAIL TO:",
+      "publisher": "City of Saginaw",
+      "url": "https://www.saginaw-mi.com/DocumentCenter/View/4689/SagIns1040---2025?bidId=",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-mw-county-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    },
+    {
+      "source": "p4-mw-place-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-place-2025.txt",
+      "sha256": "2f01820d5268b44af25f4f540d2190ae63f28a31330a54a2cdb2e02088f07cb1"
+    },
+    {
+      "source": "p4-mw-mi-city-comparison",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mi-city-comparison.txt",
+      "sha256": "9b56c7ccf41bf9d7e384a57ec2fc93b986f74cd2b7f6b314d543ca7782db186e"
+    },
+    {
+      "source": "p4-mw-mi-city-battle-creek",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mi-city-battle-creek.txt",
+      "sha256": "f9e9356ba88e2bb5efc2bf2d5bbe3d75daf27fc37d26a87561c305dcc172acd9"
+    },
+    {
+      "source": "p4-mw-mi-city-saginaw",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mi-city-saginaw.txt",
+      "sha256": "8feb38702135fac93d28fdac76076366151060d3c138035467e7ee40e0a947b7"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-mw-mi-city-comparison"
+  },
+  "populationSource": "p4-mw-county-2025",
+  "statePopulation": 10127884,
+  "counties": [
+    {
+      "id": "mi-001",
+      "residents": 10556,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-001-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-003",
+      "residents": 8641,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-003-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-005",
+      "residents": 123188,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-005-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-007",
+      "residents": 28853,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-007-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-009",
+      "residents": 24698,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-009-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-011",
+      "residents": 15068,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-011-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-013",
+      "residents": 8169,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-013-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-015",
+      "residents": 63991,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-015-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-017",
+      "residents": 102123,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-017-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-019",
+      "residents": 18568,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-019-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-021",
+      "residents": 152444,
+      "places": [
+        {
+          "id": "mi-021-07520-place",
+          "source": "p4-mw-place-2025",
+          "residents": 8803,
+          "areaIds": [
+            "mi-021-07520"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-021-07520",
+          "levyKeys": [
+            "mi-benton-harbor"
+          ]
+        },
+        {
+          "id": "mi-021-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-023",
+      "residents": 45993,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-023-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-025",
+      "residents": 133408,
+      "places": [
+        {
+          "id": "mi-025-00980-place",
+          "source": "p4-mw-place-2025",
+          "residents": 7474,
+          "areaIds": [
+            "mi-025-00980"
+          ]
+        },
+        {
+          "id": "mi-025-05920-place",
+          "source": "p4-mw-place-2025",
+          "residents": 52021,
+          "areaIds": [
+            "mi-025-05920"
+          ]
+        },
+        {
+          "id": "mi-025-75700-place",
+          "source": "p4-mw-place-2025",
+          "residents": 5246,
+          "areaIds": [
+            "mi-025-75700"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-025-00980",
+          "levyKeys": [
+            "mi-albion"
+          ]
+        },
+        {
+          "id": "mi-025-05920",
+          "levyKeys": [
+            "mi-battle-creek"
+          ]
+        },
+        {
+          "id": "mi-025-75700",
+          "levyKeys": [
+            "mi-springfield"
+          ]
+        },
+        {
+          "id": "mi-025-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-027",
+      "residents": 51677,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-027-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-029",
+      "residents": 26036,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-029-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-031",
+      "residents": 25793,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-031-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-033",
+      "residents": 36081,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-033-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-035",
+      "residents": 31543,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-035-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-037",
+      "residents": 80432,
+      "places": [
+        {
+          "id": "mi-037-24120-place",
+          "source": "p4-mw-place-2025",
+          "residents": 2451,
+          "areaIds": [
+            "mi-037-24120"
+          ]
+        },
+        {
+          "id": "mi-037-46000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 0,
+          "areaIds": [
+            "mi-037-46000"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-037-24120",
+          "levyKeys": [
+            "mi-east-lansing"
+          ]
+        },
+        {
+          "id": "mi-037-46000",
+          "levyKeys": [
+            "mi-lansing"
+          ]
+        },
+        {
+          "id": "mi-037-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-039",
+      "residents": 13722,
+      "places": [
+        {
+          "id": "mi-039-34640-place",
+          "source": "p4-mw-place-2025",
+          "residents": 1969,
+          "areaIds": [
+            "mi-039-34640"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-039-34640",
+          "levyKeys": [
+            "mi-grayling"
+          ]
+        },
+        {
+          "id": "mi-039-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-041",
+      "residents": 36582,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-041-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-043",
+      "residents": 25827,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-043-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-045",
+      "residents": 109581,
+      "places": [
+        {
+          "id": "mi-045-46000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 5113,
+          "areaIds": [
+            "mi-045-46000"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-045-46000",
+          "levyKeys": [
+            "mi-lansing"
+          ]
+        },
+        {
+          "id": "mi-045-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-047",
+      "residents": 33775,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-047-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-049",
+      "residents": 401093,
+      "places": [
+        {
+          "id": "mi-049-29000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 79306,
+          "areaIds": [
+            "mi-049-29000"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-049-29000",
+          "levyKeys": [
+            "mi-flint"
+          ]
+        },
+        {
+          "id": "mi-049-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-051",
+      "residents": 26077,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-051-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-053",
+      "residents": 14285,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-053-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-055",
+      "residents": 96729,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-055-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-057",
+      "residents": 41190,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-057-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-059",
+      "residents": 45738,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-059-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-061",
+      "residents": 37842,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-061-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-063",
+      "residents": 30530,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-063-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-065",
+      "residents": 289709,
+      "places": [
+        {
+          "id": "mi-065-24120-place",
+          "source": "p4-mw-place-2025",
+          "residents": 46904,
+          "areaIds": [
+            "mi-065-24120"
+          ]
+        },
+        {
+          "id": "mi-065-46000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 108771,
+          "areaIds": [
+            "mi-065-46000"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-065-24120",
+          "levyKeys": [
+            "mi-east-lansing"
+          ]
+        },
+        {
+          "id": "mi-065-46000",
+          "levyKeys": [
+            "mi-lansing"
+          ]
+        },
+        {
+          "id": "mi-065-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-067",
+      "residents": 66557,
+      "places": [
+        {
+          "id": "mi-067-40860-place",
+          "source": "p4-mw-place-2025",
+          "residents": 12208,
+          "areaIds": [
+            "mi-067-40860"
+          ]
+        },
+        {
+          "id": "mi-067-65860-place",
+          "source": "p4-mw-place-2025",
+          "residents": 3770,
+          "areaIds": [
+            "mi-067-65860"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-067-40860",
+          "levyKeys": [
+            "mi-ionia"
+          ]
+        },
+        {
+          "id": "mi-067-65860",
+          "levyKeys": [
+            "mi-portland"
+          ]
+        },
+        {
+          "id": "mi-067-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-069",
+      "residents": 25266,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-069-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-071",
+      "residents": 11757,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-071-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-073",
+      "residents": 64691,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-073-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-075",
+      "residents": 159552,
+      "places": [
+        {
+          "id": "mi-075-41420-place",
+          "source": "p4-mw-place-2025",
+          "residents": 31022,
+          "areaIds": [
+            "mi-075-41420"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-075-41420",
+          "levyKeys": [
+            "mi-jackson"
+          ]
+        },
+        {
+          "id": "mi-075-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-077",
+      "residents": 263795,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-077-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-079",
+      "residents": 18693,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-079-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-081",
+      "residents": 675232,
+      "places": [
+        {
+          "id": "mi-081-34000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 201183,
+          "areaIds": [
+            "mi-081-34000"
+          ]
+        },
+        {
+          "id": "mi-081-82960-place",
+          "source": "p4-mw-place-2025",
+          "residents": 25881,
+          "areaIds": [
+            "mi-081-82960"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-081-34000",
+          "levyKeys": [
+            "mi-grand-rapids"
+          ]
+        },
+        {
+          "id": "mi-081-82960",
+          "levyKeys": [
+            "mi-walker"
+          ]
+        },
+        {
+          "id": "mi-081-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-083",
+      "residents": 2186,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-083-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-085",
+      "residents": 13182,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-085-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-087",
+      "residents": 89516,
+      "places": [
+        {
+          "id": "mi-087-46040-place",
+          "source": "p4-mw-place-2025",
+          "residents": 9201,
+          "areaIds": [
+            "mi-087-46040"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-087-46040",
+          "levyKeys": [
+            "mi-lapeer"
+          ]
+        },
+        {
+          "id": "mi-087-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-089",
+      "residents": 22982,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-089-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-091",
+      "residents": 97779,
+      "places": [
+        {
+          "id": "mi-091-39720-place",
+          "source": "p4-mw-place-2025",
+          "residents": 2347,
+          "areaIds": [
+            "mi-091-39720"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-091-39720",
+          "levyKeys": [
+            "mi-hudson"
+          ]
+        },
+        {
+          "id": "mi-091-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-093",
+      "residents": 197315,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-093-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-095",
+      "residents": 6339,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-095-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-097",
+      "residents": 11236,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-097-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-099",
+      "residents": 886221,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-099-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-101",
+      "residents": 25656,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-101-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-103",
+      "residents": 68064,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-103-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-105",
+      "residents": 29040,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-105-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-107",
+      "residents": 42320,
+      "places": [
+        {
+          "id": "mi-107-08300-place",
+          "source": "p4-mw-place-2025",
+          "residents": 8623,
+          "areaIds": [
+            "mi-107-08300"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-107-08300",
+          "levyKeys": [
+            "mi-big-rapids"
+          ]
+        },
+        {
+          "id": "mi-107-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-109",
+      "residents": 22941,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-109-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-111",
+      "residents": 83754,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-111-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-113",
+      "residents": 15274,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-113-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-115",
+      "residents": 156004,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-115-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-117",
+      "residents": 69406,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-117-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-119",
+      "residents": 9842,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-119-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-121",
+      "residents": 177901,
+      "places": [
+        {
+          "id": "mi-121-56320-place",
+          "source": "p4-mw-place-2025",
+          "residents": 37224,
+          "areaIds": [
+            "mi-121-56320"
+          ]
+        },
+        {
+          "id": "mi-121-56360-place",
+          "source": "p4-mw-place-2025",
+          "residents": 9770,
+          "areaIds": [
+            "mi-121-56360"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-121-56320",
+          "levyKeys": [
+            "mi-muskegon"
+          ]
+        },
+        {
+          "id": "mi-121-56360",
+          "levyKeys": [
+            "mi-muskegon-heights"
+          ]
+        },
+        {
+          "id": "mi-121-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-123",
+      "residents": 51622,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-123-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-125",
+      "residents": 1288337,
+      "places": [
+        {
+          "id": "mi-125-65440-place",
+          "source": "p4-mw-place-2025",
+          "residents": 62077,
+          "areaIds": [
+            "mi-125-65440"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-125-65440",
+          "levyKeys": [
+            "mi-pontiac"
+          ]
+        },
+        {
+          "id": "mi-125-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-127",
+      "residents": 27177,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-127-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-129",
+      "residents": 21121,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-129-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-131",
+      "residents": 5823,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-131-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-133",
+      "residents": 23516,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-133-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-135",
+      "residents": 8723,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-135-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-137",
+      "residents": 26080,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-137-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-139",
+      "residents": 308459,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-139-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-141",
+      "residents": 13128,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-141-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-143",
+      "residents": 23914,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-143-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-145",
+      "residents": 187688,
+      "places": [
+        {
+          "id": "mi-145-70520-place",
+          "source": "p4-mw-place-2025",
+          "residents": 42863,
+          "areaIds": [
+            "mi-145-70520"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-145-70520",
+          "levyKeys": [
+            "mi-saginaw"
+          ]
+        },
+        {
+          "id": "mi-145-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-147",
+      "residents": 160486,
+      "places": [
+        {
+          "id": "mi-147-65820-place",
+          "source": "p4-mw-place-2025",
+          "residents": 28273,
+          "areaIds": [
+            "mi-147-65820"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-147-65820",
+          "levyKeys": [
+            "mi-port-huron"
+          ]
+        },
+        {
+          "id": "mi-147-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-149",
+      "residents": 60968,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-149-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-151",
+      "residents": 40083,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-151-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-153",
+      "residents": 8187,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-153-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-155",
+      "residents": 67681,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-155-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-157",
+      "residents": 52680,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-157-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-159",
+      "residents": 76071,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-159-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-161",
+      "residents": 370214,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-161-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-163",
+      "residents": 1769038,
+      "places": [
+        {
+          "id": "mi-163-22000-place",
+          "source": "p4-mw-place-2025",
+          "residents": 649095,
+          "areaIds": [
+            "mi-163-22000"
+          ]
+        },
+        {
+          "id": "mi-163-36280-place",
+          "source": "p4-mw-place-2025",
+          "residents": 27261,
+          "areaIds": [
+            "mi-163-36280"
+          ]
+        },
+        {
+          "id": "mi-163-38180-place",
+          "source": "p4-mw-place-2025",
+          "residents": 8248,
+          "areaIds": [
+            "mi-163-38180"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "mi-163-22000",
+          "levyKeys": [
+            "mi-detroit"
+          ]
+        },
+        {
+          "id": "mi-163-36280",
+          "levyKeys": [
+            "mi-hamtramck"
+          ]
+        },
+        {
+          "id": "mi-163-38180",
+          "levyKeys": [
+            "mi-highland-park"
+          ]
+        },
+        {
+          "id": "mi-163-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    },
+    {
+      "id": "mi-165",
+      "residents": 34445,
+      "places": [],
+      "areas": [
+        {
+          "id": "mi-165-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-mw-mi-city-comparison"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "mi-albion",
+      "id": "mi-albion",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-battle-creek",
+      "id": "mi-battle-creek",
+      "component": "city",
+      "source": "p4-mw-mi-city-battle-creek",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 750 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74250,
+        "baseSource": "p4-mw-mi-city-battle-creek",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-big-rapids",
+      "id": "mi-big-rapids",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-detroit",
+      "id": "mi-detroit",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.024
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-flint",
+      "id": "mi-flint",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-grand-rapids",
+      "id": "mi-grand-rapids",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-grayling",
+      "id": "mi-grayling",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 3000 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 72000,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 3000. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-hamtramck",
+      "id": "mi-hamtramck",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-highland-park",
+      "id": "mi-highland-park",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-hudson",
+      "id": "mi-hudson",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 1000 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 1000. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-ionia",
+      "id": "mi-ionia",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 700 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74300,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 700. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-jackson",
+      "id": "mi-jackson",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-lansing",
+      "id": "mi-lansing",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-lapeer",
+      "id": "mi-lapeer",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-muskegon",
+      "id": "mi-muskegon",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-muskegon-heights",
+      "id": "mi-muskegon-heights",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-pontiac",
+      "id": "mi-pontiac",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-port-huron",
+      "id": "mi-port-huron",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-portland",
+      "id": "mi-portland",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 1000 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 1000. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-saginaw",
+      "id": "mi-saginaw",
+      "component": "city",
+      "source": "p4-mw-mi-city-saginaw",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 750 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Final 2025 Saginaw return supersedes Grand Rapids comparison stale 1-percent/$1,000 row; carry 1.5 percent and $750 exemption to 2026."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74250,
+        "baseSource": "p4-mw-mi-city-saginaw",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750. Final 2025 Saginaw return supersedes Grand Rapids comparison stale 1-percent/$1,000 row; carry 1.5 percent and $750 exemption to 2026.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.015
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-springfield",
+      "id": "mi-springfield",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 750 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74250,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-walker",
+      "id": "mi-walker",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-benton-harbor",
+      "id": "mi-benton-harbor",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 750 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74250,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "mi-east-lansing",
+      "id": "mi-east-lansing",
+      "component": "city",
+      "source": "p4-mw-mi-city-comparison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "Resident wages less 600 ordinary personal exemption; benchmark lives and works in this city, so no intercity credit. Current city-authority inventory carried across 2026; no elective adjustments at benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74400,
+        "baseSource": "p4-mw-mi-city-comparison",
+        "baseDerivation": "Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600. Current city-authority inventory carried across 2026; no elective adjustments at benchmark.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}

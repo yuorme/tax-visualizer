@@ -169,3 +169,24 @@ The cap is the rounded Social Security limit. Covered wages include both cafeter
 as the statute and DEED reportable-wages guidance specify. Small-employer classification does not alter that maximum
 employee share. Local income is zero under the statute and official inventory. Gasoline snapshots give 32.7 cents,
 including inspection; no active cleanup fee is shown in either snapshot, an explicit annual proxy assumption.
+
+## Michigan
+
+Treasury's published 2026 rate/exemption are 4.25%/$5,900, independently checked against USDA's official payroll
+formula; those annual parameters are not applied only from USDA's withholding-system implementation date.
+Federal AGI starts the wage base, with no ordinary standard/itemized deduction. Final 2025 resident guidance
+supplies the carried 30% refundable federal-EITC match. No special deduction facts are assumed.
+The 2026 homestead worksheet was not located. Index 2025 taxable-value ceiling $165,400, phaseout start $62,500
+and maximum $1,900 by BLS annual CPI-U 321.943/313.689, rounding each to nearest $100 under MCL 206.520.
+Results are $169,800/$64,100/$1,900, explicitly projections. The $1,000 phaseout step remains nonindexed.
+The ordinary credit is 60% of eligible owner tax or 23% rent less 3.2% household resources, with cap and phaseout.
+Qualified retirement deferrals remain excluded under MCL 206.508(4); premiums are not subtracted twice.
+Taxable/capped property value is absent, so estimate it conservatively as 50% of market value (new-owner case).
+Existing owners' capped values can be lower. Qualifying rent uses the annual-rent proxy.
+
+Local derivation includes all 24 cities and all untaxed residents, with Vintage 2025 county-specific city parts.
+Grand Rapids' official comparison gives rates and distinct exemptions; its Saginaw row is stale.
+Saginaw's own final 2025 instructions override it with 1.5% and $750, carried forward estimated.
+The benchmark lives/works in the same city, with one exemption and no elective adjustments or intercity credit.
+Current inventory rates are carried across the year, explicitly estimated. Gasoline is 52.4-cent excise plus
+1-cent environmental fee, with fuel sales tax removed effective January 1, 2026.
