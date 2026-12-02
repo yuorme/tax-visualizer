@@ -33,7 +33,7 @@ includes local edits and untracked files. Any other path, mixed change, empty di
 and deployment for Markdown-only PRs and pushes. Independent review and human-merge conditions still apply.
 
 ## Toolchain
-For Node commands, dependencies, lint, and upgrades, see [Toolchain](docs/toolchain.md).
+Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pins (`npm ci`). [Docs](docs/toolchain.md)
 
 ## Rules that keep the numbers trustworthy
 - **Numbers live in data, formulas in code.** No amounts, rates or thresholds in `src/engine/` or `src/ui/`.
@@ -119,7 +119,7 @@ request number from the agent's report.
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.
 
 ## Milestone retros
-See [Milestone retros](docs/agents/orchestrator.md#milestone-retros) for retro procedures and documentation budgets.
+See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedures and documentation budgets.
 
 ## Merging
 `main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
@@ -129,9 +129,9 @@ findings to fix back to the same agent. Use merge commits, not squash or rebase,
 (`.git-blame-ignore-revs` lists formatting commits by hash).
 Every pull request body, comment and review states the writer's model and effort.
 
-For queueing and updating pull requests, see [Merge queue](docs/agents/orchestrator.md#merge-queue).
+For draft handoff, queueing and updates, see [Merge queue](docs/agents/orchestrator.md#merge-queue).
 
-The user merges instead, and the orchestrator labels the pull request `needs-human` and says so, when:
+The user merges when any of these conditions apply:
 - its issue is labelled `needs-human`, or
 - it makes significant layout changes, or
 - it changes this merge process, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`, `.claude/` or `.codex/`.
