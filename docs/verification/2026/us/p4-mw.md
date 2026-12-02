@@ -1,0 +1,57 @@
+# P4-MW: 2026 Midwest data
+
+Issue [#416](https://github.com/yuorme/tax-visualizer/issues/416). Regional review collection for #414 integration.
+Owned paths: `data/us/2026/midwest/`, `tests/us/p4-mw/`, this note, and `p4-mw-` source extracts.
+Tax year 2026 only. No engine formulas, existing goldens, contract, or derivation scripts are changed.
+
+The regional source registry is `tests/us/p4-mw/sources.yaml`; #414 must merge it into the national registry.
+Tests use the production loader with the existing synthetic federal fixture solely to validate this region.
+Passing this validation does not establish implemented engine coverage.
+
+## Shared defaults and evidence
+
+IRS final 2025 annual tax cells and their printed heading rates are carried together to 2026, estimated.
+Every state has the complete income/family grid. Inclusive upper bounds subtract one from the printed exclusive
+endpoint; family size six includes larger families. Spending is not inferred using 2026 combined sales rates.
+
+Tax Foundation January 1, 2026 state, weighted local, and combined rates retain their printed precision.
+The local component and annual combined-rate default are estimated. Rounding means the published combined rate
+can differ from the sum of the printed components. Statutory state rates are checked against state publications.
+
+ACS 2025 one-year housing uses B25077 median value, B25064 gross rent, and B25090/B25082 aggregate owner taxes/value.
+All are 2026 proxies without inflation adjustments. Public Census summary files replace the key-protected API.
+Four source extracts retain original headers, state rows, URLs and original-download hashes. Their composite is
+pinned in housing derivation inputs. FHWA 2024 VM-2, VM-4 and DL-201 share one vintage. VM-2 other arterials sum
+freeways, other principal arterials and minor arterials; other roads sum collectors and local roads.
+VM-4 passenger-car plus light-truck shares are applied separately to each of six classes before dividing by drivers.
+These are resident proxies, including visitors' travel. The unmodified P3a CLIs generate all three defaults.
+
+EIA January and July 2026 sheets retain cell coordinates and footnotes in extracts from the original XLSX.
+The general sales/use-tax portion is removed. State effective dates override a conflicting EIA snapshot.
+Federal fuel tax, premiums, fuel efficiency, and unit conversions belong to the federal collector.
+
+Worker payroll zeros combine DOL unemployment financing and the CRS mandatory leave/disability inventory.
+The latter is a 2025 publication carried forward, explicitly estimated, rather than a claim of a 2026 law census.
+Employer UI and voluntary benefits are excluded. Minnesota paid leave is separately sourced for 2026.
+
+## Illinois
+
+Published 2026 4.95% rate and $2,925 personal/dependent exemptions; entire exemption is disallowed above
+$250,000 federal AGI ($500,000 joint). Federal AGI is the wage-household starting point, without standard/itemized
+deductions. The 20% federal EITC match and 40% Illinois-EITC child credit are carried from final 2025 guidance;
+2026 tentative final vendor instructions confirm continuing eligibility, including childless filers age 18+
+and qualifying children under 12. Draft evidence is estimated. Valid tax identification, US residence and no
+credit disallowance are common-case assumptions. Property credit is nonrefundable, 5% of eligible principal-home
+tax paid, with the same AGI ceiling. The annual owner bill is a steady-state paid-tax proxy for this credit.
+Education expenses are not household inputs; assume no eligible out-of-pocket school expenses.
+
+Verified local income zero: 2026 legislative Tax Handbook, personal income tax chapter, printed page 76/PDF 84.
+Direct downloads were blocked; the short publisher excerpt was retrieved through web search, without a fabricated hash.
+Gasoline is 48.3 cents excise plus 0.3 cents storage tank and 0.8 cents environmental fee: 49.4 cents per gallon.
+The state's suspension of its scheduled July indexation supersedes EIA's stale 49.6-cent July excise entry.
+Local fuel taxes are excluded as in the EIA state schedule. The general prepaid sales tax is removed.
+
+The IL-700-T webpage's Mary example says $8.38 weekly withholding at $300 wages and allowances 2+1.
+Its printed 2026 formula instead gives $8.33. This is retained as a publisher inconsistency, not used as proof
+of annual resident liability. Reference tests will distinguish independently calculated annual cases from
+publisher withholding examples; no engine snapshot is represented as independent verification.

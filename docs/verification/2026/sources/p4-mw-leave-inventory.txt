@@ -1,0 +1,301 @@
+Title: Paid Family and Medical Leave in the United States
+URL: https://www.congress.gov/crs_external_products/R/PDF/R44835/R44835.28.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5c8d7e1d6ac52583b06ae295ab1dada369f9308993aff69a7e4de10ba9d73be6
+Publication date modified: 2025-03-27
+PDF pages: 10-11,21-26 of 50
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 6
+(paid and unpaid) for family caregiving reasons or their own serious health condition over that
+time period, and another 16% had a need for such leave but were not able to take it.20 Among
+workers who were able to use leave, 47% received full pay, 36% received no pay, and 16%
+received partial pay. Consistent with BLS data, the Pew study indicates that lower-paid workers
+have less access to paid leave; among leave takers, 62% of workers in households with less than
+$30,000 in total annual earnings reported they received no pay during leave, whereas this figure
+was 26% among those with total annual household incomes at or above $75,000.
+The Pew survey reveals differences in access to family and medical leave across demographic
+groups. For example, 26% of Black workers and 23% of Hispanic workers indicated that there
+was a time in the two years before the interview they needed or wanted time off (paid or unpaid)
+for family or medical reasons and were not able to take it; by contrast, 13% of White workers
+reported they were unable to take such leave. Relatedly, among those who did take leave,
+Hispanic leave-takers were more likely than Black or White workers to report they took leave
+with no pay. This finding of gaps in access across demographic groups is consistent with the
+findings of other, more recent studies.21
+State-Run Family Leave, Medical Leave, and Temporary Disability
+Insurance Programs
+Some states have enacted legislation to create state leave insurance programs, which provide cash
+benefits to eligible workers who take time away from work to engage in certain caregiving
+activities and for qualifying medical reasons. As of March 2025, 10 states (including the District
+of Columbia [DC])—California, Colorado, Connecticut, DC, Massachusetts, New Jersey, New
+York, Oregon, Rhode Island, and Washington—have active programs.22 Four additional
+programs—those in Delaware, Maine, Maryland, and Minnesota—await implementation.23
+20 These survey results are summarized on page 52 of Horowitz et al., 2017. For workers who took family and medical
+leave and those who had such a need but were unable to take leave, the areas of greatest demand were for leave to care
+for the worker’s own serious health condition and for leave to care for a family member with a serious health condition.
+The survey questionnaire defines a serious health condition as “a condition or illness that lasted at least a week and
+required treatment by a health care provider … required an overnight hospital stay … [or] was long-lasting, requiring
+treatment by a health care provider at least twice a year.” See https://www.pewsocialtrends.org/dataset/family-and-
+medical-leave-study/.
+21 For example, in their analysis of four nationally representative datasets, Ann Bartel et al. (2019) find that “Hispanic
+workers have lower rates of paid-leave access and use than their White non-Hispanic counterparts.” Ann Bartel et al.,
+“Racial and ethnic disparities in access to and use of paid family and medical leave: evidence from four nationally
+representative datasets,” Monthly Labor Review, January 2019, https://www.bls.gov/opub/mlr/2019/article/racial-and-
+ethnic-disparities-in-access-to-and-use-of-paid-family-and-medical-leave.htm. Boyens et al. (2022) study patterns of
+leave access in the December 2021 Well-Being and Basic Needs Survey, a nationally representative survey conducted
+by the Urban Institute, and find “41 percent of Hispanic/Latinx workers said they could take time off for the birth or
+adoption of a child and 40 percent for care of an ill family member compared to 57 percent of white workers who said
+they could take time off for both types of leave.” The study reported that 51.5% of Black workers had such access.
+Chantel Boyens, Michael Karpman, and Jack Smalling, Access to Paid Leave is Lowest among Workers with the
+Greatest Needs, Urban Institute, July 2022, https://www.urban.org/sites/default/files/2022-07/
+Access%20to%20Paid%20Leave%20Is%20Lowest%20among%20Workers%20with%20the%20Greatest%20Needs.pd
+f.
+22 Hawaii and Puerto Rico require employers to provide short-term disability insurance but not family leave insurance
+to their employees, and as such are not included in this discussion. New Hampshire (NH) allows private sector
+employers with more than 50 employees and certain individuals to opt in to its leave insurance program for state
+employees. Because participation is voluntary for all private sector employers, the program is not included in this
+discussion. See footnote 4 for more information on the NH program.
+23 Benefit payments for Delaware and Minnesota programs are to start in January 2026, benefits for the Maine program
+are scheduled to start in May 2026, and benefits for the Maryland program are scheduled to start in July 2026.
+
+--- PDF page 11 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 7
+Participation in these state-run leave insurance programs is mandatory (i.e., covered employers
+may not opt-out of these programs).24
+As of March 2025, total benefits available in a benefit year (typically a 12-month period) under a
+state leave insurance program to eligible claimants ranged from 12 to 52 weeks (Figure 2).
+Selected information on state leave insurance benefits is displayed in Figure 3 and Table A-1
+provides a summary of key provisions of state leave insurance laws.
+Figure 2. Weeks of Total Benefits Available in a Benefit Year under State Leave
+Insurance Programs, March 2025
+Source: CRS based on information in Table A-1 on state leave insurance laws.
+Notes: The figure provides total weeks of benefits available in a benefit year (typically a 12-month period) to
+eligible claimants covered by a state leave insurance program. In some cases, states limit the number of weeks
+that may be claimed during a benefit year for particular family or medical leave events, and those limits may be
+less than the total amount shown in this figure. For example, California limits claims for family leave events to 8
+weeks in a benefit year. Benefits are subject to eligibility conditions, and are calculated using state-specific benefit
+formulae. Some states provide additional weeks of benefits if certain conditions are met (e.g., Colorado,
+Connecticut, Oregon, and Washington provide additional weeks of medical leave insurance benefits for medical
+complications resulting from a pregnancy). The contingent additional weeks of benefits is denoted by the dashed
+line in the figure.
+The first four states to offer family leave insurance (FLI)—California, New Jersey, New York,
+and Rhode Island—did so by building upon existing state temporary disability insurance (TDI)
+programs (i.e., that provide benefits to workers absence from work due to a significant medical
+condition).25 As a result, these programs tend to offer separate entitlements to FLI benefits and
+TDI benefits. (To simplify the discussion, the terms TDI and medical leave insurance (MLI)
+benefits are used interchangeably in this section.26) For example, eligible California workers may
+24 New Hampshire law provides for voluntary private sector participation in its state family leave insurance program.
+Similarly, private sector employers in Vermont may participate in the Vermont Family and Medical Leave Insurance
+(VT-FMLI) plan, which provides benefits to Vermont state employees; but such access is not guaranteed under
+Vermont law. See the discussion in the “Voluntary Private Sector Coverage under a State Leave Insurance Plan” text
+box in this section.
+25 California was the first state to provide family leave insurance (FLI) benefits; the program took effect (FLI benefits
+became payable) on July 1, 2004. FLI benefits became payable in New Jersey on July 1, 2009, in Rhode Island on
+January 1, 2014, and in New York on January 1, 2018.
+26 Whereas these four states provide for TDI benefits for serious health-related absences, the newer programs use the
+term medical leave insurance benefits. Broadly speaking, the terms temporary disability absence and medical leave
+both describe a workplace absence due to a significant health condition that prevents a worker from performing his or
+her regular work duties. Definitions vary from state to state, but they are broadly similar. These types of leave differ
+from sick leave, which can be used for more minor ailments and for routine medical care. In addition, paid sick leave
+tends to be compensated at regular rates of pay, whereas state TDI and MLI benefits are generally paid at less than the
+worker’s regular rate of pay (an exception is lower wage workers in Oregon). A waiting period is often required before
+(continued...)
+
+--- PDF page 21 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 17
+Figure 4. Average Full-Wage Equivalent Weeks of Paid Leave Available to Mothers
+OECD Member Countries’ Leave Benefit Provisions as of April 2024
+Source: OECD, Family Database, Indicator Table PF2.1.A, http://www.oecd.org/els/family/database.htm.
+Notes: Leave available to mothers includes maternity leave and other leave provided to care for children.
+Average full-wage equivalent weeks are calculated by the OECD as the product of the number of weeks of leave
+and “average payment rate,” which describes the share of previous earnings replaced over the period of paid
+leave for “a person earning 100% of average national full-time earnings.” Leave benefits are subject to country-
+specific eligibility requirements, which may limit benefit to workers in certain types of employment relationships,
+who have been employed for a particular duration, or who have made contributions at a certain level to a social
+insurance program.
+A smaller majority (35 of 38) of OECD countries provided leave benefits to new fathers in 2024.
+In some cases, fathers were entitled to a week at full pay (e.g., Chile, Mexico, and Türkiye66),
+whereas other countries provided several weeks of full or partial pay (e.g., Spain provided 16
+weeks at full pay, and the United Kingdom provided 2 weeks at an average payment rate of
+20.4%). Figure 5 summarizes paid leave benefits reserved for fathers in OECD countries in 2024;
+it plots the OECD’s estimates of weeks of full-wage equivalent of employment-protected
+paternity leave and other parental leave reserved for fathers.
+66 The Republic of Türkiye changed its official name from The Republic of Turkey on May 26, 2022; see
+https://www.un.org/en/about-us/member-states/turkiye.
+
+--- PDF page 22 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 18
+Figure 5. Average Full-Wage Equivalent Weeks of Paid Leave Available to Fathers
+OECD Member Countries’ Leave Benefit Provisions as of February 2024
+Source: OECD, Family Database, Indicator Table PF2.1.B, http://www.oecd.org/els/family/database.htm.
+Notes: Leave available to fathers includes paternity leave and leave reserved for fathers to care for children.
+Average full-wage equivalent weeks are calculated by the OECD as the product of the number of weeks of leave
+and “average payment rate,” which describes the share of previous earnings replaced over the period of paid
+leave for “a person earning 100% of average national full-time earnings.” Leave benefits are subject to country-
+specific eligibility requirements, which may limit benefit to workers in certain types of employment relationships,
+who have been employed for a particular duration, or who have made contributions at a certain level to a social
+insurance program.
+Other Family Caregiving Benefits
+Most OECD countries provide for paid caregiving leave, but qualifying needs for leave, leave
+entitlement durations, benefit amounts, and other program features vary across the member
+countries. (See summary information for 2020 in Table C-1.67) For example, in some OECD
+countries parents may access paid leave to care for a child below a certain age; in others paid
+caregiving leave may be used to care for a family member who is not (necessarily) a child.68 In
+some countries employees are fully compensated during leave (e.g., Australia), whereas in others
+employees receive partial wage replacement (e.g., in Canada employees on caregiving leave
+receive 55% of lost earnings up to a maximum weekly amount). According to a 2018 report by
+the World Policy Analysis Center, OECD caregiving benefits are often financed through national
+social insurance programs.69
+67 The table is based on information published by the OECD and includes only those OECD countries for whom such
+policies were identified. OECD member countries, like the United States, that provide an entitlement to eligible
+employees to unpaid leave are not included. See OECD Family Database, Indicator PF2.3 Additional Leave
+Entitlements of Working Parents, Table PF2.3.B, updated January 2020; available from http://www.oecd.org/els/soc/
+PF2_3_Additional_leave_entitlements_of_working_parents.pdf.
+68 In most cases, the family member concept is restricted to a child, parent, and spouse; but this is not always the case.
+For example, in 2015 the Netherlands expanded its concept of family member to include extended family (e.g., a
+grandparent) and non-family members with whom the employee has a close relationship. This change was made in
+accordance with the Dutch Modernizing Leave Arrangements and Working Times Act (Wet modernisering regelingen
+voor verlof en arbeidstijden), which took effect on January 1, 2015.
+69 Amy Raub, Alison Earle, and Paul Chung et al., Paid Leave for Family Illness: A Detailed Look at Approaches
+(continued...)
+
+--- PDF page 23 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 19
+Medical Leave Benefits
+Table C-2 provides summary information on OECD country medical leave benefits as of 2021.70
+Most countries provide for several months of leave benefits that compensate workers for a portion
+of earnings lost while absent from work. In the majority of OECD member countries, medical
+leave is provided through a combination of employer-provided paid leave and social insurance
+benefits (usually with an employer providing benefits for a certain number of days or weeks, after
+which benefits are paid by through a social insurance program).71
+Recent Federal PFML Legislation and Proposals
+The overarching goal of PFML legislative activity recent years has been to increase access to
+family and medical leave by reducing the costs incurred by employers and workers associated
+with providing or taking leave.72 In the 119th Congress, for example, the Freedom for Families
+Act (H.R. 74) proposes to amend the Internal Revenue Code of 1986 to allow for tax-advantaged
+distributions from health savings accounts during periods of family or medical leave; such a
+policy may help workers cover expenses (including lost wages) while on leave. The Expanding
+Small Employer Pooling Options for Paid Family Leave Act of 2021 (H.R. 5161, 117th Congress)
+would have allowed multiple employer welfare arrangements, as covered by the Employee
+Retirement Income Security Act (ERISA; P.L. 93-406), to include family and medical leave
+benefits.73 Such a change may have potentially created additional opportunities for certain
+employers to pool risk and affect the costs of providing such benefits.
+Other bills introduced in recent Congresses have aimed to make leave more accessible to workers
+by providing a cash benefit to workers on leave. The Family and Medical Insurance Leave Act
+(FAMILY Act; H.R. 3481/S. 1714, 118th Congress) proposed to establish a national family and
+medical leave insurance program that would provide cash benefits to eligible individuals who are
+engaged in certain caregiving activities (including self-care for the individual’s own serious
+medical needs and needs related to domestic violence, sexual assault, or stalking).74 The Build
+Back Better Act (BBBA, H.R. 5376, 117th Congress) proposed, among other things, a new federal
+cash benefit for eligible individuals engaged in certain types of family caregiving (including self-
+care for serious medical conditions); the cash benefit was not included in the enacted version of
+the bill (P.L. 117-169, 117th Congress).75 The New Parents Act of 2023 (S. 35, 118th Congress)
+Across OECD Countries, WORLD Policy Analysis Center, 2018, https://www.worldpolicycenter.org/sites/default/files/
+WORLD%20Report%20-%20Parental%20Leave%20OECD%20Country%20Approaches_0.pdf.
+70 In some cases, information is presented for years other than 2021.
+71 Information on how this is done in some OECD countries is in Table 4 of Amy Raub, Paul Chung, and Priya Batra,
+et al., Paid Leave for Personal Illness: A Detailed Look at Approaches in OECD Countries, World Policy Analysis
+Center, 2018, https://www.worldpolicycenter.org/sites/default/files/WORLD%20Report%20-
+%20Personal%20Medical%20Leave%20OECD%20Country%20Approaches_0.pdf.
+72 This section provides examples of proposed legislation, introduced as of March 2025, to illustrate the types of
+approaches considered in the current Congress.
+73 A discussion of multiple employer welfare arrangements is in Department of Labor, Multiple Employer
+Arrangements under the Employee Retirement Income Security Act (ERISA)” A guide to Federal and State Regulation,
+Employee Benefits Security Administration, August 2013, https://www.dol.gov/sites/dolgov/files/EBSA/about-ebsa/
+our-activities/resource-center/publications/mewa-under-erisa-a-guide-to-federal-and-state-regulation.pdf.
+74 The FAMILY Act would also require employers to reinstate an employee to the position held by the employee prior
+to claiming benefits (i.e., while absent from work), with the exception of certain new hires; provide for the continuation
+of group health insurance coverage during benefit claim periods; and prohibit employer retaliation against claimants.
+75 An overview of the cash benefit proposed in the BBBA is in CRS In Focus IF11994, Build Back Better Act:
+Universal Comprehensive Paid Leave, by Sarah A. Donovan and Barry F. Huston.
+
+--- PDF page 24 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 20
+proposed to allow eligible new parents to temporarily access (borrow) up to three months of
+Social Security benefits before the current-law retirement benefit eligibility age. In return, eligible
+parents would need to repay benefits by either accepting an increase in their Social Security
+retirement age or accepting a temporary reduction in future Social Security old-age benefits by an
+amount determined by the Social Security Administration. Cash benefits proposed by the
+FAMILY Act and temporary access to Social Security benefits proposed by the New Parents Act
+could potentially make the use of unpaid leave (e.g., as provided by FMLA or voluntarily by
+employers) affordable for some workers.
+
+--- PDF page 25 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 21
+Appendix A. Employer-Provided Paid Family Leave
+and Short-Term Disability Insurance
+Table A-1. Private Sector Workers with Access to Employer-Provided Paid Family
+Leave (2023) and Employer-Provided Short-Term Disability Insurance (2024)
+Category
+Employer-Provided
+Paid Family Leave in
+March 2023
+(% of workers)
+Employer-Supported
+Short-Term Disability
+Insurance in March 2024
+(% of workers)
+All Workers 27% 45%
+By Occupation
+Service 14% 26%
+Production, transportation, and material moving 20% 49%
+Natural resources, construction, and maintenance 18% 41%
+Sales and office 29% 40%
+Management, professional, and related 42% 61%
+By Industry
+Leisure and Hospitality 8% 22%
+Construction 16% 29%
+Other Services (except Public Administration) 19% 34%
+Trade, Transportation, and Utilities 24% 44%
+Manufacturing 30% 64%
+Education and Health Services 32% 43%
+Professional and Business Services 32% 48%
+Financial Activities 47% 68%
+Information 55% 82%
+By Average Occupational-Wage Distribution
+Bottom 25% 13% 24%
+Second 25% 26% 41%
+Third 25% 29% 54%
+Top 25% 44% 68%
+By Hours of Work Status
+Part-time 14% 22%
+Full-time 31% 53%
+By Establishment Size
+1 to 99 employees 20% 30%
+100 to 499 employees 32% 55%
+500 or more employees 41% 69%
+Source: Bureau of Labor Statistics (BLS), 2024 Employee Benefits Survey, September 2024.
+
+--- PDF page 26 of 50 ---
+
+Paid Family and Medical Leave in the United States
+Congressional Research Service 22
+Notes: The BLS survey defines paid family leave as leave “granted to an employee to care for a family member
+and includes paid maternity and paternity leave. The leave may be available to care for a newborn child, an
+adopted child, a sick child, or a sick adult relative. Paid family leave is given in addition to any sick leave, vacation,
+personal leave, or short-term disability leave that is available to the employee.” The BLS survey defines short-
+term disability plans as those that “provide benefits for non-work-related illnesses or accidents on a per-disability
+basis, typically for a 6-month to 12-month period. Benefits are paid as a percentage of employee earnings or as a
+flat dollar amount. Short-term disability insurance (STDI) benefits vary with the amount of pre-disability earnings,
+length of service with the establishment, or length of disability.” An employer that makes a full or partial payment
+towards a STDI plan is considered by BLS to provide employer-supported STDI. If there is no employer
+contribution to the plan (i.e., if it is entirely employee-financed), then such an insurance plan is not considered to
+be employer-supported STDI. Employees may also be able to use other forms of paid leave not shown in this
+table (e.g., vacation time), or a combination of them, to provide care to a family member or for their own
+medical needs.
