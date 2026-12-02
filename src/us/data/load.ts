@@ -1,0 +1,86 @@
+// Node-only, deliberately not connected to the Canadian build or UI.
+import fs from "node:fs";
+import path from "node:path";
+import { parse } from "yaml";
+import type { Jurisdiction } from "../contracts/values.ts";
+import { jurisdictionDataSchema, localSupplementSchema, type UsYearData, yearDataSchema } from "./schema.ts";
+
+export const DATA_DIR = path.resolve(import.meta.dirname, "../../../data/us");
+export const regions = {
+  northeast: ["US-CT", "US-MA", "US-ME", "US-NH", "US-NJ", "US-NY", "US-PA", "US-RI", "US-VT"],
+  midwest: ["US-IA", "US-IL", "US-IN", "US-KS", "US-MI", "US-MN", "US-MO", "US-ND", "US-NE", "US-OH", "US-SD", "US-WI"],
+  "south-atlantic": ["US-DC", "US-DE", "US-FL", "US-GA", "US-MD", "US-NC", "US-SC", "US-VA", "US-WV"],
+  "south-central": ["US-AL", "US-AR", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN", "US-TX"],
+  west: [
+    "US-AK",
+    "US-AZ",
+    "US-CA",
+    "US-CO",
+    "US-HI",
+    "US-ID",
+    "US-MT",
+    "US-NM",
+    "US-NV",
+    "US-OR",
+    "US-UT",
+    "US-WA",
+    "US-WY",
+  ],
+} satisfies Record<string, Jurisdiction[]>;
+
+export function validateYear(raw: unknown): UsYearData {
+  const result = yearDataSchema.safeParse(raw);
+  if (result.success) return result.data;
+  throw new Error(
+    `US data failed validation:\n${result.error.issues.map(i => `  ${i.path.join(".")}: ${i.message}`).join("\n")}`,
+  );
+}
+
+/** Root is injectable so all future program PRs can use the production loader on copied publisher fixtures. */
+export function loadYear(year: number, root = DATA_DIR): UsYearData {
+  if (year !== 2026) throw new Error("US data supports tax year 2026 only");
+  const directory = path.join(root, String(year));
+  const read = (file: string): unknown => {
+    try {
+      return parse(fs.readFileSync(file, "utf8"), { uniqueKeys: true });
+    } catch (error) {
+      throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
+    }
+  };
+  const jurisdictions = [];
+  for (const [region, codes] of Object.entries(regions)) {
+    const folder = path.join(directory, region);
+    if (!fs.existsSync(folder)) continue;
+    for (const name of fs
+      .readdirSync(folder)
+      .filter(f => f.endsWith(".yaml"))
+      .sort()) {
+      const file = path.join(folder, name);
+      const result = jurisdictionDataSchema.safeParse(read(file));
+      if (!result.success) throw new Error(`${file}: ${result.error.message}`);
+      const column = result.data;
+      if (name !== `${column.jurisdiction.slice(3)}.yaml`) throw new Error(`${file}: filename must match jurisdiction`);
+      if (!(codes as Jurisdiction[]).includes(column.jurisdiction))
+        throw new Error(`${file}: jurisdiction is in the wrong region`);
+      jurisdictions.push(column);
+    }
+  }
+  // Specialist collectors own these files; the regional file leaves localIncome explicitly missing.
+  for (const code of ["OH", "PA"] as const) {
+    const file = path.join(directory, "local", code.toLowerCase(), "local-income.yaml");
+    if (!fs.existsSync(file)) continue;
+    const supplement = localSupplementSchema.parse(read(file));
+    const column = jurisdictions.find(j => j.jurisdiction === `US-${code}`);
+    if (!column || supplement.jurisdiction !== column.jurisdiction)
+      throw new Error(`${file}: no matching regional jurisdiction`);
+    if (column.localIncome.status !== "missing") throw new Error(`${file}: regional file already owns local income`);
+    column.localIncome = supplement.localIncome;
+  }
+  jurisdictions.sort((a, b) => a.jurisdiction.localeCompare(b.jurisdiction));
+  return validateYear({
+    year,
+    sources: read(path.join(directory, "sources.yaml")),
+    federal: read(path.join(directory, "federal.yaml")),
+    jurisdictions,
+  });
+}

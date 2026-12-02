@@ -1,0 +1,253 @@
+import type { FederalData, JurisdictionData, UsYearData } from "../data/schema.ts";
+import type { FilingUnit, UsScenario } from "./household.ts";
+import type { CoverageGap, Covered, Evidence, Jurisdiction, ResolvedInput, StateFilingStatus } from "./values.ts";
+
+/** Annual USD before tax. State conformity must choose its own base rather than assuming all wages match. */
+export interface WorkerWageBases {
+  workerId: string;
+  grossAnnualWages: number;
+  federalIncomeWages: number;
+  socialSecurityWages: number;
+  medicareWages: number;
+  section125Reduction: number;
+  traditional401kReduction: number;
+  roth401kPayment: number;
+  healthPremium: ResolvedInput<"USD/year">;
+  healthPremiumTreatment: "section125" | "after-tax";
+  treatmentOrigin: "Default" | "User-entered";
+  traditional401k: ResolvedInput<"USD/year">;
+  roth401k: ResolvedInput<"USD/year">;
+}
+
+/** P8a resolves these ONCE from home, then passes the same quantities to every jurisdiction. */
+export interface SharedHouseholdQuantities {
+  tenure: UsScenario["tenure"];
+  // Omitted saved input resolves to unknown; credits requiring this fact must report a gap.
+  housingSubsidyStatus: NonNullable<UsScenario["housingSubsidyStatus"]>;
+  premiumPayer: { workerId: string | null; origin: "Default" | "User-entered" };
+  annualTaxableSpending: ResolvedInput<"USD/year">;
+  homeValue: ResolvedInput<"USD">;
+  monthlyQualifyingRent: ResolvedInput<"USD/month">;
+  qualifyingRentMonths: ResolvedInput<"months">;
+  rentBasis: "actual-qualifying-rent" | "acs-gross-rent-proxy" | "program-schedule";
+  annualMiles: ResolvedInput<"miles/year">;
+  litresPer100Km: ResolvedInput<"L/100km">;
+  // HouseholdDefaultsResolver owns conversion using federal data. P8a consumes this shared result as-is.
+  annualGasolineUsGallons: Covered<number>;
+  // Available to every state election, including when the federal election is standard.
+  annualMortgageInterest: ResolvedInput<"USD/year">;
+  annualCharitableGifts: ResolvedInput<"USD/year">;
+  // Eligible after-tax expenses only; qualifying payroll-paid pre-tax premiums are excluded.
+  annualUnreimbursedMedical: ResolvedInput<"USD/year">;
+  workers: Covered<readonly WorkerWageBases[]>;
+}
+
+export interface JurisdictionInputs {
+  combinedSalesPercent: ResolvedInput<"percent">;
+  countyEffectivePercentOfGross: ResolvedInput<"percent">;
+  cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  annualOwnerTax: ResolvedInput<"USD/year">;
+  propertyReliefAlreadyIncluded: boolean;
+  annualQualifyingRent: ResolvedInput<"USD/year">;
+}
+
+export type FederalElection = "standard" | "itemized-income-tax" | "itemized-sales-tax";
+export type StateElection = "standard" | "itemized" | "no-deduction";
+export interface ElectionPair {
+  federal: FederalElection;
+  state: StateElection;
+}
+
+/** P8b fixes these for one candidate. Shopper tax is NOT automatically eligible Schedule A sales tax. */
+export interface DeductionCandidate {
+  elections: ElectionPair;
+  estimatedStateLocalIncomeTaxPaid: Covered<{
+    value: number;
+    unit: "USD/year";
+    estimated: true;
+    method: "preliminary-liabilities-federal-subtraction-disabled";
+    evidence: readonly Evidence[];
+  }>;
+  eligibleGeneralSalesTax: ResolvedInput<"USD/year">;
+  deductibleRealPropertyTax: ResolvedInput<"USD/year">;
+}
+
+/** Named federal lines needed by conformity, credit and federal-subtraction rules. Amounts are annual USD. */
+export interface FederalReturnLines {
+  adjustedGrossIncome: number;
+  modifiedAdjustedGrossIncome: number;
+  taxableIncome: number;
+  deduction: number;
+  allowedSalt: number;
+  regularIncomeTax: number;
+  alternativeMinimumTax: number;
+  taxBeforeCredits: number;
+  nonrefundableCredits: number;
+  earnedIncomeCredit: number;
+  childTaxCredit: number;
+  additionalChildTaxCredit: number;
+  otherRefundableCredits: number;
+  // Signed: refundable credits can produce negative liability. Never subtract them a second time.
+  netIncomeTax: number;
+  additionalLines: Readonly<Record<string, number>>;
+}
+
+/** The first state pass cannot consume the final federal taxable income or iterate its own SALT estimate. */
+export type FederalBaseForState =
+  | { pass: "preliminary"; linesBeforeIncomeTaxSalt: FederalReturnLines }
+  | { pass: "final"; lines: FederalReturnLines };
+
+export interface StateContext {
+  filingUnit: FilingUnit;
+  workers: readonly WorkerWageBases[];
+  quantities: SharedHouseholdQuantities;
+  jurisdictionInputs: JurisdictionInputs;
+  data: JurisdictionData;
+  elections: ElectionPair;
+}
+
+/** P6d supplies the subtraction to P6a. First pass is explicitly zero; final pass reads P5's return. */
+export type StateBaseInput = StateContext &
+  (
+    | { pass: "preliminary"; federal: Extract<FederalBaseForState, { pass: "preliminary" }>; federalTaxSubtraction: 0 }
+    | { pass: "final"; federal: Extract<FederalBaseForState, { pass: "final" }>; federalTaxSubtraction: number }
+  );
+
+/** A state can split a federal joint unit into state return units. P6b and P6c run for each returned unit. */
+export interface StateTaxBase {
+  unitId: string;
+  adultIds: readonly string[];
+  filingStatus: StateFilingStatus;
+  adjustedGrossIncome: number;
+  additions: number;
+  subtractions: number;
+  federalTaxSubtraction: number;
+  deduction: number;
+  exemptions: number;
+  taxableIncome: number;
+  election: StateElection;
+  returnLines: Readonly<Record<string, number>>;
+}
+/** P6a: conformity, filing units, deductions and exemptions. No schedule tax or credit arithmetic. */
+export type StateBaseCalculator = (input: StateBaseInput) => Covered<readonly StateTaxBase[]>;
+
+export interface StateScheduleTax {
+  unitId: string;
+  scheduleTax: number;
+  recapture: number;
+  surcharges: number;
+  taxBeforeCredits: number;
+  returnLines: Readonly<Record<string, number>>;
+}
+/** P6b: taxable income to schedule tax, with recapture and surcharges. */
+export type StateScheduleCalculator = (input: StateContext & { base: StateTaxBase }) => Covered<StateScheduleTax>;
+
+export interface AppliedCredit {
+  programId: string;
+  refundable: boolean;
+  amount: number;
+  evidence: Evidence;
+}
+export interface StateIncomeTax {
+  unitId: string;
+  taxBeforeCredits: number;
+  nonrefundableCredits: readonly AppliedCredit[];
+  refundableCredits: readonly AppliedCredit[];
+  netIncomeTax: number; // signed annual USD, with credits already reconciled
+  returnLines: Readonly<Record<string, number>>;
+}
+/** P6c: statutory credit order, eligibility and refundability, consuming P6a and P6b outputs. */
+export type StateCreditCalculator = (
+  input: StateContext & {
+    base: StateTaxBase;
+    schedule: StateScheduleTax;
+    federal: FederalBaseForState;
+  },
+) => Covered<StateIncomeTax>;
+
+export type FederalSubtractionInput = StateContext &
+  ({ pass: "preliminary" } | { pass: "final"; federal: FederalReturnLines });
+/** P6d returns only the annual USD subtraction. It does not recompute state base, tax or credits. */
+export interface FederalSubtractionCalculator {
+  (input: StateContext & { pass: "preliminary" }): Covered<0>;
+  (input: StateContext & { pass: "final"; federal: FederalReturnLines }): Covered<number>;
+}
+
+/** P5 computes ONE candidate; P8b chooses the lowest legal combined federal/state/local net income tax. */
+export type FederalCalculator = (input: {
+  filingUnit: FilingUnit;
+  workers: readonly WorkerWageBases[];
+  data: FederalData;
+  scenario: UsScenario;
+  candidate: DeductionCandidate;
+}) => Covered<FederalReturnLines>;
+
+/** P5 supplies provisional federal credit references too (for example, federal EITC for P6c). */
+export type FederalProvisionalCalculator = (input: {
+  filingUnit: FilingUnit;
+  workers: readonly WorkerWageBases[];
+  data: FederalData;
+  scenario: UsScenario;
+  candidate: Omit<DeductionCandidate, "estimatedStateLocalIncomeTaxPaid">;
+}) => Covered<Extract<FederalBaseForState, { pass: "preliminary" }>>;
+
+export type WageBaseCalculator = (scenario: UsScenario, data: FederalData) => Covered<readonly WorkerWageBases[]>;
+/** Resolves shared amounts and provenance, including US gallons, once before jurisdiction resolution. */
+export type HouseholdDefaultsResolver = (scenario: UsScenario, data: UsYearData) => SharedHouseholdQuantities;
+export type JurisdictionInputsResolver = (input: {
+  scenario: UsScenario;
+  quantities: SharedHouseholdQuantities;
+  data: JurisdictionData;
+}) => JurisdictionInputs;
+export type EmployeePayrollCalculator = (input: {
+  filingUnit: FilingUnit;
+  workers: readonly WorkerWageBases[];
+  federal: FederalData;
+  jurisdiction: JurisdictionData;
+}) => readonly TaxLine[];
+
+export interface TaxLineIdentity {
+  kind: "tax";
+  id: string;
+  category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
+  jurisdiction: Jurisdiction | "US";
+}
+/** Coverage belongs to each line so a missing program never discards another program's known amount. */
+export type TaxLine = TaxLineIdentity &
+  (
+    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[] }
+    | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
+    | { status: "missing"; reason: string; amount?: never }
+  );
+// Amounts are signed annual USD. Sum calculated/estimated lines; missing lines suppress the full total/ranking.
+export interface HealthCost {
+  kind: "health-cost";
+  annualEmployeePremium: number;
+  unit: "USD/year";
+  payments: readonly { workerId: string; premium: ResolvedInput<"USD/year"> }[];
+}
+export type TaxTotals =
+  | { status: "complete"; knownTaxSubtotal: number; netYearlyTax: number; eligibleForRanking: true }
+  | {
+      status: "incomplete";
+      knownTaxSubtotal: number;
+      netYearlyTax: null;
+      eligibleForRanking: false;
+      gaps: CoverageGap[];
+    };
+
+export interface UsJurisdictionResult {
+  jurisdiction: Jurisdiction;
+  tax: TaxTotals & { lines: readonly TaxLine[]; grossAnnualWageDenominator: number };
+  // Health contributes zero to tax totals, rankings and any matched-tax difference.
+  healthCost: Covered<HealthCost>;
+  selectedElections: Covered<ElectionPair>;
+  inputs: JurisdictionInputs;
+}
+export interface UsComparisonResult {
+  year: 2026;
+  home: Jurisdiction;
+  quantities: SharedHouseholdQuantities;
+  results: readonly UsJurisdictionResult[];
+}
+export type HouseholdCalculator = (scenario: UsScenario, data: UsYearData) => UsComparisonResult;
