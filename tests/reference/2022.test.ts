@@ -39,6 +39,14 @@ const single = (ord: number, extra: Partial<Household> = {}): Household => ({
 const near = (actual: number, expected: number, message: string) =>
   assert.ok(Math.abs(actual - expected) < 0.005, `${message}: ${actual} vs ${expected}`);
 
+test(`${year} owner-occupied Moncton levy includes the provincial cost of assessment`, () => {
+  // Moncton's budget history and Real Property Tax Act s. 5(2.02) give rates per $100 of assessment.
+  const nb = prov("NB");
+  const bill = compute(y, nb, single(0, { homeValue: 100_000 })).property;
+  near(bill, (1.5472 + 0.0194) * 1_000, "Moncton municipal levy plus cost-of-assessment tax");
+  assert.equal(nb.propertyTax.estimated, true);
+});
+
 // TaxTips.ca 2022 columns: https://www.taxtips.ca/priortaxrates/tax-rates-2022-2023/<code>.htm
 // Cached as reference-rates-<code>.txt. Quebec includes the federal abatement and Ontario includes surtax.
 // NT/NU published ordinary rates are 47.05%/44.5%; add the territories' 2% employee payroll tax for this model.
