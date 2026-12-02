@@ -18,7 +18,7 @@ harness's subagent totals. Everything comes from the dispatch log.
   defaults from public sources, region names, California–province pair first, no preset households). Each became a
   revision round, so the plan took 9 Codex rounds and 6 review verdicts.
 - **Foundations.** #410, #411, #412 and #413 each merged after 2–3 review rounds. CI stayed fast (below).
-- **Data.** Five regional collectors and the federal collector ran in parallel at the 5-session cap; the Midwest,
+- **Data.** Four regional collectors and the federal collector ran in parallel at the 5-session cap; the Midwest,
   Ohio and Pennsylvania collectors followed (the user allowed 7 sessions briefly). Regional work landed as draft
   pull requests for review only; the federal collector assembled the CA/TX/NY pilot branch `us/p4-pilot`
   (`d91273f`), which #422, #427 and #428 now build against.
@@ -45,15 +45,18 @@ harness's subagent totals. Everything comes from the dispatch log.
 
 **What the extra rounds fixed.** #407: user decisions, then issue sizing and ownership (P6 stage interfaces, P8
 split, golden files per issue). #410: the itemizing check used spending instead of tax, plus boundary tests. #411:
-three untested adapter fields. #412: three interface gaps (state itemizable amounts, gallons, per-line payroll
+three untested adapter fields, added after its first approval. #412: three interface gaps (state itemizable amounts, gallons, per-line payroll
 coverage), then local-levy validation. #413: current place populations and signed BLS refunds, then a lost
 tie-break test. #446: ITIN/SSN rules, then the deadline wording, then stored dependent-care rules. #444: NY medical
 floor and child credit, ME indexing, MA/RI payroll, VT; then NY line 41 and stored credits. #442: CA rounding, OR/WA
-payroll and relief, AZ/ID/UT; then CalEITC figures and King County.
+payroll and relief, AZ/ID/UT; then CalEITC figures and King County. #443: AL itemization and tables, KY local
+rates, AR/LA/OK; then AL married-separate property tax and KY levies. #445: DC Calculation J, GA/DE credits, VA,
+WV and resident tables; then DC's launch flag and GA's foster-adoption age cutoff.
 
 Data collection used about 9.9M Codex coder tokens and 2.4M review tokens. One South Atlantic round's total wasn't
-recorded, so its figure is a lower bound. The two Sonnet reviews of #407 ran before #406 changed the Simple
-reviewer; the user then ruled out Sonnet for reviews.
+recorded, so its figure is a lower bound. The two Sonnet reviews of #407 ran after #406 had already made Codex
+Astra the Simple reviewer: the orchestrator worked from the AGENTS.md it loaded at session start. The user then
+ruled out Sonnet for reviews.
 
 "+ fixes" means the fix round went to the combined data pull request's full review instead of another regional
 re-review. CA, TX and NY were re-checked before the pilot was pinned.
@@ -61,15 +64,15 @@ re-review. CA, TX and NY were re-checked before the pilot was pinned.
 **What reviews found.** Every first regional review found real errors in modelled rules: 1 (PA local) to 6 (NE, W,
 MW) per region. Examples: NY's medical floor at 7.5% instead of 10%, Iowa school surtaxes stale in 105 of 324
 districts, CalEITC figures differing from FTB's published 2026 manual, Pennsbury residents charged the non-resident
-rate. Of the 9 follow-up regional and federal rounds, 3 requested changes only in entries the engine won't use at
-launch (#446 rounds 3 and 4, #445 round 2), costing about 0.28M review tokens plus their fix rounds. #444 and #442's
-second rounds also found modelled errors.
+rate. Of the 9 follow-up regional and federal rounds, 2 requested changes only in entries the engine won't use at
+launch (#446 rounds 3 and 4), costing about 0.11M review tokens plus their fix rounds. The other follow-ups also
+found modelled errors or a launch flag (#445's DC Calculation J, worth up to $1,396).
 
 **Post-merge defects:** none found yet for #438–#441.
 
 ## Time lost
 
-- **Stops on contract gaps: 6 of 6.** All five first-wave collectors (#414, #415, #417, #418, #419) and the
+- **Stops on contract gaps: 6 of 6.** All five first-wave collectors (four regional plus federal: #414, #415, #417, #418, #419) and the
   federal engine (#422) stopped on one value or fact the contract couldn't hold (New Jersey's −0.02% sales
   component, CA renter-credit facts, Delaware's employer-size rule, Mississippi's care credit, saver's-credit and
   TIN facts). Each needed an orchestrator decision and a resume. The collector role file and my briefs both said to
@@ -92,11 +95,11 @@ collector's local check missed.
 
 1. **Estimate and continue on single-value gaps** (6 of 6 first runs stopped). `docs/agents/data-collector.md` now
    says to apply the common-case assumption or a conservative estimate, flag it and continue, and to stop only when
-   a whole rule can't be expressed. It also records the user's rule, for the year being collected, to collect
-   parameters for programs the engine doesn't model yet. This replaces the old "stop and report" sentence.
+   a whole rule can't be expressed. It also records the user's rule to collect, for the assigned year and
+   jurisdictions, parameters for dependent-care and narrow-population credits the engine doesn't model yet. This replaces the old "stop and report" sentence.
 2. **Fresh sessions past 400k tokens** (resumed fix rounds cost 0.5–1.2M; fresh ones 0.12–0.18M).
    `docs/agents/orchestrator.md` now sends findings to the author's session only until it passes 400k tokens,
    merged into the existing mechanical-fix rule.
-3. **Stored-only data never blocks** (3 of 9 follow-up rounds, about 0.28M review tokens, were driven only by it).
+3. **Stored-only data never blocks** (2 of 9 follow-up rounds, about 0.11M review tokens, were driven only by it).
    `docs/agents/reviewer.md` now lists findings in not-yet-modelled entries as deferred unless a value is plainly
    wrong: they don't block approval, and the pull request that first uses that data must resolve them.
