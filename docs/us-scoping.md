@@ -59,12 +59,13 @@ A user-entered effective local rate can approximate a graduated levy, and itemiz
 **PolicyEngine US.** Its Python model covers federal income tax and reports state income tax coverage for all
 50 states plus DC. Local rules include NYC, Yonkers and Philadelphia.
 Compare federal, state and DC outputs from a pinned release, using tax year 2026 and recording the tax unit.
-Check user-entered rate calculations separately. Verify each jurisdiction against its 2026 forms.
+Check default and user-entered rates separately. Verify each jurisdiction against its 2026 forms.
 [Python package][pe] · [Nationwide coverage][pe-states] · [Local rules][pe-local]
 
 This repo licenses code and data under MIT. PolicyEngine US uses GNU AGPL v3. Section 2 distinguishes running
 the program from conveying a covered work and addresses coverage of output based on its contents. Use numerical
-comparisons in a development tool. Source shipped parameters and formulas independently from official publications.
+comparisons in a development tool. Source shipped tax rules independently from official publications and cite
+Tax Foundation for the sales tax estimates.
 Redistributing upstream code, a translated formula library or copied parameter files would require a separate
 licence and source-distribution decision. [Repo licence][mit] · [PolicyEngine licence][agpl]
 
@@ -125,31 +126,42 @@ Explain which filing or income profiles the model supports before comparing tota
   wage base, caps and effective dates. DC employers pay the full Paid Family Leave tax, so its contribution to the
   employee tax total is zero. [DC Department of Employment Services (DOES)][dc-pfl] · [California SDI][sdi] ·
   [Washington PFML][pfml] · [WA Cares][cares] · [Oregon transit][transit]
-- **Local income tax.** Accept separate county and city effective rates. The US engine multiplies each by the sum
-  of the earners' annual gross wages before deductions. Show both amounts so the user can see what each adds.
+- **Local income tax.** At Basic, assume no county or city income tax unless an Advanced rate is set. Multiply
+  each effective rate by the sum of the earners' annual gross wages before deductions. Show both amounts.
   DC has no separate county or city income tax. Mark both lines inapplicable and omit those inputs for DC.
   [Census of Governments][dc-gov]
-- **Sales tax.** Users in all 51 jurisdictions enter one combined sales tax rate. In DC, they enter the District rate.
-  The engine applies it once to annual taxable spending before sales tax (monthly spending × 12). Launch collects no
-  sales rates. The inputs can only approximate special rates or exemptions. [DC OTR sales tax][dc-sales]
+- **Sales tax.** Household at Basic uses the jurisdiction's Tax Foundation combined rate on annual taxable spending
+  before sales tax (monthly spending × 12). The 2026 edition, published January 20, reports rates as of January 1.
+  Pin that table for all 50 states and DC. Collect its state or District rate, population-weighted average local rate
+  and published combined rate in the year data. Verify the statutory component against the revenue agency. Mark a
+  weighted local component `estimated: true` and document the weighting. A combined rate that includes this average
+  is an estimate for the household. DC's 6% District rate has no local add-on. Spending and rate inputs can only
+  approximate special rates and exemptions.
+  Before the edition is available, bundle the latest published table, label its vintage and mark carried-forward
+  defaults estimated. The 2026 launch build can use the published January table. [Tax Foundation 2026][tf-sales] ·
+  [DC OTR sales tax][dc-sales]
 - **Property tax.** Owners enter an annual USD property-tax bill for the jurisdiction being compared, after any relief
   already on the bill. The engine includes it once. Renters have zero direct owner tax. An owner's blank bill is
   missing. This approach needs no property assessment, municipal rate or reference city.
 
-**User-supplied rates.** Store applicable percentages separately for each jurisdiction and tax year in the household
-scenario and shared link. For each rate field, accept finite decimal percentages from 0 through 100 inclusive
-(`1.25` means 1.25%). Reject malformed or out-of-range entries on edit and restore. Preserve explicit zero.
-Blank means “not entered”. With a positive base, a missing rate leaves that line and the full total incomplete.
-Show the calculated subtotal and exclude it from full-total rankings. With a zero base the engine returns zero
-for that line. Apply the same missing-value convention to the owner's bill and accept finite, nonnegative USD.
+**Basic and Advanced.** Keep the US sales rate beside taxable spending in the Household topic. Advanced accepts
+one combined rate that replaces the default for the selected jurisdiction. Clearing it restores the sourced default.
+Propose separate county and city effective income rates in Household Advanced as well. Clearing either restores the
+assumed zero for that line. Switching back to Basic keeps every configured Advanced rate active and names it under
+**Set in Advanced** with a **Show** action. [Topic levels][topics] · [Household spending editor][editor]
 
-Label the entered rates and bill **User-supplied** in the ledger and chart detail. Each rate's tooltip
-identifies it as user-supplied and shows the jurisdiction, year, rate and base. For example, on $80,000 of wages a
-1.25% county rate contributes $1,000. On $12,000 of annual taxable spending a 7.5% combined sales rate
-contributes $900. The engine validates inputs and returns the line amounts, provenance and completeness. The UI
-edits and formats them.
+Save the optional rates by jurisdiction and year in the scenario and shared link. Accept finite decimal percentages
+from 0 through 100 inclusive (`1.25` means 1.25%). Reject invalid entries on edit and restore. Preserve an explicit
+zero as a user-entered rate. A blank owner's bill still leaves the owner line and full total incomplete. Show the
+subtotal and exclude it from full-total rankings. Accept finite, nonnegative USD for the bill.
 
-Launch collects no local tax data. The county and city fields approximate annual effective rates on wages.
+In the ledger and chart detail, label the sales rate **Default** or **User-entered**. Show the jurisdiction, year,
+rate and base, plus the source and vintage for a default. Label assumed local income rates as zero by assumption
+and identify entered rates and bills as user-entered. On $80,000 of wages a 1.25% county rate contributes $1,000.
+On $12,000 of taxable spending, DC's 6% default gives $720. A 7.5% override gives $900 at either level.
+The engine returns the amounts, provenance and completeness. The UI edits and formats them. [Tax Foundation][tf-sales]
+
+Launch collects statewide sales averages. County and city income tax fields approximate annual effective rates on wages.
 New York City and Yonkers have distinct rules, Maryland taxes vary by county, Ohio has municipal and school
 district levies, Pennsylvania distinguishes work and residence, and Michigan cities can tax income. Graduated
 rates, surcharges on tax, school districts and credits for overlapping levies need the user's own effective-rate
@@ -188,8 +200,8 @@ Show the net tax difference only on **matched coverage**. Include direct income,
 taxes and the agreed refundable family credits or cash child benefits on each side. Show Canadian-only modelled
 items such as gasoline excise on separate rows outside the matched subtotal. Distinguish a jurisdiction with
 no applicable tax from a missing calculation. Suppress the difference if a required row is incomplete. Display
-the US user-supplied rates and bill alongside the Canadian province's assumptions. Allow different property bills.
-Label the result as tax for this wage household.
+the US rates, their sources or assumptions, and the owner's bill alongside the Canadian province's assumptions.
+Allow different property bills. Label the result as tax for this wage household.
 
 Canada funds public health coverage through taxes. Its model already counts explicit levies such as the Ontario
 Health Premium. US Medicare payroll tax belongs in the tax total. Employer insurance and household premiums,
@@ -249,7 +261,7 @@ example in its PR.
 ### M1. Establish feasibility
 
 - **P1. Prove the offline wage model** (Complex). Compare TX, CA and NY state and federal tax against official examples
-  and pinned PolicyEngine for 2026. Check engine amounts from sample rates by hand. Measure maintenance effort,
+  and pinned PolicyEngine for 2026. Check default and overridden amounts by hand. Measure maintenance effort,
   file size, mobile latency and coverage gaps.
 
 ### M2. Build and verify the two country engines
@@ -257,9 +269,10 @@ example in its PR.
 - **P2. Isolate Canadian results** (Complex, after P1). Add the Canadian adapter and shared build boundary,
   preserve legacy links and compare the rendered Canadian results against the base branch.
 - **P3. Define the US data contract** (Normal, after P1, parallel with P2). Define filing unit, dated
-  programs, jurisdiction-specific user inputs and coverage states.
+  programs, sourced sales defaults, jurisdiction-specific overrides and coverage states.
 - **P4. Collect 2026 federal and regional data in six issues** (Data, after P3). Collect federal, state and DC income
-  tax, wage credits and payroll parameters with official cases.
+  tax, wage credits and payroll parameters with official cases. Each regional issue also collects its jurisdictions’
+  sales rate components, published combined defaults, source dates and estimate flags. South Atlantic includes DC.
 - **P5. Implement federal wage liability** (Normal, after P3 and federal pilot data). Compute income tax,
   credits and employee FICA, testing filing status, refundability and the per-worker cap.
 - **P6. Implement state and DC income taxes and credits** (Normal, after P4 regional inputs and P5 outputs).
@@ -267,8 +280,9 @@ example in its PR.
 - **P7. Implement state and DC payroll rules** (Normal, after P3 and P4 regional inputs, parallel with P6 and P8).
   Apply worker contributions and exemptions, including SDI, PFML and WA Cares. Verify the zero employee share for
   DC paid leave.
-- **P8. Apply user-entered rates and bills** (Normal, after P3, parallel with P6–P7). Compute county and city
-  tax on wages, sales tax on spending and owner tax from the annual bill. Test missing, zero and invalid values.
+- **P8. Apply rate defaults, overrides and owner bills** (Normal, after P3 and P4 pilot defaults, parallel with P6–P7).
+  Compute local income tax on wages, sales tax on spending and owner tax from the bill. Test the sourced default,
+  assumed local zeros, overrides including zero, clearing an override, invalid rates and a missing bill.
 
 Create one “US 2026 federal and integration” issue and five “US 2026 [region]” issues
 using the chart groups. South Atlantic owns DC's inputs, OTR reference cases and DOES payroll evidence.
@@ -292,9 +306,9 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
   scenario links. Test restoration of each draft and of older Canadian links.
 - **P9b. Edit a US wage household** (Complex, stacked on P9a). Enter earner wages, filing status, ages and
   dependents. Verify that edits recalculate the selected jurisdiction.
-- **P9c. Edit tax assumptions for a state or DC** (Normal, stacked on P9b, requires P8). Add county, city and sales
-  rate fields, taxable spending, tenure and owner bill. Test labels, validation and save/restore including zero. Check
-  that DC asks only for the sales rate among the three rate fields.
+- **P9c. Edit tax assumptions for a state or DC** (Normal, stacked on P9b, requires P8). Add taxable spending,
+  tenure, owner bill and Household rate controls. Test Basic defaults, Advanced overrides, level switching, labels,
+  validation and save/restore including zero. DC offers only the sales override among the three rates.
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
 - **P10. Verify each jurisdiction for publication** (Normal, after P9a–P9c for California and P4–P9d elsewhere).
@@ -314,6 +328,17 @@ Stack the four P9 issues in order. Each branch owns one new interaction pattern 
 - **P13. Choose states and DC across regions** (Normal, after P12 ships). Save a shortlist from any published region
   and verify both phone widths.
 
+### Deferred county selector
+
+A later, unscheduled phase would use the selected county to set a more local sales tax default. Keep the Advanced
+override. In CA, CO, AL, LA and AZ, city and special-district rates can vary within a county (parish in LA).
+A county default there is still an estimate. [Tax Foundation sales rates and methodology][tf-sales]
+
+County selection could also supply county income tax rates in MD and IN and identify applicable county EMS surtaxes
+in IA. Apply each levy to its statutory base, including Iowa's surtax on income tax. For OH and PA, use the county
+to narrow school district choices and confirm the resident district before setting a district rate.
+[Maryland][md] · [Indiana][in-county] · [Iowa][ia-surtax] · [Ohio school districts][oh-school] · [Pennsylvania][pa]
+
 ### Deferred US back-fill
 
 US tax years 2025 and earlier are a separate, unscheduled phase. If the user resumes US historical work, file a
@@ -322,12 +347,22 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 ## Recorded product decisions
 
 1. Editable household inputs are required for every published jurisdiction. Withhold any year it cannot support.
-2. The user supplies applicable county and city income rates, a combined sales rate and any owner property bill.
-   The engine applies the entries. Launch includes no local tax dataset.
+2. Household Basic defaults to the sourced combined sales rate. Household Advanced can override it. Owners supply
+   their property tax bill.
 3. Ship the state–province pair first, starting with California and a Canadian province. Add the cross-region
    shortlist afterward.
 4. The region names are Northeast, Midwest, South Atlantic, South Central and West.
 
+## Open question
+
+Should county and city income tax rates live in Household Advanced, with Basic assuming zero for each until the
+user sets a rate? The proposed placement keeps configured rates visible by name and active at Basic.
+
+[topics]: ../src/ui/topics.ts
+[editor]: ../src/ui/index.html#panel-family
+[tf-sales]: https://taxfoundation.org/data/all/state/sales-tax-rates/
+[in-county]: https://www.in.gov/dor/files/dn01.pdf
+[ia-surtax]: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/1040-expanded-instructions/school-district-surtaxemergency
 [issue]: https://github.com/yuorme/tax-visualizer/issues/35
 [scope]: SCOPE.md
 [readme]: ../README.md#how-the-numbers-are-checked
