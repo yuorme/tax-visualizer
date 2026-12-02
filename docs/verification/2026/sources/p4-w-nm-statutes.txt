@@ -1,0 +1,446 @@
+Title: 03 NMAC 03  PIT [PUB]
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 2a11e072926ccad58bfff9ccb4dd9b9ccf03cc6613c0a90280d172f03ea174fc
+Publication date modified: 2023-06-20
+PDF pages: 70-75,231-234 of 257
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 70 of 257 ---
+
+3.3 NMAC Page 58
+dollars ($350) per return and, if a return is filed separately that could have
+been filed jointly, the tax rebate shall not exceed one hundred seventy-five
+dollars ($175). No tax rebate shall be allowed any taxpayer whose modified
+gross income exceeds twenty-four thousand dollars ($24,000).
+F. The tax rebate provided for in this section may be deducted from
+the taxpayer's New Mexico income tax liability for the taxable year. If the tax
+rebate exceeds the taxpayer's income tax liability, the excess shall be
+refunded to the taxpayer.
+G. In January of every odd-numbered year in which a county does not
+have in effect an ordinance adopted pursuant to this subsection, the board of
+county commissioners of the county shall conduct a public hearing on the
+question of whether the property tax rebate provided in this section
+benefiting low-income property taxpayers in the county should be made
+available through adoption of a county ordinance. Notice of the public
+hearing shall be published once at least two weeks prior to the hearing date
+in at least one newspaper of general circulation in the county and broadcast
+at some time within the week before the hearing on at least one radio station
+with substantial broadcasting coverage in the county. At the public hearing,
+the board shall take action on the question and if a majority of the members
+elected votes to adopt an ordinance, it shall be adopted no later than thirty
+days after the public hearing.
+H. An ordinance adopted pursuant to Subsection G of this section
+shall specify the taxable years to which it is applicable. The board of county
+commissioners adopting an ordinance shall notify the department of the
+adoption of the ordinance and furnish a copy of the ordinance to the
+department no later than September 1 of the first taxable year to which the
+ordinance applies.
+I. No later than December 31 of the year immediately following the
+first year in which the low-income taxpayer property tax rebate provided in
+the Income Tax Act is in effect for a county, and no later than December 31
+of each year thereafter in which the tax rebate is in effect, the department
+shall certify to the county the amount of the loss of income tax revenue to the
+state for the previous taxable year attributable to the allowance of property
+tax rebates to taxpayers of that county. The county shall promptly pay the
+amount certified to the department. If a county fails to pay the amount
+certified within thirty days of the date of certification, the department may
+enforce collection of the amount by action against the county and may
+withhold from any revenue distribution to the county, not dedicated or
+pledged, amounts up to the amount certified.
+J. As used in this section, "principal place of residence" means the
+dwelling owned and occupied by the taxpayer and so much of the land
+surrounding it, not to exceed five acres, as is reasonably necessary for use of
+the dwelling as a home and may consist of a part of a multidwelling or a
+multipurpose building and a part of the land upon which it is built.
+(Laws 2003, Chapter 275, Section 4)
+
+--- PDF page 71 of 257 ---
+
+3.3 NMAC Page 59
+7-2-14.4. AUTHORIZATION TO FUND PROPERTY TAX REBATE FOR
+LOW-INCOME TAXPAYERS--TAX IMPOSITION--ELECTION.--
+A. The board of county commissioners of any county may adopt a
+resolution to submit to the qualified electors of the county the question of
+whether a property tax at a rate not to exceed one dollar ($1.00) per
+thousand dollars ($1,000) of taxable value of property should be imposed for
+the purpose of providing the necessary funding for the property tax rebate
+for low-income taxpayers provided in the Income Tax Act if the county has
+adopted an ordinance providing the property tax rebate.
+B. The resolution shall:
+(1) specify the rate of the proposed tax, which shall not exceed
+one dollar ($1.00) per thousand dollars ($1,000) of taxable value of property;
+(2) specify the date an election will be held to submit the
+question of imposition of the tax to the qualified electors of the county;
+(3) impose the tax for one, two, three, four or five property tax
+years and limit the imposition of the proposed tax to no more than five
+property tax years; and
+(4) pledge the revenue from the tax solely for the payment of
+the income tax revenue reduction resulting from the implementation of the
+property tax rebate for low-income taxpayers.
+C. The resolution authorized in Subsection A of this section shall be
+adopted no later than May 15 in the year prior to the year in which the tax is
+proposed to be imposed. By adoption of an appropriate resolution, the board
+of county commissioners may submit the question of imposing the tax for
+successive periods of one, two, three, four or five years to the qualified
+electors of the county. The procedures for the election and for the imposition
+of the tax for subsequent periods shall be the same as those applying to the
+initial imposition of the tax. The election shall be scheduled so that the
+imposition of the tax for successive periods results in continuity of the tax.
+D. An election on the question of imposing the tax authorized
+pursuant to this section may be held in conjunction with a general election or
+may be conducted as or held in conjunction with a special election, but the
+election shall be held by the date necessary to assure that the results of the
+election on the question of imposing the tax may be certified no later than
+July 1 of the first property tax year in which the tax is proposed to be
+imposed. Conduct of the election shall be as provided by the Election Code.
+E. As used in this section, "taxable value of property" means the
+combined total of net taxable value of property allocated to the county under
+the Property Tax Code; the assessed value of products severed and sold in
+the county for the calendar year preceding the year for which a
+determination is made as determined under the Oil and Gas Ad Valorem
+Production Tax Act; the assessed value of equipment in the county as
+determined under the Oil and Gas Production Equipment Ad Valorem Tax
+Act; and the taxable value of copper mineral property in the county pursuant
+to Section 7-39-7 NMSA 1978.
+(Laws 2000, Chapter 33, Section 1)
+
+--- PDF page 72 of 257 ---
+
+3.3 NMAC Page 60
+7-2-14.5. IMPOSITION OF TAX--LIMITATIONS.--
+A. If, as a result of an election held on the question of imposing a
+property tax to fund the property tax rebate for low-income taxpayers
+provided in the Income Tax Act, a majority of the qualified electors voting on
+the question votes in favor of the imposition of the tax, the tax rate shall be
+certified by the department of finance and administration for any year in
+which the tax is imposed. The rate certified shall be the rate specified in the
+authorizing resolution or any lower rate required by operation of the rate
+limitation provisions of Section 7-37-7.1 NMSA 1978. The tax shall be imposed
+at the rate certified unless the board of county commissioners determines that
+the tax imposition be decreased or not made pursuant to Subsection B of this
+section. The revenue produced by the tax shall be placed in a separate fund in
+the county treasury and is pledged solely for the payment of the income tax
+revenue reduction resulting from the implementation of the property tax
+rebate for low-income taxpayers.
+B. A tax imposed pursuant to Subsection A of this section shall be
+imposed for one, two, three, four or five years commencing with the property
+tax year in which the tax rate is first imposed. The board of county
+commissioners may direct that the rate of imposition of the tax be decreased
+for any year if, in its judgment, imposition of the total rate is not necessary for
+such year. The board of county commissioners shall direct that the imposition
+not be made for any property tax year for which the property tax rebate for
+low-income taxpayers is not provided or for any year in which the county has
+imposed a property transfer tax pursuant to the Transfer Tax Act.
+(Laws 1994, Chapter 111, Section 3)
+
+--- PDF page 73 of 257 ---
+
+3.3 NMAC Page 61
+7-2-18. TAX REBATE OF PROPERTY TAX DUE THAT EXCEEDS THE
+ELDERLY TAXPAYER'S MAXIMUM PROPERTY TAX LIABILITY--
+REFUND.--
+A. Any resident who has attained the age of sixty-five and files an
+individual New Mexico income tax return and is not a dependent of another
+individual may claim a tax rebate for the taxable year for which the return is
+filed. The tax rebate shall be the amount of property tax due on the resident's
+principal place of residence for the taxable year that exceeds the property tax
+liability indicated by the table in Subsection F or G, as appropriate, of this
+section, based upon the taxpayer's modified gross income.
+B. Any resident otherwise qualified under this section who rents a
+principal place of residence from another person may calculate the amount
+of property tax due by multiplying the gross rent for the taxable year by six
+percent. The tax rebate shall be the amount of property tax due on the
+taxpayer's principal place of residence for the taxable year that exceeds the
+property tax liability indicated by the table in Subsection F or G, as
+appropriate, of this section, based upon the taxpayer's modified gross
+income.
+C. As used in this section, "principal place of residence" means
+the resident's dwelling, whether owned or rented, and so much of the land
+surrounding it, not to exceed five acres, as is reasonably necessary for use of
+the dwelling as a home and may consist of a part of a multidwelling or a
+multipurpose building and a part of the land upon which it is built.
+D. No claim for the tax rebate provided in this section shall be allowed
+a resident who was an inmate of a public institution for more than six
+months during the taxable year or who was not physically present in New
+Mexico for at least six months during the taxable year for which the tax
+rebate could be claimed.
+E. A husband and wife who file separate returns for a taxable year in
+which they could have filed a joint return may each claim only one-half of
+the tax rebate that would have been allowed on a joint return.
+F. For taxpayers whose principal place of residence is in a county that
+does not have in effect for the taxable year a resolution in accordance with
+Subsection J of this section, the tax rebate provided for in this section may be
+claimed in the amount of the property tax due each taxable year that exceeds
+the amount shown as property tax liability in the following table:
+ELDERLY HOMEOWNERS' MAXIMUM PROPERTY TAX
+LIABILITY TABLE
+Taxpayer's Modified Gross Income Property Tax Liability
+But Not
+Over Over
+$ 0 $ 1,000 $ 20
+1,000 2,000 25
+2,000 3,000 30
+3,000 4,000 35
+
+--- PDF page 74 of 257 ---
+
+3.3 NMAC Page 62
+4,000 5,000 40
+5,000 6,000 45
+6,000 7,000 50
+7,000 8,000 55
+8,000 9,000 60
+9,000 10,000 75
+10,000 11,000 90
+11,000 12,000 105
+12,000 13,000 120
+13,000 14,000 135
+14,000 15,000 150
+15,000 16,000 180.
+G. For taxpayers whose principal place of residence is in a county that
+has in effect for the taxable year a resolution in accordance with Subsection J
+of this section, the tax rebate provided for in this section may be claimed in
+the amount of the property tax due each taxable year that exceeds the
+amount shown as property tax liability in the following table:
+ELDERLY HOMEOWNERS' MAXIMUM PROPERTY TAX
+LIABILITY TABLE
+Taxpayer's Modified Gross Income Property Tax Liability
+But Not
+Over Over
+$ 0 $ 1,000 $ 20
+1,000 2,000 25
+2,000 3,000 30
+3,000 4,000 35
+4,000 5,000 40
+5,000 6,000 45
+6,000 7,000 50
+7,000 8,000 55
+8,000 9,000 60
+9,000 10,000 75
+10,000 11,000 90
+11,000 12,000 105
+12,000 13,000 120
+13,000 14,000 135
+14,000 15,000 150
+15,000 16,000 165
+16,000 17,000 180
+17,000 18,000 195
+18,000 19,000 210
+19,000 20,000 225
+20,000 21,000 240
+21,000 22,000 255
+22,000 23,000 270
+23,000 24,000 285
+
+--- PDF page 75 of 257 ---
+
+3.3 NMAC Page 63
+24,000 25,000 300.
+H. If a taxpayer's modified gross income is zero, the taxpayer may
+claim a tax rebate based upon the amount shown in the first row of the
+appropriate table. The tax rebate provided for in this section shall not exceed
+two hundred fifty dollars ($250) per return, and, if a return is filed
+separately that could have been filed jointly, the tax rebate shall not exceed
+one hundred twenty-five dollars ($125). No tax rebate shall be allowed any
+taxpayer whose modified gross income exceeds sixteen thousand dollars
+($16,000) for taxpayers whose principal place of residence is in a county that
+does not have in effect for the taxable year a resolution in accordance with
+Subsection J of this section and twenty-five thousand dollars ($25,000) for all
+other taxpayers.
+I. The tax rebate provided for in this section may be deducted from
+the taxpayer's New Mexico income tax liability for the taxable year. If the tax
+rebate exceeds the taxpayer's income tax liability, the excess shall be
+refunded to the taxpayer.
+J. The board of county commissioners may adopt a resolution
+authorizing otherwise qualified taxpayers whose principal place of residence
+is in the county to claim the rebate provided by this section in the amounts
+set forth in Subsection G of this section. The resolution must also provide
+that the county will reimburse the state for the additional amount of tax
+rebates paid to such taxpayers over the amount that would have been paid to
+such taxpayers under Subsection F of this section. The resolution may apply
+to one or more taxable years and shall specify the period of time for which
+the rebate provided by this section may be claimed by qualified taxpayers.
+The county must adopt the resolution and notify the department of the
+adoption by no later than September 1 of the taxable year to which the
+resolution first applies. The department shall determine the additional
+amounts paid to taxpayers of the county for each taxable year and shall bill
+the county for the amount at the time and in the manner determined by the
+department. If the county fails to pay any bill within thirty days, the
+department may deduct the amount due from any amount to be transferred
+or distributed to the county by the state, other than debt interceptions.
+(Laws 2003, Chapter 275, Section 5)
+3.3.13.8 - TAX REBATE OF PROPERTY TAX DUE WHICH EXCEEDS THE ELDERLY
+TAXPAYER'S MAXIMUM PROPERTY TAX LIABILITY – REFUND
+A. Rental component of nursing home charges.
+(1) Any resident 65 or older meeting the requirements for the tax rebate who
+resides in a long-term residential care facility (nursing home) which is subject to taxation under
+the Property Tax Code and which does not itemize an amount for rent in its billings to the
+resident may compute the allowable amount of property tax rebate in accordance with this
+subsection (3.3.13.8A NMAC).
+(2) 32% of the amount billed to, or for the benefit of, the resident by the long
+term residential care facility for the taxpayer's taxable year shall be the computed amount of
+gross rent for the purposes of the property tax rebate.
+
+--- PDF page 231 of 257 ---
+
+3.3 NMAC Page 219
+amount of the credit to the taxation and revenue department in a manner
+required by that department.
+F. The department shall compile an annual report on the tax credit provided
+by this section that shall include the number of taxpayers approved by the
+department to receive the credit, the aggregate amount of credits approved and
+any other information necessary to evaluate the credit. The department shall
+present the report to the revenue stabilization and tax policy committee and
+the legislative finance committee with an analysis of the cost of the tax credit.
+G. As used in this section:
+(1) "full time" means working at least thirty hours per week for forty-four
+weeks per year;
+(2) "hospital" means a facility licensed as a hospital by the department of
+health; and
+(3) "nurse" means a person licensed as a registered nurse or licensed practical
+nurse pursuant to the Nursing Practice Act.
+(Laws 2022, Chapter 47, Section 3)
+7-2-18.34. CHILD INCOME TAX CREDIT.--
+A. For taxable years prior to January 1, 2032, a taxpayer who is a
+resident and is not a dependent of another individual may apply for, and the
+department may allow, a credit against the taxpayer's tax liability imposed
+pursuant to the Income Tax Act for each qualifying child of the taxpayer. The
+tax credit provided by this section may be referred to as the "child income tax
+credit".
+B. Except as provided in Subsection D of this section, the child income
+tax credit may be claimed as shown in the following table:
+Adjusted gross income is Amount of credit per
+Over But not over qualifying child is
+$ 0 $25,000 $600
+25,000 50,000 400
+50,000 75,000 200
+75,000 100,000 100
+100,000 200,000 75
+200,000 350,000 50
+350,000 25.
+C. If a taxpayer's adjusted gross income is less than zero, the taxpayer
+may claim a tax credit in the amount shown in the first row of the table
+provided in Subsection B of this section.
+D. For the 2024 taxable year and each subsequent taxable year, the
+amount of credit shown in the table in Subsection B of this section shall be
+adjusted to account for inflation. The department shall make the adjustment
+by multiplying each amount of credit by a fraction, the numerator of which is
+the consumer price index ending during the prior taxable year and the
+denominator of which is the consumer price index ending in tax year 2022. The
+result of the multiplication shall be rounded down to the nearest one dollar
+
+--- PDF page 232 of 257 ---
+
+3.3 NMAC Page 220
+($1.00), except that if the result would be an amount less than the
+corresponding amount for the preceding taxable year, then no adjustment
+shall be made.
+E. To receive a child income tax credit, a taxpayer shall apply to the
+department on forms and in the manner prescribed by the department.
+F. That portion of a child income tax credit that exceeds a taxpayer's
+tax liability in the taxable year in which the credit is claimed shall be refunded.
+G. Married individuals filing separate returns for a taxable year for
+which they could have filed a joint return may each claim only one-half of the
+child income tax credit that would have been claimed on a joint return.
+H. A taxpayer allowed a tax credit pursuant to this section shall report
+the amount of the credit to the department in a manner required by the
+department.
+I. The department shall compile an annual report on the child income
+tax credit that shall include the number of taxpayers approved by the
+department to receive the credit, the aggregate amount of credits approved and
+any other information necessary to evaluate the effectiveness of the credit. The
+department shall compile and present the annual report to the revenue
+stabilization and tax policy committee and the legislative finance committee
+with an analysis of the cost of the tax credit.
+J. As used in this section:
+(1) "consumer price index" means the consumer price index for
+all urban consumers published by the United States department of labor for
+the month ending September 30; and
+(2) "qualifying child" means "qualifying child" as defined by
+Section 152(c) of the Internal Revenue Code, as that section may be amended
+or renumbered, but includes any minor child or stepchild of the taxpayer who
+would be a qualifying child for federal income tax purposes if the public
+assistance contributing to the support of the child or stepchild was considered
+to have been contributed by the taxpayer.
+(Laws 2023, Chapter 211, Section 9)
+
+--- PDF page 233 of 257 ---
+
+3.3 NMAC Page 221
+7-2-20. INFORMATION RETURNS.--
+A. Pursuant to regulation, the secretary may require any person
+doing business in this state and making payments in the course of business to
+another person to file information returns with the department.
+B. The provisions of this section also apply to payments made by
+the state of New Mexico, by the governing bodies of any political subdivision of
+the state of New Mexico, by any agency, department or instrumentality of the
+state or of any political subdivision thereof and, to the extent permitted by law
+or pursuant to any agreement entered into by the secretary, to payments made
+by any other governmental body or by an agency, department or
+instrumentality thereof.
+(Laws 1990, Chapter 49, Section 11)
+3.3.20.8 - INFORMATION RETURNS; RENTS AND ROYALTIES
+A. Persons paying rents and royalties from oil and gas properties located in New
+Mexico, who are required to file internal revenue service information return Form 1099-MISC on
+such payments shall file the rent and royalty information with the department in the manner
+stated below.
+(1) Persons paying such rents and royalties on properties located in New
+Mexico are required to segregate the New Mexico rents and royalties paid from the rents and
+royalties paid everywhere and report only those rents and royalties from New Mexico properties
+to the department. The department will accept the information on magnetic media in lieu of paper
+returns. The magnetic media must comply with the internal revenue service reporting
+requirements for filing information returns.
+(2) A person who has entered into an agreement with the internal revenue
+service identified as Consent For Internal Revenue Service To Release Tax Information will be
+deemed to have complied with the filing requirements of this section (3.3.20.8 NMAC).
+B. The due date for information returns required to be filed with the department shall
+be June 15 of each year following the close of the previous calendar year.
+[1/25/83, 12/29/89, 3/16/92, 1/15/97; 3.3.20.8 NMAC - Rn & A, 3 NMAC 3.20.8, 12/14/00]
+3.3.20.9 - INFORMATION RETURNS; OIL AND GAS WITHHOLDING
+For annual statements of withholding and information returns to be filed by remitters of oil and
+gas proceeds see Sections 3.3.5.7 through 3.3.5.15 NMAC promulgated under Section 7-3A-7
+NMSA 1978.
+[3.3.20.9 NMAC – N, 10/15/03]
+
+--- PDF page 234 of 257 ---
+
+3.3 NMAC Page 222
+7-2-21. FISCAL YEARS PERMITTED.--Any individual who files income tax
+returns under the Internal Revenue Code on the basis of a fiscal year shall
+report income under the Income Tax Act on the same basis.
+(Laws 1981, Chapter 37, Section 31)
+7-2-21.1. ACCOUNTING METHODS.--A taxpayer shall use the same
+accounting methods for reporting income for New Mexico income tax purposes
+as are used in reporting income for federal income tax purposes.
+(Laws 1981, Chapter 37, Section 32)
+7-2-22. ADMINISTRATION.--The Income Tax Act shall be administered
+pursuant to the provisions of the Tax Administration Act.
+(Laws 1981, Chapter 37, Section 33)
+7-2-23. FINDING.--The legislature finds that it is in the public interest to
+provide additional wildlife funds to perpetuate the renewable wildlife resource
+of New Mexico that gives so much pleasure and recreation to all New
+Mexicans. This act provides a means by which additional wildlife funds may be
+provided from a voluntary check-off designation of tax refunds due the
+taxpayer on the state income tax form. It is the intent of the legislature that this
+program of income tax refund check- off is supplemental to any other funding
+and is in no way intended to take the place of the funding that would otherwise
+be appropriated for this purpose.
+(Laws 1981, Chapter 343, Section 1)
+7-2-24. OPTIONAL DESIGNATION OF TAX REFUND CONTRIBUTION.--
+A. Except as otherwise provided in Subsection C of this section, any
+individual whose state income tax liability after application of allowable credits
+and tax rebates in any year is lower than the amount of money held by the
+department to the credit of such individual for that tax year may designate any
+portion of the income tax refund due him to be paid into the game protection
+fund. In the case of a joint return, both individuals must make such
+designation.
+B. The department shall revise the state income tax form to allow
+the designation of such contributions in substantially the following form:
+"New Mexico Game Protection Fund—Check [ ]
+if you wish to contribute a part or all
+of your tax refund to the Game Protection
+Fund. Enter here $___________the amount
+of your contribution.".
+C. The provisions of this section do not apply to income tax refunds

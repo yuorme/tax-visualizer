@@ -1,0 +1,668 @@
+Title: New Mexico imposes a tax on the net income of every resident and on the net income of every nonresident employed or engaged in business in, into or from this state or deriving any income from any property or employment within this state. The personal income tax is filed using Form PIT-1, Personal Income Tax Return .
+URL: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/
+Fetched: 2026-12-02
+SHA-256 of the original: 361d1b2e26e27d9c736a6bc0ad66ccade656e28f6d9c906bd348433038590574
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Translation Disclaimer
+NM Taxation & Revenue Department
+MVD New Mexico
+
+[image: Instagram Logo] [image: LinkedIn Logo] [image: X Logo] [image: Youtube Logo] [image: Youtube Logo]
+
+- Home
+- Forms & Publications
+- Tax Resources
+- News & Alerts
+- Contact Us
+- About Us
+
+Search
+Close
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+- Online Services
+
+- Tax Professionals
+- Online Services Overview
+- Make a Payment
+- File a Return
+- View Your Client’s Filing History
+
+- E-filing Mandates
+
+- Overview
+- Gross Receipts Tax
+- Personal Income Tax
+- Request a Managed Audit
+- Software Developers
+
+- Taxpayer Representative
+
+- Tax Practitioner Liaison
+- Protest Office
+- Tax Authorization Procedure
+- Taxpayer Rights & Responsibilities
+- Payment Plans
+
+- Tax Updates
+
+- NM Taxation & Revenue Department Notification Service
+- Public Regulation Hearings
+
+- Tax Credits
+
+- Tax Credits Overview & Forms
+- Film Production Tax Credit
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+- Economic & Statistical Information
+
+- Overview
+- Gross Receipts Taxes
+
+- Overview
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Quarterly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Fiscal Year RP-80 Reports: Gross Receipts by Geographic Area and NAICS code
+
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Combined Fuel Tax Distribution Reports (CFT)
+- Corporate Income Tax Reports
+- Property Tax Reports
+- Oil Natural Gas & Mineral Extraction Taxes
+- Motor Vehicle Taxes & Fees
+- Other Reports
+
+- Overview
+- Monthly Alcohol Beverage Excise Tax Report
+- Monthly Cigarette Stamps Distribution Report
+- Monthly Business Tax – Historical Combined Reporting System (CRS) Distribution Matrix
+
+- Statutes & Department Directives
+
+- Overview
+- Agreements
+
+- Overview
+- U.S Government Agreement – Type 15 NTTC
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+
+- Proposed Regulations & Hearing Notices
+- Rulings
+- Statutes with Regulations
+- Decisions & Orders
+
+- All NM Taxes
+
+- Compliance
+- Other / All NM Taxes
+- Penalty Interest Rates
+- Protest Office
+- Legislative Session Summary Bulletins
+- Current Historic Tax Rates Overview
+- Current & Historic Enactment Date Tables
+- Inspection of Public Records
+
+- Individuals
+
+
+
+#### Explore Section & Events
+
+#### Individuals
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+# New Mexico imposes a tax on the net income of every resident and on the net income of every nonresident employed or engaged in business in, into or from this state or deriving any income from any property or employment within this state. The personal income tax is filed using Form PIT-1,
+Personal Income Tax Return.
+
+If you are a New Mexico resident, you must file if you meet any of the following conditions:
+
+- You file a federal return;
+- You want to claim a refund of any New Mexico state income tax withheld from your pay, or
+- You want to claim any New Mexico rebates or credits.
+
+A member of the military who was a resident of New Mexico at the time of enlistment and has not changed the state of residency must file a New Mexico income tax return.
+
+The income of members of an Indian nation, tribe or pueblo who work or live on lands outside the Indian nation tribe or pueblo of which they are members are subject to New Mexico income tax.
+
+If you are a Nonresidents, including foreign nationals and persons who reside in states that do not have income taxes, must file here when they have a federal filing requirement and have income from any New Mexico source whatsoever.
+
+The Taxation and Revenue Department offers taxpayers the ability to file their tax return online and check the status of their refunds through the Taxpayer Access Point (TAP). Online filing provides a faster turnaround time than filing a paper return. In the TAP system you are able to manage your account, submit documents to the Department electronically, make estimated, return, and assessment payments, and set up a self-serve payment plan.
+
+More information about payment plans is available here.
+
+Personal income tax in New Mexico starts with the Federally Adjusted Gross Income (FAGI) from your federal return. You are then able to use the Form PIT-1 to make any adjustment necessary in claiming exemptions or deductions allowed by New Mexico law. The Form PIT-1 also has many credits and rebates as specified in the instructions below. The personal income tax rates vary depending upon your filing status, income, and taxable year. The Income Tax Act can be located here titled “Personal Income Tax”.
+
+# FREQUENTLY ASKED QUESTIONS ABOUT
+PERSONAL INCOME TAX
+
+Below are some of the frequently asked questions, and responses from the New Mexico Taxation and Revenue Department in regards to personal income tax.
+To further assist you with your questions, please open a copy of the Personal Income Tax Instruction Booklet on our website here or located on the bottom of this webpage. You can locate specific schedule instructions or you can choose the entire personal income tax packet by opening the following folders Income Taxes/Income Taxes (Current Tax Year Forms)/Personal Income Tax (PIT)/Personal Income Tax Return Forms
+
+##### Who is required to file?
+
+New Mexico’s law says every person who meets both of the following conditions must file Form PIT-1, New Mexico Personal Income Tax Return:
+
+- Every person who is a New Mexico resident or has income from New Mexico sources.
+- Every person who is required to file a federal income tax return.
+
+New Mexico sources includes the net income of every nonresident employed or engaged in business in, into or from this state or deriving any income from any property or employment within this state.
+
+##### What is New Mexico’s personal income tax rate?
+
+New Mexico uses a graduated-rate table. You can locate the current and historic personal income tax rates here.
+
+##### What forms do I need to file New Mexico personal income taxes?
+
+The forms you need when filing a personal income tax return depend on multiple factors including adjustments to your income, sources of income, your residency in New Mexico, and the different exemptions, deductions, or credits you may claim.
+
+You will need the financial documents sent to you from your income sources, for example W-2’s, 1099’s etc. to support your income and any withholding.
+
+Depending on the different exemptions, deductions, or credit that you claim on your Form PIT-1, New Mexico Personal Income Tax Return additional documents, supporting schedules (PIT-CR, PIT-ADJ, PIT-B, and PIT-RC), or supporting forms from the Department as specified on the return and form instructions will need to be submitted with your return.
+
+Please see the Form PIT-1, New Mexico Personal Income Tax Return Instructions for guidance.
+
+You can locate the instructions on our website here. In the following folder path: Income Taxes/Income Taxes (Current Tax Year Forms)/Personal Income Tax (PIT)/Personal Income Tax Return Forms.
+
+##### What forms do I need to submit if my spouse or parent, or family member passed away during a tax year?
+
+If a taxpayer dies before filing a return for a tax year, the taxpayer’s spouse or personal representative may need to file and sign a return for that taxpayer. A personal representative can be an executor, administrator, or anyone in charge of the deceased taxpayer’s property.
+
+If the deceased taxpayer is not required to be entered on the federal or New Mexico return, do not enter the deceased taxpayer’s name. For example, a dependent that has no withholding.
+
+If the return results in a refund and the refund check must be made payable to someone other than the taxpayer, the surviving spouse or to the estate of the taxpayer, this will need to be identified on the Form PIT-1, New Mexico Personal Income Tax Return and both of the following must be attached to the taxpayer’s refund claim:
+
+- Form RPD-41083, Affidavit to Obtain Refund of New Mexico Tax Due a Deceased Taxpayer; and
+- A copy of the death certificate or other proof of death.
+
+##### If I filed “married filing jointly” on my federal tax return, can I file “married filing separately” for New Mexico?
+
+No, a taxpayer filing a New Mexico Form PIT-1, New Mexico Personal Income Tax Return must use the same filing status for New Mexico and as submitted on the federal income tax return to the Internal Revenue Service (IRS).
+
+Spouses using “married filing jointly” for the IRS must use the same filing status for New Mexico; those using “married filing separately” for the IRS must also use that filing status for New Mexico.
+
+##### How do I determine if I’m a resident or a nonresident?
+
+Please see the Form PIT-1, New Mexico Personal Income Tax Return Instructions for definitions of a resident, nonresident, first-year resident, part-year resident, and residency for military personnel.
+
+You can locate the instructions in the folders at the bottom of this page or on our website here. In the following folder path: Income Taxes/Income Taxes (Current Tax Year Forms)/Personal Income Tax (PIT)/Personal Income Tax Return Forms.
+
+##### How is residency determined for active-duty military members and their spouses?
+
+Military personnel are subject to special residency rules.
+
+A person serving in the United States Armed Forces does not become a resident of New Mexico solely because he or she is present in New Mexico on military orders even when physically present in this state for 185 days or more. A New Mexico resident serving in the military does not lose New Mexico residency solely because he or she is absent on military orders.
+
+##### Why am I being taxed on income earned in another state just because I was in New Mexico for 185 days?
+
+A taxpayer is considered a New Mexico resident if that taxpayer was present in New Mexico for 185 days or more based on the definition provided in Section 7-2-2 NSMA 1978.
+
+A resident is taxed on certain types of income like any other resident, but you may be able to take credit for taxes paid to another state if you were required to pay tax on the same income in New Mexico and the other state. Refer to the instructions on the Form PIT-1, New Mexico Personal Income Tax Return.
+
+If the income is not required to be allocated to New Mexico on the Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule, you are able to use that form to allocate that income appropriately. Refer to the Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule instructions for more information.
+
+##### I have income from both inside and outside New Mexico. Are there special forms that I must file?
+
+For non-residents with income from New Mexico sources, a Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule is generally used.
+
+Residents with income or losses outside New Mexico from rents and royalties, gains or losses from the sale or exchange of property, income or losses from pass-through entities, or other types of income not included in lines 1-6 and lines 8 and 9 of the Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule must use the Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule. The Form PIT-B, New Mexico Allocation and Apportionment of Income Schedule separates New Mexico income so tax liabilities can be distributed appropriately. If using a PIT-B, and you will be claiming the credit for taxes paid credit, include a complete copy of the other state’s tax return.
+
+In certain circumstances, you may be eligible for a credit for taxes paid to another state. if you are required to allocate income to New Mexico because you are a resident but have been taxed by another state on that same income. See the Form PIT-1, New Mexico Personal Income Tax Return for more information on this credit.
+
+##### Does New Mexico offer a credit for income tax paid to another state?
+
+Yes, but only for New Mexico state residents. If this credit is claimed, a complete copy of the other state’s return must be submitted with the Form PIT-1, New Mexico Personal Income Tax Return.
+
+The credit is based on the tax the other state imposes on the portion of net income that is also required to be included in the New Mexico net income. This credit is outlined in Section 7-2-13 NMSA 1978.
+
+The credit may not be more than:
+
+- The New Mexico tax liability due on your PIT-1,
+- The tax you paid to the other state.
+- The amount of New Mexico income tax liability calculated on the part of income taxed in both states.
+
+You can locate the instructions in the folders at the bottom of this page or on our website here. In the following folder path: Income Taxes/Income Taxes (Current Tax Year Forms)/Personal Income Tax (PIT)/Personal Income Tax Return Forms.
+
+##### Does New Mexico have a state version of the federal Internal Revenue Service Form W-4?
+
+Wage Withholding Tax
+New Mexico does not have a state form equivalent to the federal Internal Revenue Service Form W-4. For New Mexico withholding tax, you should use a federal W-4 and write across the top of that form: “For New Mexico Withholding Tax Only.” Retain a copy in your files for reference.
+
+For more information, please see the FYI-104, New Mexico Withholding Tax
+
+##### Where can I get copies of my W-2s?
+
+Contact your employer for a copy of your W-2. If you cannot locate your employer, you may be able to get the information from your last pay stub for the year. If neither is available, you would have to estimate your wages and withholding on a Substitute W-2 form available from the Internal Revenue Service (IRS). Please be advised that you will be held responsible for any information you enter on the Form PIT-1, New Mexico Personal Income Tax Return.
+
+##### What if withholding was submitted for me in error? Do I have to file a personal income tax return?
+
+If New Mexico tax was withheld in error, you will need to submit a completed PIT-1 and PIT-B or an application for refund and a copy of the W-2 or income source document showing New Mexico Withholding.
+
+If the withholding in error was done on your wages, salary, tips, or other income sources, and you had no income tax responsibility to New Mexico on that income in that tax year, obtain a letter from your employer or payor. The letter must include both of the following:
+
+- Explain the cause of the error.
+- State that no New Mexico income tax was due on the income reported.
+
+If New Mexico tax was withheld in error on your pension or annuity, and you had no income tax responsibility to New Mexico on that income in that tax year, provide the following:
+
+- A copy of the state income tax return for the state in which you are domiciled (if there is a State tax);
+- Other information showing your residency in another state such as a Driver’s License.
+
+Please contact the retirement board and inform them of your current state of residence and have the New Mexico withholding stopped.
+
+Provide these documents to the Personal Income Tax Correspondence Unit by mail, fax or email:
+
+Mail: PO Box 630, Santa Fe, NM 87504
+
+Fax: 505-827-2526
+
+Email: TRD.TaxReturnHelp@tax.nm.gov
+
+##### Does New Mexico offer a tax break for working families?
+
+Yes. A refundable tax credit called the “Working Families Tax Credit (WFTC)” is located on the Form PIT-1, New Mexico Personal Income Tax Return.
+
+For tax year 2022, the credit is 20% of the earned income credit (EIC). For tax year 2023, the credit is 25% of the earned income credit (EIC). Starting in the 2021 tax year, if you would have been able to claim the WFTC but you were missing an identification number, or you were between the age of 18-25 you are still able to claim this credit in New Mexico. For further information please see the Form PIT-1, New Mexico Personal Income Tax Return instructions.
+
+There is also a “low-and middle-income exemption” that is based upon adjusted gross income located on the Form PIT-1, New Mexico Personal Income Tax Return. All taxpayers, including residents, part-year residents, first-year residents, and non-residents may claim this exemption in full. The maximum is $2,500 for each qualified exemption for income tax purposes.
+
+The amount varies according to filing status and adjusted gross income. To claim the exemption, the Federal Adjusted Gross income of the taxpayers must be equal to or less than any of the following:
+
+- $36,667 (if single)
+- $27,500 (if married filing separately)
+- • $55,000 (if married filing jointly, qualified widow(er), or head of household)
+
+##### Who qualifies for the state’s low-income comprehensive tax rebate?
+
+The “Low-Income Comprehensive Tax Rebate (LICTR)” is for New Mexico resident filers who fit the following qualifications. More information can be located on the Form PIT-RC, New Mexico Rebate and Credit Schedule and that forms instructions.
+
+To qualify for this rebate, all of the following must be true:
+
+- You have a modified gross income of $36,000 or less.
+- You were a resident of New Mexico during the tax year.
+- You were physically present in New Mexico for at least six months in the tax year.
+- You are not eligible to be claimed as a dependent of another taxpayer for the tax year.
+- You were not an inmate of a public institution for more than six months in the tax year.
+
+“Modified gross income” is a calculation unique to New Mexico. It means — for the entire household — all income and all compensation from other sources regardless of whether the income is taxable by the U.S. Government or the state of New Mexico.
+
+There is also a “low-and middle-income exemption” that is based upon adjusted gross income located on the Form PIT-1, New Mexico Personal Income Tax Return. All taxpayers, including residents, part-year residents, first-year residents, and non-residents may claim this exemption in full. The maximum is $2,500 for each qualified exemption for income tax purposes.
+
+The amount varies according to filing status and adjusted gross income. To claim the exemption, the Federal Adjusted Gross income of the taxpayers must be equal to or less than any of the following:
+
+- $36,667 (if single)
+- $27,500 (if married filing separately)
+- $55,000 (if married filing jointly, qualified widow(er), or head of household)
+
+Note: Starting for the taxable year 2023, the statute under Section 7-2-14 NMSA 1978 allows for the amount of the rebate to be adjusted to account for inflation.
+
+##### Does New Mexico offer a tax break to retirees?
+
+Yes. Depending on income level, taxpayers 65 years of age or older may be eligible for a exemption from taxable income of up to $8,000 each. If you are a centennial, 100 years or older, there is also a special exemption for those taxpayers. There are also other deductions in this area of the return that may apply to certain individuals such as railroad retirement, armed forces retirement pay, or social security income if your adjusted gross income falls below the income threshold for your filing status as specified in the Form PIT-1, New Mexico Personal Income Tax Return Instructions.
+
+The state also provides an income tax exemption of up to $3,000 to those 65 and older for medical expenses for either that person or his or her spouse or dependents. The expenses must exceed $28,000 and must not be reimbursed or compensated by other means like health insurance or Medicaid. For more information, see the Form PIT-ADJ, New Mexico Schedule of Additions, Deductions, and Exemptions.
+
+The following credits and rebates are located on the Form PIT-RC, New Mexico Rebate and Credit Schedule.
+
+Low-income taxpayers may qualify for the “Property Tax Rebate for Persons 65 of older” even if they rent their primary residence. There is an additional credit for residents or property owners in specific counties.
+
+“Refundable Medical Care Credit for Persons 65 or Older” is allowed if you or your spouse are 65 years of age or older, and you paid unreimbursed and uncompensated medical care expenses of $28,000 or more during tax year, you may claim a tax credit of $2,800. The medical care expenses can be for the care of any combination of you, your spouse, or dependents. The tax credit is allowed for non-residents with income tax responsibility to New Mexico.
+
+##### Does New Mexico offer tax breaks to active-duty military members?
+
+Yes. Active-duty income earned by active-duty members of the armed forces is exempt from New Mexico’s personal income tax. File a Form PIT-1, New Mexico Personal Income Tax Return resident tax return and use a Form PIT-ADJ, New Mexico Schedule of Additions, Deductions, and Exemptions to deduct any military active duty pay.
+
+##### What do I need to do if I have received a letter asking me to verify my identity or income?
+
+In order to protect taxpayers from the risks of identity and/or income theft, it is necessary to verify your identity and/or income before we can proceed with processing your return and issuing any refunds or applying any overpayments.
+
+To complete the verification process, kindly refer to the instructions provided in the letter. Should you require assistance, please feel free to contact the call center or visit a tax field office.
+
+If you receive any of the following letters:
+
+- PIN Verification Letter
+- Quiz Access Letter
+- Document Request Access Letter
+
+You can submit the documentation using the Taxpayer Access Point (TAP) and going to the “Personal Income” tile and selecting “Verify My Identity”. You will then need to enter the one-time password provided to you in your letter:
+
+If you receive the following letter:
+
+- Request for Additional Information Letter
+
+You can submit the documentation using the Taxpayer Access Point (TAP) and going to the “Submissions” tile select “Submit a Document”. You will then select “Individual” you will then have to submit the Letter ID from the top right corner of your letter and attach the documentation requested in the letter.
+
+Close
+
+### Pages
+
+- Home : Taxation and Revenue New Mexico
+- Forms & Publications : Taxation and Revenue New Mexico
+- Online Services : Taxation and Revenue New Mexico
+- Contact Us : Taxation and Revenue New Mexico
+- Property Tax Division : Taxation and Revenue New Mexico
+- Fill, Print & Go : Taxation and Revenue New Mexico
+- Online Services : Taxation and Revenue New Mexico
+- CRS Redesign Project : Taxation and Revenue New Mexico
+- News & Alerts : Taxation and Revenue New Mexico
+
+### Forms & Documents
+
+- Search All Forms and Publications
+- CRS-1 Short
+- CRS-1 Long
+- Refund
+- ACD-31015 Business Tax Registration
+- Workers Compensation
+- Pesonal Income Tax
+- Corporate Income Tax
+- S-Corp
+- Tax Expenditure Report
+
+### Online Services
+
+- File a Return
+- File Gross Receipts Tax
+- File Oil & Gas Tax
+- File Worker’s Compensation
+- Make a Payment
+- Manage Tax Accounts
+- Register a New Business
+- Request Non-Taxable Transaction Certificates (NTTC’s)
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management

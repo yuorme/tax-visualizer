@@ -105,5 +105,25 @@
       "Common ACS/IRS/FHWA/population/TaxFoundation defaults; aggregate state fuel components."
     ],
     "unsourced": ["No annual wage-income worked case applicable: verified zero and no personal return."]
+  },
+  "NM": {
+    "topWageRatePercent": 5.9,
+    "topRateSources": ["p4-w-nm-rate-law"],
+    "workedCases": [
+      {
+        "label": "2025PITRC published LosAlamos owner rebate; 2026 nonindexed formula continuation",
+        "source": "p4-w-nm-rc",
+        "propertyTax": 800,
+        "modifiedGrossIncome": 19000,
+        "rateFraction": 0.45,
+        "uncappedRebate": 360,
+        "cappedRebate": 350
+      }
+    ],
+    "estimates": [
+      "Child2026 amounts 656/437/218/109/82/54/27 using statutory CPI floor; LICTR2026 full table indexed similarly.",
+      "Federal standard adoption; nonindexed2025 procedures and county rebate continuation; MGI and county eligibility proxy.",
+      "Four quarters workers-comp assessment; zero local income inference."
+    ]
   }
 }

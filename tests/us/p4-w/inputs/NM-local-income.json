@@ -1,0 +1,439 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NM",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-nm-local": {
+      "label": "Local Option Taxes",
+      "publisher": "New Mexico Taxation and Revenue Department",
+      "url": "https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-nm-local",
+      "path": "../../../../docs/verification/2026/sources/p4-w-nm-local.txt",
+      "sha256": "9a3e0ce5c886251da967807654921b0593885ca5779bc8e5dc1c52bc786b9c58"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-nm-local"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 2125498,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 667601,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 3827,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 63364,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-005",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-006",
+      "residents": 26807,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-006",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 12184,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 46655,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 1647,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 229091,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 62509,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 27252,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 4343,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 617,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 3929,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 74749,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 19844,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-028",
+      "residents": 19407,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-028",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 25407,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 68119,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 4051,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 70368,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 8454,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 39832,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 18615,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 159565,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 120340,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 26260,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-047",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 156907,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 11395,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 15838,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 34564,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 16100,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 3844,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 82013,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-061",
+          "levyKeys": [],
+          "noLevySource": "p4-w-nm-local"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

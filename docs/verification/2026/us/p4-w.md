@@ -166,3 +166,20 @@ historical owner abatements remain embedded in the ACS proxy. Statewide sales mi
 by January2026 TaxFoundation; retain discretionary weightedlocal1.39% and publishedcombined8.24% separately.
 Gasoline is23¢ +0.75¢ cleanup +0.055¢ inspection=23.805¢ throughout2026, state-only consistent with EIA;
 county fuel options/index charges are outside that state component. No nonzero wage-liability example applies.
+
+## New Mexico
+
+Enacted2024 HB252 schedule applies2025 onward: six rates1.5–5.9%; joint/HOH thresholds differ from single.
+2026 proposed HB93 standard-deduction doubling, HB264 replacement EITC and HB296 50% match all died. Chapter31
+reviewed; ordinary wage schedule/credits retained. Deduction follows federal election and federal2026 standard.
+Income-tax addback is proportional to cappedSALT and cannot exceed itemized advantage over standard.
+HOH/joint dependent deduction is$4,000 for each dependent AFTER the first; low-middle exemption is$2,500/person
+with published AGI taper. WFTC remains25%, including notional federal credit for qualifyingITIN/age18–24 workers.
+2026 child amounts 656/437/218/109/82/54/27 are projected with324.800/296.808 and statutory floor; LICTR table uses
+324.800/274.310, also floored. Original statutory bases avoid compounding2025 rounding; final2026 tables pending.
+MGI uses gross cash wages conservatively; no outside assistance/gifts/co-resident income assumed.
+Four-county owner rebate is population-weighted because household county is absent; max$350 and income bands
+carried2025. Published case:$800×45%=$360, capped$350 before statewide weighting. No duplicate property relief.
+Employee workers-comp fee is$2.25/quarter (not older$2/$2.30 employer figure); assume all4quarters=$9/earner.
+Local income zero is inferred, not an exhaustive official2026 certification. GRTstate4.875%, TaxFoundation
+combined default retained. Fuel17¢+1.875¢loading. Narrow care/adoption/foster/certification credits assumed absent.

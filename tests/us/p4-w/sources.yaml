@@ -728,3 +728,132 @@ p4-w-acs-nv:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-nm-2025:
+  label: CONTACTING THE DEPARTMENT
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc:
+  label: INSTRUCTIONS FOR 2025 PIT-RC
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rc-form:
+  label: "*250380200*"
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-rc.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-adj:
+  label: INSTRUCTIONS FOR 2025 PIT-ADJ
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://realfile.tax.newmexico.gov/2025pit-adj-ins.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-child:
+  label: New Mexico Child Tax Credit
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/new-mexico-child-tax-credit/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-payroll:
+  label: Withholding Tax and Workers Compensation
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/withholding-tax-and-workers-compensation/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rate:
+  label: New Mexico imposes a tax on the net income of every resident and on the net income of every nonresident
+    employed or engaged in business in, into or from this state or deriving any income from any property or
+    employment within this state. The personal income tax is filed using Form PIT-1, Personal Income Tax
+    Return .
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-sales:
+  label: Gross Receipts Tax Overview
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/gross-receipts-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-tax-package:
+  label: HB0291
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/26%20Regular/final/HB0291.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-local:
+  label: Local Option Taxes
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-statutes:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rebate-law:
+  label: 03 NMAC 03  PIT [PUB]
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/856ebf4b-3814-49dd-8631-ebe579d6a42b/Personal%20Income%20Tax.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-fuel:
+  label: Gasoline Tax
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/2020/10/23/gasoline-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-rate-law:
+  label: HB0252TRS
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Sessions/24%20Regular/final/HB0252.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-bill-status:
+  label: New Mexico2026 proposed wage-tax changes, official dispositions
+  publisher: New Mexico Legislature
+  url: https://www.nmlegis.gov/Legislation/Legislation?chamber=H&legno=93&legtype=B&year=26
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-sept:
+  label: BLS September2025 CPI-U all items
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10242025.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi-base:
+  label: BLS September2022 CPI-U, New Mexico statutory child-credit base
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cpi_10132022.htm
+  vintage: 2021; 2022
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nm:
+  label: ACS 2025 one-year New Mexico housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

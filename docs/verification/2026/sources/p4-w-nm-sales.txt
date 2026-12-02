@@ -1,0 +1,484 @@
+Title: Gross Receipts Tax Overview
+URL: https://www.tax.newmexico.gov/businesses/gross-receipts-overview/
+Fetched: 2026-12-02
+SHA-256 of the original: 8ba86f37753e36f4c7dd0799beaf962359e4cb8c94ca07d8dfabc2658b7fb2fd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Translation Disclaimer
+NM Taxation & Revenue Department
+MVD New Mexico
+
+[image: Instagram Logo] [image: LinkedIn Logo] [image: X Logo] [image: Youtube Logo] [image: facebook logo] [image: NAME Logo]
+
+- Home
+- Forms & Publications
+- Tax Resources
+- News & Alerts
+- Contact Us
+- About Us
+
+Search
+Close
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+- Online Services
+
+- Tax Professionals
+- Online Services Overview
+- Make a Payment
+- File a Return
+- View Your Client’s Filing History
+
+- E-filing Mandates
+
+- Overview
+- Gross Receipts Tax
+- Personal Income Tax
+- Request a Managed Audit
+- Software Developers
+
+- Taxpayer Representative
+
+- Tax Practitioner Liaison
+- Protest Office
+- Tax Authorization Procedure
+- Taxpayer Rights & Responsibilities
+- Payment Plans
+
+- Tax Updates
+
+- NM Taxation & Revenue Department Notification Service
+- Public Regulation Hearings
+
+- Tax Credits
+
+- Tax Credits Overview & Forms
+- Film Production Tax Credit
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+- Economic & Statistical Information
+
+- Overview
+- Gross Receipts Taxes
+
+- Overview
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Quarterly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Fiscal Year RP-80 Reports: Gross Receipts by Geographic Area and NAICS code
+
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Combined Fuel Tax Distribution Reports (CFT)
+- Corporate Income Tax Reports
+- Property Tax Reports
+- Oil Natural Gas & Mineral Extraction Taxes
+- Motor Vehicle Taxes & Fees
+- Other Reports
+
+- Overview
+- Monthly Alcohol Beverage Excise Tax Report
+- Monthly Cigarette Stamps Distribution Report
+- Monthly Business Tax – Historical Combined Reporting System (CRS) Distribution Matrix
+
+- Statutes & Department Directives
+
+- Overview
+- Agreements
+
+- Overview
+- U.S Government Agreement – Type 15 NTTC
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+
+- Proposed Regulations & Hearing Notices
+- Rulings
+- Statutes with Regulations
+- Decisions & Orders
+
+- All NM Taxes
+
+- Compliance
+- Other / All NM Taxes
+- Penalty Interest Rates
+- Protest Office
+- Legislative Session Summary Bulletins
+- Current Historic Tax Rates Overview
+- Current & Historic Enactment Date Tables
+- Inspection of Public Records
+
+- Businesses
+- Gross Receipts Tax Overview
+
+
+
+#### Explore Section & Events
+
+#### Businesses
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+# Gross Receipts Tax Overview
+
+Gross receipts tax (GRT) is imposed on businesses, but it is common for a business to pass the GRT on to the purchaser. If GRT is passed on to the customer, it is required to be separately stated on the invoice.
+
+Gross receipts are the total amount of money or value of other consideration received from:
+
+- Selling property in New Mexico;
+- Leasing or licensing property employed in New Mexico;
+- Granting a right to use a franchise employed in New Mexico;
+- Performing services in New Mexico, and performing services outside of New Mexico, the product of which is initially used in New Mexico
+- Selling research and development services performed outside New Mexico, the product of which is initially used in New Mexico.
+
+Businesses that do not have a physical presence in New Mexico, including marketplace providers and sellers, also are subject to GRT if they have at least $100,000 of taxable gross receipts in the previous calendar year. More information on determining whether you are a marketplace provider or seller required to file and pay GRT is in FYI-206: Gross Receipts Tax and Marketplace Sales
+
+If you are a new business, it is important to review FYI-102: Information for New Businesses.
+
+FYI-105 provides a complete description of the gross receipts tax and the different exemptions and deductions that are available, see FYI-105: Gross Receipts and Compensating Taxes: An Overview.
+
+### Forms and Instructions
+
+The paper form and instructions to report gross receipts taxes are located at the bottom of this page. These documents contain a lot of useful information. We do however recommend that you file electronically using our Taxpayer Access Point (TAP) whenever possible, https://tap.state.nm.us/TAP/.
+
+If you would like to review historical information, see the GRT Filer’s Kits located at the bottom of this page.
+
+### Determining location code and tax rate
+
+GRT rate varies throughout the state because the total rate combines the rates imposed by the state, counties, and municipality for each location. For more information on current and prior rates view the Gross Receipts Location Code and Tax Rate Map. The Department posts new tax rate schedules online and in the GRT Filer’s Kit, which can be found at the bottom of this page.
+
+In general, businesses will use the location code and tax rate corresponding to the location where their goods or the product of their service are delivered. There are exceptions to this general rule, such as performing professional services. Please see FYI 200: Gross Receipts Reporting Location and the Appropriate Tax Rate for more information on choosing the correct location and tax rate for your gross receipts.
+
+Prior to July 1, 2025, changes to the tax rates were possible twice a year in January or July. Starting July 1, 2025, rates will only change in July, unless there is a special situation such as a natural disaster where a county or municipality is able to change their rate in January.
+
+See our YouTube channel for a video on
+Location Code Resources: gross receipts tax and compensating tax.
+
+# FREQUENTLY ASKED QUESTIONS ABOUT
+GROSS RECEIPTS TAX
+
+Below are some of the frequently asked questions, and responses from the New Mexico Taxation and Revenue Department regarding gross receipts tax.
+
+To further assist you with your questions, we have a lot of resources available on our Forms & Publications webpage in the “Publications” folder. You can also review the gross receipts tax return and instructions located on the bottom of this webpage.
+
+##### Do all deductions require a non-taxable transaction certificate NTTC?
+
+No, not all deductions require or have a non-taxable transaction certificate (NTTC) associated with them. For more information on non-taxable transaction certificates see our website Non-Taxable Transaction Certificates (NTTC).
+
+##### I am new to GRT, I think I filed some prior returns incorrectly and I owe more taxes than I thought. What should I do?
+
+If you owe more taxes or want to be certain you understand your tax liability going forward, a managed audit may be an option for you. For more information on a managed audit see our website Request a Managed Audit.
+
+If your GRT return was filed and you discover that the information was incorrect, you will need to file an amended return and the additional tax will need to be paid.
+
+If you are due a refund, you will need to also request a refund. See the GRT form and instructions for more information.
+
+##### I am planning to go to an event in New Mexico and be a vendor at a special event. Do I owe GRT?
+
+If you are selling item or services in New Mexico, GRT is due unless an exemption or deduction applies to your sale. For more information see our website Special Event and Vendors.
+
+##### Are there any deductions for business expenses?
+
+No, there are not any deductions for business expenses. See the form instructions for more information on available deductions and exemptions from GRT.
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management

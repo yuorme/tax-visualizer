@@ -1,0 +1,386 @@
+Title: Local Option Taxes
+URL: https://www.tax.newmexico.gov/governments/municipal-county-governments/local-option-taxes/
+Fetched: 2026-12-02
+SHA-256 of the original: 431959c99f865b5b5d1b5b83b0d13d506a205937cff462d168726ed5fda53eca
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Translation Disclaimer
+NM Taxation & Revenue Department
+MVD New Mexico
+[image: Instagram Logo] [image: LinkedIn Logo] [image: X Logo] [image: Youtube Logo] [image: Youtube Logo] [image: Youtube Logo]
+
+- Home
+- Forms & Publications
+- Tax Resources
+- News & Alerts
+- Contact Us
+- About Us
+
+Search
+Close
+
+- Businesses
+
+- Businesses
+- Online Services
+- Online Account Management
+- Who must register a business?
+- NAICS Codes
+- Business Types
+- Close My Business
+- Business Preference Certification
+- Commercial Vehicle Services
+- Commercial Vehicle Services online
+- E-Filing and E-Pay Mandates
+- Forms & Publications
+- How to Make a Payment
+- Independent Contractors vs Employees
+- Information for Non-Profits
+- Request an Extension
+- Unclaimed Property
+
+- Gross Receipts Tax
+
+- Overview
+- Who Must File?
+- Determining Nexus?
+- Gross Receipts Location Code and Tax Rate Map
+- Tax Tables
+- GIS Data Files and Tools
+- Non-Taxable Transaction Certificates (NTTC)
+- Special Events and Vendors
+
+- Other Business Taxes
+
+- Overview
+- Cannabis Excise Tax
+- Compensating Tax
+- Corporate Income & Franchise Tax
+
+- Overview
+- Filing Requirements
+- Determining Nexus
+- Register / Close a Corporation
+
+- Health Care Delivery and Access Assessment
+- Insurance Premium Tax and Self-Insured Group Tax
+- Oil, Natural Gas, and Mineral Extraction Taxes
+- Pass-Through Entity
+- Withholding Tax and Workers Compensation
+
+- Resources & Information
+
+- Audit
+- Request a Managed Audit
+- New Business Workshops
+- Statutes with Regulations
+- Tax Resources
+- Taxpayer Advocate
+
+- Property Tax
+
+- Overview
+- Appraisal Bureau
+
+- About the Bureau
+- Resources for County Assessors
+- County Evaluations
+- Sales Ratio Study
+- Useful Links
+
+- Delinquent Property Tax
+
+- Delinquent Property Tax Auctions
+- Active Property Tax Installments By County
+
+- State Assessed Properties
+
+- Overview
+- Filing Requirement
+- State Assessed E-File Portal
+- State Assessed Property Valuation Appeal Process
+- Additional Information & Resources
+- Contact Us
+
+- Geographic Information System
+
+- Geographic Information System (GIS)
+- Maps
+- GIS Data Files and Tools
+- New Mexico Property Tax Districts
+
+- County Officials
+- Oil & Gas Outreach
+
+- Online Services
+
+- Individuals
+- Online Services Overview
+- Where Is My Refund?
+- Manage My Account
+- Filing Your Tax Return Online
+- Make A Payment
+- MVD
+- Taxpayer Advocate
+- Personal Income Tax Forms
+- What’s New on TAP?
+
+- File Your Taxes
+
+- How to Make Payment
+- Filing Assistance
+- Correcting a return
+- Credits & Rebates
+- Extension of Time to File
+- Estimated Payments
+
+- Personal Income Tax Information
+
+- Overview
+- New Mexico Child Tax Credit
+- New Mexico Angel Investment Credit
+- Social Security Income Tax Exemption
+- Refunds
+- Refund Intercepts
+- Managed Audits
+- Collections
+- Taxpayer Rights & Remedies
+- Independent Contractors vs Employees
+- Estate, Trust, and Fiduciary Income Tax
+- Property Tax
+
+- Unclaimed Property
+
+- What is Unclaimed Property?
+- Search Unclaimed Property
+- Locators
+- File a Claim
+- Holders
+
+- Overview
+- Effective Reporting
+- Holder Due Diligence
+- When to File an Extension
+- Reporting Methods & Requirements
+- Unclaimed Property Holder Compliance
+
+- Learn About Unclaimed Property
+
+- Overview
+- How Property Becomes Abandoned
+- How to Prevent Unclaimed Property
+- Who Must Report Unclaimed Property
+
+- Online Services
+
+- Tax Professionals
+- Online Services Overview
+- Make a Payment
+- File a Return
+- View Your Client’s Filing History
+
+- E-filing Mandates
+
+- Overview
+- Gross Receipts Tax
+- Personal Income Tax
+- Request a Managed Audit
+- Software Developers
+
+- Taxpayer Representative
+
+- Tax Practitioner Liaison
+- Protest Office
+- Tax Authorization Procedure
+- Taxpayer Rights & Responsibilities
+- Payment Plans
+
+- Tax Updates
+
+- NM Taxation & Revenue Department Notification Service
+- Public Regulation Hearings
+
+- Tax Credits
+
+- Tax Credits Overview & Forms
+- Film Production Tax Credit
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+- Economic & Statistical Information
+
+- Overview
+- Gross Receipts Taxes
+
+- Overview
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Quarterly RP-80 Reports: Gross Receipts by Geographic Area and NAICS Code
+- Fiscal Year RP-80 Reports: Gross Receipts by Geographic Area and NAICS code
+
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Combined Fuel Tax Distribution Reports (CFT)
+- Corporate Income Tax Reports
+- Property Tax Reports
+- Oil Natural Gas & Mineral Extraction Taxes
+- Motor Vehicle Taxes & Fees
+- Other Reports
+
+- Overview
+- Monthly Alcohol Beverage Excise Tax Report
+- Monthly Cigarette Stamps Distribution Report
+- Monthly Business Tax – Historical Combined Reporting System (CRS) Distribution Matrix
+
+- Statutes & Department Directives
+
+- Overview
+- Agreements
+
+- Overview
+- U.S Government Agreement – Type 15 NTTC
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+
+- Proposed Regulations & Hearing Notices
+- Rulings
+- Statutes with Regulations
+- Decisions & Orders
+
+- All NM Taxes
+
+- Compliance
+- Other / All NM Taxes
+- Penalty Interest Rates
+- Protest Office
+- Legislative Session Summary Bulletins
+- Current Historic Tax Rates Overview
+- Current & Historic Enactment Date Tables
+- Inspection of Public Records
+
+- Governments
+- Municipal & County Governments
+- Local Option Taxes
+
+
+
+#### Explore Section & Events
+
+#### Governments
+
+- Governments
+
+- Overview
+- Local Government Liaison
+- Monthly Local Government Distribution Reports (RP-500)
+- Monthly Local Government Distribution Reports (CAN Distribution Detail by location)
+- Motor Vehicle Taxes & Fees
+- Request for Tax Reports
+- Gross Receipts Location Code and Tax Rate Map
+- Property Tax Districts Map
+
+- Types of Taxes
+
+- Compensating Tax
+- Gross Receipts Tax
+- Governmental Gross Receipts Tax
+- Non-Taxable Transaction Certificates
+- Wage Withholding Tax
+- LEDA GRT/CMP
+- Local Option Taxes
+
+- Tribal Governments
+
+- Overview
+- Cigarette Tax Credit Stamp Listing
+- Tribal Cooperative Agreements
+- Information Sharing Agreements
+- Tax Sharing Agreements
+- Reports
+
+- Municipal & County Governments
+
+- Overview
+- Forming Tax Increment Districts
+- Municipal Annexations
+- Enactment Rate Tables
+- Municipal Incorporations
+- Property Tax Rebate for Personal Income Tax
+
+# Local Option Taxes
+
+## Local option taxes are gross receipts taxes that counties and municipalities impose for their own revenues.
+
+The state does not impose them. As a convenience, the state collects tax for the local governments and then redistributes the income to the county or municipality imposing the tax.
+
+The state collects local option taxes at the same time and in the same manner as state gross receipts tax. Generally speaking, the state rate of 4.875% is the base. The county’s portion, if any, is added to it, making a second layer of tax. When a municipality imposes a tax, it is added to the total of state and county gross receipts taxes, and a new local tax rate with three layers takes effect for the municipality. All this is paid by the vendor, who usually bills the customer for the tax at time of sale and reports and pays it over to the state on the CRS-1 Form.
+
+All local option taxes are done by ordinances; others also require an election. In some cases, local voters may petition for an election if the tax to be imposed does not require an election.
+
+Everything you want to know about county gross receipts tax local options, including model ordinances, is contained in our publication FYI-C120: County Gross Receipts Tax Local Options.
+
+Cities will find what they need in FYI-M121: Municipal Gross Receipts Tax Local Options.
+
+## County and Municipal Ordinances
+
+Your local government must first enact an ordinance to be able to impose the local option tax. NOTE: It is important to remember that your government’s redistributed tax dollars will not reach your county or municipality in a timely way if you are unable to submit the ordinance by the deadline the state sets for it. Time is needed to program state computers, print tax tables and alert the businesses in your area of any tax changes. All county and municipal model ordinances are listed below.
+
+
+
+## Online Services
+
+Find an Online Service to Serve Your Needs
+
+Visit Our Online Services Page
+
+[image: new mexico taxation and revenue department logo]
+1200 South St. Francis Drive
+Santa Fe, NM 87504
+
+1-866-285-2996
+
+- Home
+- Privacy & Security
+- Accessibility
+- About Us
+- Site Map
+- Contact Information
+
+Powered by Real Time Solutions – Website Design & Document Management
