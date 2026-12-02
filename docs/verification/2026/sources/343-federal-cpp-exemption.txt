@@ -1,0 +1,30 @@
+Title: Canada Pension Plan, section 20, basic exemption
+URL: https://laws-lois.justice.gc.ca/eng/acts/C-8/section-20.html
+Fetched: 2026-12-01
+SHA-256 of the original: 8cdff5ae67a46e46df05a217227ba8a792b28aa474ad9dfa53198d259cd2b993
+Publication date modified: 2026-10-31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Canada Pension Plan (R.S.C., 1985, c. C-8)
+
+Full Document:
+
+- HTMLFull Document: Canada Pension Plan (Accessibility Buttons available)
+- XMLFull Document: Canada Pension Plan [931 KB]
+- PDFFull Document: Canada Pension Plan [1803 KB]
+
+Act current to 2026-11-12 and last amended on 2026-10-31. Previous Versions
+
+Marginal note:Amount of Year’s Basic Exemption
+
+20 (1) Subject to subsection (2), the amount of a Year’s Basic Exemption is the highest multiple of $100 that is less than or equal to 10% of the Year’s Maximum Pensionable Earnings for the year.
+
+Marginal note:Limitation
+
+(2) For each year after 1997 the amount of a Year’s Basic Exemption is $3,500.
+
+- R.S., 1985, c. C-8, s. 20
+- 1997, c. 40, s. 61
+
+## Table of Contents

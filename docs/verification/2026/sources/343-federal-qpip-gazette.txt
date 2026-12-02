@@ -1,0 +1,49 @@
+Title: Québec Gazette officielle, An Act respecting parental insurance, section 54
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2001A/4347.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 75f92f338d2fd0708383a72980fec81be5b001cc465555cd56d5d92836fdf5a8
+Publication date modified: 2012-07-19
+PDF pages: 16 of 33
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 33 ---
+
+2762 GAZETTE OFFICIELLE DU QUÉBEC, June 20, 2001, Vol. 133, No. 25 Part 2
+52. Every employer is required, for a year, to pay the premium determined
+under Division III in respect of each employee, in the manner set out in that
+division.
+53. Every self-employed worker resident in Québec on the last day of a
+year is required, for that year, to pay the premium determined under Division III,
+in the manner set out in that division.
+54. Notwithstanding sections 50, 51 and 53, where the work income of an
+employee, a person referred to in section 51 or a self-employed worker for a
+year is less than $2,000, no premium is payable under this chapter.
+55. Notwithstanding sections 50, 51 and 53, this chapter does not apply in
+respect of a person who, under section 982 or 983 of the Taxation Act or any
+of paragraphs a to c of section 96 of the Act respecting the Ministère du
+Revenu, is exempt from the tax provided for the year under Part I of the
+Taxation Act.
+56. For the purposes of sections 50, 51, 53, 58, 64, 66 and 68, where an
+employee, a person referred to in section 51 or a self-employed worker dies or
+ceases to be resident in Canada in a year, the last day of that year is deemed to
+be the day of that person’s death or the last day on which that person was
+resident in Canada, as the case may be.
+57. Where, for the purposes of Part I of the Taxation Act, a person is
+deemed to have been resident in Québec throughout a year, the person is
+deemed for the purposes of this chapter and subject to the second paragraph,
+to have been resident in Québec throughout the year.
+The first paragraph does not apply in respect of a person who is deemed, for
+the purposes of Part I of the Taxation Act, to have been resident in Québec
+pursuant to paragraph a of section 8 of that Act.
+DIVISION III
+CALCULATION AND PAYMENT OF PREMIUMS
+58. An employee is required to pay for a year, by deduction at source, a
+premium equal to the product obtained by multiplying the rate of assessment
+applicable by the lesser of
+(1) the wages paid to the employee by the employer in the year ; and
+(2) the maximum insurable earnings in respect of the employee for the
+year.
+59. Every employer is required to pay to the Minister each year, in respect
+of each employee, a premium equal to the product obtained by multiplying the
+rate of assessment applicable by the lesser of the following amounts :

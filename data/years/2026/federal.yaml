@@ -15,20 +15,20 @@ gisAllowance:
     allowanceMinimumAge: 60
     allowanceEndAge: 65
     effectiveMonthOffset: 1
-    earningsExemption: 5000
-    partialExemptionRange: 10000
+    earningsExemption: 5000     # not indexed — Old Age Security Act, s. 2, income (a)(i)
+    partialExemptionRange: 10000 # not indexed — s. 2, income (a)(ii), caps the 50% exemption at $5,000
     partialExemptionRate: 0.5
     excessDividendCreditMultiplier: 3
-    singleIncomeStep: 24
-    coupleIncomeStep: 48
-    singleTopUpThreshold: 2000
-    coupleTopUpThreshold: 4000
-    singleTopUpStep: 48
-    coupleTopUpStep: 96
-    monthlyReduction: 1
-    pensionRounding: 4
-    allowancePensionRounding: 3
-    allowanceReduction: 3
+    singleIncomeStep: 24        # not indexed — Old Age Security Act, s. 12(5)–(6), $2 monthly × 12
+    coupleIncomeStep: 48        # not indexed — ss. 12(5)–(6) and 22(2)–(3), $2 × 24 or $4 × 12
+    singleTopUpThreshold: 2000  # not indexed — s. 12.1(1), single income floor
+    coupleTopUpThreshold: 4000  # not indexed — ss. 12.1(1)–(2) and 22.1(1)–(2), combined income floor
+    singleTopUpStep: 48         # not indexed — s. 12.1(1), $4 monthly × 12
+    coupleTopUpStep: 96         # not indexed — ss. 12.1(1)–(2) and 22.1(1)–(2), $4 monthly × 24
+    monthlyReduction: 1        # not indexed — ss. 12(5), 12.1(1)–(2) and 22(2)–(3), $2/2 or $4/4
+    pensionRounding: 4          # not indexed — s. 12(6)(b), full pension rounded up to a multiple of $4
+    allowancePensionRounding: 3 # not indexed — s. 22(1), pension equivalent rounded up to a multiple of $3
+    allowanceReduction: 3      # not indexed — s. 22(3)(b), 3/4 of each $4 monthly joint-income step
     quarterly:
       - {singleMaximum: 1108.74, coupleMaximum: 667.41, singleTopUp: 171.74, coupleTopUp: 48.67}
       - {singleMaximum: 1109.85, coupleMaximum: 668.08, singleTopUp: 171.91, coupleTopUp: 48.72}
@@ -103,9 +103,9 @@ childcare:
   params:
     youngUnder: 7
     eligibleThrough: 16
-    annualYoung: 8000
-    annualOther: 5000
-    annualDisability: 11000
+    annualYoung: 8000        # not indexed — Income Tax Act, s. 63(3), annual child care expense amount
+    annualOther: 5000        # not indexed — Income Tax Act, s. 63(3), annual child care expense amount
+    annualDisability: 11000  # not indexed — Income Tax Act, s. 63(3), annual child care expense amount
     earnedNumerator: 2
     earnedDenominator: 3
     benefitChildUnder: 18
@@ -123,7 +123,10 @@ payroll:
       contributionStartAge: 18
       cppStopAge: 70
       qppStopAge: 72
-      qpip: {rate: 0.00764, minimumIncome: 2000, deductionShare: 0.43717}
+      qpip:
+        rate: 0.00764
+        minimumIncome: 2000  # not indexed — Québec Act respecting parental insurance, s. 54
+        deductionShare: 0.43717
   # Employee retirement timing; CPP Schedule 8 prorates, QPP employee elections retain annual ceilings.
   # QPP annual settlement uses Schedule U's full personal exemption, separately from monthly withholding.
   employeeRetirement:
@@ -149,8 +152,20 @@ payroll:
         restartAfterCalendarYears: 1
         electionsFromYear: 2024
   # CPP: base contributions earn a credit; enhanced (first and second additional) contributions are deducted
-  cpp: {exempt: 3500, ympe: 74600, yampe: 85000, base: 0.0495, enh1: 0.01, enh2: 0.04}
-  qpp: {exempt: 3500, ympe: 74600, yampe: 85000, base: 0.053, enh1: 0.01, enh2: 0.04}
+  cpp:
+    exempt: 3500  # not indexed — Canada Pension Plan, s. 20(2), fixed after 1997
+    ympe: 74600
+    yampe: 85000
+    base: 0.0495
+    enh1: 0.01
+    enh2: 0.04
+  qpp:
+    exempt: 3500  # not indexed — Act respecting the Québec Pension Plan, s. 42(c), fixed since 1998
+    ympe: 74600
+    yampe: 85000
+    base: 0.053
+    enh1: 0.01
+    enh2: 0.04
   ei: {maxInsurable: 68900, rate: 0.0163, quebecRate: 0.013}
   qpip: {maxInsurable: 103000, rate: 0.0043}
 
@@ -166,7 +181,7 @@ childBenefit:   # Canada Child Benefit, July 2026 – June 2027
 
 groceriesBenefit:   # Canada Groceries and Essentials Benefit (formerly the GST/HST credit)
   name: Canada Groceries and Essentials Benefit   # RC4210, July 2026 – June 2027
-  formerName: GST/HST credit                      # RC4210: "The CGEB replaces the ... GST/HST credit"
+  formerName: GST/HST credit                      # CRA documents the July 2026 rename
   adult: 445
   spouseOrFirstChild: 445
   child: 234
@@ -174,14 +189,22 @@ groceriesBenefit:   # Canada Groceries and Essentials Benefit (formerly the GST/
   phaseOut: {rate: 0.05, from: 46432}
 
 workersBenefit:   # Canada Workers Benefit, basic amount (no disability supplement)
-  estimated: true   # 2025 figures indexed by 2% until CRA publishes 2026 values
-  standard: {max: [1665, 2869], rate: 0.27, floor: [3000, 3000], threshold: [27392, 31251], phaseOut: [0.15, 0.15]}
+  # CRA publishes the standard 2026 amounts and secondary-earner exemption. Regional amounts are provisional.
+  # AB and NU maxima and phase-out thresholds use 2025 Schedule 6 amounts × 1.02, rounded to whole dollars.
+  estimated: true
+  standard:
+    max: [1665, 2869]
+    rate: 0.27
+    floor: [3000, 3000]  # not indexed — Income Tax Act, ss. 122.7(2), description of A, and 117.1(2)(q)
+    threshold: [27392, 31251]
+    phaseOut: [0.15, 0.15]
   secondaryEarnerExemption: 16714
   # Provinces with their own version under an agreement with Ottawa. [single, family] pairs.
   regional:
     AB: {max: [1785, 2671], rate: 0.21, floor: [2760, 2760], threshold: [26682, 33427], phaseOut: [0.15, 0.15]}
     NU: {max: [1653, 2484], rate: 0.14, floor: [6000, 6000], threshold: [27369, 37666], phaseOut: [0.04, 0.08]}
   # Quebec's version follows its work premium: [phase-in rate, excluded income, income at max, phase-out base]
+  # Income at max uses the Québec work premium's published 2026 thresholds. Phase-out bases are provisional.
   quebec:
     phaseOutRate: 0.20
     single: [0.373, 2400, 12808, 14453]
@@ -189,9 +212,8 @@ workersBenefit:   # Canada Workers Benefit, basic amount (no disability suppleme
     parent: [0.20, 2400, 12808, 14612]
     coupleKids: [0.239, 3600, 19828, 22424]
 
-# Federal excise tax on gasoline, $ per litre: 10¢, suspended (0¢) from April 20, 2026. The suspension was to end
-# September 7; on September 2 it was extended to January 31, 2027 (half rate February 1 to March 31, 2027), so 0¢
-# runs to the end of 2026.
+# Federal gasoline excise tax, $ per litre: 10¢ until April 19, 2026. Schedule I, s. 9.2 of the Excise Tax Act
+# sets 0¢ from April 20, 2026 through January 31, 2027, as extended by the Canadian Fuel Affordability Act.
 fuelTax:
   gasoline:
     - {from: "2026-01-01", rate: 0.10}
@@ -258,8 +280,10 @@ sources:
     url: https://www.quebec.ca/entreprises-et-travailleurs-autonomes/administrer-gerer/embauche-gestion-personnel/assurance-parentale/taux-cotisations
   - label: "Retraite Québec, Choosing to stop contributing (employee elections available from January 2024)"
     url: https://www.retraitequebec.gouv.qc.ca/en/citizens/work/work-retirement/choosing-stop-contributing-quebec-pension-plan
-  - label: "CRA, T4127 January 2026, chapter 6 and tables 8.3–8.6 (published 2026 payroll thresholds and rates)"
-    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html
+  - label: "CRA, T4032NL July 2026, published CPP limits and EI premiums"
+    url: https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nl-july/t4032nl-july-general-information.html
+  - label: "CRA, T4032QC January 2026, published Quebec payroll contributions and exemptions (pp. 9–10)"
+    url: https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/tx/bsnss/tpcs/pyrll/t4032/2026/t4032-qc-1-26e.pdf#page=9
   - label: "CRA, Starting and stopping CPP deductions (age, employee elections and maximum proration)"
     url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll/payroll-deductions-contributions/canada-pension-plan-cpp/starting-stopping-cpp-deductions.html
   - label: "CRA, CPP contributions for working beneficiaries (prior-year elections and next-month revocations)"
@@ -279,10 +303,23 @@ sources:
   - {label: "CRA, Current year tax rates and income brackets", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html"}
   - {label: "CRA, T4127 Payroll Deductions Formulas", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas.html"}
   - {label: "CRA, T4114 Canada child benefit and related programs", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4114.html"}
-  - {label: "CRA, RC4210 Canada Groceries and Essentials Benefit (formerly the GST/HST credit)", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/gst-hst-credit.html"}
+  - {label: "CRA, Canada Groceries and Essentials Benefit payment amounts", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-groceries-essentials-benefit/how-much/payment-amounts.html"}
+  - {label: "CRA, GST/HST credit renamed as of July 2026", url: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/gst-hst-credit.html"}
+  - {label: "Canada Groceries and Essentials Benefit Act, S.C. 2026, c. 1", url: "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2026_1/FullText.html"}
   - {label: "CRA, Adjustment of personal income tax and benefit amounts (indexation)", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/frequently-asked-questions-individuals/adjustment-personal-income-tax-benefit-amounts.html"}
+  - {label: "CRA, 2025 Schedule 6 Canada Workers Benefit (AB)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5009-s6/5009-s6-25e.pdf"}
+  - {label: "CRA, 2025 Schedule 6 Canada Workers Benefit (NU)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s6/5014-s6-25e.pdf"}
+  - {label: "CRA, 2025 Schedule 6 Canada Workers Benefit (QC)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5005-s6/5005-s6-25e.pdf"}
+  - {label: "Finances Québec, 2026 personal income tax system parameters, Table 3, work premium thresholds", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf#page=15"}
   - {label: "Canada–United States Tax Convention, Article X", url: "https://www.canada.ca/en/department-finance/programs/tax-policy/tax-treaties/country/united-states-america-convention-consolidated-1980-1983-1984-1995-1997-2007.html"}
   - {label: "Income Tax Act, s. 20(11)", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-20.html"}
+  - {label: "Income Tax Act, s. 63(3), annual child care expense amounts", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-63.html"}
+  - {label: "Income Tax Act, ss. 117.1(2) and 122.7(2), Canada Workers Benefit indexation and formula", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-117.1.html"}
+  - {label: "Income Tax Act, s. 118(3), pension income credit", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html"}
+  - {label: "Canada Pension Plan, s. 20(2), basic exemption", url: "https://laws-lois.justice.gc.ca/eng/acts/C-8/section-20.html"}
+  - {label: "Act respecting the Québec Pension Plan, s. 42(c), basic exemption", url: "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/R-9.pdf#page=17"}
+  - {label: "Act respecting parental insurance, s. 54, minimum work income for premiums", url: "https://www.legisquebec.gouv.qc.ca/en/pdf/cs/A-29.011.pdf#page=23"}
+  - {label: "Canadian Fuel Affordability Act, S.C. 2026, c. 25", url: "https://laws-lois.justice.gc.ca/eng/AnnualStatutes/2026_25/FullText.html"}
   - {label: "Department of Finance Canada, Temporarily suspending the federal fuel excise tax (April 2026)", url: "https://www.canada.ca/en/department-finance/news/2026/04/temporarily-suspending-the-federal-fuel-excise-tax.html"}
   - {label: "Department of Finance Canada, The Government of Canada extends the federal fuel excise tax relief (September 2, 2026)", url: "https://www.canada.ca/en/department-finance/news/2026/09/the-government-of-canada-extends-the-federal-fuel-excise-tax-relief-on-gasoline-diesel-and-aviation-fuels-for-canadians.html"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
@@ -294,5 +331,9 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 9208, threshold: 46432, reductionRate: 0.15}
-  pension: {program: federal-pension-eligible, params: {minimumRrifAge: 65, maximum: 2000}}
+  pension:
+    program: federal-pension-eligible
+    params:
+      minimumRrifAge: 65
+      maximum: 2000  # not indexed — Income Tax Act, s. 118(3), excluded from s. 117.1(2)
   transfer: schedule2-unused-base
