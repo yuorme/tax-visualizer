@@ -175,7 +175,10 @@ export function renderHistory(
       metric === "pct" ? Number((delta * 100).toFixed(2)) : Math.sign(delta) * Math.round(Math.abs(delta));
     const difference =
       (rounded > 0 ? "+" : "") + (metric === "pct" ? `${rounded} percentage points` : historyMoney(rounded));
-    const summary = `${measure}: ${home} ${format(h[key])} · ${dest} ${format(d[key])} · ${differenceLabel}: ${difference}`;
+    const comparison = {
+      label: `${measure}: ${home} ${format(h[key])} · ${dest} ${format(d[key])} · ${differenceLabel}`,
+      difference,
+    };
     const cells = provinces
       .map(
         r =>
@@ -190,7 +193,7 @@ export function renderHistory(
         name: `${result.name} · ${year}`,
         label: result.code,
         role: result.code === home ? "home" : "dest",
-        comparison: summary,
+        comparison,
       }),
     );
   });

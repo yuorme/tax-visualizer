@@ -23,10 +23,12 @@ for (const { page, width, colorScheme, states } of serial) {
   stateCounts.set(key, (stateCounts.get(key) ?? 0) + states.length);
   for (const state of states) for (const { name, kind } of state.scans) scans.push(`${viewport}: ${kind} ${name}`);
 }
-assert.equal(serial.length, 37, "browser sequences");
+assert.equal(serial.length, 39, "browser sequences");
 assert.deepEqual(Object.fromEntries(stateCounts), {
   "built 1000 light": 175,
   "built 1000 dark": 6,
+  "built 1280 light": 1,
+  "built 1280 dark": 1,
   "built 430 light": 16,
   "built 430 dark": 6,
   "built 375 light": 75,
@@ -75,6 +77,7 @@ function assertRequiredCheckpoints(plan) {
       for (const name of negativeAfterTax) expect(width, theme, name);
     }
   }
+  for (const theme of ["light", "dark"]) expect(1280, theme, history);
   assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail, afterTax, ...negativeAfterTax, history]);
   assert.deepEqual(namesAt(430, "dark"), [longLedger, detail, afterTax, ...negativeAfterTax, history]);
   // The first six states are frozen-page comparisons. Keep the focused 430px light checks after them.

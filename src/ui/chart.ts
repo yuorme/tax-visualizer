@@ -26,7 +26,7 @@ export interface ChartColumn extends HistoryProvince {
   label: string;
   role: "home" | "dest" | undefined;
   /** Both provinces and their difference for this year, in the selected chart metric. */
-  comparison?: string;
+  comparison?: { label: string; difference: string };
   // Only Nationwide has marginal rates, province flags and detailed single-year tax calculations.
   province?: {
     marginal: number;
@@ -77,7 +77,8 @@ function renderAxis(columns: ChartColumn[], metric: ChartMetric) {
   const span = hi - lo;
   const pos = (n: number) => ((n - lo) / span) * 100;
   const tickLabel = (t: number) => {
-    if (metric === "after-tax") return compactTick.format(t).replace("-", "−");
+    if (metric === "after-tax" || (metric === "usd" && columns[0]?.comparison))
+      return compactTick.format(t).replace("-", "−");
     const sign = t < 0 ? "−" : "";
     return sign + (metric === "usd" ? kMoney(Math.abs(t)) : pct(Math.abs(t), 0));
   };
@@ -92,11 +93,14 @@ function renderAxis(columns: ChartColumn[], metric: ChartMetric) {
   return { span, pos };
 }
 
-function valueLabel(net: number, metric: ChartMetric, narrow: boolean) {
-  if (metric === "pct") return narrow ? (net * 100).toFixed(1) : pct(net);
+function valueLabel(net: number, metric: ChartMetric, narrow: boolean, history: boolean) {
+  if (metric === "pct") {
+    if (history && Math.abs(net) >= 1) return compactAmount.format(net * 100) + (narrow ? "" : "%");
+    return narrow ? (net * 100).toFixed(1) : pct(net);
+  }
   const sign = net < 0 ? "−" : "";
   const amount = Math.abs(net);
-  if (metric === "after-tax") return sign + (narrow ? "" : "$") + compactAmount.format(amount);
+  if (metric === "after-tax" || history) return sign + (narrow ? "" : "$") + compactAmount.format(amount);
   return sign + (narrow ? `${Math.round(amount / 1000)}k` : kMoney(amount));
 }
 
@@ -147,8 +151,11 @@ export function renderChart(columns: ChartColumn[], metric: ChartMetric, showSta
       metric === "after-tax"
         ? `${name} · Total income ${money(col.income)} · Net tax ${money(col.tax)} · After-tax income ${money(net)}`
         : `${name} · ${money(col.tax)} net tax · ${pct(col.rate)} of income${province ? ` · ${pct(province.marginal)} marginal` : ` · Total income ${money(col.income)}`}`;
-    const comparisonTip = col.comparison ? `<span class="t-sub t-num">${col.comparison}</span>` : "";
-    const summaryLabel = col.comparison ? `${description} · ${col.comparison}` : description;
+    const comparison = col.comparison;
+    const comparisonTip = comparison
+      ? `<span class="t-sub t-num">${comparison.label}: <span class="difference">${comparison.difference}</span></span>`
+      : "";
+    const summaryLabel = comparison ? `${description} · ${comparison.label}: ${comparison.difference}` : description;
     const inspect = qs(el, ".code");
     inspect.setAttribute(
       "aria-label",
@@ -176,7 +183,7 @@ export function renderChart(columns: ChartColumn[], metric: ChartMetric, showSta
       chartTips.set(ben, segmentTip(col, benefits) + comparisonTip);
     }
     const cv = qs(el, ".cv");
-    cv.textContent = valueLabel(net, metric, narrow);
+    cv.textContent = valueLabel(net, metric, narrow, !!col.comparison);
     cv.classList.toggle("is-negative", net < 0);
     cv.style.setProperty("--value-position", `${pos(net < 0 ? net : Math.max(0, showStack ? top : net))}%`);
     if (net < 0) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);

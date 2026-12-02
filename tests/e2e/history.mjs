@@ -23,6 +23,39 @@ function expectedDifference([home, dest], metric) {
   return Math.abs(difference) < 0.5 ? "$0" : `${difference > 0 ? "+" : ""}${signedMoney(difference)}`;
 }
 
+/** Read the rendered text, including rotated negatives, before focusing or scrolling to the last year. */
+async function expectHistoryFits(page) {
+  const problems = await page.locator("#history-chart .plot-viewport").evaluate(viewport => {
+    const bounds = viewport.getBoundingClientRect();
+    const problems = [];
+    if (viewport.scrollWidth !== viewport.clientWidth)
+      problems.push(`plot is ${viewport.scrollWidth}px in a ${viewport.clientWidth}px viewport`);
+    const labels = [...viewport.querySelectorAll(".cv, .code, #chart-years span")].map(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return { name: `${el.closest(".col")?.id ?? "year"} ${el.textContent}`, box: range.getBoundingClientRect() };
+    });
+    for (const [i, { name, box }] of labels.entries()) {
+      if (
+        !box.width ||
+        !box.height ||
+        box.left < bounds.left - 0.5 ||
+        box.right > bounds.right + 0.5 ||
+        box.top < bounds.top - 0.5 ||
+        box.bottom > bounds.bottom + 0.5
+      )
+        problems.push(`${name} is clipped`);
+      for (const other of labels.slice(i + 1)) {
+        const { left, right, top, bottom } = other.box;
+        if (box.left < right && left < box.right && box.top < bottom && top < box.bottom)
+          problems.push(`${name} overlaps ${other.name}`);
+      }
+    }
+    return problems;
+  });
+  assert.deepEqual(problems, [], "all years and province labels fit on first view");
+}
+
 export const historyChartStep = [
   "history: home and destination pairs, differences and accessible figures in all modes and bases",
   async p => {
@@ -92,6 +125,7 @@ export const historyChartStep = [
           await p
             .locator("#history-chart")
             .evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished)));
+          await expectHistoryFits(p);
           const bars = await cols.evaluateAll(els =>
             els.map(el => {
               const height = sel => el.querySelector(sel).getBoundingClientRect().height;
@@ -197,6 +231,13 @@ export const historyChartStep = [
           assert.ok(
             (await tip.textContent()).includes(`Difference (QC − ON): ${expectedDifference(provinces, metric)}`),
           );
+          const difference = tip.locator(".difference");
+          assert.equal(await difference.textContent(), expectedDifference(provinces, metric));
+          assert.equal(
+            await difference.evaluate(el => el.getClientRects().length),
+            1,
+            "the signed difference stays on one line",
+          );
           if (!after)
             assert.ok((await tip.textContent()).includes(signedMoney(last.breakdown[retired ? "benefits" : "fed"])));
           await labels.first().focus();
@@ -212,6 +253,9 @@ export const historyChartStep = [
         }
       }
     }
+    // A large tax bill needs a compact dollar label even when the percentage would fit.
+    await load(p, { resultsView: "history", historyMode: "nominal", metric: "usd", people: [{ ord: 99_999_999 }] });
+    await expectHistoryFits(p);
   },
 ];
 

@@ -62,7 +62,16 @@ export const inspect = page =>
           )
         : null;
       const columnIds = [...document.querySelectorAll(COLUMNS)].map(col => col.id);
-      return { scrollWidth: document.documentElement.scrollWidth, labels, historyPairs, columnIds, hints };
+      const plot = document.querySelector("#history-chart .plot-viewport");
+      const historyOverflow = plot ? plot.scrollWidth - plot.clientWidth : 0;
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        labels,
+        historyPairs,
+        historyOverflow,
+        columnIds,
+        hints,
+      };
     },
     { COLUMNS, COLUMN_LABEL, HINT_TEXT, HINT_ALLOWED_IN, known: KNOWN.filter(k => k.rule === "hint") },
   );
