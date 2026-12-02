@@ -90,6 +90,21 @@ discloses this omission. All other common default estimates follow the New York 
 
 ## Collection status
 
+## Maine
+
+Revised 2026 schedules and both official phaseout worksheets provide all filing-status brackets, deductions,
+personal exemptions and the new 2% surcharge. The top wage rate is 7.15% plus 2% = 9.15%. Current amended
+36 MRS 5219-SS overrides the stale revenue summary: $300 per qualifying dependent, doubled under age six;
+phaseout starts at $100,000 single, $125,000 head, $150,000 joint and $75,000 separate, reducing $20 for each
+$500 or fraction over the limit. Final 2025 EITC shape is carried forward: 25% with children, 50% without,
+with ITIN and age-18 modifications. Final 2025 fairness tables are estimated carry-forwards, with the enacted
+2026 under65 property-credit maximum updated to $1,500 from statute. Rent-equivalent and income-share rules,
+utility exclusions and separate-filer ineligibility are retained. PFML worker share assumes full permitted 0.5%
+withholding on eligible wages up to the shared Social Security base. Official examples give $250 annual at
+$50,000 wages and $922.50 at $200,000 wages. No official local-income zero has yet been verified.
+
+## Collection status
+
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
 will be recorded after collection. The production US engine and publication reference integration belong to later
 issues; these tests validate sourced inputs and derivations, not unimplemented engine formulas.

@@ -230,5 +230,165 @@
     "url": "https://www.cga.ct.gov/2004/rpt/2004-R-0827.htm",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-me-rates-2026": {
+    "label": "State of Maine - Individual Income Tax",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/2026-05/ind_tax_rate_sched_2026_rev.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-phaseout-2026": {
+    "label": "2026 Estimated Tax Worksheet, Line 6a",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_item_stand_%20ded_phaseout_wksht_0.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-exemption-phaseout-2026": {
+    "label": "2026 Estimated Tax Worksheet, Line 6b",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_pers_exempt_phaseout_wksht.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-eitc-2025": {
+    "label": "Taxpayer Name: _______________________________________________ SSN: __________________________",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2025",
+    "url": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_earned_income_cred_fillable.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-child": {
+    "label": "Dependent Exemption Tax Credit",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2024 statutory base",
+    "url": "https://www1.maine.gov/revenue/taxes/tax-relief-credits-programs/income-tax-credits/dependent-exemption-tax-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-fairness-2025": {
+    "label": ".00",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2025",
+    "url": "https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_ptfc_fillable.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-property-law": {
+    "label": "Title 36, §5219-KK: Property tax fairness credit for tax years beginning on or after January 1, 2014",
+    "publisher": "Maine Legislature",
+    "vintage": "2026",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5219-KK.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-pfml-2026": {
+    "label": "July 2026",
+    "publisher": "Maine Department of Labor",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-pfml-examples-2026": {
+    "label": "Estimated PFML Premium and Benefit Amounts Based on Earnings",
+    "publisher": "Maine Department of Labor",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-acs-2025": {
+    "label": "ACS1 2025 Maine housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-rates-2026": {
+    "label": "Tax Rates",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/tax-rates",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-exemptions": {
+    "label": "Personal Income Tax Exemptions",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/massachusetts-personal-income-tax-exemptions",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-base": {
+    "label": "Gross, Adjusted Gross, and Taxable Income",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/gross-adjusted-gross-and-taxable-income",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-rent": {
+    "label": "Deductions on Rent Paid in Massachusetts",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/deductions-on-rent-paid-in-massachusetts",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-no-tax": {
+    "label": "No Tax Status and Limited Income Credit",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/no-tax-status-and-limited-income-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-child": {
+    "label": "Technical Information Release TIR 24-4: Provisions in the 2023 Tax Relief Legislation",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2024 statute in force",
+    "url": "https://www.mass.gov/technical-information-release/tir-24-4-provisions-in-the-2023-tax-relief-legislation",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-eitc": {
+    "label": "Earned Income Tax Credit (EITC)",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/earned-income-tax-credit-eitc",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-pfml-2026": {
+    "label": "Paid Family and Medical Leave employer contribution rates and calculator",
+    "publisher": "Massachusetts Department of Family and Medical Leave",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-acs-2025": {
+    "label": "ACS1 2025 Massachusetts housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-dependent-law": {
+    "label": "Title 36, §5219-SS: Dependent exemption tax credit",
+    "publisher": "Maine Legislature",
+    "vintage": "2026",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5219-SS.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }
