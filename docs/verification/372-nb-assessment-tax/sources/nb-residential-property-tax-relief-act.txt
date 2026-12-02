@@ -1,0 +1,355 @@
+Title: New Brunswick Residential Property Tax Relief Act, section 2.1
+URL: https://laws.gnb.ca/en/pdf/cs/R-10.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: c5b7b6ec8ad0607f251378d655fe07039ea39a9dc4095cfd0a95634b909ec782
+Publication date modified: 2025-08-13
+PDF pages: 7-10 of 21
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 21 ---
+
+portion of the real property that is used as his principal
+residence or the residence of his spouse or children.
+conjoint ou de ses enfants, que l’autre ou les autres rési‐
+dences soient occupées ou non à cette date.
+2(8.1) Where under an agreement of purchase and
+sale, a person who maintained his or her principal resi‐
+dence on real property assessed in the name of another
+person or who maintained a residence for his or her
+spouse or children on that real property becomes the
+owner of that real property, that person is entitled under
+this Act to a credit against taxes owing on that real prop‐
+erty, or if the taxes have been paid, to a rebate of those
+taxes, for the period determined under subsection (8.2),
+as if that person had been the owner during that period,
+if
+2(8.1) Lorsqu’en vertu d’une convention d’achat-
+vente, une personne qui a maintenu sa résidence princi‐
+pale sur des biens réels évalués au nom d’une autre
+personne ou qui y a maintenu une résidence pour son
+conjoint ou ses enfants devient propriétaire de ces biens
+réels, cette personne a droit en vertu de la présente loi à
+un crédit imputable sur les impôts exigibles sur ces biens
+réels ou, si les impôts ont été payés, à un remboursement
+de ces impôts, pour la période déterminée en vertu du
+paragraphe (8.2), comme si elle en avait été propriétaire
+durant cette période, si
+(a) the person was required, under the agreement of
+purchase and sale, to purchase the real property within
+three years after the date the agreement was executed,
+a) elle était tenue, en vertu de la convention
+d’achat-vente, d’acheter les biens réels dans les trois
+années qui suivent la date de la passation de la con‐
+vention,
+(b) the person maintained his or her principal resi‐
+dence on the real property or maintained on the real
+property a residence for his or her spouse or children
+after the date the agreement of purchase and sale was
+executed,
+b) elle a maintenu sa résidence principale sur les
+biens réels ou y a maintenu une résidence pour son
+conjoint ou ses enfants après la date de la passation de
+la convention d’achat-vente,
+(c) the agreement of purchase and sale was regist‐
+ered in the registry office for the county in which the
+real property lies within ninety days after it was exe‐
+cuted,
+c) la convention d’achat-vente a été enregistrée au
+bureau de l’enregistrement du comté où se trouvent
+les biens réels dans les quatre-vingt-dix jours qui
+suivent sa passation,
+(d) the person became the owner of the real prop‐
+erty in accordance with the agreement of purchase
+and sale, and
+d) elle est devenue propriétaire des biens réels con‐
+formément à la convention d’achat-vente, et
+(e) no other person was entitled to a credit against
+taxes owing in respect of the real property or to a re‐
+bate of such taxes for that period.
+e) aucune autre personne n’avait droit à un crédit
+imputable sur les impôts exigibles sur les biens réels
+ou à un remboursement de ces impôts pour cette pé‐
+riode.
+2(8.2) For the purposes of subsection (8.1), the period
+for which a person is entitled to a credit or a rebate of
+taxes is as follows:
+2(8.2) Aux fins du paragraphe (8.1), la période pour
+laquelle la personne a droit à un crédit ou à un rembour‐
+sement d’impôts est la suivante:
+(a) in respect of the year in which the person be‐
+comes the owner of the real property under the agree‐
+ment of purchase and sale, the portion of that year,
+immediately before he or she became the owner, dur‐
+ing which the person maintained his or her principal
+residence on the real property or maintained on that
+real property a residence for his or her spouse or chil‐
+dren; and
+a) à l’égard de l’année au cours de laquelle la per‐
+sonne devient propriétaire des biens réels en vertu de
+la convention d’achat-vente, la partie de cette année,
+immédiatement avant qu’elle n’en devienne proprié‐
+taire, durant laquelle elle a maintenu sa résidence
+principale sur les biens réels ou y a maintenu une rési‐
+dence pour son conjoint ou ses enfants; et
+Residential Property Tax Relief Act Chap. R-10
+7
+
+--- PDF page 8 of 21 ---
+
+(b) in respect of any year or years before the year
+referred to in paragraph (a), to a maximum of three
+years immediately before the person became the
+owner of the real property, the portion of that year or
+those years after the date the agreement of purchase
+and sale was executed during which the person main‐
+tained his or her principal residence on the real prop‐
+erty or maintained on that real property a residence
+for his or her spouse or children.
+b) à l’égard de toute année ou des années avant
+l’année visée à l’alinéa a), jusqu’à un maximum de
+trois années immédiatement avant que la personne ne
+devienne propriétaire des biens réels, la partie de cette
+année ou de ces années après la date de passation de
+la convention d’achat-vente durant laquelle elle a
+maintenu sa résidence principale sur les biens réels ou
+y a maintenu une résidence pour son conjoint ou ses
+enfants.
+2(8.3) Subsections (8.1) and (8.2) apply to agreements
+of purchase and sale executed after the commencement
+of this subsection.
+2(8.3) Les paragraphes (8.1) et (8.2) s’appliquent aux
+conventions d’achat-vente passées après l’entrée en vi‐
+gueur du présent paragraphe.
+2(9) Notwithstanding subsection (1) or (1.1), the per‐
+son in whose name real property is assessed is not enti‐
+tled to a credit with respect to more than 0.5 hectares of
+real property on which a residence is maintained.
+2(9) Nonobstant le paragraphe (1) ou (1.1), la per‐
+sonne au nom de laquelle les biens réels sont évalués n’a
+pas droit à un crédit pour les biens réels de plus de
+0.5 hectare sur lesquels une résidence est maintenue.
+2(10) Notwithstanding any other provision of this sec‐
+tion, no person is entitled under this section to a credit
+against taxes owing in respect of real property or to a re‐
+bate of taxes paid in respect of real property for a year
+that is after 2007.
+1973, c.90, s.2; 1978, c.47, s.1; 1980, c.49, s.2; 1981,
+c.69, s.1; 1982, c.3, s.69; 1982, c.7, s.16; 1983, c.80, s.1;
+1986, c.13, s.5; 1989, c.N-5.01, s.39; 1999, c.6, s.1;
+2008, c.31, s.2; 2008, c.45, s.33; 2019, c.29, s.140
+2(10) Malgré les autres dispositions du présent article,
+une personne n’a pas droit en vertu du présent article à
+un crédit imputable sur les impôts exigibles sur des biens
+réels ou, si les impôts ont été payés, à un remboursement
+de ces impôts, pour toute année postérieure à 2007.
+1973, ch. 90, art. 2; 1978, ch. 47, art. 1; 1980, ch. 49,
+art. 2; 1981, ch. 69, art. 1; 1982, ch. 3, art. 69; 1982,
+ch. 7, art. 16; 1983, ch. 80, art. 1; 1986, ch. 13, art. 5;
+1989, ch. N-5.01, art. 39; 1999, ch. 6, art. 1; 2008,
+ch. 31, art. 2; 2008, ch. 45, art. 33; 2019, ch. 29, art. 140
+Idem Idem
+2.1(1) A person in whose name real property is as‐
+sessed shall be credited by the Minister of Finance and
+Treasury Board against taxes owing in respect of that
+real property for the year 2008 or any succeeding year a
+prescribed amount if on January 1, 2008, or on the first
+day of January in any such succeeding year,
+2.1(1) Le ministre des Finances et du Conseil du Tré‐
+sor accorde à la personne au nom de laquelle des biens
+réels sont évalués un crédit d’un montant prescrit, impu‐
+table sur les impôts exigibles sur ces biens réels pour
+2008 ou toute année suivante si, au 1er janvier 2008, ou
+au 1er janvier des années suivantes :
+(a) the person maintains his or her principal resi‐
+dence or a principal residence for his or her spouse or
+children on the real property and is a resident of New
+Brunswick, or
+a) ou bien la personne y maintient sa résidence prin‐
+cipale ou celle de son conjoint ou de ses enfants et est
+résidente du Nouveau-Brunswick;
+(b) the person maintains a principal residence for
+his or her spouse or children on the real property and
+the spouse or children are residents of New Bruns‐
+wick.
+b) ou bien la personne y maintient la résidence prin‐
+cipale de son conjoint ou de ses enfants et le conjoint
+ou les enfants sont résidents du Nouveau-Brunswick.
+2.1(2) A person in whose name real property is as‐
+sessed on January 1, 2008, or on the first day of January
+in any succeeding year, shall be deemed for the purposes
+of subsection (1) to have maintained his or her principal
+2.1(2) Pour l’application du paragraphe (1), la per‐
+sonne au nom de laquelle des biens réels sont évalués au
+1er janvier 2008, ou au 1er janvier de toute année sui‐
+Ch. R-10 Loi sur le dégrèvement d’impôt applicable aux résidences
+8
+
+--- PDF page 9 of 21 ---
+
+residence on the real property for the year 2008 or any
+succeeding year if that person
+vante, est réputée y avoir maintenu sa résidence princi‐
+pale pour 2008 ou toute année suivante si :
+(a) maintains his or her residence on the real prop‐
+erty for at least 183 days during the year, and
+a) d’une part, elle maintient sa résidence sur les
+biens réels pendant au moins cent quatre-vingt-trois
+jours durant l’année;
+(b) is not otherwise entitled under subsection (1) to
+a credit against taxes owing in respect of real property
+for that year.
+b) d’autre part, elle n’a autrement droit en vertu du
+paragraphe (1) à un crédit imputable sur les impôts
+exigibles sur des biens réels pour cette année.
+2.1(3) A person in whose name real property is as‐
+sessed shall be credited by the Minister of Finance and
+Treasury Board against taxes owing in respect of that
+real property for the year 2008 or any succeeding year a
+prescribed amount if the real property
+2.1(3) Le ministre des Finances et du Conseil du Tré‐
+sor accorde à la personne au nom de laquelle des biens
+réels sont évalués un crédit d’un montant prescrit, impu‐
+table sur les impôts exigibles sur ces biens réels pour
+2008 ou toute année suivante, si :
+(a) is to be used as only one residence, whether or
+not it is completed, and
+a) d’une part, ceux-ci ne vont servir qu’à une seule
+résidence, qu’elle soit achevée ou non;
+(b) has not been occupied by that person or any
+other person or has not been leased.
+b) d’autre part, ceux-ci n’ont été occupés ni par
+cette personne ni par une autre, ou n’ont pas été loués.
+2.1(4) Subject to subsection (6), where, on or after
+January 1, 2008, a condominium corporation is created
+in relation to real property, the person in whose name the
+real property is assessed is entitled, for the period refer‐
+red to in subsection (5), to a credit against taxes owing
+or, if taxes have been paid, to a rebate of the taxes paid
+in respect of that portion of the real property
+2.1(4) Sous réserve du paragraphe (6), lorsqu’une as‐
+sociation condominiale est créée relativement à des biens
+réels à compter du 1er janvier 2008, la personne au nom
+de laquelle les biens réels sont évalués a droit à un crédit
+imputable sur les impôts exigibles sur une fraction de
+ces biens réels ou, si les impôts ont été payés, à un rem‐
+boursement des impôts à l’égard d’une fraction de ces
+biens réels pour la période visée au paragraphe (5), si :
+(a) that has not been occupied by that person or any
+other person or has not been leased, and
+a) d’une part, la fraction de ces biens réels n’a pas
+été occupée ni par cette personne ni par une autre, ou
+n’a pas été louée;
+(b) that consists of b) d’autre part, la fraction de ces biens réels consti‐
+tue à la fois :
+(i) condominium units, each of which is to be
+used as only one residence, and
+(i) les parties privatives d’un condominium, cha‐
+cune desquelles ne devant servir qu’à une seule ré‐
+sidence,
+(ii) the common interests appurtenant to those
+condominium units.
+(ii) l’intérêt commun afférent à chacune d’elles.
+2.1(5) For the purposes of subsection (4), the period
+for which the person referred to in that subsection is en‐
+titled to a credit or rebate of taxes is as follows:
+2.1(5) Pour l’application du paragraphe (4), la per‐
+sonne y visée a droit à un crédit ou à un remboursement
+d’impôts pour la période suivante :
+(a) the year during which the condominium corpo‐
+ration is created, and
+a) l’année au cours de laquelle a été créée l’associa‐
+tion condominiale;
+Residential Property Tax Relief Act Chap. R-10
+9
+
+--- PDF page 10 of 21 ---
+
+(b) the year or years before the year referred to in
+paragraph (a) during which the real property was un‐
+der construction, to a maximum of 3 years immedi‐
+ately before the year in which the condominium cor‐
+poration is created.
+b) l’année ou les années avant celle visée à l’ali‐
+néa a) au cours de laquelle les biens réels étaient en
+voie de construction, jusqu’à un maximum de trois
+années immédiatement avant celle au cours de la‐
+quelle a été créée l’association condominiale.
+2.1(6) Notwithstanding paragraph (5)(b), no person is
+entitled under subsection (4) to a credit against taxes ow‐
+ing or to a rebate of taxes paid in respect of real property
+or any portion of real property for a year that is before
+2008.
+2.1(6) Malgré l’alinéa (5)b), une personne n’a pas
+droit à un crédit imputable sur les impôts exigibles sur
+des biens réels ou sur une fraction des biens réels en ver‐
+tu du paragraphe (4) ou, si les impôts ont été payés, à un
+remboursement de ces impôts en vertu de ce paragraphe,
+pour toute année antérieure à 2008.
+2.1(7) A person who, on or after January 1, 1983, be‐
+comes the owner of real property on which he or she es‐
+tablishes or subsequently establishes, in the year 2008 or
+any succeeding year, his or her principal residence or a
+principal residence for his or her spouse or children, is, if
+the person is a resident of New Brunswick at the time of
+the establishing of the principal residence for himself or
+herself or for his or her spouse or children and notwith‐
+standing that he or she has received a credit against taxes
+owing for that year in respect of other real property on
+which he or she no longer maintains a residence for him‐
+self or herself or his or her spouse or children, entitled to
+a credit against taxes owing in respect of that real prop‐
+erty for the year in which he or she establishes his or her
+principal residence or a principal residence for his or her
+spouse or children, or, if the taxes have been paid, to a
+rebate of such taxes, in an amount equal to
+2.1(7) La personne qui, le 1er janvier 1983 ou après
+cette date, devient propriétaire d’un bien réel et qui y
+établit au cours de 2008 ou par la suite sa résidence prin‐
+cipale ou celle de son conjoint ou de ses enfants, bien
+qu’elle ait reçu pour cette année un crédit d’impôt à
+l’égard d’un autre bien réel sur lequel elle a cessé de
+maintenir sa résidence ou celle de son conjoint ou de ses
+enfants, a droit, si elle était résidente du Nouveau-
+Brunswick lorsqu’elle a établi sa résidence principale ou
+celle de son conjoint ou de ses enfants, à un crédit d’im‐
+pôt à l’égard de ce bien réel pour cette année ou, si les
+impôts ont été payés, à un remboursement de ces impôts
+pour un montant équivalent :
+(a) the amount that would have been credited in re‐
+spect of that property for the year if a credit had been
+authorized under subsection (1), less
+a) au montant qui lui aurait été crédité pour l’année
+à l’égard de ce bien si un crédit avait été alloué en
+vertu du paragraphe (1), moins :
+(b) the amount realized by multiplying the amount
+referred to in paragraph (a) by the fraction that results
+from dividing the number of days in that year into the
+greater of
+b) le montant obtenu par la multiplication du mon‐
+tant visé à l’alinéa a) par la fraction ayant pour déno‐
+minateur le nombre de jours de cette année et pour
+numérateur le plus élevé des deux nombres suivants :
+(i) the number of days that expired prior to the
+date on which the principal residence was first es‐
+tablished by the person for himself or herself or for
+his or her spouse or children on that real property,
+or, if such residence was maintained by the person
+prior to the person becoming owner of the real
+property, the date on which the person became the
+owner, and
+(i) le nombre de jours précédant la date où la per‐
+sonne a établi pour la première fois sa résidence
+principale ou celle de son conjoint ou de ses en‐
+fants ou, si une telle résidence était maintenue par
+elle avant la date où elle est devenue propriétaire,
+la date où elle est devenue propriétaire du bien réel,
+(ii) the number of days that expired prior to the
+date on which the person ceased to maintain a resi‐
+dence for himself or herself or for his or her spouse
+or children on any other real property in respect of
+(ii) le nombre de jours précédant la date où elle a
+cessé de maintenir sa résidence ou celle de son
+conjoint ou de ses enfants sur tout autre bien réel à
+Ch. R-10 Loi sur le dégrèvement d’impôt applicable aux résidences
+10

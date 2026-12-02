@@ -150,6 +150,7 @@ test("dollar amounts with ambiguous names still flag", () => {
     "taxOffset: 50",
     "discount: 100",
     "damage: 100",
+    "childcareCredit: {params: {eligibleThrough: 16}}",
     "eligibleThrough: 12000",
     "monthly: 196",
     "benefitPerMonth: 200",
@@ -157,7 +158,9 @@ test("dollar amounts with ambiguous names still flag", () => {
     "benefitByAge: [100, 200]",
     "share: 1",
   ].join("\n");
-  assert.deepEqual(flagged(diff(src, src)), [
+  const d = diff(src, src);
+  assert.deepEqual(optedOut(d), { "childcareCredit.params.eligibleThrough": "non-monetary key (age)" });
+  assert.deepEqual(flagged(d), [
     "basicPersonalAmount.from",
     "incomeBands[0].from",
     "periods[0].from",
