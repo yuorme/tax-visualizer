@@ -1,3 +1,5 @@
+import type { FilingUnit } from "../../contracts/household.ts";
+import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { Covered, Datum, FilingStatus, ResolvedInput, Unit } from "../../contracts/values.ts";
 import type { FederalData, Parameter, ProgramSet } from "../../data/schema.ts";
 
@@ -16,6 +18,16 @@ export function covered<T>(calculate: () => T): Covered<T> {
   } catch (error) {
     if (!(error instanceof CoverageError)) throw error;
     return { status: "incomplete", gaps: [{ path: error.path, reason: error.message }] };
+  }
+}
+
+export function validateWorkerIds(unit: FilingUnit, workers: readonly WorkerWageBases[]): void {
+  if (
+    workers.length !== unit.adults.length ||
+    new Set(workers.map(w => w.workerId)).size !== workers.length ||
+    unit.adults.some(a => !workers.some(w => w.workerId === a.id))
+  ) {
+    throw new CoverageError("workers", "Wage bases must include each adult exactly once");
   }
 }
 

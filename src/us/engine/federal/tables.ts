@@ -39,11 +39,13 @@ export function regularIncomeTax(income: number, status: FilingStatus, data: Fed
 
 export function earnedIncomeCredit(unit: FilingUnit, earned: number, agi: number, data: FederalData): number {
   const p = program(data, "incomeTax", "us-federal-eitc-v1", unit.filingStatus).params;
-  if (earned <= 0 || !unit.adults.every(a => a.eligibleSsn)) return 0;
+  // The first IRS row starts at the first positive whole dollar; this gate never rounds wage bases.
+  if (Math.floor(earned) <= 0 || !unit.adults.every(a => a.eligibleSsn)) return 0;
   // The explicit qualifying-child fact supplies the relationship, age, student, disability and residence tests.
-  const children = unit.dependents.filter(d => d.eitcQualifyingChild && d.eligibleSsn).length;
+  const qualifyingChildren = unit.dependents.filter(d => d.eitcQualifyingChild);
+  const children = qualifyingChildren.filter(d => d.eligibleSsn).length;
   if (
-    !children &&
+    !qualifyingChildren.length &&
     !unit.adults.some(
       a =>
         a.age >= number(p, "childless-minimum-age", "years") &&

@@ -1,5 +1,5 @@
 import type { UsScenario } from "../../contracts/household.ts";
-import type { DeductionCandidate } from "../../contracts/stages.ts";
+import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { amount, byStatus, CoverageError, group, number, positive, program, resolve } from "./parameters.ts";
@@ -10,13 +10,18 @@ export function deductions(
   agi: number,
   data: FederalData,
   status: FilingStatus,
+  workers: readonly WorkerWageBases[],
 ) {
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
   const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
   const charity = group(p.charity, "charity");
   const gifts = amount(resolve(scenario.household.annualCharitableGifts, data.defaults.annualCharitableGifts), "gifts");
   if (candidate.elections.federal === "standard") {
-    const cashDeduction = Math.min(gifts, byStatus(charity, "nonitemizer-cash-limit", status));
+    const cashDeduction = Math.min(
+      gifts,
+      agi * number(charity, "cash-agi-ceiling-rate", "fraction"),
+      byStatus(charity, "nonitemizer-cash-limit", status),
+    );
     return {
       deduction:
         number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
@@ -57,13 +62,22 @@ export function deductions(
     resolve(scenario.household.annualMortgageInterest, data.defaults.annualMortgageInterest),
     "mortgageInterest",
   );
-  // Entered medical expenses are already eligible after-tax expenses, per the household contract.
+  // The household entry covers other medical expenses; accepted after-tax premiums enter exactly once.
+  const afterTaxPremiums = workers.reduce(
+    (sum, worker) =>
+      sum +
+      (worker.healthPremiumTreatment === "after-tax"
+        ? amount(worker.healthPremium, `${worker.workerId}.healthPremium`)
+        : 0),
+    0,
+  );
   const medicalDeduction = Math.max(
     0,
     amount(
       resolve(scenario.household.annualUnreimbursedMedical, data.defaults.annualUnreimbursedMedical),
       "unreimbursedMedical",
-    ) -
+    ) +
+      afterTaxPremiums -
       agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction"),
   );
   const charityDeduction = Math.max(

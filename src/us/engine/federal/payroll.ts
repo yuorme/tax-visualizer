@@ -1,7 +1,7 @@
 import type { FilingUnit } from "../../contracts/household.ts";
 import type { TaxLine, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { byStatus, covered, number, program } from "./parameters.ts";
+import { byStatus, covered, number, program, validateWorkerIds } from "./parameters.ts";
 
 export interface FederalPayrollInput {
   filingUnit: FilingUnit;
@@ -24,6 +24,7 @@ export function calculateFederalPayroll({ filingUnit, workers, data }: FederalPa
       id: definition.id,
     };
     const result = covered(() => {
+      validateWorkerIds(filingUnit, workers);
       const rule = program(data, "payroll", definition.formula, filingUnit.filingStatus);
       const p = rule.params;
       const wages = workers.reduce((sum, w) => sum + w.medicareWages, 0);

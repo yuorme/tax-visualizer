@@ -9,7 +9,7 @@ export function federalCredits(
   agi: number,
   taxBeforeCredits: number,
   eitc: number,
-  employeeFica: number,
+  employeeFica: () => number,
   data: FederalData,
 ) {
   const saver = program(data, "incomeTax", "us-federal-savers-credit-v1", unit.filingStatus).params;
@@ -61,15 +61,17 @@ export function federalCredits(
   const earnedRoute =
     Math.max(0, agi - number(child, "refundable-earned-income-floor", "USD/year")) *
     number(child, "refundable-earned-income-rate", "fraction");
-  const payrollRoute =
-    ctcChildren.length >= number(child, "payroll-alternative-minimum-children", "count")
-      ? Math.max(0, employeeFica - eitc)
-      : 0;
-  const additionalChildTaxCredit = Math.min(
+  const refundableLimit = Math.min(
     childCreditsAfterPhaseout - childTaxCredit,
     ctcChildren.length * number(child, "refundable-child-ceiling", "USD/year"),
-    Math.max(earnedRoute, payrollRoute),
   );
+  // Schedule 8812 skips Part II-B when earned income already supplies the maximum refundable amount.
+  const payrollRoute =
+    ctcChildren.length >= number(child, "payroll-alternative-minimum-children", "count") &&
+    earnedRoute < refundableLimit
+      ? Math.max(0, employeeFica() - eitc)
+      : 0;
+  const additionalChildTaxCredit = Math.min(refundableLimit, Math.max(earnedRoute, payrollRoute));
   return {
     saversCredit,
     childTaxCredit, // Combined CTC/ODC, Schedule 8812 line 14 / Form 1040 line 19.

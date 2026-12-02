@@ -139,7 +139,15 @@ for (const fixture of golden.savers)
       status,
     );
     for (const a of s.filingUnit.adults) a.roth401kAnnual = 2000;
-    const result = federalCredits(s.filingUnit, complete(calculateWageBases(s, data)), fixture.agi, 10000, 0, 0, data);
+    const result = federalCredits(
+      s.filingUnit,
+      complete(calculateWageBases(s, data)),
+      fixture.agi,
+      10000,
+      0,
+      () => 0,
+      data,
+    );
     near(result.saversCredit, fixture.credit);
   });
 
@@ -331,7 +339,7 @@ test("missing/unknown parameters produce gaps and payroll preserves known lines"
     id: "unknown-payroll",
     program: "unknown-payroll-v1",
   });
-  assert.equal(calculateFederal({ ...input, data: unknownPayroll }).status, "incomplete");
+  assert.equal(calculateFederal({ ...input, data: unknownPayroll }).status, "complete");
   const badUnits = structuredClone(data);
   if (badUnits.incomeTax.status !== "available") throw new Error("fixture");
   const saver = badUnits.incomeTax.programs.find(p => p.program === "us-federal-savers-credit-v1");

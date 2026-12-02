@@ -1,7 +1,7 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
-import { byStatus, CoverageError, covered, number, program } from "./parameters.ts";
+import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
 import { calculateFederalPayroll } from "./payroll.ts";
 import { earnedIncomeCredit, regularIncomeTax } from "./tables.ts";
 
@@ -13,9 +13,9 @@ export const federalCoverage = {
   assumptions: [
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are not full-time students or another taxpayer's dependents and took no qualifying saver-credit distributions.",
-    "Current-year employer FICA wages proxy for prior-year wages when testing mandatory Roth catch-up contributions.",
+    "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
-    "No dependent-care expenses or dependent-care FSA election; entered medical expenses exclude pre-tax payroll premiums.",
+    "No dependent-care expenses or dependent-care FSA election; the medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
     "Entered mortgage interest is already eligible acquisition-debt interest for regular tax and AMT; gifts are eligible current-year cash gifts without carryovers.",
   ],
   provisional:
@@ -50,19 +50,13 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
         throw new CoverageError(rule.program, "Unsupported federal income program");
       }
     }
-    if (
-      workers.length !== filingUnit.adults.length ||
-      new Set(workers.map(w => w.workerId)).size !== workers.length ||
-      filingUnit.adults.some(a => !workers.some(w => w.workerId === a.id))
-    ) {
-      throw new CoverageError("workers", "Wage bases must include each adult exactly once");
-    }
+    validateWorkerIds(filingUnit, workers);
     const agi = workers.reduce((sum, w) => sum + w.federalIncomeWages, 0);
-    const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus);
+    const deduction = deductions(scenario, candidate, agi, data, filingUnit.filingStatus, workers);
     const taxableIncome = Math.max(0, agi - deduction.deduction);
     const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
     const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    const amti = Math.max(0, agi - deduction.amtDeduction);
+    const amti = agi - deduction.amtDeduction;
     const amtExemption = Math.max(
       0,
       byStatus(amt, "exemption", filingUnit.filingStatus) -
@@ -77,13 +71,13 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
     const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
-    const payroll = calculateFederalPayroll({ filingUnit, workers, data });
-    const employeeFica = payroll.reduce((sum, line) => {
-      if (line.status !== "calculated" && line.status !== "estimated") {
-        throw new CoverageError(line.id, "reason" in line ? line.reason : "Payroll amount unavailable");
-      }
-      return sum + line.amount;
-    }, 0);
+    const employeeFica = () =>
+      calculateFederalPayroll({ filingUnit, workers, data }).reduce((sum, line) => {
+        if (line.status !== "calculated" && line.status !== "estimated") {
+          throw new CoverageError(line.id, "reason" in line ? line.reason : "Payroll amount unavailable");
+        }
+        return sum + line.amount;
+      }, 0);
     const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
     const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
     const refundableCredits = earned + credits.additionalChildTaxCredit;
