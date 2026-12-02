@@ -1,11 +1,11 @@
-// Browser assertions for #227 (property-tax relief page, BC and Manitoba, 2026), run by smoke.mjs at every
-// viewport/theme pair: the five tooltips, the gross/net bill choice, Manitoba's school-tax input, ledger statuses
+// Browser assertions for #227 (property-tax relief page, BC and Manitoba, 2026) at 375px light:
+// the five tooltips, the gross/net bill choice, Manitoba's school-tax input, ledger statuses
 // shown as text (never $0), and saved state across a reload. checkOntarioQuebecRelief adds #224's Ontario seniors, Toronto
 // and Quebec rows: the seven tooltips, the inputs, the senior credit replacing the ordinary one, and saved state.
 // checkAtlanticRelief adds #225's qualified awards, Survivor receipt and municipal net-bill controls.
 // checkTerritorialRelief adds #226's Yukon, Yellowknife and unresolved Nunavut paths.
 import assert from "node:assert/strict";
-import { settle } from "./page.mjs";
+import { settle, waitForResults } from "./page.mjs";
 import { openTopic } from "./topics.mjs";
 
 /** #226: territorial schedules, explicit unknowns, unresolved NU awards, net bills and persistence. */
@@ -162,9 +162,9 @@ const ledger = p =>
 const amountOf = async (p, name) => (await ledger(p)).find(([n]) => n === name)?.[1];
 
 /** Open the relief fields and verify the scenario restored the owner's tenure. */
-async function openHome(p) {
+async function openHome(p, ready = settle) {
   await openTopic(p, "home", "advanced");
-  await settle(p);
+  await ready(p);
   assert.equal(await p.getAttribute('[data-tenure="own"]', "aria-pressed"), "true", "homeowner scenario");
 }
 
@@ -257,9 +257,9 @@ export async function checkPropertyRelief(p) {
   await noSideScroll(p, "Manitoba net bill");
 
   // Reload: the choices come back from saved state.
+  const manitobaLedger = page => waitForResults(page, { creditProvince: "Manitoba", timeout: 30_000 });
   await p.reload();
-  await settle(p);
-  await openHome(p);
+  await openHome(p, manitobaLedger);
   assert.equal(await p.inputValue("#property-bill-basis"), "net");
   assert.equal(await p.inputValue("#school-tax"), "100");
   assert.equal(await p.inputValue("#relief-applied-mb-homeowners-school-tax-credit"), "1,600");
@@ -267,10 +267,11 @@ export async function checkPropertyRelief(p) {
   // The same from device storage alone (no link fragment).
   await p.evaluate(() => history.replaceState(null, "", location.pathname + location.search));
   await p.reload();
-  await settle(p);
-  await openHome(p);
+  await openHome(p, manitobaLedger);
   assert.equal(await p.inputValue("#property-bill-basis"), "net", "saved state restores the net choice");
   assert.equal(await p.inputValue("#school-tax"), "100");
+  assert.equal(await p.inputValue("#relief-applied-mb-homeowners-school-tax-credit"), "1,600");
+  assert.equal(await amountOf(p, "Homeowners affordability tax credit"), undefined);
   // A bill saved before the basis existed loads as gross.
   await p.evaluate(() => {
     const saved = JSON.parse(localStorage.getItem("taxcmp") || "{}");
