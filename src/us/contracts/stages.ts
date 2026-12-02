@@ -21,6 +21,9 @@ export interface WorkerWageBases {
 
 /** P8a resolves these ONCE from home, then passes the same quantities to every jurisdiction. */
 export interface SharedHouseholdQuantities {
+  tenure: UsScenario["tenure"];
+  // Omitted saved input resolves to unknown; credits requiring this fact must report a gap.
+  housingSubsidyStatus: NonNullable<UsScenario["housingSubsidyStatus"]>;
   premiumPayer: { workerId: string | null; origin: "Default" | "User-entered" };
   annualTaxableSpending: ResolvedInput<"USD/year">;
   homeValue: ResolvedInput<"USD">;
@@ -29,6 +32,13 @@ export interface SharedHouseholdQuantities {
   rentBasis: "actual-qualifying-rent" | "acs-gross-rent-proxy" | "program-schedule";
   annualMiles: ResolvedInput<"miles/year">;
   litresPer100Km: ResolvedInput<"L/100km">;
+  // HouseholdDefaultsResolver owns conversion using federal data. P8a consumes this shared result as-is.
+  annualGasolineUsGallons: Covered<number>;
+  // Available to every state election, including when the federal election is standard.
+  annualMortgageInterest: ResolvedInput<"USD/year">;
+  annualCharitableGifts: ResolvedInput<"USD/year">;
+  // Eligible after-tax expenses only; qualifying payroll-paid pre-tax premiums are excluded.
+  annualUnreimbursedMedical: ResolvedInput<"USD/year">;
   workers: Covered<readonly WorkerWageBases[]>;
 }
 
@@ -39,7 +49,6 @@ export interface JurisdictionInputs {
   annualOwnerTax: ResolvedInput<"USD/year">;
   propertyReliefAlreadyIncluded: boolean;
   annualQualifyingRent: ResolvedInput<"USD/year">;
-  annualGasolineUsGallons: Covered<number>;
 }
 
 export type FederalElection = "standard" | "itemized-income-tax" | "itemized-sales-tax";
@@ -183,6 +192,7 @@ export type FederalProvisionalCalculator = (input: {
 }) => Covered<Extract<FederalBaseForState, { pass: "preliminary" }>>;
 
 export type WageBaseCalculator = (scenario: UsScenario, data: FederalData) => Covered<readonly WorkerWageBases[]>;
+/** Resolves shared amounts and provenance, including US gallons, once before jurisdiction resolution. */
 export type HouseholdDefaultsResolver = (scenario: UsScenario, data: UsYearData) => SharedHouseholdQuantities;
 export type JurisdictionInputsResolver = (input: {
   scenario: UsScenario;
@@ -194,16 +204,22 @@ export type EmployeePayrollCalculator = (input: {
   workers: readonly WorkerWageBases[];
   federal: FederalData;
   jurisdiction: JurisdictionData;
-}) => Covered<readonly TaxLine[]>;
+}) => readonly TaxLine[];
 
-export interface TaxLine {
+export interface TaxLineIdentity {
   kind: "tax";
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";
-  amount: number; // signed annual USD
-  evidence: readonly Evidence[];
 }
+/** Coverage belongs to each line so a missing program never discards another program's known amount. */
+export type TaxLine = TaxLineIdentity &
+  (
+    | { status: "calculated" | "estimated"; amount: number; evidence: readonly Evidence[] }
+    | { status: "inapplicable"; reason: string; evidence: readonly Evidence[]; amount?: never }
+    | { status: "missing"; reason: string; amount?: never }
+  );
+// Amounts are signed annual USD. Sum calculated/estimated lines; missing lines suppress the full total/ranking.
 export interface HealthCost {
   kind: "health-cost";
   annualEmployeePremium: number;

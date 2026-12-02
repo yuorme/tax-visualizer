@@ -236,6 +236,29 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
                 countyAnnualTaxAtBenchmark: datumSchema("USD/year"),
                 cityAnnualTaxAtBenchmark: datumSchema("USD/year"),
                 onlyAboveBenchmark: z.boolean(),
+                levies: z.array(
+                  z.strictObject({
+                    id: identifierSchema,
+                    // School/district levies belong to one component, never both.
+                    component: z.enum(["county", "city"]),
+                    statutoryBase: z.strictObject({
+                      kind: z.enum([
+                        "gross-wages",
+                        "federal-adjusted-gross-income",
+                        "state-adjusted-gross-income",
+                        "state-taxable-income",
+                        "local-taxable-income",
+                        "state-income-tax",
+                        "per-worker",
+                      ]),
+                      definition: z.string().min(1),
+                    }),
+                    effective: periodSchema,
+                    evidence: evidenceSchema,
+                    annualTaxAtBenchmark: datumSchema("USD/year"),
+                    effectivePercentOfGross: derivedDatumSchema("percent"),
+                  }),
+                ),
               }),
             )
             .min(1),
@@ -248,6 +271,20 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
         local.cityEffectivePercentOfGross,
         local.basicEffectivePercentOfGross,
       ];
+      for (const [i, rate] of rates.entries()) {
+        if (rate.status === "available" && rate.value > 0 && (!rate.evidence.estimated || !rate.evidence.derivation)) {
+          const field = [
+            "countyEffectivePercentOfGross",
+            "cityEffectivePercentOfGross",
+            "basicEffectivePercentOfGross",
+          ][i];
+          ctx.addIssue({
+            code: "custom",
+            path: [field],
+            message: "population-weighted local rates require estimated: true and a derivation",
+          });
+        }
+      }
       if (rates.every(r => r.status === "available")) {
         const [county, city, basic] = rates.map(r => (r.status === "available" ? r.value : NaN));
         if (Math.abs(county + city - basic) > 1e-9)
@@ -356,6 +393,22 @@ export const yearDataSchema = z
     const ids = year.jurisdictions.map(j => j.jurisdiction);
     if (new Set(ids).size !== ids.length)
       ctx.addIssue({ code: "custom", path: ["jurisdictions"], message: "duplicate jurisdiction" });
+    year.jurisdictions.forEach((column, index) => {
+      const spending = column.sales.spending;
+      if (spending.method !== "irs-state-cell") return;
+      const evidence = [{ path: ["evidence"], value: spending.evidence }];
+      if (spending.headingRate.status === "available")
+        evidence.push({ path: ["headingRate", "evidence"], value: spending.headingRate.evidence });
+      for (const entry of evidence) {
+        if (entry.value.vintage !== String(year.year) && (!entry.value.estimated || !entry.value.derivation)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["jurisdictions", index, "sales", "spending", ...entry.path],
+            message: "prior-year IRS cells and heading rates require estimated: true and a derivation",
+          });
+        }
+      }
+    });
     const walk = (value: unknown, path: (string | number)[]) => {
       if (!value || typeof value !== "object") return;
       const record = value as Record<string, unknown>;

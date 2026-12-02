@@ -305,12 +305,37 @@ test("local rate components and mutually exclusive resident populations must rec
         countyAnnualTaxAtBenchmark: tax(0),
         cityAnnualTaxAtBenchmark: tax(0),
         onlyAboveBenchmark: false,
+        levies: [],
       },
     ],
   };
   assert.throws(() => validateYear(d), /reconcile to state total/);
   local.population.stateTotal = count(1);
   assert.doesNotThrow(() => validateYear(d));
+});
+
+test("a DC city-only override is rejected independently of the county field", () => {
+  const s = read("scenario.json");
+  s.home = "US-DC";
+  s.homeOverrides = { home: "US-DC", year: 2026, cityEffectivePercentOfGross: 0 };
+  assert.throws(() => parseScenario(s), /DC has no county\/city override/);
+});
+
+test("either relief flag value without an actual bill is rejected", () => {
+  for (const flag of [false, true]) {
+    const s = read("scenario.json");
+    s.homeOverrides = { home: "US-TX", year: 2026, propertyReliefAlreadyIncluded: flag };
+    assert.throws(() => parseScenario(s), /relief flag requires an actual bill/);
+    s.homeOverrides.annualPropertyBill = 0;
+    assert.doesNotThrow(() => parseScenario(s));
+  }
+});
+
+test("estimated derived evidence still requires a derivation", () => {
+  assert.throws(
+    () => evidenceSchema.parse({ ...evidence, basis: "derived", estimated: true }),
+    /explain the derivation/,
+  );
 });
 
 test("qualified IDs and region lists cover exactly 50 states and DC", () => {

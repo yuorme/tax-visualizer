@@ -94,6 +94,7 @@ export const scenarioSchema = z
     employment: z.literal("ordinary-covered-private-sector"),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
+    housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
     household: householdEntriesSchema,
     homeOverrides: homeOverridesSchema.optional(),
   })
