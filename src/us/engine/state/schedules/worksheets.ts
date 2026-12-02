@@ -111,9 +111,17 @@ export function dualScheduleTax(p: Program, input: ScheduleInput): Amounts {
   const agi = round(input.base.adjustedGrossIncome);
   const width = number(params["annual-table-band-width"]);
   const evaluated = income <= number(params["annual-table-exact-above"]) ? midpoint(income, width) : income;
-  const high = income > number(params["regular-income-ceiling"]);
+  const high = rawIncome >= number(params["high-income-table-from"]);
   let tax = round(bracketTax(high ? params["high-income-brackets"] : params["regular-brackets"], evaluated));
   let recapture = 0;
+  const upperRegular = fields(params["regular-upper-bracket"]);
+  if (!high && rawIncome >= number(upperRegular.from)) {
+    // The published upper regular bracket supersedes the provisional annual-table midpoint in this range.
+    tax = round(
+      number(upperRegular["base-tax"]) + (rawIncome - number(upperRegular["excess-over"])) * rate(upperRegular.rate),
+      2,
+    );
+  }
   if (
     rawIncome >= number(params["high-income-table-from"]) &&
     rawIncome <= number(params["high-income-table-through"])
@@ -170,17 +178,19 @@ export function minimumTax(p: Program, input: ScheduleInput, regular: number) {
     const federalIncome = returnLine(lines, "federalAlternativeMinimumTaxableIncome");
     const exemption = returnLine(lines, "federalAmtExemption");
     // Ordinary wage returns have no state income-tax refunds. If a state-tax addback is present, P6a identifies it.
-    const stateTaxAddback = lines.stateIncomeTaxAddback;
-    if (
-      input.elections.federal === "itemized-income-tax" &&
-      input.base.additions !== 0 &&
-      stateTaxAddback === undefined
-    ) {
-      throw new ScheduleGap("Missing stateIncomeTaxAddback for Colorado itemized additions");
-    }
+    const stateTaxAddback =
+      lines.stateIncomeTaxAddback !== undefined ||
+      (input.elections.federal === "itemized-income-tax" && input.base.additions !== 0)
+        ? returnLine(lines, "stateIncomeTaxAddback")
+        : 0;
+    // Federal AMTI already restores the entire standard deduction. Keep only other Colorado additions.
+    const standardAddback =
+      input.elections.federal === "standard" && input.base.additions !== 0
+        ? returnLine(lines, "standardDeductionAddback")
+        : 0;
     const income = Math.max(
       0,
-      federalIncome - exemption + input.base.additions - (stateTaxAddback ?? 0) - input.base.subtractions,
+      federalIncome - exemption + input.base.additions - stateTaxAddback - standardAddback - input.base.subtractions,
     );
     const tentative = round(income * rate(params.rate));
     return { income, exemption, tentative, additional: Math.max(0, tentative - regular) };

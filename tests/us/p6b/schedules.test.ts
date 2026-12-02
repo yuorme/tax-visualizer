@@ -10,7 +10,11 @@ import { calculator, data, type Fixture, inputFor, near, pilot, programs, read }
 
 const originalGolden: { year: number; cases: Fixture[] } = read("golden.json");
 const round2Golden: { year: number; cases: Fixture[] } = read("round2-golden.json");
-const golden = { year: originalGolden.year, cases: [...originalGolden.cases, ...round2Golden.cases] };
+const round3Golden: { year: number; cases: Fixture[] } = read("round3-golden.json");
+const golden = {
+  year: originalGolden.year,
+  cases: [...originalGolden.cases, ...round2Golden.cases, ...round3Golden.cases],
+};
 for (const fixture of golden.cases) {
   test(`P6b golden: ${fixture.id}`, () => {
     const result = calculator(inputFor(fixture));

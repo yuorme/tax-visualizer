@@ -47,12 +47,17 @@ function primaryTax(p: Program, input: ScheduleInput): number | undefined {
       );
     case "us-marginal-brackets":
       return annualMarginalTax(p, input);
-    case "marginal-brackets":
+    case "marginal-brackets": {
       // Some collectors retain only estimated-payment schedules, with the pending resident table noted in data.
-      if (params["table-below"] !== undefined && income < number(params["table-below"])) {
+      const cutoff =
+        params["tax-table-rows"] !== undefined || params["table-below"] !== undefined
+          ? number(params["table-below"])
+          : undefined;
+      if (cutoff !== undefined && income < cutoff) {
         return requiredTable(params["tax-table-rows"], income, input.base.filingStatus);
       }
       return bracketTax(params.brackets, income);
+    }
     case "brackets-with-published-base-tax":
       return typeof params.calculation === "string" && params.calculation.includes("whole dollars")
         ? round(bracketTax(params.brackets, income))
@@ -241,7 +246,9 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         lines[`${p.id}-income`] = tax.income;
         lines[`${p.id}-exemption`] = tax.exemption;
         lines[`${p.id}-tentative`] = tax.tentative;
-        lines.creditsCannotOffsetSurcharges = (lines.creditsCannotOffsetSurcharges ?? 0) + tax.additional;
+        // CO nonrefundable credits and CT property-tax credits can offset their AMT; CA credits cannot.
+        const protectedTax = p.program === "ca-alternative-minimum-tax" ? tax.additional : 0;
+        lines.creditsCannotOffsetSurcharges = (lines.creditsCannotOffsetSurcharges ?? 0) + protectedTax;
       }
     } catch (error) {
       if (error instanceof ScheduleGap) throw new ScheduleGap(`${p.id}: ${error.message}`);

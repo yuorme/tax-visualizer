@@ -402,11 +402,14 @@
         "surcharges": 1330,
         "taxBeforeCredits": 1770
       },
-      "calculation": "Isolated DR0104AMT line-vector test: forwardedAMTI141100, exemption90100;51000×.0347→1770 minus440 regular gives1330. Tests the stage comparison, not an integrated P6a wage return.",
+      "calculation": "Isolated DR0104AMT line-vector test: forwardedAMTI141100, exemption90100;51000×.0347→1770 minus440 regular gives1330. Tests the stage comparison, not an integrated P6a wage return. Regular tax below 50000 is provisional pending the resident table; the published 2025 table gives 438, rather than the retained formula 440, at 10000.",
       "agi": 141100,
       "returnLines": {
         "federalAlternativeMinimumTaxableIncome": 141100,
         "federalAmtExemption": 90100
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
       }
     },
     {
@@ -418,7 +421,7 @@
         "surcharges": 1312,
         "taxBeforeCredits": 1752
       },
-      "calculation": "Isolated worksheet:141100−90100+1000−500 state-tax addback−1000 subtraction=50500;×.0347=1752.35→1752;less440=1312.",
+      "calculation": "Isolated worksheet:141100−90100+1000−500 state-tax addback−1000 subtraction=50500;×.0347=1752.35→1752;less440=1312. Regular tax below 50000 is provisional pending the resident table; the published 2025 table gives 438, rather than the retained formula 440, at 10000.",
       "agi": 141100,
       "additions": 1000,
       "subtractions": 1000,
@@ -427,6 +430,9 @@
         "federalAlternativeMinimumTaxableIncome": 141100,
         "federalAmtExemption": 90100,
         "stateIncomeTaxAddback": 500
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
       }
     },
     {
@@ -477,6 +483,9 @@
         "federalAlternativeMinimumTax": 283,
         "federalAlternativeMinimumTaxableIncome": 240000,
         "federalTentativeMinimumTax": 38974
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
       }
     },
     {
@@ -494,6 +503,9 @@
         "federalAlternativeMinimumTax": 1000,
         "federalAlternativeMinimumTaxableIncome": 100000,
         "federalTentativeMinimumTax": 40000
+      },
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
       }
     },
     {

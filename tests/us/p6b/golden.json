@@ -1179,11 +1179,11 @@
       "jurisdiction": "US-AR",
       "taxableIncome": 94700,
       "expected": {
-        "scheduleTax": 3139,
+        "scheduleTax": 3134.86,
         "recapture": 0,
-        "taxBeforeCredits": 3139
+        "taxBeforeCredits": 3134.86
       },
-      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "calculation": "AR1000ES page 2 published upper regular bracket: 2591 + (94700 - 80000.99) × .037 = 3134.86337, cents 3134.86; raw income below 94701, no adjustment. Supersedes the provisional midpoint 3139.",
       "election": "itemized"
     },
     {

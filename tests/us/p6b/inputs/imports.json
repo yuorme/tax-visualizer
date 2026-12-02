@@ -236,7 +236,7 @@
       "sourcePath": "data/us/2026/south-central/AR.yaml",
       "sourceSha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "458895bc094835f64ae1449000cfb423b007090f501f5444108fc71ed7c98734",
+      "selectionSha256": "c15d694f2de1381805c4fac32729ace91a8f3d8f964dddf17efc353b126f2d14",
       "target": "2026/south-central/AR.yaml",
       "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
       "sourceIds": [
@@ -624,7 +624,7 @@
       "sourcePath": "data/us/2026/midwest/MN.yaml",
       "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
       "selection": "incomeTax.schedule",
-      "selectionSha256": "a792b3c16c309ab1a300f6b42cb973ded6fac1435639a41faa505f609dde8e85",
+      "selectionSha256": "4dec7eb1c10188ed28c25772d854905668719a17d10970c6322972e555eaa43b",
       "target": "2026/midwest/MN.yaml",
       "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
       "sourceIds": [
@@ -732,7 +732,7 @@
       "pdfSha256": "00ca8eced1d640cd8363b4ab717d3555179cc8409997f8c1272e95eadccf878e",
       "pages": "32–38",
       "rowCount": 901,
-      "method": "Direct final-draft publisher row extraction. Numeric cutoff supersedes the collector textual100000 cutoff; original schedule parameters retained."
+      "method": "Direct final-draft publisher row extraction. Numeric cutoff and all four status descriptions use the published 90000 cutoff; original marginal schedule parameters retained."
     },
     {
       "target": "2026/south-central/AR.yaml",
@@ -740,9 +740,9 @@
       "upstreamSourcePath": "data/us/2026/south-central/AR.yaml",
       "source": "p6b-ar-es-2026",
       "pdfSha256": "724b350ba495c54a21299ee57aa68c1038a0c0809011940a04a38eb4896002db",
-      "pages": "3",
+      "pages": "2–3",
       "rowCount": 29,
-      "method": "Direct published band endpoints and taxes; preserve supplied adjustment amounts for component reporting."
+      "method": "Direct published band endpoints and taxes; preserve supplied adjustment amounts for component reporting. Round 3 adds the published upper regular bracket (from 80001, excess over 80000.99, base tax 2591, rate 3.7%) to select the raw-income side consistently and replace the provisional midpoint in that band."
     },
     {
       "target": "2026/west/HI.yaml",
