@@ -17,7 +17,11 @@ lowIncomeReduction:
   program: nb-low-income-reduction
   params: {amount: 781, rate: 0.03, threshold: 21343}
 salesTax: {rate: 0.15, label: 15% HST}
-propertyTax: {rate: 0.014231, city: Moncton}
+# Estimated (derived): owner-occupied Moncton pays the city's $1.4231 per $100 plus the provincial $0.0194
+# cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully
+# offset by the residential tax credit. No combined rate is published.
+# SNB's 2024–2025 annual report omits the levy. Maple Hills' 2024 annual report lists it under Cost of Assessment.
+propertyTax: {rate: 0.014425, city: Moncton, estimated: true}
 childBenefit:
   name: NB Child Tax Benefit
   program: nb-child-tax-benefit
@@ -65,7 +69,9 @@ sources:
   - {label: "CRA, T4114: provincial child benefits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-24e.pdf}
   - {label: "CRA, RC4210: provincial credits July 2024 to June 2025", url: https://www.canada.ca/content/dam/cra-arc/formspubs/pub/rc4210/rc4210-24e.pdf}
   - {label: "CRA, GST/HST historical rates and provincial sales-tax rates", url: https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html}
-  - {label: "City of Moncton, historical 2024 tax rate", url: https://www.moncton.ca/en/budget}
+  - {label: "City of Moncton, budget information: 2024 tax rate $1.4231 per $100", url: "https://www.moncton.ca/en/budget"}
+  - {label: "New Brunswick Real Property Tax Act, s. 5(2.01)-(2.02) (cost of assessment) and s. 5(4) (owner-occupied credit)", url: "https://laws.gnb.ca/en/pdf/cs/R-2.pdf"}
+  - {label: "Maple Hills Rural Community, 2024 Annual Report, 2024 tax rates (provincial assessment levy)", url: "https://maplehills.ca/images/files/2025-MHRC-Annual-Report-ENG-Web.pdf#page=10"}
   - {label: "New Brunswick Finance, child benefit and working supplement annual amounts and reduction rates", url: https://www2.gnb.ca/content/gnb/en/departments/finance/taxes/child_tax_benefit.html}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf

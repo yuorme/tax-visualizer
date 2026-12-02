@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { listYears } from "../../src/data/load.ts";
 import { expectChildcareFits } from "./childcare.mjs";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chartOption, openCredits, openTopic, setLevel, showBreakdown } from "./topics.mjs";
 
@@ -59,11 +59,8 @@ async function expectComparisonTip(p, name, pattern) {
     await p.locator("#detail-body").evaluate(el => el.textContent.includes("Includes payroll contributions")),
     false,
   );
-  await button.scrollIntoViewIfNeeded();
-  await settle(p);
-  await button.focus();
+  await focusTooltip(p, button);
   assert.equal(await p.locator("#tip").isVisible(), true, "keyboard focus opens tooltip");
-  assert.equal(await button.getAttribute("aria-describedby"), "tip");
   assert.equal(await p.textContent("#tip"), text, "all explanatory text survives attribute escaping");
   const box = await p.locator("#tip").boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "tooltip fits width");
@@ -165,7 +162,7 @@ const inspectSegmented = p =>
 export const COMPARISON_STEPS = [
   [
     "comparison: explanations, summaries and annotations remain distinct",
-    async p => {
+    async (p, scan) => {
       await comparisonScenario(p);
       assert.match(await p.textContent("#detail-body .result-summary"), /^Net tax is .*lowest of all 13/i);
       const annotations = await p.locator("#detail-body .result-annotation").allTextContents();
@@ -200,12 +197,13 @@ export const COMPARISON_STEPS = [
       });
       assert.ok((await inspect(p)).hints.some(h => h.text === "An explanation must be a tooltip" && !h.known));
       await p.locator("#hint-rule-probe").evaluate(el => el.remove());
-      // Leave the longest tooltip open for the representative responsive contrast scan.
+      // Scan after focusing and before a later edit can close the tooltip.
       const taxable = p.getByRole("button", { name: "About taxable income", exact: true });
-      await taxable.scrollIntoViewIfNeeded();
-      await settle(p);
-      await taxable.focus();
+      await focusTooltip(p, taxable);
+      assert.equal(await p.locator("#tip").isVisible(), true);
+      await scan("open comparison tooltip");
     },
+    { contrast: ["open comparison tooltip"] },
   ],
   [
     "comparison: tooltip tracks province and selected person without changing results",
@@ -357,8 +355,10 @@ export const RESPONSIVE_STEPS = [
   ],
   [
     "layout: home ownership controls",
-    async p => {
-      await p.click('[data-tenure="own"]');
+    async (p, scan) => {
+      await openTab(p, "home");
+      if ((await p.getAttribute('[data-tenure="own"]', "aria-pressed")) !== "true")
+        await p.click('[data-tenure="own"]');
       await fill(p, "#hv", "750,000");
       await setLevel(p, "advanced");
       await fill(p, "#property-tax-bill", "12,345.67");
@@ -366,7 +366,13 @@ export const RESPONSIVE_STEPS = [
       assert.equal(await p.locator("#pr-rate").isDisabled(), true);
       assert.equal(await p.locator("#property-tax-bill").evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
       assert.equal(await p.locator("#hv").isVisible(), true);
+      await p.selectOption("#property-bill-basis", "net");
+      await settle(p);
+      assert.equal(await p.inputValue("#property-bill-basis"), "net");
+      await scan("net owner bill");
+      await p.selectOption("#property-bill-basis", "gross");
     },
+    { contrast: ["net owner bill"] },
   ],
   [
     "layout: credits and dollar chart",
@@ -429,7 +435,7 @@ export const RESPONSIVE_STEPS = [
   ],
   [
     "layout: invalid childcare drafts and error styling",
-    async p => {
+    async (p, scan) => {
       await p.selectOption("#care-mode", "manual");
       assert.equal(await p.locator("#care-claim-1").isVisible(), true);
       await fill(p, "#care-age-0", "abc");
@@ -439,7 +445,9 @@ export const RESPONSIVE_STEPS = [
         assert.equal(await p.locator(selector).isVisible(), true);
       }
       await expectChildcareFits(p);
+      await scan("invalid childcare");
     },
+    { contrast: ["invalid childcare"] },
   ],
   [
     "layout: history table in nominal dollars",
@@ -510,6 +518,8 @@ export const RESPONSIVE_STEPS = [
         await p.click(`[data-view="${view}"]`);
         await settle(p);
         assert.equal(await ledgers.count(), 3, "federal, provincial and payroll ledgers are present");
+        if (p.viewportSize().width === 430 && view === "home")
+          await expectComparisonTip(p, "taxable income", /^Taxable income is /);
         problems.push(
           ...(await ledgers.evaluateAll(els =>
             els
@@ -521,4 +531,17 @@ export const RESPONSIVE_STEPS = [
       return problems;
     },
   ],
+];
+
+// The light walk already has a partner and the expanded childcare fields before testing invalid drafts.
+const [invalidChildcareName, invalidChildcare, invalidChildcareScans] = RESPONSIVE_STEPS[11];
+export const DARK_CHILDCARE_STEP = [
+  invalidChildcareName,
+  async (p, scan) => {
+    await comparisonScenario(p, { home: "QC" });
+    await RESPONSIVE_STEPS[9][1](p); // childcare rows and Quebec fields
+    await RESPONSIVE_STEPS[10][1](p); // exceptions and earnings overrides
+    await invalidChildcare(p, scan);
+  },
+  invalidChildcareScans,
 ];

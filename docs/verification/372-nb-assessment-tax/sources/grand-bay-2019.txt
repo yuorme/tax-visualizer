@@ -1,0 +1,25 @@
+Title: Town of Grand Bay-Westfield 2019 Annual Report, property tax rate and user charges
+URL: https://grandbaywestfield.ca/wp-content/uploads/2021/04/2019-Annual-Report.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 4cfaa49dbf0d385e6927e062b32f2a6dc7e87530d2dd483d4bb425fff17b41c2
+Publication date modified: 2020-06-23
+PDF pages: 1,8 of 54
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 54 ---
+
+Town of Grand Bay-Westfield
+2019 Annual Report
+609 River Valley Drive
+PO Box 3001
+Grand Bay-Westfield, NB
+E5K 4V3
+View of the St. John Riverfrom Grand Bay-V\/estfield
+
+--- PDF page 8 of 54 ---
+
+
+Manual reading of scanned page 8, Property Tax Rate and User Charges.
+An additional provincial tax of $0.0194 per $100 of assessed value applies to all taxpayers
+to help pay the cost of property assessment.

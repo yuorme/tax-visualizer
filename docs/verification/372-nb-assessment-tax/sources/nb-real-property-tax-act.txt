@@ -1,0 +1,337 @@
+Title: New Brunswick Real Property Tax Act, section 5
+URL: https://laws.gnb.ca/en/pdf/cs/R-2.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 554be8dff228fac399a04975c8f2c49f1e4679ddd265536ffa059a5982135805
+Publication date modified: 2026-06-26
+PDF pages: 6-7,10-11 of 73
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 73 ---
+
+5(1.04) For the year 2015, the rates of tax to be used in
+subsection (1) are:
+5(1.04) Pour l’année 2015, les taux de l’impôt à utili‐
+ser au paragraphe (1) sont fixés à :
+(a) $1.2773 on each $100 valuation of real property
+being residential property; and
+a) 1,2773 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel;
+(b) $2.1860 on each $100 valuation of real property
+being non-residential property.
+b) 2,1860 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien non résidentiel.
+5(1.05) For the years 2016 to 2021, inclusive, the rates
+of tax to be used in paragraph (1)(a) are:
+5(1.05) Pour les années 2016 à 2021 inclusivement, les
+taux de l’impôt qui s’appliquent à l’alinéa (1)a) sont
+fixés à :
+(a) $1.1233 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 1,1233 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas a)
+à f) de la définition « biens résidentiels » à l’arti‐
+cle 1 de la Loi sur l’évaluation;
+(b) $1.2173 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,2173 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas g)
+à n) de la définition « biens résidentiels » à l’article
+1 de la Loi sur l’évaluation.
+5(1.06) For the years 2016 to 2021, inclusive, the rate
+of tax to be used in paragraph (1)(b) is $2.1860 on each
+$100 valuation of real property being non-residential
+property.
+5(1.06) Pour les années 2016 à 2021 inclusivement, le
+taux de l’impôt qui s’applique à l’alinéa (1)b) est fixé à
+2,1860 $ par tranche de 100 $ d’évaluation sur un bien
+réel qui est un bien non résidentiel.
+5(1.07) For the year 2022, the rates of tax to be used in
+paragraph (1)(a) are:
+5(1.07) Pour l’année 2022, les taux de l’impôt qui
+s’appliquent à l’alinéa (1)a) sont fixés comme suit :
+(a) $0.9361 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 0,9361 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas a) à f) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation;
+(b) $1.1564 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,1564 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas g) à n) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation.
+5(1.071) For the year 2022, the rate of tax to be used
+in paragraph (1)(b) is $2.0760 on each $100 valuation of
+real property being non-residential property.
+5(1.071) Pour l’année 2022, le taux de l’impôt qui
+s’applique à l’alinéa (1)b) est fixé à 2,0760 $ par tranche
+de 100 $ d’évaluation sur un bien réel qui est un bien
+non résidentiel.
+5(1.08) Repealed: 2022, c.49, s.1 5(1.08) Abrogé : 2022, ch. 49, art. 1
+5(1.081) Repealed: 2022, c.49, s.1 5(1.081) Abrogé : 2022, ch. 49, art. 1
+5(1.09) For the year 2023, the rates of tax to be used in
+paragraph (1)(a) are:
+5(1.09) Pour l’année 2023, les taux de l’impôt qui
+s’appliquent à l’alinéa (1)a) sont fixés à :
+Ch. R-2 Loi sur l’impôt foncier
+6
+
+--- PDF page 7 of 73 ---
+
+(a) $0.5617 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) of the definition “residential property” in section
+1 of the Assessment Act; and
+a) 0,5617 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas a) à f) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation;
+(b) $1.0345 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+to (n) of the definition “residential property” in sec‐
+tion 1 of the Assessment Act.
+b) 1,0345 $ par tranche de 100 $ d’évaluation sur
+un bien réel qui est un bien résidentiel visé aux ali‐
+néas g) à n) de la définition de « biens résidentiels »
+figurant à l’article 1 de la Loi sur l’évaluation.
+5(1.0901) For the years 2024 to 2026, inclusive, the
+rates of tax to be used in paragraph (1)(a) are:
+5(1.0901) Pour les années 2024 à 2026 inclusivement,
+les taux de l’impôt qui s’appliquent à l’alinéa (1)a) sont
+fixés comme suit :
+(a) $0.5617 on each $100 valuation of real property
+being residential property referred to in paragraphs (a)
+to (f) and (h) and (i) of the definition “residential
+property” in section 1 of the Assessment Act; and
+a) 0,5617 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas a)
+à f) ainsi que h) et i) de la définition de « biens rési‐
+dentiels » figurant à l’article 1 de la Loi sur l’évalua‐
+tion;
+(b) $1.0345 on each $100 valuation of real property
+being residential property referred to in paragraphs (g)
+and (j) to (n) of the definition “residential property” in
+section 1 of the Assessment Act.
+b) 1,0345 $ par tranche de 100 $ d’évaluation sur un
+bien réel qui est un bien résidentiel visé aux alinéas g)
+et j) à n) de la définition de « biens résidentiels » figu‐
+rant à l’article 1 de la Loi sur l’évaluation.
+5(1.091) For the years 2023 to 2026, inclusive, the rate
+of tax to be used in paragraph (1)(b) is $1.8560 on each
+$100 valuation of real property being non-residential
+property.
+5(1.091) Pour les années 2023 à 2026 inclusivement,
+le taux de l’impôt qui s’applique à l’alinéa (1)b) est fixé
+à 1,8560 $ par tranche de 100 $ d’évaluation sur un bien
+réel qui est un bien non résidentiel.
+5(1.092) For the year 2027 and every subsequent year,
+the rates of tax to be used in paragraphs (1)(a) and (b)
+shall be determined in accordance with section 5.011.
+5(1.092) Pour l’année 2027 et les années subsé‐
+quentes, les taux d’imposition à utiliser aux fins d’appli‐
+cation des alinéas (1)a) et b) sont fixés conformément à
+l’article 5.011.
+5(1.1) Repealed: 1982, c.56, s.4 5(1.1) Abrogé : 1982, ch. 56, art. 4
+5(1.2) Repealed: 1979, c.61, s.1 5(1.2) Abrogé : 1979, ch. 61, art. 1
+5(2) In addition to the tax imposed under subsec‐
+tion (1) and subject to subsections (2.0001) and (2.1),
+5(2) En plus de l’impôt levé en application du paragra‐
+phe (1) et sous réserve des paragraphes (2.0001) et (2.1),
+(a) each year, every municipality shall, by resolu‐
+tion of its council adopted under subsection 99(2) of
+the Local Governance Act, impose a tax on all real
+property that is within the municipality at the follow‐
+ing rates:
+a) une municipalité lève annuellement par voie de
+résolution de son conseil adoptée en vertu du paragra‐
+phe 99(2) de la Loi sur la gouvernance locale un im‐
+pôt sur tous les biens réels situés sur son territoire :
+(i) for the residential property that is within the
+municipality, at the rate fixed by the municipality;
+and
+(i) pour les biens résidentiels, au taux qu’elle
+fixe,
+(ii) for the following real property: (ii) pour les biens non résidentiels,
+Real Property Tax Act Chap. R-2
+7
+
+--- PDF page 10 of 73 ---
+
+(a) the rate fixed under clause (2)(a)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(a)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(a)(i),
+a) le taux d’imposition fixé en application de la di‐
+vision (2)a)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)a)(i) sans dépas‐
+ser le double de celui-ci;
+(b) the rate fixed under clause (2)(a.1)(ii)(A) or (B)
+is not less than the rate fixed under subparagraph
+(2)(a.1)(i) and not more than 2.0 times the rate fixed
+under subparagraph (2)(a.1)(i),
+b) le taux d’imposition fixé en application de la di‐
+vision (2)a.1)(ii)(A) ou (B) est égal ou supérieur à ce‐
+lui fixé en application du sous-alinéa (2)a.1)(i) sans
+dépasser le double de celui-ci;
+(c) the rate fixed under clause (2)(c)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(c)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(c)(i), and
+c) le taux d’imposition fixé en application de la di‐
+vision (2)c)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)c)(i) sans dépas‐
+ser le double de celui-ci;
+(d) the rate fixed under clause (2)(d)(ii)(A) or (B) is
+not less than the rate fixed under subparagraph
+(2)(d)(i) and not more than 2.0 times the rate fixed un‐
+der subparagraph (2)(d)(i).
+d) le taux d’imposition fixé en application de la di‐
+vision (2)d)(ii)(A) ou (B) est égal ou supérieur à celui
+fixé en application du sous-alinéa (2)d)(i) sans dépas‐
+ser le double de celui-ci.
+5(2.001) The tax imposed by a municipality under
+paragraph (2)(a) is due and owing to that municipality.
+5(2.001) L’impôt levé par une municipalité en applica‐
+tion de l’alinéa (2)a) est dû et payable à cette municipali‐
+té.
+5(2.002) Any tax imposed under paragraph (2)(a) be‐
+fore the commencement of this subsection shall be
+deemed to be a tax imposed by resolution under para‐
+graph (2)(a) by the municipality where the real property
+is located, is due and owing to that municipality and is
+valid for all purposes, and any reference in this Act to
+the tax imposed by a municipality under paragraph (2)(a)
+is deemed to include such tax.
+5(2.002) Tout impôt levé en application de l’ali‐
+néa (2)a) avant l’entrée en vigueur du présent paragraphe
+est réputé être un impôt levé par voie de résolution en
+application de l’alinéa (2)a) par la municipalité où les
+biens réels sont situés, est dû et payable à cette munici‐
+palité et est valide à toutes fins, et tout renvoi dans la
+présente loi à l’impôt levé par une municipalité en appli‐
+cation de l’alinéa (2)a) est réputé inclure cet impôt.
+5(2.003) The tax imposed by a rural community under
+paragraph (2)(a.1) is due and owing to that rural com‐
+munity.
+5(2.003) L’impôt levé par une communauté rurale en
+application de l’alinéa (2)a.1) est dû et payable à cette
+communauté rurale.
+5(2.01) In addition to the tax imposed under subsec‐
+tions (1) and (2) and subject to subsections (2.02) and
+(2.1) there shall be a tax on all real property within a mu‐
+nicipality, a rural district and a rural community under
+the Local Governance Act at the rate of two cents on
+each one hundred dollars valuation of real property be‐
+ing residential property or non-residential property.
+5(2.01) En plus de l’impôt levé en application des pa‐
+ragraphes (1) et (2) et sous réserve des paragraphes
+(2.02) et (2.1), il est levé un impôt de deux cents par
+tranche de cent dollars d’évaluation sur tous les biens
+réels situés dans une municipalité, dans un district rural
+ou dans une communauté rurale établie en vertu de la
+Loi sur la gouvernance locale, qu’il s’agisse de biens ré‐
+sidentiels ou de biens non résidentiels.
+5(2.02) For the year 2011 and every subsequent year,
+the rate of tax to be used in subsection (2.01) is
+$0.0194 on each one hundred dollars valuation of real
+property being residential property or non-residential
+property.
+5(2.02) Pour l’année 2011 et les années subséquentes,
+le taux de l’impôt à utiliser au paragraphe (2.01) est de
+0,0194 $ par tranche de cent dollars d’évaluation sur les
+biens réels, qu’il s’agisse de biens résidentiels ou de
+biens non résidentiels.
+Ch. R-2 Loi sur l’impôt foncier
+10
+
+--- PDF page 11 of 73 ---
+
+5(2.1) A tax imposed under subsections (2) and (2.01)
+does not apply to any wire, cable, pole, tower, installa‐
+tion or thing, or any structure other than buildings,
+owned or used by a person owning or operating a cable
+television, a telephone, an electric light, a telegraph or a
+telecommunication system or any electric power distri‐
+bution system including the New Brunswick Power Cor‐
+poration.
+5(2.1) L’impôt levé en vertu des paragraphes (2) et
+(2.01) ne s’applique pas aux fils, câbles, poteaux, pylô‐
+nes, installations ou choses, ou aux constructions autres
+que des bâtiments, possédés ou utilisés par une personne
+qui possède ou exploite un réseau téléphonique, télégra‐
+phique, de câblodistribution, d’éclairage électrique, de
+télécommunications ou de distribution d’énergie électri‐
+que, y compris la Société d’énergie du Nouveau-
+Brunswick.
+5(3) Repealed: 1982, c.56, s.4 5(3) Abrogé : 1982, ch. 56, art. 4
+5(4) The rate of tax referred to in subsection (1) of all
+real property that is the subject of a credit under sec‐
+tion 2 or 2.1 of the Residential Property Tax Relief Act
+shall
+5(4) Le taux de l’impôt visé au paragraphe (1) et frap‐
+pant tout bien réel pour lequel un crédit est accordé en
+application de l’article 2 ou 2.1 de la Loi sur le dégrève‐
+ment d’impôt applicable aux résidences,
+(a) on January 1, 1975, be reduced from one dollar
+and fifty cents to one dollar and twelve and one-half
+cents;
+a) est réduit de un dollar et cinquante cents à un dol‐
+lar et douze cents et demi, le 1er janvier 1975;
+(b) on January 1, 1976, be reduced from one dollar
+and twelve and one-half cents to seventy-five cents;
+b) est réduit de un dollar et douze cents et demi à
+soixante-quinze cents, le 1er janvier 1976;
+(c) on January 1, 1977, be reduced from seventy-
+five cents to thirty-seven and one-half cents;
+c) est réduit de soixante-quinze cents à trente-sept
+cents et demi, le 1er janvier 1977;
+(d) on January 1, 1978, be abolished. d) est supprimé le 1er janvier 1978.
+5(4.1) Notwithstanding subsection (4) and notwith‐
+standing any amount credited under the Residential
+Property Tax Relief Act,
+5(4.1) Nonobstant le paragraphe (4) et nonobstant tout
+crédit alloué au titre de la Loi sur le dégrèvement d’im‐
+pôt applicable aux résidences,
+(a) for the year 1978, there shall be a tax at the rate
+of thirty cents,
+a) le taux de l’impôt pour l’année 1978 est de trente
+cents,
+(b) for the years 1979 to 1983, inclusive, there shall
+be a tax at the rate of forty cents,
+b) le taux de l’impôt pour les années 1979 à
+1983 inclusivement est de quarante cents,
+(c) subject to subsections (4.11) to (4.41), for the
+year 1984, and each subsequent year thereafter, there
+shall be a tax at the rate of sixty-five cents,
+c) le taux de l’impôt sous réserve des paragraphes
+(4.11) à (4.41), pour l’année 1984 et chaque année
+suivante est de soixante-cinq cents,
+on each one hundred dollars valuation in respect of real
+property referred to in subsection (4) that are in those
+areas of the Province not being within a municipality.
+par tranche de cent dollars d’évaluation pour les biens
+réels visés au paragraphe (4) qui sont situés dans les ré‐
+gions de la province ne se trouvant pas dans une munici‐
+palité.
+5(4.101) Despite subsection (4), and despite any
+amount credited under the Residential Property Tax Re‐
+lief Act, for the year 2023 and every subsequent year,
+there shall be a tax at the rate of $0.4115 on each
+$100 valuation in respect of real property referred to in
+5(4.101) Par dérogation au paragraphe (4) et malgré
+tout crédit alloué au titre de la Loi sur le dégrèvement
+d’impôt applicable aux résidences, pour l’année 2023 et
+les années subséquentes, un impôt est levé au taux
+de 0,4115 $ par tranche de 100 $ d’évaluation sur les
+Real Property Tax Act Chap. R-2
+11

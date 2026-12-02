@@ -1,0 +1,183 @@
+Title: Service New Brunswick Annual Report 2019–2020, Property Assessment Services
+URL: https://www.legnb.ca/content/house_business/60/1/tabled_documents/11/SNB-AR2019-2020.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 2abc5b51ccd9d3c174d8b77e17ff7dffa213fdf28c84c54c858c54b24e468efa
+Publication date modified: 2020-11-05
+PDF pages: 28-29 of 62
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 28 of 62 ---
+
+22
+Statistics at a Glance
+Service Delivery Transactions
+Volume by partner 2019-2020 2018-2019 Change
+Government partners:
+Provincial (all government
+departments); federal
+(Pleasure Craft Licensing*);
+municipalities
+3,231,630 4,201,611 (969,981)
+SNB: Property Assessment
+Services, Corporate Registry,
+Personal Property Registry,
+Land Registry, Residential
+Tenancies Tribunal, Vital
+Statistics, and SNB products
+2,471,175 2,513,194 (42,019)
+Other partners: Payment
+taking for NB Power,
+Regional Health Authorities,
+WorkSafeNB, and others
+88,269 86,080 2,189
+Total transactions 5,791,074 6,800,885 (1,009,811)
+*The bulk of the drop in transactions are related to the Pleasure Craft
+Licensing historical documents project, which ended at the end of
+the 2018-2019 Fiscal Year.
+Residential Tenancies Tribunal
+The Residential Tenancies Tribunal provides an alterna-
+tive dispute resolution service outside of the traditional
+court process.
+Residential Tenancies Officers are appointed to carry out
+duties prescribed by the Residential Tenancies Act. The
+activities include holding in trust all security deposits
+paid by tenants pursuant to a residential tenancy lease;
+investigating and resolving disputes and complaints by
+mediation, when possible, or adjudication; enforcing
+the Residential Tenancies Act; and providing information
+about residential tenancies.
+Statistics at a glance 2019-2020 2018-2019 Change
+Security deposits
+accepted* 17,271 18,398 (1,127)
+Net value of security
+deposits $32,980,948 $30,811,404 $2,169,544
+Security deposits
+returned* 13,665 13,065 600
+Applications for
+assistance or disputed
+claims received*
+5,469 5,601 (132)
+*2018-2019 values have been restated
+Property Assessment Services
+SNB is responsible for the valuation and classification of
+all “real property” in New Brunswick. Property Assessment
+is a vital component in the processes of real property
+taxation.
+The Assessment Act states that all property in the prov-
+ince is to be assessed at its real and true value (“market
+value”) as of January 1 of the year for which the assess-
+ment is determined. Individual property assessments
+are then compiled to produce municipal and provincial
+assessment bases.
+These bases are shared with the Department of
+Environment and Local Government, which produces
+the tax bases for each municipality, rural community,
+and local service district.
+Individual property assessments are also provided to the
+Department of Finance and Treasury Board. These are
+then used, along with municipal and provincial property
+tax rates, to produce an annual property tax bill.
+Property assessors are responsible for maintaining an
+inventory of all real property information as well as admin-
+istering many property tax-related benefits programs.
+On November 23, 2017, the Auditor General of New
+Brunswick released a public report, Service New Brunswick
+Residential Property Assessment – Special Examination.
+The report included 25 recommendations, of which
+22 were directed at SNB. The Auditor General targeted
+dates of completion between six and 24 months from
+the date of the report. SNB agreed with all recommen-
+dations and has implemented an action plan to address
+each of the outstanding issues. As recommended in the
+Auditor General’s report, SNB is now publicly reporting
+on property assessment errors. SNB has made consider-
+able progress to date with 17 of the recommendations
+completed, while the remaining recommendations are
+either partially complete or in progress.
+
+--- PDF page 29 of 62 ---
+
+23
+Property Assessment Statistics
+Tax year Number of
+properties
+Assessment
+base
+(Billion $)
+Request
+for review
+% of
+property
+accounts
+Appeals
+(Assessment
+Board)
+2019 469,948 66.1 5,439 1.1 118
+2018 468,744 64.4 3,956 0.08 127
+2017 467,602 62.8 18,568 4.0 375
+2016 466,022 62.5 7,156 1.5 180
+2015 465,500 61.4 7,951 1.7 319
+2014 464,000 60.0 6,947 1.5 242
+Property Assessment Errors
+Tax year Number of
+Factual* Errors
+Number of
+Administrative **Errors Total Errors
+2019 1,568 3,125 4,693
+2018 2,117 3,172 5,289
+* A factual error is the result of incorrect property data / characteristics
+used in the calculation of a property value.
+**An administrative error is the result of an incorrect tax levy amount
+which is unrelated to the property valuation.
+Registries
+Condominium properties are administered through
+the Condominium Property Act, which sets out the rules
+for developing, operating, and managing them in New
+Brunswick. This area provides approval for condominium
+corporations, and accepts information on reserve funds,
+financial statements, insurance, and directors filed by
+these corporations.
+Corporate Registry administers incorporation of New
+Brunswick-based business corporations and non-prof-
+it companies, registering partnerships and business
+names, and registering extra-provincial corporations
+and businesses conducting business in New Brunswick.
+The registry maintains publicly available, up-to-date
+information on business and non-profit corporations
+and unincorporated business entities. Internet users can
+access information on past and existing businesses and
+non-profit companies through the registry.
+Land registration records date back to the original Crown
+land grants and are available for public scrutiny. The Land
+Registry unit operates the provincial land registration
+office where legal plans and documents such as deeds,
+mortgages and wills relating to the ownership of real
+property, can be registered. The unit maintains the
+PLANET system, which allows land-based transactions
+through a comprehensive, integrated, online source of
+land registration, property mapping and real property
+information. The unit also maintains a province-wide
+Global Positioning System (GPS)-based survey network
+that includes a series of continuously operating active
+control stations, which provides observations to users
+via the SNB website.
+Personal Property Registry maintains a computerized,
+province-wide registry service where users can serve
+public notice of their security interests, judgments,
+and other claims affecting personal property, such as
+automobiles, recreational vehicles, furniture, and busi-
+ness inventory. It also offers individuals and businesses
+the opportunity to determine if there is a registered
+security interest on a personal property by providing
+the means to search the Personal Property Registry,
+primarily through the Atlantic Canada Online portal
+and SNB’s Lien Check service.
+Vital Statistics is responsible for registering, maintaining,
+verifying, and disseminating birth, death, stillbirth, and
+marriage data (vital events). Vital Statistics can search
+records, issue certificates of a vital event, distribute
+marriage licences, approve and register changes of
+name, and maintain an index of marriage officiants and
+churches/religions authorized to solemnize marriages
+in New Brunswick.

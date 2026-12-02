@@ -329,11 +329,11 @@ export const PORTFOLIO_STEPS = [
   ],
 ];
 
-// One representative state for every width and theme: the phone layouts are where these fields could overflow.
+// Long numeric fields and the allocation warning are most constrained on phones.
 export const PORTFOLIO_RESPONSIVE_STEPS = [
   [
     "layout: the portfolio view fits, with a long value and a flagged mix",
-    async p => {
+    async (p, scan) => {
       await p.click("#view-provinces");
       await openTopic(p, "income", "advanced");
       await p.click("#invest-view-portfolio");
@@ -361,9 +361,11 @@ export const PORTFOLIO_RESPONSIVE_STEPS = [
         if (next && next.top === box.top && box.right > next.left)
           problems.push(`portfolio box ${i} overlaps the next`);
       }
+      assert.equal(await p.locator("#pf-mix-status").isVisible(), true, "the allocation warning is visible");
+      await scan("flagged portfolio allocation");
       return problems;
     },
-    { contrast: true },
+    { contrast: ["flagged portfolio allocation"] },
   ],
   [
     "layout: the manual view returns intact after the portfolio view",

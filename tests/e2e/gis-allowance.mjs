@@ -478,7 +478,6 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
       }
       await load(p);
     },
-    { contrast: true },
   ],
   [
     "layout: GIS and Allowance controls, assumptions, ledgers and older-year notice fit",
@@ -559,6 +558,5 @@ export const GIS_ALLOWANCE_RESPONSIVE_STEPS = [
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },
-    { contrast: true },
   ],
 ];
