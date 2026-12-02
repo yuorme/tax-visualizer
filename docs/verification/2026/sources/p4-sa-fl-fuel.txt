@@ -1,0 +1,23 @@
+Title: Florida ​Fuel Tax​​​​​
+URL: https://floridarevenue.com/taxes/taxesfees/Pages/fuel.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 1bfda2e241e456ba2ff9186fe4a9cf1730a7b89c1b1c65bf8d221ab279f4347d
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+​​
+
+# Florida ​Fuel Tax​​​​​
+
+The Florida Department of Revenue is responsible for administering fuel taxes for the state of Florida. For purposes of tax administration, fuel is defined as motor, diesel, aviation, or natural gas fuel.
+
+- Motor Fuel or Fuel: All gasoline products or any product blended with gasoline or any fuel placed in the storage supply tank of a gasoline-powered motor vehicle.
+- Diesel Fuel: All petroleum distillates commonly known as diesel #2, biodiesel, or any other product blended with diesel or any product placed into the storage supply tank of a diesel-powered motor vehicle.
+- Natural Gas Fuel: Any liquefied petroleum gas product, compressed natural gas product, or combination thereof used in a motor vehicle as defined in Section 206.01(23), Florida Statutes (F.S.). This term includes, but is not limited to, all forms of fuel commonly or commercially known or sold as natural gasoline, butane gas, propane gas, or any other form of liquefied petroleum gas, compressed natural gas, or liquefied natural gas. This term does not include natural gas or liquefied petroleum placed in a separate tank of a motor vehicle for cooking, heating, water heating, or electric generation.
+- Aviation Fuel: Beginning January 1, 2026, aviation fuel tax is eliminated through the repeal of Part III, Chapter 206, Florida Statutes (HB 7031, 2025). Jet fuel, undyed kerosene, and aviation gasoline are also exempt from sales and use tax.
+
+Fuel tax is imposed on the ultimate consumer, but pre-collected for administrative convenience. The tax rates assessed on fuel are adjusted each year and are valid from January 1 to December 31. Fuel tax is due each month and includes the inspection fee, state tax, local option tax, and pollutants tax. The administration of fuel tax is found in Chapters 206 and 336, F.S., and in Rule Chapter 12B-5, Florida Administrative Code.
+
+A person must have one or more of the following licenses to store, import, export, carry, blend, apply for a refund, or sell fuel in Florida. The method of operation determines the type of fuel license(s):​​
+
+Blender Exporter ​Local Government User​ Mass Transit System Provider | Petroleum Carrier Pollutants Retail Dealer and Reseller (Sales and Use Tax)​ | Retailer of Natural Gas Fuels​ Terminal Operator​​ Terminal Supplier Wholesaler/Importer​

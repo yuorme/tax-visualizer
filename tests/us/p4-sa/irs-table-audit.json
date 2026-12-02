@@ -1,0 +1,324 @@
+[
+  {
+    "jurisdiction": "US-AL",
+    "cells": 114,
+    "headingRateFraction": 0.04,
+    "first": 306,
+    "last": 1779
+  },
+  {
+    "jurisdiction": "US-AZ",
+    "cells": 114,
+    "headingRateFraction": 0.055999999999999994,
+    "first": 335,
+    "last": 2061
+  },
+  {
+    "jurisdiction": "US-AR",
+    "cells": 114,
+    "headingRateFraction": 0.065,
+    "first": 420,
+    "last": 2693
+  },
+  {
+    "jurisdiction": "US-CA",
+    "cells": 114,
+    "headingRateFraction": 0.0725,
+    "first": 412,
+    "last": 2423
+  },
+  {
+    "jurisdiction": "US-CO",
+    "cells": 114,
+    "headingRateFraction": 0.028999999999999998,
+    "first": 170,
+    "last": 1043
+  },
+  {
+    "jurisdiction": "US-CT",
+    "cells": 114,
+    "headingRateFraction": 0.0635,
+    "first": 378,
+    "last": 1998
+  },
+  {
+    "jurisdiction": "US-DC",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 363,
+    "last": 1815
+  },
+  {
+    "jurisdiction": "US-FL",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 379,
+    "last": 2309
+  },
+  {
+    "jurisdiction": "US-GA",
+    "cells": 114,
+    "headingRateFraction": 0.04,
+    "first": 235,
+    "last": 1442
+  },
+  {
+    "jurisdiction": "US-HI",
+    "cells": 114,
+    "headingRateFraction": 0.04,
+    "first": 397,
+    "last": 2423
+  },
+  {
+    "jurisdiction": "US-ID",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 504,
+    "last": 3040
+  },
+  {
+    "jurisdiction": "US-IL",
+    "cells": 114,
+    "headingRateFraction": 0.0625,
+    "first": 356,
+    "last": 2188
+  },
+  {
+    "jurisdiction": "US-IN",
+    "cells": 114,
+    "headingRateFraction": 0.07,
+    "first": 408,
+    "last": 2549
+  },
+  {
+    "jurisdiction": "US-IA",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 401,
+    "last": 2431
+  },
+  {
+    "jurisdiction": "US-KS",
+    "cells": 114,
+    "headingRateFraction": 0.065,
+    "first": 417,
+    "last": 2644
+  },
+  {
+    "jurisdiction": "US-KY",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 388,
+    "last": 2359
+  },
+  {
+    "jurisdiction": "US-LA",
+    "cells": 114,
+    "headingRateFraction": 0.05,
+    "first": 313,
+    "last": 1918
+  },
+  {
+    "jurisdiction": "US-ME",
+    "cells": 114,
+    "headingRateFraction": 0.055,
+    "first": 305,
+    "last": 1643
+  },
+  {
+    "jurisdiction": "US-MD",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 301,
+    "last": 1873
+  },
+  {
+    "jurisdiction": "US-MA",
+    "cells": 114,
+    "headingRateFraction": 0.0625,
+    "first": 318,
+    "last": 1743
+  },
+  {
+    "jurisdiction": "US-MI",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 342,
+    "last": 2058
+  },
+  {
+    "jurisdiction": "US-MN",
+    "cells": 114,
+    "headingRateFraction": 0.0688,
+    "first": 366,
+    "last": 2319
+  },
+  {
+    "jurisdiction": "US-MS",
+    "cells": 114,
+    "headingRateFraction": 0.07,
+    "first": 611,
+    "last": 3718
+  },
+  {
+    "jurisdiction": "US-MO",
+    "cells": 114,
+    "headingRateFraction": 0.042300000000000004,
+    "first": 263,
+    "last": 1678
+  },
+  {
+    "jurisdiction": "US-NE",
+    "cells": 114,
+    "headingRateFraction": 0.055,
+    "first": 339,
+    "last": 2189
+  },
+  {
+    "jurisdiction": "US-NV",
+    "cells": 114,
+    "headingRateFraction": 0.06849999999999999,
+    "first": 392,
+    "last": 2321
+  },
+  {
+    "jurisdiction": "US-NJ",
+    "cells": 114,
+    "headingRateFraction": 0.0663,
+    "first": 402,
+    "last": 2304
+  },
+  {
+    "jurisdiction": "US-NM",
+    "cells": 114,
+    "headingRateFraction": 0.048799999999999996,
+    "first": 366,
+    "last": 2186
+  },
+  {
+    "jurisdiction": "US-NY",
+    "cells": 114,
+    "headingRateFraction": 0.04,
+    "first": 246,
+    "last": 1387
+  },
+  {
+    "jurisdiction": "US-NC",
+    "cells": 114,
+    "headingRateFraction": 0.0475,
+    "first": 345,
+    "last": 2079
+  },
+  {
+    "jurisdiction": "US-ND",
+    "cells": 114,
+    "headingRateFraction": 0.05,
+    "first": 284,
+    "last": 1767
+  },
+  {
+    "jurisdiction": "US-OH",
+    "cells": 114,
+    "headingRateFraction": 0.0575,
+    "first": 372,
+    "last": 2163
+  },
+  {
+    "jurisdiction": "US-OK",
+    "cells": 114,
+    "headingRateFraction": 0.045,
+    "first": 318,
+    "last": 2028
+  },
+  {
+    "jurisdiction": "US-PA",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 351,
+    "last": 1830
+  },
+  {
+    "jurisdiction": "US-RI",
+    "cells": 114,
+    "headingRateFraction": 0.07,
+    "first": 370,
+    "last": 2155
+  },
+  {
+    "jurisdiction": "US-SC",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 351,
+    "last": 2097
+  },
+  {
+    "jurisdiction": "US-SD",
+    "cells": 114,
+    "headingRateFraction": 0.042,
+    "first": 381,
+    "last": 2497
+  },
+  {
+    "jurisdiction": "US-TN",
+    "cells": 114,
+    "headingRateFraction": 0.07,
+    "first": 537,
+    "last": 3316
+  },
+  {
+    "jurisdiction": "US-TX",
+    "cells": 114,
+    "headingRateFraction": 0.0625,
+    "first": 388,
+    "last": 2440
+  },
+  {
+    "jurisdiction": "US-UT",
+    "cells": 114,
+    "headingRateFraction": 0.048499999999999995,
+    "first": 375,
+    "last": 2310
+  },
+  {
+    "jurisdiction": "US-VT",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 270,
+    "last": 1373
+  },
+  {
+    "jurisdiction": "US-VA",
+    "cells": 114,
+    "headingRateFraction": 0.043,
+    "first": 241,
+    "last": 1453
+  },
+  {
+    "jurisdiction": "US-WA",
+    "cells": 114,
+    "headingRateFraction": 0.065,
+    "first": 430,
+    "last": 2619
+  },
+  {
+    "jurisdiction": "US-WV",
+    "cells": 114,
+    "headingRateFraction": 0.06,
+    "first": 375,
+    "last": 2679
+  },
+  {
+    "jurisdiction": "US-WI",
+    "cells": 114,
+    "headingRateFraction": 0.05,
+    "first": 328,
+    "last": 2026
+  },
+  {
+    "jurisdiction": "US-WY",
+    "cells": 114,
+    "headingRateFraction": 0.04,
+    "first": 247,
+    "last": 1511
+  }
+]

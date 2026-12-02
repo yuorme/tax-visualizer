@@ -1,0 +1,1078 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-WV",
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-census-places": {
+      "label": "census-places",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-local-assumptions": {
+      "label": "Authorized P4-SA collection assumptions and independently worked local benchmark",
+      "publisher": "Project collector; assumptions authorized by orchestrator",
+      "url": "https://github.com/yuorme/tax-visualizer/issues/417",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-charleston-text": {
+      "label": "Start A Business In Charleston, WV",
+      "publisher": "City of Charleston",
+      "url": "https://charlestonwv.gov/node/143",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-huntington": {
+      "label": "City Service Fee Return",
+      "publisher": "City of Huntington",
+      "url": "https://www.cityofhuntington.com/assets/pdf/City_Service_Fee_Return_City_of_Huntington_2025_Fillable.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-madison": {
+      "label": "(1)",
+      "publisher": "City of Madison",
+      "url": "https://madisonwv.org/wp-content/uploads/2017/07/City-Service-Ordinance.pdf",
+      "vintage": "2017",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-morgantown-agenda": {
+      "label": "AGENDA",
+      "publisher": "City of Morgantown",
+      "url": "https://www.morgantownwv.gov/AgendaCenter/ViewFile/Agenda/_02242026-3669",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-parkersburg-fee": {
+      "label": "Microsoft Word - Document2",
+      "publisher": "City of Parkersburg",
+      "url": "https://cms2.revize.com/revize/parkersburg/Document%20Center/Department/Finance/Frequently%20Requested%20Forms/CSUF-Ordinance.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-weirton-2026": {
+      "label": "~ 1 ~",
+      "publisher": "City of Weirton",
+      "url": "https://www.cityofweirton.com/DocumentCenter/View/68/Municipal-Service-Fee-Administrative-Regulations-PDF",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-wv-wheeling": {
+      "label": "CITY SERVICE FEE OVERVIEW",
+      "publisher": "City of Wheeling",
+      "url": "https://www.wheelingwv.gov/media/Finance/City%20Service%20Fee/City%20Service%20Fee%20-%20Overview.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sa-census-counties",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-census-counties.txt",
+      "sha256": "642f956fc2edaa29b08758d25674c388bbded331ab35bba0140f574f84b3b26b"
+    },
+    {
+      "source": "p4-sa-census-places",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-census-places.txt",
+      "sha256": "a676cd6a977b6eed7278301fea35860a600bca13ee54d9388355cb6f5065af29"
+    },
+    {
+      "source": "p4-sa-local-assumptions",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-local-assumptions.txt",
+      "sha256": "18db8a7a7e6f982dd3d28490790641bcfba1506e89d486aeba2ec84ac6ce723a"
+    },
+    {
+      "source": "p4-sa-wv-charleston-text",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-charleston-text.txt",
+      "sha256": "b3aa6a9993097dd05f3bcb6d14e9b88806415b12c0975aab2627ed491f1708b8"
+    },
+    {
+      "source": "p4-sa-wv-huntington",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-huntington.txt",
+      "sha256": "7e81c5edea55660327dac19755c4c85cb690f93a4b7349dd638267654b267e27"
+    },
+    {
+      "source": "p4-sa-wv-madison",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-madison.txt",
+      "sha256": "0f2805ee5ed5d18463d5b84c95dedf1f12e90afe150e1b932d77ad98bec4c269"
+    },
+    {
+      "source": "p4-sa-wv-morgantown-agenda",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-morgantown-agenda.txt",
+      "sha256": "2ba5efc4cc77311b8c75db2c1cd27beb548d5eab18af40e7eb9267a0158dee0d"
+    },
+    {
+      "source": "p4-sa-wv-parkersburg-fee",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-parkersburg-fee.txt",
+      "sha256": "1ccf8289d2a61dc9ab10badf2e3dfd797271902ec6942db11e07e028812ab549"
+    },
+    {
+      "source": "p4-sa-wv-weirton-2026",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-weirton-2026.txt",
+      "sha256": "ab68b9215d8d4901dded99c9495185a9cb384eeb285a064fa669604e5e81f6a5"
+    },
+    {
+      "source": "p4-sa-wv-wheeling",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-wv-wheeling.txt",
+      "sha256": "9a2e9ee2d9724e8f9fe724709361e11b959e385da8ab1165aa105ebaca71722b"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-sa-local-assumptions"
+  },
+  "populationSource": "p4-sa-census-counties",
+  "statePopulation": 1766147,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 15414,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-001",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 139522,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-003",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 20251,
+      "places": [
+        {
+          "id": "madison",
+          "source": "p4-sa-census-places",
+          "residents": 2678,
+          "areaIds": ["madison-005"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-005",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "madison-005",
+          "levyKeys": ["madison"]
+        }
+      ]
+    },
+    {
+      "id": "county-007",
+      "residents": 11885,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-007",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 21142,
+      "places": [
+        {
+          "id": "weirton",
+          "source": "p4-sa-census-places",
+          "residents": 3646,
+          "areaIds": ["weirton-009"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-009",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "weirton-009",
+          "levyKeys": ["weirton-early", "weirton-late"]
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 91183,
+      "places": [
+        {
+          "id": "huntington",
+          "source": "p4-sa-census-places",
+          "residents": 41314,
+          "areaIds": ["huntington-011"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-011",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "huntington-011",
+          "levyKeys": ["huntington"]
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 5978,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-013",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 7538,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-015",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 7634,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-017",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 38165,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-019",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 7085,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-021",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 11041,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-023",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 31578,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-025",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 24105,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-027",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 27729,
+      "places": [
+        {
+          "id": "weirton",
+          "source": "p4-sa-census-places",
+          "residents": 14487,
+          "areaIds": ["weirton-029"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-029",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "weirton-029",
+          "levyKeys": ["weirton-early", "weirton-late"]
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 14337,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-031",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 64221,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-033",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 27450,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-035",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 63102,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-037",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 172381,
+      "places": [
+        {
+          "id": "charleston",
+          "source": "p4-sa-census-places",
+          "residents": 46117,
+          "areaIds": ["charleston-039"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-039",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "charleston-039",
+          "levyKeys": ["charleston"]
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 16394,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-041",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 19177,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-043",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 30375,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-045",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 16878,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-047",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-049",
+      "residents": 55584,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-049",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-051",
+      "residents": 29159,
+      "places": [
+        {
+          "id": "wheeling",
+          "source": "p4-sa-census-places",
+          "residents": 347,
+          "areaIds": ["wheeling-051"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-051",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "wheeling-051",
+          "levyKeys": ["wheeling"]
+        }
+      ]
+    },
+    {
+      "id": "county-053",
+      "residents": 24707,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-053",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-055",
+      "residents": 57503,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-055",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-057",
+      "residents": 26792,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-057",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-059",
+      "residents": 21455,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-059",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-061",
+      "residents": 107991,
+      "places": [
+        {
+          "id": "morgantown",
+          "source": "p4-sa-census-places",
+          "residents": 30293,
+          "areaIds": ["morgantown-061"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-061",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "morgantown-061",
+          "levyKeys": ["morgantown"]
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 12491,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-063",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-065",
+      "residents": 18027,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-065",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-067",
+      "residents": 23848,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-067",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-069",
+      "residents": 40496,
+      "places": [
+        {
+          "id": "wheeling",
+          "source": "p4-sa-census-places",
+          "residents": 25333,
+          "areaIds": ["wheeling-069"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-069",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "wheeling-069",
+          "levyKeys": ["wheeling"]
+        }
+      ]
+    },
+    {
+      "id": "county-071",
+      "residents": 5826,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-071",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-073",
+      "residents": 7338,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-073",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-075",
+      "residents": 7602,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-075",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-077",
+      "residents": 34004,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-077",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-079",
+      "residents": 56885,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-079",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-081",
+      "residents": 71775,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-081",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-083",
+      "residents": 26882,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-083",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-085",
+      "residents": 8034,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-085",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-087",
+      "residents": 13317,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-087",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-089",
+      "residents": 11532,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-089",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-091",
+      "residents": 16287,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-091",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-093",
+      "residents": 6540,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-093",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-095",
+      "residents": 7881,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-095",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-097",
+      "residents": 23758,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-097",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-099",
+      "residents": 37309,
+      "places": [
+        {
+          "id": "huntington",
+          "source": "p4-sa-census-places",
+          "residents": 3501,
+          "areaIds": ["huntington-099"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-099",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "huntington-099",
+          "levyKeys": ["huntington"]
+        }
+      ]
+    },
+    {
+      "id": "county-101",
+      "residents": 7760,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-101",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-103",
+      "residents": 13734,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-103",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-105",
+      "residents": 4879,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-105",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    },
+    {
+      "id": "county-107",
+      "residents": 82385,
+      "places": [
+        {
+          "id": "parkersburg",
+          "source": "p4-sa-census-places",
+          "residents": 28593,
+          "areaIds": ["parkersburg-107"]
+        }
+      ],
+      "areas": [
+        {
+          "id": "rest-107",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        },
+        {
+          "id": "parkersburg-107",
+          "levyKeys": ["parkersburg"]
+        }
+      ]
+    },
+    {
+      "id": "county-109",
+      "residents": 19801,
+      "places": [],
+      "areas": [
+        {
+          "id": "rest-109",
+          "levyKeys": [],
+          "noLevySource": "p4-sa-local-assumptions"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "charleston",
+      "id": "charleston",
+      "component": "city",
+      "source": "p4-sa-wv-charleston-text",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 156,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 3 USD/week; annual 156 USD. No double fee for multiple jobs."
+      }
+    },
+    {
+      "key": "huntington",
+      "id": "huntington",
+      "component": "city",
+      "source": "p4-sa-wv-huntington",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 260,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 5 USD/week; annual 260 USD. No double fee for multiple jobs."
+      }
+    },
+    {
+      "key": "morgantown",
+      "id": "morgantown",
+      "component": "city",
+      "source": "p4-sa-wv-morgantown-agenda",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 156,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 3 USD/week; annual 156 USD. No double fee for multiple jobs."
+      }
+    },
+    {
+      "key": "parkersburg",
+      "id": "parkersburg",
+      "component": "city",
+      "source": "p4-sa-wv-parkersburg-fee",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 130,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 2.5 USD/week; annual 130 USD. No double fee for multiple jobs."
+      }
+    },
+    {
+      "key": "madison",
+      "id": "madison",
+      "component": "city",
+      "source": "p4-sa-wv-madison",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 156,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 3 USD/week; annual 156 USD. No double fee for multiple jobs."
+      }
+    },
+    {
+      "key": "weirton-early",
+      "id": "weirton",
+      "component": "city",
+      "source": "p4-sa-wv-weirton-2026",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-05-16"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 38.75068493150685,
+        "derivation": "Authorized common-case benchmark uses 52 chargeable weeks, uniform over 365 days: 52 * 2 * 136/365; rate changes May 17. This period amount must not be prorated again."
+      }
+    },
+    {
+      "key": "weirton-late",
+      "id": "weirton",
+      "component": "city",
+      "source": "p4-sa-wv-weirton-2026",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-05-17",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 163.12328767123287,
+        "derivation": "Authorized common-case benchmark uses 52 chargeable weeks, uniform over 365 days: 52 * 5 * 229/365; rate changes May 17. This period amount must not be prorated again."
+      }
+    },
+    {
+      "key": "wheeling",
+      "id": "wheeling",
+      "component": "city",
+      "source": "p4-sa-wv-wheeling",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "per-worker",
+        "definition": "One full-year worker, chargeable calendar weeks under the cited municipal ordinance."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 104,
+        "derivation": "Authorized common-case benchmark assumes 52 chargeable weeks at published 2 USD/week; annual 104 USD. No double fee for multiple jobs."
+      }
+    }
+  ]
+}

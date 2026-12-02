@@ -1,0 +1,827 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-MD",
+  "sources": {
+    "p4-sa-census-counties": {
+      "label": "census-counties",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-local-assumptions": {
+      "label": "Authorized P4-SA collection assumptions and independently worked local benchmark",
+      "publisher": "Project collector; assumptions authorized by orchestrator",
+      "url": "https://github.com/yuorme/tax-visualizer/issues/417",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-md-allowances": {
+      "label": "2026 Maryland Form MW507",
+      "publisher": "Comptroller of Maryland",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2026/mw507.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-md-return": {
+      "label": "2025 Resident Instruction Booklet",
+      "publisher": "Comptroller of Maryland",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sa-md-withholding": {
+      "label": "Withholding Tax Facts January 2026 - December 2026",
+      "publisher": "Comptroller of Maryland",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-sa-census-counties",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-census-counties.txt",
+      "sha256": "642f956fc2edaa29b08758d25674c388bbded331ab35bba0140f574f84b3b26b"
+    },
+    {
+      "source": "p4-sa-local-assumptions",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-local-assumptions.txt",
+      "sha256": "18db8a7a7e6f982dd3d28490790641bcfba1506e89d486aeba2ec84ac6ce723a"
+    },
+    {
+      "source": "p4-sa-md-allowances",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-md-allowances.txt",
+      "sha256": "d8df02d9bd62320129a32d4c698433475ae0746ddabf2c3690ffd15961a93c49"
+    },
+    {
+      "source": "p4-sa-md-return",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-md-return.txt",
+      "sha256": "ae765fc11fbae230496db316bf7e16629cc932e55d01efbd265f425883bbad11"
+    },
+    {
+      "source": "p4-sa-md-withholding",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-md-withholding.txt",
+      "sha256": "aa34772a8d418ab0c8d0a87f54a4c49bcf60825ab85129191fdb6392b14d4d72"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-sa-local-assumptions"
+  },
+  "populationSource": "p4-sa-census-counties",
+  "statePopulation": 6265347,
+  "counties": [
+    {
+      "id": "county-001",
+      "residents": 66848,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-001",
+          "levyKeys": ["md-001"]
+        }
+      ]
+    },
+    {
+      "id": "county-003",
+      "residents": 603380,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-003",
+          "levyKeys": ["md-003"]
+        }
+      ]
+    },
+    {
+      "id": "county-005",
+      "residents": 847650,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-005",
+          "levyKeys": ["md-005"]
+        }
+      ]
+    },
+    {
+      "id": "county-009",
+      "residents": 94484,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-009",
+          "levyKeys": ["md-009"]
+        }
+      ]
+    },
+    {
+      "id": "county-011",
+      "residents": 34116,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-011",
+          "levyKeys": ["md-011"]
+        }
+      ]
+    },
+    {
+      "id": "county-013",
+      "residents": 176677,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-013",
+          "levyKeys": ["md-013"]
+        }
+      ]
+    },
+    {
+      "id": "county-015",
+      "residents": 107131,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-015",
+          "levyKeys": ["md-015"]
+        }
+      ]
+    },
+    {
+      "id": "county-017",
+      "residents": 176593,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-017",
+          "levyKeys": ["md-017"]
+        }
+      ]
+    },
+    {
+      "id": "county-019",
+      "residents": 33628,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-019",
+          "levyKeys": ["md-019"]
+        }
+      ]
+    },
+    {
+      "id": "county-021",
+      "residents": 302883,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-021",
+          "levyKeys": ["md-021"]
+        }
+      ]
+    },
+    {
+      "id": "county-023",
+      "residents": 28370,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-023",
+          "levyKeys": ["md-023"]
+        }
+      ]
+    },
+    {
+      "id": "county-025",
+      "residents": 266446,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-025",
+          "levyKeys": ["md-025"]
+        }
+      ]
+    },
+    {
+      "id": "county-027",
+      "residents": 339183,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-027",
+          "levyKeys": ["md-027"]
+        }
+      ]
+    },
+    {
+      "id": "county-029",
+      "residents": 19565,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-029",
+          "levyKeys": ["md-029"]
+        }
+      ]
+    },
+    {
+      "id": "county-031",
+      "residents": 1074582,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-031",
+          "levyKeys": ["md-031"]
+        }
+      ]
+    },
+    {
+      "id": "county-033",
+      "residents": 970374,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-033",
+          "levyKeys": ["md-033"]
+        }
+      ]
+    },
+    {
+      "id": "county-035",
+      "residents": 54448,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-035",
+          "levyKeys": ["md-035"]
+        }
+      ]
+    },
+    {
+      "id": "county-037",
+      "residents": 116692,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-037",
+          "levyKeys": ["md-037"]
+        }
+      ]
+    },
+    {
+      "id": "county-039",
+      "residents": 24973,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-039",
+          "levyKeys": ["md-039"]
+        }
+      ]
+    },
+    {
+      "id": "county-041",
+      "residents": 38238,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-041",
+          "levyKeys": ["md-041"]
+        }
+      ]
+    },
+    {
+      "id": "county-043",
+      "residents": 157731,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-043",
+          "levyKeys": ["md-043"]
+        }
+      ]
+    },
+    {
+      "id": "county-045",
+      "residents": 106899,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-045",
+          "levyKeys": ["md-045"]
+        }
+      ]
+    },
+    {
+      "id": "county-047",
+      "residents": 54459,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-047",
+          "levyKeys": ["md-047"]
+        }
+      ]
+    },
+    {
+      "id": "county-510",
+      "residents": 569997,
+      "places": [],
+      "areas": [
+        {
+          "id": "md-510",
+          "levyKeys": ["md-510"]
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "md-001",
+      "id": "md-001",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-003",
+      "id": "md-003",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1890.96,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-005",
+      "id": "md-005",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-009",
+      "id": "md-009",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-011",
+      "id": "md-011",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-013",
+      "id": "md-013",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2072.52,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-015",
+      "id": "md-015",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1874.16,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-017",
+      "id": "md-017",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2072.52,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-019",
+      "id": "md-019",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2257.2000000000003,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-021",
+      "id": "md-021",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2024.64,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-023",
+      "id": "md-023",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1812.6,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-025",
+      "id": "md-025",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2093.04,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-027",
+      "id": "md-027",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-029",
+      "id": "md-029",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2257.2000000000003,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-031",
+      "id": "md-031",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-033",
+      "id": "md-033",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-035",
+      "id": "md-035",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-037",
+      "id": "md-037",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-039",
+      "id": "md-039",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-041",
+      "id": "md-041",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1641.6000000000001,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-043",
+      "id": "md-043",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2017.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-045",
+      "id": "md-045",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-047",
+      "id": "md-047",
+      "component": "county",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 1539,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker."
+      }
+    },
+    {
+      "key": "md-510",
+      "id": "md-510",
+      "component": "city",
+      "source": "p4-sa-md-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned to city only."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2188.8,
+        "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker."
+      }
+    }
+  ]
+}

@@ -1,0 +1,650 @@
+Title: census-counties
+Publisher: US Census Bureau
+URL: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+Vintage: 2025
+Retrieved: 2026-12-02
+Publisher response SHA-256: 4f5a499d851e2cb48fd7a5405e5a9235453a8a66933657aacd10df0e264f35d5
+Selection: South Atlantic states; SUMLEV 040 state totals and 050 counties. Columns selected without alteration.
+Extraction: selected plain-text rows; XLSX decoded with Python zipfile/XML; large bulk files exceed fetch-source size support.
+
+SUMLEV,STATE,COUNTY,STNAME,CTYNAME,POPESTIMATE2025
+040,01,000,Alabama,Alabama,5193088
+040,02,000,Alaska,Alaska,737270
+040,04,000,Arizona,Arizona,7623818
+040,05,000,Arkansas,Arkansas,3114791
+040,06,000,California,California,39355309
+040,08,000,Colorado,Colorado,6012561
+040,09,000,Connecticut,Connecticut,3688496
+040,10,000,Delaware,Delaware,1059952
+050,10,001,Delaware,Kent County,194786
+050,10,003,Delaware,New Castle County,588026
+050,10,005,Delaware,Sussex County,277140
+040,11,000,District of Columbia,District of Columbia,693645
+050,11,001,District of Columbia,District of Columbia,693645
+040,12,000,Florida,Florida,23462518
+050,12,001,Florida,Alachua County,290028
+050,12,003,Florida,Baker County,29737
+050,12,005,Florida,Bay County,204479
+050,12,007,Florida,Bradford County,28307
+050,12,009,Florida,Brevard County,663982
+050,12,011,Florida,Broward County,2013317
+050,12,013,Florida,Calhoun County,13289
+050,12,015,Florida,Charlotte County,217212
+050,12,017,Florida,Citrus County,171666
+050,12,019,Florida,Clay County,239593
+050,12,021,Florida,Collier County,417131
+050,12,023,Florida,Columbia County,74094
+050,12,027,Florida,DeSoto County,37078
+050,12,029,Florida,Dixie County,18038
+050,12,031,Florida,Duval County,1062963
+050,12,033,Florida,Escambia County,333834
+050,12,035,Florida,Flagler County,140360
+050,12,037,Florida,Franklin County,13029
+050,12,039,Florida,Gadsden County,44298
+050,12,041,Florida,Gilchrist County,20488
+050,12,043,Florida,Glades County,13270
+050,12,045,Florida,Gulf County,15943
+050,12,047,Florida,Hamilton County,14180
+050,12,049,Florida,Hardee County,25932
+050,12,051,Florida,Hendry County,48276
+050,12,053,Florida,Hernando County,221701
+050,12,055,Florida,Highlands County,111122
+050,12,057,Florida,Hillsborough County,1574115
+050,12,059,Florida,Holmes County,20119
+050,12,061,Florida,Indian River County,172799
+050,12,063,Florida,Jackson County,49629
+050,12,065,Florida,Jefferson County,16007
+050,12,067,Florida,Lafayette County,8792
+050,12,069,Florida,Lake County,456068
+050,12,071,Florida,Lee County,875607
+050,12,073,Florida,Leon County,299048
+050,12,075,Florida,Levy County,48520
+050,12,077,Florida,Liberty County,8035
+050,12,079,Florida,Madison County,18759
+050,12,081,Florida,Manatee County,468200
+050,12,083,Florida,Marion County,442660
+050,12,085,Florida,Martin County,166272
+050,12,086,Florida,Miami-Dade County,2802029
+050,12,087,Florida,Monroe County,80406
+050,12,089,Florida,Nassau County,106879
+050,12,091,Florida,Okaloosa County,221810
+050,12,093,Florida,Okeechobee County,42608
+050,12,095,Florida,Orange County,1528002
+050,12,097,Florida,Osceola County,481718
+050,12,099,Florida,Palm Beach County,1575726
+050,12,101,Florida,Pasco County,674516
+050,12,103,Florida,Pinellas County,948563
+050,12,105,Florida,Polk County,874790
+050,12,107,Florida,Putnam County,77734
+050,12,109,Florida,St. Johns County,346328
+050,12,111,Florida,St. Lucie County,402449
+050,12,113,Florida,Santa Rosa County,211115
+050,12,115,Florida,Sarasota County,479958
+050,12,117,Florida,Seminole County,491884
+050,12,119,Florida,Sumter County,157772
+050,12,121,Florida,Suwannee County,48149
+050,12,123,Florida,Taylor County,21210
+050,12,125,Florida,Union County,16250
+050,12,127,Florida,Volusia County,606573
+050,12,129,Florida,Wakulla County,38089
+050,12,131,Florida,Walton County,93288
+050,12,133,Florida,Washington County,26695
+040,13,000,Georgia,Georgia,11302748
+050,13,001,Georgia,Appling County,19100
+050,13,003,Georgia,Atkinson County,8454
+050,13,005,Georgia,Bacon County,11070
+050,13,007,Georgia,Baker County,2725
+050,13,009,Georgia,Baldwin County,44029
+050,13,011,Georgia,Banks County,21273
+050,13,013,Georgia,Barrow County,99773
+050,13,015,Georgia,Bartow County,120800
+050,13,017,Georgia,Ben Hill County,17099
+050,13,019,Georgia,Berrien County,18932
+050,13,021,Georgia,Bibb County,157556
+050,13,023,Georgia,Bleckley County,12866
+050,13,025,Georgia,Brantley County,18936
+050,13,027,Georgia,Brooks County,16101
+050,13,029,Georgia,Bryan County,52062
+050,13,031,Georgia,Bulloch County,86949
+050,13,033,Georgia,Burke County,24408
+050,13,035,Georgia,Butts County,27218
+050,13,037,Georgia,Calhoun County,5413
+050,13,039,Georgia,Camden County,60143
+050,13,043,Georgia,Candler County,11275
+050,13,045,Georgia,Carroll County,131036
+050,13,047,Georgia,Catoosa County,69628
+050,13,049,Georgia,Charlton County,13121
+050,13,051,Georgia,Chatham County,311855
+050,13,053,Georgia,Chattahoochee County,8465
+050,13,055,Georgia,Chattooga County,25300
+050,13,057,Georgia,Cherokee County,299273
+050,13,059,Georgia,Clarke County,129921
+050,13,061,Georgia,Clay County,2815
+050,13,063,Georgia,Clayton County,297471
+050,13,065,Georgia,Clinch County,6847
+050,13,067,Georgia,Cobb County,793345
+050,13,069,Georgia,Coffee County,44407
+050,13,071,Georgia,Colquitt County,47438
+050,13,073,Georgia,Columbia County,169189
+050,13,075,Georgia,Cook County,18232
+050,13,077,Georgia,Coweta County,160240
+050,13,079,Georgia,Crawford County,12206
+050,13,081,Georgia,Crisp County,19237
+050,13,083,Georgia,Dade County,16154
+050,13,085,Georgia,Dawson County,35365
+050,13,087,Georgia,Decatur County,29432
+050,13,089,Georgia,DeKalb County,774394
+050,13,091,Georgia,Dodge County,19663
+050,13,093,Georgia,Dooly County,11156
+050,13,095,Georgia,Dougherty County,82616
+050,13,097,Georgia,Douglas County,154293
+050,13,099,Georgia,Early County,10455
+050,13,101,Georgia,Echols County,3685
+050,13,103,Georgia,Effingham County,74397
+050,13,105,Georgia,Elbert County,20072
+050,13,107,Georgia,Emanuel County,23147
+050,13,109,Georgia,Evans County,11028
+050,13,111,Georgia,Fannin County,26111
+050,13,113,Georgia,Fayette County,125156
+050,13,115,Georgia,Floyd County,101378
+050,13,117,Georgia,Forsyth County,282805
+050,13,119,Georgia,Franklin County,25948
+050,13,121,Georgia,Fulton County,1098791
+050,13,123,Georgia,Gilmer County,33894
+050,13,125,Georgia,Glascock County,3141
+050,13,127,Georgia,Glynn County,87599
+050,13,129,Georgia,Gordon County,61701
+050,13,131,Georgia,Grady County,26590
+050,13,133,Georgia,Greene County,21367
+050,13,135,Georgia,Gwinnett County,1018099
+050,13,137,Georgia,Habersham County,50416
+050,13,139,Georgia,Hall County,226568
+050,13,141,Georgia,Hancock County,8682
+050,13,143,Georgia,Haralson County,33066
+050,13,145,Georgia,Harris County,37280
+050,13,147,Georgia,Hart County,28639
+050,13,149,Georgia,Heard County,12149
+050,13,151,Georgia,Henry County,264922
+050,13,153,Georgia,Houston County,178214
+050,13,155,Georgia,Irwin County,9020
+050,13,157,Georgia,Jackson County,99265
+050,13,159,Georgia,Jasper County,17632
+050,13,161,Georgia,Jeff Davis County,15219
+050,13,163,Georgia,Jefferson County,15011
+050,13,165,Georgia,Jenkins County,8843
+050,13,167,Georgia,Johnson County,9310
+050,13,169,Georgia,Jones County,29171
+050,13,171,Georgia,Lamar County,20941
+050,13,173,Georgia,Lanier County,10623
+050,13,175,Georgia,Laurens County,51041
+050,13,177,Georgia,Lee County,34179
+050,13,179,Georgia,Liberty County,70313
+050,13,181,Georgia,Lincoln County,8112
+050,13,183,Georgia,Long County,21557
+050,13,185,Georgia,Lowndes County,122867
+050,13,187,Georgia,Lumpkin County,36178
+050,13,189,Georgia,McDuffie County,21640
+050,13,191,Georgia,McIntosh County,11989
+050,13,193,Georgia,Macon County,11756
+050,13,195,Georgia,Madison County,32919
+050,13,197,Georgia,Marion County,7676
+050,13,199,Georgia,Meriwether County,21516
+050,13,201,Georgia,Miller County,5812
+050,13,205,Georgia,Mitchell County,20467
+050,13,207,Georgia,Monroe County,32023
+050,13,209,Georgia,Montgomery County,8635
+050,13,211,Georgia,Morgan County,22095
+050,13,213,Georgia,Murray County,41607
+050,13,215,Georgia,Muscogee County,202171
+050,13,217,Georgia,Newton County,125583
+050,13,219,Georgia,Oconee County,44893
+050,13,221,Georgia,Oglethorpe County,16415
+050,13,223,Georgia,Paulding County,190996
+050,13,225,Georgia,Peach County,29877
+050,13,227,Georgia,Pickens County,37167
+050,13,229,Georgia,Pierce County,20764
+050,13,231,Georgia,Pike County,20932
+050,13,233,Georgia,Polk County,45514
+050,13,235,Georgia,Pulaski County,10172
+050,13,237,Georgia,Putnam County,23722
+050,13,239,Georgia,Quitman County,2254
+050,13,241,Georgia,Rabun County,17764
+050,13,243,Georgia,Randolph County,6156
+050,13,245,Georgia,Richmond County,206559
+050,13,247,Georgia,Rockdale County,98416
+050,13,249,Georgia,Schley County,4593
+050,13,251,Georgia,Screven County,14408
+050,13,253,Georgia,Seminole County,9162
+050,13,255,Georgia,Spalding County,70775
+050,13,257,Georgia,Stephens County,27854
+050,13,259,Georgia,Stewart County,4631
+050,13,261,Georgia,Sumter County,28801
+050,13,263,Georgia,Talbot County,5709
+050,13,265,Georgia,Taliaferro County,1662
+050,13,267,Georgia,Tattnall County,24376
+050,13,269,Georgia,Taylor County,7818
+050,13,271,Georgia,Telfair County,11195
+050,13,273,Georgia,Terrell County,8656
+050,13,275,Georgia,Thomas County,46368
+050,13,277,Georgia,Tift County,42254
+050,13,279,Georgia,Toombs County,27545
+050,13,281,Georgia,Towns County,13285
+050,13,283,Georgia,Treutlen County,6466
+050,13,285,Georgia,Troup County,72844
+050,13,287,Georgia,Turner County,8983
+050,13,289,Georgia,Twiggs County,7597
+050,13,291,Georgia,Union County,27859
+050,13,293,Georgia,Upson County,28500
+050,13,295,Georgia,Walker County,70250
+050,13,297,Georgia,Walton County,112696
+050,13,299,Georgia,Ware County,36906
+050,13,301,Georgia,Warren County,5269
+050,13,303,Georgia,Washington County,19453
+050,13,305,Georgia,Wayne County,32481
+050,13,307,Georgia,Webster County,2369
+050,13,309,Georgia,Wheeler County,7570
+050,13,311,Georgia,White County,29802
+050,13,313,Georgia,Whitfield County,106212
+050,13,315,Georgia,Wilcox County,8797
+050,13,317,Georgia,Wilkes County,9540
+050,13,319,Georgia,Wilkinson County,8650
+050,13,321,Georgia,Worth County,20059
+040,15,000,Hawaii,Hawaii,1432820
+040,16,000,Idaho,Idaho,2029733
+040,17,000,Illinois,Illinois,12719141
+040,18,000,Indiana,Indiana,6973333
+040,19,000,Iowa,Iowa,3238387
+040,20,000,Kansas,Kansas,2977220
+040,21,000,Kentucky,Kentucky,4606864
+040,22,000,Louisiana,Louisiana,4618189
+040,23,000,Maine,Maine,1414874
+040,24,000,Maryland,Maryland,6265347
+050,24,001,Maryland,Allegany County,66848
+050,24,003,Maryland,Anne Arundel County,603380
+050,24,005,Maryland,Baltimore County,847650
+050,24,009,Maryland,Calvert County,94484
+050,24,011,Maryland,Caroline County,34116
+050,24,013,Maryland,Carroll County,176677
+050,24,015,Maryland,Cecil County,107131
+050,24,017,Maryland,Charles County,176593
+050,24,019,Maryland,Dorchester County,33628
+050,24,021,Maryland,Frederick County,302883
+050,24,023,Maryland,Garrett County,28370
+050,24,025,Maryland,Harford County,266446
+050,24,027,Maryland,Howard County,339183
+050,24,029,Maryland,Kent County,19565
+050,24,031,Maryland,Montgomery County,1074582
+050,24,033,Maryland,Prince George's County,970374
+050,24,035,Maryland,Queen Anne's County,54448
+050,24,037,Maryland,St. Mary's County,116692
+050,24,039,Maryland,Somerset County,24973
+050,24,041,Maryland,Talbot County,38238
+050,24,043,Maryland,Washington County,157731
+050,24,045,Maryland,Wicomico County,106899
+050,24,047,Maryland,Worcester County,54459
+050,24,510,Maryland,Baltimore city,569997
+040,25,000,Massachusetts,Massachusetts,7154084
+040,26,000,Michigan,Michigan,10127884
+040,27,000,Minnesota,Minnesota,5830405
+040,28,000,Mississippi,Mississippi,2954160
+040,29,000,Missouri,Missouri,6270541
+040,30,000,Montana,Montana,1144694
+040,31,000,Nebraska,Nebraska,2018006
+040,32,000,Nevada,Nevada,3282188
+040,33,000,New Hampshire,New Hampshire,1415342
+040,34,000,New Jersey,New Jersey,9548215
+040,35,000,New Mexico,New Mexico,2125498
+040,36,000,New York,New York,20002427
+040,37,000,North Carolina,North Carolina,11197968
+050,37,001,North Carolina,Alamance County,186177
+050,37,003,North Carolina,Alexander County,36958
+050,37,005,North Carolina,Alleghany County,11479
+050,37,007,North Carolina,Anson County,21758
+050,37,009,North Carolina,Ashe County,27514
+050,37,011,North Carolina,Avery County,18110
+050,37,013,North Carolina,Beaufort County,44670
+050,37,015,North Carolina,Bertie County,17086
+050,37,017,North Carolina,Bladen County,30007
+050,37,019,North Carolina,Brunswick County,174702
+050,37,021,North Carolina,Buncombe County,277417
+050,37,023,North Carolina,Burke County,88655
+050,37,025,North Carolina,Cabarrus County,249725
+050,37,027,North Carolina,Caldwell County,81105
+050,37,029,North Carolina,Camden County,11315
+050,37,031,North Carolina,Carteret County,70469
+050,37,033,North Carolina,Caswell County,22563
+050,37,035,North Carolina,Catawba County,170172
+050,37,037,North Carolina,Chatham County,85111
+050,37,039,North Carolina,Cherokee County,30830
+050,37,041,North Carolina,Chowan County,14082
+050,37,043,North Carolina,Clay County,12239
+050,37,045,North Carolina,Cleveland County,103325
+050,37,047,North Carolina,Columbus County,50487
+050,37,049,North Carolina,Craven County,105025
+050,37,051,North Carolina,Cumberland County,338473
+050,37,053,North Carolina,Currituck County,33158
+050,37,055,North Carolina,Dare County,38245
+050,37,057,North Carolina,Davidson County,180182
+050,37,059,North Carolina,Davie County,45855
+050,37,061,North Carolina,Duplin County,51571
+050,37,063,North Carolina,Durham County,347240
+050,37,065,North Carolina,Edgecombe County,49121
+050,37,067,North Carolina,Forsyth County,401718
+050,37,069,North Carolina,Franklin County,82037
+050,37,071,North Carolina,Gaston County,246558
+050,37,073,North Carolina,Gates County,10234
+050,37,075,North Carolina,Graham County,8190
+050,37,077,North Carolina,Granville County,61421
+050,37,079,North Carolina,Greene County,20700
+050,37,081,North Carolina,Guilford County,562234
+050,37,083,North Carolina,Halifax County,46534
+050,37,085,North Carolina,Harnett County,150137
+050,37,087,North Carolina,Haywood County,63369
+050,37,089,North Carolina,Henderson County,122375
+050,37,091,North Carolina,Hertford County,19015
+050,37,093,North Carolina,Hoke County,56939
+050,37,095,North Carolina,Hyde County,4554
+050,37,097,North Carolina,Iredell County,211798
+050,37,099,North Carolina,Jackson County,45039
+050,37,101,North Carolina,Johnston County,256448
+050,37,103,North Carolina,Jones County,9575
+050,37,105,North Carolina,Lee County,70258
+050,37,107,North Carolina,Lenoir County,55837
+050,37,109,North Carolina,Lincoln County,98654
+050,37,111,North Carolina,McDowell County,45198
+050,37,113,North Carolina,Macon County,39232
+050,37,115,North Carolina,Madison County,22553
+050,37,117,North Carolina,Martin County,21601
+050,37,119,North Carolina,Mecklenburg County,1233383
+050,37,121,North Carolina,Mitchell County,15062
+050,37,123,North Carolina,Montgomery County,26403
+050,37,125,North Carolina,Moore County,110619
+050,37,127,North Carolina,Nash County,99365
+050,37,129,North Carolina,New Hanover County,245959
+050,37,131,North Carolina,Northampton County,16491
+050,37,133,North Carolina,Onslow County,217175
+050,37,135,North Carolina,Orange County,152498
+050,37,137,North Carolina,Pamlico County,12758
+050,37,139,North Carolina,Pasquotank County,42201
+050,37,141,North Carolina,Pender County,72111
+050,37,143,North Carolina,Perquimans County,13490
+050,37,145,North Carolina,Person County,40636
+050,37,147,North Carolina,Pitt County,182936
+050,37,149,North Carolina,Polk County,20533
+050,37,151,North Carolina,Randolph County,149516
+050,37,153,North Carolina,Richmond County,42041
+050,37,155,North Carolina,Robeson County,119941
+050,37,157,North Carolina,Rockingham County,94195
+050,37,159,North Carolina,Rowan County,155096
+050,37,161,North Carolina,Rutherford County,65745
+050,37,163,North Carolina,Sampson County,61504
+050,37,165,North Carolina,Scotland County,33322
+050,37,167,North Carolina,Stanly County,68830
+050,37,169,North Carolina,Stokes County,46126
+050,37,171,North Carolina,Surry County,72287
+050,37,173,North Carolina,Swain County,14024
+050,37,175,North Carolina,Transylvania County,34211
+050,37,177,North Carolina,Tyrrell County,3537
+050,37,179,North Carolina,Union County,267674
+050,37,181,North Carolina,Vance County,42638
+050,37,183,North Carolina,Wake County,1257235
+050,37,185,North Carolina,Warren County,18898
+050,37,187,North Carolina,Washington County,10638
+050,37,189,North Carolina,Watauga County,54786
+050,37,191,North Carolina,Wayne County,122278
+050,37,193,North Carolina,Wilkes County,66233
+050,37,195,North Carolina,Wilson County,81150
+050,37,197,North Carolina,Yadkin County,38325
+050,37,199,North Carolina,Yancey County,19084
+040,38,000,North Dakota,North Dakota,799358
+040,39,000,Ohio,Ohio,11900510
+040,40,000,Oklahoma,Oklahoma,4123288
+040,41,000,Oregon,Oregon,4273586
+040,42,000,Pennsylvania,Pennsylvania,13059432
+040,44,000,Rhode Island,Rhode Island,1114521
+040,45,000,South Carolina,South Carolina,5570274
+050,45,001,South Carolina,Abbeville County,24836
+050,45,003,South Carolina,Aiken County,181515
+050,45,005,South Carolina,Allendale County,7355
+050,45,007,South Carolina,Anderson County,219930
+050,45,009,South Carolina,Bamberg County,12796
+050,45,011,South Carolina,Barnwell County,20653
+050,45,013,South Carolina,Beaufort County,204433
+050,45,015,South Carolina,Berkeley County,274666
+050,45,017,South Carolina,Calhoun County,14188
+050,45,019,South Carolina,Charleston County,436200
+050,45,021,South Carolina,Cherokee County,58275
+050,45,023,South Carolina,Chester County,33001
+050,45,025,South Carolina,Chesterfield County,44740
+050,45,027,South Carolina,Clarendon County,31043
+050,45,029,South Carolina,Colleton County,39382
+050,45,031,South Carolina,Darlington County,62888
+050,45,033,South Carolina,Dillon County,27458
+050,45,035,South Carolina,Dorchester County,178397
+050,45,037,South Carolina,Edgefield County,29808
+050,45,039,South Carolina,Fairfield County,20340
+050,45,041,South Carolina,Florence County,138504
+050,45,043,South Carolina,Georgetown County,65912
+050,45,045,South Carolina,Greenville County,583125
+050,45,047,South Carolina,Greenwood County,70379
+050,45,049,South Carolina,Hampton County,18174
+050,45,051,South Carolina,Horry County,427551
+050,45,053,South Carolina,Jasper County,38533
+050,45,055,South Carolina,Kershaw County,73166
+050,45,057,South Carolina,Lancaster County,114296
+050,45,059,South Carolina,Laurens County,71848
+050,45,061,South Carolina,Lee County,15730
+050,45,063,South Carolina,Lexington County,317588
+050,45,065,South Carolina,McCormick County,10215
+050,45,067,South Carolina,Marion County,28242
+050,45,069,South Carolina,Marlboro County,25488
+050,45,071,South Carolina,Newberry County,39561
+050,45,073,South Carolina,Oconee County,83775
+050,45,075,South Carolina,Orangeburg County,83177
+050,45,077,South Carolina,Pickens County,139198
+050,45,079,South Carolina,Richland County,434956
+050,45,081,South Carolina,Saluda County,19680
+050,45,083,South Carolina,Spartanburg County,380857
+050,45,085,South Carolina,Sumter County,105067
+050,45,087,South Carolina,Union County,26799
+050,45,089,South Carolina,Williamsburg County,29662
+050,45,091,South Carolina,York County,306887
+040,46,000,South Dakota,South Dakota,935094
+040,47,000,Tennessee,Tennessee,7315076
+040,48,000,Texas,Texas,31709821
+040,49,000,Utah,Utah,3538904
+040,50,000,Vermont,Vermont,644663
+040,51,000,Virginia,Virginia,8880107
+050,51,001,Virginia,Accomack County,33859
+050,51,003,Virginia,Albemarle County,118356
+050,51,005,Virginia,Alleghany County,14546
+050,51,007,Virginia,Amelia County,13632
+050,51,009,Virginia,Amherst County,31962
+050,51,011,Virginia,Appomattox County,17172
+050,51,013,Virginia,Arlington County,243931
+050,51,015,Virginia,Augusta County,78940
+050,51,017,Virginia,Bath County,4076
+050,51,019,Virginia,Bedford County,83059
+050,51,021,Virginia,Bland County,6151
+050,51,023,Virginia,Botetourt County,34144
+050,51,025,Virginia,Brunswick County,15727
+050,51,027,Virginia,Buchanan County,18492
+050,51,029,Virginia,Buckingham County,17137
+050,51,031,Virginia,Campbell County,55629
+050,51,033,Virginia,Caroline County,34413
+050,51,035,Virginia,Carroll County,29299
+050,51,036,Virginia,Charles City County,6623
+050,51,037,Virginia,Charlotte County,11401
+050,51,041,Virginia,Chesterfield County,397148
+050,51,043,Virginia,Clarke County,15609
+050,51,045,Virginia,Craig County,4800
+050,51,047,Virginia,Culpeper County,57666
+050,51,049,Virginia,Cumberland County,10352
+050,51,051,Virginia,Dickenson County,13236
+050,51,053,Virginia,Dinwiddie County,28896
+050,51,057,Virginia,Essex County,10654
+050,51,059,Virginia,Fairfax County,1167873
+050,51,061,Virginia,Fauquier County,76503
+050,51,063,Virginia,Floyd County,15789
+050,51,065,Virginia,Fluvanna County,28975
+050,51,067,Virginia,Franklin County,55526
+050,51,069,Virginia,Frederick County,99955
+050,51,071,Virginia,Giles County,16564
+050,51,073,Virginia,Gloucester County,40097
+050,51,075,Virginia,Goochland County,29187
+050,51,077,Virginia,Grayson County,15230
+050,51,079,Virginia,Greene County,21958
+050,51,081,Virginia,Greensville County,11181
+050,51,083,Virginia,Halifax County,33447
+050,51,085,Virginia,Hanover County,116423
+050,51,087,Virginia,Henrico County,342775
+050,51,089,Virginia,Henry County,49242
+050,51,091,Virginia,Highland County,2318
+050,51,093,Virginia,Isle of Wight County,41321
+050,51,095,Virginia,James City County,83326
+050,51,097,Virginia,King and Queen County,6743
+050,51,099,Virginia,King George County,29646
+050,51,101,Virginia,King William County,19617
+050,51,103,Virginia,Lancaster County,10995
+050,51,105,Virginia,Lee County,21642
+050,51,107,Virginia,Loudoun County,449749
+050,51,109,Virginia,Louisa County,42924
+050,51,111,Virginia,Lunenburg County,12058
+050,51,113,Virginia,Madison County,14237
+050,51,115,Virginia,Mathews County,8529
+050,51,117,Virginia,Mecklenburg County,30747
+050,51,119,Virginia,Middlesex County,10841
+050,51,121,Virginia,Montgomery County,98434
+050,51,125,Virginia,Nelson County,14920
+050,51,127,Virginia,New Kent County,28022
+050,51,131,Virginia,Northampton County,11879
+050,51,133,Virginia,Northumberland County,12557
+050,51,135,Virginia,Nottoway County,15796
+050,51,137,Virginia,Orange County,40083
+050,51,139,Virginia,Page County,23762
+050,51,141,Virginia,Patrick County,17424
+050,51,143,Virginia,Pittsylvania County,59490
+050,51,145,Virginia,Powhatan County,32591
+050,51,147,Virginia,Prince Edward County,22391
+050,51,149,Virginia,Prince George County,43936
+050,51,153,Virginia,Prince William County,502966
+050,51,155,Virginia,Pulaski County,33586
+050,51,157,Virginia,Rappahannock County,7439
+050,51,159,Virginia,Richmond County,9294
+050,51,161,Virginia,Roanoke County,97150
+050,51,163,Virginia,Rockbridge County,22663
+050,51,165,Virginia,Rockingham County,89316
+050,51,167,Virginia,Russell County,25332
+050,51,169,Virginia,Scott County,21200
+050,51,171,Virginia,Shenandoah County,45839
+050,51,173,Virginia,Smyth County,28882
+050,51,175,Virginia,Southampton County,18110
+050,51,177,Virginia,Spotsylvania County,155388
+050,51,179,Virginia,Stafford County,170803
+050,51,181,Virginia,Surry County,6603
+050,51,183,Virginia,Sussex County,10755
+050,51,185,Virginia,Tazewell County,38635
+050,51,187,Virginia,Warren County,42740
+050,51,191,Virginia,Washington County,53898
+050,51,193,Virginia,Westmoreland County,19715
+050,51,195,Virginia,Wise County,34824
+050,51,197,Virginia,Wythe County,27983
+050,51,199,Virginia,York County,71374
+050,51,510,Virginia,Alexandria city,160662
+050,51,520,Virginia,Bristol city,16418
+050,51,530,Virginia,Buena Vista city,6672
+050,51,540,Virginia,Charlottesville city,44388
+050,51,550,Virginia,Chesapeake city,255332
+050,51,570,Virginia,Colonial Heights city,18738
+050,51,580,Virginia,Covington city,5680
+050,51,590,Virginia,Danville city,41647
+050,51,595,Virginia,Emporia city,5447
+050,51,600,Virginia,Fairfax city,26772
+050,51,610,Virginia,Falls Church city,15159
+050,51,620,Virginia,Franklin city,8478
+050,51,630,Virginia,Fredericksburg city,30393
+050,51,640,Virginia,Galax city,6670
+050,51,650,Virginia,Hampton city,137315
+050,51,660,Virginia,Harrisonburg city,50839
+050,51,670,Virginia,Hopewell city,23261
+050,51,678,Virginia,Lexington city,7769
+050,51,680,Virginia,Lynchburg city,81347
+050,51,683,Virginia,Manassas city,44332
+050,51,685,Virginia,Manassas Park city,16560
+050,51,690,Virginia,Martinsville city,13849
+050,51,700,Virginia,Newport News city,183230
+050,51,710,Virginia,Norfolk city,231013
+050,51,720,Virginia,Norton city,3477
+050,51,730,Virginia,Petersburg city,33734
+050,51,735,Virginia,Poquoson city,13292
+050,51,740,Virginia,Portsmouth city,96777
+050,51,750,Virginia,Radford city,17243
+050,51,760,Virginia,Richmond city,237257
+050,51,770,Virginia,Roanoke city,99111
+050,51,775,Virginia,Salem city,25816
+050,51,790,Virginia,Staunton city,26801
+050,51,800,Virginia,Suffolk city,104699
+050,51,810,Virginia,Virginia Beach city,453737
+050,51,820,Virginia,Waynesboro city,23951
+050,51,830,Virginia,Williamsburg city,15861
+050,51,840,Virginia,Winchester city,28272
+040,53,000,Washington,Washington,8001020
+040,54,000,West Virginia,West Virginia,1766147
+050,54,001,West Virginia,Barbour County,15414
+050,54,003,West Virginia,Berkeley County,139522
+050,54,005,West Virginia,Boone County,20251
+050,54,007,West Virginia,Braxton County,11885
+050,54,009,West Virginia,Brooke County,21142
+050,54,011,West Virginia,Cabell County,91183
+050,54,013,West Virginia,Calhoun County,5978
+050,54,015,West Virginia,Clay County,7538
+050,54,017,West Virginia,Doddridge County,7634
+050,54,019,West Virginia,Fayette County,38165
+050,54,021,West Virginia,Gilmer County,7085
+050,54,023,West Virginia,Grant County,11041
+050,54,025,West Virginia,Greenbrier County,31578
+050,54,027,West Virginia,Hampshire County,24105
+050,54,029,West Virginia,Hancock County,27729
+050,54,031,West Virginia,Hardy County,14337
+050,54,033,West Virginia,Harrison County,64221
+050,54,035,West Virginia,Jackson County,27450
+050,54,037,West Virginia,Jefferson County,63102
+050,54,039,West Virginia,Kanawha County,172381
+050,54,041,West Virginia,Lewis County,16394
+050,54,043,West Virginia,Lincoln County,19177
+050,54,045,West Virginia,Logan County,30375
+050,54,047,West Virginia,McDowell County,16878
+050,54,049,West Virginia,Marion County,55584
+050,54,051,West Virginia,Marshall County,29159
+050,54,053,West Virginia,Mason County,24707
+050,54,055,West Virginia,Mercer County,57503
+050,54,057,West Virginia,Mineral County,26792
+050,54,059,West Virginia,Mingo County,21455
+050,54,061,West Virginia,Monongalia County,107991
+050,54,063,West Virginia,Monroe County,12491
+050,54,065,West Virginia,Morgan County,18027
+050,54,067,West Virginia,Nicholas County,23848
+050,54,069,West Virginia,Ohio County,40496
+050,54,071,West Virginia,Pendleton County,5826
+050,54,073,West Virginia,Pleasants County,7338
+050,54,075,West Virginia,Pocahontas County,7602
+050,54,077,West Virginia,Preston County,34004
+050,54,079,West Virginia,Putnam County,56885
+050,54,081,West Virginia,Raleigh County,71775
+050,54,083,West Virginia,Randolph County,26882
+050,54,085,West Virginia,Ritchie County,8034
+050,54,087,West Virginia,Roane County,13317
+050,54,089,West Virginia,Summers County,11532
+050,54,091,West Virginia,Taylor County,16287
+050,54,093,West Virginia,Tucker County,6540
+050,54,095,West Virginia,Tyler County,7881
+050,54,097,West Virginia,Upshur County,23758
+050,54,099,West Virginia,Wayne County,37309
+050,54,101,West Virginia,Webster County,7760
+050,54,103,West Virginia,Wetzel County,13734
+050,54,105,West Virginia,Wirt County,4879
+050,54,107,West Virginia,Wood County,82385
+050,54,109,West Virginia,Wyoming County,19801
+040,55,000,Wisconsin,Wisconsin,5972787
+040,56,000,Wyoming,Wyoming,588753
+

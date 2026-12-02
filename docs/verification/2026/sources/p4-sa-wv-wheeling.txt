@@ -1,0 +1,29 @@
+Title: CITY SERVICE FEE OVERVIEW
+URL: https://www.wheelingwv.gov/media/Finance/City%20Service%20Fee/City%20Service%20Fee%20-%20Overview.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 06e4dbb8accb3185bf1b0308a212e0f7c07aa44e79064eb223b7c7b7ca4af7c8
+Publication date modified: 2019-10-07
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CITY SERVICE FEE OVERVIEW
+The City of Wheeling imposes a two dollar ($2.00) per week City Service Fee (“CSF”) upon all full-time
+employees, part-time employees, and self-employed individuals who regularly report to work at a physical
+location or work from home within the City of Wheeling. Employers are required to withhold $2.00 per week
+from each employee's pay. Withheld fees are remitted quarterly to the City Finance Department. Self-employed
+individuals are responsible for remitting their own fees. CSF payments not received within one month following
+the end of the calendar quarter will be subject to penalties.
+If you work multiple jobs in Wheeling, and the fee is being deducted by more than one employer, complete a
+Prior Payment Form (CSF-1). Fill out areas one (1) and two (2) and sign area three (3). Your primary employer
+must sign area four (4). Once the form is completed, it should then be given to your secondary employer(s) and
+retained by them. THE PRIOR PAYMENT FORM SHOULD NOT BE SENT TO THE CITY FINANCE DEPARTMENT.
+If the fee is withheld from your pay in error, complete a Refund Claim Form (CSF-4), attach a copy of your pay
+stub or other employer-provided documentation showing the fee was deducted in error, and return the form to
+the City Finance Department. This form must be received within thirty (30) days following the receipt of
+payment from your employer.
+Businesses exempt from Wheeling Business & Occupation Tax, but that maintain offices / locations in
+Wheeling, are required to withhold the fee from employees.
+CSF Overview 10/7/2019 1 of 1

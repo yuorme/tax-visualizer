@@ -1,0 +1,97 @@
+Title: dc-notice
+Publisher: DC Office of Tax and Revenue
+URL: https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes
+Vintage: 2026
+Retrieved: 2026-12-02
+Publisher response SHA-256: 5472b1ecf98470678122f5c48c110bdac4c050ff8a5ced7c6885ab049d19a762
+Extraction: repository htmlToText with main tags treated as sections; publisher has multiple main elements and the standard cache command truncates the content.
+
+The District of Columbia Office of Tax and Revenue (OTR) reminds taxpayers, tax professionals, software providers, businesses and other stakeholders about tax changes that took effect Oct. 1, 2026, or that have been adjusted for tax year 2026 and/or tax year 2027.
+
+These changes are pursuant to the Fiscal Year 2027 Budget Support Emergency Amendment Act of 2026 (Act 26-0418), the Fiscal Year 2027 Budget Support Amendment Act of 2026 (Act 26-0418) and other annual changes.
+
+The following changes took effect Oct. 1, 2026, unless otherwise indicated:
+
+Corporate Franchise Tax and Unincorporated Business Franchise Tax:
+
+- Research and Experimental (R&E) Expenditures: For tax years beginning after Dec. 31, 2021, and before Jan. 1, 2028, businesses must spread the District tax deduction for certain domestic research and experimental expenses over five years, instead of deducting the full amount at once.
+- Interest Limitation: For tax years beginning after Dec. 31, 2024, and before Jan. 1, 2030, the District will use a different calculation when determining how much business interest a taxpayer can deduct. The District calculation will not add back depreciation, amortization or depletion when determining the amount of business income used for this limitation.
+- Special Depreciation: For tax years beginning after Dec. 31, 2024, and before Jan. 1, 2030, businesses cannot claim the federal special depreciation deduction for certain qualified production property on their District tax return.
+- Credit for Mobile Vending Generator Conversion: For tax years 2026 through 2035, mobile vendors may qualify for a nonrefundable tax credit, equal to 50% of eligible equipment and labor costs, to replace a fossil-fuel-powered generator with a battery-powered or zero-emissions generator.
+- Small Retailer Credit: For tax year 2026, the maximum amount of the credit is increased to $10,000 and the income threshold amount is increased to $3,000,000.
+
+Individual Income Tax:
+
+- Standard Deduction: For tax years 2026 through 2029, the District standard deduction will be calculated separately from the federal standard deduction. For tax year 2026, the District basic standard deduction is:
+
+- Single/Married Filing Separately/Registered Domestic Partner Filing Separately: $15,000
+- Head of Household: $22,500
+- Single/Married Filing Jointly/Married Filing Separately on a Combined Return/ Registered Domestic Partner Filing Separately on a Combined Return/Surviving Spouse: $30,000
+
+- D-40 Filing Threshold: For tax years 2025 through 2029, taxpayers generally must file a District income tax return if their gross income is at least the District’s basic standard deduction amount for their filing status, even if they are not required to file a federal income tax return.
+- Qualified Tips: Beginning with tax year 2026, taxpayers may deduct qualified tip income on their District income tax return if they qualify for the corresponding federal deduction.
+- Qualified Overtime: Beginning with tax year 2026, taxpayers may deduct qualified overtime compensation on their District income tax return if they qualify for the corresponding federal deduction.
+- Personal Car Loan Interest: Beginning with tax year 2026, taxpayers may deduct qualifying interest paid on a personal car loan if they qualify for the corresponding federal deduction.
+- Senior Deduction: Beginning with tax year 2026, taxpayers who qualify for the federal enhanced senior deduction may also claim the District enhanced senior deduction.
+- Charitable Deductions for Standard Deduction Filers: Beginning with tax year 2025, taxpayers who take the federal standard deduction cannot claim the federal charitable deduction available to standard-deduction filers on their District return. If the deduction was included in federal income, it must be added back when calculating District income.
+- Add-Back for Pass-Through Entity Taxes: Beginning with tax year 2026, certain taxpayers who claim a credit for taxes paid to another state must add back their share of certain pass-through entity taxes when calculating District income.
+- Franchise Tax Income Exclusion: Beginning with tax year 2026, taxpayers can no longer exclude certain unincorporated business or S corporation income from District gross income simply because that income was already reported and taxed on a District franchise tax return.
+- Credit for Share of Franchise Taxes Paid: Beginning with tax year 2026, taxpayers who receive income from an unincorporated business or S corporation may qualify for a nonrefundable credit for their share of District franchise taxes actually paid by that business.
+- Credit for Mobile Vending Generator Conversion: For tax years 2026 through 2035, mobile vendors may qualify for a nonrefundable tax credit, equal to 50% of eligible equipment and labor costs, to replace a fossil-fuel-powered generator with a battery-powered or zero-emissions generator.
+- Alternative Fuel Infrastructure Credit: For tax years 2027 through 2036, taxpayers may qualify for a nonrefundable credit equal to 50% of eligible equipment and labor costs, up to $1,000, to purchase and install qualifying alternative-fuel storage, dispensing or charging equipment at their District residence.
+- Schedule H Credit: For tax year 2026, the maximum Schedule H credit increases to $1,475. The income eligibility thresholds increase to $67,600 for taxpayers who are not seniors and $92,100 for seniors.
+- Keeping Child Care Affordable Tax Credit: For tax year 2026, the maximum credit increases to $1,225 per eligible child. The maximum eligible income increases to $184,300 for single, head of household and married filing jointly taxpayers and to $92,100 for married taxpayers filing separately.
+- Earned Income Tax Credit: For tax years 2026 through 2028, eligible taxpayers with a qualifying child may receive a District Earned Income Tax Credit equal to 85% of the federal Earned Income Tax Credit.
+- Shared Responsibility Payment: For tax year 2026, the amount used to calculate the District’s shared responsibility payment increases to $845.
+
+Sales and Use Tax:
+
+- General Tax Rate Increase Delay: The District’s general sales and use tax rate will remain 6.0% through Sept. 30, 2027. The rate will increase to 7.0% beginning Oct. 1, 2027.
+- Rental Car Tax Rate: The total sales and use tax rate on rental cars and utility trailers increases to 12%. The 12% rate applies to all qualifying sales and rentals, including rentals made through a marketplace, regardless of the size of the rental operator’s fleet.
+- Hotel Tax Rate: The 15.95% total sales and use tax rate on hotel rooms and other qualifying accommodation is now permanent.
+- Prepaid Wireless 988 Charge: A 2% charge will apply to retail sales of prepaid telephone call cards. The charge applies even if a physical calling card is not issued.
+
+Personal Property Tax:
+
+- Beginning with personal property tax years after May 30, 2027, certain electric vehicle charging equipment will be exempt from personal property tax if the equipment is used to provide electricity for battery electric or plug-in hybrid vehicles and is available for public use during the tax year.
+
+Recordation Tax:
+
+- For tax year 2027, beginning Oct. 1, 2026, the purchase price limit for a residential property eligible for the reduced recordation tax rate for first-time homebuyers increases from $777,000 to $794,000. The income limits for households purchasing eligible properties also increase. The updated limits will be reflected on the tax year 2027 application.
+
+Real Property Tax:
+
+- Tax Year 2027 Homestead Deduction: $ 95,100.00
+- Tax Year 2027 Trash Collection Credit: $ (not available until end of December)
+- Tax Year 2027 Senior/Disabled Household Income Threshold: $169,050.00
+
+Cigarettes and Other Tobacco Tax:
+
+- Cigarettes: The total cigarette tax is increased from $5.07 to $5.08 per package of 20 cigarettes.
+- Other Tobacco: The tax rate on other tobacco products will be 58 percent of wholesale sales of other tobacco products. Additionally, the rate for little cigars will increase from $ $0.2535 to $0.2540 per little cigar.
+
+Motor Fuel Tax:
+
+- The motor fuel surcharge will increase from $0.103 to $0.124 per gallon on the sale of gasoline, gasohol, and other motor vehicle fuel. This surcharge is in addition to the $0.235 tax on the sale of gasoline, gasohol and other motor vehicle fuel.
+
+Estate Tax:
+
+- For estates of decedents who die on or after Jan. 1, 2027, and on or before Dec. 31, 2027, the exclusion (zero bracket) amount increases to $ $5,122,000.00.
+
+For additional information, contact OTR’s Customer Service Center at (202) 727-4TAX (4829) or visit our website at otr.dc.gov .
+Additional Resources:
+
+- Fiscal Year 2027 Budget Support Emergency Act of 2026
+- Fiscal Year 2027 Budget Support Act of 2026
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - Notice of Increase in the Surtax on Cigarette Packages for Tax Year 2027
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - Notice of Tax Rate on Other Tobacco Products for Tax Year 2027
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - A Notice of Increase in the Local Transportation Surcharge on Motor Vehicle Fuels for Tax Year 2027
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - Eligibility for the Reduced Recordation Tax Rate for First-Time Homebuyers in Tax Year 2027
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Increases in the Schedule H Maximum Credit and Income Thresholds for Tax Year 2026
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Increase in the Keep Child Care Affordable Tax Credit and Income Thresholds for Tax Year 2026
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Increase in the Applicable Dollar Amount for Computation of the District's Shared Responsibility Payment for Tax Year 2026
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - A Notice Pertaining to the District of Columbia Estate Tax Return for a Decedent's Gross Estate When the Date of Death is On or After January 1, 2027
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Increase in the Small Retailer Property Tax Relief Credit for Tax Year 2026
+- Chief Financial Officer, Office of the - Tax and Revenue, Office of - Eligibility for the Reduced Recordation Tax Rate for First-Time Homebuyers in Tax Year 2027
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Increases for the 2027 Homestead Deduction, Trash Collection Credit Amount and Senior Income Threshold
+- Chief Financial Officer, Office of the - Revenue Analysis, Office of - Notice of Sum and Special Real Property Tax Rates for Tax Year 2027

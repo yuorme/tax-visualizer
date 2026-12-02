@@ -1,0 +1,521 @@
+Title: 2025
+URL: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 6383bf9748fde18c0469b0eb1b836f4ff6999a2c541bf4e909502a8b3132e0b0
+PDF pages: 3,12-15,23-25 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 56 ---
+
+P 4 0 2 0 2 5 0 1 W
+*P40202501W*
+W
+–1–
+IT-140 WEST VIRGINIA
+PERSONAL INCOME TAX RETURN 2025
+SOCIAL
+SECURITY
+NUMBER
+Deceased **SPOUSE’S
+SOCIAL SECURITY
+NUMBER
+Deceased
+Date of Death* Date of Death*
+LAST NAME SUFFIX
+YOUR
+FIRST
+NAME
+MI
+SPOUSE’S
+LAST NAME SUFFIX
+SPOUSE’S
+FIRST
+NAME
+MI
+FIRST LINE
+OF ADDRESS
+SECOND LINE
+OF ADDRESS
+CITY STATE ZIP CODE
+TELEPHONE
+NUMBER EMAIL
+EXTENDED
+DUE DATE
+MM/DD/YYYY
+* ONLY INCLUDE A DECEASED TAXPAYER AND THEIR DATE OF DEATH IF IT OCCURRED IN THIS TAX YEAR FOR THE NEXT TWO YEARS, PLEASE LIST THEM BELOW ON THE SURVIVING SPOUSE EXEMPTION
+AMENDED RETURN NONRESIDENT SPECIAL NONRESIDENT/PART YEAR RESIDENT FORM WV-8379 FILED AS AN INJURED SPOUSE
+FILING STATUS
+(CHECK ONE)
+1 SINGLE 2 HEAD OF
+HOUSEHOLD
+3 MARRIED,
+FILING JOINT
+4 MARRIED, FILING SEPARATE
+**Enter spouse’s SS# and name in the boxes above
+5 WIDOW(ER) WITH
+DEPENDENT CHILD
+EXEMPTIONS
+(a) YOURSELF To claim an exemption for yourself, enter 1 If someone can claim you as a dependent, leave box (a) blank (a)
+(b) SPOUSE To claim an exemption for your spouse, enter 1 They may not be claimed as an exemption by anyone else (b)
+(c) DEPENDENTS List your dependents If over four dependents, continue on Schedule DP on page 49 Enter total number of dependents (c)
+Dependent First name Dependent Last name Social Security Number Date of Birth (MM DD YYYY)
+(d) SURVIVING SPOUSE (See page 21) Decedents SSN Year Spouse Died: (d)
+(e) Total Exemptions (add boxes a, b, c, and d) Enter here and on line 6 below If box e is zero, enter $500 on line 6 below (e)
+1 Federal Adjusted Gross Income or income to claim senior citizen tax credit from Schedule SCTC-A 1 .00
+2 Additions to income (line 61 of Schedule M) 2 .00
+3 Subtractions from income (line 52 of Schedule M) 3 .00
+4 West Virginia Adjusted Gross Income (line 1 plus line 2 minus line 3) 4 .00
+5 Low-Income Earned Income Exclusion (see worksheet on page 29) 5 .00
+6 Total Exemptions as shown above on Exemption Box (e) ________ x $2,000  6 .00
+7 West Virginia Taxable Income (line 4 minus lines 5 & 6) IF LESS THAN ZERO, ENTER ZERO  7 .00
+8 Income Tax Due (Check One)  8 .00
+Tax Table Rate Schedule Nonresident/Part-year resident
+calculation schedule
+
+--- PDF page 12 of 56 ---
+
+–10–
+THIS PAGE INTENTIONALLY LEFT BLANK.
+
+--- PDF page 13 of 56 ---
+
+*P40202510W*P 4 0 2 0 2 5 1 0 W
+W
+–11–
+Schedule
+FTC-1
+Form IT-140 FAMILY TAX CREDIT 2025A Family Tax Credit is available to certain individuals or families that may reduce or eliminate their West Virginia personal income tax You may be entitled
+to this credit if you meet certain income limitations and family size. Individuals who file their income tax return with zero exemptions cannot claim the
+credit Persons who pay the federal alternative minimum tax are not eligible to claim this credit In order to determine if you are eligible for this credit,
+complete the schedule below and attach to Form IT-140. If filing status is married filing separate use Family Tax Credit Table 2.
+If this schedule is not enclosed with Form IT-140, the credit will be disallowed
+1 Federal Adjusted Gross Income (enter the amount from line 1 of Form IT-140) 1 .00
+2. Increasing West Virginia modifications (enter the amount from line 2 of Form IT-140)....................................... 2 .00
+3 Tax-exempt interest reported on federal tax return (enter the amount shown on Federal Form 1040 that is not
+already included on line 2 of Form IT-140) 3 .00
+4 Add lines 1 through 3 This is your Modified Federal Adjusted Gross Income for the Family Tax Credit 4 .00
+5 Enter the number of exemptions claimed from Form IT-140, sum of boxes a, b, and c (This is your Family Size
+for the Family Tax Credit) 5
+6. Enter the Family Tax Credit Percentage for your family size AND Modified Federal Adjusted Gross Income level
+from the tables on page 12 If the exemptions on line 5 are greater than 8, use the table for a family size of 8 6
+7 Enter your income tax due from line 8 of Form IT-140 7 .00
+8 Multiply the amount on line 7 by the percentage shown on line 6
+This is your Family Tax Credit. Enter this amount on line 2 of Form IT-140 RECAP  8 .00
+
+--- PDF page 14 of 56 ---
+
+–12–
+2025 FAMILY TAX CREDIT TABLES
+Table 1: Filing Single, Head of Household, Widow(er) with dependent child, Married Filing Jointly
+1 2 3 4
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+$0 $15,650 100% $0 $21,150 100% $0 $26,650 100% $0 $32,150 100%
+$15,650 $15,950 90% $21,150 $21,450 90% $26,650 $26,950 90% $32,150 $32,450 90%
+$15,950 $16,250 80% $21,450 $21,750 80% $26,950 $27,250 80% $32,450 $32,750 80%
+$16,250 $16,550 70% $21,750 $22,050 70% $27,250 $27,550 70% $32,750 $33,050 70%
+$16,550 $16,850 60% $22,050 $22,350 60% $27,550 $27,850 60% $33,050 $33,350 60%
+$16,850 $17,150 50% $22,350 $22,650 50% $27,850 $28,150 50% $33,350 $33,650 50%
+$17,150 $17,450 40% $22,650 $22,950 40% $28,150 $28,450 40% $33,650 $33,950 40%
+$17,450 $17,750 30% $22,950 $23,250 30% $28,450 $28,750 30% $33,950 $34,250 30%
+$17,750 $18,050 20% $23,250 $23,550 20% $28,750 $29,050 20% $34,250 $34,550 20%
+$18,050 $18,350 10% $23,550 $23,850 10% $29,050 $29,350 10% $34,550 $34,850 10%
+$18,350 0% $23,850 0% $29,350 0% $34,850 0%
+5 6 7 8 or More
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+$0 $37,650 100% $0 $43,150 100% $0 $48,650 100% $0 $54,150 100%
+$37,650 $37,950 90% $43,150 $43,450 90% $48,650 $48,950 90% $54,150 $54,450 90%
+$37,950 $38,250 80% $43,450 $43,750 80% $48,950 $49,250 80% $54,450 $54,750 80%
+$38,250 $38,550 70% $43,750 $44,050 70% $49,250 $49,550 70% $54,750 $55,050 70%
+$38,550 $38,850 60% $44,050 $44,350 60% $49,550 $49,850 60% $55,050 $55,350 60%
+$38,850 $39,150 50% $44,350 $44,650 50% $49,850 $50,150 50% $55,350 $55,650 50%
+$39,150 $39,450 40% $44,650 $44,950 40% $50,150 $50,450 40% $55,650 $55,950 40%
+$39,450 $39,750 30% $44,950 $45,250 30% $50,450 $50,750 30% $55,950 $56,250 30%
+$39,750 $40,050 20% $45,250 $45,550 20% $50,750 $51,050 20% $56,250 $56,550 20%
+$40,050 $40,350 10% $45,550 $45,850 10% $51,050 $51,350 10% $56,550 $56,850 10%
+$40,350 0% $45,850 0% $51,350 0% $56,850 0%
+Table 2: Married Filing Separately
+1 2 3 4
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+$0 $7,825 100% $0 $10,575 100% $0 $13,325 100% $0 $16,075 100%
+$7,825 $7,975 90% $10,575 $10,725 90% $13,325 $13,475 90% $16,075 $16,225 90%
+$7,975 $8,125 80% $10,725 $10,875 80% $13,475 $13,625 80% $16,225 $16,375 80%
+$8,125 $8,275 70% $10,875 $11,025 70% $13,625 $13,775 70% $16,375 $16,525 70%
+$8,275 $8,425 60% $11,025 $11,175 60% $13,775 $13,925 60% $16,525 $16,675 60%
+$8,425 $8,575 50% $11,175 $11,325 50% $13,925 $14,075 50% $16,675 $16,825 50%
+$8,575 $8,725 40% $11,325 $11,475 40% $14,075 $14,225 40% $16,825 $16,975 40%
+$8,725 $8,875 30% $11,475 $11,625 30% $14,225 $14,375 30% $16,975 $17,125 30%
+$8,875 $9,025 20% $11,625 $11,775 20% $14,375 $14,525 20% $17,125 $17,275 20%
+$9,025 $9,175 10% $11,775 $11,925 10% $14,525 $14,675 10% $17,275 $17,425 10%
+$9,175 0% $11,925 0% $14,675 0% $17,425 0%
+5 6 7 8 or More
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Modified Federal
+Adjusted Gross
+Income
+Family
+Credit%
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+Greater
+Than
+Equal To
+or
+Less Than
+$0 $18,825 100% $0 $21,575 100% $0 $24,325 100% $0 $27,075 100%
+$18,825 $18,975 90% $21,575 $21,725 90% $24,325 $24,475 90% $27,075 $27,225 90%
+$18,975 $19,125 80% $21,725 $21,875 80% $24,475 $24,625 80% $27,225 $27,375 80%
+$19,125 $19,275 70% $21,875 $22,025 70% $24,625 $24,775 70% $27,375 $27,525 70%
+$19,275 $19,425 60% $22,025 $22,175 60% $24,775 $24,925 60% $27,525 $27,675 60%
+$19,425 $19,575 50% $22,175 $22,325 50% $24,925 $25,075 50% $27,675 $27,825 50%
+$19,575 $19,725 40% $22,325 $22,475 40% $25,075 $25,225 40% $27,825 $27,975 40%
+$19,725 $19,875 30% $22,475 $22,625 30% $25,225 $25,375 30% $27,975 $28,125 30%
+$19,875 $20,025 20% $22,625 $22,775 20% $25,375 $25,525 20% $28,125 $28,275 20%
+$20,025 $20,175 10% $22,775 $22,925 10% $25,525 $25,675 10% $28,275 $28,425 10%
+$20,175 0% $22,925 0% $25,675 0% $28,425 0%
+Number of Family
+Members in
+Household
+Number of Family
+Members in
+Household
+
+--- PDF page 15 of 56 ---
+
+–13–
+Schedule
+H
+Form IT-140
+CERTIFICATION FOR
+PERMANENT AND TOTAL DISABILITY 2025
+A person is permanently and totally disabled when he or she is unable to engage in any substantial gainful activity because of a mental or physical condition
+and that disability has lasted or can be expected to last continuously for at least a year or can be expected to lead to death
+TAXPAYER
+If you or another individual were certified by a physician as being permanently and totally disabled during the taxable year 2025 OR were the surviving
+spouse of an individual who had been certified disabled and DIED DURING 2025, a reducing modification to income may be allowed
+To take the modification, enter the name of the disabled taxpayer and social security number on the certificate below Second, have the physician
+complete the remainder of the certificate and return to disabled taxpayer Third, complete Schedule M to determine the modification Last, enclose the
+completed certification with the West Virginia personal income tax return
+A copy of the federal Schedule R (Part II) may be substituted for the West Virginia Schedule H
+Note: If an approved Schedule H was provided in a prior year and the disability status did not change for 2025, do not submit this certification with the
+return; however, a copy of the original Schedule H or Schedule R (Part II) must be kept should the Tax Division request verification at a later date
+PHYSICIAN
+If, in your opinion, the individual named on this certification is permanently and totally disabled during 2025, please certify by entering your name, address
+and FEIN number Sign and date the certification
+Note: By signing the certification, you agree that the person is permanently and totally disabled when he or she is unable to engage in any substantial
+gainful activity because of a mental or physical condition and that disability has lasted or can be expected to last continuously for at least a year or can be
+expected to lead to death
+TAXPAYERS WHO ARE DISABLED DURING 2025 REGARDLESS OF AGE
+I certify under penalty of perjury that the taxpayer named below was permanently and totally disabled on or before December 31, 2025.
+Name of Disabled Taxpayer Social Security Number
+Physician’s Name Physician's FEIN Number
+Physician’s Street Address
+City State Zip Code
+Physicians
+Signature Date MM DD YYYY
+
+--- PDF page 23 of 56 ---
+
+tax.wv.gov 2025 Personal Income Tax Information and Instructions — 21
+TAXPAYERS OVER AGE 65 OR DISABLED
+An individual, regardless of age, who was certified by a physician as being permanently and totally disabled during the taxable
+year, or an individual who was 65 before the end of the taxable year may be eligible for certain modifications that will reduce their
+federal adjusted gross income for West Virginia income tax purposes up to $8,000 See instructions for Schedule M on page 27
+and 28
+SURVIVING SPOUSE
+Regardless of age, a surviving spouse of a decedent may be eligible for a modification reducing his/her income up to $8,000
+provided he/she did not remarry before the end of the taxable year The modification is claimed on Schedule M The decedent
+must have attained the age of 65 prior to his/her death or, regardless of age, must have been certified as permanently and totally
+disabled See instructions for Schedule M on page 28 to determine if you qualify for this modification The surviving spouse should
+write on the signature line for the deceased “filing as surviving spouse”
+A surviving spouse who has not remarried at any time before the end of the taxable year for which the return is being filed may
+claim an additional exemption for the two (2) taxable years following the year of death of his/her spouse
+WEST VIRGINIA COLLEGE SAVINGS PLAN AND PREPAID TUITION
+TRUST FUNDS
+Taxpayers making payments or contributions to programs of the West Virginia Prepaid Tuition Trust and/or West Virginia Savings
+Plan Trust, operated under the trade names of SMART529 or West Virginia Prepaid College Plan, may be eligible for a decreasing
+modification on the state return This deduction can be claimed on Schedule M Unqualified withdraws from the plan/trust must
+be reported on Schedule M as an increasing modification For more information regarding participation in this program, contact
+SMART529 Service Center at 1-866-574-3542
+GAMBLING LOSS
+Gambling losses may be deducted up to the amount of winnings for WV gambling only and only if you itemized on your federal
+1040 You will need to submit a copy of pages 1-2 of the 1040, Schedule A from the 1040, and W-2Gs and 1099s issued for
+gambling winnings You must attach the support listed above to receive the modificationSee TSD 432 for more information
+FILING REQUIREMENTS FOR CHILDREN UNDER AGE 18 WHO HAVE
+UNEARNED (INVESTMENT) INCOME
+Any child under the age of 18 who has investment income and whose parents qualify and elect to report that income on their
+return, is not required to file a return with the State of West Virginia This election is made in accordance with federal guidelines
+Any child under the age of 18 whose income is not reported on his/her parent’s return must file their own West Virginia return and
+report all of their income If the child is claimed as an exemption on their parent’s return, he/she must claim zero exemptions on
+the state return and claim a $500 personal exemption allowance
+REFUND OF OVERPAYMENT
+A return must be filed to obtain a refund of any overpayment In order to receive a refund of an overpayment of $2 or less,
+you must enclose a signed statement with your return requesting that the refund be sent to you Any unclaimed payments or
+adjustments that increase overpayment will be applied to the following period unless written request is received for overpayment
+to be refunded
+DIRECT DEPOSIT
+You may have your refund directly deposited into your bank account To avoid delay of your direct deposit, verify your routing and
+account numbers from a check before filing your return Refunds are issued in the form of United States currency If you choose to
+have your refund direct deposited, your depositor must be capable of accepting US currency. Taxpayers should note that direct
+deposit information cannot be added to a return that has already been submitted for that taxable year without amending.
+PENALTIES AND INTEREST
+Interest must be added to any tax due that is not paid by the due date of the return even if an extension of time for filing has been
+granted The rate of interest will be fixed every year to equal the adjusted prime rate charged by banks (as of the first business day
+of the preceding December) plus three percentage points Visit wwwtaxwvgov in order to obtain the current interest rate
+Penalties (ie Additions to Tax) for late filing can be avoided by sending in your return by the due date The law provides that a
+penalty of five percent (5%) of the tax due for each month, or part of a month, may be imposed for the late filing of the return up to
+a maximum of twenty-five percent (25%) unless reasonable cause can be shown for the delay
+The law provides that an additional penalty may be imposed for not paying your tax when due This penalty is one-half of one
+percent (½ of 1%) of the unpaid balance of tax for each month, or part of a month, the tax remains unpaid, up to a maximum of
+twenty-five percent (25%)
+You may access an Interest and Additions to Tax Calculator on our website at taxwvgov or you may call (304) 558-3333 or
+1-800-982-8297 for assistance See TSD 365 for more information
+
+--- PDF page 24 of 56 ---
+
+22 — 2025 West Virginia Personal Income Tax Information and Instructions tax.wv.gov
+The West Virginia Tax Crimes and Penalties Act imposes severe penalties for failing to file a return or pay any tax when due, or for
+making a false return or certification The mere fact that the figures reported on your state return are taken from your federal return
+will not relieve you from the imposition of penalties because of negligence or for filing a false or fraudulent return
+PENALTY FOR UNDERPAYMENT OF ESTIMATED TAX
+WHO MUST PAY THE UNDERPAYMENT PENALTY?
+You may be charged a penalty if you did not have enough West Virginia state income tax withheld from your income or pay enough
+estimated tax by any of the due dates This may be true even if you are due a refund when you file your return The penalty is
+computed separately for each due date (quarter) You may owe a penalty for an earlier due date (quarter) even if you make large
+enough payments later to make up the underpayment You may owe the penalty if you did not pay at least the smaller of 90% of
+your current year tax liability; or 100% of your prior tax liability (if you filed a prior year return that covered a full 12 months)
+EXCEPTIONS TO THE PENALTY
+You will not have to pay any penalty if either of these exceptions apply:
+1 You had $0 tax due after credit for the prior year and meet ALL of the following conditions:
+• your prior year tax return was (or would have been had you been required to file) for a taxable year of twelve months;
+• you were a citizen or resident of the United States throughout the preceding taxable year;
+• your tax liability for the current year is less than $5,000
+2 The total tax shown on your current return minus the tax you paid through West Virginia withholding is less than $600
+If you file your tax return and pay any tax due on or before February 1, no fourth quarter penalty is due
+SPECIAL RULES FOR FARMERS
+If at least two-thirds of your gross income for this year was from farming sources, the following special rules apply:
+1 You are only required to make one payment for the taxable year (due January 15)
+2 The amount of estimated tax required to be paid is sixty-six and two-thirds percent (66 ⅔%) instead of ninety percent (90%).
+3 If you fail to pay your estimated tax by January 15, but you file your return and pay the tax due on or before the first day of March,
+no penalty is due
+If you do not complete the IT-210 the West Virginia Tax Division will calculate the penalty for you. You will receive a
+notice for the amount of penalty due. To avoid future penalties, you should increase your withholding or begin making quarterly
+estimated payments for tax year 2026
+WAIVER OF PENALTY
+If you are subject to underpayment penalty, all or part of the penalty may be waived if the West Virginia Tax Division determines
+that reasonable cause has been shown To request a waiver of the penalty, check the box for and enclose a signed statement
+explaining the reasons you believe the penalty should be waived Complete the "Request for Waiver of Estimated Penalty" on
+page 47 If you have documentation substantiating your statement, enclose a copy The Division will notify you if your request for
+waiver is not approved
+CREDIT FOR ESTIMATED TAX
+You must make quarterly estimated tax payments if your estimated tax liability (your estimated tax reduced by any state tax
+withheld from your income) is at least $600, unless that liability is less than ten percent (10%) of your estimated tax The total
+estimated tax credit to be claimed on your return is the sum of the payments made with the quarterly installments for the taxable
+year, any overpayments applied from your personal income tax return and any payments made with your West Virginia Application
+for Extension of Time to File (WV 4868)
+EXTENSION OF TIME
+If you obtain an extension of time to file your federal income tax return, you are automatically allowed the same extension of time
+to file your West Virginia income tax return Enter the date of the federal extension was granted in the appropriate box on page 1
+of IT-140 If a federal extension was granted electronically, write “Federal Extension Granted” and the confirmation number at the
+top of the West Virginia return A copy of Federal Schedule 4868 must be enclosed with your return If you only need an extension
+of time to file the West Virginia return, you must submit a completed West Virginia Application for Extension of Time to File (WV
+4868) This is not an extension to pay
+SIGNATURE
+Your return MUST be signed. A joint return must be signed by both spouses If you and your spouse (if filing a joint return) do not
+sign the return, it will not be processed If the return is prepared by an authorized agent of the taxpayer, the agent must provide
+their FEIN, sign the return, date and enter their phone number If a joint federal return was filed for a deceased taxpayer, the
+surviving spouse should write on the signature line for the deceased “filing as surviving spouse”
+
+--- PDF page 25 of 56 ---
+
+tax.wv.gov 2025 Personal Income Tax Information and Instructions — 23
+WEST VIRGINIA INCOME TAX WITHHELD
+Electronic Filing – It is not necessary to submit withholding documents since this information will transmit electronically once
+entered within the software No need to submit a paper return if confirmation was received
+Paper Filed Returns – Enter the total amount of West Virginia tax withheld as shown on your withholding documents If you are
+filing a joint return, be sure to include any withholding for your spouse Original withholding documents (W-2’s, 1099’s, K-1’s)
+must be enclosed with your paper return. Failure to submit this documentation will result in the disallowance of the
+credit claimed. Note: Local or municipal fees cannot be claimed as West Virginia income tax withheld If the withholding source
+is for a nonresident sale of real estate transaction, a form WV NRSR must be completed and on file with the Tax Division prior to
+submitting a tax return On line 15 of your tax return, mark the box, submit Schedule D, and form 8949 or 4797 from your federal
+return
+FAILURE TO RECEIVE A WITHHOLDING TAX STATEMENT (W-2)
+If you fail to receive a withholding tax statement (Form W-2, W-2G, or 1099) from an employer by February 15th, you may file
+your income tax return using a substitute form All efforts to obtain a W-2 statement from the payer must be exhausted before a
+substitute form will be accepted West Virginia Substitute W-2 (Form WV IT-102-1) must be completed and retained for your records
+in the same manner as Form W-2 for a period of not less than three years This information may be obtained from your pay stub(s)
+DO NOT use federal Form 4852 (Substitute for W-2) It does not provide all the necessary information and WILL NOT be accepted
+PRIOR YEAR TAX LIABILITIES
+Taxpayers who have delinquent state or federal tax liabilities may not receive the full amount of their tax refund If you have an
+outstanding state or federal tax lien, your refund will be reduced and applied to your past due liability If a portion of your refund is
+captured, you will receive a notice and the balance of the refund Any final unpaid West Virginia personal income tax liabilities may
+be referred to the United States Treasury Division in order to recover the balance due from your federal income tax refund
+IRS INFORMATION EXCHANGE
+The West Virginia Tax Division and the Internal Revenue Service share tax information including results of any audits Differences,
+other than those allowed under state law, will be identified and may result in the assessment of a negligence penalty Taxpayers
+may be subject to further investigation and future audits
+INJURED SPOUSE
+You may be considered an injured spouse if you file a joint return and all or part of your refund was, or is expected to be, applied
+against your spouse’s past due child support payments or a prior year tax liability You must file an injured spouse allocation form
+(Form WV-8379) to claim your part of the refund if all three of the following apply:
+• You are not required to pay the past due amount;
+• You received and reported income (such as wages, taxable interest, etc) on a joint return; and
+• You made and reported payments such as West Virginia tax withheld from your wages or estimated tax payments
+If all of the above apply and you want your share of the joint return refund, you must:
+1. Check the injured spouse box on the front of the return;
+2. Complete the West Virginia Injured Spouse Allocation Form, WV-8379; and
+3. Enclose the completed form with your West Virginia personal income tax return
+DO NOT check the injured spouse box unless you qualify as an injured spouse and have enclosed the completed form with your
+return This will cause a delay in the processing of your refund
+TAX DIVISION PROCESSING AND PROCEDURES
+The Tax Division has a modern tax system that allows us to better serve you This system decreases processing time and allows
+us to contact taxpayers in a timely manner If a change has been made to your return, you will first receive a letter from us
+explaining the change If there is additional tax due, you will receive a Statement of Account If you disagree with the balance
+due, return a copy of the statement with your comments and provide any additional schedules to substantiate your claim You will
+receive a statement of account on a monthly basis until your outstanding liability is either paid or your account is settled If you
+sent us information and receive a second Statement of Account, it may be a timing issue Please allow sufficient time for mailing
+and processing of the additional information before you contact us again
