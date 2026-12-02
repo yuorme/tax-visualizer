@@ -8,7 +8,7 @@ brackets:
 basicPersonalAmount: 20381
 dividendTaxCredit: {eligible: 0.11, nonEligible: 0.02519}
 spouseAmount: {max: 20381, threshold: 2038}
-# Provisional continuation of the verified 2025 return rules pending 2026 CRA forms.
+# The Act confirms who claims first and who can transfer. The Schedule SK(S2) calculation follows 2025 provisionally.
 claimants:
   childAmount: {claimant: lower-taxable-income, transfer: schedule-2, estimated: true}
 childAmount: {perChild: 8358, ages: all}
@@ -26,6 +26,9 @@ credits:
     params: {adult: 460, spouse: 460, child: 181, maxChildren: 2, rate: 0.0303, threshold: 39345}
     estimated: true   # reduction rate worked out from the published start and end points
 sources:
+  - {label: "Saskatchewan Income Tax Act, 2000, ss. 18–20, 29 and 51", url: "https://publications.saskatchewan.ca/api/v1/products/583/formats/806/download"}
+  - {label: "Saskatchewan Budget 2026–27, dependent child and senior supplementary amounts", url: "https://budget.saskatchewan.ca/f/47i547mqkjc4xevocxv2v7hr9ptn36/2026-27-Budget-Document-WEB.pdf"}
+  - {label: "Saskatchewan Finance, 2026 Personal Income Tax Structure", url: "https://www.saskatchewan.ca/residents/taxes-and-investments/personal-income-tax/2026-personal-income-tax-structure"}
   - {label: "Old Age Security Act 12.1, additional amount distinct from basic GIS", url: "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-12.1.html"}
   - {label: "Old Age Security Act 22.1, additional Allowance amount", url: "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-22.1.html"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
@@ -53,7 +56,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 5901, threshold: 43927, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}   # not indexed (The Income Tax Act, 2000, s. 18(1), and Saskatchewan’s 2025/2026 tax tables)
   transfer: schedule2-unused-base
   supplementary: {program: senior-supplementary-base, params: {minimumAge: 65, amount: 2569}}
 
@@ -63,13 +66,13 @@ seniorSupplements:
   - program: sk-seniors-income-plan
     name: Saskatchewan Seniors Income Plan
     params:
-      single: 360
-      couple: 325
-      minimum: 15
+      single: 360   # not indexed (Seniors Income Plan Regulations, s. 4(1)(a))
+      couple: 325   # not indexed (Seniors Income Plan Regulations, s. 4(1)(b))
+      minimum: 15   # not indexed (Seniors Income Plan Regulations, s. 6(2))
       singleMultiplier: 1.9
       coupleMultiplier: 2.1
       neitherMultiplier: 6.55
-      allowanceDivisor: 3
+      allowanceDivisor: 3   # not indexed (Seniors Income Plan Regulations, s. 5(2)(a)(iv))
     # Apply enacted coefficients to basic GIS/Allowance; inferred from all four administered cutoff rows.
     estimated: true
     reporting:

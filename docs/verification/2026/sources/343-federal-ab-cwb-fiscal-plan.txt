@@ -1,0 +1,49 @@
+Title: Alberta Fiscal Plan 2022–25, CWB reconfiguration
+URL: https://open.alberta.ca/dataset/6d0f1358-beb5-4bb7-8da1-a350a138039c/resource/36771cab-bee0-44b5-99ad-a03d88da653c/download/budget-2022-fiscal-plan-2022-25.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: b1d633db459a3ff98eb0d73e7b3da987e096225b44f053aba1a696062619bd24
+Publication date modified: 2022-02-23
+PDF pages: 183 of 234
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 183 of 234 ---
+
+181Tax P l a n | Fiscal Plan 2022 – 25
+Other Initiatives
+Canada Workers Benefit
+The Canada Workers Benefit (CWB) is a federal refundable tax credit that
+provides tax relief for lower-income working individuals and families . The
+CWB was significantly enhanced starting in 2021 . This included making the
+benefit available to a wider range of income earners .
+As in the past, Alberta has reconfigured the program to better meet the needs of
+Albertans . Specifically, Alberta’s reconfiguration continues to:
+• Align the phase-in income level with the Income Support (IS) earnings
+exemption threshold ($2,760) to help offset the impact of Alberta IS
+benefits being clawed back as a recipient’s employment income rises .
+• Provide additional support to single individuals without children, in
+recognition that the working component of the Alberta Child and Family
+Benefit already provides support based on employment income to lower-
+and middle-income families with children .
+Under the enhanced reconfigured benefit, no CWB recipient will receive
+a lower benefit, and many will receive a higher benefit . Payments under
+the enhanced CWB will begin in 2022, with more information available
+at www .canada .ca/en/revenue-agency/services/child-family-benefits/
+canada-workers-benefit .html .
+Taxation of Vaping Products
+In Budget 2019, Alberta became the first province to announce a tax on vaping
+products, to discourage youth vaping by making these products less affordable .
+Budget 2020 provided more details about the proposed tax, indicating that
+the tax would be introduced at a rate of 20 per cent on the retail sale price .
+However, in March 2020, with the onset of the COVID-19 pandemic, the
+government paused the implementation of the tax in order to avoid placing
+additional compliance burdens on Alberta businesses .
+In its 2021 budget, the Government of Canada announced its intention to
+bring in a federal taxation framework for vaping products in 2022 . As part
+of this announcement, the federal government indicated the possibility of
+federal-provincial coordination of this tax, similar to how cannabis is taxed in
+Canada . A coordinated tax structure would minimize the burden on Alberta
+businesses and could also reduce the risks of inter-provincial smuggling and tax
+leakage . Consequently, Alberta will work with the federal government to explore
+a coordinated taxation approach to collect a provincial tax on vaping products
+sold in Alberta, instead of introducing a stand-alone provincial tax .

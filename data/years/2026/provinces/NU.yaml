@@ -10,10 +10,11 @@ brackets:
 basicPersonalAmount: 19659
 dividendTaxCredit: {eligible: 0.0551, nonEligible: 0.0261}
 spouseAmount: {max: 19659, threshold: 0}
-# Provisional continuation of the verified 2025 return rules pending 2026 CRA forms.
+# Nunavut Income Tax Act, ss. 2.211(2) and 2.3(1), establish the claimant and transfer rules.
+# The model provisionally uses the 2025 Schedule NU(S2) calculation pending the 2026 filing form.
 claimants:
   childAmount: {claimant: lower-net-income, transfer: schedule-2, estimated: true}
-childAmount: {perChild: 1200, ages: under6}
+childAmount: {perChild: 1200, ages: under6}   # not indexed (Nunavut Income Tax Act, ss. 2.13(1) and 2.211(1)(b))
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
 # Iqaluit By-law 1029, residential classification 7/8 at 15.73 mills; assumes the home value approximates
@@ -50,6 +51,9 @@ sources:
   - {"label": "2026 Nunavut Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nu/td1nu-26e.pdf"}
   - {label: "CRA NU 2025 guide, claimant and transfer rules", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/nunavut/5014-pc.html"}
   - {label: "CRA NU(S2) 2025, shared unused-base calculation, lines 6–13", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5014-s2/5014-s2-25e.pdf"}
+  - {label: "Nunavut Income Tax Act, ss. 2.13, 2.21, 2.211 and 2.3 (official consolidation to September 18, 2025)", url: "https://www.nunavutlegislation.ca/en/file-download/download/public/9014"}
+  - {label: "Federal Income Tax Act, s. 118(3) (pension amount)", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html"}
+  - {label: "CRA, T4114 (Nunavut child benefit, July 2026 to June 2027)", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4114/t4114-26e.pdf"}
   - {label: "Legislative Assembly of Nunavut, Bill 4 (2026), Income Tax Act amendments (child benefit reduction rates)", url: "https://assembly.nu.ca/sites/default/files/2026-05/Bill_4_AATA_Income_Tax_Act_EF.pdf"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
@@ -60,7 +64,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 12550, threshold: 46432, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}   # not indexed (Nunavut Income Tax Act, s. 2.21(1), uses federal s. 118(3))
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.

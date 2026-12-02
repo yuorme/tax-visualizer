@@ -1,0 +1,213 @@
+Title: Northwest Territories Income Tax Act, ss. 2.13 and 2.21
+URL: https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/income-tax/income-tax.a.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 9dc92c5f2d74fc0ac7f95f4c8dcf9c3b27035fd9506b15337dc9288e916a5aba
+Publication date modified: 2023-11-23
+PDF pages: 24,32 of 90
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 90 ---
+
+(ii) the amount added under
+section 120.31 of the federal Act for
+the purpose of computing the
+individual’s tax payable under Part I
+of the federal Act for the taxation
+year; and
+(iii) the amount added under section 40
+of the federal rules for the purpose
+of computing the individual’s tax
+payable under Part I of the federal
+Act for the taxation year.
+SNWT 2001,c.12,s.4.
+la loi fédérale pour l’année
+d’imposition,
+(ii) le montant ajouté en application de
+l’article 120.31 de la loi fédérale
+aux fins du calcul de l’impôt
+payable du particulier en vertu de la
+partie I de la loi fédérale pour
+l’année d’imposition,
+(iii) le montant ajouté en application de
+l’article 40 des règles fédérales aux
+fins du calcul de l’impôt payable du
+particulier en vertu de la partie I de
+la loi fédérale pour l’année
+d’imposition.
+LTN-O 2001, ch. 12, art. 4.
+Application 2.13. (1) Subsection (2) applies to sections 2.17
+and 2.18, paragraph 2.2(c), section 2.23 and
+paragraph 2.24(1)(c).
+2.13. (1) Le paragraphe (2) s’applique aux
+articles 2.17 et 2.18, à l’alinéa 2.2c), à l’article 2.23 et
+à l’alinéa 2.24(1)c).
+Application
+Annual
+adjustment
+after 2001
+(2) For the purpose of computing the tax payable
+by an individual for a taxation year after 2001, each
+amount expressed in dollars in a provision to which
+this subsection applies shall be adjusted so that the
+amount to be used under that provision for the taxation
+year is the total of
+(a) the amount that would, but for
+subsection (5), be the amount to be used
+under that provision for the preceding
+taxation year; and
+(b) the product obtained by multiplying
+(i) the amount referred to in
+paragraph (a), by
+(ii) the amount, adjusted in the manner
+that may be prescribed by federal
+regulations and rounded to the
+nearest one-thousandth, or, if the
+result obtained is equidistant from
+two consecutive one-thousandths, to
+the higher one-thousandth, that is
+determined by the formula
+A/B 1
+where
+(A) A is the Consumer Price Index
+for the 12-month period that
+ended on September 30 of the
+year preceding that year, and
+(B) B is the Consumer Price Index
+for the 12-month period
+preceding the period referred
+to in clause (A).
+(2) Aux fins du calcul de l’impôt payable par un
+particulier pour une année d’imposition postérieure à
+2001, les sommes exprimées en dollars dans une
+disposition visée par le présent paragraphe sont
+rajustées de façon que la somme applicable pour
+l’année d’imposition selon cette disposition soit égale
+au total des montants suivants :
+a) le montant qui, sans le paragraphe (5),
+serait applicable selon cette disposition
+pour l’année d’imposition précédente;
+b) le produit des montants suivants :
+(i) le montant visé à l’alinéa a),
+(ii) le résultat du calcul suivant, rajusté
+de la manière prévue par règlement
+fédéral et arrêté à la troisième
+décimale, les résultats ayant au
+moins cinq en quatrième décimale
+étant arrondis à la troisième
+décimale supérieure :
+A/B 1
+où :
+(A) A représente l’indice des prix à
+la consommation à l’égard de
+la période de 12 mois se
+terminant le 30 septembre
+précédant l’année,
+(B) B représente l’indice des prix à
+la consommation à l’égard de
+la période de 12 mois qui
+précède la période visée à la
+division (A).
+Rajustement
+annuel après
+2001
+21
+
+--- PDF page 32 of 90 ---
+
+LTN-O 2021, ch. 3, art. 2.
+Pension credit 2.21. (1) For the purpose of computing the tax payable
+under this Part for a taxation year by an individual who
+was resident in the Northwest Territories on the last
+day of the taxation year, there may be deducted an
+amount determined by the formula
+A x B
+where
+(a) A is the appropriate percentage for the
+year; and
+(b) B is the lesser of
+(i) $1,000, and
+(ii) the amount that is determined under
+paragraph (b) of the description of
+B in subsection 118(3) of the
+federal Act and used in computing
+the individual’s deduction under
+that subsection for the taxation year.
+2.21. (1) Aux fins du calcul de l’impôt payable en
+vertu de la présente partie pour une année d’imposition
+par un particulier qui était résident des Territories du
+Nord-Ouest le dernier jour de l’année d’imposition, un
+montant calculé suivant la formule suivante peut être
+déduit :
+A x B
+où :
+a) A représente le taux de base pour
+l’année;
+b) B représente le moins élevé des montants
+suivants :
+(i) 1 000 $,
+(ii) le montant fixé en vertu de
+l’alinéa b) de la description de B au
+paragraphe 118(3) de la loi fédérale
+et utilisé dans le calcul de la
+déduction du particulier en vertu de
+ce paragraphe pour l’année
+d’imposition.
+Crédit pour
+pension
+Application of
+federal Act (2) Subsections 118(7) and (8) of the federal Act
+apply for the purposes of this section. SNWT 2001,
+c.12,s.4; SNWT 2019,c.20,s.2; SNWT 2021,c.3,s.3.
+(2) Les paragraphes 118(7) et (8) de la loi
+fédérale s’appliquent aux fins du présent article.
+LTN-O 2001, ch. 12, art. 4; LTN-O 2019, ch. 20,
+art. 2; LTN-O 2021, ch. 3, art. 3.
+Application de
+la loi fédérale
+Charitable
+donations
+credit
+2.22. For the purpose of computing the tax payable
+under this Part by an individual for a taxation year, if
+the individual is entitled to a deduction under
+subsection 118.1(3) of the federal Act for the year,
+there may be deducted an amount determined by the
+formula
+(A x B) + [C x (D - B)]
+where
+(a) A is the appropriate percentage for the
+year;
+(b) B is the lesser of $200 and the amount
+determined for D;
+(c) C is the highest percentage for the year;
+and
+(d) D is the amount of the individual’s total
+gifts used to determine the deducted
+amount under section 118.1 of the federal
+Act by the individual for the year.
+SNWT 2008,c.16,s.2.
+2.22. Aux fins du calcul de l’impôt payable en vertu
+de la présente partie par un particulier pour une année
+d’imposition, si le particulier a droit à une déduction
+en vertu du paragraphe 118.1(3) de la loi fédérale pour
+l’année, un montant qui est calculé suivant la formule
+suivante peut être déduit :
+(A x B) + [C x (D - B)]
+où :
+a) A représente le taux de base pour
+l’année;
+b) B représente le moins élevé de 200 $ et
+du montant déterminé pour D;
+c) C représente le taux le plus élevé pour
+l’année;
+d) D représente le montant total des dons du
+particulier pour l’année et ce montant est
+utilisé pour calculer le montant déduit par
+le particulier en vertu de l’article 118.1
+de la loi fédérale pour l’année.
+LTN-O 2008, ch. 16, art. 2.
+Crédit pour
+dons de
+bienfaisance
+29

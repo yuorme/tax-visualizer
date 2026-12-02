@@ -1,0 +1,126 @@
+Title: CRA T4032NB, New Brunswick indexation for 2026
+URL: https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/tx/bsnss/tpcs/pyrll/t4032/2026/t4032-nb-1-26e.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 2e55fa6874cac8062b00523990abe87646fb8e752caf2099fd999288226d8c98
+Publication date modified: 2025-12-22
+PDF pages: 6-7 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 15 ---
+
+A-5
+Tax rates and income thresholds
+For 2026, the federal tax rates and income thresholds are:
+Chart 1 – 2026 Federal tax rates and income thresholds
+Annual taxable income ($) from Annual taxable income ($) to Federal tax rate, R Constant ($), K
+0.00 58,523.00 0.1400 0
+58,523.01 117,045.00 0.2050 3,804
+117,045.01 181,440.00 0.2600 10,241
+181,440.01 258,482.00 0.2900 15,685
+258,482.01 and over 0.3300 26,024
+Canada Employment Amount
+The non-refundable tax credit for CEA is built into the federal payroll deductions tables. The federal CEA is the lesser of:
+◼ $1,501 and
+◼ the individual’s employment income for the year
+The maximum annual non-refundable tax credit is $210.14.
+Pension income is not eligible for this credit. If you are paying pension income, use the PDOC to calculate the tax deduction.
+Basic personal amounts
+The federal personal amounts for 2026 are:
+Maximum basic personal amount ($) Minimum basic personal amount ($)
+16,452 14,829
+For more detailed information on the personal amounts, go to Form TD1.
+New Brunswick tax for 2026
+New Brunswick indexing for 2026
+For 2026, the provincial income thresholds and the personal amounts have been indexed. They have been changed based on changes in
+the consumer price index.
+The indexing factor for January 1, 2026, is 2.0%. The tax credits corresponding to the claim codes in the tables have been indexed
+accordingly. Employees will automatically receive the indexing increase, whether or not they file Form TD1NB, 2026 New Brunswick
+Personal Tax Credits Return.
+
+--- PDF page 7 of 15 ---
+
+A-6
+Tax rates and income thresholds
+For 2026, the New Brunswick tax rates and income thresholds are:
+Chart 2 – 2026 New Brunswick tax rates and income thresholds
+Annual taxable income ($) from Annual taxable income ($) to Provincial tax rate, V Constant ($), KP
+0.00 52,333.00 0.0940 0
+52,333.01 104,666.00 0.1400 2,407
+104,666.01 193,861.00 0.1600 4,501
+193,861.01 and over 0.1950 11,286
+Basic personal amounts
+For 2026, the New Brunswick non-refundable basic personal tax credit is $13,664.
+For more detailed information on the personal amounts, go to Form TD1NB, 2026 New Brunswick Personal Tax Credits Return.
+Canada Pension Plan (CPP) and Employment Insurance (EI)
+CPP contributions for 2026
+CPP
+Year’s Maximum
+Pensionable
+Earnings (YMPE)
+Basic Exemption
+Year’s Maximum
+Contributory Earnings
+(YMCE)
+Employee and
+Employer
+Contribution
+Rate
+Maximum
+Employee and
+Employer
+Contribution
+CPP base
+contribution 74,600.00 3,500.00 71,100.00
+0.0495 3,519.45
+First additional
+CPP contribution 0.0100 711.00
+CPP contribution* 74,600.00 3,500.00 71,100.00 0.0595 4,230.45
+*CPP base and first additional contributions are included in the CPP contributions.
+Second additional CPP contribution for 2026
+Year’s Maximum
+Pensionable
+Earnings (YMPE)
+Year’s Additional
+Maximum
+Pensionable
+Earnings (YAMPE)
+Pensionable earnings
+subject to Second
+Additional
+Contribution
+Second
+Additional
+Employee and
+Employer
+Contribution
+Rate
+Maximum Second
+Additional
+Employee and
+Employer
+Contribution
+Second additional
+CPP contribution 74,600.00 85,000.00 10,400.00 0.0400 416.00
+You stop deducting CPP and CPP2 (if applicable) when the employee reaches their maximum annual contribution for the year. For more
+information, visit canada.ca/payroll.
+Note
+As an employer, you must remit the employer’s and employee’s share of the CPP and CPP2 contributions.
+EI premiums for 2026
+EI
+Maximum Annual
+Insurable
+Earnings
+Employee
+Contribution Rate
+Employer
+Contribution Rate
+Maximum Annual
+Employee
+Premium
+Maximum Annual
+Employer
+Premium
+Canada
+except QC 68,900.00 0.0163 0.02282 1,123.07 1,572.30
+You stop deducting EI when the employee reaches their maximum annual premium. For more information, visit canada.ca/payroll.

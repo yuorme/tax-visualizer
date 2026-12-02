@@ -1,0 +1,142 @@
+Title: Manitoba Minor Amendments and Corrections Regulation, 2025, s. 113
+URL: https://web2.gov.mb.ca/laws/regs/annual/2025/115.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 3a93d76c6c5cffd367f34184cd4615511f4def7d44a133824c6aa0cdba1c539f
+Publication date modified: 2025-12-12
+PDF pages: 68-69 of 78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 68 of 78 ---
+
+111(2) Section 1 is amended in the definition
+" i n t e r e s t " b y a d d i n g " , M a n i t o b a
+Regulation 73/2010" at the end.
+111(2) La définition d'« intérêt » figurant
+à l'article 1 est modifiée par adjonction, à la fin,
+de « , R.M. 73/2010 ».
+111(3) Clause 24.1(a) is amended by striking
+out "The Employment and Income Assistance Act"
+and substituting "The Manitoba Assistance Act".
+111(3) L'article 24.1 est modifié par
+substitution, à « Loi sur l'aide à l'emploi ou au
+revenu », de « Loi sur les allocations d'aide
+du Manitoba ».
+111(4) Form 7 in the Schedule is amended
+by striking out "Termination for domestic violence
+or stalking" and substituting "Termination for
+household, domestic or sexual violence or stalking".
+111(4) La formule 7 figurant à l'annexe est
+modifiée par substitution, à « Résiliation pour
+cause de violence familiale ou de harcèlement
+criminel », de « Résiliation pour cause de violence
+familiale ou subie par le locataire, de violence
+à caractère sexuel ou de harcèlement criminel ».
+THE SAFER COMMUNITIES AND
+NEIGHBOURHOODS ACT
+LOI VISANT À ACCROÎTRE LA
+SÉCURITÉ DES COLLECTIVITÉS
+ET DES QUARTIERS
+Manitoba Regulation 28/2002 amended
+112 Clause 2(e) of the Safer Communities
+and Neighbourhoods Regulation, Manitoba
+Regulation 28/2002, is amended by striking out
+"The Vulnerable Persons Living with a Mental
+Disability Act" and substituting "The Adults Living
+with an Intellectual Disability Act".
+Modification du R.M. 28/2002
+112 L'alinéa 2e) du Règlement visant
+à accroître la sécurité des collectivités et des
+quartiers, R.M. 28/2002, est modifié par
+substitution, à « Loi sur les personnes vulnérables
+ayant une déficience mentale », de « Loi sur les
+adultes ayant une déficience intellectuelle ».
+THE SOCIAL SERVICES
+ADMINISTRATION ACT
+LOI SUR LES
+SERVICES SOCIAUX
+Manitoba Regulation 65/90 amended
+113(1) The Income Supplement for Persons
+Eligible for Old Age Security Benefits, (55
+PLUS) Regulation, Manitoba Regulation 65/90, is
+amended by this section.
+Modification du R.M. 65/90
+113(1) Le présent article modifie le
+Règlement sur le supplément de revenu à
+l'intention des personnes âgées de 55 ans et
+plus qui sont admissibles aux prestations de
+sécurité de la vieillesse, R.M. 65/90.
+113(2) Clause 1.1(a) is amended by striking
+out "The Employment and Income Assistance Act"
+and substituting "The Manitoba Assistance Act".
+113(2) L'alinéa 1.1a) est modifié par
+substitution, à « Loi sur l'aide à l'emploi et au
+revenu », de « Loi sur les allocations d'aide
+du Manitoba ».
+68
+
+--- PDF page 69 of 78 ---
+
+113(3) Subsection 2(3) of the French version
+is amended in the first column of the table by
+striking out "le plus près" and substituting
+"supérieur".
+113(3) La première colonne du tableau
+figurant au paragraphe 2(3) de la version
+française est modifiée par substitution, à « le plus
+près », de « supérieur ».
+Manitoba Regulation 484/88 R amended
+114 Section 1 of the Residential Care
+Facilities Licensing Regulation, Manitoba
+Regulation 484/88 R, is amended in the
+definition "mental disability" by striking out
+"The Vulnerable Persons Living with a Mental
+Disability Act" and substituting "The Adults Living
+with an Intellectual Disability Act".
+Modification du R.M. 484/88 R
+114 La définition de « déficience
+mentale » figurant à l'article 1 du Règlement sur
+la délivrance de permis aux établissements de
+soins en résidence, R.M. 484/88 R, est modifiée
+par substitution, à « Loi sur les personnes
+vulnérables ayant une déficience mentale », de
+« Loi sur les adultes ayant une déficience
+intellectuelle ».
+THE SURVEYS ACT LOI SUR L'ARPENTAGE
+Manitoba Regulation 500/88 amended
+115(1) The Survey of Mining Claims
+Regulation, Manitoba Regulation 500/88, is
+amended by this section.
+Modification du R.M. 500/88
+115(1) Le présent article modifie le
+Règlement sur l'arpentage des claims miniers,
+R.M. 500/88.
+115(2) Section 1 is amended by replacing the
+definitions "Director of Surveys" and "mining
+claim" with the following:
+"Director of Surveys" means a surveyor
+designated as the Director of Surveys under
+Part II of The Surveys Act; (« directeur des
+Levés »)
+"mining claim" means a claim as defined in The
+Mines and Minerals Act. (« claim minier »)
+115(2) L'article 1 est modifié par
+substitution, aux définitions de « claim minier »
+et de « directeur des Levés », de ce qui suit :
+« claim minier » Claim au sens de la Loi sur les
+mines et les minéraux. ("mining claim")
+« directeur des Levés » Arpenteur-géomètre
+désigné à titre de directeur des Levés aux termes
+de la partie II de la Loi sur l'arpentage. ("Director
+of Surveys")
+115(3) Clause 2(b) is amended by striking
+out everything after "described as the" and
+substituting ""unsurveyed territory" in the Mineral
+Disposition and Mineral Lease Regulation, 1992,
+Manitoba Regulation 64/92.*".
+115(3) L'alinéa 2b) est modifié par
+substitution, au passage qui suit « zone », de
+« décrite comme étant un « territoire non arpenté »
+au Règlement de 1992 sur les aliénations minières
+et les baux miniers, R.M. 64/92.* ».
+Insert Date 69

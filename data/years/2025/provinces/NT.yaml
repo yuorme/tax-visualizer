@@ -36,13 +36,18 @@ propertyRelief:
     scope: municipal
     # Principal residence and sole ownership assumed; co-ownership control overrides the ownership assumption.
     estimated: true
-    params: {seniorAge: 65, municipalRate: 0.5, municipalMaximum: 1000, territorialMatch: 1}
+    params:
+      seniorAge: 65
+      municipalRate: 0.5
+      municipalMaximum: 1000   # not indexed (Yellowknife By-law 4207, s. 8)
+      territorialMatch: 1   # not indexed (Senior Citizens and Disabled Persons Property Tax Relief Act, s. 3(1))
 
 sources:
   - {label: "Yellowknife By-law 5108, 2025 Municipal Tax Levy (residential 6.99 mills; archived)", url: "http://web.archive.org/web/20260310101323id_/https://www.yellowknife.ca/Bylaws/Bylaw/Download/60b25a1a-e2c5-48b5-9d6b-83f2450d4995"}
   - {label: "Yellowknife By-law 5109, 2025 School Tax Levy (residential 3.30 mills; archived)", url: "http://web.archive.org/web/20260310090633id_/https://www.yellowknife.ca/Bylaws/Bylaw/Download/a2b7e312-907d-4727-ad6d-f8c7e2d39ba3"}
   - {label: "CONSOLIDATION OF", url: "https://www.yellowknife.ca/sites/default/files/bylaws/6d2daf6e-ba0b-46ea-9077-ca152d7c1b47.pdf"}
   - {label: "Senior Citizens and Disabled Persons Property Tax Relief Act", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-and-disabled-persons-property-tax-relief/senior-citizens-and-disabled-persons-property-tax-relief.a.pdf"}
+  - {label: "Northwest Territories Income Tax Act, ss. 2.13 and 2.21 (fixed pension amount)", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/income-tax/income-tax.a.pdf"}
   - {label: "Yellowknife 2025 property-tax guide, section 4 (annual senior relief)", url: "https://www.yellowknife.ca/media/1103"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
   - {label: "Social assistance payments – Personal income tax", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-145-social-assistance-payments.html"}
@@ -126,7 +131,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 8727, threshold: 45522, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}   # not indexed (NWT Income Tax Act, ss. 2.13 and 2.21)
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
@@ -135,7 +140,7 @@ seniorSupplements:
   - program: territorial-senior-supplement
     name: Northwest Territories Senior Citizen Supplementary Benefit
     params:
-      monthly: 196
+      monthly: 196   # not indexed (NWT Amount of Benefit Regulations, s. 1)
     reporting:
       kind: t5007
       exemptThrough: 0

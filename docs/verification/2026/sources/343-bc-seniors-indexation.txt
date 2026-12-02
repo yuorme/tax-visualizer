@@ -1,0 +1,74 @@
+Title: B.C. Office of the Seniors Advocate, Monitoring Seniors Services 2025 Report, p. 56
+URL: https://www.seniorsadvocatebc.ca/app/uploads/sites/4/2026/03/report-monitoring-seniors-services-2025.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: b3c1b2b4b973c81f39a57c1c84c44c1f2944c09d2515ec7b09608a72a95a46d2
+Publication date modified: 2026-03-25
+PDF pages: 58 of 80
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 58 of 80 ---
+
+56OFFICE OF THE SENIORS ADVOCATE | MONITORING SENIORS SERVICES 2025 REPORT
+As of October 2025, for seniors aged 65 to 74 years,
+the maximum payment is $740.90 per month and for
+seniors aged 75 and over, the maximum payment is
+$814.10 per month, a 2% increase over the same time
+last year for both age groups. OAS is indexed quarterly
+based on the change in the CPI from the previous
+quarter, but payments are not reduced if the average CPI
+decreases. OAS can be deferred up to age 70 to increase
+the benefit amount. Each month of deferral increases
+the payment by 0.6%, up to a maximum of 36% after 5
+years.
+In March 2025, 1,045,035 seniors in B.C. received OAS, a
+3% increase over the same time last year and 17% from
+March 2020.
+SOURCE(S): 75, 76
+GIS is a monthly non-taxable benefit paid to OAS
+pension recipients who have low incomes and live in
+Canada. A single senior whose annual income (excluding
+OAS) is below $22,440 is eligible to receive some
+amount of GIS. As of October 2025, the maximum
+monthly amount is $1,105.43, a 2% increase over the
+same time last year and 21% increase from October
+2020.
+In March 2025, 344,449 seniors in B.C. received GIS, a
+2% increase from March 2024 and 26% increase from
+March 2020. If OAS is deferred, an individual is not
+eligible for GIS during the deferment.
+SOURCE(S): 75, 77
+The BCSS is a monthly provincial top-up to the federal
+OAS and GIS. The supplement payment is calculated
+on the amount of federal GIS received. The BCSS is not
+indexed to inflation and has not increased since April
+2021 when the maximum monthly benefit increased to
+$99.30 for a single senior. Single seniors with an annual
+income, including OAS and GIS, below $24,447.95 (65 to
+74 years) or $25,326.35 (aged 75 plus) may be eligible to
+receive a pro-rated amount of the maximum BCSS. Note
+these figures are estimates of annual income eligibility
+based on October 2025 rates.
+As of December 2024, approximately 96,800 seniors
+received the BCSS, a level similar to the previous year
+and a 47% increase since 2019.
+SOURCE(S): 76, 78
+To illustrate the level of financial support available,
+between October and December 2025, low-income
+single seniors in B.C. could receive up to $1,945.63 per
+month (65 to 74 years) or up to $2,018.83 per month
+(aged 75 plus) in federal and provincial income supports.
+This represents a 2% increase over the same period last
+year.
+SOURCE(S): 75, 76
+SOURCE(S): 75, 76
+$99
+TOTAL B.C.
+$1,946$1,105
+$741
+GIS
+OAS
+BC SENIOR’S SUPPLEMENT
+FEDERAL AND PROVINCIAL INCOME SUPPORTS
+MONTHLY INCOME SUPPLEMENTS FOR SINGLE LOW-INCOME
+SENIORS, 65 TO 74, 2025

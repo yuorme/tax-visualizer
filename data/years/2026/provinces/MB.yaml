@@ -1,14 +1,14 @@
 code: MB
 name: Manitoba
 order: 5
-bracketsFrozenSince: 2025   # Manitoba's 2025 and 2026 budgets keep the limits unindexed
+bracketsFrozenSince: 2025   # S.M. 2025, c. 48, s. 14 repealed bracket indexation from 2025
 brackets:
   - [47000, 0.108]
   - [100000, 0.1275]
   - [.inf, 0.174]
-basicPersonalAmount: {max: 15780, min: 0, from: 200000, to: 400000}
+basicPersonalAmount: {max: 15780, min: 0, from: 200000, to: 400000}   # not indexed (Manitoba Income Tax Act, s. 4.6(3)(c), (3.0.1) and (3.1))
 dividendTaxCredit: {eligible: 0.08, nonEligible: 0.007835}
-spouseAmount: {max: 9134, threshold: 0}
+spouseAmount: {max: 9134, threshold: 0}   # not indexed (Manitoba Income Tax Act, s. 4.6(5))
 familyTaxBenefit:
   program: mb-family-tax-benefit
   claimant: higher-net-income
@@ -19,7 +19,7 @@ familyTaxBenefit:
   # 2026 return forms are not yet published. The TD1 worksheet's "born in 2004" is not a verified filing cutoff.
   # Act s. 4.6(16.1)(b) requires eligible-individual status at any time; assume it existed before age 18.
   estimated: true
-  params: {basic: 2065, dependant: 2065, child: 2752, reductionRate: 0.09, childThrough: 18}
+  params: {basic: 2065, dependant: 2065, child: 2752, reductionRate: 0.09, childThrough: 18}   # not indexed (Manitoba Income Tax Act, s. 4.6(16.1)(a)–(b))
 salesTax: {rate: 0.12, label: "5% GST + 7% RST"}
 # Derived, as for 2024: Winnipeg School Division (13.372 municipal + 15.994 school) mills x 45% portion / 1000.
 propertyTax: {rate: 0.0132147, city: Winnipeg, estimated: true}
@@ -43,16 +43,17 @@ propertyRelief:
     program: mb-senior-school-tax-rebate
     scope: provincial
     estimated: true   # on a default-city bill it reads the estimated school tax
-    params: {seniorAge: 65, max: 235, rate: 0.01, threshold: 40000}   # MB479 lines 38-44; nil at family income 63,500
+    params: {seniorAge: 65, max: 235, rate: 0.01, threshold: 40000}   # not indexed (Manitoba Income Tax Act, s. 5.5.1(2)); see MB479 lines 38-44
   - name: Renters affordability tax credit
     program: mb-renters-affordability-senior
     scope: provincial
     params: {seniorAge: 65, ordinary: 625, seniorMax: 982.14, topUpMax: 357.14, rate: 0.008929}   # S.M. 2025 c.48 ss.21, 52(7)
 sources:
+  - {label: "Manitoba Income Tax Act, C.C.S.M. c. I10, 2026 consolidation", url: "https://web2.gov.mb.ca/laws/statutes/ccsm/i010.php?lang=en"}
   - {label: "City of Winnipeg, 2026 combined mill rates by school division (Winnipeg SD No. 1: 15.994)", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/CombinedMillRates.pdf"}
   - {label: "City of Winnipeg, residential assessment portion percentage rates (45%)", url: "https://assessment.winnipeg.ca/Asmttax/pdfs/rates/CurrentAndHistoricalPortionPercentageRates.pdf"}
   - {label: "The Income Tax Act (Manitoba), ss.5.3-5.6.1", url: "https://web2.gov.mb.ca/laws/statutes/archive/i010(2025-12-31).php?df=2025-11-06"}
-  - {label: "The Budget Implementation and Tax Statutes Amendment Act, 2025, S.M. 2025, c. 48, ss.21 and 52(7)", url: "https://web2.gov.mb.ca/laws/statutes/2025/c04825.php?lang=en"}
+  - {label: "The Budget Implementation and Tax Statutes Amendment Act, 2025, S.M. 2025, c. 48, ss. 14, 18, 21 and 52", url: "https://web2.gov.mb.ca/laws/statutes/2025/c04825.php?lang=en"}
   - {label: "Manitoba Budget 2026 information bulletin 126", url: "https://www.gov.mb.ca/finance/taxation/pubs/bulletins/2026budget.pdf"}
   - {label: "Manitoba M.R. 64/90, quarterly junior benefits and application-quarter commencement", url: "https://web2.gov.mb.ca/laws/regs/current/064-90.php?lang=en"}
   - {label: "Guide T5007 – Return of Benefits", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4115/guide-t5007-return-benefits.html"}
@@ -89,10 +90,10 @@ seniorCredits:
   provisionalRules: true
   age:
     program: age-net-income
-    params: {minimumAge: 65, maximum: 3728, threshold: 27749, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+    params: {minimumAge: 65, maximum: 3728, threshold: 27749, reductionRate: 0.15}   # not indexed (Manitoba Income Tax Act, s. 4.6(4))
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}   # not indexed (Manitoba Income Tax Act, s. 4.6(10))
   transfer: schedule2-unused-base
-  familyBenefit: {program: mb-family-senior-terms, params: {minimumAge: 65, own: 2065, spouse: 2065}}
+  familyBenefit: {program: mb-family-senior-terms, params: {minimumAge: 65, own: 2065, spouse: 2065}}   # not indexed (Manitoba Income Tax Act, s. 4.6(16.1)(d), (h))
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
 # Estimated entries: see docs/verification/21-provincial-supplements.md for explicit derivations.
@@ -101,7 +102,7 @@ seniorSupplements:
     name: Manitoba 55 PLUS
     params:
       minimumAge: 55
-      single:
+      single:   # not indexed (M.R. 65/90, s. 2, as enacted by M.R. 128/2008); final boundary is last upper bound + $0.01
         - [0, 161.8]
         - [24, 157.5]
         - [48, 153.1]
@@ -138,7 +139,7 @@ seniorSupplements:
         - [792, 18.3]
         - [816, 13.9]
         - [840, 0]
-      couple:
+      couple:   # not indexed (M.R. 65/90, s. 2, as enacted by M.R. 128/2008); final boundary is last upper bound + $0.01
         - [0, 173.9]
         - [48, 169.6]
         - [96, 165.2]
@@ -178,7 +179,7 @@ seniorSupplements:
         - [1728, 17.3]
         - [1776, 13]
         - [1824, 0]
-      neither:
+      neither:   # not indexed (M.R. 65/90, s. 2, as enacted by M.R. 128/2008); final boundary is last upper bound + $0.01
         - [0, 161.8]
         - [48, 148.8]
         - [96, 135.7]
@@ -192,7 +193,7 @@ seniorSupplements:
         - [480, 31.3]
         - [528, 18.3]
         - [576, 0]
-      allowance:
+      allowance:   # not indexed (M.R. 65/90, s. 2, as enacted by M.R. 128/2008); final boundary is last upper bound + $0.01
         - [0, 173.9]
         - [48, 171.7]
         - [96, 169.5]
@@ -270,9 +271,9 @@ seniorSupplements:
         - [3552, 12.9]
         - [3600, 10.7]
         - [3648, 0]
-      offsetRounding: 4
-      offsetExtra: 47.99
-      juniorSingle:
+      offsetRounding: 4   # not indexed (M.R. 65/90, s. 2(3), as enacted by M.R. 128/2008)
+      offsetExtra: 47.99   # not indexed (M.R. 65/90, s. 2(3), as enacted by M.R. 128/2008)
+      juniorSingle:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is last upper bound + $0.01
         - [0, 647.2]
         - [8930.41, 630]
         - [8954.41, 612.4]
@@ -309,7 +310,7 @@ seniorSupplements:
         - [9698.41, 73.2]
         - [9722.41, 55.6]
         - [9746.41, 0]
-      juniorCouple:
+      juniorCouple:   # not indexed (M.R. 64/90, s. 4, as enacted by M.R. 129/2008); final boundary is last upper bound + $0.01
         - [0, 695.6]
         - [14479.21, 678.4]
         - [14527.21, 660.8]
@@ -350,7 +351,7 @@ seniorSupplements:
         - [16207.21, 52]
         - [16255.21, 0]
       employmentExpenseRate: 0.2
-      employmentExpenseMax: 500
+      employmentExpenseMax: 500   # not indexed (M.R. 64/90, s. 3(b))
     # Original enacted tables; floor negative offsets and pay zero outside tables. Use administered junior terminal band; assume first eligible quarter.
     estimated: true
     reporting:
@@ -358,7 +359,7 @@ seniorSupplements:
       exemptThrough: 0
   - program: mb-senior-personal-credit
     name: Manitoba personal tax credit (senior household)
-    params:
+    params:   # not indexed (Manitoba Income Tax Act, s. 5.7(2)(a), (b), (d), (e))
       minimumAge: 65
       adult: 195
       senior: 113

@@ -57,6 +57,7 @@ childBenefit:
 credits:
   - name: NL income supplement
     program: nl-income-supplement
+    # not indexed: NLR 32/16 s. 3(a) sets the ordinary supplement. Section 3.1 indexes only s. 3(c).
     params: {base: 254, extraMax: 266, extraRate: 0.0532, extraFrom: 15000, couple: 69, child: 231, rate: 0.09, threshold: 40000}
 childcareCredit:
   name: Newfoundland and Labrador child care amount
@@ -68,6 +69,7 @@ sources:
   - {label: "Government of Newfoundland and Labrador, annual child-benefit maxima from July 2026", url: "https://www.gov.nl.ca/sswb/income-support/child/"}
   - {label: "NLR 18/26, s. 3 (2025 and 2026 low-income tax reduction amounts)", url: "https://www.assembly.nl.ca/Legislation/sr/regulations/rc260018.htm"}
   - {label: "1.1% provincial indexation (CRA T4032NL)", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4032-payroll-deductions-tables/t4032nl-july/t4032nl-july-general-information.html"}
+  - {label: "Newfoundland and Labrador Income Tax Act, 2000, ss. 6.1, 9(3) and 34(10) (pension and quarterly payment threshold)", url: "https://www.assembly.nl.ca/legislation/sr/statutes/i01-1.htm"}
   - {label: "St. John's, 2026 tax rates and seniors' 25% reduction (water charged separately)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/tax-rates/"}
   - {label: "St. John's, seniors' tax reductions (GIS or Allowance for the Survivor)", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/seniors-tax-reductions/"}
   - {label: "Amounts that are not reported or taxed", url: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/amounts-that-taxed.html"}
@@ -103,6 +105,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 7142, threshold: 39138, reductionRate: 0.15}
+  # not indexed: Income Tax Act, 2000, s. 9(3) sets the $1,000 cap outside s. 6.1 indexation.
   pension: {program: federal-pension-capped, params: {maximum: 1000}}
   transfer: schedule2-unused-base
 
@@ -115,27 +118,27 @@ seniorSupplements:
       firstHalfAge: 66
       secondHalfAge: 65
       rate: 0.1166
-      smallPayment: 10
+      smallPayment: 10  # not indexed: Income Tax Act, 2000, s. 34(10) sets the quarterly payment threshold.
       schedules:
         - maximum: 1551
           threshold: 30078
-          ordinaryBase: 254
-          ordinaryExtra: 266
+          ordinaryBase: 254  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryExtra: 266  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
           ordinaryExtraRate: 0.0532
-          ordinaryExtraFrom: 15000
-          ordinarySpouse: 69
-          ordinaryChild: 231
-          ordinaryThreshold: 40000
+          ordinaryExtraFrom: 15000  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinarySpouse: 69  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryChild: 231  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryThreshold: 40000  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
           ordinaryRate: 0.09
         - maximum: 1882
           threshold: 30409
-          ordinaryBase: 254
-          ordinaryExtra: 266
+          ordinaryBase: 254  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryExtra: 266  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
           ordinaryExtraRate: 0.0532
-          ordinaryExtraFrom: 15000
-          ordinarySpouse: 69
-          ordinaryChild: 231
-          ordinaryThreshold: 40000
+          ordinaryExtraFrom: 15000  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinarySpouse: 69  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryChild: 231  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
+          ordinaryThreshold: 40000  # not indexed: NLR 32/16, ss. 3(a) and 3.1.
           ordinaryRate: 0.09
     # Round the calendar-year formula total to cents; administrative cent convention is unverified. Reconcile combined small-payment timing.
     estimated: true

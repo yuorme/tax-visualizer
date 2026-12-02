@@ -1,0 +1,159 @@
+Title: Saskatchewan 2026–27 Budget
+URL: https://budget.saskatchewan.ca/f/47i547mqkjc4xevocxv2v7hr9ptn36/2026-27-Budget-Document-WEB.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: f60de1b36c40e2384c54e559403744b0bee9336bb2abc51c21f458282554cc1b
+Publication date modified: 2026-03-18
+PDF pages: 42-43 of 78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 42 of 78 ---
+
+2026-27 Budget | Revenue Initiatives40
+Introduction
+The 2026-27 Budget introduces several new and
+expanded revenue initiatives to help support
+affordability for Saskatchewan residents, incentivize
+investment into the province and promote growth
+in the economy, while also ensuring Saskatchewan
+receives fair and consistent taxation revenue.
+The following is a summary of the tax and revenue
+measures announced in the 2026-27 Budget. For
+further information regarding these initiatives, please
+contact the responsible ministry/authority and
+consult the enacting legislation and regulations.
+Supporting Saskatchewan residents
+Saskatchewan is the most affordable province to live
+in Canada for a family of four, when taxes, utilities and
+housing costs are considered. However, like the rest of
+the country, cost of living pressures are still being felt
+in the province.
+To assist with the cost of living pressures, the policy of
+removing the federal carbon tax charge on SaskPower
+customers continues in 2026-27, which will save
+Saskatchewan residents, farms, hospitals, schools and
+businesses a combined estimated $500 million on
+their electricity bills this year.
+The Government of Saskatchewan also continues to
+implement initiatives that make life in the province more
+affordable, including indexing the personal income
+tax system, which protects taxpayers from automatic
+tax increases resulting from inflation. As a result of
+indexation, Saskatchewan taxpayers will save $42 million
+on their 2026 income taxes compared to 2025.
+To further help alleviate affordability pressures,
+the Government of Saskatchewan introduced The
+Saskatchewan Affordability Act in December 2024.
+In addition to other initiatives, the act implemented
+13 affordability commitments through the 2025-26
+Budget to reduce the tax burden on Saskatchewan
+residents and businesses. The 2026-27 budget marks
+the second year of Saskatchewan’s four-year personal
+income tax reduction plan, which will see residents
+continuing to benefit from increased savings.
+Income tax credits
+Saskatchewan residents will continue to experience
+tax savings as a result of increased personal income
+tax credits.
+Through The Saskatchewan Affordability Act, the basic
+personal exemption, spousal and equivalent-to-spouse
+exemption, dependent child exemption and senior
+supplementary amounts were each increased by $500
+in 2025. These tax credits are being further increased
+by the same amount in each of the next three taxation
+years (2026, 2027 and 2028). This is over and above the
+annual indexation increases to these credit amounts.
+The basic personal exemption amount is a non-
+refundable tax credit that provides a full reduction
+from provincial income tax to all individuals with
+taxable income below $20,381 in 2026 (up from $19,491
+in 2025), and an equivalent reduction to taxpayers with
+taxable income above that. The personal exemption
+amount is forecast to increase to $22,214 by 2028.
+The spousal and equivalent-to-spouse exemption
+amount is a non-refundable tax credit that can be
+claimed by an individual who, at any time in the year,
+supported their spouse or equivalent whose net
+income was less than their basic personal amount –
+$20,381 in 2026 (up from $19,491 in 2025). The spousal
+and equivalent-to-spouse exemption amount is
+forecast to increase to $22,214 by 2028.
+The dependent child exemption amount is a non-
+refundable tax credit that can be claimed by those who
+have a dependent child under the age of 18 living with
+them. In 2026, the dependent child exemption amount
+Revenue Initiatives
+
+--- PDF page 43 of 78 ---
+
+Revenue Initiatives | 2026-27 Budget41
+will be $8,358 per child (up from $7,704 in 2025) which
+is forecast to increase to $9,706 by 2028.
+The senior supplementary amount is a non-refundable
+tax credit that can be claimed by those aged 65 and
+older. The 2026 amount will be $2,569 (up from $2,028
+in 2025), which is forecast to increase to $3,682 by 2028.
+Upon full implementation of the four-year personal
+income tax reduction, approximately 54,000 residents
+will no longer be paying provincial income tax; this
+is in addition to the approximately 112,000 residents
+removed from the tax rolls through the major personal
+income tax reforms implemented in 2008 and 2011.
+Saskatchewan Low-Income
+Tax Credit enhancement
+To provide additional relief to Saskatchewan residents
+with low and modest incomes, the Saskatchewan
+Low-Income Tax Credit was enhanced by five per cent
+in 2025. The low-income tax credit will be enhanced
+by another five per cent in 2026, followed by annual
+five per cent increases for the next two years. These
+increases are in addition to annual indexation.
+A qualifying family of four can receive an annual
+benefit of up to $1,282 for 2026 (up from $1,196 in
+2025). The benefit amount is forecast to grow to
+$1,469 in 2028.
+This credit benefits approximately 300,000
+households every year. The total anticipated savings
+for households that qualify for the Saskatchewan
+Low-Income Tax Credit is $194 million in 2026-27.
+Volunteer First Responders’ tax credits
+Saskatchewan communities, particularly in rural
+areas, rely on volunteers to respond to emergency
+situations. These volunteers put themselves at risk
+to protect the safety and well-being of people across
+Saskatchewan, and to respond to mass tragedies.
+To recognize the selfless and important services
+provided by volunteers, tax credits were introduced
+during the 2019-20 Budget for Saskatchewan’s
+volunteer firefighters, search and rescue volunteers
+and volunteer emergency medical first responders.
+Individuals performing at least 200 hours of eligible
+volunteer services in a year, as certified by the
+organization managing the volunteer services,
+are able to claim a $3,000 non-refundable tax credit.
+The 2026-27 Budget announces that the tax credit
+amount will be doubled from $3,000 to $6,000.
+The increase will result in additional Saskatchewan
+personal income tax savings of $1.3 million for
+volunteer first responders annually.
+Building Saskatchewan industry
+Saskatchewan’s tax system offers investment
+incentives that cover a broad range of economic
+sectors including manufacturing and processing,
+innovation and technology, agriculture and
+natural resources.
+Saskatchewan’s economy continues to show
+resilience against challenges being faced globally.
+The province’s growing business environment
+contributes to long-term economic growth, expanded
+job opportunities and a better quality of life for
+Saskatchewan people.
+Recognizing the valuable contributions the varied
+business sectors provide to the well-being of the
+province’s residents, the 2026-27 Budget introduces
+several amended and expanded business incentives to
+help ensure the continued strength of Saskatchewan’s
+world-class industries.
+The following initiatives help build upon existing
+sectors while supporting growth, investment
+attraction and innovation in the province’s economy.
