@@ -1,0 +1,1566 @@
+Title: A Field Guide to the Taxes of Texas
+URL: https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b2205ab0debeeee3bf9b221b3d22f31e29cb7a335972854869cd4d0d25df7a90
+Publication date modified: 2025-12-17
+PDF pages: all 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 17 ---
+
+DECEMBER 2025
+KELLY HANCOCK • ACTING TEXAS COMPTROLLER OF PUBLIC ACCOUNTS
+TAXES OF TEXAS• A FIELD GUIDE •
+
+--- PDF page 2 of 17 ---
+
+2 3K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+A FIELD GUIDE TO THE TAXES OF TEXAS
+Every year, the state of Texas collects billions of dollars in state taxes and
+fees, federal receipts and other sources of revenue. These funds are used to pay for
+all of the responsibilities of the state government, including the education of more
+than 5.5 million public school students and the provision of health insurance for
+about 4.1 million low-income Texans.
+This guide provides an overview of the major Texas state taxes. Read on to:
+• learn how major taxes have contributed to state revenue during the past 10 years;
+• see revenue collections, estimates and allocations on one page; and
+• connect to other, in-depth resources about state taxes and finances.
+The data represented in this report are available in accessible data form (Excel).
+State Tax Revenue By Source
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+TOTAL = $84,197,809,115
+Texas’ total tax revenue increased by 2.8 percent in fiscal 2025,
+to $84.2 billion. Most tax categories saw moderate growth over
+the prior year, with only oil production tax and other taxes
+declining from fiscal 2024.
+% OF
+TAXES SALES AND USE TAXES
+58.3% $49,058,906,717
+M OTOR VEHICLE SALES AND RENTAL TAXES
+8.4% $7,084,998,027
+MOTOR FUEL TAXES
+4.7% $3,918,009,302
+FRANCHISE TAX
+8.4% $7,080,303,603
+OIL PRODUCTION TAX
+6.4% $5,383,668,225
+INSURANCE TAXES
+5.4% $4,508,604,938
+CIGARETTE AND TOBACCO TAXES
+1.3% $1,111,056,045
+NATURAL GAS PRODUCTION TAX
+2.9% $2,479,282,624
+ALCOHOLIC BEVERAGES TAXES
+2.1% $1,791,055,148
+HOTEL OCCUPANCY TAX
+0.9% $787,600,051
+UTILITY TAXES
+0.8% $698,595,079
+OTHER TAXES
+0.4% $295,729,356
+Source: Annual Cash Report 2025, Texas Comptroller
+of Public Accounts
+Note: Percentages may not sum to 100 due to rounding.
+
+--- PDF page 3 of 17 ---
+
+4 5K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+80%
+2021 2022 202320202019201820172016 20252024
+78.4%
+73.7%
+Tax Collections (All Funds, Excluding Trusts) Personal Income
+• Texas imposes a 6.25 percent sales and use tax on
+sales, leases and rentals of goods as well as on taxable
+services such as telecommunications and amusement
+services.
+• Texas taxes motor vehicle sales at a rate of 6.25 percent
+of the sales price minus any trade-in allowance. Motor
+vehicle rentals are taxed at 6.25 percent or 10 percent
+of gross receipts depending on the length of the rental
+contract.
+• Texas’ motor fuel tax rates vary depending on the type
+of fuel; the two most common, gasoline and diesel, are
+taxed at 20 cents per gallon.
+• The state’s franchise tax is imposed on taxable entities,
+such as corporations, banks, limited liability companies
+and certain partnerships doing business in Texas. Of
+the millions of businesses across the state, only about
+131,000 filers usually owe any franchise tax.
+• Texas’ severance taxes are imposed on entities that
+extract nonrenewable natural resources such as oil or
+natural gas. They are levied at rates of 4.6 percent of
+market value for oil and condensate and 7.5 percent of
+market value for natural gas. Revenues from these taxes
+are highly variable depending on market conditions.
+• The state’s insurance taxes include a number of
+premium taxes levied at rates ranging from 0.5 percent
+to 4.85 percent of gross premiums, as well as various
+maintenance taxes.
+• Texas levies alcoholic beverages taxes on alcohol at
+the first sale or importation and on mixed beverages
+sold to consumers. Tax rates on malt beverages, wine,
+and liquor range from 19.4 cents per gallon to $2.40
+per gallon. There are two taxes on mixed beverages
+- an 8.25 percent sales tax and a 6.7 percent gross
+receipts tax.
+• The state's tobacco taxes are levied on cigarettes at a
+rate of $1.41 per pack of 20; cigars at four rates based
+on weight, price, and ingredients of the product; and
+other tobacco products at a rate of $1.22 per ounce.
+• The state hotel occupancy tax is 6 percent of the room
+rate paid by an occupant. Local taxing entities may
+impose an additional hotel tax that is collected at the
+local level.
+• The state levies three utility taxes on utility
+companies. The largest is the gas, electric, and
+water utility tax, levied at a rate of 0.581 percent to
+1.997 percent of gross receipts, depending on the
+population of the city served.
+A FIELD GUIDE TO THE TAXES OF TEXAS
+S TAT E TA X C O L L E C T I O N S A N D P E R S O N A L I N C O M E
+F I S C A L 2 016 - 2 0 2 5
+Cumulative Growth Rates
+Tax collections lagged growth in personal income in fiscal 2016 and 2017 due to franchise tax cuts and a slowdown in the oil
+and gas industries. Collections rebounded in fiscal 2018 due mostly to increased remittances from taxpayers in the oil and gas
+industries and rose moderately in fiscal 2019 as taxable spending in these industries plateaued.
+Some tax categories saw record year-over-year declines in fiscal 2020 collections due to the COVID-19 pandemic and a
+collapse in oil prices. As the Texas economy began to recover and oil prices rebounded, tax collections in nearly every category
+grew in fiscal 2021. In fiscal 2022, state tax collections saw record growth due to a vigorous economic rebound from the
+pandemic, high energy prices and inflation. Growth returned to a more typical rate in fiscal 2023, then declined slightly in
+fiscal 2024 before returning to moderate growth in fiscal 2025.
+W H E R E D O E S T E X A S ’ TA X R E V E N U E C O M E F R O M?
+FISCAL 2021 FISCAL 2022 FISCAL 2023 FISCAL 2024 FISCAL 2025 FISCAL 2026 FISCAL 2027
+ACTUAL ACTUAL ACTUAL ACTUAL ESTIMATED ESTIMATED ESTIMATED
+Gross State Product (Billions,
+Current $) 2,022 2,409 2,597 2,739 2,867 2,981 3,123
+Annual Percent Change 11.6 19.2 7.8 5.5 4.7 4.0 4.7
+Texas Personal Income (Billions,
+Current $) 1,735 1,878 2,040 2,159 2,268 2,394 2,531
+Annual Percent Change 9.1 8.2 8.6 5.8 5.1 5.6 5.7
+Texas Resident Population
+(Thousands) 29,530 30,042 30,652 31,218 31,645 31,929 32,211
+Annual Percent Change 1.2 1.7 2.0 1.8 1.4 0.9 0.9
+Texas Unemployment Rate
+(Percent) 6.2 4.1 4.0 4.0 4.1 4.5 4.7
+NYMEX Oil Price ($ per Barrel) 54.49 89.90 79.08 79.90 69.03 64.00 66.00
+NYMEX Natural Gas Price ($ per
+Million BTUs) 2.65 5.31 4.77 2.50 3.14 4.05 3.95
+Consumer Price Index (1982-
+84=100) 267 288 302 312 320 328 336
+Annual Percent Change 3.3 7.9 5.1 3.1 2.7 2.5 2.4
+Sources: Kelly Hancock, Acting Texas Comptroller of Public Accounts; and S&P Global.
+Texas relies on revenue generated by more than 30 different taxes to fund the functions of state government. Tax
+collections made up 46 percent of state revenue in fiscal 2025.
+TEXAS ECONOMIC HISTORY AND OUTLOOK
+Fall 2025 State Economic Forecast
+
+--- PDF page 4 of 17 ---
+
+6 7K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+W H E R E D O E S T E X A S ’ TA X R E V E N U E G O ?
+For accounting and budgeting purposes, state revenue
+is deposited or transferred into various funds, with most
+going into the General Revenue Fund (GR) for appropriation
+by the Legislature. Some tax revenue, however, is
+deposited directly or transferred into special funds for
+specific purposes. Three of the state’s most prominent
+special revenue funds are the State Highway Fund (SHF),
+the Property Tax Relief Fund (PTRF) and the Economic
+Stabilization Fund (ESF).
+The SHF is used for the construction and maintenance of
+public roads. Historically, the primary revenues for this
+fund have been federal receipts, approximately 73 percent
+of motor fuel tax net collections, most motor vehicle
+registration fees and, since fiscal 2015, one-half of 75
+percent of oil production and natural gas production tax
+revenues exceeding fiscal 1987 collections in any fiscal
+year. Additionally, the first $2.5 billion of state sales tax
+collections in excess of $28 billion in a fiscal year, as well as
+35 percent of motor vehicles sales and rental tax collections
+in excess of $5 billion, are transferred to the SHF. In the
+2026-27 biennium, the Comptroller’s office estimates the
+SHF will receive $32.6 billion from all sources.
+The PTRF is used along with GR and other funds to finance
+the state’s K-12 public education system. The major revenue
+sources for this fund include the amount of franchise tax
+collections generated by its restructuring in fiscal 2008,
+and revenue from the $1 increase in the cigarette tax rate
+implemented in fiscal 2007. Over the 2026-27 biennium, the
+PTRF will receive an estimated $5 billion in dedicated state
+revenue and an additional $18.8 billion in transfers from
+GR to support property tax relief measures passed by the
+Legislature for a total of $23.8 billion.
+The ESF, also known as the Rainy Day Fund, receives
+one-half of 75 percent of oil production and natural gas
+production tax revenues in any fiscal year that exceeds
+fiscal 1987 collections, and one-half of any unencumbered
+GR surplus remaining at the end of each biennium. With the
+transfer of severance taxes to the ESF in fiscal 2026, the
+balance reached its cap for the 2026-27 biennium, and a
+portion of the revenue that was available for transfer ($475
+million) remained in GR. It is estimated that the ESF will
+remain above its cap and that the full severance tax transfer
+in future years and interest earnings on the cash balance of
+the fund will be retained in GR and available for general-
+purpose spending, while investment income will continue to
+be credited to the ESF and allow the balance to grow.
+State Highway Fund (SHF)
+FISCAL 2024 FISCAL 2025 FISCAL 2026 FISCAL 2027
+ACTUAL ACTUAL ESTIMATED ESTIMATED
+Total State Revenue $11,628,801,277 $11,337,262,538 $11,198,514,000 $11,074,705,000
+Total Federal Income $4,965,368,992 $5,679,485,911 $5,584,472,000 $4,714,476,000
+Total Revenue $16,594,170,270 $17,016,748,450 $16,782,986,000 $15,789,181,000
+Property Tax Relief Fund (PTRF)
+Economic Stabilization Fund (ESF)
+FISCAL 2024 FISCAL 2025 FISCAL 2026 FISCAL 2027
+ACTUAL ACTUAL ESTIMATED ESTIMATED
+Ending Cash Balance $2,569,339,005 $3,426,827,143 $2,482,393,385 $2,482,393,385
+Ending Invested Balance $18,446,787,296 $21,414,254,199 $24,918,016,237 $25,998,066,706
+Total Ending Balance $21,016,126,301 $24,841,081,342 $27,400,409,621 $28,480,460,090
+ESF Cap $26,429,846,923 $26,429,846,923 $26,889,908,934 $26,889,908,934
+Want More Details?
+The Comptroller’s office publishes many reports that assist state government planning and decision making
+and account for state spending for the taxpayers of Texas. This guide highlights some of the current data
+from several of these reports and provides links to find more in-depth or updated data. The full reports can
+be found at comptroller.texas.gov/transparency/reports.
+Net State Revenue By Source
+F I S C A L 2 0 2 5 • A L L F U N D S , E X C L U D I N G T R U S T S
+SOURCE REVENUE CHANGE
+FROM
+FISCAL 2024
+Tax Collections $84,197,809,115 2.8%
+Federal Income $59,101,909,274 0.4%
+Licenses, Fees, Fines and Penalties $7,120,267,235 2.6%
+State Health Service Fees
+and Rebates $13,985,474,519 -1.2%
+Net Lottery Proceeds $2,811,991,163 -9.0%
+Land Income $3,325,937,485 -6.0%
+Interest and Investment Income $4,769,188,169 -17.1%
+Settlements of Claims $994,504,417 17.2%
+Escheated Estates $1,619,998,893 26.5%
+Sales of Goods and Services $382,285,145 47.6%
+Other Revenue $4,739,634,570 4.9%
+Total Net Revenue $183,048,999,986 1.1%
+Non-tax Revenue
+The state’s major non-tax revenue
+sources are federal income, fees and
+licenses, state health-related fees
+and rebates, state lottery proceeds,
+land income and proceeds from the
+state’s investments.
+Taxes That Texas Does Not Levy
+Texas does not collect a state property
+tax. Property taxes are levied by local
+governmental entities, school districts
+and special purpose districts (see p. 24).
+Texans pay federal income taxes but
+not state or local income taxes. Federal
+dollars contributed 32 percent of total
+state net revenue in fiscal 2025.
+CERTIFICATION REVENUE ESTIMATE
+TAX EXEMPTIONS & TAX INCIDENCE
+SOURCES OF REVENUE
+ANNUAL CASH REPORT
+KEY TO SOURCES, PAGES 8-21
+FISCAL 2024 FISCAL 2025 FISCAL 2026 FISCAL 2027
+ACTUAL ACTUAL ESTIMATED ESTIMATED
+Total Revenue $2,813,183,823 $2,491,262,504 $2,457,073,000 $2,529,119,000
+Transfers $6,147,400,000 $6,147,400,000 $9,400,000,000 $9,400,000,000
+Total Revenue $8,960,583,823 $8,638,662,504 $11,857,073,000 $11,929,119,000
+
+--- PDF page 5 of 17 ---
+
+8 9K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+SALES AND USE TAXES
+E N A C T E D 1 9 6 1
+Sales and use taxes are the state’s single
+largest source of tax revenue, raising
+about 58 cents of every state tax dollar
+in fiscal 2025. The sales tax generally
+is imposed on sales, rentals and leases
+of tangible personal property — physical
+goods or their electronic equivalent —
+and on sales of certain services, such as
+amusements, telephone services and the
+repair of tangible personal property.
+Since fiscal 2018, a constitutional
+amendment requires up to $2.5 billion to
+be transferred to the SHF from net sales
+tax revenue in excess of $28 billion each
+fiscal year. Beginning in fiscal 2028,
+another constitutional amendment will
+require $1 billion in sales tax revenue
+above $46.5 billion to be deposited to the
+Texas Water Fund.
+The 2019 passage of House Bill (HB) 1525
+by the 86th Legislature, requiring online
+marketplace providers to collect taxes on
+sales made through their platforms, has
+resulted in additional sales tax collections
+of $9 billion through fiscal 2025 and will
+bring in an estimated $5.1 billion in 2026-
+27. This revenue is deposited outside GR
+to the Tax Reduction and Excellence in
+Education Fund.
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$49.06 BILLION
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+A C T U A L E S T I M A T E D
+20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026
+$0
+$10
+$20
+$40
+$30
+$53.49
+$50
+$60
+R E V E N U E BY S O U R C E
+TAX FUND FISCAL 2025
+Limited Sales and Use Tax
+General Revenue Fund1 $31,844,986,956
+Tax Reduction and Excellence
+in Education Fund $2,298,421,000
+Prepayments of Limited
+Sales and Use Tax General Revenue Fund $14,770,243,952
+Boat and Boat Motor
+Sales and Use Tax2
+General Revenue Fund $87,113,145
+GR Account - Game, Fish,
+and Water Safety $3,700,309
+Motor Fuel Lubricants Sales Tax State Highway Fund $39,500,000
+Limited Sales and
+Use Tax - State3 General Revenue Fund $14,590,045
+Fireworks Tax4 GR Account - Rural Volunteer
+Fire Department Insurance $1,824
+Interest on Retail Credit Sales General Revenue Fund $277,373
+Discount for Sales Tax - State
+Agencies and Higher Education General Revenue Fund $72,112
+TOTAL5 $49,058,906,717
+H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+FOOTNOTE S
+1 Taxes on certain sporting goods are
+constitutionally appropriated to the Texas
+Parks and Wildlife Department and Texas
+Historical Commission. In fiscal 2025,
+$262 million was allocated to the two
+agencies. For additional information on
+special allocations, refer to the Sources of
+Revenue report.
+2 County tax assessor-collectors or the Texas
+Parks and Wildlife Department may retain 5
+percent of collections.
+3 This amount represents the taxes
+collected on sales made by state agencies,
+departments, institutions, universities
+and colleges.
+4 The 2 percent additional sales tax levied on
+fireworks was eliminated on Sept. 1, 2015;
+an equivalent amount now is transferred
+to GR Account 5066 – Rural Volunteer Fire
+Department Insurance from GR. In fiscal
+2025, that transfer was $2.8 million.
+5 May not sum due to rounding.
+6 Estimated initial distribution of total limited
+sales and use tax revenue in fiscal 2027,
+as projected in the January 2025 Tax
+Exemptions and Tax Incidence Report.
+FISCAL 2 017 2 0 2 42 0 21 2 0 2 22 0 2 02 01 92 01 8 2 0 2 3
+0%
+2%
+4%
+6%
+8%
+10%
+12%
+14%
+16%
+18%
+20%
+4.0%
+10.5%
+0.2%
+2.3%
+6.5%
+8.4%
+2 0 2 5
+1.2%
+19.3%
+5.6%
+Compound Annual Growth Rate (Fiscal 2016-2025): 6.3%
+58.3%
+SALES AND USE TAXES
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$49.06B
+STATE RATE
+6.25%LOCAL RATE
+UP TO 2%
+FEDERAL RATE
+NONE
+WHO PAYS?6
+BUSINESS
+41.4%CONSUMER
+58.6%
+
+--- PDF page 6 of 17 ---
+
+10 11K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+MOTOR VEHICLE SALES AND RENTAL TAXES
+E N A C T E D 1 9 4 1
+The motor vehicle sales and use tax is
+generally imposed on the retail sales
+price of motor vehicles sold in Texas
+and is the largest tax in this category.
+The motor vehicle rental tax is levied as
+a percentage of gross receipts derived
+from the rental of a vehicle, at a rate that
+varies depending on the length of the
+rental.
+In November 2015, voters approved a
+constitutional amendment to transfer
+35 percent of the net annual revenue
+from these taxes above $5 billion to the
+SHF. The $5 billion threshold was first
+reached in fiscal 2021 with a transfer
+of $237 million, and the transfer is
+projected to total $1.4 billion in 2026-27.
+8.4%
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$7.08 BILLION
+MOTOR VEHICLE SALES & RENTAL TAXES
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+$0
+$1
+$2
+$4
+$5
+$7
+$3
+$6
+$8 $7.16
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+R E V E N U E BY S O U R C E
+TAX FUND FISCAL 2025
+Motor Vehicle Sales
+and Use Tax
+General Revenue Fund1 $6,382,818,772
+Property Tax Relief Fund2 $36,239,117
+Motor Vehicle Rental Tax General Revenue Fund $450,681,367
+Motor Vehicle Sales and
+Use Tax – Seller-Financed
+Motor Vehicles
+General Revenue Fund $170,451,109
+Manufactured Housing Sales
+and Use Tax General Revenue Fund $44,807,661
+TOTAL3 $7,084,998,027
+H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+FOOTNOTE S
+1 Since fiscal 2015, 95 percent of revenue
+is deposited into the General Revenue
+Fund; the remaining 5 percent is retained
+by counties.
+2 Revenue derived from the tax based
+on a used vehicle’s presumptive value
+is deposited into the Property Tax
+Relief Fund.
+3 May not sum due to rounding.
+4 The 6.25 percent sales and use tax is
+based on the vehicle sales price less any
+trade-in. Additional taxes or surcharges
+may apply to the sale of certain diesel
+trucks. Rentals are taxed at 10 percent
+of gross receipts for rentals of 30 days or
+less and at 6.25 percent for rentals of 31
+to 180 days. Manufactured housing sales
+are taxed at 5 percent of 65 percent of the
+sales price on the initial sale or use of a new
+manufactured home.
+5 Estimated initial distribution of total motor
+vehicle sales tax revenue in fiscal 2027,
+as projected in the January 2025 Tax
+Exemptions and Tax Incidence Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 4.9%
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$7.08B
+STATE RATE
+6.25%4
+LOCAL RATE
+NONE
+FEDERAL RATE
+NONE
+WHO PAYS?5
+BUSINESS
+42.1%CONSUMER
+57.9%
+FISCAL 2017 20242021 2022202020192018 2023
+-5%
+-2.5%
+0%
+2.5%
+5%
+7.5%
+10%
+12.5%
+15%
+17.5%
+20%
+-3.9%
+3.7%
+5.8%
+12.5%
+2025
+0.7%
+19.0%
+0.2%
+9.7%
+-1.8%
+
+--- PDF page 7 of 17 ---
+
+12 13K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+R E V E N U E BY S O U R C E
+MOTOR FUEL TAXES
+E N A C T E D 1 9 2 3
+Motor fuel taxes are the state’s
+consumption taxes on gasoline, diesel
+fuel and liquefied and compressed
+natural gas. In general, these taxes are
+charged on each gallon of fuel sold in
+Texas used to propel vehicles on Texas’
+public roads.
+The rates for the gasoline and diesel fuel
+taxes last changed in 1991, when they
+were both increased from 15 cents to 20
+cents per gallon.
+MOTOR FUEL TAXES
+TAX FUND FISCAL 2025
+Gasoline Tax1 General Revenue Fund $2,879,829,784
+Diesel Fuel Tax2 General Revenue Fund $1,030,932,274
+Liquefied and Compressed
+Natural Gas Tax2 General Revenue Fund $7,247,244
+TOTAL3 $3,918,009,302
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$3.92 BILLION
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+$0
+$1
+$2
+$4
+$3
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+$4.00
+H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+FOOTNOTE S
+1 After deductions for refunds, enforcement
+and other purposes, 25 percent is allocated
+to the Available School Fund; 50 percent is
+allocated to the State Highway Fund; and
+the remaining 25 percent also is deposited
+to the State Highway Fund, except that the
+first $7.3 million is deposited to the County
+and Road District Highway Fund.
+2 After deductions for refunds, 25 percent
+is allocated to the Available School Fund
+and 75 percent is allocated to the State
+Highway Fund.
+3 May not sum due to rounding.
+4 This rate is for gasoline and diesel fuel
+(eligible transit companies qualify for a
+refund of 1 cent per gallon on gasoline and
+1/2 cent per gallon on diesel fuel). Liquefied
+natural gas and compressed natural gas are
+taxed at 15 cents per gallon.
+5 The federal tax rate for diesel fuel is 24.4
+cents per gallon.
+6 Estimated initial distribution of total
+gasoline tax revenue in fiscal 2027,
+as projected in the January 2025 Tax
+Exemptions and Tax Incidence Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 1.2%
+4.7%
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$3.92B
+STATE RATE
+$0.204
+PER
+GALLON
+LOCAL RATE
+NONE
+FEDERAL RATE
+$0.1845
+PER
+GALLON
+WHO PAYS?6
+BUSINESS
+24.2%CONSUMER
+75.8%FISCAL 2017 20242021 2022202020192018 2023
+-6%
+-5%
+-4%
+-3%
+-2%
+-1%
+0%
+1%
+2%
+3%
+4%
+5%
+6%
+2.5%
+2.0% 1.9%
+1.3%
+5.2%
+2025
+1.9%2.0%
+-5.8%
+0.4%
+
+--- PDF page 8 of 17 ---
+
+14 15K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+FISCAL 2017 20242021 2022202020192018 2023
+13.7%
+-16.5%
+14.4%
+20.2%
+0.6%
+2025
+-10%
+-5%
+0%
+10%
+20%
+25%
+30%
+5%
+15%
+-20%
+-15%
+25.2%
+3.2%2.5%
+4.8%
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+$0
+$1
+$2
+$4
+$5
+$3
+$6
+$7
+$8
+$9
+$7.45
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+FOOTNOTE S
+1 Margin is defined as total revenue less
+the greater of (1) cost of goods sold,
+(2) compensation, (3) 30 percent of
+total revenue or (4) $1 million. An
+apportionment factor based on the
+portion of receipts that are sourced to
+Texas then is applied to calculate
+taxable margin.
+2 The estimated amount of franchise tax
+revenues that would have been generated
+had the 2006 reforms not occurred.
+3 All revenue exceeding the estimated
+amount that would have been brought
+in under the previous version of the
+franchise tax.
+4 Reflects net payments and refunds
+related to franchise tax liability from
+reports due before the 2008 report year.
+5 May not sum due to rounding.
+6 A tax rate of 0.375 percent applies to
+taxpayers primarily engaged in retail or
+wholesale trade; other taxpayers pay a
+rate of 0.75 percent. Entities with $20
+million or less in total revenue may elect
+to file an E-Z return. The tax rate for E-Z
+filers is 0.331 percent.
+7 There is no federal franchise tax, but
+a corporate income tax is levied at 21
+percent of net income.
+8 Estimated initial distribution of total
+franchise tax revenue in fiscal 2027,
+as projected in the January 2025 Tax
+Exemptions and Tax Incidence Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 6.9%
+FRANCHISE TAX
+E N A C T E D 1 9 0 7
+The franchise or “margin” tax is the
+current version of one of the state’s
+oldest taxes, levied for the privilege of
+doing business in Texas. The tax due is
+based on an entity’s taxable margin.1
+In 2006, the Legislature made
+significant changes to the tax, including
+transitioning to the taxable margin as
+the sole base component and expanding
+the tax to limited partnerships, business
+trusts and other legal entities. These
+changes apply to reports due on or after
+Jan. 1, 2008.
+In 2015, the Legislature voted to reduce
+franchise tax rates by 25 percent, which
+took effect in fiscal 2016.
+Beginning in 2024, the no-tax-due revenue
+threshold was raised to $2.47 million. The
+threshold is adjusted for inflation each
+biennium and is $2.65 million for 2026-27.
+Taxable entities at or under the threshold
+are not required to file a tax report
+but still are responsible to file public
+information or ownership information
+reports under Sections 171.202 or
+171.203, Tax Code.
+FRANCHISE TAX
+TAX FUND FISCAL 2025
+Franchise/Business
+Margins Tax
+General Revenue Fund2 $5,240,510,317
+Property Tax Relief Fund3 $1,840,128,702
+Franchise Tax4 General Revenue Fund $(335,416)
+TOTAL5 $7,080,303,603
+8.4%
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$7.08 BILLION
+R E V E N U E BY S O U R C E H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$7.08B
+STATE RATE
+0.75%/
+0.375%6
+LOCAL RATE
+NONE
+FEDERAL RATE
+NONE7
+WHO PAYS?8
+BUSINESS
+100%CONSUMER
+0.0%
+
+--- PDF page 9 of 17 ---
+
+16 17K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+10%
+FISCAL 2017 20242021 2022202020192018 2023
+6.8%
+2025
+0%
+20%
+30%
+70%
+50%
+90%
+-10%
+-20%
+60%
+40%
+80%
+6.3%
+84.4%
+-14.6%
+14.6%
+23.6%
+60.9%
+-16.9%
+-6.8%
+R E V E N U E BY S O U R C E H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+$0
+$1
+$2
+$4
+$5
+$3
+$6
+$7
+$5.12
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+FOOTNOTE S
+1 Twenty-five percent is statutorily
+dedicated to public education funding
+and allocated to the Foundation School
+Account.
+2 Or 4.6 cents on each barrel of oil
+produced, whichever is greater.
+3 Estimated initial distribution of total oil
+production tax revenue in fiscal 2027,
+as projected in the January 2025 Tax
+Exemptions and Tax Incidence Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 13.6%
+TAX FUND FISCAL 2025
+Oil Production Tax General Revenue Fund1 $5,383,668,225
+TOTAL $5,383,668,225
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$5.38 BILLION
+OIL PRODUCTION TAX
+E N A C T E D 1 9 0 5
+The oil production tax is a severance tax on
+the removal of crude oil from Texas land.
+The rate has remained unchanged since
+1951, longer than for any other major state
+tax.
+Twenty-five percent of the revenue from
+this tax is allocated to the Foundation
+School Account, with the remaining
+amount deposited into GR. Portions of
+the amount deposited into GR may be
+transferred to the ESF and SHF.
+OIL PRODUCTION TAX
+6.4%
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$5.38B
+STATE RATE
+4.6%2
+OF
+MARKET
+VALUE
+LOCAL RATE
+NONE
+FEDERAL RATE
+NONE
+WHO PAYS?3
+BUSINESS
+100%CONSUMER
+0.0%
+
+--- PDF page 10 of 17 ---
+
+18 19K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+0%
+FISCAL 2017 20242021 2022202020192018 2023
+-45.1%
+-25.0%
+-36.3%
+185.0%
+2025
+20%
+100%
+150%
+175%
+80%
+-25%
+60%
+125%
+69.8%
+45.6%
+17.8%
+69.5%
+16.2%
+$0
+$1
+$2
+$4
+$5
+$3 $2.88
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+R E V E N U E BY S O U R C E H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+FOOTNOTE S
+1 Twenty-five percent is statutorily
+dedicated to public education funding
+and allocated to the Foundation School
+Account.
+2 Tax rate for condensate is 4.6 percent.
+3 Estimated initial distribution of total
+natural gas production tax revenue in
+fiscal 2027, as projected in the January
+2025 Tax Exemptions and Tax Incidence
+Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 17.5%
+TAX FUND FISCAL 2025
+Natural Gas Production Tax General Revenue Fund1 $2,479,282,624
+TOTAL $2,479,282,624
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$2.48 BILLION
+NATURAL GAS PRODUCTION TAX
+E N A C T E D 1 9 3 1
+Natural gas production is taxed as part
+of Texas’ severance tax structure, which
+taxes the removal of natural resources
+from the state.
+Twenty-five percent of the revenue from
+this tax is deposited into the Foundation
+School Account, with the remaining
+amount deposited into GR. Portions of
+the amount deposited into GR may be
+transferred to the ESF and SHF.
+NATURAL GAS PRODUCTION TAX
+2.9%
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$2.48B
+STATE RATE
+7.5%2
+LOCAL RATE
+NONE
+FEDERAL RATE
+NONE
+WHO PAYS?3
+BUSINESS
+100%CONSUMER
+0.0%
+
+--- PDF page 11 of 17 ---
+
+20 21K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+FISCAL 2017 20242021 2022202020192018 2023
+15.6%
+2.3%
+30.2%
+-1.5%
+2025
+-5%
+0%
+5%
+10%
+15%
+20%
+25%
+30%
+35%
+5.5%
+6.7%
+3.6%
+5.6%
+8.4%
+$0
+$1
+$2
+$4
+$5
+$3
+$5.19
+A C T U A L E S T I M A T E D
+2026 20272016 2017 2018 2019 2020 2021 2022 2023 2024 2025
+R E V E N U E BY S O U R C E H I S T O R I C A L VO L AT I L I T Y
+Year-Over-Year Change
+C O L L E C T I O N S
+All Funds, Excluding Trusts (billions)
+FOOTNOTE S
+1 Twenty-five percent is statutorily
+dedicated to public education funding
+and allocated to the Foundation
+School Account.
+2 Allocated to the Texas Department of
+Insurance Operating Account, except
+that the first $3.05 million of fire or
+catastrophe maintenance taxes is
+deposited to the Texas Infrastructure
+Resiliency Fund.
+3 Allocated to the Texas Department of
+Insurance Operating Account.
+4 May not sum due to rounding.
+5 Insurance premium tax rates are
+1.75 percent for life, accident and
+health insurance, except that the first
+$450,000 of life insurance or HMO
+premium is taxed at 0.875 percent;
+1.6 percent for property and casualty
+insurance; 1.35 percent for title
+insurance; 0.5 percent for captive
+insurance companies; and 4.85 percent
+for unauthorized, surplus lines and
+independently procured insurance.
+Insurance maintenance tax rates are set
+annually by TDI.
+6 Estimated initial distribution of total
+insurance premium tax revenue in
+fiscal 2027, as projected in the
+January 2025 Tax Exemptions and
+Tax Incidence Report.
+Compound Annual Growth Rate (Fiscal 2016-2025): 8.2%
+TAX FUND FISCAL 2025
+Insurance Premium Taxes General Revenue Fund1 $4,366,781,851
+Insurance Maintenance Taxes General Revenue Fund2 $100,285,312
+Insurance Maintenance Tax/Fee
+Collections - Comptroller General Revenue Fund $(17,374,075)
+Insurance Maintenance Tax -
+Workers' Compensation Division
+and Office of Injured Employee
+Counsel
+General Revenue Fund3 $56,740,686
+GR Account - Texas
+Department of Insurance
+Operating
+$959,456
+Insurance Maintenance Tax -
+Workers' Compensation Research
+and Oversight Division
+General Revenue Fund3 $1,197,214
+GR Account - Texas
+Department of Insurance
+Operating
+$14,494
+TOTAL4 $4,508,604,938
+Percentage of
+Total Tax Collection
+F I S C A L 2 0 2 5
+All Funds, Excluding Trusts
+$4.51 BILLION
+INSURANCE TAXES
+E N A C T E D 1 9 0 7
+Insurance taxes include premium taxes
+and more than a dozen maintenance
+taxes collected on behalf of the Texas
+Department of Insurance (TDI). Premium
+taxes are assessed on an insurer's written
+or received premiums, and rates vary by
+type of insurance. Maintenance taxes are
+levied on insurance companies and self-
+insurance groups in amounts sufficient to
+fund the regulatory functions of TDI.
+Most of the revenue from maintenance
+taxes is deposited into GR then allocated
+to the Texas Department of Insurance
+Operating Account.
+INSURANCE TAXES
+5.4%
+H I G H L I G H T S
+REVENUE
+FISCAL 2025
+$4.51B
+STATE RATE
+0.5%-
+4.85%5
+LOCAL RATE
+NONE
+FEDERAL RATE
+NONE
+WHO PAYS?6
+BUSINESS
+100%CONSUMER
+0.0%
+
+--- PDF page 12 of 17 ---
+
+22 23K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+ADDITIONAL STATE TAXES C O L L E C T I O N S
+F I S C A L 2 016 - 2 0 2 7
+All Funds, Excluding Trusts (billions)
+P E R C E N TAG E O F T O TA L TA X C O L L E C T I O N S
+F I S C A L 2 0 2 5
+CIGARETTE AND TOBACCO TAXES
+Cigarette and tobacco taxes include the cigarette tax and the cigar
+and tobacco products taxes.
+FISCAL 2025 REVENUE: $1.11 BILLION
+TAX RATE
+Cigarettes $70.50 per 1,000 cigarettes weighing 3
+pounds or less ($1.41 per pack of 20)
+Cigars and
+tobacco products
+Cigars weighing 3 pounds or less per
+1,000 – 1 cent for each 10 cigars
+Cigars weighing more than 3 pounds per
+1,000 and retailing for not more than
+3.3 cents each – $7.50 per 1,000
+Cigars weighing more than 3 pounds per
+1,000 and retailing for over 3.3 cents each,
+containing no substantial amount of non-
+tobacco ingredients – $11 per 1,000
+Cigars weighing more than 3 pounds per
+1,000 and retailing for over 3.3 cents each,
+containing a substantial amount of non-
+tobacco ingredients – $15 per 1,000
+Each can or package of tobacco products
+(other than cigars, cheroots or stogies) –
+$1.22 per ounce and a proportionate rate
+on all fractional parts of an ounce
+ALCOHOLIC BEVERAGES TAXES
+Alcoholic beverages taxes consist of separate excise taxes on
+the first sale in Texas of liquor, malt beverages (malt liquor, ale
+and beer) and wine, as well as the mixed beverage gross receipts
+tax and mixed beverage sales tax on alcoholic beverages sold
+to consumers by permittees licensed by the Texas Alcoholic
+Beverage Commission.
+FISCAL 2025 REVENUE: $1.79 BILLION
+TAX RATE
+Malt beverage $6.00 per 31-gallon barrel
+(19.4¢ per gallon)
+Liquor $2.40 per gallon
+Wine Alcohol volume ≤14% – 20.4¢ per gallon;
+>14% – 40.8¢ per gallon;
+Sparkling wine – 51.6¢ per gallon
+Mixed beverage 6.7% of gross receipts
+8.25% sales tax
+HOTEL OCCUPANCY TAX
+The hotel occupancy tax is imposed on a person who pays for a
+hotel room or space that costs $15 or more per day.
+FISCAL 2025 REVENUE: $0.79 BILLION
+RATE
+6% of room rate paid by occupant
+UTILITY TAXES
+Utility taxes are a group of three related revenue sources,
+including the gas, electric and water utility tax; the public utility
+gross receipts assessment; and the gas utility pipeline tax.
+FISCAL 2025 REVENUE: $0.70 BILLION
+TAX RATE
+Gas, electric and water utility Cities 1,001-2,499 population –
+0.581% of gross receipts
+Cities 2,500-9,999 population –
+1.070% of gross receipts
+Cities ≥10,000 population –
+1.997% of gross receipts
+Public utility gross
+receipts assessment
+One-sixth of 1% of
+gross receipts
+Gas utility pipeline 0.5% of gross income
+of gas utilities
+OTHER TAXES
+Other taxes include the cement tax, oil and gas well servicing tax,
+occupation tax, combative sports admissions tax, coin-operated
+amusement machine tax, unemployment assessments and the
+tax refunds to employers of recipients of Temporary Assistance
+for Needy Families.
+FISCAL 2025 REVENUE: $0.30 BILLION
+All Funds, Excluding Trusts
+CIGARETTE AND TOBACCO TAXES
+$1,111,056,045 1.3%
+ALCOHOLIC BEVERAGES TAXES
+$1,791,055,148 2.1%
+HOTEL OCCUPANCY TAX
+$787,600,051 0.9%
+UTILITY TAXES
+$698,595,079 0.8%
+OTHER TAXES
+$295,729,356 0.4%
+% OF
+TAXES
+$0
+$0.5
+$1.0
+$2.0
+$2.5
+$1.5
+$1.03
+$1.87
+$0.31
+$0.80
+$0.89
+2 02 6 2 02 7
+2 016 2 017 2 018 2 019 2 02 0 2 02 1 2 02 2 2 02 3 2 02 52 02 4
+A C T U A L E S T I M A T E D
+
+--- PDF page 13 of 17 ---
+
+24 25K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+E N A C T E D 1 8 3 7
+Property taxes are levied by counties,
+cities, school districts and special
+purpose districts such as community
+colleges and public hospitals. These
+local entities can levy a property tax by
+adopting a tax rate with two components:
+a maintenance and operations (M&O)
+rate and an interest and sinking (I&S)
+rate (also referred to as debt service). A
+separate entity called a county appraisal
+district is responsible for determining
+the market value of each property within
+each county.
+While the state of Texas has not levied a
+property tax since 1980, local property
+values have a direct impact on the state
+budget due to the nature of the school
+finance system.
+L O C A L P R O P E R T Y TA X L E V I E S1
+(billions)
+$0
+$10
+$20
+$30
+$40
+$50
+$60
+$70
+$80
+$90
+2023
+$41.66B
+$15.73B
+$15.71B
+$13.50B
+20222021202020192018201720162015 2024
+E N T I T I E S R E P O R T I N G BY T Y P E (2 0 2 4)1
+■ SPECIAL PURPOSE DISTRICTS: 2,349
+■ CITIES: 1,093
+■ COUNTIES: 254
+■ SCHOOL DISTRICTS: 1,013
+AV E R AG E P R O P E R T Y TA X R AT E S (2 0 2 4)2
+M&O I&S
+School Districts $0.730 $0.288
+Cities $0.377 $0.151
+Counties (General Fund) $0.279 $0.042
+FOOTNOTE S
+1 The figures presented are calculated totals for each tax
+year based on data self-reported to the Comptroller’s
+office and not actual total property tax levies. The
+Comptroller’s office does not guarantee the accuracy of
+self-reported information.
+2 Average property tax rates are weighted by calculated
+property tax levies and include only entities that report
+levying the respective tax to the Comptroller’s office.
+3 Rate limits represent the general rule applied to nearly
+all applicable entities. There may be cases, however, in
+which some entities can exceed this limit or are subject to
+a more restrictive tax rate limit.
+4 Tax rate compression began in tax year 2019 as the result
+of HB 3, 86th Legislature, Regular Session. The maximum
+M&O tax rate for a school district is the district's
+maximum compressed rate, as calculated by the Texas
+Education Agency based on estimated property value
+growth and provided to the district each August, plus up
+to an additional 17 cents.
+5 Education Code Section 45.0031, sometimes referred
+to as the “50-cent test,” requires school districts to
+demonstrate to the Attorney General’s office their ability
+to pay the principal and interest on any proposed bonds,
+as well as all outstanding bonds, from a tax rate not to
+exceed 50 cents.
+6 Tax Code Section 302.001 restricts Type B general law
+municipalities to an annual property tax rate of no more
+than 25 cents. Texas Constitution Article XI, Sections
+4 and 5, restrict other general law and home-rule
+municipalities based on population size.
+7 Article VIII, Section 9, Texas Constitution.
+8 Article VIII, Section 1-a, Texas Constitution. The
+first $3,000 of residential homesteads is exempt from
+this levy.
+LOCAL PROPERTY TAXES
+MAXIMUM
+RATES3
+(PER $100 IN PROPERTY VALUE)
+SCHOOL DISTRICTS
+M&O VARIES BY
+DISTRICT4
+I&S
+$0.505
+CITIES
+GENER AL L AW CITIES 6
+(POP. ≤ 5,000)
+$1.50
+HOME-RULE CITIES
+(POP. > 5,000)
+$2.50
+COUNTIES
+GENER AL FUND7
+$0.80
+FARM-TO -MARKET
+& FLOOD CONTROL7
+$0.30
+SPECIAL ROAD
+& BRIDGE8
+$0.15
+
+--- PDF page 14 of 17 ---
+
+26 27K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+LOCAL SALES AND USE TAXES
+E N A C T E D 1 9 6 7
+Like state sales tax, local sales tax is
+imposed on sales, rentals and leases of
+tangible personal property — physical
+goods or their electronic equivalent —
+and on sales of certain services, such as
+amusement, information and telephone
+services, as well as the repair of tangible
+personal property.
+Local sales tax is collected by retailers
+across the state and remitted to the
+Comptroller’s office along with state sales
+tax. The Comptroller then distributes the
+local portion of sales tax collections to
+local governmental entities each month.
+The passage of HB 2153 by the 86th
+Legislature provided a single local tax
+rate for remote sellers. Remote sellers with
+total Texas revenue of $500,000 or more
+are required to collect and remit local
+use taxes and may choose to collect the
+single local tax rate or the local tax based
+on the total local tax rate in effect at the
+destination. The single local tax rate for
+2026 is 1.75 percent.
+L O C A L S A L E S TA X A L L O C AT I O N S1
+(billions)
+2025202420232022202120202019201820172016
+$0
+$2
+$4
+$8
+$6
+$10
+$12
+$14
+$16
+$9.07B
+$3.01B
+$0.89B
+$1.45B
+AV E R AG E S A L E S TA X R AT E S 3
+SPECIAL PURPOSE
+DISTRICTS COUNTIES TRANSIT ENTITIES CITIES
+0.66% 0.50% 0.78% 1.38%
+E N T I T I E S BY T Y P E 2
+■ SPECIAL PURPOSE DISTRICTS: 492
+■ COUNTIES: 125
+■ TRANSIT ENTITIES: 10
+■ CITIES: 1,175 FOOTNOTE S
+1 These figures represent sales tax allocations made
+during each calendar year. The majority of revenue
+is allocated to local governments two months after a
+customer pays taxes to a business.
+2 Entity counts and average rates as of December 2025.
+3 Average local sales tax rates are weighted by
+collection amounts and corresponding tax rates.
+MAXIMUM
+RATES
+THE SUM OF ALL LOCAL RATES
+CANNOT EXCEED 2%
+SPECIAL
+PURP OSE
+DISTRICTS 2%
+COUNTIES 1.5%
+T RANSIT
+ENTITIES 1%
+CITIES 2%
+
+--- PDF page 15 of 17 ---
+
+28 29K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+BUDGETING AND APPROPRIATIONSEach state agency prepares a detailed legislative appropriations request (LAR) itemizing the funding it
+seeks for the upcoming biennium.
+After several reviews and public hearings, the LBB uses the LARs to draft the general appropriations bill,
+which then is submitted to the Legislature.
+The Governor also submits an independently developed budget to the Legislature.
+Prior to the legislative session, the
+Comptroller’s office issues the Biennial
+Revenue Estimate, outlining funds to
+become available from taxes and other
+revenue sources for the biennium.
+Following the regular legislative
+session, the Comptroller’s office
+reevaluates this estimate in light of
+changing economic conditions, as well
+as the fiscal impacts of any legislative
+changes. A Cer tification Revenue
+Estimate is published early in the new
+biennium that provides lawmakers
+with an updated picture of the state’s
+expected fiscal condition during the
+two-year budget cycle.
+Budget Approval Steps
+1. The Texas House Committee on Appropriations and
+the Senate Committee on Finance simultaneously
+deliberate on their general appropriations bills.
+After the committees pass their versions, the bill
+is considered by one full chamber and then passed
+to the other for consideration where it is amended,
+approved and passed back to the originating
+chamber.
+2. A conference committee of both House and Senate
+members works to reconcile the two versions into
+the final General Appropriations Act, which then
+is voted on by both chambers.
+3. Once approved, it goes to the Comptroller’s office
+for final certification that the bill is within
+available revenue.
+4. The last step is the Governor’s signature. Once
+signed, the bill becomes law, allocating the state’s
+funds for two more years. The Governor may veto
+individual spending items within the budget.
+General Appropriations Act —
+“The Budget”
+The General Appropriations Act is the Texas state
+government’s two-year budget.
+State budget writers are required to limit spending
+growth from the current budget to the next. Under
+the constitutional spending limit, the growth rate of
+spending from tax revenue not dedicated by the state
+constitution must not exceed the estimated growth
+of the state’s economy, which is determined by the
+Legislative Budget Board (LBB). Only majority votes by
+both the House and Senate can override the spending
+limit. A second statutory spending cap, created by
+Senate Bill 1336, 87th Legislature, Regular Session,
+authored by then Sen. Kelly Hancock, limits the growth
+of consolidated general revenue appropriations to the
+estimated growth of the state's economy and requires
+a vote of three-fifths of each legislative chamber to
+exceed. For the 2026-27 biennium, the LBB approved
+an 8.93 percent cap on the rate of growth for both
+spending limits.
+State Spending Decisions
+In recent years, the majority of state expenditures
+have gone toward:
+• health and human services programs such
+as Medicaid, adult and child protection and
+assistance to the disabled and those in poverty;
+• public education spending that supplements
+local property tax revenues;
+• transportation, road and bridge maintenance
+and construction, and airports;
+• higher education;
+• law enforcement, courts and prisons;
+• property tax relief;
+• state government operations; and
+• natural resources and state parks.
+The Texas Constitution requires the Comptroller's
+office to estimate the amount of revenue available
+to the Legislature for general-purpose spending
+in each biennium. The Biennial Revenue Estimate
+(BRE) is published just before the start of each
+regular legislative session and revised as necessary
+for each special session. The state constitution
+requires legislators to approve a balanced budget
+for state spending that may not become law until the
+Comptroller certifies that it is within available funds.
+T H E B U D G E T P R O C E S S
+I N B R I E F
+
+--- PDF page 16 of 17 ---
+
+30 31K E L L Y H A N C O C K • A C T I N G T E X A S C O M P T R O L L E R O F P U B L I C A C C O U N T S
+RESOURCES
+Monthly Revenue Watch
+Net state revenue collections by source are
+posted monthly on the Comptroller’s website.
+Texas Taxes and Tax Publication webpages
+The Comptroller’s office maintains extensive
+online resources on more than 60 taxes, fees
+and assessments.
+State Tax Automated Research (STAR) System
+An online policy
+resource center
+facilitating research
+on Texas tax law
+and tax policy.
+Texas Tax Code
+To see specific statutes, select “Tax Code” followed by
+the desired chapter and section.
+Dashboards and Data Visualizations
+Explore data on the Texas economy, regional statistics,
+state revenues and expenditures, and more using
+various dashboards and data visualization tools.
+Annual Comprehensive Financial Report
+This report presents information on state assets,
+liabilities and revenue and expenditure details for all
+state funds, including those held outside the Texas
+Treasury (February 2025).
+Texas Annual Cash Report
+This report presents the state’s financial condition;
+details revenues and expenditures on a cash basis;
+and shows revenue and expenditure details for all
+funds in the Texas Treasury (November 2025).
+Certification Revenue Estimate
+The Comptroller forecasts the amount of revenue
+available for spending during the current biennium
+based on the anticipated condition of the economy,
+incorporating changes to taxes and fees adopted
+by the Legislature during the previous session
+(October 2025).
+Tax Exemptions and Tax Incidence
+A legislatively required report estimating the value of
+exemptions, exclusions, discounts, deductions, special
+accounting methods, credits, refunds and special
+appraisals available under Texas’ major state taxes
+and school property taxes (January 2025).
+Sources of Revenue:
+A History of State Taxes and Fees in Texas
+Providing a historical perspective, this guide reports
+on the current status of state revenue sources
+(January 2025).
+Biennial Revenue Estimate
+The Comptroller forecasts the amount of revenue
+available for spending each biennium, which legislators
+then use to craft the state’s budget (January 2025).
+Fiscal Size-Up
+The Legislative Budget Board produces this biennial
+report: a single source of information on the budget,
+fiscal actions of each Legislature and the state’s
+fiscal condition (July 2024).
+
+--- PDF page 17 of 17 ---
+
+PUBLICATION #96-1774
+PRINTED DECEMBER 2025
+This report contains estimates and projections from the
+Comptroller’s 2026-27 Certification Revenue Estimate, based on
+available information, assumptions and estimates as of the date
+of the forecast. Assumptions involve judgments about future
+economic and market conditions and events that are difficult to
+predict. Actual results could differ from those predicted, and the
+difference could be material.
+FOR ADDITIONAL COPIES, WRITE:
+Texas Comptroller of Public Accounts
+P.O. Box 13528
+Austin, Texas 78711-1440
+This report is also available online at
+comptroller.texas.gov/transparency/.
+In compliance with the Americans with Disabilities Act,
+this document may be requested in alternative formats
+by emailing revenue.estimating@cpa.texas.gov.
+KELLY HANCOCK
+ACTING COMPTROLLER OF PUBLIC ACCOUNTS

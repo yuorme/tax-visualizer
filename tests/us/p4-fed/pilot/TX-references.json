@@ -1,0 +1,31 @@
+{
+  "topWageRatePercent": 0,
+  "sources": [
+    "p4-sc-tx-taxes",
+    "p4-sc-tx-guide"
+  ],
+  "workedCases": [
+    {
+      "description": "Statutory zero applied to a single full-year Texas resident with $75,000 wages",
+      "grossWages": 75000,
+      "stateIncomeTax": 0
+    },
+    {
+      "description": "Statutory zero applied to joint full-year Texas residents with $200,000 wages",
+      "grossWages": 200000,
+      "stateIncomeTax": 0
+    }
+  ],
+  "publishedWorkedCases": "No individual income-tax return or nonzero official income-tax worked case exists; these are independent applications of the published verified zero, not publisher worked examples.",
+  "irsFirstCell": 388,
+  "irsHeadingRate": 0.0625,
+  "irs75000SingleCell": 809,
+  "impliedSpending75000Single": 12944,
+  "licensedDrivers": 19543658,
+  "medianOwnerValue": 318100,
+  "monthlyGrossRent": 1515,
+  "aggregateOwnerTaxes": 36455740200,
+  "aggregateOwnerValue": 2927719252700,
+  "combinedSalesPercent": 8.2,
+  "gasolinePerGallon": 0.2
+}

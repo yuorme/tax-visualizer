@@ -454,3 +454,101 @@ p4-w-sales:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-acs-housing:
+  label: ACS 2025 one-year B25064, B25077, B25090, B25082 state totals
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-eia-fuel-2026:
+  label: January and July 2026 motor fuel taxes and fees
+  publisher: US Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-drivers:
+  label: FHWA Highway Statistics 2024 drivers
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-vm2:
+  label: FHWA Highway Statistics 2024 vm2
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-fhwa-vm4:
+  label: FHWA Highway Statistics 2024 vm4
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-2025:
+  label: 2025 Schedule A optional state sales tax tables
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/instructions/i1040sca
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-sales-2026:
+  label: State and local sales tax rates as of January 1, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-gasoline:
+  label: Gasoline tax rate
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/taxes/fuels/gasoline.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-guide:
+  label: "A Field Guide to the Taxes of Texas: no state or local income taxes"
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-homestead-2026:
+  label: January2026 residence homestead exemptions
+  publisher: Texas Comptroller
+  url: https://comptroller.texas.gov/taxes/property-tax/docs/residence-homestead-exemptions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-leave:
+  label: "Vacation and Sick Leave: no mandated private-sector paid leave"
+  publisher: Texas Workforce Commission
+  url: https://efte.twc.texas.gov/vacation_and_sick_leave.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-sales:
+  label: State and local sales and use tax rates
+  publisher: Texas Comptroller of Public Accounts
+  url: https://comptroller.texas.gov/taxes/sales/faq/local.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-taxes:
+  label: "Texas.gov: no personal state income tax"
+  publisher: State of Texas
+  url: https://www.texas.gov/business-taxes/taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-ui:
+  label: "Unemployment Benefits Handbook: employers pay; employees do not contribute"
+  publisher: Texas Workforce Commission
+  url: https://www.twc.texas.gov/files/jobseekers/unemployment-benefits-handbook-twc.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

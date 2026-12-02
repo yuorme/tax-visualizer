@@ -182,5 +182,110 @@
         "path": "tests/us/p4-fed/pilot/CA-references.json"
       }
     ]
+  },
+  "TX": {
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "branch": "feat/418-us-data-south-central",
+    "files": [
+      {
+        "path": "data/us/2026/south-central/TX.yaml",
+        "sha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+        "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+        "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+        "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+      },
+      {
+        "path": "docs/verification/2026/sources/p3a-irs-2025.txt",
+        "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-acs-housing.txt",
+        "sha256": "6e4026cd8f36c5e5ec4c2fa7940e441d60fec9fc67ebd73e098a24fc7f5f1c5d"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-eia-fuel-2026.txt",
+        "sha256": "a96a8973b24b1dfff0b40973465703e2f96810c4d133be225429567c96bcc114"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-sales-2026.txt",
+        "sha256": "0919c47517dcd74f5237fa386d478edb41338a402855968f094a6b8a2f2b52f9"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-field-guide.txt",
+        "sha256": "a0a41ce84e76190be4d14a724b9c203cb4d2f685dc1dee0cc53137f74b0bda25"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-gasoline.txt",
+        "sha256": "c75882b5cc4725c0f3edd220d4e470d01486aa40566087df688e818d4eca5e26"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-homestead-2026.txt",
+        "sha256": "68a68c96b67b45cc3be9d5673343246af88134556b03326f6fc2812dc2d998bd"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-leave.txt",
+        "sha256": "7c25ba9905751d54f227507860d5a5d15124a4bc7e106ad6de2f47b7b666117b"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-sales.txt",
+        "sha256": "6d9bef414dd06f0e7220c16dec9989b47fd43b48a9280f8981da56eeef9ae3ad"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-taxes.txt",
+        "sha256": "42535a791b0f150fd4453278150dd1e59e774466748662f8fff9de95f40c6908"
+      },
+      {
+        "path": "docs/verification/2026/sources/p4-sc-tx-ui.txt",
+        "sha256": "5448a2c8e7bb607142b503bf93eb41b7d725dbdfefe31466ecfab3e980c15ee5"
+      },
+      {
+        "path": "docs/verification/2026/us/p4-sc.md",
+        "sha256": "41289dcf08fa7b167451a7350d08dcbaa380de4363a6106e3ffbd5826c82899c"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-driving.json",
+        "sha256": "1241d78e37241b0d3f997e227cb5f0442b3a92ce741b7a3d3edda6f0dfa3fa9c"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-housing.json",
+        "sha256": "133f889232493cfc00e2e76127d00c124f05dbdcc8beec83a73c3a7510720612"
+      },
+      {
+        "path": "tests/us/p4-sc/packets/TX-spending.json",
+        "sha256": "10c843813a0862aa6aa931d4ae13ac45a127eb6f90c3db67343dc78350e85d84"
+      }
+    ],
+    "sources": {
+      "p4-sc-acs-housing": "docs/verification/2026/sources/p4-sc-acs-housing.txt",
+      "p4-sc-eia-fuel-2026": "docs/verification/2026/sources/p4-sc-eia-fuel-2026.txt",
+      "p4-sc-fhwa-drivers": "docs/verification/2026/sources/p3a-fhwa-drivers-2024.txt",
+      "p4-sc-fhwa-vm2": "docs/verification/2026/sources/p3a-fhwa-vm2-2024.txt",
+      "p4-sc-fhwa-vm4": "docs/verification/2026/sources/p3a-fhwa-vm4-2024.txt",
+      "p4-sc-irs-2025": "docs/verification/2026/sources/p3a-irs-2025.txt",
+      "p4-sc-sales-2026": "docs/verification/2026/sources/p4-sc-sales-2026.txt",
+      "p4-sc-tx-gasoline": "docs/verification/2026/sources/p4-sc-tx-gasoline.txt",
+      "p4-sc-tx-guide": "docs/verification/2026/sources/p4-sc-tx-field-guide.txt",
+      "p4-sc-tx-homestead-2026": "docs/verification/2026/sources/p4-sc-tx-homestead-2026.txt",
+      "p4-sc-tx-leave": "docs/verification/2026/sources/p4-sc-tx-leave.txt",
+      "p4-sc-tx-sales": "docs/verification/2026/sources/p4-sc-tx-sales.txt",
+      "p4-sc-tx-taxes": "docs/verification/2026/sources/p4-sc-tx-taxes.txt",
+      "p4-sc-tx-ui": "docs/verification/2026/sources/p4-sc-tx-ui.txt"
+    },
+    "referenceSelections": [
+      {
+        "sourcePath": "tests/us/p4-sc/reference.json",
+        "sourceSha256": "f8842d760f0a24f2306497d722cb7765a1c7baaa7346e2085bcee9981b655c1f",
+        "path": "tests/us/p4-fed/pilot/TX-references.json"
+      }
+    ]
   }
 }
