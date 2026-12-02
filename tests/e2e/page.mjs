@@ -50,7 +50,6 @@ export async function openPage(browser, { width, height = 1000, colorScheme = "l
 
 /** Waits for the page to finish re-rendering and for any fonts the new text needs (call after each interaction). */
 export async function settle(page) {
-  await page.waitForTimeout(50);
   await page.waitForFunction(
     () =>
       document.body.dataset.calculating !== "true" &&

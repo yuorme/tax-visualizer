@@ -1018,7 +1018,7 @@ const report = message => {
 };
 
 /** Opens a page, walks it through STEPS, and records what each check needs after every step. */
-async function run({ width, colorScheme = "light", html, steps = STEPS, before = async () => {} }) {
+async function run({ width, colorScheme = "light", html, steps = STEPS, before }) {
   // At 1000px scan only the chart. At 375px scan each declared surface. 430px covers layout.
   const enabled = name => width === 375 || (width === 1000 && name === "stacked negative chart");
   const scansFor = (options = {}) =>
@@ -1034,8 +1034,10 @@ async function run({ width, colorScheme = "light", html, steps = STEPS, before =
   }
   counts.pages++;
   const { page, errors, blocked, close } = await openPage(browser, { width, colorScheme, html });
-  await before(page);
-  await settle(page);
+  if (before) {
+    await before(page);
+    await settle(page);
+  }
   const states = [];
   for (const [name, step, options] of steps) {
     counts.states++;
