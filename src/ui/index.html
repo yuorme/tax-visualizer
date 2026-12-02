@@ -42,8 +42,10 @@
             </fieldset>
           </div>
           <p class="ret-gate" id="history-public-pension-gate" role="status" hidden></p>
-          <table class="history-table">
-            <caption id="history-basis"></caption>
+          <p id="history-basis"></p>
+          <div id="history-chart"></div>
+          <p id="history-empty" hidden></p>
+          <table class="sr-only" id="history-table" aria-labelledby="history-title history-basis">
             <thead><tr><th scope="col">Year</th><th scope="col">Income</th><th scope="col">Net tax</th><th scope="col">Rate</th></tr></thead>
             <tbody id="history-rows"></tbody>
           </table>
@@ -76,7 +78,7 @@
           </div>
         </div>
         <section id="province-view" aria-label="Blended rate by province">
-          <div class="cc-scroll">
+          <div class="cc-scroll" id="chart-surface">
             <div class="plot-tools"><span id="plot-caption"></span>
               <div class="plot-menu">
                 <details id="chart-key"><summary>Chart options</summary>
@@ -87,7 +89,7 @@
                       <button type="button" id="m-after-tax" aria-pressed="false">$ after tax</button>
                     </fieldset>
                     <p id="after-tax-breakdown-note" hidden>Tax breakdown and its legend are available in the tax views.</p>
-                    <fieldset class="seg" aria-label="Sort">
+                    <fieldset class="seg" id="chart-sort" aria-label="Sort">
                       <button type="button" id="sort-rate" aria-pressed="true">Lowest first</button>
                       <button type="button" id="sort-geo" aria-pressed="false">West → east</button>
                     </fieldset>
@@ -116,7 +118,8 @@
               <div class="cc-plot">
                 <div class="cc-grid" id="cc-grid" aria-hidden="true">
                 </div>
-                <ul class="cc-cols" id="cols"></ul>
+                <!-- biome-ignore lint/a11y/noRedundantRoles: Safari drops list semantics when list-style is none. -->
+                <ul class="cc-cols" id="cols" role="list"></ul>
               </div>
             </div>
           </div>

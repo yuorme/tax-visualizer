@@ -545,7 +545,7 @@ export const RESPONSIVE_STEPS = [
     { contrast: ["invalid childcare"] },
   ],
   [
-    "layout: history table in nominal dollars",
+    "layout: history chart in nominal dollars",
     async p => {
       await p.click("#view-history");
       await p.click("#history-nominal");

@@ -391,7 +391,10 @@ export const RETIREMENT_STEPS = [
       assert.ok((await historyTip(p)).includes(`${supported[0]}–${NEWEST - 1} left out`));
       await p.click("#history-real");
       await settle(p);
-      assert.match(await p.textContent("#history-rows"), /No year in this view covers/);
+      assert.ok(await p.locator("#history-empty").isVisible());
+      assert.match(await p.textContent("#history-empty"), /No year in this view covers/);
+      assert.equal(await p.locator("#history-chart .col").count(), 0);
+      assert.equal(await p.locator("#history-chart .cc").isVisible(), false);
       assert.equal(await p.textContent("#history-title"), "Ontario over time");
       await p.click("#view-provinces");
       await settle(p);

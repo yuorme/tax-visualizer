@@ -145,9 +145,9 @@ export const CALCULATION_PENDING_STEPS = [
       const historyHeight = await page.$eval("#history-view", el => el.getBoundingClientRect().height);
       await holdAndChange(page, 500);
       assert.equal(await page.$eval("#history-view", el => el.getBoundingClientRect().height), historyHeight);
-      await pendingAt(page, ".history-table");
+      await pendingAt(page, "#history-chart .cc");
       await release(page);
-      assert.equal(await page.locator(".history-table").isVisible(), true);
+      assert.equal(await page.locator("#history-chart .cc").isVisible(), true);
 
       await page.click("#view-detail");
       await settle(page);
