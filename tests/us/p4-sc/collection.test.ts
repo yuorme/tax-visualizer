@@ -35,10 +35,16 @@ test("South Central collection loads with its source registry through the produc
 for (const [code, reference] of Object.entries(references) as [string, Record<string, number>][]) {
   test(`${code}: pinned publisher packets reproduce the collected defaults`, () => {
     const column = parse(fs.readFileSync(path.join(collection, `${code}.yaml`), "utf8"));
-    // A published zero schedule has zero liability at every wage level, hence a zero top wage rate.
-    assert.equal(reference.topWageRatePercent, 0);
-    assert.equal(column.incomeTax.schedule.programs[0].program, "verified-zero");
-    assert.equal(column.incomeTax.schedule.programs[0].params.amount.value, 0);
+    if (reference.topWageRatePercent === 0) {
+      // A zero schedule has zero liability at every wage level, hence a zero top wage rate.
+      assert.equal(column.incomeTax.schedule.programs[0].program, "verified-zero");
+      assert.equal(column.incomeTax.schedule.programs[0].params.amount.value, 0);
+    } else {
+      assert.equal(
+        column.incomeTax.schedule.programs[0].params["top-rate-percent"].value,
+        reference.topWageRatePercent,
+      );
+    }
     const packet = (kind: string) => readPinned(path.join(import.meta.dirname, "packets", `${code}-${kind}.json`));
     assert.deepEqual(column.housing, deriveHousing(packet("housing")).housing);
     assert.deepEqual(column.sales.spending, deriveIrsSpending(packet("spending")).sales.spending);
