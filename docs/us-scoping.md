@@ -110,6 +110,12 @@ same jurisdiction, one ordinary private-sector covered job per earner, adults un
 each earner's gross pay before payroll deductions, filing status, ages, qualifying children and tenure. Show the
 selected defaults alongside the result. The engine derives separate income, Social Security and Medicare wage bases.
 
+**One household across every bar.** Resolve home value or rent, taxable spending, distance, fuel efficiency and
+employee premiums once from the home jurisdiction's defaults or the household's entries. Hold those quantities
+fixed across the chart. Each bar varies only the jurisdiction's rates and rules. Changing the destination or
+region preserves the inputs. Changing home refreshes defaults and preserves explicit household quantities. An
+actual property tax bill applies only to its home jurisdiction. [Canadian comparison scope][scope]
+
 - **Health coverage and retirement.** At Basic assume one qualifying employer Section 125 plan for the household.
   KFF's 2026 national survey reports annual **worker** contributions of $1,672 for single and $7,471 for family
   coverage. Use single for one person, family for a covered household of two or more. Assign the premium once to
@@ -123,9 +129,10 @@ selected defaults alongside the result. The engine derives separate income, Soci
   standard and supported itemized deductions automatically and show the election yielding the lower federal tax,
   including AMT. For Schedule A, combine eligible real property tax with either eligible state/local income tax
   paid or general sales tax. Evaluate both elections, apply the 2026 SALT cap and MAGI phase-down, and handle
-  state-specific deductions and conformity separately. Use modelled annual tax as an estimated payment where
-  withholding or receipts are unavailable. Accept eligible mortgage interest, charitable gifts and unreimbursed
-  medical expenses in Advanced, starting at zero. Apply the 2026 floors, caps, non-itemizer charitable allowance
+  state-specific deductions and conformity separately. Fix the eligible payments used for SALT before comparing
+  elections. When actual state and local income tax payments are unknown, estimate them from the year's withholding
+  schedules and label the estimate. Accept eligible mortgage interest, charitable gifts and unreimbursed medical
+  expenses in Advanced, starting at zero. Apply the 2026 floors, caps, non-itemizer charitable allowance
   and high-income itemized limitation in the appropriate route. Exclude payroll-paid pre-tax premiums from medical
   deductions. [Schedule A][sch-a] · [IRS 2026 deductions][pub505] · [IRS 2026 SALT correction][salt] ·
   [IRS 401(k) wage treatment][retire] · [IRS deferral limits][limits]
@@ -158,9 +165,16 @@ selected defaults alongside the result. The engine derives separate income, Soci
   liability first for a documented benchmark (single worker, $75,000 gross, no dependents, lives and works in the
   same locality). Apply the actual state-tax base for surtaxes, local brackets, fixed fees and overlapping credits.
   Divide local dollars by benchmark gross wages, then weight. The engine applies the resulting average to household
-  gross pay. Show the benchmark and flag graduated levies that apply only above its income. In Advanced, apply each
-  entered county or city percentage to gross wages and show both amounts. Entering either replaces the entire
-  average (the other defaults to zero). Clearing both restores the average.
+  gross pay. Show the benchmark and flag levies that apply only above its income. In Household Advanced label both
+  county and city fields **effective % of gross wages**. Prefill them with the respective contributions to the Basic
+  figure, including any district contribution once in the documented component. Their sum must reproduce Basic.
+  Opening Advanced leaves both as defaults. Editing a field replaces its component, zero is valid and clearing it
+  restores its prefill. Show both dollar amounts.
+
+  The tooltip explains how to divide the annual local tax in dollars by household gross wages and multiply by 100.
+  Yonkers' surcharge uses state tax, Maryland counties use taxable income, and Iowa's surtax uses state tax.
+  First work out the local dollars on that base. Entering the statutory percentage as-is would apply it to gross
+  wages. For example, $800 of local tax on $80,000 gross is an effective 1%. [NY][ny] · [MD][md] · [IA][ia-surtax]
 
   Cover MD and IN counties, OH municipalities and school districts, PA earned-income districts and Philadelphia,
   IA school/EMS surtaxes, KY occupational taxes, MI cities, Kansas City and St. Louis in MO, and NYC/Yonkers in NY.
@@ -168,7 +182,7 @@ selected defaults alongside the result. The engine derives separate income, Soci
   employee liability before recording zero. DC's county/city lines are inapplicable. Keep missing evidence distinct
   from zero. MD, IN and OH publish 2026 tables. Elsewhere record the ordinance or schedule in force for 2026.
   If a replacement table is pending, identify and flag any verified carry-forward assumption.
-  [MD][md] · [IN][in-county] · [OH municipalities][oh-city] · [OH schools][oh26] · [PA][pa] · [IA][ia-surtax] ·
+  [MD][md] · [IN][in-county] · [OH municipalities][oh-city] · [OH schools][oh-school] · [PA][pa] · [IA][ia-surtax] ·
   [KY][ky-local] · [MI][mi] · [MO][mo-local] · [NY][ny] · [AL][al-local] · [DE][de-local] · [OR][or-local] ·
   [DC government][dc-gov]
 - **Sales tax and taxable spending.** Household Basic uses two independent inputs. The Tax Foundation published
@@ -177,29 +191,32 @@ selected defaults alongside the result. The engine derives separate income, Soci
   Until the annual edition appears use the latest published vintage, marked estimated. DC's published default is 6%.
   [Tax Foundation 2026][tf-sales] · [DC OTR][dc-sales]
 
-  For spending, select the IRS optional **state** sales tax cell for the jurisdiction, Schedule A table income
+  For spending, select one IRS optional **state** sales tax cell using the home jurisdiction, Schedule A table income
   (AGI plus specified nontaxable income) and IRS family size. The cell is annual tax in dollars. Divide by the
   positive rate underlying that edition's cell, as a decimal, to estimate annual spending before sales tax.
-  Respect uniform local taxes already built into a table rate. Multiply spending once by the selected combined rate.
+  Respect uniform local taxes built into the cell rate. Each bar multiplies that shared spending by its combined rate.
   For example, a $600 cell at 5% implies $12,000 of spending. At 7.5% the engine returns $900. Advanced may
   replace the spending, the rate, or both. For itemization, calculate the allowable Schedule A deduction under IRS
   rules separately from the estimated shopper tax. [IRS optional tables and worksheet][sch-a]
 
-  As of December 2 the latest final IRS instructions available are for 2025. Until the final 2026 tables arrive,
-  or wherever the state table has no usable positive rate (including local-only sales taxes), use BLS Consumer
-  Expenditure Survey data. Its 2025 release appeared October 29, 2026. Build an income/family-size grid
-  from weighted consumer units. Sum categories taxable in each jurisdiction and remove included sales tax using
-  the source-period rate before applying the launch-year rate. Document category assumptions and pooled cells. Mark
-  both inferred spending bases estimated. A verified zero sales rate yields zero tax even with positive spending.
-  [BLS release][ce] · [BLS tables and microdata][ce-tables]
+  As of December 2 the latest final IRS cells are for 2025. Carry forward those cells **and their 2025 heading
+  rates** in the 2026 data with `estimated: true`. Replace both together when the final 2026 tables appear.
+  For an Alaska home, use the BLS spending grid because Alaska has local sales taxes and no statewide table rate.
+  Use the 2025 Consumer Expenditure Survey release (October 29, 2026), grouping weighted consumer units by income
+  and family size. Sum Alaska-taxable categories and remove included sales tax at the source-period rate.
+  Document pooled cells and mark the inferred spending estimated. For a home with neither a general sales tax nor
+  an IRS cell, use an estimated population-weighted mean of IRS-implied spending for the same income and family
+  size across jurisdictions with positive table rates. This keeps spending available for taxable destinations.
+  A zero-rate bar always computes zero shopper tax. [IRS tables][sch-a] · [BLS release][ce] · [BLS tables][ce-tables]
 - **Home.** Use the 2025 ACS one-year tables until 2026 ACS is published. For each state/DC, derive the
   effective owner rate from aggregate annual real estate taxes (B25090) divided by aggregate owner-occupied
-  housing value (B25082), using the total for the same geography and universe. Multiply median owner value
-  (B25077) by this rate for the Basic annual bill. Home Advanced replaces that estimate with the actual annual
-  bill for that jurisdiction. As in the Canadian Home topic, a blank bill restores the estimate and zero is valid.
+  housing value (B25082), using totals for the same owner population. Initialize the household's value from its
+  home jurisdiction's median (B25077). Each bar multiplies that same value by its own effective rate. In Home
+  Advanced, an actual annual bill replaces the home bar's estimate only, including for credits. Blank restores the
+  estimate and zero is valid. Changing home drops the previous home's bill.
   Apply credits once, accounting for relief already on a bill. [Census ACS housing tables][acs] · [Home inputs][home]
 
-  Renters pay zero direct owner tax. Default monthly rent to the state's ACS median gross rent (B25064), annualize
+  Renters pay zero direct owner tax. Default monthly rent to the home jurisdiction's ACS median (B25064), annualize
   it for qualifying months and permit actual qualifying rent in Advanced. Gross rent can include utilities.
   Treat it as a proxy where qualifying rent is required. MN's credit uses qualifying rent from a Certificate
   of Rent Paid. VT usually uses county fair-market rent and family size, with actual rent relevant for subsidized
@@ -217,8 +234,8 @@ selected defaults alongside the result. The engine derives separate income, Soci
   then divide by DL-201 licensed drivers. Default to one driver per adult and allow household miles to be edited.
   This resident proxy includes travel by visitors. As in Canada, initialize distance from the home jurisdiction
   and hold it fixed across comparison bars. Read the Canadian 2026 national Driving efficiency default, 9.0 L/100 km,
-  a distance-weighted NRCan estimate. Driving Advanced can replace efficiency. The engine converts miles to km,
-  computes litres at L/100 km, converts to US gallons, then multiplies by the applicable per-gallon rates.
+  a distance-weighted NRCan estimate used as a Canadian proxy for the US fleet. Advanced can replace it. The engine
+  converts miles to km, computes litres at L/100 km, converts to US gallons and applies the per-gallon rates.
   Zero distance or consumption yields zero tax. [FHWA travel][vm2] · [Vehicle mix][vm4] · [Drivers][drivers] ·
   [Canadian year data][ca-year] · [NRCan passenger transport data][nrcan] · [Driving units][units]
 
@@ -246,7 +263,7 @@ the selected home jurisdiction in USD. Switching restores each country's last ho
 
 **Start the pair view with California and a Canadian province.** Model two alternative full-year residences for
 the same household. Use a profile both engines support. Enter gross wages per adult in a chosen currency. Apply the same
-annual spending and driving assumptions on both sides (resolve the origin default once, or use an override).
+home value or rent, annual spending and driving inputs on both sides, expressed in the appropriate units.
 The P11 engine adapter converts monetary inputs before tax, computes both matched subtotals, then converts the
 results and calculates the signed difference (US minus Canada) in the display currency. P12 displays the native
 results, the returned difference and the common gross-wage denominator.
@@ -263,7 +280,8 @@ relative purchasing power and would answer a cost-of-living question. [Bank of C
 Show the net tax difference only on **matched coverage**. Include income, employee payroll, shopper, gasoline
 and owner taxes and agreed refundable family credits or benefits on both sides. State any unmatched levy separately.
 Suppress the difference if a required row is incomplete. Show both jurisdictions' defaults, overrides and native
-amounts. Allow different property bills. Use the common gross-wage denominator before payroll exclusions.
+amounts. Apply each side's property rules to the shared home value, with any actual bill confined to the home side.
+Use the common gross-wage denominator before payroll exclusions.
 
 Show a separate **Health cost** line alongside the tax comparison, with the employee premium in native and display
 currency and its Default or User-entered label. It contributes zero to tax totals, rankings, matched subtotals
@@ -316,8 +334,9 @@ SSA's 2026 contribution and benefit base is **$184,500** per worker. Test that a
 subject to Social Security tax. [SSA contribution and benefit bases][ssa]
 
 Test both earners around each cap, credit phase-outs, refundable balances and the difference between an omitted
-rate and an explicit zero. Each new program needs targeted tests, separate goldens and an independently derived
-example in its PR.
+rate and an explicit zero. Capture each new program's additive golden cases in the PR introducing that behavior,
+with targeted correctness tests and independently calculated expectations. The integrated data PR owns the source
+index and reference suite. It verifies existing goldens without recapturing them.
 [IRS Form 1040 instructions][1040] · [2026 IRS adjustments][rp] · [California][ftb] · [Tax Foundation 2026][tf]
 
 ### M1. Establish feasibility
@@ -332,41 +351,58 @@ example in its PR.
   preserve legacy links and compare the rendered Canadian results against the base branch.
 - **P3. Define the US data contract** (Normal, after P1, parallel with P2). Define filing unit, dated
   programs, default sources and vintages, units, override scope, wage bases and separate tax and health cost amounts.
-- **P4. Collect 2026 federal and regional data in six issues** (Data, after P3). Each of the five regional
-  collectors delivers **one column per jurisdiction**, including DC in South Atlantic. Alongside tax, credit
-  and payroll schedules, each column contains the following sourced inputs.
+- **P3a. Script the default derivations** (Normal, coder, after P3). From pinned publisher extracts, allocate Census
+  populations to taxing areas, apply benchmark levies and reconcile county/city components. Generate the Alaska BLS
+  spending grid, IRS-derived spending estimates, ACS housing ratios and FHWA miles per driver. Output dated data,
+  units, population checks and derivations. Test a small hand-worked fixture for each script and verify that a
+  rerun produces identical output. P4 collectors use these scripts.
+- **P4. Collect the 2026 data in eight issues** (Data, after P3a). One federal/integration issue and five regional
+  issues cover the 51 columns, including DC in South Atlantic. Two additional Data issues own Ohio and Pennsylvania
+  local income taxes respectively. Each regional column contains the following sourced inputs.
 
-  - Local income default, component rates/bases, benchmark and Census weights, plus sales rate components and total.
-  - IRS spending cells and underlying rate or BLS fallback grid, income bands and family sizes.
+  - Local income default, county/city contributions, tax bases, benchmark and Census weights.
+  - Sales rate components and the published combined default.
+  - Home spending cells, their source-year IRS rates, income bands and family sizes, with a BLS grid for Alaska only.
   - ACS median value, effective property rate with numerator/denominator, gross rent and renter-credit schedules.
   - State gasoline cents per gallon with effective dates, FHWA miles numerator, driver count and miles per driver.
   - References to the shared KFF single/family worker premiums, Section 125 treatment, federal gas rate, Canadian
     efficiency, zero retirement default, deferral limits and 2026 standard/itemized rules. Store national values
     once. Each column records units, source year, effective date, fallback, derivation and estimate flags.
+
+  **P4 pilot inputs** are the sourced 2026 federal parameters and the CA, TX and NY columns, including their
+  default inputs, scripts' outputs and independently worked cases. P5 can start with the federal subset. P6–P8a
+  consume the relevant pilot extracts as collectors deliver them, ahead of full 51-jurisdiction integration.
 - **P5. Implement federal wage liability** (Normal, after P3 and federal pilot data). Separate Section 125 from
   401(k) wage treatment, then apply FICA caps, credits, AMT and automatic deduction selection. Expose the deduction
   calculation for integration once state, local and deductible property/sales inputs are available.
 - **P6. Implement state and DC income taxes and credits** (Normal, after P4 regional inputs and P5 wage bases).
-  Split by rule family, including state conformity, local tax bases and owner/renter credits. Reconcile federal
-  and state deduction elections where state liability depends on the federal choice.
-- **P7. Implement state and DC payroll rules** (Normal, after P3 and P4 regional inputs, parallel with P6 and P8).
-  Apply worker contributions and exemptions, including SDI, PFML and WA Cares. Verify the zero employee share for
-  DC paid leave.
-- **P8. Compute household defaults and integrate the totals** (Normal, after P3/P4 pilot inputs, alongside P6–P7).
-  Implement population-weighted local tax, spending lookup and fallback, sales, owner/renter bases, gasoline and
-  separate health cost. Feed housing to P6 and eligible taxes paid to P5. Integrate P5–P8 before P9a.
+  Split by rule family, including conformity, local bases and renter/owner credits. For each permitted federal
+  election, P5 computes federal liability using the fixed eligible SALT payments and cap. P6 then feeds the
+  federal tax amount specified by the state form into its federal-tax deduction (e.g. AL, MO, OR), applying the
+  state's credit adjustments, limits and phase-outs. Match federal and state itemization where the state requires it.
+  Otherwise choose the lowest permitted state liability for that federal election. Return the pair for the lower
+  federal tax, breaking federal ties on state tax. The state balance due is a result, separate from SALT paid
+  during the year. Test a case where the federal election changes the state deduction. [Alabama][al-fed] ·
+  [Missouri][mo-fed] · [Oregon][or-fed]
+- **P7. Implement state and DC payroll rules** (Normal, after P3 and P4 state inputs, parallel with P6 and P8a).
+  Apply worker contributions and exemptions, including SDI, PFML and WA Cares. Verify DC's zero employee share.
+- **P8a. Resolve household defaults** (Normal, after P3 and P4 pilot inputs, parallel with P6–P7). Use the P4
+  tables to resolve quantities from home once. Apply each jurisdiction's rates, including effective local income
+  components, and return spending, renter/owner bases, gasoline, premiums, and provenance for each override.
+- **P8b. Integrate the tax and health results** (Normal, after P5, P6, P7 and P8a). Connect the household inputs,
+  payroll and deductions in the P6 order. Return comparable jurisdiction totals and a separate health cost.
+  Capture new end-to-end golden cases in this integration PR under the same rule as the program PRs.
   Add independent fixtures for taxed/untaxed localities, payroll-base differences, standard/itemized crossover
   and SALT phase-down, zero state/positive local sales tax, owner vs renter, US gallon conversion, EV and family
   premium counted once. Test defaults, overrides, clearing, missing source data and explicit zero.
 
-Create one “US 2026 federal and integration” issue and five “US 2026 [region]” issues
-using the chart groups. South Atlantic owns DC's inputs, OTR reference cases and DOES payroll evidence.
-P6–P8 divide engine work by rule family because multiple jurisdictions use the same formulas. Each collector owns
-its region's data and source extracts for that year. Collect national and regional inputs concurrently in separate
-worktrees. The federal collector merges the five branches, owns the 2026 source index and reference suite,
-and assembles the 2026 goldens after the programs land. Open one integrated data PR for cold
-review. Regional collectors flag unfamiliar state formulas for P6–P7 and provide official worked cases before
-integration, so engine issues can proceed against regional branches. Use additive fixtures in each rule PR.
+The Ohio local-income collector owns municipal and school district inputs, boundaries and worked examples.
+The Pennsylvania local-income collector owns earned-income districts, overlapping levies and Philadelphia.
+Give each a separate source directory and output file. Midwest and Northeast collectors own all other fields for
+OH and PA and can finish independently. The federal collector joins the five regional and two specialist outputs
+by jurisdiction, owns shared federal data, the source index and the 2026 reference suite, and opens one integrated
+data PR for cold review. South Atlantic supplies DC's OTR and DOES evidence. Regional branches deliver official
+worked cases as inputs become available so the engine issues can proceed.
 
 Dispatch independent rule families with disjoint files. Give the common engine entry point one integrator.
 Stack UI branches on the engine they consume. Keep existing golden edits under one owner and apply cross-model
@@ -377,14 +413,15 @@ review and human layout review at the usual gates.
 
 Stack the four P9 issues in order. Each branch owns one new interaction pattern and its browser checks.
 
-- **P9a. Switch countries** (Normal, after P2 and P5–P8). Add the country toggle and version
+- **P9a. Switch countries** (Normal, after P2 and P8b). Add the country toggle and version
   scenario links. Test restoration of each draft and of older Canadian links.
 - **P9b. Edit a US wage household** (Complex, stacked on P9a). Enter earner wages, filing status, ages and
   dependents. Verify that edits recalculate the selected jurisdiction.
-- **P9c. Edit US defaults and overrides** (Normal, stacked on P9b, requires P8). Wire Household, Home, Driving
+- **P9c. Edit US defaults and overrides** (Normal, stacked on P9b, requires P8b). Wire Household, Home, Driving
   and Retirement controls to engine inputs. Test provenance, clearing, validation, switching levels, unit changes
   and saved links. Verify that hidden Advanced values still count, DC omits local overrides and rent/owner
-  controls follow tenure. Check premium tier, payer and after-tax overrides.
+  controls follow tenure. Check premium tier, payer and after-tax overrides. Switch destinations and assert that
+  home value, rent, spending, mileage and premiums stay fixed. Test local prefills, edits and reset against Basic.
 - **P9d. Select a US region** (Normal, stacked on P9c). Filter the chart with the five agreed labels.
   Test keyboard and touch selection, focus and overflow at both phone widths.
 - **P10. Verify each jurisdiction for publication** (Normal, after P9a–P9c for California and P4–P9d elsewhere).
@@ -429,6 +466,11 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 3. Ship the state–province pair first, starting with California and a Canadian province. Add the cross-region
    shortlist afterward.
 4. The region names are Northeast, Midwest, South Atlantic, South Central and West.
+5. Target all 50 states plus DC, with DC in South Atlantic and US territories outside scope. The user chose
+   2026 only as an exception to the latest-two-years rule. US historical work is deferred.
+6. Set household quantities once from home defaults or user entries. Each bar applies its own rates and rules.
+   Household Basic uses the jurisdiction's 2026 Tax Foundation combined sales rate. Advanced can override spending
+   or the rate independently. Configured overrides still count and are named at Basic.
 
 [kff]: https://www.kff.org/health-costs/2026-employer-health-benefits-survey/
 [fringe]: https://www.irs.gov/pub/irs-prior/p15b--2026.pdf
@@ -445,7 +487,6 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 [al-local]: https://www.birminghamal.gov/government/city-departments/finance/tax-license-division
 [de-local]: https://www.wilmingtonde.gov/home/showpublisheddocument/14040/639100488321630000#page=56
 [or-local]: https://www.portland.gov/revenue/personal-tax
-[oh26]: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/School_Districts_2026.pdf
 [ce]: https://www.bls.gov/news.release/cesan.htm
 [ce-tables]: https://www.bls.gov/cex/tables.htm
 [acs]: https://api.census.gov/data/2025/acs/acs1/groups.html
@@ -507,8 +548,11 @@ back-fill issue in the History milestone then. The existing Canadian History mil
 [ny-return]: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
 [ny]: https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm
 [md]: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/facts/withholding-tax-facts-2026.pdf
-[oh-city]: https://tax.ohio.gov/home/forms/other-form-resources/08municipal-income-tax-forms
-[oh-school]: https://tax.ohio.gov/individual/file-now/school-district-income-tax-page
+[al-fed]: https://www.revenue.alabama.gov/individual-corporate/individual-income-tax-filing-information/
+[mo-fed]: https://dor.mo.gov/forms/MO-1040%20Instructions_2025.pdf#page=23
+[or-fed]: https://www.oregon.gov/dor/programs/individuals/pages/subtractions.aspx
+[oh-city]: https://thefinder.tax.ohio.gov/
+[oh-school]: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/employer_withholding/2025-2026%20NYP%20Updates/School_Districts_2026.pdf
 [pa]: https://dced.pa.gov/local-government/local-income-tax-information/local-withholding-tax-faqs/
 [mi]: https://www.michigan.gov/taxes/citytax/what-cities-impose-an-income-tax
 [cra]: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-address-information/marital-status.html
