@@ -1,0 +1,213 @@
+Title: Highway Statistics Series
+URL: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+Fetched: 2026-12-02
+SHA-256 of the original: ed5ec21fe04ba348a40e4b92569041ac328470d245fcd16a747fa94fd6b181d1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+U.S. Department of Transportation
+Federal Highway Administration
+1200 New Jersey Avenue, SE
+Washington, DC 20590
+202-366-4000
+
+[image: Skip to content]
+[image: U.S. Department of Transportation/Federal Highway Administration] [image: U.S. Department of Transportation/Federal Highway Administration]
+
+- About
+
+- FHWA Organization
+- Headquarters Offices
+- Field Offices
+- Careers
+- Business Opportunities
+- Staff Directories
+- Highway History
+
+- Programs
+
+- Acquisition Management
+- Federal Lands Highway
+- Infrastructure
+- Innovative Program Delivery
+- Operations
+- Planning, Environment, and Realty
+- Policy
+- Research, Development & Technology
+- Safety
+- Browse by Topics
+
+- Resources
+
+- Core Highway Topics
+- Federal-Aid Essentials
+- Automation
+- Publications & Statistics
+- Laws & Regulations
+- Policy & Guidance Center
+- Section 508
+- Professional Development
+- National Highway Institute (NHI)
+- Accessibility Resource Library
+- FHWA Research Library
+
+- Briefing Room
+
+- Press Releases
+- Speeches & Testimony
+- Photos
+- Videos
+- Media Contacts
+
+- Contact
+- Search FHWA
+
+[image: Facebook icon] [image: YouTube icon] [image: Twitter icon] [image: Flickr icon] [image: LinkedIn] [image: Instagram]
+
+Policy and Governmental Affairs
+Office of Highway Policy Information
+
+- About
+
+- Our Mission
+- Our Staff
+
+- Offices
+
+- Highway Policy Information
+
+- About Us
+- Staff Directory
+- Calendar of Events
+- Other Sites & Resources
+- What's News
+- FHWA Data Links
+
+- International Programs
+
+- Our Mission
+- Recent Highlights
+- Programs and Activities
+- Partners
+- Publications
+- Contact Us
+
+- Legislative Affairs & Policy Communications
+
+- What We Do
+- Staff Contacts
+- Program Areas
+- Surface Transportation Reauthorization
+
+- Transportation Policy Studies
+
+- What we do
+- Staff Contacts
+- Policy and Strategy Analysis
+- Investment and Economic Analysis
+
+- Publications
+- Contact Us
+
+FHWA Home / Policy & Governmental Affairs / Highway Policy Information / Highway Statistics Series / 2024 / Table VM-2 - Highway Statistics 2024
+
+- Our Mission
+- Our Staff
+- Offices
+
+- Highway Policy Information
+
+- About Us
+- Staff Directory
+- Calendar of Events
+- Other Sites & Resources
+- What's News
+- FHWA Data Links
+
+- Transportation Policy Studies
+- International Programs
+- Legislative Affairs and Policy Communications
+
+- Publications
+
+# Highway Statistics Series
+
+## Highway Statistics 2024
+
+Download Excel Version [56 KB]
+Printable PDF Version [123 KB]
+
+### FUNCTIONAL SYSTEM TRAVEL - 2024(1)
+ANNUAL VEHICLE - MILES
+
+October 17, 2025
+
+(MILLIONS)
+
+Table VM-2
+STATE | RURAL | URBAN | TOTAL
+INTERSTATE | OTHER FREEWAYS AND EXPRESSWAYS | OTHER PRINCIPAL ARTERIAL | MINOR ARTERIAL | MAJOR COLLECTOR | MINOR COLLECTOR | LOCAL | TOTAL | INTERSTATE | OTHER FREEWAYS AND EXPRESSWAYS | OTHER PRINCIPAL ARTERIAL | MINOR ARTERIAL | MAJOR COLLECTOR | MINOR COLLECTOR | LOCAL | TOTAL
+Alabama | 6,999 | - | 5,804 | 4,679 | 4,461 | 1,309 | 5,948 | 29,200 | 9,812 | 628 | 9,717 | 7,306 | 4,332 | 115 | 11,795 | 43,704 | 72,904
+Alaska | 896 | - | 304 | 120 | 275 | 250 | 508 | 2,353 | 791 | - | 873 | 529 | 266 | 116 | 573 | 3,149 | 5,503
+Arizona | 8,283 | 126 | 4,109 | 2,278 | 1,952 | 632 | 1,133 | 18,512 | 8,692 | 10,342 | 8,163 | 16,236 | 4,919 | 1,598 | 1,987 | 51,939 | 70,451
+Arkansas | 4,601 | 359 | 3,747 | 2,841 | 3,476 | 772 | 2,574 | 18,369 | 6,339 | 1,016 | 3,946 | 4,797 | 2,301 | 84 | 2,521 | 21,003 | 39,372
+California | 16,918 | 6,217 | 11,998 | 8,504 | 10,969 | 1,463 | 5,072 | 61,142 | 68,441 | 59,037 | 55,754 | 44,069 | 22,492 | 236 | 14,788 | 264,817 | 325,959
+Colorado | 4,712 | 261 | 4,620 | 2,202 | 1,933 | 807 | 1,615 | 16,149 | 10,498 | 5,592 | 9,260 | 6,574 | 3,000 | 102 | 3,892 | 38,919 | 55,068
+Connecticut | 519 | 288 | 449 | 404 | 856 | 124 | 548 | 3,189 | 9,825 | 4,416 | 3,544 | 4,955 | 2,504 | 267 | 2,246 | 27,758 | 30,947
+Delaware | - | 492 | 886 | 252 | 509 | 161 | 419 | 2,719 | 1,451 | 806 | 1,980 | 1,035 | 773 | 70 | 1,102 | 7,217 | 9,937
+District of Columbia | - | - | - | - | - | - | - | - | 504 | 381 | 966 | 649 | 257 | - | 783 | 3,539 | 3,539
+Florida | 10,918 | 1,926 | 9,872 | 4,206 | 4,238 | 1,712 | 8,116 | 40,988 | 36,085 | 19,316 | 51,185 | 30,547 | 23,520 | 5,135 | 42,697 | 208,486 | 249,474
+Georgia | 10,867 | - | 8,153 | 6,832 | 6,046 | 1,302 | 4,104 | 37,305 | 24,061 | 4,009 | 15,861 | 17,591 | 5,751 | 467 | 17,170 | 84,911 | 122,216
+Hawaii | 99 | - | 283 | 573 | 166 | 38 | 742 | 1,900 | 1,765 | 477 | 2,130 | 1,080 | 763 | 284 | 2,248 | 8,747 | 10,647
+Idaho | 3,031 | 409 | 2,388 | 1,200 | 1,644 | 177 | 2,536 | 11,384 | 1,945 | 321 | 2,363 | 2,041 | 914 | 17 | 1,061 | 8,662 | 20,046
+Illinois | 9,229 | 172 | 3,774 | 4,384 | 3,738 | 523 | 3,114 | 24,935 | 24,418 | 1,109 | 18,845 | 14,876 | 7,777 | 913 | 11,417 | 79,355 | 104,290
+Indiana | 9,001 | 873 | 5,479 | 3,556 | 5,958 | 3,975 | 5,159 | 34,001 | 11,903 | 1,449 | 10,625 | 9,409 | 4,758 | 967 | 15,120 | 54,229 | 88,231
+Iowa | 5,216 | - | 6,322 | 2,654 | 3,494 | 811 | 1,353 | 19,850 | 3,374 | - | 4,190 | 3,361 | 1,231 | 11 | 1,800 | 13,966 | 33,817
+Kansas | 3,757 | 1,241 | 3,161 | 2,310 | 2,593 | 329 | 1,438 | 14,828 | 4,100 | 2,156 | 1,191 | 4,412 | 2,280 | 417 | 2,286 | 16,842 | 31,670
+Kentucky | 8,860 | 1,402 | 3,317 | 3,535 | 3,771 | 1,963 | 2,906 | 25,754 | 7,385 | 855 | 4,798 | 5,389 | 2,228 | 404 | 2,355 | 23,414 | 49,168
+Louisiana | 6,697 | 206 | 2,693 | 3,015 | 3,730 | 1,371 | 3,083 | 20,795 | 10,188 | 1,173 | 7,313 | 6,847 | 4,295 | 1,312 | 3,185 | 34,314 | 55,109
+Maine | 2,052 | 16 | 1,829 | 1,588 | 2,271 | 852 | 1,409 | 10,018 | 1,561 | 145 | 681 | 1,131 | 986 | 134 | 506 | 5,143 | 15,161
+Maryland | 2,024 | 720 | 2,776 | 1,828 | 1,590 | 578 | 1,789 | 11,305 | 15,419 | 6,146 | 9,095 | 7,236 | 3,978 | 679 | 3,192 | 45,744 | 57,049
+Massachusetts | 688 | 21 | 234 | 427 | 667 | 268 | 521 | 2,826 | 16,917 | 6,341 | 11,711 | 11,628 | 4,367 | 11 | 8,213 | 59,188 | 62,013
+Michigan | 5,464 | 2,730 | 4,483 | 6,997 | 8,016 | 827 | 2,526 | 31,043 | 17,075 | 6,292 | 16,463 | 15,568 | 5,097 | 117 | 8,007 | 68,619 | 99,661
+Minnesota | 3,554 | 239 | 6,677 | 4,879 | 4,240 | 1,300 | 2,813 | 23,702 | 9,271 | 4,577 | 4,400 | 8,906 | 3,344 | 1,022 | 3,960 | 35,480 | 59,181
+Mississippi | 4,939 | - | 5,769 | 3,727 | 3,750 | 392 | 5,820 | 24,397 | 4,432 | 577 | 5,052 | 2,555 | 1,885 | 27 | 2,630 | 17,158 | 41,554
+Missouri | 8,055 | 5,537 | 3,259 | 3,670 | 5,388 | 707 | 10,044 | 36,660 | 14,441 | 6,174 | 5,467 | 6,463 | 3,381 | 348 | 8,872 | 45,147 | 81,807
+Montana | 2,893 | - | 2,877 | 1,251 | 947 | 497 | 1,335 | 9,800 | 607 | - | 1,259 | 618 | 432 | 23 | 1,126 | 4,065 | 13,865
+Nebraska | 3,019 | 1,029 | 2,254 | 2,408 | 1,522 | 276 | 1,148 | 11,656 | 1,817 | 1,447 | 2,079 | 2,747 | 739 | 67 | 1,347 | 10,243 | 21,900
+Nevada | 2,487 | - | 1,795 | 431 | 458 | 155 | 506 | 5,832 | 5,431 | 1,065 | 3,481 | 5,195 | 26 | 2,155 | 5,247 | 22,601 | 28,433
+New Hampshire | 961 | 337 | 1,038 | 1,138 | 1,154 | 495 | 386 | 5,509 | 2,346 | 1,278 | 1,379 | 1,593 | 915 | - | 834 | 8,345 | 13,854
+New Jersey | 1,139 | 416 | 949 | 878 | 932 | 146 | 904 | 5,363 | 15,947 | 13,113 | 16,487 | 11,346 | 4,450 | 552 | 12,202 | 74,096 | 79,460
+New Mexico | 5,388 | - | 3,494 | 1,675 | 1,770 | 409 | 4,230 | 16,966 | 2,740 | 112 | 4,495 | 1,992 | 1,064 | 275 | 1,002 | 11,679 | 28,645
+New York | 6,074 | 805 | 4,088 | 3,518 | 3,885 | 2,532 | 4,658 | 25,559 | 21,228 | 17,189 | 18,494 | 16,513 | 6,835 | 182 | 14,868 | 95,310 | 120,869
+North Carolina | 11,004 | 4,042 | 9,005 | 8,249 | 8,723 | 2,744 | 7,247 | 51,014 | 18,499 | 4,759 | 13,864 | 12,152 | 6,422 | 558 | 23,740 | 79,994 | 131,008
+North Dakota | 1,627 | - | 2,194 | 853 | 987 | - | 1,125 | 6,786 | 599 | - | 915 | 621 | 369 | - | 741 | 3,244 | 10,030
+Ohio | 8,943 | 1,995 | 4,605 | 4,143 | 7,611 | 1,570 | 5,513 | 34,380 | 25,515 | 6,881 | 13,680 | 13,272 | 9,386 | 552 | 12,371 | 81,656 | 116,036
+Oklahoma | 6,273 | 0 | 5,634 | 3,077 | 5,644 | 122 | 2,088 | 22,839 | 6,377 | 3,162 | 5,561 | 4,928 | 1,408 | 57 | 2,125 | 23,618 | 46,456
+Oregon | 4,231 | 159 | 4,571 | 2,140 | 2,390 | 967 | 841 | 15,298 | 5,472 | 1,535 | 5,680 | 4,287 | 2,838 | 430 | 1,858 | 22,100 | 37,399
+Pennsylvania | 10,487 | 2,380 | 5,368 | 6,446 | 4,562 | 1,782 | 3,875 | 34,901 | 14,289 | 7,696 | 15,376 | 10,263 | 6,678 | 98 | 5,894 | 60,293 | 95,194
+Rhode Island | 248 | 54 | 222 | 92 | 120 | 23 | 38 | 797 | 1,807 | 1,221 | 1,737 | 1,054 | 595 | 23 | 423 | 6,859 | 7,656
+South Carolina | 7,282 | 159 | 4,042 | 4,156 | 4,502 | 259 | 2,940 | 23,341 | 9,880 | 1,246 | 10,090 | 8,200 | 5,499 | 90 | 3,696 | 38,701 | 62,042
+South Dakota | 2,463 | 456 | 1,544 | 1,057 | 1,150 | 151 | 455 | 7,275 | 918 | 106 | 516 | 1,063 | 282 | - | 291 | 3,175 | 10,450
+Tennessee (2) | 9,838 | 212 | 6,115 | 4,550 | 3,035 | 2,413 | 3,484 | 29,647 | 16,138 | 2,598 | 13,224 | 8,697 | 4,023 | 814 | 3,763 | 49,257 | 78,904
+Texas | 20,267 | 1,584 | 27,030 | 11,784 | 14,797 | 2,065 | 5,170 | 82,697 | 58,820 | 39,532 | 43,413 | 37,834 | 32,192 | 944 | 13,028 | 225,763 | 308,461
+Utah | 4,110 | 85 | 2,242 | 953 | 1,148 | 316 | 1,346 | 10,200 | 9,252 | 610 | 6,258 | 2,895 | 2,051 | 365 | 4,529 | 25,961 | 36,160
+Vermont | 1,231 | 4 | 799 | 1,038 | 1,161 | 180 | 815 | 5,228 | 501 | 54 | 500 | 324 | 251 | 30 | 321 | 1,980 | 7,208
+Virginia | 7,808 | 373 | 6,099 | 5,378 | 3,785 | 1,000 | 2,235 | 26,677 | 19,360 | 5,936 | 13,056 | 10,814 | 5,040 | 788 | 6,841 | 61,834 | 88,511
+Washington | 4,672 | 1,978 | 2,460 | 2,339 | 3,240 | 963 | 1,178 | 16,831 | 12,749 | 6,153 | 9,616 | 7,094 | 3,127 | 174 | 4,811 | 43,724 | 60,555
+West Virginia | 2,725 | 9 | 2,182 | 1,509 | 2,184 | 297 | 886 | 9,792 | 2,611 | 82 | 1,666 | 1,582 | 722 | 24 | 733 | 7,422 | 17,214
+Wisconsin | 6,559 | 1,383 | 7,548 | 5,109 | 8,489 | 2,343 | 4,570 | 36,000 | 8,395 | 3,461 | 9,228 | 6,224 | 2,960 | - | 2,958 | 33,225 | 69,226
+Wyoming | 2,724 | - | 1,699 | 835 | 653 | 594 | 628 | 7,132 | 588 | 10 | 829 | 494 | 376 | 49 | 242 | 2,588 | 9,720
+U.S. Total | 271,834 | 40,693 | 212,238 | 151,667 | 170,579 | 44,944 | 132,890 | 1,024,845 | 582,579 | 262,578 | 478,457 | 406,994 | 216,079 | 23,104 | 299,396 | 2,269,186 | 3,294,031
+Puerto Rico | 778 | 0 | 322 | 294 | 216 | 65 | 303 | 1,979 | 4,240 | 860 | 2,722 | 2,680 | 1,624 | 34 | 1,310 | 13,471 | 15,449
+Grand Total | 272,612 | 40,693 | 212,559 | 151,961 | 170,795 | 45,010 | 133,193 | 1,026,824 | 586,819 | 263,438 | 481,179 | 409,674 | 217,703 | 23,137 | 300,706 | 2,282,657 | 3,309,481
+
+(1) Travel for the rural minor collector and rural/urban local functional systems is estimated by the States based on a model or other means and provided to the FHWA on a summary basis. Travel for all other systems are estimated from State-provided data in the Highway Performance Monitoring System.
+
+(2) The State modified their process for estimating summary VMT data.
+
+Return to top
+
+Page last modified on January 13, 2026
+Privacy Policy | Freedom of Information Act (FOIA) | Accessibility | Web Policies & Notices | No Fear Act | Report Waste, Fraud and Abuse | U.S. DOT Home | USA.gov | WhiteHouse.gov
+Federal Highway Administration | 1200 New Jersey Avenue, SE | Washington, DC 20590 | 202-366-4000

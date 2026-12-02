@@ -1,0 +1,146 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import test from "node:test";
+import { parse } from "yaml";
+import { loadYear } from "../../../src/us/data/load.ts";
+import type { Parameter } from "../../../src/us/data/schema.ts";
+
+const root = path.resolve(import.meta.dirname, "../../..");
+const readYaml = (file: string) => parse(fs.readFileSync(file, "utf8"));
+const codes = fs.readdirSync(path.join(root, "data/us/2026/west")).map(f => f.replace(".yaml", ""));
+const fixture = path.join(root, "tests/us/p3/inputs/2026");
+
+function assembledYear() {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "p4-w-loader-"));
+  const year = path.join(directory, "2026");
+  fs.mkdirSync(year);
+  fs.cpSync(path.join(root, "data/us/2026/west"), path.join(year, "west"), { recursive: true });
+  fs.copyFileSync(path.join(fixture, "federal.yaml"), path.join(year, "federal.yaml"));
+  fs.writeFileSync(
+    path.join(year, "sources.yaml"),
+    JSON.stringify({
+      ...readYaml(path.join(fixture, "sources.yaml")),
+      ...readYaml(path.join(import.meta.dirname, "sources.yaml")),
+    }),
+  );
+  try {
+    return loadYear(2026, directory);
+  } finally {
+    fs.rmSync(directory, { recursive: true, force: true });
+  }
+}
+
+test("P4-W production columns validate through the loader with an isolated federal fixture", () => {
+  const year = assembledYear();
+  assert.deepEqual(
+    year.jurisdictions.map(j => j.jurisdiction),
+    codes.map(c => `US-${c}`).sort(),
+  );
+  assert.equal(year.jurisdictions.length, codes.length);
+});
+
+test("P4-W pinned publisher packets reproduce default inputs through the unchanged derivation CLIs", () => {
+  const year = assembledYear();
+  for (const file of fs.readdirSync(path.join(import.meta.dirname, "inputs")).filter(f => f.endsWith(".json"))) {
+    const code = file.slice(0, 2);
+    const kind = file.slice(3, -5);
+    const script = kind === "irs" ? "irs-spending" : kind;
+    const input = path.join(import.meta.dirname, "inputs", file);
+    const output = JSON.parse(
+      execFileSync(process.execPath, ["--import", "tsx", `scripts/us/derive/${script}.ts`, input], {
+        cwd: root,
+        encoding: "utf8",
+        maxBuffer: 30 * 1024 * 1024,
+      }),
+    );
+    const column = year.jurisdictions.find(j => j.jurisdiction === `US-${code}`);
+    assert.ok(column, file);
+    if (kind === "housing") assert.deepEqual(column.housing, output.housing, file);
+    else if (kind === "driving") {
+      const { gasoline: _gasoline, ...driving } = column.driving;
+      assert.deepEqual(driving, output.driving, file);
+    } else if (kind === "irs" || kind === "alaska-spending") {
+      assert.deepEqual(column.sales.spending, output.sales.spending, file);
+    } else if (kind === "local-income") {
+      assert.equal(column.localIncome.status, "available");
+      if (column.localIncome.status !== "available") throw new Error(file);
+      for (const key of [
+        "countyEffectivePercentOfGross",
+        "cityEffectivePercentOfGross",
+        "basicEffectivePercentOfGross",
+        "population",
+      ] as const) {
+        // A collector may append a statutory-continuation caveat to the rate evidence after derivation.
+        if (key === "population") assert.deepEqual(column.localIncome[key], output.localIncome[key], file);
+        else assert.deepEqual(column.localIncome[key].status, output.localIncome[key].status, file);
+      }
+      assert.deepEqual(
+        JSON.parse(JSON.stringify(column.localIncome, (key, value) => (key === "evidence" ? undefined : value))),
+        JSON.parse(JSON.stringify(output.localIncome, (key, value) => (key === "evidence" ? undefined : value))),
+        file,
+      );
+    }
+  }
+});
+
+function amount(parameter: Parameter | undefined): number {
+  assert.ok(parameter && typeof parameter === "object" && "status" in parameter);
+  assert.equal(parameter.status, "available");
+  if (parameter.status !== "available") throw new Error("expected available numeric datum");
+  return parameter.value;
+}
+
+test("California publisher references: Smith example, published top wage rate, tax-table boundary and projections", () => {
+  const ca = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-CA");
+  assert.ok(ca);
+  assert.equal(ca.incomeTax.schedule.status, "available");
+  if (ca.incomeTax.schedule.status !== "available") throw new Error("CA schedule unavailable");
+  const joint = ca.incomeTax.schedule.programs.find(p => p.id === "ca-schedule-married-filing-jointly");
+  assert.ok(joint);
+  const brackets = joint.params.brackets;
+  assert.ok(Array.isArray(brackets));
+  const smith = brackets.find(p => typeof p === "object" && "fields" in p && amount(p.fields.from) === 118996);
+  assert.ok(smith && typeof smith === "object" && "fields" in smith);
+  assert.equal(amount(smith.fields.rate), 0.08);
+  assert.equal(amount(smith.fields["base-tax"]), 4109.92);
+  assert.equal(Math.round((125000 - 118996) * amount(smith.fields.rate) * 100) / 100 + 4109.92, 4590.24);
+  assert.equal(Math.round(4590.24), 4590);
+  const surcharge = ca.incomeTax.schedule.programs.find(p => p.id === "ca-behavioral-health-tax");
+  assert.ok(surcharge);
+  assert.equal(amount(surcharge.params["published-top-wage-rate"]), 13.3);
+  const last = brackets.at(-1);
+  assert.ok(last && typeof last === "object" && "fields" in last);
+  assert.equal(Math.round((amount(last.fields.rate) + amount(surcharge.params.rate)) * 1000) / 10, 13.3);
+  const table = ca.incomeTax.schedule.programs.find(p => p.id === "ca-published-tax-table");
+  assert.ok(table && Array.isArray(table.params.rows));
+  assert.equal(table.params.rows.length, 1001);
+  const finalRow = table.params.rows.at(-1);
+  assert.ok(finalRow && typeof finalRow === "object" && "fields" in finalRow);
+  assert.equal(amount(finalRow.fields.through), 100000);
+  assert.equal(amount(finalRow.fields["married-filing-jointly"]), 2969);
+  assert.equal(ca.incomeTax.credits.status, "available");
+  if (ca.incomeTax.credits.status !== "available") throw new Error("CA credits unavailable");
+  const exemptions = ca.incomeTax.credits.programs.find(p => p.id === "ca-exemption-credits");
+  assert.ok(exemptions);
+  const thresholds = exemptions.params["phaseout-start"];
+  assert.ok(thresholds && typeof thresholds === "object" && "fields" in thresholds);
+  // Independent decimal products: 252203 × 1034 / 1000 = 260777.902; 504411 × 1034 / 1000 = 521560.974.
+  assert.equal(amount(thresholds.fields.single), 260778);
+  assert.equal(amount(thresholds.fields["married-filing-jointly"]), 521561);
+  assert.equal(exemptions.evidence.estimated, true);
+  assert.equal(ca.employeePayroll.status, "available");
+  if (ca.employeePayroll.status !== "available") throw new Error("CA payroll unavailable");
+  const sdi = ca.employeePayroll.programs.find(p => p.id === "ca-state-disability");
+  assert.ok(sdi);
+  assert.equal(amount(sdi.params.rate), 0.013);
+  assert.equal(sdi.params["wage-ceiling"], "unlimited");
+  assert.equal(ca.driving.gasoline.status, "available");
+  if (ca.driving.gasoline.status !== "available") throw new Error("CA fuel unavailable");
+  assert.equal(ca.driving.gasoline.periods[0].effective.through, "2026-06-30");
+  assert.equal(ca.driving.gasoline.periods[1].effective.from, "2026-07-01");
+  assert.ok(Math.abs(amount(ca.driving.gasoline.periods[0].rate) - 0.6342857142857143) < 1e-14);
+  assert.ok(Math.abs(amount(ca.driving.gasoline.periods[1].rate) - 0.6563571428571429) < 1e-14);
+});

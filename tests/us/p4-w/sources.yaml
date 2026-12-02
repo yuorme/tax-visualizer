@@ -1,0 +1,203 @@
+p4-w-sales:
+  label: State and Local Sales Tax Rates, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2025:
+  label: 2025 Instructions for Schedule A (Form 1040)
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-vm2:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-vm4:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-fhwa-drivers:
+  label: Highway Statistics Series
+  publisher: Federal Highway Administration
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-median-west:
+  label: acs-median-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-taxes-west:
+  label: acs-taxes-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-value-west:
+  label: acs-value-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-rent-west:
+  label: acs-rent-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ca:
+  label: ACS 2025 one-year California housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-population-west:
+  label: population-west
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-schedules:
+  label: 2026 California Tax Rate Schedules
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-taxtable:
+  label: 2026 FTB 540 Booklet California Tax Table
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2026/2026-540-taxtable.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-indexing:
+  label: Tax News October 2026
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-return:
+  label: "2025 Instructions for Form 540 Personal Income Tax Booklet Revised: 06/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-eitc:
+  label: "2025 Instructions for Form FTB 3514 California Earned Income Tax Credit Booklet Revised: 02/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-itemized:
+  label: "2025 Instructions for Schedule CA (540) California Adjustments – Residents Revised: 04/2026"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-amt:
+  label: 2025 Schedule P (540) Alternative Minimum Tax and Credit Limitations - Residents
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-amt-instructions:
+  label: 2025 Instructions for Schedule P (540) Alternative Minimum Tax and Credit Limitations – Residents
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll:
+  label: Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+  publisher: California EDD
+  url: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-wages:
+  label: "Info Sheet: Taxbility of Employee Benefits (DE 231EB) Rev. 12 (6-17)"
+  publisher: California EDD
+  url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231eb.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll-overview:
+  label: Payroll Taxes Resources
+  publisher: California EDD
+  url: https://edd.ca.gov/payroll_taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-sales:
+  label: California City & County Sales & Use Tax Rate Information Español
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/taxes-and-fees/sales-use-tax-rates.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-fuel:
+  label: L-1025, Tax Rates for Motor Vehicle and Diesel Fuels
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/formspubs/L1025.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-fuel-fees:
+  label: Tax Rates — Special Taxes and Fees Espa&ntilde;ol
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/taxes-and-fees/tax-rates-stfd.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-spill:
+  label: "L-1029; Oil Spill Prevention and Administraition Fee: Rate Increase Effective July 1, 2016"
+  publisher: California CDTFA
+  url: https://www.cdtfa.ca.gov/formspubs/L1029.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-local-irs:
+  label: DL-125743-06_WLI01
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-wd/0634001.pdf
+  vintage: "2006"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-eia-2026:
+  label: EIA federal and state motor fuel taxes; revised January and July 2026 worksheets
+  publisher: US Energy Information Administration
+  url: https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-top-rate:
+  label: Summary of Federal Income Tax Changes
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

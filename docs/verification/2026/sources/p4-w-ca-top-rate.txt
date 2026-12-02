@@ -1,0 +1,46 @@
+Title: Summary of Federal Income Tax Changes
+URL: https://www.ftb.ca.gov/about-ftb/data-reports-plans/Summary-of-Federal-Income-Tax-Changes/index.html
+Fetched: 2026-12-02
+SHA-256 of the original: c4d4126fbe68143c797f04cf566469584db5390fe1e94b0547ac02dc31bf4c60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: California analysis surrounding the published 13.3% maximum personal income tax rate; selected from a publication exceeding the fetch-source size cap.
+
+ber 31, 2025. The remaining tax brackets would use the 2017 C-CPI-U.
+
+The provision also makes the capital gains and losses breakpoints permanent. Therefore, in the case of an individual (including an estate or trust) with adjusted net capital gain, to the extent the gain would not result in taxable income exceeding the 15 percent breakpoint, such gain is not taxed. Any adjusted net capital gain which would result in taxable income exceeding the 15 percent breakpoint but not exceeding the 20 percent breakpoint is taxed at 15 percent. The remaining adjusted net capital gain is taxed at 20 percent.
+
+California Analysis
+Does California Conform?
+No
+Relevant RTC Sections
+17041
+California Impact
+
+California does not conform, under PITL, to federal individual income tax rates, and instead has its own individual income tax rates that range from 1 percent to 12.3 percent. In addition, there is an additional tax of 1 percent on the portion of a taxpayer’s taxable income that exceeds $1,000,000. Thus, the maximum personal income tax rate is 13.3 percent.
+
+California conforms, under the PITL and the CTL, to the federal rules for computing capital gains and losses, as of the specified date of January 1, 2025, with modifications. However, California does not provide special tax rates for net capital gain; instead, such gains are taxed at the same rates as ordinary income.
+
+Revenue Impact
+N/A
+
+### Details of Public Law 119-21, section 70102, One Big Beautiful Bill Act
+
+Act Section Title
+Extension and enhancement of increased standard deduction
+One Big Beautiful Bill Act
+Act Section Number
+70102
+Federal Analysis
+Fed Effective Date
+07/04/2025
+Fed Operative Date
+Applies to taxable years beginning after 12/31/2024.
+IRC Section
+63
+Federal Background
+N/A
+Summary of Federal Change
+
+The provision makes permanent the increased standard deduction amounts established under the Tax Cuts and Jobs Act (Public Law 115-97, section 11021) for individuals across all filing statuses. Under the provi

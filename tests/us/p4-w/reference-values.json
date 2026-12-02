@@ -1,0 +1,25 @@
+{
+  "CA": {
+    "topWageRatePercent": 13.3,
+    "topRateSources": ["p4-w-ca-top-rate", "p4-w-ca-schedules"],
+    "workedCases": [
+      {
+        "label": "FTB 2026 Smith joint Form 540 line 31",
+        "source": "p4-w-ca-schedules",
+        "filingStatus": "married-filing-jointly",
+        "taxableIncome": 125000,
+        "baseTax": 4109.92,
+        "lowerBound": 118996,
+        "rateFraction": 0.08,
+        "scheduleTaxBeforeRounding": 4590.24,
+        "returnLine31": 4590
+      }
+    ],
+    "estimates": [
+      "2025 unpublished indexed amounts projected at official CCPI 3.4%; full CalEITC table projected, not simply carried unchanged.",
+      "Renter common-case eligibility assumptions per #425; narrow-population credits unused.",
+      "Local income statutory continuation; statutory endpoint inaccessible, official IRS memorandum corroborates prohibition.",
+      "ACS 2025, IRS 2025 cells/rates, FHWA 2024, weighted sales, fuel fee conversion/pass-through."
+    ]
+  }
+}

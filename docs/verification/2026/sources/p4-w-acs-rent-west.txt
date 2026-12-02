@@ -1,0 +1,23 @@
+Title: acs-rent-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25064_E001|B25064_M001
+0400000US02|1500|44
+0400000US04|1698|17
+0400000US06|2160|9
+0400000US08|1839|16
+0400000US15|2009|69
+0400000US16|1462|31
+0400000US30|1208|43
+0400000US32|1692|21
+0400000US35|1145|30
+0400000US41|1629|18
+0400000US49|1646|22
+0400000US53|1873|16
+0400000US56|1087|57

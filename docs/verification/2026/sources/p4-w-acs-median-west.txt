@@ -1,0 +1,23 @@
+Title: acs-median-west
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+Fetched: 2026-12-02
+SHA-256 of the original: 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Selection: Header and West state rows only, all estimate/margin columns unchanged. Summary-file E001 is the total estimate. API requires a key; table-based summary files are the same ACS one-year edition. Large tables exceed fetch-source CLI size cap, so the unmodified exported extractor is used before selecting rows.
+
+GEO_ID|B25077_E001|B25077_M001
+0400000US02|385100|8954
+0400000US04|427600|2683
+0400000US06|770700|3949
+0400000US08|567600|5009
+0400000US15|901500|16299
+0400000US16|457800|6135
+0400000US30|427500|6599
+0400000US32|459400|5404
+0400000US35|293400|5069
+0400000US41|507900|4066
+0400000US49|543400|4242
+0400000US53|605600|4205
+0400000US56|357300|9475
