@@ -145,5 +145,5 @@ steps to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed
 **Claude Code:** see `CLAUDE.md`. **Codex:** `.claude/` files don't configure Codex (tools, isolation,
 permissions); `.codex/hooks.json` does, and models come from the tier table. Create worktrees explicitly, follow
 the active sandbox and approvals, and put your actual model and effort in review headers. Dispatched with network
-on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request escalation for `git commit` and the
-like.
+on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request escalation for `git commit`, the
+browser and the like; a sandbox denial is never a reason to stop.
