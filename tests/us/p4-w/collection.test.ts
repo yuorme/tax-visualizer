@@ -93,6 +93,25 @@ function amount(parameter: Parameter | undefined): number {
   return parameter.value;
 }
 
+test("West state top wage rates agree with the independently collected publisher reference inventory", () => {
+  const year = assembledYear();
+  const references = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "reference-values.json"), "utf8"));
+  for (const column of year.jurisdictions) {
+    const reference = references[column.jurisdiction.slice(3)];
+    assert.ok(reference, column.jurisdiction);
+    for (const source of reference.topRateSources) assert.ok(year.sources[source], source);
+    assert.equal(column.incomeTax.schedule.status, "available");
+    if (column.incomeTax.schedule.status !== "available") throw new Error(column.jurisdiction);
+    const published = column.incomeTax.schedule.programs.find(p => p.params["published-top-wage-rate"]);
+    if (published) {
+      assert.equal(amount(published.params["published-top-wage-rate"]), reference.topWageRatePercent);
+    } else {
+      assert.equal(reference.topWageRatePercent, 0);
+      assert.ok(column.incomeTax.schedule.programs.some(p => p.program === "verified-zero"));
+    }
+  }
+});
+
 test("California publisher references: Smith example, published top wage rate, tax-table boundary and projections", () => {
   const ca = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-CA");
   assert.ok(ca);

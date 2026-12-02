@@ -103,3 +103,14 @@ Full `npm run check` results will be recorded in PR #442 after the regional coll
 The prior evidence-only checkpoint passed all 12,832 tests and browser smoke after the permitted browser rerun.
 US year-diff has no prior-year pair: these are 2026-only inputs, while the existing command compares Canadian data.
 AZ, CO, ID, MT, NV, NM, UT, WY, AK, HI, OR and WA remain to be collected in that order or as source availability fits.
+
+## Arizona
+
+Enacted 2026 Chapter 140 raises the under-17 dependent credit to $125 (other dependents $25),
+allows full non-itemizer charitable gifts up to $1,000/$2,000 and keeps the $10,000 SALT cap.
+HOH charity cap uses the conservative single $1,000 assumption because the amendment omits HOH explicitly.
+Medical itemization has no federal AGI floor. Standard amounts follow statutory federal indexing, estimated
+from IRS 2026 amounts. Family credit and refundable increased-excise credit retain sourced statutory tables.
+Local income is preempted by section 43-201; employee UI financing is prohibited by section 23-735.
+Narrow SSI disability/parent/adoption/care/contribution cases are assumed absent. Fuel is 18¢ + 1¢ UST all year.
+ADOR publishes a 2.5% rate and a $2,000 × 2.5% = $50 withholding example; that example is not annual liability.

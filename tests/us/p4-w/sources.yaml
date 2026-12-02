@@ -201,3 +201,109 @@ p4-w-ca-top-rate:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-az-return:
+  label: 2025 Resident Personal Income Tax Return - Arizona Form 140 Instructions
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2025_140i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-law:
+  label: Chapter 0140 - 572R - H Ver of HB4168
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/legtext/57leg/2R/laws/0140.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-local:
+  label: 43-201 - Preemption by state of income taxation
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/00201.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-rate:
+  label: Withholding Calculations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/withholding-calculations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-fuel:
+  label: 28-5606 - Imposition of motor fuel taxes
+  publisher: Arizona Legislature
+  url: https://azleg.gov/ars/28/05606.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-ust:
+  label: 49-1031 - Imposition of tax
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/49/01031.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-standard:
+  label: 43-1041 - Optional standard deduction
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01041.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-dependent:
+  label: 43-1073.01 - Dependent tax credit
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01073-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-family:
+  label: 43-1073 - Family income tax credit
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01073.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-excise-credit:
+  label: 43-1072.01 - Credit for increased excise taxes paid
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01072-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-payroll:
+  label: 23-735 - Requiring or accepting payments from wages to finance employer's contribution; waiver of
+    rights of employee; violation; classification
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/23/00735.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-sales:
+  label: Understanding Use Tax
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/individuals/income-tax-filing-assistance/understanding-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-irs-2026-deductions:
+  label: "26 CFR 601.602:  Tax forms and instructions."
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-dol-tdi:
+  label: 8-1
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/disability.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-az:
+  label: ACS 2025 one-year Arizona housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

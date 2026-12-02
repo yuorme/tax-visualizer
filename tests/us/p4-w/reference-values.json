@@ -21,5 +21,24 @@
       "Local income statutory continuation; statutory endpoint inaccessible, official IRS memorandum corroborates prohibition.",
       "ACS 2025, IRS 2025 cells/rates, FHWA 2024, weighted sales, fuel fee conversion/pass-through."
     ]
+  },
+  "AZ": {
+    "topWageRatePercent": 2.5,
+    "topRateSources": ["p4-w-az-rate"],
+    "workedCases": [
+      {
+        "label": "ADOR published withholding example, not annual liability",
+        "source": "p4-w-az-rate",
+        "taxablePaycheck": 2000,
+        "rateFraction": 0.025,
+        "withholdingBeforeExtra": 50,
+        "additionalWithholding": 4.55
+      }
+    ],
+    "estimates": [
+      "Arizona standard deduction derived from statutory federal indexing; HOH charity cap conservatively 1000.",
+      "Narrow special-credit/SSI/parent exceptions assumed absent; nonindexed 2025 procedures carried.",
+      "Common ACS/IRS/FHWA/sales/fuel defaults."
+    ]
   }
 }
