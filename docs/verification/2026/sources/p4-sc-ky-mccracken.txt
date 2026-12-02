@@ -1,0 +1,59 @@
+Title: Tax Administrator – McCracken County KY
+URL: https://mccrackencountyky.gov/tax-administrator/
+Fetched: 2026-12-02
+SHA-256 of the original: 377dd061b7bf0c50da8135c1d40e5a673a5b6a9b56fce552231e21166e5b73d0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## New Location:
+Courthouse ANNEX
+621 Washington Suite 101 Paducah Ky 42003
+
+The McCracken County Tax Administrator collects local county Payroll (Occupational) and Net Profit License Fee taxes as directed by Fiscal Court and Ordinance 2007-16. (See below for full copy.) All persons or business entities engaged in any trade, occupation, or profession or other activity for profit is required to register and file a return with the McCracken County Tax Administrators Office. The return is required to be filed based on 1% of net profits from work completed within McCracken County, which includes the City of Paducah. The return is due on or before April 15 or within 105 days of the end of business’s fiscal year. Please note that since the City of Paducah is located in McCracken County all City based activities for profit, must also comply with the McCracken County Ordinance.
+
+A Payroll (Occupational) Tax is imposed on all wages of those employees working within McCracken County but outside the city limits of Paducah at the rate of 1% of gross salaries, wages, commissions and other compensation for services performed in the county. For an employee, the employer must withhold the payroll tax from any payment made for services and the employer is responsible to remit the employee withholdings to the county on a quarterly basis.
+
+Forms needed for filing purposes are listed below. Please note, all forms must include the account number, returns with account number omitted will be returned and all late fees and penalties will apply.
+
+## Commonly Requested Forms:
+
+## Ordinances:
+
+Business License Application
+
+Net Profit License Fee Return
+
+Net Profit License Instructions
+
+Quarterly Payroll Tax Form
+
+Annual Reconciliation of License Fee Withheld
+
+McCracken County Finance and Taxation ordinance
+
+Occupational License Tax Ordinance
+
+#### Cloudpermit Instructions
+www.us.cloudpermit.com
+
+How to create your Cloudpermit account in 4 steps
+
+How to register as a contractor
+
+#### Department Leadership:
+
+Dennis Hastings – Tax Administrator
+
+Judi Perkins – Tax Specialist
+
+Brittany Potter – Tax Clerk
+
+Phone: (270) 444-4722 Email: taxadmin@mccrackencountyky.gov
+
+###### Street Address (Use for UPS & FedEx): 621 Washington Suite 101 Paducah, KY 42003
+
+###### Mailing Address:PO Box 2658
+Paducah, KY 42002-2658
+
+###### Hours of Operation:Monday-Friday, 8:30 a.m. – 4:30 p.m.
+Closed for lunch 12:00 p.m. to 1:00 p.m.

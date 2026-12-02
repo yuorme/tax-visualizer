@@ -433,3 +433,143 @@ p4-sc-al-irondale:
   vintage: "2024"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ky-efile:
+  label: "TY2026 final KY-1345: rate, deduction, family credit thresholds"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Software-Developer/Documents/TY2026%20E-File%20HandBook%20Publication%201345%20v1.0.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-family-law:
+  label: KRS 141.066 family-size credit percentages and income definition
+  publisher: Kentucky Legislative Research Commission
+  url: https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=49188
+  vintage: "2019"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-schedule-a:
+  label: "2025 Schedule A: independent itemization, allowed expenses"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/740%20Schedule%20A%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-sales:
+  label: General sales tax
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Business/Sales-Use-Tax/Pages/default.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-gas:
+  label: 2026 motor fuel rates and 1.4-cent fee
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Business/Motor-Fuels-Tax/Pages/default.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-gas-extension:
+  label: "June 9 official notice: May 11–June 10 statewide cut, June 11–30 selected communities"
+  publisher: Kentucky Governor
+  url: https://www.kentucky.gov/Pages/Activity-stream.aspx?n=GovernorBeshear&prId=2770
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-population:
+  label: 2025 Census county and place-part populations
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_21.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-county-rates:
+  label: 2026 county payroll-rate survey (secondary fallback)
+  publisher: Kentucky Association of Counties
+  url: https://kaco.org/media/7051/2026-databrief-occupationaltaxes.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-nfc-counties:
+  label: 2026 county payroll rates, caps and resident Jefferson rate
+  publisher: USDA National Finance Center
+  url: https://help.nfc.usda.gov/bulletins/2026/1769795900.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-nfc-cities:
+  label: 2026 city rates and caps
+  publisher: USDA National Finance Center
+  url: https://help.nfc.usda.gov/bulletins/2026/1769804374.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-kenton:
+  label: 2026 county and city license guide
+  publisher: Kenton County Fiscal Court
+  url: https://www.kentoncountyky.gov/DocumentCenter/View/3321/Kenton-County-and-Cities-Occupational-Business-License-Guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-campbell:
+  label: 2026 county and city payroll rates and caps
+  publisher: Campbell County Fiscal Court
+  url: https://www.campbellcountyky.gov/media/1vcfw1lo/tax-rates-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-madison:
+  label: County payroll excludes Richmond and Berea
+  publisher: Madison County Fiscal Court
+  url: https://madisoncountyky.gov/finance/occupational-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-mccracken:
+  label: County payroll excludes Paducah
+  publisher: McCracken County Fiscal Court
+  url: https://mccrackencountyky.gov/tax-administrator/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-hardin:
+  label: County payroll applies to unincorporated area
+  publisher: Hardin County Fiscal Court
+  url: https://www.hardincountyky.gov/365/Occupational-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-warren:
+  label: County/city exclusivity and school tax
+  publisher: Warren County Treasurer
+  url: https://www.warrencountyky.gov/wp-content/uploads/2024/03/Local-Taxes.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-ashland:
+  label: Enacted January 2026 rate increase to 2.375%
+  publisher: City of Ashland
+  url: https://www.ashlandky.gov/business/business_licenses/occupational_license_fee.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-boyle:
+  label: Danville 1.9% plus county 1.25% payroll rates
+  publisher: Boyle County Fiscal Court
+  url: https://boylecountyky.gov/191/Occupational-Tax-Business-Information
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-elizabethtown:
+  label: City license fee rate
+  publisher: City of Elizabethtown
+  url: https://www.elizabethtownky.org/government/departments/finance/business_licenses.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-return:
+  label: "2025 Form 740: filing elections, exemptions and unused care credit"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/740%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

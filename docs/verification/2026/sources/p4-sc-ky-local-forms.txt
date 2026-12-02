@@ -1,0 +1,88 @@
+Title: Kentucky Secretary of State Michael G. Adams
+URL: https://web.sos.ky.gov/occupationaltax/
+Fetched: 2026-12-02
+SHA-256 of the original: aa6992a9d765791b8c48c32b1a8421b9543de0dd6711c7f37b557190e91fe5dd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Kentucky.gov
+
+- Agencies
+
+- Services
+
+# [image: Kentucky Secretary of State Logo] Kentucky Secretary of State
+Michael G. Adams
+
+- SOS Office
+
+- History
+- Biography
+- Executive Staff
+- Speaker Request Form
+- Open Records Policy
+- Seals
+- Online Checkbook
+- Commonwealth Ambassadors
+- Internships
+- Frequently Asked Questions
+
+- Business
+
+- Start your Business
+- Online Services Index
+- Business Organizations Search
+- Business Filings
+- Business Forms
+- Notary Commissions
+- Apostilles and Authentications
+- Trademarks and Service Marks
+- UCC
+- Bulk Data Service
+- Prepaid Accounts
+
+- Elections
+
+- Register to Vote
+- Election Reform
+- County Clerks Election Portal
+- Candidate Filing Forms
+- View Candidate Filings
+- Sample Ballots
+- Ballot Positions
+- Address Confidentiality Program
+- State Board of Elections
+- Election Results
+
+- Administration
+
+- Executive Journal
+- Enacted Legislation
+- Summonses
+
+- Land Office
+
+- Land Office Services Index
+- Kentucky Cities
+- Military Registers & Land Records
+- Non-Military Registers and Land Records
+- Online Resources
+
+- Notary Commissions
+
+- Secretary of State /
+- Business /
+- Occupational Taxes
+
+- Contact
+- Site Map
+
+- Privacy
+- Security
+- Disclaimer
+- Accessibility
+
+© Commonwealth of Kentucky
+All rights reserved.
+
+Kentucky Unbridled Spirit

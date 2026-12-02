@@ -215,3 +215,35 @@ are inventory assumptions. These estimates require local review before treating 
 General sales is 4%, January combined default 9.46%. Gasoline is 30 cents excise plus a one-cent storage fee;
 the two-cent inspection fee only applies to excise-exempt sales and is not added a second time.
 The four derivation CLIs and production loader passed. No Canadian golden changed.
+
+### Kentucky
+
+Final TY2026 KY-1345 publishes 3.5%, $3,360 standard deduction and family-credit thresholds of $15,960,
+$21,640, $27,320 and $33,000. KRS 141.066 supplies the credit bands, including 124–127%, 127–130% and
+130–133% intervals. Threshold ratios above 100% use the contract's multiplier unit. Carry 2025 deduction
+elections as estimated; jointly filed spouses have one standard deduction, while separately computed spouses
+can each claim one. State itemization is independent of federal election. Medical and property taxes are not
+deductible; the final 2026 conformity update restricts mortgage interest to the principal residence.
+Care credit is retained unused at 20%; assume no tuition, narrow investment or occupational credit entitlement.
+
+The local packet reconciles all 120 counties to Census 2025 population 4,606,864. KACo's complete county
+survey is a secondary fallback; USDA NFC and official Kenton/Campbell schedules supply major-city rates,
+county caps, Boone's capped $25 fee and Campbell's three fees. Ashland's 2026 increase is 2.375%.
+Fayette's 2.25% and resident Jefferson's 2.2% consolidated levies appear once, under county.
+Official exclusions apply in Madison, McCracken, Hardin and Warren. Boyle explicitly stacks with Danville.
+Warren's 0.5% school levy is assigned once; assuming all residents lie in that school district is an estimate
+because independent-school overlap blocks were not obtained.
+
+Individual rates for the other incorporated places could not all be sourced. They use 2%, the median of
+the nine published NFC city rates, as an explicitly conservative estimate, not a verified city rate.
+Other interlocal credits, school boundaries and suburban Jefferson additions remain unverified; no additional
+credit or levy is assumed. Elsmere's county-guide 1.25% is carried through the year; a reported July change
+needs an official notice. The local defaults are review estimates, with the full population retained.
+No OH/PA local data is included. These gaps do not require a contract change under the #425 decision.
+
+Gasoline is normally 25 cents plus 1.4-cent storage fee, reduced to 16.4 cents statewide May 11–June 10.
+The governor's June 9 notice extends the reduction only in 33 named communities through June 30.
+Their mutually exclusive county/place parts contain 1,081,666 of 4,606,864 residents. For June 11–30 use
+26.4 minus 10 times that population share = 24.052055715124215 cents, estimated equal purchases per resident.
+This corrects the EIA note's compressed statewide description. July resumes the frozen 26.4-cent total.
+General sales and the January combined default are both 6%. All four derivation CLIs and the loader passed.

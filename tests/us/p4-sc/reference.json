@@ -116,5 +116,20 @@
     "aggregateOwnerValue": 440335190100,
     "combinedSalesPercent": 9.46,
     "gasolinePerGallon": 0.31
+  },
+  "KY": {
+    "topWageRatePercent": 3.5,
+    "sources": ["p4-sc-ky-efile"],
+    "irsFirstCell": 388,
+    "irsHeadingRate": 0.06,
+    "irs75000SingleCell": 817,
+    "impliedSpending75000Single": 13616.666666666668,
+    "licensedDrivers": 2774913,
+    "medianOwnerValue": 242000,
+    "monthlyGrossRent": 1072,
+    "aggregateOwnerTaxes": 2652483300,
+    "aggregateOwnerValue": 361110590700,
+    "combinedSalesPercent": 6.0,
+    "gasolinePerGallon": 0.264
   }
 }
