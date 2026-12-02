@@ -6,7 +6,7 @@ import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { openTopic } from "./topics.mjs";
 
@@ -128,9 +128,7 @@ async function shownQpp(p) {
 const historyRows = p =>
   p.locator("#history-rows tr").evaluateAll(rows => rows.map(r => [...r.cells].map(c => c.textContent)));
 async function historyTip(p) {
-  await p.locator("#history-info").scrollIntoViewIfNeeded();
-  await settle(p);
-  await p.locator("#history-info").focus();
+  await focusTooltip(p, p.locator("#history-info"));
   const text = await p.textContent("#tip");
   const box = await p.locator("#tip").boundingBox();
   assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "history tooltip fits the viewport");
@@ -575,7 +573,7 @@ export const RETIREMENT_STEPS = [
 export const RETIREMENT_RESPONSIVE_STEPS = [
   [
     "layout: retirement-age inputs fit with every field showing",
-    async p => {
+    async (p, scan) => {
       await load(p, { dest: "QC" });
       await open(p);
       await setBirth(p, 1956, 12);
@@ -608,21 +606,20 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.deepEqual(clipped, []);
       assert.equal((await inspect(p)).scrollWidth <= width, true);
       const tip = p.getByRole("button", { name: "About QPP stop and restart forms", exact: true });
-      await tip.scrollIntoViewIfNeeded();
-      await settle(p);
-      await tip.focus();
+      await focusTooltip(p, tip);
       assert.equal(await p.locator("#tip").isVisible(), true);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
       await p.keyboard.press("Escape");
       await tip.blur();
+      await scan("retirement elections");
     },
-    { contrast: true },
+    { contrast: ["retirement elections"] },
   ],
   [
     "layout: the pension payable-from date shows only with a QPP stop, and #270's example shows $1,376 of QPP",
-    async p => {
+    async (p, scan) => {
       await load(p, { ...EXAMPLE, retirement: [{ ...EXAMPLE_ENTRY, qppStop: { year: null, month: 5 } }] });
       await open(p);
       const field = p.locator("#ret-qppPayableFrom-field");
@@ -642,19 +639,18 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.ok(right <= width, `the payable date ends at ${right}, past ${width}`);
       assert.equal((await inspect(p)).scrollWidth <= width, true);
       const tip = p.getByRole("button", { name: "About the pension payable-from month", exact: true });
-      await tip.scrollIntoViewIfNeeded();
-      await settle(p);
-      await tip.focus();
+      await focusTooltip(p, tip);
       const text = await p.textContent("#tip");
       assert.match(text, /not the month the first payment arrives/);
       assert.match(text, /the following month/);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
+      await scan("QPP payable-from date and tooltip");
       await p.keyboard.press("Escape");
       await tip.blur();
     },
-    { contrast: true },
+    { contrast: ["QPP payable-from date and tooltip"] },
   ],
   [
     "layout: the contribution-entry notice fits beside the results",
@@ -663,7 +659,6 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.equal(await p.locator("#retirement-gate").isVisible(), true);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
-    { contrast: true },
   ],
   [
     "layout: retirement history shows its supported rows and tooltip",
@@ -675,4 +670,16 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       await load(p);
     },
   ],
+];
+
+// Both mobile themes scan the elections and the payable-from field. Group the two dark states in one checkpoint.
+const [electionsName, elections, electionsScans] = RETIREMENT_RESPONSIVE_STEPS[0];
+const [, payableFrom, payableFromScans] = RETIREMENT_RESPONSIVE_STEPS[1];
+export const DARK_RETIREMENT_STEP = [
+  electionsName,
+  async (p, scan) => {
+    await elections(p, scan);
+    await payableFrom(p, scan);
+  },
+  { contrast: [...electionsScans.contrast, ...payableFromScans.contrast] },
 ];

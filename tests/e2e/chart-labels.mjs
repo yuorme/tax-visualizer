@@ -9,9 +9,9 @@ export const CHART_LABEL_STEPS = [
     { people: [{ ord: 0, oas: true, gis: true }], retirement: [{ birthYear: 1949, birthMonth: 6 }] },
   ],
   ["low-income household with a child", { people: [{ ord: 28000 }], kids: 1, rent: 1200, tenure: "rent", spend: 2000 }],
-].map(([name, state]) => [
+].map(([name, state], i) => [
   `chart labels: ${name}`,
-  async p => {
+  async (p, scan) => {
     await load(p, state);
     // Every column's value shows with the breakdown (phones label only home and destination on their net bars).
     await showBreakdown(p);
@@ -38,9 +38,16 @@ export const CHART_LABEL_STEPS = [
       const prev = labels[i];
       return left < prev.right && right > prev.left && top < prev.bottom && bottom > prev.top;
     });
+    if (i === 0) {
+      assert.equal(await p.locator("#col-ON .stack").isVisible(), true, "the stacked breakdown is visible");
+      const flags = p.locator("#cols .code .province-flag:visible");
+      assert.equal(await flags.count(), p.viewportSize().width >= 860 ? COLUMN_COUNT : 0);
+      await scan("stacked negative chart");
+    }
     if (p.viewportSize().width < 860) await p.uncheck("#show-composition");
     return collisions.length
       ? [`${collisions.length} of ${COLUMN_COUNT - 1} adjacent pairs of chart value labels overlap`]
       : [];
   },
+  i === 0 ? { contrast: ["stacked negative chart"] } : {},
 ]);

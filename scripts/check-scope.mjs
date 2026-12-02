@@ -1,54 +1,218 @@
 // Select the validation path without dependencies. Renames count as deletion + addition so both paths are checked.
 // Local: node scripts/check-scope.mjs <base-ref> <head-ref> (also includes working-tree and untracked changes).
 // CI:    node scripts/check-scope.mjs --event (PR merge-base diff, or the entire before/after push).
+// Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
+import { setTimeout as delay } from "node:timers/promises";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
 const paths = output => output.split("\0").filter(Boolean);
 const commit = ref => git("rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`).trim();
 const markdown = file => /^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file);
+const changedPaths = (...refs) => paths(git("diff", "--no-renames", "--name-only", "-z", ...refs, "--"));
+const docsOnlyPaths = changed => changed.length > 0 && changed.every(markdown);
+const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
+const pushIsDocsOnly = (before, after) => docsOnlyPaths(changedPaths(commit(before), commit(after)));
 
-function docsOnly() {
-  process.chdir(git("rev-parse", "--show-toplevel").trim());
-  const args = process.argv.slice(2);
+function docsOnly(args) {
   const eventMode = args.length === 1 && args[0] === "--event";
   let base;
   let head;
-  let comparison = "...";
   if (eventMode) {
     const event = JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
     if (process.env.GITHUB_EVENT_NAME === "pull_request") {
       base = event.pull_request?.base?.sha;
       head = event.pull_request?.head?.sha;
     } else if (process.env.GITHUB_EVENT_NAME === "push") {
-      base = event.before;
-      head = event.after;
-      comparison = "..";
+      if (!sha(event.before) || !sha(event.after)) throw new Error("Missing event commit IDs");
+      return pushIsDocsOnly(event.before, event.after);
     } else throw new Error("Unsupported event");
-    if (![base, head].every(ref => typeof ref === "string" && /^[a-f0-9]{40}$/.test(ref)))
-      throw new Error("Missing event commit IDs");
+    if (!sha(base) || !sha(head)) throw new Error("Missing event commit IDs");
   } else {
     if (args.length !== 2) throw new Error("Usage: check-scope.mjs <base-ref> <head-ref> | --event");
     [base, head] = args;
   }
-  const changed = paths(
-    git("diff", "--no-renames", "--name-only", "-z", `${commit(base)}${comparison}${commit(head)}`, "--"),
-  );
+  const changed = changedPaths(`${commit(base)}...${commit(head)}`);
   if (!eventMode) {
-    changed.push(...paths(git("diff", "--cached", "--no-renames", "--name-only", "-z", commit(head), "--")));
-    changed.push(...paths(git("diff", "--no-renames", "--name-only", "-z", commit(head), "--")));
+    changed.push(...changedPaths("--cached", commit(head)));
+    changed.push(...changedPaths(commit(head)));
     changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
   }
-  return changed.length > 0 && changed.every(markdown);
+  return docsOnlyPaths(changed);
 }
 
-let docs = false;
-try {
-  docs = docsOnly();
-} catch (error) {
-  console.error(`Scope unavailable; using full validation: ${error.message}`);
+function github(endpoint, ...args) {
+  return JSON.parse(
+    execFileSync("gh", ["api", endpoint, ...args], {
+      encoding: "utf8",
+      timeout: 15_000,
+      stdio: ["ignore", "pipe", "pipe"],
+    }),
+  );
 }
-const result = `docs_only=${docs}\n`;
-process.stdout.write(result);
-if (process.argv[2] === "--event" && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, result);
+
+async function deploymentData(query, ...fields) {
+  const [owner, name] = process.env.GITHUB_REPOSITORY.split("/");
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const { data, errors } = github(
+        "graphql",
+        "-f",
+        `query=${query}`,
+        "-f",
+        `owner=${owner}`,
+        "-f",
+        `name=${name}`,
+        ...fields,
+      );
+      if (errors?.length) throw new Error(errors.map(error => error.message).join(", "));
+      if (!data?.repository) throw new Error("GitHub returned no repository deployment data");
+      return data.repository;
+    } catch (error) {
+      const detail = error.stderr?.trim() || error.message;
+      if (attempt === 3)
+        throw new Error(`Could not verify Pages deployment history after ${attempt} attempts. ${detail}`);
+      const backoff = attempt * 1000;
+      console.error(`Pages deployment lookup attempt ${attempt} failed. Retrying in ${backoff} ms. ${detail}`);
+      await delay(backoff);
+    }
+  }
+}
+
+function publicationTime(commitOid, status) {
+  // A skipped deploy step can still complete the environment job successfully. Only publishing sets the URL.
+  if (status?.state !== "SUCCESS" || !status.environmentUrl) return null;
+  const time = Date.parse(status.createdAt);
+  if (!sha(commitOid) || !Number.isFinite(time)) throw new Error("Invalid Pages publication status");
+  return time;
+}
+
+async function lastPublishedCommit() {
+  const { environment } = await deploymentData(`
+    query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) {
+        environment(name: "github-pages") {
+          latestCompletedDeployment {
+            commitOid
+            latestStatus { state environmentUrl createdAt }
+          }
+        }
+      }
+    }`);
+  const completed = environment?.latestCompletedDeployment;
+  if (completed && publicationTime(completed.commitOid, completed.latestStatus) !== null) return completed.commitOid;
+
+  const query = `
+    query($owner: String!, $name: String!, $cursor: String) {
+      repository(owner: $owner, name: $name) {
+        deployments(environments: ["github-pages"], first: 25, after: $cursor) {
+          pageInfo { hasNextPage endCursor }
+          nodes {
+            commitOid
+            statuses(first: 100) {
+              pageInfo { hasNextPage }
+              nodes { state environmentUrl createdAt }
+            }
+          }
+        }
+      }
+    }`;
+  let latest = -Infinity;
+  const commits = new Set();
+  let cursor;
+  while (true) {
+    const { deployments } = await deploymentData(query, ...(cursor ? ["-f", `cursor=${cursor}`] : []));
+    if (!Array.isArray(deployments?.nodes) || typeof deployments.pageInfo?.hasNextPage !== "boolean") {
+      throw new Error("GitHub returned incomplete Pages deployment history");
+    }
+    for (const { commitOid, statuses } of deployments.nodes) {
+      if (statuses.pageInfo.hasNextPage) throw new Error(`Incomplete deployment statuses for ${commitOid}`);
+      for (const status of statuses.nodes) {
+        const time = publicationTime(commitOid, status);
+        // Jobs can finish in a different order from the order their deployment records were created.
+        if (time === null || time < latest) continue;
+        if (time > latest) commits.clear();
+        commits.add(commitOid);
+        latest = time;
+      }
+    }
+    const { hasNextPage, endCursor } = deployments.pageInfo;
+    if (!hasNextPage) break;
+    if (!endCursor || endCursor === cursor) throw new Error("GitHub returned an invalid Pages deployment cursor");
+    cursor = endCursor;
+  }
+  if (commits.size > 1) throw new Error("Unable to identify the last successful Pages publication");
+  return commits.values().next().value ?? null;
+}
+
+async function followsPublishedCommit(candidate) {
+  const published = await lastPublishedCommit();
+  if (published === null) return true;
+  try {
+    if (candidate !== published) {
+      git("merge-base", "--is-ancestor", published, candidate);
+      return true;
+    }
+  } catch (error) {
+    if (error.status !== 1) {
+      throw new Error(`Could not verify Pages deployment ancestry. ${error.stderr?.trim() || error.message}`);
+    }
+  }
+  console.error(`Skipping Pages deploy. ${candidate} is not a strict descendant of published commit ${published}.`);
+  return false;
+}
+
+async function pushedFrom(after) {
+  const { GITHUB_REPOSITORY: repo } = process.env;
+  const runs = `repos/${repo}/actions/workflows/ci.yml/runs?branch=main&event=push&head_sha=${after}&per_page=2`;
+  for (let attempt = 0; attempt < 15; attempt++) {
+    // The ref may be visible just before Actions registers its workflow run.
+    if (attempt > 0) await delay(2000);
+    const { workflow_runs: matches } = github(runs);
+    if (matches.length === 0) continue;
+    if (matches.length !== 1) throw new Error(`Ambiguous main push for ${after}`);
+    const suite = github(`repos/${repo}/check-suites/${matches[0].check_suite_id}`);
+    if (suite.head_branch !== "main" || suite.after !== after || !sha(suite.before) || suite.before === after)
+      throw new Error(`Invalid main push range for ${after}`);
+    return suite.before;
+  }
+  throw new Error(`Main push for ${after} is unavailable`);
+}
+
+async function mayDeploy([baseRef, headRef, ...extra]) {
+  if (!baseRef || !headRef || extra.length) throw new Error("Usage: check-scope.mjs --deploy <artifact-commit> <main>");
+  const base = commit(baseRef);
+  if (!(await followsPublishedCommit(base))) return false;
+  let head = commit(headRef);
+  while (head !== base) {
+    if (git("merge-base", base, head).trim() !== base) return false;
+    const before = await pushedFrom(head);
+    if (git("merge-base", before, head).trim() !== before) throw new Error(`Non-fast-forward main push to ${head}`);
+    if (!pushIsDocsOnly(before, head)) return false;
+    head = before;
+  }
+  return true;
+}
+
+const [mode, ...rest] = process.argv.slice(2);
+if (mode === "--deploy") {
+  try {
+    process.chdir(git("rev-parse", "--show-toplevel").trim());
+    process.stdout.write(`deploy=${await mayDeploy(rest)}\n`);
+  } catch (error) {
+    console.error(`Pages deploy guard failed. ${error.message}`);
+    process.exitCode = 1;
+  }
+} else {
+  let docs = false;
+  try {
+    process.chdir(git("rev-parse", "--show-toplevel").trim());
+    docs = docsOnly(process.argv.slice(2));
+  } catch (error) {
+    console.error(`Scope unavailable; using full validation: ${error.message}`);
+  }
+  const result = `docs_only=${docs}\n`;
+  process.stdout.write(result);
+  if (mode === "--event" && process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, result);
+}

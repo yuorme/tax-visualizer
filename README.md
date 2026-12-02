@@ -35,7 +35,7 @@ open dist/index.html
 | `npm run format` | Applies Biome's formatting and safe lint fixes |
 | `npm run typecheck` | TypeScript checks for the engine, data schema, tests and scripts |
 | `npm run e2e` | Runs all Chromium smoke checks serially on desktop and phone widths |
-| `npm run e2e:inventory` | Compares the three CI browser shards with the serial smoke run after `npm run build` |
+| `npm run e2e:inventory` | After `npm run build`, checks expected states and axe scans and compares the CI shards with the serial run |
 | `npm run compare -- <git-ref>` | Diffs the page's visible text and control state at a ref against the working tree |
 | `npm run preview [-- <PR#\|branch>]` | Opens a pull request, ref or this checkout in phone and desktop windows, dark and light |
 | `npm run worktree:cleanup -- [--apply] <path>...` | Checks explicitly named finished worktrees; `--apply` removes eligible checkouts and their generated files, preserving branches |
@@ -157,16 +157,16 @@ adding year checks inside an existing one. Values that are estimates rather than
 - **Reference values** (`tests/reference/<year>.test.ts`, one file per year, which takes its year from the file
   name): results compared with figures published outside this project, such as each province's top marginal
   rate and Ontario's top dividend rates.
-- **Browser smoke test** (`tests/e2e/smoke.mjs`): the built page loads without errors at 1000, 430 and 375 px
-  wide in both themes and doesn't scroll sideways on phones. Legacy comparisons retain all three widths.
-  Detailed functional flows (including every tax year, validation and persistence cases) run once at desktop width.
-  A compact responsive flow checks each panel, expanded childcare controls, invalid drafts, history and a year switch
-  across all six width/theme pairs. Contrast scans cover these visual states at 375 px in light and dark mode.
-  Numeric permutations are not repeated across the whole matrix; add new visual states to `tests/e2e/responsive.mjs`
-  when a feature introduces distinct controls or styling. `tests/e2e/layout.mjs` covers the workspace itself: the
-  pinned phone chart, topic levels, the advanced-value notice, chart keyboard use and a full axe scan at 375 px.
-  Browser helpers open a named topic at a level (`openTopic` in `tests/e2e/topics.mjs`) before using its fields.
-  The runner reports page, state and contrast-scan counts.
+- **Browser smoke test** (`tests/e2e/smoke.mjs`) checks the built page at 1000, 430 and 375 px in both themes,
+  with no sideways scrolling on phones. Legacy comparisons retain all three widths. The five financial feature
+  suites run at 375 px light. The other detailed functional flows run at desktop width, including every tax year.
+  The full responsive walk uses 375 px light. At 430 px light, checks cover selectors, the share field, the long
+  ledger, the pinned chart and negative chart labels. At 430 px dark, the long ledger also checks overflow.
+  Desktop light covers the workspace and a visible Advanced notice with a Show action. Both desktop themes scan the
+  stacked chart with flags. At 375 px, both themes get eleven contrast scans of active surfaces and two full axe scans
+  (fresh Basic page and Advanced notice with Show). The runner reports state and scan counts.
+  Add a checkpoint when new controls or styling introduce a distinct responsive or contrast case. Browser helpers
+  open a named topic at a level (`openTopic` in `tests/e2e/topics.mjs`) before using its fields.
 
 ## Adding a year
 

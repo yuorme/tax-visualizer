@@ -3,7 +3,7 @@ import { loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { reveal } from "./topics.mjs";
 
@@ -58,9 +58,7 @@ async function chart(p, year, people, extra = {}) {
 }
 async function tip(p, selector) {
   const button = p.locator(selector);
-  await button.scrollIntoViewIfNeeded();
-  await button.focus();
-  await settle(p);
+  await focusTooltip(p, button);
   const text = await p.textContent("#tip");
   await p.keyboard.press("Escape");
   await button.blur();
@@ -360,10 +358,7 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       const input = await p.locator("#self-employment").boundingBox();
       assert.ok(input.x >= 0 && input.x + input.width <= p.viewportSize().width);
       assert.equal(await p.locator("#self-employment").evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
-      await p.locator('[data-note="selfEmployment"]').scrollIntoViewIfNeeded();
-      await settle(p);
-      await p.locator('[data-note="selfEmployment"]').focus();
-      await settle(p);
+      await focusTooltip(p, p.locator('[data-note="selfEmployment"]'));
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width);
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height);
@@ -376,6 +371,5 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       assert.equal(await p.locator("#self-employment-gate").isVisible(), false);
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
     },
-    { contrast: true },
   ],
 ];

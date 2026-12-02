@@ -31,6 +31,10 @@ Reading results:
   open a file only when the report has a gap or contradicts itself.
 - Send review findings back to the author's session where the tool allows. Mechanical fixes (wrapping, citations,
   wording, index rows) go to a fresh session of the same agent and model at `medium`, since a resume reloads it all.
+- Keep fix rounds on the pull request's validation path. For Markdown-only pull requests, file nits in other file
+  types as follow-up issues or drop them.
+- Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
+  Send failures back to the coder.
 - Log each dispatch's agent, model, effort, tokens and round in a scratch file, for the retro. Approved research pull
   requests that conflict only in `sources/INDEX.md` merge as one batch, queued only once each reviewed head is in it
   with its own files unchanged and every added index row present.
@@ -65,28 +69,19 @@ told to merge the others' branches when they finish, then writes the reference t
 results and opens the one pull request that gets reviewed. Collectors cache what they read with
 `npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.
 
-## Milestone retros
-
-When a milestone's last pull request merges, the orchestrator writes `docs/retros/<milestone>.md`: per issue, the
-agent, model, effort and tokens, review rounds to approval and what the extra rounds fixed; defects found
-after merge; and time lost to blocking or interruptions. For non-docs PRs, report the median and slowest required
-`check` times, the change from the previous retro's median when available, and the job with the longest median duration.
-
-It proposes at most three process changes, each tied to a number in the retro, in one pull request for the user.
-Each change should also remove or merge a rule where it can. Drop a rule that a later retro shows had no effect.
-
-Aim for 200 lines across the always-loaded `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
-If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
-Rules can cite their retro for reasoning. See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
+See [Milestone retros](retros.md#milestone-retros) when writing a milestone retro.
 
 ## Merge queue
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
 
-Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), the
-orchestrator says so and queues it with `gh pr merge N --auto --merge`; GitHub merges it once CI passes (at once if
-it already has) and the repo deletes the branch. Engine and rule changes follow this path once the reviewer verifies
-the golden-test requirements above; the reviewer's model alone does not require human review or human merge.
+Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
+[AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
+and tell the user. Otherwise, say the pull request is final and queue it with `gh pr merge N --auto --merge`.
+
+GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
+Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The
+reviewer's model alone does not require human review or human merge.
 
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
