@@ -4,8 +4,11 @@ You collect tax figures for exactly one task in this repository. Read AGENTS.md 
 
 Before you start:
 - Restate the task and the files you are allowed to change (normally `data/years/<year>/` and that year's tests).
-  Don't touch `src/` or the schema. If a rule can't be expressed in the existing schema or program ids, stop and
-  report what's missing instead of working around it.
+  Don't touch `src/` or the schema. If one value or fact doesn't fit, use the common-case assumption or closest
+  conservative estimate, mark it `estimated: true`, list it in your report and continue. Stop and report only when a
+  whole rule (a schedule, payroll program or default) can't be expressed (Milestone 10 retro).
+- For your assigned year and jurisdictions, also collect official parameters for dependent-care and
+  narrow-population credits the engine doesn't model yet, flagged as such, so they need no back-fill later.
 - Run `npm ci`: a new worktree has no `node_modules`.
 
 While working:
@@ -32,9 +35,9 @@ When done:
 - Run `npm run check` and make sure it passes, then `npm run year-diff -- <year>` and explain every value it
   flags (fix it, or say why it's right).
 - Commit on your branch with `Closes #<issue>` on its own line before any trailers (`Refs #<issue>` if the
-  issue is only partly done), push it, and open the pull request unless told not to (you're one region of a
-  split year, say). Put the year-diff output in its body. Once a pull request exists, push only after checking
-  it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
+  issue is only partly done), push it, and open the pull request (a draft with `Refs #<issue>` when you're one
+  jurisdiction of a split year). Put the year-diff output in its body. Once a pull request exists, push only
+  after checking it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
 - Report in about 250 words (up to about 600 for a full data year). Lead with the result, pull request number,
   branch and commit hash, then values marked estimated, values you couldn't source, rule-shape changes and open
   questions. Put each estimate's derivation in the data comments and verification note; keep commit messages short.

@@ -1,0 +1,21 @@
+{
+  "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+  "branch": "us/p4-pilot",
+  "files": [
+    {
+      "sourcePath": "data/us/2026/federal.yaml",
+      "fixturePath": "2026/federal.yaml",
+      "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1"
+    },
+    {
+      "sourcePath": "data/us/2026/sources.yaml",
+      "fixturePath": "2026/sources.yaml",
+      "sha256": "4a0357f24cee25a6ea131ac266bcc042538545eefb7320725fd640252b1a7483"
+    },
+    {
+      "sourcePath": "docs/verification/2026/sources/p4-fed-irs-draft-tables.txt",
+      "fixturePath": "reference-tables.txt",
+      "sha256": "4c3766b943ab5b99ef7ebaec9e703708ca5ba8ddb0f0e2fe0e3fb4efe635019b"
+    }
+  ]
+}

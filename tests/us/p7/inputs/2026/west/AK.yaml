@@ -1,0 +1,176 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-AK
+name: Alaska
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: ak-unemployment-employee
+      program: ak-unemployment-employee
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-ak-ui
+          - p4-w-ak-ui-wages
+          - p4-w-ak-ui-handbook
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Published2026 employee UI .50%, wagebase54200, max271. Current FAQ
+          explicitly excludes qualified401(k); health125 wage exclusion carried
+          from official handbook. Ordinary covered private-sector employee, one
+          job each, no elective corporate-officer exclusion.
+      params:
+        rate:
+          status: available
+          value: 0.005
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-ak-ui
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base-cap:
+          status: available
+          value: 54200
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-ak-ui
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-maximum:
+          status: available
+          value: 271
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-ak-ui-wages
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base: Gross wages less qualifying Section125 health premiums AND
+          qualified401(k) deferrals; floor0. Alaska differs from usual federal
+          unemployment/FICA wage treatment. Apply cap separately per worker.
+        health125-reduces-wages: true
+        traditional401k-reduces-wages: true
+        rule: Employee .005×min(54200,max(0,gross-health125-qualified401k)); employer
+          experience rate excluded. Other insurance-plan and Roth treatment
+          follow qualifying retirement-plan exclusion, not federal income-wage
+          labels.
+    - id: ak-other-employee-programs-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-ak-ui
+          - p4-w-dol-tdi
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Other employee program absence inferred from official UI and federal
+          TDI inventory; no separate Alaska SDI/PFML/LTC employee assessment
+          identified.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-ak-ui
+              - p4-w-dol-tdi
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Other employee program absence inferred from official UI and federal
+              TDI inventory; no separate Alaska SDI/PFML/LTC employee assessment
+              identified.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

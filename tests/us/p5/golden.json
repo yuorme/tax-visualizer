@@ -1,0 +1,791 @@
+{
+  "basis": "Independent IRS transcriptions and hand calculations documented in docs/verification/2026/us/p5.md; never captured from the engine.",
+  "year": 2026,
+  "wages": [
+    {
+      "name": "single national premium",
+      "gross": 100000,
+      "defaultHealth": true,
+      "age": 40,
+      "traditional": 0,
+      "roth": 0,
+      "expected": [98328, 98328, 1672, 0, 0]
+    },
+    {
+      "name": "premium limited to pay",
+      "gross": 500,
+      "premium": 1000,
+      "age": 40,
+      "traditional": 100,
+      "roth": 100,
+      "expected": [0, 0, 500, 0, 0]
+    },
+    {
+      "name": "after-tax health and retirement",
+      "gross": 100000,
+      "premium": 5000,
+      "afterTax": true,
+      "age": 40,
+      "traditional": 10000,
+      "roth": 10000,
+      "expected": [90000, 100000, 0, 10000, 10000]
+    },
+    {
+      "name": "regular deferral cap",
+      "gross": 100000,
+      "age": 49,
+      "traditional": 30000,
+      "roth": 5000,
+      "expected": [75500, 100000, 0, 24500, 0]
+    },
+    {
+      "name": "ordinary catchup begins",
+      "gross": 100000,
+      "age": 50,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [67500, 100000, 0, 32500, 0]
+    },
+    {
+      "name": "before higher catchup",
+      "gross": 100000,
+      "age": 59,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [67500, 100000, 0, 32500, 0]
+    },
+    {
+      "name": "higher catchup begins",
+      "gross": 100000,
+      "age": 60,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [64250, 100000, 0, 35750, 0]
+    },
+    {
+      "name": "higher catchup final age",
+      "gross": 100000,
+      "age": 63,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [64250, 100000, 0, 35750, 0]
+    },
+    {
+      "name": "higher catchup ends",
+      "gross": 100000,
+      "age": 64,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [67500, 100000, 0, 32500, 0]
+    },
+    {
+      "name": "Roth threshold inclusive",
+      "gross": 150000,
+      "age": 50,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [117500, 150000, 0, 32500, 0]
+    },
+    {
+      "name": "mandatory Roth catchup",
+      "gross": 150001,
+      "age": 50,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [125501, 150001, 0, 24500, 8000]
+    },
+    {
+      "name": "mandatory higher Roth catchup",
+      "gross": 150001,
+      "age": 60,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [125501, 150001, 0, 24500, 11250]
+    },
+    {
+      "name": "FICA wage proxy after premium",
+      "gross": 150001,
+      "premium": 1,
+      "age": 50,
+      "traditional": 40000,
+      "roth": 0,
+      "expected": [117500, 150000, 1, 32500, 0]
+    },
+    {
+      "name": "combined limit",
+      "gross": 100000,
+      "age": 40,
+      "traditional": 20000,
+      "roth": 20000,
+      "expected": [80000, 100000, 0, 20000, 4500]
+    },
+    {
+      "name": "compensation limit",
+      "gross": 1000,
+      "age": 60,
+      "traditional": 2000,
+      "roth": 1000,
+      "expected": [0, 1000, 0, 1000, 0]
+    },
+    {
+      "name": "no covered work",
+      "gross": 0,
+      "defaultHealth": true,
+      "age": 40,
+      "traditional": 0,
+      "roth": 0,
+      "expected": [0, 0, 0, 0, 0]
+    }
+  ],
+  "payroll": [
+    { "wages": [184499], "expected": [11438.938, 2675.2355, 0] },
+    { "wages": [184500], "expected": [11439, 2675.25, 0] },
+    { "wages": [184501], "expected": [11439, 2675.2645, 0] },
+    { "wages": [199999], "expected": [11439, 2899.9855, 0] },
+    { "wages": [200000], "expected": [11439, 2900, 0] },
+    { "wages": [200001], "expected": [11439, 2900.0145, 0.009] },
+    { "wages": [124999, 125000], "expected": [15499.938, 3624.9855, 0] },
+    { "wages": [125000, 125000], "expected": [15500, 3625, 0] },
+    { "wages": [125001, 125000], "expected": [15500.062, 3625.0145, 0.009] },
+    { "wages": [200000, 200000], "expected": [22878, 5800, 1350] }
+  ],
+  "salt": [
+    { "agi": 504999, "cap": 40400 },
+    { "agi": 505000, "cap": 40400 },
+    { "agi": 505001, "cap": 40399.7 },
+    { "agi": 600000, "cap": 11900 },
+    { "agi": 606333, "cap": 10000.1 },
+    { "agi": 606334, "cap": 10000 }
+  ],
+  "eitcRows": [
+    { "income": 1, "credits": [2, 9, 10, 11, 2, 9, 10, 11] },
+    { "income": 2455, "credits": [189, 842, 990, 1114, 189, 842, 990, 1114] },
+    { "income": 10850, "credits": [664, 3698, 4350, 4894, 664, 3698, 4350, 4894] },
+    { "income": 13000, "credits": [498, 4427, 5210, 5861, 664, 4427, 5210, 5861] },
+    { "income": 18250, "credits": [97, 4427, 7316, 8231, 654, 4427, 7316, 8231] },
+    { "income": 23850, "credits": [0, 4427, 7316, 8231, 225, 4427, 7316, 8231] },
+    { "income": 23900, "credits": [0, 4421, 7309, 8224, 221, 4427, 7316, 8231] },
+    { "income": 31150, "credits": [0, 3263, 5782, 6697, 0, 4427, 7316, 8231] }
+  ],
+  "eitcFinalRows": [
+    { "status": "single", "children": 0, "from": 19500, "throughExclusive": 19540, "credit": 2 },
+    { "status": "married-filing-jointly", "children": 0, "from": 26800, "throughExclusive": 26820, "credit": 1 },
+    { "status": "single", "children": 1, "from": 51550, "throughExclusive": 51593, "credit": 3 },
+    { "status": "married-filing-jointly", "children": 1, "from": 58850, "throughExclusive": 58863, "credit": 1 },
+    { "status": "single", "children": 2, "from": 58600, "throughExclusive": 58629, "credit": 3 },
+    { "status": "married-filing-jointly", "children": 2, "from": 65850, "throughExclusive": 65899, "credit": 5 },
+    { "status": "single", "children": 3, "from": 62950, "throughExclusive": 62974, "credit": 2 },
+    { "status": "married-filing-jointly", "children": 3, "from": 70200, "throughExclusive": 70244, "credit": 5 }
+  ],
+  "childPhaseouts": [
+    { "income": 200000, "credit": 2200 },
+    { "income": 200001, "credit": 2150 },
+    { "income": 201000, "credit": 2150 },
+    { "income": 201001, "credit": 2100 },
+    { "income": 244000, "credit": 0 }
+  ],
+  "amtExemptions": [
+    { "wages": [499999], "exemption": 90100 },
+    { "wages": [500000], "exemption": 90100 },
+    { "wages": [500001], "exemption": 90099.5 },
+    { "wages": [680200], "exemption": 0 },
+    { "wages": [680201], "exemption": 0 },
+    { "wages": [1000000, 0], "exemption": 140200 },
+    { "wages": [1000001, 0], "exemption": 140199.5 },
+    { "wages": [1280400, 0], "exemption": 0 }
+  ],
+  "savers": [
+    { "status": "single", "agi": 24250, "credit": 1000 },
+    { "status": "single", "agi": 24251, "credit": 400 },
+    { "status": "single", "agi": 26250, "credit": 400 },
+    { "status": "single", "agi": 26251, "credit": 200 },
+    { "status": "single", "agi": 40250, "credit": 200 },
+    { "status": "single", "agi": 40251, "credit": 0 },
+    { "status": "head-of-household", "agi": 36375, "credit": 1000 },
+    { "status": "head-of-household", "agi": 36376, "credit": 400 },
+    { "status": "head-of-household", "agi": 39375, "credit": 400 },
+    { "status": "head-of-household", "agi": 39376, "credit": 200 },
+    { "status": "head-of-household", "agi": 60375, "credit": 200 },
+    { "status": "head-of-household", "agi": 60376, "credit": 0 },
+    { "status": "married-filing-jointly", "agi": 48500, "credit": 2000 },
+    { "status": "married-filing-jointly", "agi": 48501, "credit": 800 },
+    { "status": "married-filing-jointly", "agi": 52500, "credit": 800 },
+    { "status": "married-filing-jointly", "agi": 52501, "credit": 400 },
+    { "status": "married-filing-jointly", "agi": 80500, "credit": 400 },
+    { "status": "married-filing-jointly", "agi": 80501, "credit": 0 }
+  ],
+  "reviewRound5": [
+    {
+      "name": "single return ignores joint-only unknown income program",
+      "wages": [100000],
+      "unknownIncomeStatuses": ["married-filing-jointly"],
+      "expected": {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "taxableIncome": 83900,
+        "regularIncomeTax": 13176,
+        "netIncomeTax": 13176
+      }
+    },
+    {
+      "name": "ACTC accepts estimated FICA from the default family premium",
+      "wages": [38471],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "defaultHealth": true,
+      "children": 3,
+      "workerExpected": {
+        "section125Reduction": 7471,
+        "traditional401kReduction": 30000,
+        "federalIncomeWages": 1000,
+        "socialSecurityWages": 31000,
+        "medicareWages": 31000
+      },
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "regularIncomeTax": 0,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    }
+  ],
+  "reviewRound4": [
+    {
+      "name": "ACTC ignores inapplicable joint-only payroll program",
+      "wages": [31000],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "children": 3,
+      "unrelatedPayrollStatuses": ["married-filing-jointly"],
+      "unrelatedPayrollGap": false,
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    },
+    {
+      "name": "ACTC ignores applicable unrelated payroll gap",
+      "wages": [31000],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "children": 3,
+      "unrelatedPayrollStatuses": ["single"],
+      "unrelatedPayrollGap": true,
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    },
+    {
+      "name": "medical premiums split between spouses",
+      "wages": [30000, 30000],
+      "workers": [
+        { "annualHealthPremium": 10000, "healthPremiumTreatment": "after-tax" },
+        { "annualHealthPremium": 15000, "healthPremiumTreatment": "after-tax" }
+      ],
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "expected": {
+        "additionalLines.medicalDeduction": 20500,
+        "deduction": 36500,
+        "taxableIncome": 23500,
+        "regularIncomeTax": 2353,
+        "netIncomeTax": 2353
+      }
+    },
+    {
+      "name": "young filer with nonqualifying ITIN dependent fails EITC age gate",
+      "wages": [10000],
+      "workers": [{ "age": 24 }],
+      "children": 1,
+      "dependentSsns": [false],
+      "dependentQualifiesForEitc": false,
+      "expected": { "earnedIncomeCredit": 0 }
+    },
+    {
+      "name": "ACTC earned-income route equals refundable limit without payroll",
+      "wages": [36500, 0],
+      "children": 3,
+      "missingPayroll": true,
+      "expected": {
+        "additionalLines.actcEarnedIncomeRoute": 5100,
+        "additionalLines.actcPayrollRoute": 0,
+        "additionalChildTaxCredit": 5100
+      }
+    }
+  ],
+  "reviewRound3": [
+    {
+      "name": "P1 after-tax premium standard election",
+      "wages": [60000, 0],
+      "workers": [{ "annualHealthPremium": 25000, "healthPremiumTreatment": "after-tax" }],
+      "propertyTax": 16000,
+      "expected": { "adjustedGrossIncome": 60000, "deduction": 32200, "regularIncomeTax": 2843, "netIncomeTax": 2843 }
+    },
+    {
+      "name": "P1 after-tax premium itemized election",
+      "wages": [60000, 0],
+      "workers": [{ "annualHealthPremium": 25000, "healthPremiumTreatment": "after-tax" }],
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "expected": {
+        "additionalLines.medicalDeduction": 20500,
+        "deduction": 36500,
+        "taxableIncome": 23500,
+        "regularIncomeTax": 2353,
+        "netIncomeTax": 2353
+      }
+    },
+    {
+      "name": "P1 Section 125 premium excluded from medical",
+      "wages": [85000, 0],
+      "workers": [{ "annualHealthPremium": 25000 }],
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "expected": {
+        "adjustedGrossIncome": 60000,
+        "additionalLines.medicalDeduction": 0,
+        "deduction": 16000,
+        "regularIncomeTax": 4787,
+        "netIncomeTax": 4787
+      }
+    },
+    {
+      "name": "after-tax premium plus other medical expenses counted once",
+      "wages": [60000, 0],
+      "workers": [{ "annualHealthPremium": 25000, "healthPremiumTreatment": "after-tax" }],
+      "household": { "annualUnreimbursedMedical": 5000 },
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "expected": {
+        "additionalLines.medicalDeduction": 25500,
+        "deduction": 41500,
+        "regularIncomeTax": 1853,
+        "netIncomeTax": 1853
+      }
+    },
+    {
+      "name": "accepted after-tax premium capped at pay",
+      "wages": [1000, 59000],
+      "workers": [{ "annualHealthPremium": 25000, "healthPremiumTreatment": "after-tax" }],
+      "household": { "annualUnreimbursedMedical": 5000 },
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "workerExpected": [{ "healthPremium": 1000 }],
+      "expected": { "additionalLines.medicalDeduction": 1500, "deduction": 17500, "regularIncomeTax": 4607 }
+    },
+    {
+      "name": "young parent with qualifying ITIN child uses zero-child column",
+      "wages": [10000],
+      "workers": [{ "age": 24 }],
+      "children": 1,
+      "dependentSsns": [false],
+      "expected": { "earnedIncomeCredit": 664, "additionalChildTaxCredit": 0, "netIncomeTax": -664 }
+    },
+    {
+      "name": "young genuinely childless filer fails age gate",
+      "wages": [10000],
+      "workers": [{ "age": 24 }],
+      "expected": { "earnedIncomeCredit": 0, "netIncomeTax": 0 }
+    },
+    {
+      "name": "income tax survives unrelated missing FICA",
+      "wages": [100000],
+      "missingPayroll": true,
+      "expected": { "regularIncomeTax": 13176, "netIncomeTax": 13176 }
+    },
+    {
+      "name": "nonitemizer cash gifts limited to contribution base",
+      "wages": [1000],
+      "household": { "annualCharitableGifts": 1000 },
+      "expected": {
+        "additionalLines.charityDeduction": 600,
+        "deduction": 16700,
+        "additionalLines.alternativeMinimumTaxableIncome": 400
+      }
+    },
+    {
+      "name": "joint nonitemizer retains contribution-base ceiling",
+      "wages": [1000, 0],
+      "household": { "annualCharitableGifts": 1000 },
+      "expected": { "additionalLines.charityDeduction": 600, "deduction": 32800 }
+    },
+    {
+      "name": "negative AMTI preserved before line 6 floor",
+      "wages": [30000],
+      "household": { "annualMortgageInterest": 50000 },
+      "election": "itemized-income-tax",
+      "expected": {
+        "additionalLines.alternativeMinimumTaxableIncome": -20000,
+        "additionalLines.amtTaxableExcess": 0,
+        "additionalLines.tentativeMinimumTax": 0,
+        "netIncomeTax": 0
+      }
+    },
+    {
+      "name": "EITC quarter dollar below first row",
+      "wages": [0.25],
+      "children": 3,
+      "expected": { "earnedIncomeCredit": 0 }
+    },
+    {
+      "name": "EITC immediately below first row",
+      "wages": [0.999],
+      "children": 3,
+      "expected": { "earnedIncomeCredit": 0 }
+    },
+    { "name": "EITC first row inclusive", "wages": [1], "children": 3, "expected": { "earnedIncomeCredit": 11 } },
+    {
+      "name": "EITC immediately above first row",
+      "wages": [1.001],
+      "children": 3,
+      "expected": { "earnedIncomeCredit": 11 }
+    },
+    {
+      "name": "unequal joint saver contributions use separate adult caps",
+      "wages": [24000, 24000],
+      "workers": [{ "roth401kAnnual": 3000 }, { "roth401kAnnual": 1000 }],
+      "expected": { "regularIncomeTax": 1583, "additionalLines.saversCredit": 1500, "netIncomeTax": 83 }
+    },
+    {
+      "name": "positive EITC reduces ACTC payroll route",
+      "wages": [31000],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "children": 3,
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    },
+    {
+      "name": "joint CTC phaseout threshold inclusive",
+      "wages": [400000, 0],
+      "children": 1,
+      "expected": { "childTaxCredit": 2200, "additionalLines.childCreditPhaseout": 0 }
+    },
+    {
+      "name": "joint CTC phaseout first excess dollar",
+      "wages": [400001, 0],
+      "children": 1,
+      "expected": { "childTaxCredit": 2150, "additionalLines.childCreditPhaseout": 50 }
+    },
+    {
+      "name": "joint CTC phaseout first step inclusive",
+      "wages": [401000, 0],
+      "children": 1,
+      "expected": { "childTaxCredit": 2150, "additionalLines.childCreditPhaseout": 50 }
+    },
+    {
+      "name": "joint CTC phaseout second step begins",
+      "wages": [401001, 0],
+      "children": 1,
+      "expected": { "childTaxCredit": 2100, "additionalLines.childCreditPhaseout": 100 }
+    },
+    {
+      "name": "itemized charity retained in AMTI changes actual AMT",
+      "wages": [240000],
+      "status": "head-of-household",
+      "election": "itemized-income-tax",
+      "incomeTax": 50000,
+      "household": { "annualCharitableGifts": 10000 },
+      "expected": {
+        "additionalLines.charityDeduction": 8800,
+        "additionalLines.alternativeMinimumTaxableIncome": 231200,
+        "regularIncomeTax": 36579,
+        "additionalLines.tentativeMinimumTax": 36686,
+        "alternativeMinimumTax": 107,
+        "netIncomeTax": 36686
+      }
+    },
+    {
+      "name": "standard charity retained in AMTI",
+      "wages": [100000],
+      "household": { "annualCharitableGifts": 10000 },
+      "expected": {
+        "additionalLines.alternativeMinimumTaxableIncome": 99000,
+        "additionalLines.tentativeMinimumTax": 2314
+      }
+    },
+    {
+      "name": "equal wages assign one default family premium to first adult",
+      "wages": [60000, 60000],
+      "defaultHealth": true,
+      "workerExpected": [
+        { "section125Reduction": 7471, "federalIncomeWages": 52529 },
+        { "section125Reduction": 0, "federalIncomeWages": 60000 }
+      ],
+      "expected": { "adjustedGrossIncome": 112529, "regularIncomeTax": 9143 }
+    },
+    {
+      "name": "ACTC immediately below earned-income floor",
+      "wages": [2499],
+      "children": 1,
+      "expected": { "additionalChildTaxCredit": 0 }
+    },
+    {
+      "name": "ACTC earned-income floor inclusive",
+      "wages": [2500],
+      "children": 1,
+      "expected": { "additionalChildTaxCredit": 0 }
+    },
+    {
+      "name": "ACTC first dollar above earned-income floor",
+      "wages": [2501],
+      "children": 1,
+      "expected": { "additionalChildTaxCredit": 0.15 }
+    },
+    {
+      "name": "AMT immediately below post-exemption rate breakpoint",
+      "wages": [334599],
+      "expected": { "additionalLines.amtTaxableExcess": 244499, "additionalLines.tentativeMinimumTax": 63569.74 }
+    },
+    {
+      "name": "AMT post-exemption rate breakpoint inclusive",
+      "wages": [334600],
+      "expected": { "additionalLines.amtTaxableExcess": 244500, "additionalLines.tentativeMinimumTax": 63570 }
+    },
+    {
+      "name": "AMT first dollar above post-exemption rate breakpoint",
+      "wages": [334601],
+      "expected": { "additionalLines.amtTaxableExcess": 244501, "additionalLines.tentativeMinimumTax": 63570.28 }
+    },
+    {
+      "name": "itemized election worse than standard",
+      "wages": [100000],
+      "election": "itemized-income-tax",
+      "incomeTax": 16050,
+      "expected": { "deduction": 16050, "netIncomeTax": 13187 }
+    },
+    {
+      "name": "itemized deduction just below standard",
+      "wages": [100000],
+      "election": "itemized-income-tax",
+      "incomeTax": 16099,
+      "expected": { "deduction": 16099, "netIncomeTax": 13176 }
+    },
+    {
+      "name": "itemized equals standard",
+      "wages": [100000],
+      "election": "itemized-income-tax",
+      "incomeTax": 16100,
+      "expected": { "deduction": 16100, "netIncomeTax": 13176 }
+    },
+    {
+      "name": "itemized election beats standard",
+      "wages": [100000],
+      "election": "itemized-income-tax",
+      "incomeTax": 16101,
+      "expected": { "deduction": 16101, "netIncomeTax": 13165 }
+    }
+  ],
+  "federal": [
+    {
+      "name": "single top bracket",
+      "wages": [716100],
+      "expected": { "taxableIncome": 700000, "regularIncomeTax": 214957.25, "netIncomeTax": 214957.25 }
+    },
+    {
+      "name": "HOH top bracket",
+      "status": "head-of-household",
+      "wages": [724150],
+      "expected": { "taxableIncome": 700000, "regularIncomeTax": 213149, "netIncomeTax": 213149 }
+    },
+    {
+      "name": "joint top bracket",
+      "wages": [832200, 0],
+      "expected": { "taxableIncome": 800000, "regularIncomeTax": 218164.5, "netIncomeTax": 218164.5 }
+    },
+    {
+      "name": "single standard",
+      "wages": [100000],
+      "expected": {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "taxableIncome": 83900,
+        "regularIncomeTax": 13176,
+        "netIncomeTax": 13176
+      }
+    },
+    {
+      "name": "HOH standard",
+      "status": "head-of-household",
+      "wages": [100000],
+      "expected": { "deduction": 24150, "taxableIncome": 75850, "regularIncomeTax": 9594, "netIncomeTax": 9594 }
+    },
+    {
+      "name": "joint standard",
+      "wages": [100000, 100000],
+      "expected": { "deduction": 32200, "taxableIncome": 167800, "regularIncomeTax": 26340, "netIncomeTax": 26340 }
+    },
+    {
+      "name": "single AMT SALT addback",
+      "wages": [600000],
+      "election": "itemized-income-tax",
+      "incomeTax": 100000,
+      "expected": {
+        "allowedSalt": 11900,
+        "deduction": 11900,
+        "taxableIncome": 588100,
+        "regularIncomeTax": 174604.25,
+        "alternativeMinimumTax": 0,
+        "netIncomeTax": 174604.25,
+        "additionalLines.amtExemption": 40100,
+        "additionalLines.tentativeMinimumTax": 151882
+      }
+    },
+    {
+      "name": "AMT dominates regular",
+      "status": "head-of-household",
+      "wages": [240000],
+      "election": "itemized-income-tax",
+      "incomeTax": 50000,
+      "expected": {
+        "allowedSalt": 40400,
+        "deduction": 40400,
+        "taxableIncome": 199600,
+        "regularIncomeTax": 38691,
+        "alternativeMinimumTax": 283,
+        "netIncomeTax": 38974,
+        "additionalLines.tentativeMinimumTax": 38974
+      }
+    },
+    {
+      "name": "itemized floors",
+      "wages": [100000],
+      "election": "itemized-sales-tax",
+      "salesTax": 5000,
+      "propertyTax": 2000,
+      "household": {
+        "annualUnreimbursedMedical": 10000,
+        "annualCharitableGifts": 10000,
+        "annualMortgageInterest": 20000
+      },
+      "expected": {
+        "allowedSalt": 7000,
+        "deduction": 39000,
+        "taxableIncome": 61000,
+        "regularIncomeTax": 8138,
+        "netIncomeTax": 8138,
+        "additionalLines.medicalDeduction": 2500,
+        "additionalLines.charityDeduction": 9500
+      }
+    },
+    {
+      "name": "standard charity",
+      "wages": [100000],
+      "household": { "annualCharitableGifts": 10000 },
+      "expected": { "deduction": 17100, "taxableIncome": 82900, "regularIncomeTax": 12956, "netIncomeTax": 12956 }
+    },
+    {
+      "name": "section68 restores for AMT",
+      "wages": [700000],
+      "election": "itemized-sales-tax",
+      "household": { "annualMortgageInterest": 100000 },
+      "expected": {
+        "deduction": 96789.18918918919,
+        "taxableIncome": 603210.8108108108,
+        "regularIncomeTax": 179893.0337837838,
+        "netIncomeTax": 179893.0337837838,
+        "additionalLines.section68Reduction": 3210.810810810811,
+        "additionalLines.alternativeMinimumTaxableIncome": 600000,
+        "additionalLines.tentativeMinimumTax": 151882
+      }
+    },
+    {
+      "name": "refundable credits reconciled once",
+      "wages": [20000],
+      "children": 1,
+      "expected": {
+        "regularIncomeTax": 393,
+        "childTaxCredit": 393,
+        "additionalChildTaxCredit": 1700,
+        "earnedIncomeCredit": 4427,
+        "netIncomeTax": -6127
+      }
+    },
+    {
+      "name": "EITC phaseout with CTC",
+      "wages": [40000],
+      "children": 1,
+      "expected": {
+        "regularIncomeTax": 2623,
+        "childTaxCredit": 2200,
+        "additionalChildTaxCredit": 0,
+        "earnedIncomeCredit": 1849,
+        "netIncomeTax": -1426
+      }
+    },
+    {
+      "name": "joint SSN ITIN allows ACTC",
+      "wages": [20000, 0],
+      "children": 1,
+      "adultSsns": [true, false],
+      "expected": {
+        "childTaxCredit": 0,
+        "additionalChildTaxCredit": 1700,
+        "earnedIncomeCredit": 0,
+        "netIncomeTax": -1700
+      }
+    },
+    {
+      "name": "ITIN joint return keeps ODC",
+      "wages": [50000, 0],
+      "children": 1,
+      "adultSsns": [false, false],
+      "expected": {
+        "regularIncomeTax": 1783,
+        "childTaxCredit": 500,
+        "additionalChildTaxCredit": 0,
+        "earnedIncomeCredit": 0,
+        "netIncomeTax": 1283
+      }
+    },
+    {
+      "name": "ACTC payroll alternative",
+      "wages": [30000],
+      "children": 3,
+      "age": 60,
+      "traditional": 30000,
+      "expected": {
+        "adjustedGrossIncome": 0,
+        "regularIncomeTax": 0,
+        "childTaxCredit": 0,
+        "additionalChildTaxCredit": 2295,
+        "earnedIncomeCredit": 0,
+        "netIncomeTax": -2295,
+        "additionalLines.actcPayrollRoute": 2295
+      }
+    },
+    {
+      "name": "two children cannot use payroll alternative",
+      "wages": [30000],
+      "children": 2,
+      "age": 60,
+      "traditional": 30000,
+      "expected": { "additionalChildTaxCredit": 0, "netIncomeTax": 0, "additionalLines.actcPayrollRoute": 0 }
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-WA
+name: Washington
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: wa-paid-family-medical-leave
+      program: wa-paid-family-medical-leave
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-wa-pfml
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        total-rate:
+          status: available
+          value: 0.0113
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 0.7143
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-rate:
+          status: available
+          value: 0.00807159
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 1.13% total premium multiplied by71.43% employee share.
+        wage-base-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-maximum:
+          status: available
+          value: 1489.208355
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 184500 ×.0113 ×.7143 before paycheck rounding.
+        wage-base: Gross wages excluding tips, before Section125 health and
+          traditional401(k) salary reductions; worker works in WA; no
+          voluntary-plan exclusion or employer pickup assumed.
+    - id: wa-cares-long-term-care
+      program: wa-cares-long-term-care
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-wa-pfml
+          - p4-w-wa-cares
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Ordinary covered resident worker; no unentered WA Cares exemption or
+          employer premium pickup assumed.
+      params:
+        rate:
+          status: available
+          value: 0.0058
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-wa-pfml
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-ceiling: unlimited
+        wage-base: Gross wages excluding tips before health125/traditional401(k); no
+          approved private insurance, nonresident, veteran, temporary visa or
+          other exemption assumed.
+    - id: wa-workers-compensation-employee
+      program: wa-workers-compensation-employee
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-wa-wc-rates
+          - p4-w-wa-wc-share
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Assume ordinary clerical office worker risk4904, experience
+          factor1.0,2080 annual paid exposure hours per active worker and no
+          employer pickup; occupation/hours not entered. Published employee
+          hourly rate .10070 = (.0003 Stay-at-Work + .0099 Medical Aid + .1912
+          Supplemental Pension)/2; annual209.456. Not a wage-percent
+          contribution; no wage cap.
+      params:
+        risk-class: 4904 clerical office NOC
+        experience-factor:
+          status: available
+          value: 1
+          unit: multiplier
+          evidence:
+            sources:
+              - p4-w-wa-wc-rates
+              - p4-w-wa-wc-share
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume ordinary clerical office worker risk4904, experience
+              factor1.0,2080 annual paid exposure hours per active worker and no
+              employer pickup; occupation/hours not entered. Published employee
+              hourly rate .10070 = (.0003 Stay-at-Work + .0099 Medical Aid +
+              .1912 Supplemental Pension)/2; annual209.456. Not a wage-percent
+              contribution; no wage cap.
+        employee-hourly-amount:
+          status: available
+          value: 0.1007
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-wa-wc-rates
+              - p4-w-wa-wc-share
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume ordinary clerical office worker risk4904, experience
+              factor1.0,2080 annual paid exposure hours per active worker and no
+              employer pickup; occupation/hours not entered. Published employee
+              hourly rate .10070 = (.0003 Stay-at-Work + .0099 Medical Aid +
+              .1912 Supplemental Pension)/2; annual209.456. Not a wage-percent
+              contribution; no wage cap.
+        amount-unit-description: USD per exposure hour
+        annual-hours-per-active-worker:
+          status: available
+          value: 2080
+          unit: count
+          evidence:
+            sources:
+              - p4-w-wa-wc-rates
+              - p4-w-wa-wc-share
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume ordinary clerical office worker risk4904, experience
+              factor1.0,2080 annual paid exposure hours per active worker and no
+              employer pickup; occupation/hours not entered. Published employee
+              hourly rate .10070 = (.0003 Stay-at-Work + .0099 Medical Aid +
+              .1912 Supplemental Pension)/2; annual209.456. Not a wage-percent
+              contribution; no wage cap.
+        annual-proxy-per-active-worker:
+          status: available
+          value: 209.456
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-wa-wc-rates
+              - p4-w-wa-wc-share
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume ordinary clerical office worker risk4904, experience
+              factor1.0,2080 annual paid exposure hours per active worker and no
+              employer pickup; occupation/hours not entered. Published employee
+              hourly rate .10070 = (.0003 Stay-at-Work + .0099 Medical Aid +
+              .1912 Supplemental Pension)/2; annual209.456. Not a wage-percent
+              contribution; no wage cap.
+        rule: Published worker deduction, not full employer composite .2223. With
+          positive annual wages charge2080×.1007 per worker; no income cap.
+          Zero-wage worker0. Occupation, actual hours and employer experience
+          unknown; common-case conservative clerical proxy.
+    - id: wa-ui-employee-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-dol-tdi
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Employee UI absence inferred from federal program inventory and WA
+          published employee premium list; employer UI excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-dol-tdi
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Employee UI absence inferred from federal program inventory and WA
+              published employee premium list; employer UI excluded.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

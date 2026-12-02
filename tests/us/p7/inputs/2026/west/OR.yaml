@@ -1,0 +1,241 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-OR
+name: Oregon
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: or-paid-family-medical-leave
+      program: or-paid-family-medical-leave
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-or-paidleave
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        employee-rate:
+          status: available
+          value: 0.006
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-or-paidleave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        total-rate:
+          status: available
+          value: 0.01
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-or-paidleave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 0.6
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-or-paidleave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-or-paidleave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        maximum-annual-contribution:
+          status: available
+          value: 1107
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-or-paidleave
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 1%×60%×184500=1107USD/year perworker.
+        wage-base: Gross cash remuneration less employee Section125 health premiums;
+          traditional401(k) salary deferrals remain subject wages. Employer
+          share40% excluded. No voluntary-plan exemption assumed.
+        exclude-section125-health: true
+        exclude-traditional401k: false
+    - id: or-statewide-transit
+      program: or-statewide-transit
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-or-transit
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        rate:
+          status: available
+          value: 0.001
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-or-transit
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-ceiling: unlimited
+        wage-base: Wages underORS316.162, after125/traditional401(k)exclusions.
+          Measure120 rejectedMay19; do not apply proposed.2%.
+    - id: or-workers-benefit-fund
+      program: or-workers-benefit-fund
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-or-wbf
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Employeehalf of1.8¢hourlyassessment=.9¢; annualhours
+          unavailable,40×52=2080 ->18.72USD/year peractiveworker.
+      params:
+        employee-hourly-amount:
+          status: available
+          value: 0.009
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-or-wbf
+              - p4-w-or-wbf-detail
+            vintage: "2026"
+            basis: published
+            estimated: false
+        assumed-annual-hours:
+          status: available
+          value: 2080
+          unit: count
+          evidence:
+            sources:
+              - p4-w-or-2025
+              - p4-w-or-2026-legislation
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Continue2025 nonindexed resident wage procedures with enacted2026
+              SB1507 changes; final2026 resident form/tax table not located.
+        annual-amount-per-active-worker:
+          status: available
+          value: 18.72
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-or-2025
+              - p4-w-or-2026-legislation
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Continue2025 nonindexed resident wage procedures with enacted2026
+              SB1507 changes; final2026 resident form/tax table not located.
+        rule: Employeehalf of1.8cents/hour; assume2080hours for everypositive-wage
+          worker because annualhours notcarried; zero if wage0. No
+          employerpickup.2027BEFincrease excluded.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

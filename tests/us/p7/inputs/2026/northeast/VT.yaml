@@ -1,0 +1,117 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-VT
+name: Vermont
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: vt-child-care-contribution
+      program: vt-child-care-contribution
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-ccc-pdf
+        vintage: 2024 rule in force
+        basis: derived
+        estimated: true
+        derivation: Carry current employee CCC shape into2026. Assume employer elects
+          the full permitted25% worker share of0.44%, or0.11%; employers may
+          fund more. Employer share excluded.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.11
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-vt-ccc-pdf
+            vintage: 2024 rule in force
+            basis: derived
+            estimated: true
+            derivation: Carry current employee CCC shape into2026. Assume employer elects
+              the full permitted25% worker share of0.44%, or0.11%; employers may
+              fund more. Employer share excluded.
+        wage-base: Wages subject to Vermont income-tax withholding; qualifying125 health
+          and traditional401k excluded under withholding definition.
+        annual-cap: Uncapped. One ordinary covered private job; voluntary PFML insurance
+          purchase excluded.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

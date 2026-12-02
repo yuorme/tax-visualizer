@@ -1,0 +1,56 @@
+# P7 payroll projection. Unused contract fields explicitly unavailable. See imports.json.
+year: 2026
+incomeTax:
+  status: missing
+  reason: Outside this P7 payroll fixture
+payroll:
+  status: missing
+  reason: Outside this P7 payroll fixture
+gasoline:
+  status: missing
+  reason: Outside this P7 payroll fixture
+defaults:
+  health:
+    singleAnnualPremium:
+      status: missing
+      reason: Outside this P7 payroll fixture
+      unit: USD/year
+    familyAnnualPremium:
+      status: missing
+      reason: Outside this P7 payroll fixture
+      unit: USD/year
+    payer: higher-gross-wages
+    treatment: section125
+    noWages: no-workplace-contribution
+  traditional401kAnnual:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  roth401kAnnual:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  annualMortgageInterest:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  annualCharitableGifts:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  annualUnreimbursedMedical:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  drivingEfficiency:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: L/100km
+  kmPerMile:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: km/mile
+  litresPerUsGallon:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: L/US-gallon

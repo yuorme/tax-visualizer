@@ -1,0 +1,183 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-MA
+name: Massachusetts
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: ma-pfml-family
+      program: ma-pfml-family
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ma-pfml-2026
+          - p4-ne-fix-ma-pfml-wages
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.18
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+              - p4-ne-fix-ma-pfml-wages
+              - p4-ne-me-pfml-examples-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State program caps wages at federal SocialSecurity base.
+              Official2026 Maine premium example gives capped922.50 at0.5%,
+              implying same shared184500 base. Numeric representation derived
+              for cap regression, not an employer cap.
+        wage-base: MGL151A wages include employee-funded Section125 salary-reduction
+          premiums and employee401k deferrals; exclude qualifying
+          employer-funded cafeteria benefits. Per worker cap at shared federal
+          Social Security taxable maximum.
+        employer-contribution-excluded: true
+        exclude-section-125: false
+        exclude-traditional-401k: false
+    - id: ma-pfml-medical
+      program: ma-pfml-medical
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ma-pfml-2026
+          - p4-ne-fix-ma-pfml-wages
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.28
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ma-pfml-2026
+              - p4-ne-fix-ma-pfml-wages
+              - p4-ne-me-pfml-examples-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State program caps wages at federal SocialSecurity base.
+              Official2026 Maine premium example gives capped922.50 at0.5%,
+              implying same shared184500 base. Numeric representation derived
+              for cap regression, not an employer cap.
+        wage-base: MGL151A wages include employee-funded Section125 salary-reduction
+          premiums and employee401k deferrals; exclude qualifying
+          employer-funded cafeteria benefits. Per worker cap at shared federal
+          Social Security taxable maximum.
+        employer-contribution-excluded: true
+        exclude-section-125: false
+        exclude-traditional-401k: false
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

@@ -1,0 +1,344 @@
+{
+  "year": 2026,
+  "expectations": "Authored from official contribution examples and independent hand calculations in docs/verification/2026/us/p7.md; never captured from the engine.",
+  "cases": [
+    {
+      "id": "ca-zero",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 0 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 0 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-one-dollar",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 1 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 0.013 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-section125",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 1170 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-after-tax-premium",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000,
+          "afterTaxPremium": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 1300 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-all-wages-exempt",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 10000, "section125Reduction": 10000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 0 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-below-fica-cap",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 184499 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 2398.487 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-at-fica-cap",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 184500 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 2398.5 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-above-fica-cap",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 184501 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 2398.513 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-uncapped",
+      "jurisdiction": "US-CA",
+      "workers": [{ "grossAnnualWages": 1000000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 13000 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-joint-exemptions",
+      "jurisdiction": "US-CA",
+      "workers": [
+        { "grossAnnualWages": 100000, "section125Reduction": 10000 },
+        { "grossAnnualWages": 80000, "afterTaxPremium": 5000, "traditional401kReduction": 10000 }
+      ],
+      "expected": [
+        { "id": "ca-state-disability", "status": "calculated", "amount": 2210 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ny-zero",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 0 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 0 },
+        { "id": "ny-disability", "status": "estimated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ny-one-dollar",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 1 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 0.00432 },
+        { "id": "ny-disability", "status": "estimated", "amount": 0.005 }
+      ]
+    },
+    {
+      "id": "ny-published-519-weekly",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 26988 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 116.58816 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-published-1000-weekly",
+      "jurisdiction": "US-NY",
+      "filingStatus": "head-of-household",
+      "workers": [{ "grossAnnualWages": 52000 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 224.64 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-gross-before-deductions",
+      "jurisdiction": "US-NY",
+      "workers": [
+        {
+          "grossAnnualWages": 52000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 10000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 224.64 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-disability-below-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 6239 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 26.95248 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.195 }
+      ]
+    },
+    {
+      "id": "ny-disability-at-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 6240 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 26.9568 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-disability-above-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 6241 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 26.96112 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-pfl-below-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 95349.53 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.9099696 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-pfl-above-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 95349.54 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.91 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-high-wages",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 1000000 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.91 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "ny-joint-two-below",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 52000 }, { "grossAnnualWages": 52000 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 449.28 },
+        { "id": "ny-disability", "status": "estimated", "amount": 62.4 }
+      ]
+    },
+    {
+      "id": "ny-joint-straddles-cap",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 95349.53 }, { "grossAnnualWages": 95349.54 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 823.8199696 },
+        { "id": "ny-disability", "status": "estimated", "amount": 62.4 }
+      ]
+    },
+    {
+      "id": "ny-joint-one-nonworker",
+      "jurisdiction": "US-NY",
+      "workers": [{ "grossAnnualWages": 100000 }, { "grossAnnualWages": 0 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 411.91 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 }
+      ]
+    },
+    {
+      "id": "tx-verified-zero",
+      "jurisdiction": "US-TX",
+      "workers": [{ "grossAnnualWages": 1000000 }],
+      "expected": [{ "id": "tx-employee-payroll-zero", "status": "estimated", "amount": 0 }]
+    },
+    {
+      "id": "dc-employer-only",
+      "jurisdiction": "US-DC",
+      "workers": [{ "grossAnnualWages": 1000000 }],
+      "expected": [{ "id": "dc-employer-only-paid-leave", "status": "calculated", "amount": 0 }]
+    },
+    {
+      "id": "ca-missing-rate",
+      "jurisdiction": "US-CA",
+      "variation": "missing-rate",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "missing" },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ny-unknown-program",
+      "jurisdiction": "US-NY",
+      "variation": "unknown-program",
+      "workers": [{ "grossAnnualWages": 52000 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 224.64 },
+        { "id": "ny-disability", "status": "estimated", "amount": 31.2 },
+        { "id": "unimplemented-worker-program", "status": "missing" }
+      ]
+    },
+    {
+      "id": "dc-inapplicable-set",
+      "jurisdiction": "US-DC",
+      "variation": "inapplicable-set",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [{ "id": "employee-payroll", "status": "inapplicable" }]
+    },
+    {
+      "id": "tx-missing-set",
+      "jurisdiction": "US-TX",
+      "variation": "missing-set",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [{ "id": "employee-payroll", "status": "missing" }]
+    },
+    {
+      "id": "ca-estimated-rate",
+      "jurisdiction": "US-CA",
+      "variation": "estimated-rate",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "estimated", "amount": 1300 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-default-estimated-premium",
+      "jurisdiction": "US-CA",
+      "variation": "estimated-premium",
+      "workers": [{ "grossAnnualWages": 100000, "section125Reduction": 10000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "estimated", "amount": 1170 },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-filing-exemption",
+      "jurisdiction": "US-CA",
+      "variation": "excluded-filing-status",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "inapplicable" },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ca-partial-year",
+      "jurisdiction": "US-CA",
+      "variation": "partial-year",
+      "workers": [{ "grossAnnualWages": 100000 }],
+      "expected": [
+        { "id": "ca-state-disability", "status": "missing" },
+        { "id": "ca-other-employee-payroll-zero", "status": "calculated", "amount": 0 }
+      ]
+    },
+    {
+      "id": "ny-missing-weeks",
+      "jurisdiction": "US-NY",
+      "variation": "missing-weeks",
+      "workers": [{ "grossAnnualWages": 52000 }],
+      "expected": [
+        { "id": "ny-paid-family-leave", "status": "calculated", "amount": 224.64 },
+        { "id": "ny-disability", "status": "missing" }
+      ]
+    }
+  ]
+}
