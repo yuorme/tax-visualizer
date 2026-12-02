@@ -1,0 +1,22 @@
+Title: Town of Grand Bay-Westfield 2020 Annual Report, Table 4 (property tax rates)
+URL: https://grandbaywestfield.ca/wp-content/uploads/2021/03/15.6.1-Annual-Report-2020.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 8cf4958b7f49e59e0509a1fb46ea734facb835daf98f5babceca7e4df5a5eaae
+Publication date modified: 2021-06-23
+PDF pages: 15 of 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 15 of 70 ---
+
+15
+General Operating Budget
+Property Tax RateTable #4: Property Tax Rates
+Assessment Base $382,520,300
+Town Owner Occupied Tax Rate $1.37/$100 of assessment
+Town Commercial Property Tax Rate $2.055/$100 of valuation
+Provincial Residential Property Tax Rate $1.1233/$100 of valuation
+Provincial Commercial Property Tax Rate $2.1860/$100 of valuation
+Town/ Prov. non-home Occupied Tax Rate $2.493/$100 of valuation
+Town/Prov. Commercial Property Tax Rate $3.556/$100 of valuation
+Provincial Property Tax Administrative Fee $0.0194/$100 of valuation

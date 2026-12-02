@@ -1,0 +1,70 @@
+Title: Service New Brunswick Annual Report 2021–2022, Property Assessment Services
+URL: https://legnb.ca/content/house_business/60/2/tabled_documents/2021-2022%20SNB%20EN.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 13a717119dfac0ff5e38d14f90cdd204b54941f196deabe24a9766c60b75c2d0
+Publication date modified: 2022-11-28
+PDF pages: 47-48 of 81
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 47 of 81 ---
+
+43
+Highlights:
+• The Corporate Registry legislation modernization led to updated legislation for
+limited liability partnerships and saw the introduction of legislation to improve
+corporate transparency by having information on beneficial owners made available to
+investigative bodies.
+• The Land Registry continued experiencing higher than normal volume of registrations
+and searches due to the increased activity in the real estate market. The volumes
+of registrations were approximately 30% more than volumes experienced prior to
+COVID-19 in 2019-2020.
+Property Assessment Services
+SNB is responsible for the valuation and classification of all real property in New Brunswick.
+Property Assessment is a vital component in the processes of real property taxation.
+The Assessment Act states that all property in the province is to be assessed at its real and
+true (market) value as of January 1 of the year for which the assessment is determined.
+Individual property assessments are then compiled to produce municipal and provincial
+assessment bases.
+These bases are shared with the Department of Environment and Local Government,
+which produces the tax bases for each municipality, and rural district.
+Individual property assessments are also provided to the Department of Finance and
+Treasury Board. These are then used, along with municipal and provincial property tax
+rates, to produce an annual property tax notice (bill).
+Property assessors are responsible for maintaining an inventory of all real property
+information as well as administering many property tax-related benefits programs.
+On November 23, 2017, the Auditor General of New Brunswick released a public report,
+Service New Brunswick Residential Property Assessment – Special Examination. The
+report included 25 recommendations, of which 22 were directed at SNB. SNB agreed
+with all recommendations and executed an action plan to address the outstanding
+issues. The Auditor General performed a follow-up audit in 2021 and reported six of the
+SNB recommendations were not implemented. Four of these relate to limited system
+functionality.
+In December 2021, the Policy and Priorities Board, Treasury Board and SNB Board of
+Directors approved Service New Brunswick’s request to replace Property Assessment
+Services’ current Computer Assisted Mass Appraisal System and authorized Service
+New Brunswick to issue an associated Request for Proposal. A request for proposal for a
+new system was released on February 1, 2022, with a response date of April 1, 2022.
+
+--- PDF page 48 of 81 ---
+
+44
+PROPERTY ASSESSMENT STATISTICS
+Tax year Number of
+properties
+Assessment
+Base (Billion $)
+Request for
+Review*
+Per cent of
+property
+accounts
+Appeals
+(Assessment
+Board)
+2021 472,098 67.2 5,368 1.1 90
+2020 471,082 67.2 5,941 1.3 192
+2019 469,948 66.1 5,439 1.1 118
+2018 468,744 64.4 3,956 0.8 127
+2017 467,602 62.8 18,568 4.0 375
+* Figures from 2021 onward include online inquiries which may not result in a formal request for review.
