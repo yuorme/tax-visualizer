@@ -1249,3 +1249,214 @@ p4-w-or-eugene-guide:
   vintage: "2022"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-wa-income:
+  label: Income tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-law:
+  label: RCW 1.90.100
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=1.90.100
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-pfml:
+  label: Estimate your Paid Leave payments
+  publisher: Washington Employment Security Department
+  url: https://paidleave.wa.gov/estimate-your-paid-leave-payments/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-cares:
+  label: How the Fund Works
+  publisher: Washington DSHS
+  url: https://wacaresfund.wa.gov/how-it-works
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc:
+  label: Eligibility
+  publisher: Washington Department of Revenue
+  url: https://workingfamiliescredit.wa.gov/eligibility
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-2025:
+  label: Working Families Tax Credit application window opens Feb. 1
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/about/news-releases/2026/working-families-tax-credit-application-window-opens-feb-1
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-law:
+  label: RCW 82.08.0206
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/rcw/default.aspx?cite=82.08.0206
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel:
+  label: Motor Vehicle Fuel Tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/about/statistics-reports/tax-manuals/tax-reference-manual/motor-vehicle-fuel-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-hazsub:
+  label: Hazardous substance tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/hazardous-substance-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-sales:
+  label: Retail sales tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/retail-sales-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property:
+  label: Property tax exemptions and deferrals
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/property-tax/property-tax-exemptions-and-deferrals
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-workerscomp:
+  label: Rates for Workers' Compensation
+  publisher: Washington Department of Labor and Industries
+  url: https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-rates:
+  label: Page 1
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/_docs/2026RatesByClassCodeFund.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-share:
+  label: Final Rates
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-thresholds:
+  label: Income Thresholds Tax Years 2024-2026
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2023-08/Income_ThreshTY24-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-law:
+  label: RCW 84.36.381
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=84.36.381
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-cpi:
+  label: p4-w-wa-wftc-cpi
+  publisher: Bureau of Labor Statistics
+  url: https://api.bls.gov/publicAPI/v2/timeseries/data/CWURS49DSA0?startyear=2023&endyear=2025
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-fuel-law:
+  label: RCW 82.38.030
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/RCW/default.aspx?cite=82.38.030
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-sales-zero:
+  label: tag, as divs are not allowed in 's --> Sales Tax in Oregon
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-eta:
+  label: Excise Tax Advisory
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2026-07/ETA3240.2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-2026:
+  label: Changes to property tax relief programs and state school levy
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/forms-publications/publications-subject/special-notices/changes-property-tax-relief-programs-and-state-school-levy
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wftc-rule:
+  label: WAC 458-20-285
+  publisher: Washington Legislature
+  url: https://app.leg.wa.gov/wac/default.aspx?cite=458-20-285
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui:
+  label: 2026 Unemployment Insurance Tax Rates
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/2026-experience-rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-wages:
+  label: ES Tax FAQs
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/faq/WagesDeductions.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-fuel:
+  label: Chapter 43.40. MOTOR FUEL TAX
+  publisher: Alaska Department of Revenue
+  url: https://dor.alaska.gov/docs/taxdivisionlibraries/tax-type-docs/motor-fuel-tax/statutes/as-43.40.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-ce-guide:
+  label: Consumer Expenditure Surveys Public Use Microdata Getting Started Guide
+  publisher: Bureau of Labor Statistics
+  url: https://blsmon1.bls.gov/cex/pumd-getting-started-guide.htm
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-sales-2024:
+  label: State and Local Sales Tax Rates, 2024
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/2024-sales-taxes/
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-property-levy:
+  label: The 2026 Mason County Levy Book is available at
+    https://www.masoncountywa.gov/forms/assessor/2026-levy-book.pdf
+  publisher: Mason County Assessor
+  url: https://cms2.revize.com/revize/masonwa/Documents/Departments/Assessor/Levies/2026-levy-report.pdf?t=202602091407570
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-handbook:
+  label: Employment Security Tax
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/documents/taxbook.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wa:
+  label: ACS 2025 one-year Washington housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

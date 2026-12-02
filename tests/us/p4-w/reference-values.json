@@ -196,5 +196,32 @@
     "unsourced": [
       "Final2026return/table/Kids card; exactMetro population boundary; perload fuel conversion; currentEugenelowwage chart inaccessible (benchmarkabovefloor)."
     ]
+  },
+  "WA": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wa-income"],
+    "workedCases": [
+      {
+        "source": "p4-w-wa-wftc-rule",
+        "name": "John and Mary, WAC example3; historical2022 parameters, methodology reference only",
+        "earnedIncome": 44700,
+        "reducedThreshold": 44622,
+        "maximum": 600,
+        "reductionRate": 0.12,
+        "unroundedRefund": 590.64,
+        "refund": 591
+      },
+      {
+        "source": "p4-w-wa-wc-rates",
+        "name": "Published2026 risk4904 employee withholding per exposure hour",
+        "employeeHourly": 0.1007
+      }
+    ],
+    "estimates": [
+      "WFTC indexed projection using last complete Seattle CPI-W window; full-year/common eligibility assumptions; clerical workerscomp2080hours; county-weighted age61+ housing with Mason state levy component proxy and local relief conservatively omitted; UIzero inference; all common IRS/ACS/FHWA/TF defaults; barrel aggregation and unobserved wholesale PPT omitted."
+    ],
+    "unsourced": [
+      "Final taxyear2026 WFTC indexed card; occupation/actual hours/employer experience; exact homeowner county/local levy composition/historical frozen value; wholesale gasoline value for .3% PPT."
+    ]
   }
 }

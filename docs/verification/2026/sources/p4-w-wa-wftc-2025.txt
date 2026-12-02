@@ -1,0 +1,103 @@
+Title: Working Families Tax Credit application window opens Feb. 1
+URL: https://dor.wa.gov/about/news-releases/2026/working-families-tax-credit-application-window-opens-feb-1
+Fetched: 2026-12-02
+SHA-256 of the original: 725b957370cd38bf0dcb900f75751e16eb99c4859a37b9c51f6c1529d2840bcd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- About
+- News
+- News
+- Working Families Tax Credit Application Window Opens Feb. 1
+
+# Working Families Tax Credit application window opens Feb. 1
+
+Now accepting applications for Tax Year 2025 in addition to years 2022, 2023, and 2024
+
+OLYMPIA – Jan 29, 2026 – The Department of Revenue will begin accepting Tax Year 2025 applications for the Working Families Tax Credit (WFTC) on Feb. 1, 2026. The credit provides payments up to $1,330 to individuals and families who meet certain eligibility requirements, including those filing with an Individual Taxpayer Identification Number.
+
+WFTC returns a portion of sales tax paid each year and is modeled after the federal Earned Income Tax Credit (EITC) program, which is considered one of the best tools for reducing poverty nationwide. Since the WFTC program launched in 2023, over 675,000 refunds have been issued, totaling more than $491.4 million.
+
+Applicants may also qualify for up to three previous tax years using their 2022, 2023, or 2024 tax return. This is the last year that applications will be accepted for Tax Year 2022.
+
+“The Working Families Tax Credit program puts money back in the pockets of Washington families,” Governor Bob Ferguson said. “We’re working hard to make our state more affordable. We’ve sent nearly half a billion dollars back to Washingtonians through this program. Check to see if you qualify and help us spread the word.”
+
+## About the credit
+
+- Provides payments of up to $1,330 to individuals and families who meet eligibility requirements.
+- The WFTC refund is in addition to what someone may receive under the federal Earned Income Tax Credit program.
+- The WFTC is a recurring program and can be applied for each year.
+- The application period begins Feb. 1, 2026 for the 2025 tax year and applications will be accepted through Dec. 31, 2029.
+- Recipients can request their refund through direct deposit, paper check, or prepaid debit card.
+
+## Eligibility
+
+Individuals and families are eligible for the Working Families Tax Credit for the 2025 tax year if they meet all of the following requirements:
+
+- Have a valid Social Security Number (SSN) or Individual Taxpayer Identification Number* (ITIN).
+- Lived in Washington a minimum of 183 days in 2025 (over half the year). See our Frequently Asked Questions (FAQs) about residency to learn more.
+- Are at least 25 and under 65 years of age OR have a qualifying child in 2025.
+- Filed a 2025 federal tax return.
+- Eligible to claim the federal Earned Income Tax Credit (EITC) on their 2025 tax return (or would meet the requirements for EITC but are filing with an ITIN).
+
+*Note: As required by state law (RCW 43.17.425), Revenue does not share information about our customers’ citizenship or immigration status with federal authorities.
+
+## Income thresholds and credit amount
+
+Eligibility for the WFTC is based on income and family size. The maximum credit amount for a single person is $335, with an increase of $325 for one child and $335 for each qualifying child after that, up to a maximum of $1,330 for a family with three or more children.
+
+Number of qualifying children | Single, head of household, or married (filing separately) | Married (filing jointly) | Maximum credit amount
+0 | $19,104 | $26,214 | $335
+1 | $50,434 | $57,554 | $660
+2 | $57,310 | $64,430 | $995
+3 | $61,555 | $68,675 | $1,330
+
+*Income eligibility thresholds are based on the 2025 Federal Earned Income Tax Credit. Eligibility thresholds may change for future tax years.
+
+## Ways to file
+
+Applications are available online and by paper. The department also has partnered with multiple tax preparation software vendors so that applicants can file their WFTC application when they file their federal tax return.
+
+## Resources
+
+- Online applications at WFTC.wa.gov. Available in English and Spanish.
+- Paper applications available in English and more than 13 additional languages.
+- Website: WFTC.wa.gov
+- Local DOR field office.
+- Visit WFTC.wa.gov/resources for a list of software providers.
+
+## Talk to our team
+
+Call 360-763-7300, TTY dial 711.
+
+Available Monday to Friday from 8 a.m. to 5 p.m. Pacific Time, closed Wednesday from 8 to 9 a.m. Interpreters are available.
+
+The Department of Revenue is Washington state’s primary tax agency, nationally recognized as a trusted leader in tax administration and customer service. Revenue administers nearly 60 categories of taxes that help fund vital public services. It also oversees programs that return money to the public, including the Working Families Tax Credit and Unclaimed Property.
+
+## Media Contact
+
+360-534-1602
+RevenueNews@dor.wa.gov
+
+These contacts are for reporters and members of the news media only.
+
+### More languages
+
+Español (Spanish)
+
+中文 (Simplified Chinese)
+
+한국어 (Korean)
+
+Tiếng Việt (Vietnamese)
+
+Русский (Russian)
+
+## Past Releases
+
+- 2026 (13)
+- 2025 (12)
+- 2024 (23)
+- 2023 (10)
+- 2022 (1)

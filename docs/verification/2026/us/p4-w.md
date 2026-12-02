@@ -254,3 +254,33 @@ requiresborderreplacement before interpretingcoverage. Otherslocalzero inferred.
 uses unchangedCLI; sales0computes0. Fuel40¢all2026; proposed46¢neveroperative.10USDperloadfee omitted
 withoutloadvolume (conservative), countyfueloutsideEIAstatecomponent. PublisherAllanLouise68000taxable
 case5312less1300less100=3912 retained withits earlierestimatedparameters, not a final263case.
+
+## Washington
+
+DOR verifies2026 ordinary wage tax0; the new9.9% millionaire tax begins2028. RCW1.90.100
+prohibits local personal-income tax. PFML1.13% ×71.43% employee share =.807159%, cap184500,
+annual maximum 1489.208355; WA Cares.58% unlimited, both before health/401(k).
+Assume no exemption or employer pickup. Workers compensation includes the employee share: class4904
+2026 published .10070/hour =half(.0099 medical+.0003 Stay-at-Work+.1912 pension), excluding accident
+fund. Unknown job/hours/experience use clerical1.0×2080hours=209.456/active worker, estimated.
+
+Tax2026 WFTC card unavailable; tax2025 ETA3240.2026 is explicitly not a2026 tax-year table. Project
+[335,660,995,1330] ×official Seattle CPI-W Sep2024-Aug2025 / Sep2023-Aug2024 =1.0260636392677709,
+nearest5 ->[345,675,1020,1365], minimum50. October2025 CPI is missing because of the shutdown; use the
+last complete twelve-month window of six bimonthly observations, flagged estimated. Reduction rates
+are maximum divided by2500 childless or5000 with children, matching ETA2025, with50 minimum while
+eligible and0 at federal2026 EITC ceiling. Retain age25-64 childless and ordinary EITC/ITIN eligibility;
+2029 expanded rules excluded. WAC historical2022 John/Mary example independently verifies
+600-(44700-44622)×.12=590.64 ->591; it is a method case, not a2026 amount.
+
+Housing covers age61-64 owners: published2024-26 county thresholds and2025 Census weights apply
+each county rule before averaging. Common new qualification, current gross cash wage income for
+prior-year disposable income, timely filing and no historical freeze. Missing local levy composition
+uses conservative omitted local relief; Mason2026 state Part1.0015067096/Part2.0008119179 are
+component proxies. Exempt Part2 on whole value throughIT3; additionally Part1 on greater60%/60000
+throughIT1, or greater35%/50000 capped70000 throughIT2. Refund capped by bill. This is explicitly
+estimated and understates local relief. Expanded2027 rules, disability/survivor facts and loans excluded.
+
+Fuel Jan-Jun55.4¢ +(1.48+.04+.01)/42; Jul-Dec56.5¢ +(1.49+.04+.01)/42. HST dates official;
+spill fees EIA. Exclude general sales, bordercounty1¢ and unentered .3% wholesale Petroleum Products
+Tax as conservative zero; the latter is an explicit unsourced per-gallon component, not verified zero.
