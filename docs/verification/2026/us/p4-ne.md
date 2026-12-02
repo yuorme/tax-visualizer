@@ -48,6 +48,14 @@ reduction capped at 80% of subject deductions. Medical, investment interest, cas
 the other deductions identified by lines4,14,16a,20,29,30,37 are excluded from that limitation. These final2025
 parameters remain estimated carry-forwards until final2026 IT-196 appears.
 
+Line41 Worksheet2 then prorates subtraction adjustment A and the other designated adjustments by the fraction
+remaining after line40. Divide the line40 reduction by **subject** deductions, round to four decimal places,
+and reduce the prorated subtraction pool by that fraction. Adjustments D, the specified part of E and the
+long-term-care adjustment remain unprorated. At $500,700 federal AGI, $40,000 subject deductions and $10,000
+state income tax, the reduction is $4,800 and line40 is $35,200. The ratio is0.1200, line41 is $8,800 and
+**line42 is $26,400**. The dispatch's $25,200 is the unprorated counterexample; the actual round-two PR verdict
+and cached official worksheet use $26,400. Continue the intervening adjustments before applying line46.
+
 The [official PFL examples](https://paidfamilyleave.ny.gov/2026) give $2.24 weekly at $519 wages and $4.32 at $1,000.
 The rate is 0.432% of gross pay per worker, annual cap $411.91. Disability is estimated employer incidence: assume
 the permitted 0.5% employee charge, capped at $0.60 weekly, for 52 equal weeks. Employers may fund it instead.
@@ -313,7 +321,8 @@ collection; an employee's NY ECEP wage credit and CT's licensed-home-owner credi
   college tuition;20% long-term-care insurance up to $1,500 with AGI below $250,000; nursing-home assessment;
   NYC dependent care and enhanced STAR. Also retained are25% solar up to $5,000;25% geothermal up to $10,000 with
   enacted2026 refundability at FAGI≤$180,000 joint or≤$90,000 other;20% historic-home rehabilitation up to $25,000
-  under the post2024 law; refundable lifetime $10,000 organ donation; actual nonbusiness CBD tolls for zone
+  **per taxpayer annually**, with eligible spouses allowed to allocate the credit on a joint or separate return;
+  refundable lifetime $10,000 organ donation; actual nonbusiness CBD tolls for zone
   residents with NYAGI<$60,000;25% conservation-easement property taxes up to $5,000; biodiesel heating fuel up to
   20¢ per gallon; and the employee ECEP wage-credit dependency. FY2027 tax-expenditure publications supply2026
   law. Final2025 tuition/NYC care table details remain estimated carry-forwards, including published midpoint
@@ -323,7 +332,11 @@ collection; an employee's NY ECEP wage credit and CT's licensed-home-owner credi
   compensation up to $675; senior ANCHOR supplement, Senior Freeze and StayNJ. Published payment-year2026
   benefits use2025 facts. StayNJ's2026 payment reduction and published2027 claim-year changes are distinguished
   from unpublished2026-income indexed Freeze limits. Carrying the2025 care table is estimated.
-- **PA:** refundable100% of same-year federal dependent-care credit, without the webpage's2025 dollar caps;
+- **PA:** refundable100% of the care credit recomputed using the **2022 federal percentages** under the current
+  PA conformity guidance:35% through $15,000 AGI, reduced one percentage point per $2,000 or fraction, minimum20%.
+  The expense limits remain $3,000/$6,000; the federal2026 percentage increase does not flow through. Federal
+  eligibility, earned-income and tax-liability requirements still apply. This is enacted static conformity,
+  not an estimated carry-forward. Also retained are
   PTRR age65, widow50 and disability18 eligibility, base awards and50% supplement. Published2025 income bands,
   including the $48,110 maximum, are conservatively carried to2026 income claimed2027 and marked estimated.
 - **RI:**25% of federal dependent-care credit under current statute;2026 draft age65/disabled property relief,
@@ -333,6 +346,38 @@ collection; an employee's NY ECEP wage credit and CT's licensed-home-owner credi
 - **VT:**72% of federal dependent-care credit;24% of federal elderly/disabled credit; $250 veteran credit with
   its $25,000–$30,000 phaseout;10% qualified VSAC529 contributions with $2,500 per-taxpayer/beneficiary base;
   and24% of the federal ScheduleJ farm-income-averaging reduction. Current statutes and Taxes guidance are cached.
+
+## Round-two corrections at12bcf37
+
+The [Astra high verdict](https://github.com/yuorme/tax-visualizer/pull/444#issuecomment-7353821104) identifies
+seven further data corrections. Every example now has a targeted test; all seven new tests fail on the old data.
+
+- NY line41 uses the prorated subtraction described above. Tests independently calculate lines40/41/42 as
+  $35,200/$8,800/$26,400, exercise the four-decimal rounding and use subject deductions as the denominator.
+- PA's frozen2022 percentages give **$600** at $60,000 AGI, $3,000 eligible expenses and one qualifying child
+  with sufficient federal liability. Boundary checks cover $15,000/$15,001 and $43,000/$43,001. The cached
+  PA OBBBA conformity guidance overrides an assumption that the actual2026 federal credit flows through;
+  the2022 IRS Form2441 rate table is retained as the incorporated parameter source.
+- NH RSA72:29-a II gives an optional municipal surviving-spouse service-death credit of $701–$2,000 for2026.
+  The $2,500 maximum starts **April1,2027**, and is explicitly excluded from this tax-year2026 file.
+- ME adult dependent care first removes bills included in federal Form2441 line3, **then** caps the remaining
+  expense base at $3,000/$6,000. One adult with $6,000 bills and $3,000 used federally retains **$3,000**.
+  Current36MRS5218-A supplies the rule; the final2025 worksheet confirms the order. Its old federal percentage
+  table is not imported as a2026 parameter. The official www3 host supplied the PDF after www returned403.
+- NY IT237's $25,000 annual limit is **per taxpayer**, excluding prior-year carryover, rather than per home or
+  joint return. The published $200,000 rehabilitation example produces $40,000 credit, which eligible spouses
+  may split into **$24,000 and $16,000**. Specific final2025 IT237 instructions supersede the report's shorthand
+  per-residence wording; carrying these allocation details to2026 is explicitly estimated.
+- NYC Worksheet2 allocates the state care credit by under-four qualifying expenses over total qualifying
+  expenses, rounds to four decimals and caps the fraction at1 before applying the city percentage. At $20,000
+  AGI with equal care expenses for children aged two and eight, the city award is **75% of half the state credit**,
+  or37.5% overall. Age four, zero-expense and all-under-four cases are covered. This worksheet is a2025 carry.
+- Remove married-filing-separately from `ma-child-family-adult-extension`, `ma-senior-circuit-breaker` and
+  `me-fairness-age-disability-extension`. MA circuit-breaker eligibility includes full-year and **part-year**
+  residents. These metadata corrections preserve the existing unmodelled flags and launch exclusions.
+
+No contract, derivation script, engine or existing golden changes are needed. The 47 credit inventory entries
+and35 pinned derivation packets remain intact; these corrections do not activate additional launch behavior.
 
 Every derived default is estimated: ACS1 2025 survey proxies and owner aggregate ratios, FHWA 2024 light-duty
 travel per licensed driver, 2025 IRS cells/heading pairs and NH's weighted fallback, TF January local/combined
@@ -365,11 +410,11 @@ Do not publish PA local income or unresolved owner relief as verified complete e
 
 ## Validation and year diff
 
-`npm ci` used the exact lockfile under Node26. The fix-round **`npm run check` passed**: lint, typecheck, all
-**12,852 tests**, build and browser checks. All **20 regional tests** pass, including 35 derivation packets,
-every reviewer example and 202 operative bracket calculations; all 15 scratch mutations are killed. The browser
-run covered 38 pages and 321 states, 28 contrast scans and 4 full accessibility scans, using the required macOS
-process permission. No existing check or baseline is weakened.
+`npm ci` used the exact lockfile under Node26. The round-two **`npm run check` passed**: lint, typecheck,
+**12,859 tests**, build and browser checks. All **27 regional tests** pass, including all 35 derivation packets,
+202 operative bracket calculations and seven new tests that fail on the previous data and pass after correction.
+The browser run covered 38 pages and 321 states, 28 contrast scans and 4 full accessibility scans, using the
+required macOS process permission. Existing checks, launch exclusions and locked goldens are unchanged.
 
 `npm run year-diff -- 2026` completed successfully, reporting:
 

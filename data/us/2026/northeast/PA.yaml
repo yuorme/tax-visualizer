@@ -224,7 +224,10 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-fix-pa-care
-          vintage: 2026 law/guidance in force
+            - p4-ne-r2-pa-care-conformity
+            - p4-ne-r2-irs-care-percentages-2022
+          vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+            by Pennsylvania for2026
           basis: published
           estimated: false
         filingStatuses:
@@ -244,14 +247,125 @@ incomeTax:
               basis: published
               estimated: false
           refundable: true
-          eligibility: PA40 ScheduleDC based on same-year allowed federal IRC21 credit; no expenses assumed. Dependent
-            child under13 or incapable spouse/dependent; joint-return/living-apart federal rules. Use2026
-            federal credit with2026 dollar limits; webpage1050/2100 maxima are2025 illustrations, not
-            additional2026 state caps.
+          eligibility: PA40 ScheduleDC,100% of qualifying credit recomputed using2022 federal percentages under PA
+            conformity guidance. Federal care-credit eligibility and documentation,earned-income and
+            tax-liability limitations still apply; no care expenses assumed. Qualifying child under13 or
+            incapable spouse/dependent; joint-return/living-apart rules. Expenses net of excluded
+            dependent-care benefits,limited to3000/6000;2026 federal rate increase does not change PA
+            percentages.
           modelled-at-launch: false
           not-yet-modelled: true
           launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
             computed. Retain statutory parameters for future implementation.
+          federal-percentage-reference-year:
+            status: available
+            value: 2022
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          use-current-year-federal-credit: false
+          federal-maximum-applicable-percent:
+            status: available
+            value: 35
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-minimum-applicable-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-full-rate-agi-through:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-rate-agi-step:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-rate-reduction-points:
+            status: available
+            value: 1
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          round-percentage-phaseout-steps-up: true
+          expense-cap-one:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          expense-cap-two-plus:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-pa-care
+                - p4-ne-r2-pa-care-conformity
+                - p4-ne-r2-irs-care-percentages-2022
+              vintage: 2026 law/guidance in force; Current2026 conformity guidance; 2022 Form2441 percentages incorporated
+                by Pennsylvania for2026
+              basis: published
+              estimated: false
+          federal-percentage-calculation: Use IRC21(a)(2) percentages frozen at2022:35% through15000 federalAGI,less1
+            percentage point for each2000 or fraction above15000,minimum20%. Do not import the increased2026
+            federal percentages or copy the actual2026 federal credit dollar amount.
   federalSubtraction:
     status: available
     programs:

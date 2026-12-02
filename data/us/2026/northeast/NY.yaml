@@ -97,12 +97,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-itemized-2025
-            - p4-ne-fix-ny-itemized-form
           vintage: "2025"
           basis: carry-forward
           estimated: true
-          derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
-            adjustments and line 46.
+          derivation: Carry final2025 IT196 lines40-42 and line41 Worksheet2 to2026 pending final2026 instructions.
+            Calculate line40 reduction first, prorate designated subtraction adjustments, then apply line46
+            separately.
         filingStatuses:
           - single
           - head-of-household
@@ -123,8 +123,9 @@ incomeTax:
               derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
                 adjustments and line 46.
           income-tax-deduction: false
-          real-property-tax-cap: No federal TCJA SALT cap; remove state/local income tax. Mortgage interest and gifts
-            follow pre-TCJA federal rules and NY adjustments.
+          real-property-tax-cap: No federal TCJA SALT cap. Exclude state/local income or general sales tax using IT196
+            line41 Worksheet2 proration after line40; mortgage interest and gifts follow pre-TCJA federal
+            rules and NY adjustments.
           phaseout-start-single:
             status: available
             value: 100000
@@ -362,10 +363,38 @@ incomeTax:
           line-40-excluded-deductions: IT-196 lines 4 (medical), 14 (investment interest), 16a (qualified
             contributions), 20 (casualty/theft), 29 (gambling), 30 (income-producing property casualty/theft),
             37 (federal qualified disaster loss).
-          line-40-calculation: "Before lines 41-49: total itemized deductions less min(80% of positive total less
-            excluded deductions, 3% of positive federal AGI less filing-status threshold). If excluded
-            deductions equal/exceed total, no reduction. Then remove state/local income taxes and other NY
-            adjustments; apply line 46 separately."
+          line-40-calculation: "Before lines41-49: total itemized deductions less min(80% of positive total less
+            excluded deductions,3% of positive federal AGI less filing-status threshold). If excluded
+            deductions equal/exceed total,no reduction. Next calculate line41 Worksheet2, including proration
+            of state-tax subtraction; line42=line40-line41. Apply line46 separately after the intervening
+            adjustments."
+          line-41-prorate-adjustment-a: true
+          line-41-ratio-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT196 lines40-42 and line41 Worksheet2 to2026 pending final2026 instructions.
+                Calculate line40 reduction first, prorate designated subtraction adjustments, then apply
+                line46 separately.
+          line-41-ratio-numerator: "Line40 worksheet line9: the actual high-income deduction reduction."
+          line-41-ratio-denominator: "Line40 worksheet line3: total deductions less line40 excluded deductions, not total deductions."
+          line-41-prorated-adjustments: AdjustmentA (state/local income or general sales tax and foreign income tax),
+            plus B,C and the E portion included in IT196 lines19,28,39; Worksheet2 lines4-6.
+          line-41-unprorated-adjustments: D and the E portion excluded from Worksheet2 line5, plus long-term-care
+            adjustmentF from Worksheet1 line5; Worksheet2 lines9-10.
+          line-41-calculation: "If federalAGI does not exceed the same filing-status threshold as line40,subtract
+            adjustments in full. Otherwise use Worksheet2: round(line40 reduction / subject deductions,4
+            decimal places); subtract that fraction of the prorated adjustment pool from that pool,then add
+            unprorated adjustments. With no positive subject deductions or no reduction,the disallowed
+            fraction is0. Do not subtract the full state income tax after line40 has reduced subject
+            deductions."
+          line-42-calculation: Line40 minus line41; continue lines43-49,including separate line46 limitation.
   schedule:
     status: available
     programs:
@@ -3159,9 +3188,13 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-fix-ny-nyc-credits
-          vintage: 2026 law/guidance in force
-          basis: published
-          estimated: false
+            - p4-ne-fix-ny-care-form
+          vintage: 2026 law/guidance in force; 2025
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 IT216-I Worksheet2 under-four allocation and city percentage table to2026 pending
+            final municipal worksheet. Allocate state credit by actual eligible under-four expenses over all
+            eligible expenses,rounded to4 decimals,capped at1,before applying the city percentage.
         filingStatuses:
           - single
           - head-of-household
@@ -3199,9 +3232,10 @@ incomeTax:
               basis: published
               estimated: false
           refundable: true
-          eligibility: NYC resident qualifies for NY state care credit with actual expenses; use IT216 NYC worksheet for
-            applicable percentage. Municipality credit, separate from state tax and Basic75000 benchmark (zero
-            at benchmark). No launch care expenses.
+          eligibility: NYC resident qualifies for NY state care credit with actual qualifying expenses; allocate state
+            credit to qualifying children under4 before applying the city percentage. Municipality
+            credit,separate from state tax and Basic75000 benchmark (zero at benchmark). No launch care
+            expenses.
           modelled-at-launch: false
           not-yet-modelled: true
           launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
@@ -4369,6 +4403,25 @@ incomeTax:
               derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
                 percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
                 attributable to under4 children.
+          allocate-state-credit-by-under-four-expenses: true
+          under-four-expense-ratio-decimals:
+            status: available
+            value: 4
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ny-nyc-credits
+                - p4-ne-fix-ny-care-form
+              vintage: 2026 law/guidance in force; 2025
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT216-I Worksheet2 under-four allocation and city percentage table to2026 pending
+                final municipal worksheet. Allocate state credit by actual eligible under-four expenses over
+                all eligible expenses,rounded to4 decimals,capped at1,before applying the city percentage.
+          under-four-expense-allocation: "IT216-I Worksheet2 lines2-5: numerator=IT216 line23 expenses for qualifying
+            children under4; denominator=IT216 line3a eligible care expenses for all qualifying individuals.
+            Divide,round to4 decimals,cap at1; no eligible expenses gives no city credit. Multiply state
+            credit (IT216 line14) by that share before the city AGI-table percentage (Worksheet2 lines6-7)."
       - id: ny-solar-energy-equipment
         program: ny-solar-energy-equipment
         stage: state-credit
@@ -4531,9 +4584,13 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-fix-ny-credit-expenditures-2026
-          vintage: FY2027 report published2026, tax-year2026 parameters
-          basis: published
-          estimated: false
+            - p4-ne-r2-ny-historic-instructions
+          vintage: FY2027 report published2026, tax-year2026 parameters; 2025 IT237 instructions, updated2025-12-12
+          basis: carry-forward
+          estimated: true
+          derivation: FY2027 report supplies2026 rate/cap; carry detailed final2025 IT237 taxpayer allocation and
+            carryforward rules to2026 pending final instructions. The annual25000 cap is per taxpayer,not per
+            residence or joint return.
         filingStatuses:
           - single
           - head-of-household
@@ -4557,18 +4614,28 @@ incomeTax:
             evidence:
               sources:
                 - p4-ne-fix-ny-credit-expenditures-2026
-              vintage: FY2027 report published2026, tax-year2026 parameters
-              basis: published
-              estimated: false
+                - p4-ne-r2-ny-historic-instructions
+              vintage: FY2027 report published2026, tax-year2026 parameters; 2025 IT237 instructions, updated2025-12-12
+              basis: carry-forward
+              estimated: true
+              derivation: FY2027 report supplies2026 rate/cap; carry detailed final2025 IT237 taxpayer allocation and
+                carryforward rules to2026 pending final instructions. The annual25000 cap is per taxpayer,not
+                per residence or joint return.
           refundable: false
-          eligibility: FY2027 report specifies return to pre2010 law after Dec31,2024:25000 per residence, nonrefundable
-            with unused credit carried forward. Owner-occupied qualified historic home in
-            targeted/community-renewal area with governing-body preservation program. Do not import
-            expired50000 cap or <=60000 refundable amendment.
+          eligibility: 20% of certified qualified historic-home rehabilitation costs. Maximum25000 per taxpayer per
+            year,plus allowed prior carryover. Eligible spouses who both own and reside in the home may divide
+            credit in any agreed shares,each limited to25000,whether filing jointly or separately. Other
+            co-owners allocate by ownership share. Owner-occupied qualified home in targeted/community-renewal
+            area with preservation certification; current IT237 instructions govern allocation,not the FY2027
+            report wording per residence. Expired50000/refundable amendment not used.
           modelled-at-launch: false
           not-yet-modelled: true
           launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
             preserve parameters without computing a credit.
+          credit-cap-applies-to: taxpayer
+          credit-cap-period: tax-year,excluding prior-year carryover
+          spouses-may-allocate-credit: true
+          carryforward: Unused nonrefundable credit carried forward indefinitely.
       - id: ny-organ-donation
         program: ny-organ-donation
         stage: state-credit

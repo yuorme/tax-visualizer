@@ -458,7 +458,9 @@ housingCredits:
       evidence:
         sources:
           - p4-ne-fix-nh-property-exemptions
-        vintage: 2026 law including explicitly future2027 provisions
+          - p4-ne-r2-nh-surviving-spouse-law
+        vintage: 2026 law including explicitly future2027 provisions; Current law,2026 amount and explicitly
+          future2027 amendment
         basis: published
         estimated: false
       filingStatuses:
@@ -539,12 +541,12 @@ housingCredits:
             estimated: false
         optional-service-death-credit-max:
           status: available
-          value: 2500
+          value: 2000
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-fix-nh-property-exemptions
-            vintage: 2026 law including explicitly future2027 provisions
+              - p4-ne-r2-nh-surviving-spouse-law
+            vintage: Current law,2026 amount and explicitly future2027 amendment
             basis: published
             estimated: false
         blind-assessed-value-exemption:
@@ -626,8 +628,9 @@ housingCredits:
               basis: published
               estimated: false
         eligibility: RSA72:28/28b/29a/35/37/39a/39b. Municipal adoption and local thresholds/amounts required; use
-          actual bill net of relief. Optional veteran increase to1000 starts April1,2027 and is NOT a2026
-          parameter.
+          actual bill net of relief. Optional surviving-spouse service-death credit is701-2000
+          throughout2026;2500 maximum takes effect April1,2027 and is NOT a2026 parameter. Optional veteran
+          increase to1000 also starts April1,2027 and is NOT a2026 parameter.
         modelled-at-launch: false
         not-yet-modelled: true
         launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is

@@ -459,7 +459,6 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-          - married-filing-separately
         params:
           per-qualifying-person:
             status: available
@@ -768,7 +767,6 @@ housingCredits:
         - single
         - head-of-household
         - married-filing-jointly
-        - married-filing-separately
       params:
         minimum-age:
           status: available
@@ -861,13 +859,18 @@ housingCredits:
             basis: published
             estimated: false
         refundable: true
-        eligibility: Full-year resident, principal MA home; at least one65+ on joint return. Not MFS, claimed
-          dependent, subsidized renter or tax-exempt dwelling. Credit excess of net qualifying property tax
-          plus half water/sewer (or25% annual rent) over10% MA total income, capped2890.
+        eligibility: MA resident or part-year resident,principal MA home;at least one65+ on joint return. Not
+          MFS,claimed dependent,subsidized renter or tax-exempt dwelling. Credit excess of net qualifying
+          property tax plus half water/sewer (or25% qualifying rent) over10% MA total income,capped2890.
+          Part-year resident status is eligible under the official2026 guidance; claim only qualifying MA
+          residence expenses under ScheduleCB.
         modelled-at-launch: false
         not-yet-modelled: true
         launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
           computed. Retain statutory parameters for future implementation.
+        eligible-residencies:
+          - full-year
+          - part-year
     - id: ma-residential-improvement-credits
       program: ma-residential-improvement-credits
       stage: housing-credit

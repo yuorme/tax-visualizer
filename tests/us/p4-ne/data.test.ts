@@ -590,3 +590,128 @@ test("all nine credit inventories preserve unmodelled dependent-care and narrow-
   assert.equal((9000 * number(care["initial-rate"])) / 100, 4950);
   assert.equal(number(parameterSet(column("US-MA").housingCredits, "ma-senior-circuit-breaker")["credit-cap"]), 2890);
 });
+
+test("round two NY line41 prorates the state-tax subtraction after line40", () => {
+  const p = parameterSet(ny.incomeTax.base, "ny-itemized");
+  assert.equal(p["line-41-prorate-adjustment-a"], true);
+  const worksheet = (agi: number, total: number, excluded: number, stateTax: number) => {
+    const subject = Math.max(0, total - excluded);
+    const reduction = Math.min(
+      (subject * number(p["line-40-subject-deductions-cap"])) / 100,
+      (Math.max(0, agi - number(p["line-40-threshold-single"])) * number(p["line-40-agi-reduction-rate"])) / 100,
+    );
+    const scale = 10 ** number(p["line-41-ratio-decimals"]);
+    const disallowedFraction = subject === 0 ? 0 : Math.round((reduction / subject) * scale) / scale;
+    const line40 = total - reduction;
+    const line41 = stateTax * (p["line-41-prorate-adjustment-a"] === true ? 1 - disallowedFraction : 1);
+    return { line40: dollars(line40), line41: dollars(line41), line42: dollars(line40 - line41) };
+  };
+  assert.deepEqual(worksheet(500700, 40000, 0, 10000), { line40: 35200, line41: 8800, line42: 26400 });
+  assert.equal(worksheet(500701, 40000, 0, 10000).line41, 8800, "round the ratio to four decimal places");
+  assert.equal(worksheet(500700, 40000, 12000, 10000).line42, 26914, "divide by subject deductions");
+  assert.equal(worksheet(340700, 40000, 0, 10000).line42, 30000, "no line40 reduction at the threshold");
+});
+
+test("round two PA care freezes the 2022 federal percentages:600 at60000 AGI", () => {
+  const p = parameterSet(column("US-PA").incomeTax.credits, "pa-child-dependent-care");
+  assert.equal(number(p["federal-percentage-reference-year"]), 2022);
+  assert.equal(p["use-current-year-federal-credit"], false);
+  assert.equal(p["round-percentage-phaseout-steps-up"], true);
+  const credit = (agi: number, expenses: number, people = 1) => {
+    const steps = Math.ceil(
+      Math.max(0, agi - number(p["federal-full-rate-agi-through"])) / number(p["federal-rate-agi-step"]),
+    );
+    const rate = Math.max(
+      number(p["federal-minimum-applicable-percent"]),
+      number(p["federal-maximum-applicable-percent"]) - steps * number(p["federal-rate-reduction-points"]),
+    );
+    const eligible = Math.min(expenses, number(p[people === 1 ? "expense-cap-one" : "expense-cap-two-plus"]));
+    // Sufficient earned income and federal tax liability in these cases.
+    return dollars((eligible * rate * number(p["federal-credit-percent"])) / 10000);
+  };
+  assert.equal(credit(60000, 3000), 600);
+  assert.equal(credit(60000, 6000, 2), 1200);
+  assert.equal(credit(15000, 3000), 1050);
+  assert.equal(credit(15001, 3000), 1020);
+  assert.equal(credit(43000, 3000), 630);
+  assert.equal(credit(43001, 3000), 600);
+});
+
+test("round two NH surviving-spouse optional maximum remains2000 throughout2026", () => {
+  const p = parameterSet(column("US-NH").housingCredits, "nh-veterans-property-relief");
+  assert.equal(number(p["optional-service-death-credit-max"]), 2000);
+  assert.equal(number(p["surviving-spouse-service-death-credit"]), 700);
+  assert.match(String(p.eligibility), /2500.*April1,2027.*NOT.*2026/);
+});
+
+test("round two ME adult-care bills used federally are removed before the expense cap", () => {
+  const p = parameterSet(column("US-ME").incomeTax.credits, "me-adult-dependent-care");
+  assert.equal(p["exclude-federally-used-expenses-before-cap"], true);
+  const expenseBase = (bills: number, federallyUsed: number, adults = 1) => {
+    const cap = number(p[adults === 1 ? "expense-cap-one" : "expense-cap-two-plus"]);
+    return p["exclude-federally-used-expenses-before-cap"] === true
+      ? Math.min(Math.max(0, bills - federallyUsed), cap)
+      : Math.max(0, Math.min(bills, cap) - federallyUsed);
+  };
+  assert.equal(expenseBase(6000, 3000), 3000);
+  assert.equal(expenseBase(4000, 3000), 1000);
+  assert.equal(expenseBase(7000, 3000), 3000);
+  assert.equal(expenseBase(12000, 6000, 2), 6000);
+  assert.equal(expenseBase(6000, 6000), 0);
+});
+
+test("round two NY historic-home spouses may allocate40000 as24000 and16000", () => {
+  const p = parameterSet(ny.incomeTax.credits, "ny-historic-homeownership");
+  assert.equal(p["credit-cap-applies-to"], "taxpayer");
+  assert.equal(p["spouses-may-allocate-credit"], true);
+  const totalCredit = (200000 * number(p["qualified-rehabilitation-percent"])) / 100;
+  const cap = number(p["credit-cap"]);
+  const claims = [0.6, 0.4].map(share => Math.min(totalCredit * share, cap));
+  assert.deepEqual(claims, [24000, 16000]);
+  assert.equal(
+    claims.reduce((a, b) => a + b, 0),
+    40000,
+  );
+  assert.equal(Math.min(totalCredit, cap), 25000, "one taxpayer retains the annual25000 limit");
+});
+
+test("round two NYC care applies75percent only to the under-four expense share", () => {
+  const p = parameterSet(ny.incomeTax.credits, "nyc-dependent-care-inventory");
+  assert.equal(p["allocate-state-credit-by-under-four-expenses"], true);
+  const cityCreditFraction = (agi: number, children: { age: number; expenses: number }[]) => {
+    assert.ok(agi <= number(p["state-credit-percent-full-through-agi"]));
+    const total = children.reduce((sum, child) => sum + child.expenses, 0);
+    const young = children
+      .filter(child => child.age < number(p["child-age-under"]))
+      .reduce((sum, child) => sum + child.expenses, 0);
+    const scale = 10 ** number(p["under-four-expense-ratio-decimals"]);
+    const allocation = total === 0 ? 0 : Math.min(1, Math.round((young / total) * scale) / scale);
+    const fraction = p["allocate-state-credit-by-under-four-expenses"] === true ? allocation : 1;
+    return (fraction * number(p["maximum-state-credit-percent"])) / 100;
+  };
+  assert.equal(
+    cityCreditFraction(20000, [
+      { age: 2, expenses: 3000 },
+      { age: 8, expenses: 3000 },
+    ]),
+    0.375,
+  );
+  assert.equal(cityCreditFraction(20000, [{ age: 4, expenses: 3000 }]), 0);
+  assert.equal(cityCreditFraction(20000, [{ age: 2, expenses: 3000 }]), 0.75);
+  assert.equal(cityCreditFraction(20000, [{ age: 2, expenses: 0 }]), 0);
+});
+
+test("round two special MA ME credits exclude separate filers and MA circuit breaker includes part-year residents", () => {
+  for (const [code, id] of [
+    ["US-MA", "ma-child-family-adult-extension"],
+    ["US-MA", "ma-senior-circuit-breaker"],
+    ["US-ME", "me-fairness-age-disability-extension"],
+  ]) {
+    const c = column(code);
+    const p = [...programs(c.incomeTax.credits), ...programs(c.housingCredits)].find(p => p.id === id);
+    assert.ok(p, id);
+    assert.deepEqual(p.filingStatuses, ["single", "head-of-household", "married-filing-jointly"], id);
+  }
+  const cb = parameterSet(column("US-MA").housingCredits, "ma-senior-circuit-breaker");
+  assert.deepEqual(cb["eligible-residencies"], ["full-year", "part-year"]);
+});

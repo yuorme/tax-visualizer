@@ -5790,7 +5790,8 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-fix-me-adult-care-law
-          vintage: 2026 law/guidance in force
+            - p4-ne-r2-me-adult-care-worksheet
+          vintage: 2026 law/guidance in force; 2025 worksheet, expense order confirmed by current36MRS5218-A
           basis: published
           estimated: false
         filingStatuses:
@@ -5849,13 +5850,20 @@ incomeTax:
               vintage: 2026 law/guidance in force
               basis: published
               estimated: false
-          eligibility: Adult day care, hospice and respite expenses not already used under federal IRC21; qualifying
-            disabled spouse/dependent resident more than half the year. Use federal applicable percentage;
-            maximum expenses reduced by federally used expenses.
+          eligibility: Qualifying disabled spouse/dependent age21+ residing with taxpayer more than half the year;
+            qualifying adult day-care,hospice,respite bills not already used under federalIRC21. Remove
+            federally used bills before applying the unchanged Maine3000/6000 cap,then use the applicable
+            federal percentage and Maine25% multiplier. Refundable portion limited to500.
           modelled-at-launch: false
           not-yet-modelled: true
           launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
             computed. Retain statutory parameters for future implementation.
+          exclude-federally-used-expenses-before-cap: true
+          expense-calculation: First remove actual bills included in federal Form2441 line3 from qualifying adult
+            day-care,hospice and respite expenses. Then cap the remaining aggregate at3000 for one qualifying
+            adult or6000 for two or more. Never reduce the expense cap itself by federally used bills.
+            Current36MRS5218-A controls; final2025 worksheet lines1-2 confirms expense ordering,not a
+            carry-forward of its2025 federal percentages.
       - id: me-student-loan-repayment
         program: me-student-loan-repayment
         stage: state-credit
@@ -6153,7 +6161,6 @@ housingCredits:
         - single
         - head-of-household
         - married-filing-jointly
-        - married-filing-separately
       params:
         minimum-age:
           status: available

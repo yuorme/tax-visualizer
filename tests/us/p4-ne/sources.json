@@ -1318,5 +1318,45 @@
     "url": "https://www.mass.gov/regulations/830-CMR-626m1-community-investment-tax-credit",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-r2-pa-care-conformity": {
+    "label": "PA Treatment for Tax Cuts and Jobs Act, One Big Beautiful Bill Act",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "Current2026 conformity guidance",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-law-policies-bulletins-notices/tax-cuts-and-jobs-one-big-beautiful-bill-acts",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-r2-irs-care-percentages-2022": {
+    "label": "2022 Form 2441",
+    "publisher": "Internal Revenue Service",
+    "vintage": "2022 Form2441 percentages incorporated by Pennsylvania for2026",
+    "url": "https://www.irs.gov/pub/irs-prior/f2441--2022.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-r2-me-adult-care-worksheet": {
+    "label": "1. Qualifying individual(s):",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2025 worksheet, expense order confirmed by current36MRS5218-A",
+    "url": "https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_adult_dep_care_cred_wksht_fillable.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-r2-ny-historic-instructions": {
+    "label": "Instructions for Form IT-237 Claim for Historic Homeownership Rehabilitation Credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025 IT237 instructions, updated2025-12-12",
+    "url": "https://www.tax.ny.gov/forms/current-forms/it/it237i.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-r2-nh-surviving-spouse-law": {
+    "label": "TITLE V TAXATION",
+    "publisher": "New Hampshire General Court",
+    "vintage": "Current law,2026 amount and explicitly future2027 amendment",
+    "url": "https://gc.nh.gov/rsa/html/V/72/72-29-a.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }
