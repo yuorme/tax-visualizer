@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  scope:
     runs-on: ubuntu-latest
     outputs:
       docs_only: ${{ steps.scope.outputs.docs_only }}
@@ -25,49 +25,133 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version-file: .node-version
-          cache: npm
       - id: scope
         run: node scripts/check-scope.mjs --event
-      - if: steps.scope.outputs.docs_only == 'true'
-        run: node scripts/check-docs.mjs
+
+  docs:
+    needs: scope
+    if: needs.scope.outputs.docs_only == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - run: node scripts/check-docs.mjs
+
+  node-tests:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: &node-with-cache
+          node-version-file: .node-version
+          cache: npm
       - run: npm ci
-        if: steps.scope.outputs.docs_only != 'true'
-      - run: npm run lint          # Biome lint and formatting, and the 120-character wrap in Markdown
-        if: steps.scope.outputs.docs_only != 'true'
-      # The headless Chromium shell is all the smoke test needs. It's cached per Playwright version, and on a cache hit
-      # the system libraries aren't reinstalled: ubuntu-latest already has them. If the runner image ever drops one,
-      # e2e fails with Playwright's "missing dependencies" message; then add `npx playwright install-deps chromium`.
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run e2e:inventory
+
+  e2e-features:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    env:
+      E2E_SHARD: features
+    steps: &e2e-steps
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: *node-with-cache
+      - run: npm ci
+      - run: npm run build
+      # Only the headless shell is needed. On cache hits, the runner image supplies the system libraries.
       - id: playwright
-        if: steps.scope.outputs.docs_only != 'true'
         run: |
           echo "version=$(node -p 'require("playwright/package.json").version')" >> "$GITHUB_OUTPUT"
           echo "image=${ImageOS:?runner sets ImageOS}" >> "$GITHUB_OUTPUT"
       - id: browser-cache
-        if: steps.scope.outputs.docs_only != 'true'
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          # The runner's ImageOS (e.g. ubuntu26) changes when ubuntu-latest moves to a new Ubuntu release, which
-          # needs a new browser build
           key: playwright-shell-${{ steps.playwright.outputs.image }}-${{ steps.playwright.outputs.version }}
-      - if: steps.scope.outputs.docs_only != 'true' && steps.browser-cache.outputs.cache-hit != 'true'
+      - if: steps.browser-cache.outputs.cache-hit != 'true'
         run: npx playwright install --with-deps --only-shell chromium
-      - run: npm run typecheck
-        if: steps.scope.outputs.docs_only != 'true'
-      - run: npm test            # data validation, golden results, published reference values
-        if: steps.scope.outputs.docs_only != 'true'
-      - run: npm run build
-        if: steps.scope.outputs.docs_only != 'true'
-      - run: npm run e2e         # browser smoke test and comparison with the legacy page
-        if: steps.scope.outputs.docs_only != 'true'
-      - uses: actions/upload-pages-artifact@v5
-        if: github.ref == 'refs/heads/main' && steps.scope.outputs.docs_only != 'true'
+      - run: npm run e2e -- --shard "$E2E_SHARD"
+
+  e2e-desktop:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    env:
+      E2E_SHARD: desktop
+    steps: *e2e-steps
+
+  e2e-responsive:
+    needs: scope
+    if: needs.scope.outputs.docs_only != 'true'
+    runs-on: ubuntu-latest
+    env:
+      E2E_SHARD: responsive
+    steps: *e2e-steps
+
+  check:
+    if: ${{ always() }}
+    needs: [scope, docs, node-tests, e2e-features, e2e-desktop, e2e-responsive]
+    runs-on: ubuntu-latest
+    outputs:
+      docs_only: ${{ needs.scope.outputs.docs_only }}
+    steps:
+      - name: Verify validation results
+        env:
+          DOCS_ONLY: ${{ needs.scope.outputs.docs_only }}
+          SCOPE_RESULT: ${{ needs.scope.result }}
+          DOCS_RESULT: ${{ needs.docs.result }}
+          NODE_RESULT: ${{ needs.node-tests.result }}
+          FEATURES_RESULT: ${{ needs.e2e-features.result }}
+          DESKTOP_RESULT: ${{ needs.e2e-desktop.result }}
+          RESPONSIVE_RESULT: ${{ needs.e2e-responsive.result }}
+        run: |
+          expect() {
+            if [[ "$2" != "$3" ]]; then
+              printf '%s: expected %s, got %s\n' "$1" "$3" "${2:-missing}" >&2
+              exit 1
+            fi
+          }
+          docs=skipped
+          app=success
+          if [[ "$DOCS_ONLY" == true ]]; then
+            docs=success
+            app=skipped
+          fi
+          expect scope "$SCOPE_RESULT" success
+          expect docs "$DOCS_RESULT" "$docs"
+          expect node-tests "$NODE_RESULT" "$app"
+          expect e2e-features "$FEATURES_RESULT" "$app"
+          expect e2e-desktop "$DESKTOP_RESULT" "$app"
+          expect e2e-responsive "$RESPONSIVE_RESULT" "$app"
+      - if: &publish github.ref == 'refs/heads/main' && needs.scope.outputs.docs_only != 'true'
+        uses: actions/checkout@v7
+      - if: *publish
+        uses: actions/setup-node@v7
+        with: *node-with-cache
+      - if: *publish
+        run: npm ci
+      - if: *publish
+        run: npm run build
+      - if: *publish
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && needs.check.outputs.docs_only != 'true'
     needs: check
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' && needs.check.result == 'success'
+      && needs.check.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write

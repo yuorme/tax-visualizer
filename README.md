@@ -34,7 +34,8 @@ open dist/index.html
 | `npm run lint` | Biome lint and formatting check, and no Markdown prose line over 120 characters |
 | `npm run format` | Applies Biome's formatting and safe lint fixes |
 | `npm run typecheck` | TypeScript checks for the engine, data schema, tests and scripts |
-| `npm run e2e` | Loads the built page in Chromium on desktop and phone widths |
+| `npm run e2e` | Runs all Chromium smoke checks serially on desktop and phone widths |
+| `npm run e2e:inventory` | Compares the three CI browser shards with the serial smoke run after `npm run build` |
 | `npm run compare -- <git-ref>` | Diffs the page's visible text and control state at a ref against the working tree |
 | `npm run preview [-- <PR#\|branch>]` | Opens a pull request, ref or this checkout in phone and desktop windows, dark and light |
 | `npm run worktree:cleanup -- [--apply] <path>...` | Checks explicitly named finished worktrees; `--apply` removes eligible checkouts and their generated files, preserving branches |
