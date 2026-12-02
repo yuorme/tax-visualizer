@@ -92,7 +92,7 @@ cold. Role files: `docs/agents/<role>.md`. This table is the only place that ass
 | Work | Role | Agent | Fallback |
 | --- | --- | --- | --- |
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code | Codex |
-| Complex: complicated UI changes, engine refactors | coder | Claude Code | Codex |
+| Complex: complicated UI changes, engine refactors | coder | Codex | Claude Code |
 | All other code: engine, rules, schema, scripts, tests, UI, debugging | coder | Codex | Claude Code |
 | A year's or a program's figures | data-collector | Codex | Claude Code |
 
@@ -113,12 +113,12 @@ compared numerically (6.10 > 6.9). Record the exact ID used.
 | Simple | mechanical work, Markdown, one-area fixes, small UI tweaks | Codex Sol `high` | Claude `sonnet`, `high` |
 | Data | a year's or a program's figures | Codex Sol, `xhigh` | Codex Astra, `high` |
 | Normal | engine rules, schema, scripts, tests, ordinary UI | Codex Sol, `xhigh` | Codex Astra, `high` |
-| Complex | complicated UI changes, engine refactors | Claude `opus`, `high` | Codex Astra, `high` |
+| Complex | complicated UI changes, engine refactors | Codex Astra, `xhigh` | Claude `opus`, `high` |
 
-Use Claude `opus` only for Complex work, reviews given to Claude and the outage fallbacks below. Effort is `high`,
-also the cap for coders and reviewers, except Sol's `xhigh` in this table; `medium` only for Claude's reviews and
-Markdown-only or mechanical work (renames, dependency bumps, lint fixes). Pick the higher class when unsure; retros
-report class, model and effort per issue.
+Use Claude `opus` only for Complex reviews, other reviews assigned to Claude and the outage fallbacks below.
+Effort defaults to `high` and is capped there except for Sol and Astra coding at `xhigh` as listed above. Use
+`medium` only for Claude reviews and Markdown-only or mechanical work (renames, dependency bumps, lint fixes).
+Pick the higher class when unsure. Retros report class, model and effort per issue.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
