@@ -1,21 +1,68 @@
 {
   "year": 2026,
   "topWageRates": {
-    "DE": { "percent": 6.6, "source": "p4-sa-de-law-rates" },
-    "FL": { "percent": 0, "source": "p4-sa-fl-no-income" },
-    "GA": { "percent": 4.99, "source": "p4-sa-ga-2026" },
-    "MD": { "percent": 6.5, "source": "p4-sa-md-withholding" },
-    "NC": { "percent": 3.99, "source": "p4-sa-nc-rate" },
-    "SC": { "percent": 5.21, "source": "p4-sa-sc-changes" },
-    "VA": { "percent": 5.75, "source": "p4-sa-va-rates" },
-    "WV": { "percent": 4.58, "source": "p4-sa-wv-law" },
-    "DC": { "percent": 10.75, "source": "p4-sa-dc-income-law" }
+    "DE": {
+      "percent": 6.6,
+      "source": "p4-sa-de-law-rates"
+    },
+    "FL": {
+      "percent": 0,
+      "source": "p4-sa-fl-no-income"
+    },
+    "GA": {
+      "percent": 4.99,
+      "source": "p4-sa-ga-2026"
+    },
+    "MD": {
+      "percent": 6.5,
+      "source": "p4-sa-md-withholding"
+    },
+    "NC": {
+      "percent": 3.99,
+      "source": "p4-sa-nc-rate"
+    },
+    "SC": {
+      "percent": 5.21,
+      "source": "p4-sa-sc-changes"
+    },
+    "VA": {
+      "percent": 5.75,
+      "source": "p4-sa-va-rates"
+    },
+    "WV": {
+      "percent": 4.58,
+      "source": "p4-sa-wv-law"
+    },
+    "DC": {
+      "percent": 10.75,
+      "source": "p4-sa-dc-income-law"
+    }
   },
   "publishedWorkedCases": [
-    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 12345, "tax": 373 },
-    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 27555, "tax": 1144 },
-    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 75000, "tax": 3934 },
-    { "jurisdiction": "DE", "source": "p4-sa-de-tax-rates", "taxableIncome": 80106, "tax": 4271 },
+    {
+      "jurisdiction": "DE",
+      "source": "p4-sa-de-tax-rates",
+      "taxableIncome": 12345,
+      "tax": 373
+    },
+    {
+      "jurisdiction": "DE",
+      "source": "p4-sa-de-tax-rates",
+      "taxableIncome": 27555,
+      "tax": 1144
+    },
+    {
+      "jurisdiction": "DE",
+      "source": "p4-sa-de-tax-rates",
+      "taxableIncome": 75000,
+      "tax": 3934
+    },
+    {
+      "jurisdiction": "DE",
+      "source": "p4-sa-de-tax-rates",
+      "taxableIncome": 80106,
+      "tax": 4271
+    },
     {
       "jurisdiction": "MD",
       "source": "p4-sa-md-owner-credit",
@@ -44,10 +91,26 @@
     }
   ],
   "dcPublishedTableRows": [
-    { "from": 0, "through": 49, "tax": 0 },
-    { "from": 40000, "through": 40049, "tax": 2202 },
-    { "from": 60000, "through": 60049, "tax": 3501 },
-    { "from": 100000, "through": 100000, "tax": 6901 }
+    {
+      "from": 0,
+      "through": 49,
+      "tax": 0
+    },
+    {
+      "from": 40000,
+      "through": 40049,
+      "tax": 2202
+    },
+    {
+      "from": 60000,
+      "through": 60049,
+      "tax": 3501
+    },
+    {
+      "from": 100000,
+      "through": 100000,
+      "tax": 6901
+    }
   ],
   "dcD40WorkedCases": [
     {
@@ -106,22 +169,127 @@
     }
   ],
   "independentScheduleCases": [
-    { "jurisdiction": "FL", "taxableIncome": 75000, "tax": 0, "calculation": "Verified no personal income tax." },
-    { "jurisdiction": "GA", "taxableIncome": 60000, "tax": 2994, "calculation": "60000*0.0499." },
+    {
+      "jurisdiction": "FL",
+      "taxableIncome": 75000,
+      "tax": 0,
+      "calculation": "Verified no personal income tax."
+    },
+    {
+      "jurisdiction": "GA",
+      "taxableIncome": 60000,
+      "tax": 2994,
+      "calculation": "60000*0.0499."
+    },
     {
       "jurisdiction": "MD",
       "taxableIncome": 68400,
       "tax": 3196.5,
       "calculation": "20+30+40+(68400-3000)*0.0475; single."
     },
-    { "jurisdiction": "NC", "taxableIncome": 62000, "tax": 2473.8, "calculation": "62000*0.0399." },
-    { "jurisdiction": "SC", "taxableIncome": 30000, "tax": 597, "calculation": "30000*0.0521-966." },
-    { "jurisdiction": "VA", "taxableIncome": 65320, "tax": 3498.4, "calculation": "720+(65320-17000)*0.0575." },
+    {
+      "jurisdiction": "NC",
+      "taxableIncome": 62000,
+      "tax": 2473.8,
+      "calculation": "62000*0.0399."
+    },
+    {
+      "jurisdiction": "SC",
+      "taxableIncome": 30000,
+      "tax": 597,
+      "calculation": "30000*0.0521-966."
+    },
+    {
+      "jurisdiction": "VA",
+      "taxableIncome": 65320,
+      "tax": 3498.4,
+      "calculation": "720+(65320-17000)*0.0575."
+    },
     {
       "jurisdiction": "WV",
       "taxableIncome": 73000,
       "tax": 2545.9,
       "calculation": "211+421.5+474+844+(73000-60000)*0.0458."
     }
-  ]
+  ],
+  "reviewCases": {
+    "dcCalculationJ": {
+      "source": "p4-sa-fix-dc-schedule-s",
+      "spouseAgi": [70000, 70000],
+      "allocatedDeductions": [15000, 15000],
+      "spouseTaxes": [3177, 3177],
+      "separateTotal": 6354,
+      "jointTax": 7750,
+      "saving": 1396,
+      "estimated": true,
+      "derivation": "CalculationJ per spouse taxable55000; published D40 row55000-55049 gives3177. Joint140000-30000=110000; CalculationI gives7750. Independent worked case using official parameters, not publisher whole-return example."
+    },
+    "delawareBoundary": {
+      "source": "p4-sa-fix-de-table",
+      "taxableIncome": 60000,
+      "tax": 2944,
+      "estimated": true,
+      "derivation": "Published table applies BELOW60000. Exact schedule at60000 =2943.50, whole-dollar half-up2944."
+    },
+    "georgiaEarnedExclusion": {
+      "source": "p4-sa-fix-ga-age-exclusion",
+      "ageRange": [62, 64],
+      "excludedWages": 5000,
+      "taxSaving": 249.5,
+      "estimated": true,
+      "derivation": "5000 times enacted4.99% wage rate; assume sufficient taxable wages."
+    },
+    "virginiaMedical": {
+      "source": "p4-sa-fix-va-schedule-a",
+      "agi": 100000,
+      "medicalExpenses": 20000,
+      "virginiaDeduction": 10000,
+      "federalDeduction": 12500,
+      "taxDifference": 143.75,
+      "estimated": true,
+      "derivation": "Independent itemizer: VA10%AGI floor leaves10000, federal7.5% floor leaves12500; excess2500 at VA5.75%=143.75. Assumes itemization elected federally and sufficient other deductions."
+    },
+    "virginiaSpouse": {
+      "source": "p4-sa-fix-va-resident",
+      "taxableIncome": 47000,
+      "spouseTaxableIncome": [35000, 12000],
+      "jointTax": 2445,
+      "adjustment": 220,
+      "netTax": 2225,
+      "estimated": false
+    },
+    "wvHomeowner": {
+      "source": "p4-sa-fix-wv-instructions",
+      "householdIncome": 25000,
+      "propertyTax": 1800,
+      "refund": 800,
+      "estimated": true,
+      "derivation": "HEPTC-1 independent ordinary-owner example: min(1000,1800-4%*25000)=800; household passes2026 300%poverty eligibility; no senior credit/AMT/veteran claim."
+    },
+    "residentTables": [
+      {
+        "jurisdiction": "MD",
+        "source": "p4-sa-fix-md-complete-tables",
+        "taxableIncome": 68400,
+        "tax": 3198,
+        "estimated": true,
+        "derivation": "Carry2025 table68400-68450 with unchanged below100000 rates."
+      },
+      {
+        "jurisdiction": "SC",
+        "source": "p4-sa-fix-sc-table",
+        "taxableIncome": 30000,
+        "tax": 600,
+        "estimated": false
+      },
+      {
+        "jurisdiction": "WV",
+        "source": "p4-sa-fix-wv-tables",
+        "taxableIncome": 73000,
+        "tax": 2547,
+        "estimated": true,
+        "derivation": "2025 table bin73000-73050 midpoint73025; enacted2026 schedule2547.045 rounded2547. This is projected2026 table, not2025 dollar tax."
+      }
+    ]
+  }
 }

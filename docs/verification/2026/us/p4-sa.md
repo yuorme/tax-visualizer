@@ -26,14 +26,14 @@ and existing goldens are unchanged.
 
 | State | Published top wage rate | Principal inputs |
 | --- | ---: | --- |
-| DE | 6.60% | Graduated schedule; $3,250/$6,500 deductions; $110 personal credit per person. |
+| DE | 6.60% | Graduated schedule; $3,250/$6,500 deductions; $110 personal credit plus $110 at age 60+. |
 | FL | 0.00% | DOR explicitly states no personal income tax; employer UI excluded. |
-| GA | 4.99% | HB 463 retroactive Jan. 1; $15,000/$30,000 standard and $5,000 dependent deduction. |
+| GA | 4.99% | HB 463; $15,000/$30,000 standard; $5,000 dependent; $250 under-six credit; age 62+ wage exclusion. |
 | MD | 6.50% | Upper brackets, filing-status thresholds, exemption phaseout and itemized phaseout. |
 | NC | 3.99% | Published 2026 rate; separate child deduction and supported state itemization. |
 | SC | 5.21% | New 1.99%/$30,000/5.21% schedule, AGI-based SCIAD; nonrefundable EITC cap $200. |
-| VA | 5.75% | $8,750/$17,500 standard continues; refundable EITC is 20% of federal. |
-| WV | 4.58% | 2026 five-bracket schedule; MFS halves thresholds; $2,000 personal exemptions. |
+| VA | 5.75% | $8,750/$17,500 standard; 10% medical floor; property-tax and Pease adjustments; 20% EITC. |
+| WV | 4.58% | Five brackets; MFS halves thresholds; $2,000 exemptions; low-income exclusion; HEPTC-1. |
 | DC | 10.75% | New OTR deduction notice supersedes earlier D-40ES; child EITC is 85%. |
 
 The source manifest gives exact primary URLs and cached extracts for every row. In particular,
@@ -41,7 +41,8 @@ The source manifest gives exact primary URLs and cached extracts for every row. 
 deductions of $15,000 single/separate, $22,500 HOH and $30,000 joint; do not reuse earlier federal-linked figures.
 
 `references.json` preserves four Delaware DOR worked examples; Maryland's $990 bill/$16,000 income/$570
-homeowner-credit example; SC's $112 two-earner credit example; and DC's published 71/365 rounding example.
+homeowner-credit example; SC's $112 two-earner credit example; Virginia's $220 spouse adjustment; and DC's
+published 71/365 rounding example.
 The last is a publisher reference, not an extension of launch coverage to part-year residents. Other states
 have independently calculated schedule cases; no publisher-worked wage return was located for each of them.
 Those calculations are not labelled publisher examples.
@@ -54,12 +55,42 @@ The entire 2,001-entry 2025 D-40 table is carried forward, including $3,501 at $
 $6,901 singleton at $100,000. Actual entries do not all equal a rounded midpoint formula. The extraction
 drops the dash in `5,050 5,099 203`; its three published numbers are preserved as one row.
 
+Schedule S **Calculation J** is also collected: spouses filing separately on the same DC return allocate
+their combined deduction, then compute a separate taxable income and table/schedule tax per spouse.
+Two $70,000 earners allocating $15,000 each have $55,000 taxable each: $3,177 + $3,177 = **$6,354**,
+versus $7,750 joint, saving $1,396. The federal return remains joint. The rule definition and parameters
+are data only; **P6a owns implementing and comparing this election**. Its program is explicitly not yet modelled.
+Schedule H selects the applicable 3%/4%/5% band rate and multiplies **whole income**; it is not a marginal sum.
+A separate $8,000 rent/$30,000 income case gives $400, alongside the reviewer's capped $1,475 case.
+
+Maryland's 2,001 resident state table rows below $100,000 are carried from 2025 because rates in that range
+are unchanged. At $68,400 taxable, state tax is **$3,198**, rather than the $3,196.50 continuous calculation.
+The source prints `35,950 21,000 1,656`; only that impossible upper bound is repaired to $36,000 using the
+contiguous $50 rows. This repair is disclosed in estimated evidence. SC's 1,070 published 2026 table rows give
+**$600 at $30,000**; its continuous schedule gives $597 and is tested separately, not substituted for the table.
+WV's 1,703 variable-width bins use 2025 boundaries and enacted 2026 rates at the midpoint, rounded half-up;
+all 2026 tax cells are **projected**, pending the final table. MFS always uses WV Schedule II.
+
+Delaware's table applies strictly **below $60,000**. At exactly $60,000, $2,943.50 schedule tax rounds to
+**$2,944**. Virginia permits its rate method at every income; the unsupported $3 table bins are removed.
+Its draft 2026 Schedule A supplies the 10% medical floor, uncapped actual property taxes and the overall
+limitation: 3% of excess AGI, capped at 80% of unprotected deductions. Federal-filing-status thresholds are
+$340,750 single, $374,800 HOH, $408,900 joint and $204,450 MFS. Remove income SALT proportionately after
+the limitation, as worksheet Parts A/B prescribe. At $100,000 AGI and $20,000 medical expenses, the VA deduction
+is $10,000; using the federal $12,500 deduction understates VA tax by **$143.75**. These draft inputs are estimated.
+
+WV HEPTC-1 does **not** require senior Homestead Exemption enrollment. For an eligible ordinary owner,
+$1,800 property tax less 4% of $25,000 household income gives an **$800 refundable credit**. The $1,000 cap,
+300%-of-poverty eligibility and exclusions are retained. The default assumes timely paid Class 2 taxes,
+eligible co-owners, no AMT and no disabled-veteran claim. The separate earned-income exclusion is the minimum
+of earned income, federal AGI and $10,000 ($5,000 MFS), only when AGI is at or below that same threshold.
+
 ## Reproducible defaults
 
 Thirty pinned packets in `tests/us/p4-sa/inputs/derive/` feed unchanged P3a scripts: housing, driving and
 IRS spending for nine states, plus local income for DE/MD/WV. Biome formats the checked-in `derived/` JSON.
 Tests compare complete parsed outputs and require fresh CLI outputs to be byte-identical under UTC and
-Pacific/Honolulu. Source pins validate cached bytes by SHA-256. The 19 distinct pinned sources were also
+Pacific/Honolulu. Source pins validate cached bytes by SHA-256. The 21 distinct pinned sources were also
 checked against their committed Git blobs. Census line endings/EOF and EIA extract trailing whitespace were
 normalized without changing values; the Census pins were refreshed after normalization.
 
@@ -91,13 +122,16 @@ This limitation is explicit here and in that source, without modifying the scrip
 
 | State | Basic effective percent of gross | Derivation |
 | --- | ---: | --- |
-| DE | 0.0866926049481486 | Wilmington's statutory 1.25% proxy, weighted; remainder assumed zero. |
-| MD | 2.829008737131399 | Local tax on $68,400 taxable income, divided by $75,000 and weighted. |
+| DE | 0.0866926049481486 | Wilmington's city-published 1.25% rate, weighted; remainder assumed zero. |
+| MD | 2.8291422791256946 | Resident local tax on $68,400 taxable, divided by $75,000 and weighted. |
 | WV | 0.025696629438890027 | Seven cities' weekly fees × 52 weeks, weighted; remainder assumed zero. |
 
-Wilmington's city budget corroboration was visible in search but direct caching was blocked. The cached
-state statute supplies the 1.25% ceiling used as the estimated rate proxy. Maryland's Anne Arundel bands
-are marginal; Frederick selects a rate on the entire base. Baltimore City belongs only to the city component.
+Wilmington City Council's 2026 budget presentation page 12 directly publishes gross resident earned income
+and the 1.25% rate. The PDF is scanned: its cached extract includes Apple Vision OCR, visually checked against
+the rendered original, preserving the original response hash. This replaces the state statutory-ceiling proxy.
+Anne Arundel's carried resident table gives **$1,892** at $68,400 single taxable income, replacing $1,890.96
+continuous marginal arithmetic. Frederick's entire-base rate remains **$2,024.64**. Baltimore City belongs
+only to the city component. The DE/MD packets were rerun through the unchanged local-income CLI.
 No benchmark EITC/poverty credit applies at $75,000.
 
 WV fees are Charleston $3, Huntington $5, Morgantown $3, Parkersburg $2.50, Madison $3 and Wheeling $2 weekly.
@@ -117,9 +151,8 @@ located. DC county/city fields are inapplicable. OH/PA local income is untouched
 - **MD indexing:** official C-CPI September–August means 177.2058333333/173.0158333333 give factor
   1.0242174367. Floor each increase separately to $50: $3,350 becomes $3,400; $6,700 becomes $6,850.
   Do not double the single amount to $6,800. MW507 confirms single; joint/HOH remains derived.
-- **SC indexing:** unpublished dependent amount uses 2025 $4,930 × that official C-CPI factor, floored
-  to $10 = $5,040; the under-six extra deduction is identical. Sequential indexing from a rounded prior
-  amount may differ from a future cumulative publisher calculation. SCIAD and the EITC cap are enacted.
+- **SC deductions:** final 2026 instructions publish both the $5,040 dependent deduction and the additional
+  $5,040 under-six deduction. Both now use published evidence and are **not estimates**.
 - **DC childless EITC:** index 2025 $23,288 using the official metro CPI in the two July-ending twelve-month
   windows, giving estimated $23,839. Maximum references shared federal 2026 childless EITC; statutory
   phase-in/phaseout remain 7.65%/8.48%. Await the final worksheet. The whole D-40 table is also carried forward.
@@ -134,10 +167,10 @@ located. DC county/city fields are inapplicable. OH/PA local income is untouched
 - **Other employee programs:** FL/GA/NC/SC/WV SDI/PFML/UI/transit zeros are estimated inventories, not universal
   verified-zero findings. Employer UI and voluntary/private premiums are excluded. MD contributions start
   Jan. 2027, VA paid leave starts Apr. 2028; DC PFL is legally employer-only, so their 2026 zeros are supported.
-- **DC CTC:** final 2026 applicability could not be established from the codified $420-under-six rule,
-  temporary $1,000-under-18 law, congressional disapproval and OTR's 2025 repeal instructions. Conservative
-  estimated zero is explicit; **review with the final 2026 D-40**. This unresolved individual credit does
-  not require a contract change under the user's instruction.
+- **DC CTC:** permanent Law 26-55 §§7062–63 repealed §47-1806.17 effective Oct. 1, 2024. Temporary Law 26-89
+  attempted a $1,000 under-18 credit, but §6(b) expires it after 225 days; Public Law 119-78 disapproved that
+  temporary measure. Estimated zero for the full-year return now cites these controlling steps. Retained
+  temporary parameters are explicitly superseded and inactive. Recheck the final 2026 D-40.
 
 ## Gasoline dates and sales-tax separation
 
@@ -157,24 +190,64 @@ derivations. Fuel-specific wholesale or replacement sales levies remain; ordinar
 | WV | 35.700 all year. |
 | DC | 35.700 Jan.–Sep.; 35.900 Oct.–Dec. |
 
-GA's five periods are Jan. 1–Mar. 19 baseline, Mar. 20–Jun. 3 suspension, Jun. 4–Sep. 28 baseline,
-Sep. 29–Dec. 30 suspension, Dec. 31 baseline. Spring end is interpreted inclusive June 3 from the official
-release. Dec. 31 projects the current expiry, which could be extended later. GUST remains 0.75 cents;
+GA's five periods are Jan. 1–Mar. 19 baseline, Mar. 20–Jun. 2 suspension, Jun. 3–Sep. 28 baseline,
+Sep. 29–Dec. 30 suspension, Dec. 31 baseline. The May 19 bulletin explicitly ends the spring suspension
+June 2 at 11:59 p.m. Dec. 31 projects the current expiry, which could be extended later. GUST remains 0.75 cents;
 general prepaid local sales tax is excluded. NC Session Law 2026-62 retains the 0.25-cent inspection tax.
 MD SUTE, FL's fuel-specific sales levy, VA's wholesale levy and WV's variable component are specific fuel taxes.
 DC's new notice sets 12.4 cents from October but describes the former surcharge as 10.3 cents, conflicting
 with EIA's 12.2-cent January/July figure. Use EIA Jan.–Sep. and the new 12.4 thereafter; disclose the conflict.
 
+## Deferred personal-credit inventory: decision #425
+
+Every jurisdiction now retains official dependent-care rules and personal narrow-population benefits as
+open program entries with `modelled-at-launch: false`, a reason, sources and quantitative parameters.
+These entries do not assert eligibility from ordinary wages, or turn a published credit into a zero benefit.
+FL has no personal income-tax care credit; NC's care credit is repealed. Those verified zeros are distinguished
+from missing expense inputs elsewhere. VA's benefit is a base deduction, not a care credit.
+
+| Jurisdiction | Deferred entries | Personal programs retained beyond ordinary launch credits |
+| --- | ---: | --- |
+| DE | 5 | Care; volunteer service; organ donation; conservation; historic home/curator. |
+| FL | 7 | No income-tax care program; homestead, blind/widow/disability, veteran, responder, senior, deployment. |
+| GA | 18 | Care/caregiving; foster adoption; disabled home; Guard; rural clinicians; teachers; disasters; preceptors. |
+| MD | 16 | Care/subtraction; teachers; oyster floats; LTC; easements/donations; preceptors; accessibility; seniors. |
+| NC | 5 | Repealed care credit; historic home; elderly/disabled, veteran and circuit-breaker property programs. |
+| SC | 12 | Care; college/teacher/exceptional-needs costs; energy/retrofit/insurance; donations; historic; premarital. |
+| VA | 9 | Care/foster deductions; accessible/historic homes; conservation/buffers; scholarships; firearm safety; NAP. |
+| WV | 5 | Care; nonfamily adoption; vehicle tax; disabled-veteran and senior property credits. |
+| DC | 6 | Calculation J; care/Keeping Care Affordable; charging equipment; noncustodial EITC; superseded CTC audit. |
+
+GA also retains QEE/PEACH, rural-hospital, law-enforcement and foster-support donations, conservation and
+historic-home rules. The two official Georgia extracts cover full selected household-credit regulations and
+2026 PDF donation rules. Navigation-only responses were discarded. Current DOR guidance controls shortened
+2025-onward carryforwards where the older regulation text still says five years. QEE's rule delegates the
+single/joint ceilings to §48-7-29.16. The State Auditor's June 2023 report directly publishes the 2023-onward
+$2,500 individual/$5,000 joint limits; those fixed ceilings are carried to 2026 as estimates, corroborated by
+the current rule's $2,500 MFS cap. All routes also require actual Commissioner preapproval.
+
+MD's unpublished 2026 indexed care ceilings carry each 2025 amount using the official IRC 1(f)(3) C-CPI factor
+1.0242174367, flooring each **increase** to $50 as §10-716(f) requires: $112,100 → $114,800 individual,
+$174,300 → $178,500 joint; refundable-income caps $60,900 → $62,350 and $91,400 → $93,600.
+These are estimates pending the 2026 form. Fixed 32% initial credit, $30,000/$50,000 phaseout starts,
+$2,000/$3,000 steps and 1% reduction of the tentative credit are statutory, not newly indexed guesses.
+The disabled-child MD entry is an alternative eligibility route for the existing child credit, never a second credit.
+NC's circuit breaker is a deferral with a lien, not an income-tax refund. Bill-level property relief in FL/NC
+and other states must not be subtracted a second time from ACS net tax bills. Corporate/employer incentives,
+business-profit credits and cross-border tax coordination remain outside the resident wage-household collection.
+
 ## Validation and handoff
 
-The production loader accepts all nine columns. Nine regional tests cover top rates/verified zero,
-Delaware rounding, DC table/D-40 cases, SC boundaries, MD indexing, the approved payroll assumption,
-dated fuel floors and all thirty deterministic derivations. Existing goldens are untouched.
-`npm ci` installed the exact pins with zero vulnerabilities. Full `npm run check` passed: lint, typecheck,
-12,841 tests, build, inventory and browser smoke. The first sandboxed run reached Chromium and was denied
-by macOS; the complete rerun with browser access exited zero. Smoke took 325.8 seconds and covered 38 pages,
-321 states, 28 contrast scans and four full axe scans. After source-whitespace normalization, the regional
-tests and lint/docs checks passed again. `git diff --check` is clean.
+The production loader accepts all nine columns. Seventeen regional tests cover every reviewer example,
+published top rates/verified zero, tables and rounding, credits and age boundaries, itemization, the approved
+payroll assumption, dated fuel floors and all thirty derivations. The three zero-rate mutations are rejected.
+DC's whole-income Schedule H contribution is also checked away from the cap. Existing goldens are untouched.
+`npm ci` installed exact pins with zero vulnerabilities. Full `npm run check` passed: lint, typecheck,
+**12,849 tests**, build, inventory and browser smoke. The first fix-round smoke attempt timed out reloading
+a final accessibility page; the complete check rerun exited zero on the final data. Smoke took **327.7 seconds**:
+38 pages, 321 states, 28 contrast scans and four full axe scans. The final regional rerun also passed.
+All 146 source records have cached extracts. All 21 distinct pins match staged Git blobs, retained by the commit.
+The ownership audit covers all 71 changed files; `git diff --cached --check` is clean.
 
 `npm run year-diff -- 2026` completed. Its Canadian baseline reports 387 changed values (29 over 15%),
 21 suspiciously unchanged, 27 added, 17 removed, four replaced and 788 unchanged opted out. Every flag is

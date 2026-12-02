@@ -33,6 +33,14 @@
       "vintage": "2026",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-sa-fix-de-wilmington": {
+      "label": "Budget Presentation Final.pptx",
+      "publisher": "City of Wilmington Council",
+      "url": "https://www.wilmingtoncitycouncil.com/wp-content/uploads/2026/10/Budget-Town-Hall-Final-PP.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -55,6 +63,11 @@
       "source": "p4-sa-local-assumptions",
       "path": "../../../../../docs/verification/2026/sources/p4-sa-local-assumptions.txt",
       "sha256": "18db8a7a7e6f982dd3d28490790641bcfba1506e89d486aeba2ec84ac6ce723a"
+    },
+    {
+      "source": "p4-sa-fix-de-wilmington",
+      "path": "../../../../../docs/verification/2026/sources/p4-sa-fix-de-wilmington.txt",
+      "sha256": "3d3a48c56302b3f7aa01c7268ea2ca1cb34c22e5d292d699195c8768fa1172d9"
     }
   ],
   "benchmark": {
@@ -118,7 +131,7 @@
       "key": "wilmington",
       "id": "wilmington",
       "component": "city",
-      "source": "p4-sa-de-local-authority",
+      "source": "p4-sa-fix-de-wilmington",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "gross-wages",
@@ -131,8 +144,8 @@
       "calculation": {
         "kind": "schedule",
         "baseAtBenchmark": 75000,
-        "baseSource": "p4-sa-de-local-authority",
-        "baseDerivation": "Statutory gross earned income equals $75,000 gross benchmark wages; apply 1.25% statutory ceiling as the authorized proxy for the inaccessible city publication.",
+        "baseSource": "p4-sa-fix-de-wilmington",
+        "baseDerivation": "City Council2026 budget presentation page12 directly publishes resident gross earned income and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the state-law ceiling proxy.",
         "brackets": [
           {
             "from": 0,

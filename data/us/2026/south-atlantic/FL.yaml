@@ -1,5 +1,5 @@
-# 2026 only. Sources are staged in tests/us/p4-sa/sources.json for P4-fed integration.
-# Formula program IDs describe collected rule shapes; P6/P7 implement them.
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
 jurisdiction: US-FL
 name: Florida
 year: 2026
@@ -69,6 +69,41 @@ incomeTax:
             unit: USD/year
             evidence: *a1
           explanation: No Florida personal income tax return or wage tax credit.
+      - id: fl-dependent-care-no-personal-tax
+        program: fl-dependent-care-no-personal-tax-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-sa-fl-no-income
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fl-no-income
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: false
+          explanation: Florida has no individual income tax or state individual dependent-care income-tax credit; this
+            is a verified tax-system zero.
+          modelled-at-launch: false
+          not-modelled-reason: No Florida individual income-tax program.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
   federalSubtraction:
     status: available
     programs:
@@ -143,13 +178,158 @@ housingCredits:
           evidence: *a6
         explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
           of every local property-relief program.
+    - id: fl-homestead-exemptions
+      program: fl-homestead-exemptions-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &a8
+        sources:
+          - p4-sa-fix-fl-housing
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a7
+      params:
+        basic-assessed-value-exemption:
+          status: available
+          value: 25000
+          unit: USD/year
+          evidence: *a8
+        additional-nonschool-exemption:
+          status: available
+          value: 26411
+          unit: USD/year
+          evidence: *a8
+        rule: 2026 NAL codes1-2; homestead eligibility, assessed-value bands and taxing-unit millage required.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-blind-widow-disabled-exemption
+      program: fl-blind-widow-disabled-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        assessed-value-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a8
+        rule: "2026 NAL codes31-34: blind, widow, widower or totally/permanently disabled qualifying owner."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-veteran-exemption
+      program: fl-disabled-veteran-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        partial-disability-exemption:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence: *a8
+        total-exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a8
+        rule: "NAL codes5-6 and35: permanent service-connected total/wheelchair disability or eligible surviving
+          spouse full exemption; partial disabled ex-service member5000."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-disabled-person-first-responder-exemption
+      program: fl-disabled-person-first-responder-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a8
+        rule: "NAL codes8 and41: qualifying permanent total disability or line-of-duty disabled/deceased first
+          responder and eligible surviving spouse; certification/income conditions apply."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-optional-senior-homestead-exemption
+      program: fl-optional-senior-homestead-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a8
+        local-option-exemption-cap:
+          status: available
+          value: 50000
+          unit: USD/year
+          evidence: *a8
+        rule: NAL codes3-4; local county/municipal adoption and indexed income qualification required. NAL39-40
+          long-residence route may exempt all nonschool taxable value; do not apply NAL historical20000 base
+          as2026 income limit.
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
+    - id: fl-deployed-service-member-exemption
+      program: fl-deployed-service-member-exemption-v1
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: *a8
+      filingStatuses: *a7
+      params:
+        year-days:
+          status: available
+          value: 365
+          unit: count
+          evidence: *a8
+        rule: "NAL38: exemption=taxable homestead value*qualifying deployment days/365; certification and actual
+          deployment days required."
+        modelled-at-launch: false
+        not-modelled-reason: Bill-level exemptions need assessment, millages, locality and qualifying facts; ACS net
+          owner-tax estimate already reflects bill relief.
+        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+          zero statutory benefit."
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a7
+    evidence: &a9
       sources:
         - p4-sa-fl-no-income
         - p4-sa-collection-assumptions
@@ -163,12 +343,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a7
+    evidence: *a9
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a7
+    evidence: *a9
 sales:
   stateRate:
     status: available

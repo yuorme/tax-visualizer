@@ -1,0 +1,49 @@
+Title: Budget Presentation Final.pptx
+URL: https://www.wilmingtoncitycouncil.com/wp-content/uploads/2026/10/Budget-Town-Hall-Final-PP.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 439776d4a39c4654a3259293dafae7100a364ea04644836ab0547dbfa16da709
+Publication date modified: 2026-10-20
+PDF pages: 12 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 32 ---
+
+
+
+OCR supplement: PDFKit page12 rendered at2400x1800; Apple Vision accurate en-US recognition.
+City wage-rate lines checked against the rendered original; original-response hash above is unchanged.
+City of Wilmington Tax Rates
+Wage Tax
+Base: Individual gross earned income of City residents
+Individual gross earned income of non- City residents working
+within the City limits.
+Rate: 1.25% (as set by Delaware General Assembly)
+Property Tax
+Rate: Residential: 3.7 mills ($3.7 per $1 k of assessed values)
+Non-Residential: 5. 82 mills ($5.8 per $1k of assessed values)
+Head Tax
+Base: Number of employees per month for businesses with 6 or
+more employees
+Rate: $15.00 per employee per month on the total number of
+employees minus 5
+Net Profit Tax
+Base: Net Profit of sole proprietors and partnerships within the
+City limits
+Rate: 1.25% (as set by Delaware General Assembly)
+Franchise Tax
+Base: Gross receipts from sales of electricity and cable television
+service within the City.
+Rate: 2.0% on electrical sales
+5.0% on cable television service
+Natural Gas Tax
+Base: Gross receipts from sales of natural gas within the City
+Rate: 2.0% on natural gas
+Real Estate Transfer Tax
+Base: Selling price of Real Estate assessed at time of settlement.
+Rate: 1.50%
+Lodging Tax
+Base: Rent collected for any room or rooms in a hotel, motel, or
+tourist home that are within the City limits.
+Rate: 2.0% of rent
+12

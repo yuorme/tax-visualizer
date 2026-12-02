@@ -1,0 +1,8 @@
+Title: G.S. 105-151.11
+URL: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_105/GS_105-151.11.html
+Fetched: 2026-12-02
+SHA-256 of the original: 28e9aefa38dbb5f56dd65a39b19efb930260a063d91aae58574c44b76659e02e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+§ 105 151.11. Repealed by Session Laws 2013-316, s. 1.1(b), effective for taxable years beginning on or after January 1, 2014.

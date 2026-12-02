@@ -6,12 +6,17 @@
         "basis": "derived",
         "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
         "estimated": true,
-        "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
         "vintage": "2025; 2026"
       },
       "status": "available",
       "unit": "percent",
-      "value": 2.829008737131399
+      "value": 2.8291422791256946
     },
     "benchmark": {
       "dependents": 0,
@@ -35,7 +40,12 @@
         "basis": "derived",
         "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
         "estimated": true,
-        "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
         "vintage": "2025; 2026"
       },
       "status": "available",
@@ -47,12 +57,17 @@
         "basis": "derived",
         "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
         "estimated": true,
-        "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+        "sources": [
+          "p4-sa-census-counties",
+          "p4-sa-fix-md-complete-tables",
+          "p4-sa-local-assumptions",
+          "p4-sa-md-withholding"
+        ],
         "vintage": "2025; 2026"
       },
       "status": "available",
       "unit": "percent",
-      "value": 2.563504010130644
+      "value": 2.5636375521249395
     },
     "population": {
       "areas": [
@@ -62,7 +77,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -74,7 +94,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -133,7 +158,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -147,7 +177,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -159,12 +194,17 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
             "unit": "USD/year",
-            "value": 1890.96
+            "value": 1892
           },
           "id": "md-003",
           "levies": [
@@ -172,14 +212,14 @@
               "annualTaxAtBenchmark": {
                 "evidence": {
                   "basis": "derived",
-                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No benchmark credit; full-year resident worker.",
+                  "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit.",
                   "estimated": true,
-                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
-                  "vintage": "2026"
+                  "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                  "vintage": "2025; 2026"
                 },
                 "status": "available",
                 "unit": "USD/year",
-                "value": 1890.96
+                "value": 1892
               },
               "component": "county",
               "effective": {
@@ -189,21 +229,21 @@
               "effectivePercentOfGross": {
                 "evidence": {
                   "basis": "derived",
-                  "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No benchmark credit; full-year resident worker. Period liability 1890.96 / gross 75000 × 100.",
+                  "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit. Period liability 1892 / gross 75000 × 100.",
                   "estimated": true,
-                  "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
-                  "vintage": "2026"
+                  "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                  "vintage": "2025; 2026"
                 },
                 "status": "available",
                 "unit": "percent",
-                "value": 2.52128
+                "value": 2.522666666666667
               },
               "evidence": {
                 "basis": "derived",
-                "derivation": "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No benchmark credit; full-year resident worker.",
+                "derivation": "Single gross75000 minus2026 standard3400 and exemption3200 gives68400 taxable. Carried2025 AnneArundel resident table68400-68450 single/MFS column gives1892 (2026 bands unchanged). Use table, not1890.96 continuous arithmetic. No benchmark credit.",
                 "estimated": true,
-                "sources": ["p4-sa-local-assumptions", "p4-sa-md-withholding"],
-                "vintage": "2026"
+                "sources": ["p4-sa-fix-md-complete-tables", "p4-sa-local-assumptions"],
+                "vintage": "2025; 2026"
               },
               "id": "md-003",
               "onlyAboveBenchmark": false,
@@ -218,7 +258,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -232,7 +277,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -244,7 +294,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -303,7 +358,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -317,7 +377,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -329,7 +394,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -388,7 +458,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -402,7 +477,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -414,7 +494,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -473,7 +558,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -487,7 +577,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -499,7 +594,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -558,7 +658,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -572,7 +677,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -584,7 +694,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -643,7 +758,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -657,7 +777,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -669,7 +794,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -728,7 +858,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -742,7 +877,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -754,7 +894,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -813,7 +958,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -827,7 +977,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -839,7 +994,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -898,7 +1058,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -912,7 +1077,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -924,7 +1094,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -983,7 +1158,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -997,7 +1177,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1009,7 +1194,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1068,7 +1258,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1082,7 +1277,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1094,7 +1294,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1153,7 +1358,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1167,7 +1377,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1179,7 +1394,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1238,7 +1458,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1252,7 +1477,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1264,7 +1494,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1323,7 +1558,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1337,7 +1577,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1349,7 +1594,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1408,7 +1658,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1422,7 +1677,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1434,7 +1694,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1493,7 +1758,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1507,7 +1777,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1519,7 +1794,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1578,7 +1858,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1592,7 +1877,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1604,7 +1894,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1663,7 +1958,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1677,7 +1977,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1689,7 +1994,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1748,7 +2058,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1762,7 +2077,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1774,7 +2094,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1833,7 +2158,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1847,7 +2177,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1859,7 +2194,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1918,7 +2258,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1932,7 +2277,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -1944,7 +2294,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -2003,7 +2358,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -2017,7 +2377,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -2029,7 +2394,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -2088,7 +2458,12 @@
               "basis": "derived",
               "derivation": "Within each county, preserve current place resident counts and assign county residents minus place residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps within each place or remainder, using integer largest remainders (ties by area ID). Include verified untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each area's period local dollars / gross × 100 by residents / state total. County and city each include their assigned district levies once; Basic is their sum.",
               "estimated": true,
-              "sources": ["p4-sa-census-counties", "p4-sa-local-assumptions", "p4-sa-md-withholding"],
+              "sources": [
+                "p4-sa-census-counties",
+                "p4-sa-fix-md-complete-tables",
+                "p4-sa-local-assumptions",
+                "p4-sa-md-withholding"
+              ],
               "vintage": "2025; 2026"
             },
             "status": "available",
@@ -2119,6 +2494,14 @@
       "publisher": "US Census Bureau",
       "retrievedOn": "2026-12-02",
       "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025"
+    },
+    "p4-sa-fix-md-complete-tables": {
+      "label": "2025 Resident Instruction Booklet",
+      "publicationStatus": "final",
+      "publisher": "Maryland Comptroller",
+      "retrievedOn": "2026-12-02",
+      "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf",
       "vintage": "2025"
     },
     "p4-sa-local-assumptions": {

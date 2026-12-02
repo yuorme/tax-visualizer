@@ -1,5 +1,5 @@
-# 2026 only. Sources are staged in tests/us/p4-sa/sources.json for P4-fed integration.
-# Formula program IDs describe collected rule shapes; P6/P7 implement them.
+# 2026 only. Sources staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Collected rule definitions; P6/P7 implement the engine.
 jurisdiction: US-DE
 name: Delaware
 year: 2026
@@ -155,19 +155,25 @@ incomeTax:
                   value: 6.6
                   unit: percent
                   evidence: *a4
-          table-through:
-            status: available
-            value: 60000
-            unit: USD/year
-            evidence: *a4
           table-bin:
             status: available
             value: 50
             unit: USD/year
             evidence: *a4
-          rounding: At or below table-through use midpoint of the $50 taxable-income bin and whole-dollar half-up. Above
-            it calculate exact income, round excess-bracket tax to cents first, add bracket base, then round
-            whole-dollar half-up.
+          rounding: Below table-below use midpoint of the $50 taxable-income bin and whole-dollar half-up. At or above
+            $60000 calculate exact income, round excess-bracket tax to cents, add bracket base and round
+            whole-dollar half-up. Exactly $60000 gives $2944.
+          table-below:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-fix-de-table
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry forward official table boundary; table is for taxable income BELOW $60000. Rates unchanged.
   credits:
     status: available
     programs:
@@ -186,6 +192,23 @@ incomeTax:
           refundable: false
           eligibility: Each taxpayer, spouse on joint return and eligible dependent; dependent allocation cannot
             duplicate.
+          additional-age-credit:
+            status: available
+            value: 110
+            unit: USD/year
+            evidence: &a5
+              sources:
+                - p4-sa-fix-de-personal-credit
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-age-minimum:
+            status: available
+            value: 60
+            unit: years
+            evidence: *a5
+          additional-age-rule: "Section1110(b): additional credit for each resident taxpayer and spouse age60 or over;
+            nonrefundable. Includes ages60-64 in launch coverage. Not an extra dependent credit."
       - id: de-eitc-election
         program: de-eitc-election-v1
         stage: state-credit
@@ -230,28 +253,19 @@ incomeTax:
         program: de-dependent-care-v1
         stage: state-credit
         effective: *a2
-        evidence:
+        evidence: &a6
           sources:
-            - p4-sa-de-faq
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
-            located. Unindexed statutory dollars are not inflated.
+            - p4-sa-fix-de-personal-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses: *a3
         params:
           federal-credit-percent:
             status: available
             value: 50
             unit: percent
-            evidence:
-              sources:
-                - p4-sa-de-faq
-              vintage: "2025"
-              basis: carry-forward
-              estimated: true
-              derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
-                located. Unindexed statutory dollars are not inflated.
+            evidence: *a6
           refundable: false
           eligible-expenses-default:
             status: available
@@ -267,6 +281,158 @@ incomeTax:
                 estimates, not verified absence of a program.
           default-explanation: Qualifying paid care expenses are not supplied by the household contract; use zero
             expenses conservatively.
+          separate-spouse-allocation: If federal joint but DE separate, only spouse with lower taxable income may claim,
+            limited to that spouse tax.
+          modelled-at-launch: false
+          not-modelled-reason: No qualifying care-expense/provider/subsidy inputs at launch; retain statutory rules for
+            later modelling.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-volunteer-service-credit
+        program: de-volunteer-service-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a6
+        filingStatuses: &a7
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          annual-credit:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Active resident volunteer fire, ambulance, rescue company or auxiliary member under company
+            bylaws; §1113.
+          modelled-at-launch: false
+          not-modelled-reason: Volunteer service and membership not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-organ-bone-marrow-donation-credit
+        program: de-organ-bone-marrow-donation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: *a6
+        filingStatuses: *a7
+        params:
+          annual-and-per-transplant-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a6
+          refundable: true
+          eligible-expenses: Unreimbursed travel, lodging, lost wages and medical expenses of living organ/bone marrow
+            donor or dependent; do not also itemize medical expenses used for this credit. Prior-year costs
+            claimed in transplant year; following costs within12months subject to same transplant/annual cap.
+          modelled-at-launch: false
+          not-modelled-reason: Organ donation and unreimbursed costs not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-land-conservation-credit
+        program: de-land-conservation-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a8
+          sources:
+            - p4-sa-fix-de-land-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          fair-market-value-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a8
+          credit-cap:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a8
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a8
+          refundable: false
+          rule: Unconditional perpetual qualified land/easement donation in Delaware to qualifying conservation agency;
+            appraised FMV; no same-year state charitable deduction of same donation; certificate and statewide
+            allocation limits apply.
+          modelled-at-launch: false
+          not-modelled-reason: Certified conservation donation and carryover not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
+      - id: de-historic-home-credit
+        program: de-historic-home-credit-v1
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a9
+          sources:
+            - p4-sa-fix-de-historic-rules
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses: *a7
+        params:
+          owner-home-percent:
+            status: available
+            value: 30
+            unit: percent
+            evidence: *a9
+          low-income-home-percent:
+            status: available
+            value: 40
+            unit: percent
+            evidence: *a9
+          owner-project-cap:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a9
+          minimum-expenses:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          minimum-months-between-awards:
+            status: available
+            value: 24
+            unit: months
+            evidence: *a9
+          resident-curator-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a9
+          resident-curator-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 10
+            unit: years
+            evidence: *a9
+          refundable: false
+          rule: Qualified owner-occupied certified historic rehabilitation and completion certificate; resident curator
+            has separate100%/5000 route; awards subject to fiscal allocations; transferable except curator.
+          modelled-at-launch: false
+          not-modelled-reason: Rehabilitation certification, project expenses and low-income classification not supplied.
+          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
+            zero statutory benefit."
   federalSubtraction:
     status: available
     programs:
@@ -274,7 +440,7 @@ incomeTax:
         program: de-no-federal-tax-subtraction-v1
         stage: state-federal-subtraction
         effective: *a2
-        evidence: &a5
+        evidence: &a10
           sources:
             - p4-sa-de-law-base
           vintage: "2026"
@@ -288,7 +454,7 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a5
+            evidence: *a10
           explanation: No federal income-tax subtraction in ordinary resident wage route.
 employeePayroll:
   status: available
@@ -297,7 +463,7 @@ employeePayroll:
       program: de-full-coverage-state-plan-v1
       stage: employee-payroll
       effective: *a2
-      evidence: &a6
+      evidence: &a11
         sources:
           - p4-sa-de-leave
           - p4-sa-de-labor
@@ -326,22 +492,22 @@ employeePayroll:
           status: available
           value: 0.16
           unit: percent
-          evidence: *a6
+          evidence: *a11
         employee-medical-rate:
           status: available
           value: 0.2
           unit: percent
-          evidence: *a6
+          evidence: *a11
         employee-family-care-rate:
           status: available
           value: 0.04
           unit: percent
-          evidence: *a6
+          evidence: *a11
         combined-employee-rate:
           status: available
           value: 0.4
           unit: percent
-          evidence: *a6
+          evidence: *a11
         maximum-annual-per-worker:
           status: available
           value: 738
@@ -392,7 +558,7 @@ housingCredits:
       program: de-ordinary-housing-relief-default-v1
       stage: housing-credit
       effective: *a2
-      evidence: &a7
+      evidence: &a12
         sources:
           - p4-sa-de-law-base
           - p4-sa-collection-assumptions
@@ -408,7 +574,7 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a7
+          evidence: *a12
         explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
           of every local property-relief program.
 localIncome:
@@ -426,7 +592,7 @@ localIncome:
       sources:
         - p4-sa-census-counties
         - p4-sa-census-places
-        - p4-sa-de-local-authority
+        - p4-sa-fix-de-wilmington
         - p4-sa-local-assumptions
       vintage: 2025; 2026
     status: available
@@ -461,7 +627,7 @@ localIncome:
       sources:
         - p4-sa-census-counties
         - p4-sa-census-places
-        - p4-sa-de-local-authority
+        - p4-sa-fix-de-wilmington
         - p4-sa-local-assumptions
       vintage: 2025; 2026
     status: available
@@ -481,7 +647,7 @@ localIncome:
       sources:
         - p4-sa-census-counties
         - p4-sa-census-places
-        - p4-sa-de-local-authority
+        - p4-sa-fix-de-wilmington
         - p4-sa-local-assumptions
       vintage: 2025; 2026
     status: available
@@ -503,7 +669,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -523,7 +689,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -545,7 +711,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -565,7 +731,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -585,7 +751,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -607,7 +773,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -627,7 +793,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -647,7 +813,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -658,14 +824,14 @@ localIncome:
           - annualTaxAtBenchmark:
               evidence:
                 basis: derived
-                derivation: Statutory gross earned income equals $75,000 gross benchmark wages; apply 1.25% statutory ceiling
-                  as the authorized proxy for the inaccessible city publication. Base 75000; marginal brackets
-                  [{"from":0,"rateFraction":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0,
-                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
-                  timing or statutory rounding.
+                derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                  and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                  state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}];
+                  add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for
+                  uniform benchmark wages. Use a worksheet for other timing or statutory rounding.
                 estimated: true
                 sources:
-                  - p4-sa-de-local-authority
+                  - p4-sa-fix-de-wilmington
                   - p4-sa-local-assumptions
                 vintage: "2026"
               status: available
@@ -678,14 +844,15 @@ localIncome:
             effectivePercentOfGross:
               evidence:
                 basis: derived
-                derivation: Statutory gross earned income equals $75,000 gross benchmark wages; apply 1.25% statutory ceiling
-                  as the authorized proxy for the inaccessible city publication. Base 75000; marginal brackets
-                  [{"from":0,"rateFraction":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0,
-                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
-                  timing or statutory rounding. Period liability 937.5 / gross 75000 × 100.
+                derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                  and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                  state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}];
+                  add annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for
+                  uniform benchmark wages. Use a worksheet for other timing or statutory rounding. Period
+                  liability 937.5 / gross 75000 × 100.
                 estimated: true
                 sources:
-                  - p4-sa-de-local-authority
+                  - p4-sa-fix-de-wilmington
                   - p4-sa-local-assumptions
                 vintage: "2026"
               status: available
@@ -693,14 +860,14 @@ localIncome:
               value: 1.25
             evidence:
               basis: derived
-              derivation: Statutory gross earned income equals $75,000 gross benchmark wages; apply 1.25% statutory ceiling
-                as the authorized proxy for the inaccessible city publication. Base 75000; marginal brackets
-                [{"from":0,"rateFraction":0.0125}]; add annual fixed 0, subtract nonrefundable credit 0, floor
-                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
-                statutory rounding.
+              derivation: City Council2026 budget presentation page12 directly publishes resident gross earned income
+                and1.25% wage tax; $75000 gross benchmark wages have no salary reductions. This replaces the
+                state-law ceiling proxy. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0125}]; add
+                annual fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
+                benchmark wages. Use a worksheet for other timing or statutory rounding.
               estimated: true
               sources:
-                - p4-sa-de-local-authority
+                - p4-sa-fix-de-wilmington
                 - p4-sa-local-assumptions
               vintage: "2026"
             id: wilmington
@@ -722,7 +889,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -742,7 +909,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -762,7 +929,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available
@@ -784,7 +951,7 @@ localIncome:
             sources:
               - p4-sa-census-counties
               - p4-sa-census-places
-              - p4-sa-de-local-authority
+              - p4-sa-fix-de-wilmington
               - p4-sa-local-assumptions
             vintage: 2025; 2026
           status: available

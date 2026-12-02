@@ -1,0 +1,141 @@
+Title: Laws - Statute Text
+URL: https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-716&enactments=False
+Fetched: 2026-12-02
+SHA-256 of the original: bceb355f43d6f4f8ce564f0b7b36981ea21f005b1db83675b79bbf9828ee999e
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Maryland General Assembly]
+Legislative Services | Legislative Audits
+[image: Facebook] [image: Twitter] [image: Youtube Channels]
+[image: facebook] [image: twitter]
+
+MEMBERS
+Find My Representatives Senate House Publications Related Links About
+
+COMMITTEES
+Charts Senate House Other Publications Related Links About
+
+MEETINGS
+Day(s) Week Month Update Report Publications About
+
+LEGISLATION
+Charts Senate House Publications About
+
+BUDGET
+Charts Analyses Legislation Bond Initiatives Publications Related Links About
+
+LAWS
+Statutes Counties Municipalities Publications Related Links About
+
+FLOOR ACTIONS
+Status Agendas Senate Index House Index Follow Both Chambers Publications About
+
+REDISTRICTING
+Congressional Legislative
+
+SEARCH
+Legislation Full Text Publications Media
+
+[image: Facebook] [image: Twitter]
+
+MEMBERS
+Find My Representatives Senate House Publications Related Links About
+
+COMMITTEES
+Senate House Other Publications Related Links About
+
+MEETINGS
+Day(s) Update Report Publications About
+
+LEGISLATION
+Senate House Publications About
+
+BUDGET
+Analyses Legislation Bond Initiatives Publications Related Links About
+
+LAWS
+Statutes Counties Municipalities Publications Related Links About
+
+FLOOR ACTIONS
+Status Agendas Senate Index House Index Publications About
+
+REDISTRICTING
+Congressional Legislative
+
+SEARCH
+Legislation Full Text Publications Media
+
+- Track
+- Witness Signup
+- FAQ
+- Change Password
+- Cancel Account
+
+- Senate
+- House
+- Other
+- About
+
+Statutes Counties Municipalities Publications Related Links About
+
+## Statutes Text
+
+Article - Tax - General
+§10–716.
+(a) (1) In this section the following words have the meanings indicated.
+(2) “Federal child and dependent care credit” means the child and dependent care credit properly claimed by an individual for the taxable year under § 21 of the Internal Revenue Code.
+(3) “Qualifying individual” means a qualifying individual within the meaning of § 21(b) of the Internal Revenue Code.
+(4) “Taxpayer” means:
+(i) an individual filing an income tax return; or
+(ii) a married couple filing a joint income tax return.
+(b) A resident who is a taxpayer may claim a credit against the State income tax as provided in this section for expenses paid by the taxpayer during a taxable year for the care of a qualifying individual if the federal adjusted gross income of the taxpayer for the taxable year does not exceed:
+(1) $92,000, in the case of an individual; or
+(2) $143,000, in the case of a married couple filing a joint income tax return.
+(c) Subject to subsection (d) of this section and except as provided in subsection (e) of this section, the credit allowed under subsection (b) of this section equals the lesser of:
+(1) 32% of the federal child and dependent care credit; or
+(2) the State income tax for the taxable year.
+(d) (1) If the federal adjusted gross income of a taxpayer filing an individual return for the taxable year exceeds $30,000, the credit otherwise allowed under this section shall be reduced by 1% for each $2,000 or fraction of $2,000 by which the individual’s federal adjusted gross income exceeds $30,000.
+(2) In the case of an individual who is a member of a married couple filing a joint income tax return, if the individual’s federal adjusted gross income for the taxable year exceeds $50,000, the credit otherwise allowed under this section shall be reduced by 1% for each $3,000 or fraction of $3,000 by which the individual’s federal adjusted gross income exceeds $50,000.
+(e) If the credit allowed under this section in any taxable year exceeds the State income tax for that taxable year, the taxpayer may claim a refund in the amount of the excess if the taxpayer’s federal adjusted gross income does not exceed:
+(1) $50,000 in the case of an individual; or
+(2) $75,000 in the case of a married couple filing a joint income tax return.
+(f) (1) For each taxable year beginning after December 31, 2019, the maximum income thresholds under subsection (b) of this section and the maximum income thresholds under subsection (e) of this section shall be increased by an amount equal to the product of the maximum income thresholds and the cost–of–living adjustment specified in this subsection.
+(2) For purposes of this subsection, the cost–of–living adjustment is the cost–of–living adjustment within the meaning of § 1(f)(3) of the Internal Revenue Code for the calendar year in which a taxable year begins, as determined by the Comptroller, by substituting “calendar year 2018” for “calendar year 2016” in § 1(f)(3)(A) of the Internal Revenue Code.
+(3) If any increase determined under paragraph (1) of this subsection is not a multiple of $50, the increase shall be rounded down to the next lowest multiple of $50.
+(g) The credit allowed under this section does not affect the treatment under this title of any deduction or exclusion allowed under this title or allowed for federal income tax purposes for expenses paid by the taxpayer for the care of a qualifying individual.
+
+[image: Maryland General Assembly]
+Helpful Links
+
+Executive Branch
+
+Judicial Branch
+
+Department of Legislative Services
+
+Office of Legislative Audits
+
+Report Fraud & Abuse in State Government
+
+Quick Links
+
+Guided Tours
+
+Contact Us
+
+Visit
+
+About the General Assembly
+
+Accessibility
+
+Privacy Notice
+
+Video Tutorials
+
+Helpful Tools
+
+Download Legislative Data
+
+Click to return on the top page
