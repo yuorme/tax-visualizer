@@ -43,15 +43,70 @@ function docsOnly(args) {
 }
 
 function github(endpoint, ...args) {
-  return JSON.parse(execFileSync("gh", ["api", endpoint, ...args], { encoding: "utf8", timeout: 15_000 }));
+  return JSON.parse(
+    execFileSync("gh", ["api", endpoint, ...args], {
+      encoding: "utf8",
+      timeout: 15_000,
+      stdio: ["ignore", "pipe", "pipe"],
+    }),
+  );
 }
 
-function lastPublishedCommit() {
+async function deploymentData(query, ...fields) {
   const [owner, name] = process.env.GITHUB_REPOSITORY.split("/");
-  const query = `
-    query($owner: String!, $name: String!, $endCursor: String) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const { data, errors } = github(
+        "graphql",
+        "-f",
+        `query=${query}`,
+        "-f",
+        `owner=${owner}`,
+        "-f",
+        `name=${name}`,
+        ...fields,
+      );
+      if (errors?.length) throw new Error(errors.map(error => error.message).join(", "));
+      if (!data?.repository) throw new Error("GitHub returned no repository deployment data");
+      return data.repository;
+    } catch (error) {
+      const detail = error.stderr?.trim() || error.message;
+      if (attempt === 3)
+        throw new Error(`Could not verify Pages deployment history after ${attempt} attempts. ${detail}`);
+      const backoff = attempt * 1000;
+      console.error(`Pages deployment lookup attempt ${attempt} failed. Retrying in ${backoff} ms. ${detail}`);
+      await delay(backoff);
+    }
+  }
+}
+
+function publicationTime(commitOid, status) {
+  // A skipped deploy step can still complete the environment job successfully. Only publishing sets the URL.
+  if (status?.state !== "SUCCESS" || !status.environmentUrl) return null;
+  const time = Date.parse(status.createdAt);
+  if (!sha(commitOid) || !Number.isFinite(time)) throw new Error("Invalid Pages publication status");
+  return time;
+}
+
+async function lastPublishedCommit() {
+  const { environment } = await deploymentData(`
+    query($owner: String!, $name: String!) {
       repository(owner: $owner, name: $name) {
-        deployments(environments: ["github-pages"], first: 100, after: $endCursor) {
+        environment(name: "github-pages") {
+          latestCompletedDeployment {
+            commitOid
+            latestStatus { state environmentUrl createdAt }
+          }
+        }
+      }
+    }`);
+  const completed = environment?.latestCompletedDeployment;
+  if (completed && publicationTime(completed.commitOid, completed.latestStatus) !== null) return completed.commitOid;
+
+  const query = `
+    query($owner: String!, $name: String!, $cursor: String) {
+      repository(owner: $owner, name: $name) {
+        deployments(environments: ["github-pages"], first: 25, after: $cursor) {
           pageInfo { hasNextPage endCursor }
           nodes {
             commitOid
@@ -63,54 +118,45 @@ function lastPublishedCommit() {
         }
       }
     }`;
-  const pages = github(
-    "graphql",
-    "--paginate",
-    "--slurp",
-    "-f",
-    `query=${query}`,
-    "-f",
-    `owner=${owner}`,
-    "-f",
-    `name=${name}`,
-  );
   let latest = -Infinity;
   const commits = new Set();
-  for (const page of pages) {
-    if (page.errors?.length) throw new Error("GitHub returned incomplete deployment history");
-    for (const { commitOid, statuses } of page.data.repository.deployments.nodes) {
+  let cursor;
+  while (true) {
+    const { deployments } = await deploymentData(query, ...(cursor ? ["-f", `cursor=${cursor}`] : []));
+    if (!Array.isArray(deployments?.nodes) || typeof deployments.pageInfo?.hasNextPage !== "boolean") {
+      throw new Error("GitHub returned incomplete Pages deployment history");
+    }
+    for (const { commitOid, statuses } of deployments.nodes) {
       if (statuses.pageInfo.hasNextPage) throw new Error(`Incomplete deployment statuses for ${commitOid}`);
-      for (const { state, environmentUrl, createdAt } of statuses.nodes) {
-        // Skipped deploy steps can still complete the environment job successfully. Only publishing sets the URL.
-        if (state !== "SUCCESS" || !environmentUrl) continue;
-        const time = Date.parse(createdAt);
-        if (!sha(commitOid) || !Number.isFinite(time)) throw new Error("Invalid Pages deployment status");
+      for (const status of statuses.nodes) {
+        const time = publicationTime(commitOid, status);
         // Jobs can finish in a different order from the order their deployment records were created.
-        if (time < latest) continue;
+        if (time === null || time < latest) continue;
         if (time > latest) commits.clear();
         commits.add(commitOid);
         latest = time;
       }
     }
+    const { hasNextPage, endCursor } = deployments.pageInfo;
+    if (!hasNextPage) break;
+    if (!endCursor || endCursor === cursor) throw new Error("GitHub returned an invalid Pages deployment cursor");
+    cursor = endCursor;
   }
-  if (commits.size !== 1) throw new Error("Unable to identify the last successful Pages publication");
-  return commits.values().next().value;
+  if (commits.size > 1) throw new Error("Unable to identify the last successful Pages publication");
+  return commits.values().next().value ?? null;
 }
 
-function followsPublishedCommit(candidate) {
-  let published;
+async function followsPublishedCommit(candidate) {
+  const published = await lastPublishedCommit();
+  if (published === null) return true;
   try {
-    published = lastPublishedCommit();
     if (candidate !== published) {
       git("merge-base", "--is-ancestor", published, candidate);
       return true;
     }
   } catch (error) {
-    if (!published || error.status !== 1) {
-      console.error(
-        `Skipping Pages deploy. Could not verify deployment history. ${error.stderr?.trim() || error.message}`,
-      );
-      return false;
+    if (error.status !== 1) {
+      throw new Error(`Could not verify Pages deployment ancestry. ${error.stderr?.trim() || error.message}`);
     }
   }
   console.error(`Skipping Pages deploy. ${candidate} is not a strict descendant of published commit ${published}.`);
@@ -137,7 +183,7 @@ async function pushedFrom(after) {
 async function mayDeploy([baseRef, headRef, ...extra]) {
   if (!baseRef || !headRef || extra.length) throw new Error("Usage: check-scope.mjs --deploy <artifact-commit> <main>");
   const base = commit(baseRef);
-  if (!followsPublishedCommit(base)) return false;
+  if (!(await followsPublishedCommit(base))) return false;
   let head = commit(headRef);
   while (head !== base) {
     if (git("merge-base", base, head).trim() !== base) return false;
@@ -151,8 +197,13 @@ async function mayDeploy([baseRef, headRef, ...extra]) {
 
 const [mode, ...rest] = process.argv.slice(2);
 if (mode === "--deploy") {
-  process.chdir(git("rev-parse", "--show-toplevel").trim());
-  process.stdout.write(`deploy=${await mayDeploy(rest)}\n`);
+  try {
+    process.chdir(git("rev-parse", "--show-toplevel").trim());
+    process.stdout.write(`deploy=${await mayDeploy(rest)}\n`);
+  } catch (error) {
+    console.error(`Pages deploy guard failed. ${error.message}`);
+    process.exitCode = 1;
+  }
 } else {
   let docs = false;
   try {
