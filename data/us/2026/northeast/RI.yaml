@@ -1,4 +1,4 @@
-# Tax year 2026 only. 2026 enacted inflation adjustment; draft return and gross payroll-base approximations explicitly estimated.
+# Tax year 2026 only. Enacted inflation parameters; draft return descriptions and gross payroll-base proxy are estimated.
 jurisdiction: US-RI
 name: Rhode Island
 year: 2026
@@ -123,8 +123,10 @@ incomeTax:
           sources:
             - p4-ne-ri-rates-2026
           vintage: "2026"
-          basis: published
-          estimated: false
+          basis: derived
+          estimated: true
+          derivation: Apply published2026 uniform schedule; schedule fallback below tax-table cutoff is estimated until
+            final2026 table retained. Published bracket figures themselves are not projections.
         filingStatuses:
           - single
           - head-of-household
@@ -237,18 +239,6 @@ incomeTax:
               estimated: false
           table-rule: Published uniform schedule applies to all filing statuses; estimated schedule use below tax-table
             cutoff until final2026 tax table retained.
-          below-table-fallback:
-            status: available
-            value: 1
-            unit: multiplier
-            evidence:
-              sources:
-                - p4-ne-ri-rates-2026
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Schedule fallback replaces final tax-table lookup where table is not yet retained; small rounding
-                differences possible.
           future-surtax: The enacted high-income surtax begins tax year2027, excluded from2026.
   credits:
     status: available
@@ -471,8 +461,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-ri-sales-rate
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:

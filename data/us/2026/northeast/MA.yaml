@@ -1,4 +1,4 @@
-# Tax year 2026 only. Current 2026 wage/surtax rates and statutory credits; employer incidence and common defaults are estimates.
+# Tax year 2026 only. Enacted wage/surtax rates; conservative static-Code cash-charity cap and worker incidence are estimated.
 jurisdiction: US-MA
 name: Massachusetts
 year: 2026
@@ -14,14 +14,17 @@ incomeTax:
           through: 2026-12-31
         evidence:
           sources:
-            - p4-ne-ma-base
-            - p4-ne-ma-form-instructions-2025
+            - p4-ne-ma-charity-reg
+            - p4-ne-ma-code-date
+            - p4-ne-ma-charity-irc2024
             - p4-ne-ma-conformity-2026
-          vintage: 2026; 2025
+          vintage: current regulation; current statute; 2024 Code edition; 2026
           basis: derived
           estimated: true
-          derivation: Carry final2025 charitable deduction shape with enacted2026 nonconformity; percentage cap left
-            explicitly missing.
+          derivation: Conservative interpretation of MA static January1-2024 IRC170:60% cash-public-charity exception
+            expires before2026 in adopted Code; use baseline50% contribution-base limit. MA does not adopt2025
+            federal permanent60% extension or0.5% floor (TIR26-4). Interpretive estimate pending explicit
+            final2026 MA guidance; ordinary cash gifts to public charities only.
         filingStatuses:
           - single
           - head-of-household
@@ -137,13 +140,25 @@ incomeTax:
           charitable-deduction: MA permits qualifying gifts independently of federal itemization; apply MA conformity
             and IRC170 limits. No mortgage-interest deduction in general MA wage base.
           charitable-2026-limit:
-            status: missing
+            status: available
+            value: 50
             unit: percent
-            reason: Current guidance rejects the new federal 0.5-percent floor; final state percentage-cap treatment needs
-              confirmation before nonzero gifts.
-          charitable-conformity: TIR26-4 does not conform to the new federal nonitemizer allowance or 0.5-percent floor.
-            Carry 2025 ScheduleY deduction shape independently of federal itemization; exclude household goods
-            and used clothing, no IRC68 reduction.
+            evidence:
+              sources:
+                - p4-ne-ma-charity-reg
+                - p4-ne-ma-code-date
+                - p4-ne-ma-charity-irc2024
+                - p4-ne-ma-conformity-2026
+              vintage: current regulation; current statute; 2024 Code edition; 2026
+              basis: derived
+              estimated: true
+              derivation: Conservative interpretation of MA static January1-2024 IRC170:60% cash-public-charity exception
+                expires before2026 in adopted Code; use baseline50% contribution-base limit. MA does not
+                adopt2025 federal permanent60% extension or0.5% floor (TIR26-4). Interpretive estimate pending
+                explicit final2026 MA guidance; ordinary cash gifts to public charities only.
+          charitable-conformity: TIR26-4 rejects2025 federal changes; use estimated50% contribution-base cap for
+            ordinary cash gifts to public charities, no0.5% floor, no federal-itemization requirement. Exclude
+            household goods/used clothing; noncash gifts and special donees require separate lower limits.
   schedule:
     status: available
     programs:
@@ -517,8 +532,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-ma-sales
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:

@@ -1,4 +1,4 @@
-# Tax year 2026 only. Authorized UEZ sales approximation; current2026 income/payroll schedules and explicitly estimated carried credit/housing rules.
+# Tax year 2026 only. Authorized UEZ sales approximation; enacted income/payroll schedules and estimated credit/housing fallbacks.
 jurisdiction: US-NJ
 name: New Jersey
 year: 2026
@@ -1338,8 +1338,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-nj-sales-rate
+      vintage: 2022 rule in force
       basis: published
       estimated: false
   weightedLocalRate:

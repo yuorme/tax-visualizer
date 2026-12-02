@@ -159,22 +159,6 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
-  "p4-ne-ny-pfl-examples-2026": {
-    "label": "2026 PFL official contribution examples",
-    "publisher": "New York Workers Compensation Board",
-    "vintage": "2026",
-    "url": "https://paidfamilyleave.ny.gov/2026",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-ny-star": {
-    "label": "p4-ne-ny-star",
-    "publisher": "New York Department of Taxation and Finance",
-    "vintage": "2026",
-    "url": "https://www.tax.ny.gov/pit/property/star/types.htm",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
   "p4-ne-eia-fuel-2026": {
     "label": "p4-ne-eia-fuel-2026",
     "publisher": "US Energy Information Administration",
@@ -263,14 +247,6 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
-  "p4-ne-me-child": {
-    "label": "Dependent Exemption Tax Credit",
-    "publisher": "Maine Revenue Services",
-    "vintage": "2024 statutory base",
-    "url": "https://www1.maine.gov/revenue/taxes/tax-relief-credits-programs/income-tax-credits/dependent-exemption-tax-credit",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
   "p4-ne-me-fairness-2025": {
     "label": ".00",
     "publisher": "Maine Revenue Services",
@@ -292,14 +268,6 @@
     "publisher": "Maine Department of Labor",
     "vintage": "2026",
     "url": "https://www1.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-me-pfml-examples-2026": {
-    "label": "Estimated PFML Premium and Benefit Amounts Based on Earnings",
-    "publisher": "Maine Department of Labor",
-    "vintage": "2026",
-    "url": "https://www1.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
@@ -396,14 +364,6 @@
     "publisher": "Massachusetts Department of Revenue",
     "vintage": "2026",
     "url": "https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-ma-form-instructions-2025": {
-    "label": "2025 Massachusetts Form 1 instruction booklet",
-    "publisher": "Massachusetts Department of Revenue",
-    "vintage": "2025",
-    "url": "https://www.mass.gov/doc/2025-form-1-instructions/download",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
@@ -615,14 +575,6 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
-  "p4-ne-nj-resident-2025": {
-    "label": "2025 NJ-1040 Instructions",
-    "publisher": "New Jersey Division of Taxation",
-    "vintage": "2025",
-    "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
   "p4-ne-nj-wage-base": {
     "label": "Official Site of The State of New Jersey",
     "publisher": "New Jersey Division of Taxation",
@@ -772,6 +724,126 @@
     "publisher": "US Census Bureau",
     "vintage": "2025",
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-petroleum-2026": {
+    "label": "OP-161_0726 20260630 r2.indd",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2026",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2026/excise/op-161_0726.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-petroleum-cap-2026": {
+    "label": "Form OP-161, Schedule A",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2026",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2026/excise/op-161-schedule-a_0726.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-pa-fuel-2026": {
+    "label": "Motor Fuel Tax Rates",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates/motor-fuel-tax-rates",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-charity-reg": {
+    "label": "Regulation 830 CMR 62.3.2: Charitable Contribution Deduction",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "current regulation",
+    "url": "https://www.mass.gov/regulations/830-CMR-6232-charitable-contribution-deduction",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-code-date": {
+    "label": "Section 1",
+    "publisher": "Massachusetts General Court",
+    "vintage": "current statute",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section1",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-charity-irc2024": {
+    "label": "Page 841 TITLE 26—INTERNAL REVENUE CODE § 170",
+    "publisher": "US Government Publishing Office",
+    "vintage": "2024 Code edition",
+    "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partVI-sec170.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-sales-rate-2026": {
+    "label": "Rounding: You must round off cents to",
+    "publisher": "Connecticut DRS",
+    "vintage": "current statutory general rate",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2026/sut/os-114_0726.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-sales-law": {
+    "label": "Title 36, §1811: Sales tax",
+    "publisher": "Maine Legislature",
+    "vintage": "current statutory general rate",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec1811.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-sales": {
+    "label": "Sales and Use Tax",
+    "publisher": "Massachusetts DOR",
+    "vintage": "current statutory general rate",
+    "url": "https://www.mass.gov/guides/sales-and-use-tax",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-sales": {
+    "label": "Find sales tax rates",
+    "publisher": "New York DTF",
+    "vintage": "current statutory general rate",
+    "url": "https://www.tax.ny.gov/bus/st/rates.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ri-sales-rate": {
+    "label": "Title 44 Taxation",
+    "publisher": "Rhode Island General Assembly",
+    "vintage": "current statutory general rate",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-18/44-18-18.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-vt-sales-rate": {
+    "label": "Sales and Use Tax: Getting Started",
+    "publisher": "Vermont Department of Taxes",
+    "vintage": "current statutory general rate",
+    "url": "https://tax.vermont.gov/business/sales-and-use-tax/getting-started",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-sales-rate": {
+    "label": "1",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2022 rule in force",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/sales/su4.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-pfl-examples-2026": {
+    "label": "Paid Family Leave",
+    "publisher": "New York Paid Family Leave",
+    "vintage": "2026",
+    "url": "https://paidfamilyleave.ny.gov/2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-me-pfml-examples-2026": {
+    "label": "Estimated PFML Premium and Benefit Amounts Based on Earnings",
+    "publisher": "Maine Department of Labor",
+    "vintage": "2026",
+    "url": "https://www1.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   }

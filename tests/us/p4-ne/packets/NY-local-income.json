@@ -95,9 +95,7 @@
       "areas": [
         {
           "id": "nyc-005",
-          "levyKeys": [
-            "nyc"
-          ]
+          "levyKeys": ["nyc"]
         }
       ]
     },
@@ -348,9 +346,7 @@
       "areas": [
         {
           "id": "nyc-047",
-          "levyKeys": [
-            "nyc"
-          ]
+          "levyKeys": ["nyc"]
         }
       ]
     },
@@ -433,9 +429,7 @@
       "areas": [
         {
           "id": "nyc-061",
-          "levyKeys": [
-            "nyc"
-          ]
+          "levyKeys": ["nyc"]
         }
       ]
     },
@@ -554,9 +548,7 @@
       "areas": [
         {
           "id": "nyc-081",
-          "levyKeys": [
-            "nyc"
-          ]
+          "levyKeys": ["nyc"]
         }
       ]
     },
@@ -579,9 +571,7 @@
       "areas": [
         {
           "id": "nyc-085",
-          "levyKeys": [
-            "nyc"
-          ]
+          "levyKeys": ["nyc"]
         }
       ]
     },
@@ -785,17 +775,13 @@
           "id": "yonkers",
           "source": "p4-ne-ny-population-2025",
           "residents": 212603,
-          "areaIds": [
-            "yonkers"
-          ]
+          "areaIds": ["yonkers"]
         }
       ],
       "areas": [
         {
           "id": "yonkers",
-          "levyKeys": [
-            "yonkers"
-          ]
+          "levyKeys": ["yonkers"]
         },
         {
           "id": "westchester-remainder",

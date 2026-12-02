@@ -1,4 +1,4 @@
-# Tax year 2026 only. Enacted 2026 brackets. Explicit estimated fallbacks, survey defaults and their derivations accompany each field.
+# Tax year 2026 only. Enacted brackets. Estimated resident-table fallbacks, survey defaults and derivations accompany each field.
 jurisdiction: US-NY
 name: New York
 year: 2026
@@ -7514,8 +7514,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-ny-sales
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:

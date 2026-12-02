@@ -1,4 +1,4 @@
-# Tax year 2026 only. Preliminary brackets estimated; current child/EITC law; 2026-income housing rules retained with conservative zero awards for missing geography.
+# Tax year 2026 only. Preliminary brackets estimated; current credits and housing rules retain explicit conservative defaults.
 jurisdiction: US-VT
 name: Vermont
 year: 2026
@@ -1614,8 +1614,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-vt-sales-rate
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:

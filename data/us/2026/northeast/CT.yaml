@@ -1,4 +1,4 @@
-# Tax year 2026 only. 2026 schedules; final 2025 credit and AMT fallbacks explicitly estimated.
+# Tax year 2026 only. Enacted schedules; carried credits and conservative capped petroleum-tax proxy are estimated.
 jurisdiction: US-CT
 name: Connecticut
 year: 2026
@@ -11355,8 +11355,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-ct-sales-rate-2026
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:
@@ -12081,35 +12081,21 @@ driving:
     periods:
       - effective:
           from: 2026-01-01
-          through: 2026-06-30
-        rate:
-          status: available
-          value: 0.25
-          unit: USD/US-gallon
-          evidence:
-            sources:
-              - p4-ne-eia-fuel-2026
-            vintage: 2026 January and July
-            basis: derived
-            estimated: true
-            derivation: Retain excise only; EIA excludes petroleum gross earnings tax from its cents-per-gallon table.
-              PGET is not a general retail sales tax and is a separately disclosed omission. Carry January and
-              July 2026 snapshots to their respective half-years, pending complete dated state reconciliation.
-              General sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.
-      - effective:
-          from: 2026-07-01
           through: 2026-12-31
         rate:
           status: available
-          value: 0.25
+          value: 0.5143
           unit: USD/US-gallon
           evidence:
             sources:
               - p4-ne-eia-fuel-2026
-            vintage: 2026 January and July
+              - p4-ne-ct-petroleum-2026
+              - p4-ne-ct-petroleum-cap-2026
+            vintage: 2026 January and July; 2026
             basis: derived
             estimated: true
-            derivation: Retain excise only; EIA excludes petroleum gross earnings tax from its cents-per-gallon table.
-              PGET is not a general retail sales tax and is a separately disclosed omission. Carry January and
-              July 2026 snapshots to their respective half-years, pending complete dated state reconciliation.
-              General sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.
+            derivation: Conservative annual upper-bound proxy:25-cent excise plus3-dollar wholesale cap times rounded
+              effective PPGET8.81% =51.43 cents per gallon. Effective8.81% is8.1%/(1-8.1%) rounded, because
+              separately invoiced PPGET is included in first-sale gross earnings. Apply current2026 capped
+              rule all year; actual lower wholesale prices can reduce PPGET. General retail sales tax and
+              federal fuel tax excluded.

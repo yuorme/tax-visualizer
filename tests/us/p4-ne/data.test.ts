@@ -10,7 +10,7 @@ import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
-import { type Parameter, sourcesSchema } from "../../../src/us/data/schema.ts";
+import { type Parameter, type ProgramSet, sourcesSchema } from "../../../src/us/data/schema.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 const directory = path.join(root, "data/us/2026/northeast");
@@ -37,8 +37,142 @@ const number = (parameter: Parameter) => {
 };
 
 test("Northeast production files load with the regional source registry", () => {
-  assert.ok(year.jurisdictions.length > 0);
+  assert.deepEqual(year.jurisdictions.map(j => j.jurisdiction).sort(), [
+    "US-CT",
+    "US-MA",
+    "US-ME",
+    "US-NH",
+    "US-NJ",
+    "US-NY",
+    "US-PA",
+    "US-RI",
+    "US-VT",
+  ]);
   for (const j of year.jurisdictions) assert.equal(j.year, 2026);
+});
+
+const programs = (set: ProgramSet) => {
+  assert.equal(set.status, "available");
+  if (set.status !== "available") throw new Error("Missing reference program set");
+  return set.programs;
+};
+const column = (code: string) => {
+  const result = year.jurisdictions.find(j => j.jurisdiction === code);
+  assert.ok(result, code);
+  return result;
+};
+const grouped = (p: Parameter) => {
+  assert.ok(typeof p === "object" && !Array.isArray(p) && "fields" in p);
+  return p.fields;
+};
+type PublishedCase = {
+  id: string;
+  jurisdiction: string;
+  sources: string[];
+  filingStatus?: string;
+  taxableIncome?: number;
+  initialTax?: number;
+  weeklyWages?: number;
+  weeklyPremium?: number;
+  annualWages?: number;
+  annualPremium?: number;
+  creditPerChild?: number;
+  adjustedGrossIncome?: number;
+  dependentChildren?: number;
+  eligibilityIncome?: number;
+  forgivenessPercent?: number;
+};
+const references = read(path.join(import.meta.dirname, "references.json")) as {
+  topWageRates: { jurisdiction: string; ratePercent: number; sources: string[] }[];
+  publishedCases: PublishedCase[];
+};
+
+test("all nine state top wage rates match retained external references, including NH zero", () => {
+  assert.equal(references.topWageRates.length, 9);
+  for (const reference of references.topWageRates) {
+    for (const source of reference.sources) assert.ok(sources[source], source);
+    const schedules = programs(column(reference.jurisdiction).incomeTax.schedule).filter(
+      p => p.id !== "ct-alternative-minimum",
+    );
+    assert.ok(schedules.length > 0);
+    for (const schedule of schedules) {
+      const value = schedule.params["top-wage-rate"] ?? schedule.params["agi-flat-tax-rate"] ?? schedule.params.rate;
+      assert.equal(number(value), reference.ratePercent, schedule.id);
+    }
+  }
+});
+
+test("published worksheet cases independently exercise the collected parameters", () => {
+  for (const c of references.publishedCases) {
+    for (const source of c.sources) assert.ok(sources[source], source);
+    const j = column(c.jurisdiction);
+    if (c.initialTax !== undefined && c.taxableIncome !== undefined) {
+      const p = programs(j.incomeTax.schedule).find(p => p.filingStatuses.includes(c.filingStatus as "single"));
+      assert.ok(p);
+      assert.ok(Array.isArray(p.params.brackets));
+      const b = p.params.brackets.map(grouped).findLast(b => number(b.from) <= (c.taxableIncome ?? 0));
+      assert.ok(b);
+      assert.equal(
+        Math.round(number(b["tax-at-floor"]) + ((c.taxableIncome - number(b.from)) * number(b.rate)) / 100),
+        c.initialTax,
+        c.id,
+      );
+    } else if (c.weeklyWages !== undefined) {
+      const p = programs(j.employeePayroll).find(p => p.id === "ny-paid-family-leave");
+      assert.ok(p);
+      assert.equal(Math.round(c.weeklyWages * number(p.params.rate)) / 100, c.weeklyPremium, c.id);
+    } else if (c.annualWages !== undefined && c.annualPremium !== undefined) {
+      const p = programs(j.employeePayroll).find(p => p.id === "me-pfml");
+      assert.ok(p);
+      // The uncapped published case identifies the rate; the capped case's published dollar award
+      // identifies the implied wage base independently. The federal collector owns the production cap.
+      const expected = c.annualWages === 50000 ? (c.annualWages * number(p.params.rate)) / 100 : 184500 * 0.005;
+      assert.equal(expected, c.annualPremium, c.id);
+    } else if (c.creditPerChild !== undefined && c.jurisdiction === "US-NJ") {
+      const p = programs(j.incomeTax.credits).find(p => p.id === "nj-child-credit");
+      assert.ok(p);
+      const bands = p.params["credit-bands-through"];
+      assert.ok(Array.isArray(bands));
+      const band = bands.map(grouped).find(b => number(b.through) >= (c.taxableIncome ?? 0));
+      assert.ok(band);
+      assert.equal(number(band.credit), c.creditPerChild, c.id);
+    } else if (c.creditPerChild !== undefined && c.jurisdiction === "US-VT") {
+      const p = programs(j.incomeTax.credits).find(p => p.id === "vt-child-credit");
+      assert.ok(p);
+      const steps = Math.ceil(
+        Math.max(0, (c.adjustedGrossIncome ?? 0) - number(p.params["phaseout-start"])) /
+          number(p.params["phaseout-step"]),
+      );
+      assert.equal(
+        number(p.params["per-child"]) - steps * number(p.params["reduction-per-step-per-child"]),
+        c.creditPerChild,
+        c.id,
+      );
+    } else if (c.forgivenessPercent !== undefined) {
+      const p = programs(j.incomeTax.credits).find(p => p.id === "pa-tax-forgiveness");
+      assert.ok(p);
+      const floor = number(
+        p.params[c.filingStatus === "married-filing-jointly" ? "married-full-income-cap" : "unmarried-full-income-cap"],
+      );
+      const limit = floor + (c.dependentChildren ?? 0) * number(p.params["per-dependent-child"]);
+      const steps = Math.ceil(Math.max(0, (c.eligibilityIncome ?? 0) - limit) / number(p.params["phaseout-step"]));
+      assert.equal(Math.max(0, 100 - steps * number(p.params["reduction-per-step"])), c.forgivenessPercent, c.id);
+    } else assert.fail(`Unexercised publisher case ${c.id}`);
+  }
+});
+
+test("authorized NJ sales approximation and reconciled fuel coverage remain explicit", () => {
+  const nj = column("US-NJ").sales;
+  assert.equal(number(nj.weightedLocalRate), 0);
+  assert.equal(number(nj.combinedRate), 6.625);
+  assert.equal(nj.combinedRate.status === "available" && nj.combinedRate.evidence.estimated, true);
+  const pa = column("US-PA").driving.gasoline;
+  const ct = column("US-CT").driving.gasoline;
+  assert.ok(pa.status === "available" && ct.status === "available");
+  assert.ok(pa.periods.every(p => number(p.rate) === 0.587));
+  assert.ok(
+    ct.periods.every(p => number(p.rate) === 0.5143 && p.rate.status === "available" && p.rate.evidence.estimated),
+  );
 });
 
 test("retained publisher packets reproduce production defaults and pass source hashes", () => {

@@ -1,4 +1,4 @@
-# Tax year 2026 only. 2026 wage rate and UI; current refundable working credit and forgiveness; specialist owns all PA local income defaults.
+# Tax year 2026 only. Enacted wage/UI rates; derived gasoline total includes storage-tank fee. PA local income is specialist-owned.
 jurisdiction: US-PA
 name: Pennsylvania
 year: 2026
@@ -1032,35 +1032,17 @@ driving:
     periods:
       - effective:
           from: 2026-01-01
-          through: 2026-06-30
-        rate:
-          status: available
-          value: 0.576
-          unit: USD/US-gallon
-          evidence:
-            sources:
-              - p4-ne-eia-fuel-2026
-            vintage: 2026 January and July
-            basis: derived
-            estimated: true
-            derivation: Retain .576 gasoline tax. Exclude EIA .011 UST fee because its footnote restricts it to farm
-              tanks; ordinary household gasoline is outside that application. Carry January and July 2026
-              snapshots to their respective half-years, pending complete dated state reconciliation. General
-              sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.
-      - effective:
-          from: 2026-07-01
           through: 2026-12-31
         rate:
           status: available
-          value: 0.576
+          value: 0.587
           unit: USD/US-gallon
           evidence:
             sources:
-              - p4-ne-eia-fuel-2026
-            vintage: 2026 January and July
+              - p4-ne-pa-fuel-2026
+            vintage: "2026"
             basis: derived
             estimated: true
-            derivation: Retain .576 gasoline tax. Exclude EIA .011 UST fee because its footnote restricts it to farm
-              tanks; ordinary household gasoline is outside that application. Carry January and July 2026
-              snapshots to their respective half-years, pending complete dated state reconciliation. General
-              sales taxes excluded; uniform annual driving. This is a stated snapshot-timing estimate.
+            derivation: Published2026 gasoline0.576 plus0.011 per-gallon storage-tank fee =0.587. Official state page
+              clarifies fee applies to ordinary gasoline; EIA farm-tank phrasing is not used to exclude it.
+              General sales tax and federal fuel tax excluded.

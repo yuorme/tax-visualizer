@@ -1,4 +1,4 @@
-# Tax year 2026 only. Enacted 2026 brackets/surcharge and current amended dependent-credit statute; dated fallback estimates explicit.
+# Tax year 2026 only. Enacted brackets/surcharge and amended dependent credit; fairness-table carry-forwards are estimated.
 jurisdiction: US-ME
 name: Maine
 year: 2026
@@ -4396,8 +4396,8 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-ne-sales-2026
-      vintage: 2026-01-01
+        - p4-ne-me-sales-law
+      vintage: current statutory general rate
       basis: published
       estimated: false
   weightedLocalRate:

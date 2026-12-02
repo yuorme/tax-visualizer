@@ -84,9 +84,11 @@ exemption amounts. CT Paid Leave is 0.5% of FICA wages up to the shared federal 
 
 Local zero carries the General Assembly's historical finding that municipalities lack income-tax authority.
 The original report could only be retrieved through the official search index; this is marked estimated pending
-current legal verification. EIA's 25¢ gasoline excise omits the petroleum gross earnings tax because that tax needs
-a wholesale-price base. The available cents-per-gallon default preserves EIA's narrower coverage and explicitly
-discloses this omission. All other common default estimates follow the New York methods.
+current legal verification. EIA's 25¢ gasoline excise omits the petroleum gross earnings tax. OP161 and Schedule A
+supply its 8.1% gross-receipts rate and $3 wholesale-price cap. A conservative annual proxy includes the capped
+levy: `0.25 + 3 × 0.0881 = 0.5143` dollars per gallon. The rounded effective 8.81% is `8.1% / (1 − 8.1%)`, since
+separately invoiced product tax is in first-sale gross earnings. This estimated upper-bound proxy can overstate
+tax at lower wholesale prices; it excludes general sales and federal tax. Other defaults follow the NY methods.
 
 ## Maine
 
@@ -110,9 +112,11 @@ under13 child age test differs from the federal CTC. Employee PFML assumes full 
 medical withholding up to the shared Social Security base. Employer contributions are excluded.
 
 The final 2025 charitable deduction shape is carried forward, with TIR 26-4's enacted nonconformity to the federal
-nonitemizer allowance and 0.5% floor. Its final 2026 percentage cap needs confirmation and is explicitly missing;
-do not silently substitute the federal deduction for nonzero gifts. The ordinary under65 household cannot claim
-the age65 circuit breaker. Local-income zero still needs an official verification source.
+nonitemizer allowance and 0.5% floor. The current MA statute adopts January2024 IRC170, whose 60% cash exception
+expires before2026. Use the baseline **50%** contribution-base cap for ordinary cash gifts to public charities as
+a conservative interpretive estimate, with the regulation, statute and archived IRC retained. Recheck explicit
+final MA guidance; no federal0.5% floor or federal-itemization requirement is imported. Noncash gifts/special donees
+need lower limits. The ordinary under65 household cannot claim the age65 circuit breaker. Local zero is unverified.
 
 ## New Hampshire
 
@@ -194,8 +198,66 @@ exclusion. Ordinary under65 non-disabled non-widowed households cannot claim PTR
 need facts outside the current household contract. All PA local income remains explicitly missing for its
 separate collector. Sales state rate is verified against Revenue; weighted local/combined defaults use TF.
 
+The final fuel reconciliation uses Revenue's explicit 2026 statement that the 57.6¢ gasoline rate has an additional
+1.1¢ storage-tank fee. Total **58.7¢/gallon** includes ordinary gasoline. The ambiguous EIA farm-tank wording is
+not used to exclude this fee. The cents total is derived and marked estimated, with full-year 2026 effective dates.
+
 ## Collection status
 
-New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
-will be recorded after collection. The production US engine and publication reference integration belong to later
-issues; these tests validate sourced inputs and derivations, not unimplemented engine formulas.
+All nine jurisdiction files are collected. NY pilot `2b031a7` was committed/pushed first and announced in
+[draft PR #444](https://github.com/yuorme/tax-visualizer/pull/444). Each subsequent state has
+its own pushed `WIP #415` checkpoint. This remains a review-only draft for #414 integration, with `Refs #415`.
+
+`tests/us/p4-ne/references.json` supplies all nine external state top wage rates (including verified NH zero) and
+eleven published worksheet/table cases: CT initial tax, NY PFL, ME PFML, NJ child steps, VT child phaseout and PA
+forgiveness. The tests calculate those cases independently from retained parameters. They also replay 28 pinned
+P3a packets (housing, driving and spending for every state, plus NY local income) and validate all nine YAML files
+through the production loader. The real federal file/source integration and executable engine reference suite
+belong to later issues; these checks do not certify unimplemented engine formulas.
+
+Every derived default is estimated: ACS1 2025 survey proxies and owner aggregate ratios, FHWA 2024 light-duty
+travel per licensed driver, 2025 IRS cells/heading pairs and NH's weighted fallback, TF January local/combined
+sales snapshots, and NYC/Yonkers benchmark/population weighting. Additional estimates are the carried resident
+deduction/credit/AMT rules described by state above; tax-schedule fallbacks below table cutoffs; VT preliminary
+brackets; RI draft descriptions; full permitted employer-to-worker premium incidence; RI/PA gross payroll-base
+proxies; dated EIA fuel snapshot timing; CT capped petroleum levy; MA cash-charity interpretation; NJ UEZ and
+ANCHOR approximations; and NH/VT conservative zero housing awards. Their derivations are in each evidence envelope.
+
+Unresolved sources/inputs:
+
+- Official statewide local-income zero inventories for ME, MA, NH, RI and NJ. These are `missing`, never zero.
+  CT and VT legal-zero inventories are explicitly estimated carry-forwards. PA local income is intentionally
+  specialist-owned and missing here.
+- NH town education-tax rate/equalization ratio; VT county FMR/ELI/VLI and owner town/bill components. Known rules
+  are retained, with estimated zero awards until those inputs are supplied. NY STAR district/prior-income amount
+  is not asserted; unknown prior residence, utility/subsidy and net-bill facts remain limitations.
+- Final VT rate schedule, final RI resident forms, and final resident tables/2026 confirmations for marked
+  carry-forwards. MA's static-Code cash-gift cap and RI/PA Section125 payroll exclusions need explicit confirmation.
+- No standalone official worked wage-tax case was located for MA, NH or RI. Their published top rates (including
+  NH zero) are retained; do not describe independent hypothetical calculations as publisher-worked examples.
+- NH direct DRA/PFML/NHES downloads returned HTTP403. Clearly labelled official-index paraphrases retain the
+  zero/voluntary-program evidence, without claiming original-document hashes.
+
+No whole tax rule needs a contract change. Program parameters preserve the known shapes, and authorized estimates
+handle scalar/geographic defaults. Missing household facts limit application; they are not labelled exact coverage.
+Do not publish the missing local-income columns or unresolved housing relief as verified complete estimates.
+
+## Validation and year diff
+
+`npm ci` used the exact lockfile under Node26. Final **`npm run check` passed**: lint/typecheck, all 12,839 tests,
+build, e2e inventory and browser smoke tests. All seven regional tests pass, including all 28 derivation packets.
+The first browser launch was sandbox-blocked at macOS Mach-port registration; an escalated isolated retry reached
+a childcare click timeout while the full unit suite ran concurrently. A fresh complete escalated check passed,
+including that unchanged childcare sequence and the responsive/accessibility checks. No check was weakened.
+
+`npm run year-diff -- 2026` completed successfully, reporting:
+
+```text
+387 values changed from 2025 to 2026 (29 over 15%), 21 amounts suspiciously unchanged,
+27 added, 17 removed, 4 replaced. 788 unchanged values opted out.
+```
+
+That script reads **Canadian** `data/years/2025` and `data/years/2026`; every flagged value is an existing Canadian
+baseline outside this branch. The ownership diff confirms none changed. There is no 2025 US production year to
+compare. Regional loader validation, source-pinned derivation replays and independent publisher cases are the US
+checks here. Existing golden inputs, expectations, tolerances and files are untouched.
