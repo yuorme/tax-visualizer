@@ -8,20 +8,44 @@
 // diffed. Identical differences seen in several runs print once, with where they were seen. Exits 1 on any
 // difference, 2 if a build fails.
 //
-// STEPS duplicates a short version of smoke.mjs's steps (smoke.mjs runs on import, so it can't export them). A step
-// that throws on one side (say, a renamed selector) is recorded as a difference, not a crash.
+// The walkthrough shares the legacy-compatible steps with smoke.mjs, then adds Over Time. A step that throws on
+// one side (say, a renamed selector) is recorded as a difference, not a crash.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { chromium } from "playwright";
-import { COMPARE_STEPS as STEPS } from "./compare-steps.mjs";
+import { COMPARE_STEPS } from "./compare-steps.mjs";
+import { chartOption } from "./topics.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const ref = process.argv.slice(2).find(a => !a.startsWith("-")) ?? "origin/main";
 const WIDTHS = [375, 430, 1280];
 const SCHEMES = ["light", "dark"];
 const MAX_LINES = 12; // diff lines printed per difference
+
+const OVER_TIME_STEPS = ["real", "nominal"].flatMap(basis =>
+  [
+    ["pct", "% of income"],
+    ["usd", "$ tax"],
+    ["after-tax", "$ after tax"],
+  ].map(([metric, label]) => [
+    `Over Time, ${basis}, ${label}`,
+    async page => {
+      const view = page.locator("#view-history");
+      if (!(await view.count())) return; // older refs may predate Over Time
+      if (!(await page.locator("#history-view").isVisible())) {
+        await view.click();
+        await page.selectOption("#history-view #home", "ON");
+        await page.selectOption("#history-view #dest", "AB");
+      }
+      const mode = page.locator(`#history-${basis}`);
+      if ((await mode.getAttribute("aria-pressed")) !== "true") await mode.click();
+      await chartOption(page, `#history-chart #m-${metric}`);
+    },
+  ]),
+);
+const STEPS = [...COMPARE_STEPS, ...OVER_TIME_STEPS];
 
 const sh = (cmd, args, cwd = root) =>
   execFileSync(cmd, args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
@@ -46,6 +70,7 @@ const capture = p =>
         if (el.hasAttribute(a)) s.push(`${a}=${el.getAttribute(a)}`);
       return `${key(el, i)} ${s.join(" ")}`;
     });
+    // innerText also includes the clipped Over Time table's rendered rows, with tabs between cells.
     // biome-ignore lint/performance/useDomNodeTextContent: the text a reader sees (hidden elements excluded) is the point
     const text = document.body.innerText;
     return {
