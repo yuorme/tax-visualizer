@@ -348,8 +348,8 @@ incomeTax:
             single-filer: qualifying-ssn
             joint-filers: at-least-one-qualifying-ssn-and-each-ssn-or-itin
             qualifying-child: qualifying-ssn
-            qualifying-ssn-definition: Valid for employment and issued by the return due date, including extensions.
-            other-joint-filer-timing: SSN or ITIN issued by the return due date, including extensions.
+            qualifying-ssn-definition: Valid for employment and issued before the return due date, including extensions.
+            other-joint-filer-timing: SSN or ITIN issued on or before the return due date, including extensions.
         odc-identification:
           fields:
             single-filer: ssn-or-itin
@@ -357,6 +357,78 @@ incomeTax:
             dependent: ssn-or-itin-or-atin
             timing: TIN issued by the return due date, including extensions; a timely ITIN or ATIN application that results
               in issuance counts as timely. Both joint filers may use ITINs; employment-valid SSNs are not required.
+    # Collected under #425 even though launch has no care-expense input or dependent-care FSA election.
+    - id: federal-child-dependent-care-credit
+      program: us-federal-child-dependent-care-credit-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &care-credit
+        sources:
+          - p4-fed-usc-21
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        modelled: false
+        coverage-note: Not yet modelled at launch; assume no dependent-care expenses. Official parameters retained for
+          future implementation under the user decision on issue 425.
+        refundability: nonrefundable
+        expense-limit-one-person: { status: available, value: 3000, unit: USD/year, evidence: *care-credit }
+        expense-limit-two-or-more-persons: { status: available, value: 6000, unit: USD/year, evidence: *care-credit }
+        maximum-rate: { status: available, value: 0.5, unit: fraction, evidence: *care-credit }
+        intermediate-rate-floor: { status: available, value: 0.35, unit: fraction, evidence: *care-credit }
+        minimum-rate: { status: available, value: 0.2, unit: fraction, evidence: *care-credit }
+        rate-reduction-per-step: { status: available, value: 0.01, unit: fraction, evidence: *care-credit }
+        first-phase-down:
+          fields:
+            agi-start: { status: available, value: 15000, unit: USD/year, evidence: *care-credit }
+            income-step: { status: available, value: 2000, unit: USD/year, evidence: *care-credit }
+        second-phase-down:
+          fields:
+            agi-start:
+              fields:
+                single: { status: available, value: 75000, unit: USD/year, evidence: *care-credit }
+                head-of-household: { status: available, value: 75000, unit: USD/year, evidence: *care-credit }
+                married-filing-jointly: { status: available, value: 150000, unit: USD/year, evidence: *care-credit }
+            income-step:
+              fields:
+                single: { status: available, value: 2000, unit: USD/year, evidence: *care-credit }
+                head-of-household: { status: available, value: 2000, unit: USD/year, evidence: *care-credit }
+                married-filing-jointly: { status: available, value: 4000, unit: USD/year, evidence: *care-credit }
+        phase-down-rounding: Round each positive excess AGI up to the next full income step, including any fraction.
+        phase-down-order: Reduce the maximum rate by the first phase-down, stopping at the intermediate floor; then
+          apply the second phase-down, stopping at the minimum rate.
+        expense-coordination: Reduce the expense ceiling by section 129 excluded dependent-care benefits; expenses
+          must enable gainful employment and are limited by the filer's earned income and, on a joint return, the
+          spouse's earned income. Special deemed-income rules apply for students or persons incapable of self-care.
+    - id: federal-dependent-care-fsa
+      program: us-federal-dependent-care-fsa-v1
+      stage: federal-income
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence: &care-fsa
+        sources:
+          - p4-fed-irs-fringe
+          - p4-fed-usc-129
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a2
+      params:
+        modelled: false
+        coverage-note: Not yet modelled at launch; assume no dependent-care FSA election. This exclusion is separate
+          from health FSA salary reductions and health-insurance premiums.
+        annual-exclusion-limit: { status: available, value: 7500, unit: USD/year, evidence: *care-fsa }
+        annual-exclusion-limit-married-filing-separately:
+          { status: available, value: 3750, unit: USD/year, evidence: *care-fsa }
+        limit-unit: filing-unit
+        eligibility: Qualifying employer dependent-care assistance, including dependent-care FSA salary reductions;
+          actual exclusion is subject to qualified expenses, earned income and plan limits. The joint limit is shared
+          across spouses, not available separately to each worker. Separate federal returns remain outside launch.
     - id: federal-savers-credit
       program: us-federal-savers-credit-v1
       stage: federal-income

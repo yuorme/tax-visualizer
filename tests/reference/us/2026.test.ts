@@ -100,6 +100,47 @@ test("US 2026: Schedule 8812 and IRS EITC rules distinguish each credit's filer/
   assert.equal(eitc("qualifying-child"), "qualifying-ssn");
 });
 
+test("US 2026: Schedule 8812 requires CTC/ACTC qualifying SSNs before the deadline, other joint TINs on or before", () => {
+  // Final 2025 Schedule 8812 instructions, p. 1: Valid SSN and the other spouse's SSN/ITIN rule.
+  // The 2026 draft, printed p. 1, confirms both definitions. Exact assertions protect the different deadlines.
+  const at = (key: string) => parameter("federal-child-credits", "ctc-actc-identification", key);
+  assert.equal(
+    at("qualifying-ssn-definition"),
+    "Valid for employment and issued before the return due date, including extensions.",
+  );
+  assert.equal(
+    at("other-joint-filer-timing"),
+    "SSN or ITIN issued on or before the return due date, including extensions.",
+  );
+});
+
+test("US 2026: enacted Form 2441 care-credit and dependent-care FSA parameters are retained but not yet modelled", () => {
+  // 26 USC 21(a)(2), (c): new rates apply after 2025; 2026 draft Form 2441 instructions, line 8, corroborate.
+  // Final 2026 Publication 15-B, What's New and Table 2-1: $7,500 exclusion, $3,750 for separate returns.
+  const care = (...keys: (string | number)[]) => value("federal-child-dependent-care-credit", ...keys);
+  assert.equal(parameter("federal-child-dependent-care-credit", "modelled"), false);
+  assert.equal(parameter("federal-child-dependent-care-credit", "refundability"), "nonrefundable");
+  for (const [key, expected] of Object.entries({
+    "expense-limit-one-person": 3000,
+    "expense-limit-two-or-more-persons": 6000,
+    "maximum-rate": 0.5,
+    "intermediate-rate-floor": 0.35,
+    "minimum-rate": 0.2,
+    "rate-reduction-per-step": 0.01,
+  }))
+    assert.equal(care(key), expected);
+  assert.equal(care("first-phase-down", "agi-start"), 15000);
+  assert.equal(care("first-phase-down", "income-step"), 2000);
+  for (const [i, status] of statuses.entries()) {
+    assert.equal(care("second-phase-down", "agi-start", status), [75000, 75000, 150000][i]);
+    assert.equal(care("second-phase-down", "income-step", status), [2000, 2000, 4000][i]);
+  }
+  assert.equal(parameter("federal-dependent-care-fsa", "modelled"), false);
+  assert.equal(parameter("federal-dependent-care-fsa", "limit-unit"), "filing-unit");
+  assert.equal(value("federal-dependent-care-fsa", "annual-exclusion-limit"), 7500);
+  assert.equal(value("federal-dependent-care-fsa", "annual-exclusion-limit-married-filing-separately"), 3750);
+});
+
 test("US 2026: final Form 8880 saver credit bands and per-person contribution cap", () => {
   assert.equal(value("federal-savers-credit", "contribution-cap-per-adult"), 2000);
   assert.equal(value("federal-savers-credit", "minimum-age"), 18);

@@ -126,5 +126,17 @@
   "p4-fed-irs-schedule3a-draft": {
     "path": "docs/verification/2026/sources/p4-fed-irs-schedule3a-draft.txt",
     "sha256": "6d2bf5af5caa455e7ca72281d4410aa7a830f72b28f25d1ae689e8cd52a482cd"
+  },
+  "p4-fed-usc-21": {
+    "path": "docs/verification/2026/sources/p4-fed-usc-21.txt",
+    "sha256": "6d10e648f47e6758d5fbd8dd3604de0d396b663a1cb751280bae97fb804c6b2f"
+  },
+  "p4-fed-irs-2441-draft-instructions": {
+    "path": "docs/verification/2026/sources/p4-fed-irs-2441-draft-instructions.txt",
+    "sha256": "33809bcce81d6de1ca82a6e8947c4c52431d2ff05bfd1fcce7b7b3c1b0803f47"
+  },
+  "p4-fed-usc-129": {
+    "path": "docs/verification/2026/sources/p4-fed-usc-129.txt",
+    "sha256": "9b712ce483c9b1985d3b4c25a5a0b935662de37c2d866ad1ad247d68da759747"
   }
 }

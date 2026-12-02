@@ -111,6 +111,64 @@ test("P4-fed CTC step rounding and Form 8880 inclusive AGI boundaries", () => {
   }
 });
 
+test("P4-fed retained care-credit parameters match statutory and Form 2441 stepped AGI boundaries", () => {
+  // Independent 26 USC 21(a)(2) calculations, corroborated by draft 2026 Form 2441's line 8 schedule.
+  // These are parameter checks, not implementation or engine-coverage claims.
+  const at = (...keys: (string | number)[]) => value("federal-child-dependent-care-credit", ...keys);
+  assert.equal(
+    parameter("federal-child-dependent-care-credit", "phase-down-rounding"),
+    "Round each positive excess AGI up to the next full income step, including any fraction.",
+  );
+  const commonCases = [
+    [15000, 0.5],
+    [15001, 0.49],
+    [17000, 0.49],
+    [17001, 0.48],
+    [43000, 0.36],
+    [43001, 0.35],
+    [45000, 0.35],
+    [45001, 0.35],
+  ];
+  for (const status of ["single", "head-of-household", "married-filing-jointly"]) {
+    const laterCases =
+      status === "married-filing-jointly"
+        ? [
+            [75001, 0.35],
+            [150000, 0.35],
+            [150001, 0.34],
+            [154000, 0.34],
+            [154001, 0.33],
+            [206000, 0.21],
+            [206001, 0.2],
+            [210001, 0.2],
+          ]
+        : [
+            [75000, 0.35],
+            [75001, 0.34],
+            [77000, 0.34],
+            [77001, 0.33],
+            [103000, 0.21],
+            [103001, 0.2],
+            [105001, 0.2],
+          ];
+    for (const [agi, expectedRate] of [...commonCases, ...laterCases]) {
+      const steps = (group: string, ...keys: string[]) =>
+        Math.ceil(Math.max(0, agi - at(group, "agi-start", ...keys)) / at(group, "income-step", ...keys));
+      const firstRate = Math.max(
+        at("intermediate-rate-floor"),
+        at("maximum-rate") - steps("first-phase-down") * at("rate-reduction-per-step"),
+      );
+      const rate = Math.max(
+        at("minimum-rate"),
+        firstRate - steps("second-phase-down", status) * at("rate-reduction-per-step"),
+      );
+      close(rate, expectedRate);
+    }
+  }
+  close(at("expense-limit-one-person") * at("maximum-rate"), 1500);
+  close(at("expense-limit-two-or-more-persons") * at("maximum-rate"), 3000);
+});
+
 test("P4-fed identification cases distinguish ODC ITINs, one joint CTC/ACTC SSN and two joint EITC SSNs", () => {
   const validTin = (id: string) => ["qualifying-ssn", "non-employment-ssn", "itin"].includes(id);
   const qualifyingSsn = (id: string) => id === "qualifying-ssn";

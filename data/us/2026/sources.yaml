@@ -1,4 +1,25 @@
 # Federal source index only; regional source registries will be joined during later assembly.
+p4-fed-usc-21:
+  label: 26 USC 21, child and dependent care credit rates, AGI steps and expense limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s21/
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-2441-draft-instructions:
+  label: Draft 2026 Instructions for Form 2441, line 8 rate schedule and dependent-care benefits
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i2441--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
+p4-fed-usc-129:
+  label: 26 USC 129, dependent-care assistance exclusion and earned-income limits
+  publisher: U.S. House of Representatives, Office of the Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/119-134/t26/s129/
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
 p4-fed-irs-8812-instructions:
   label: Instructions for Schedule 8812 (Form 1040), taxpayer and dependent identification rules
   publisher: Internal Revenue Service

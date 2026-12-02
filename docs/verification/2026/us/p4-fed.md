@@ -15,8 +15,9 @@ The production `loadYear(2026)` validates the collection with no regional files 
 has an available/missing envelope, units and evidence referring to `sources.yaml`. All collected numbers are
 available; absence of an implemented formula must still produce a coverage gap in the future engine.
 
-The open P3 program contract can represent the collected parameters without changes. P5 must recognize these
-new formula IDs, validate their specific parameter shapes, and test their behavior:
+The open P3 program contract can represent the collected parameters without changes. P5 owns the launch formula
+implementations, parameter validation and behavior tests. Entries marked `modelled: false` retain official
+parameters under the [user decision on #425](https://github.com/yuorme/tax-visualizer/issues/425), outside launch:
 
 - `us-federal-ordinary-income-v1`: three filing-status schedules and standard deductions. Each bracket has a
   marginal lower bound, rate and published cumulative tax at that bound; the final row has no upper bound.
@@ -33,6 +34,9 @@ new formula IDs, validate their specific parameter shapes, and test their behavi
   P5 must verify lookup generation or use actual cells, especially bracket crossings and final partial EITC rows.
 - `us-federal-retirement-deferrals-v1`, `us-federal-section125-v1`: combined traditional/Roth deferral limits,
   catch-up rules and separate wage-base treatment. The health FSA limit does not cap health-insurance premiums.
+- `us-federal-child-dependent-care-credit-v1`, `us-federal-dependent-care-fsa-v1`: official 2026 care-credit rates,
+  AGI steps, expense limits and dependent-care exclusion, both **not yet modelled**. The contract has no care-expense
+  input or dependent-care FSA election; assume neither at launch. Storing parameters does not activate a formula.
 - `us-federal-social-security-v1`, `us-federal-medicare-v1`: employee liability only. Social Security caps each
   worker; Additional Medicare tests combined filing-unit covered wages, distinct from employer withholding.
 
@@ -52,6 +56,8 @@ updates did not edit the shared, unowned index. This collection's index is `data
 | IRS Notice 2025-67, pages 1–2 | Deferral/catch-up limits, including the $150,000 prior-year Roth test |
 | Final 2026 Schedule 8812, parts I–II | Child/other-dependent credits, phaseout rounding, ACTC and payroll alternative |
 | Final 2025 Schedule 8812 instructions, page 1; 2026 draft, printed page 1 | Distinct CTC/ACTC and ODC TIN rules |
+| 26 USC 21(a)(2), (c), (d); 2026 draft Form 2441 instructions, line 8 | Care-credit expense limits and two stepped AGI reductions |
+| 26 USC 129(a), (b); final 2026 Publication 15-B, What's New and Table 2-1 | Dependent-care FSA exclusion and earned-income limits |
 | IRS EITC eligibility, Valid Social Security number | Both joint filers and each child counted need qualifying SSNs |
 | Final 2026 Form 8880 and instructions | Saver credit percentages, inclusive AGI bands, eligibility, distribution reduction |
 | IRS 2026 Publication 15, pages 1–2; Additional Medicare Q&A | $184,500 wage base, 6.2%, 1.45%, 0.9%, filing-unit thresholds |
@@ -79,9 +85,33 @@ or guessed carry-forward amounts. Draft instructions corroborate the rules but d
 For **ODC**, each filer may use a timely SSN or ITIN, including two ITINs on a joint return; the dependent may
 use a timely SSN, ITIN or ATIN. For **CTC/ACTC**, a single filer needs a qualifying SSN; at least one joint filer
 needs a qualifying SSN and the other needs a timely SSN or ITIN. The child counted needs a qualifying SSN.
-For **EITC**, both joint filers and every child counted need qualifying SSNs. A qualifying SSN is valid for
-employment and timely. A timely ITIN/ATIN application resulting in issuance counts as timely under the ODC
-instructions. These distinct rules are sourced in the child-credit and EITC program evidence and reference tests.
+For CTC/ACTC, the qualifying filer's and child's employment-valid SSNs must be issued **before** the filing deadline,
+including extensions; an SSN first issued on the deadline fails. The other joint filer's SSN or ITIN may be issued
+**on or before** that deadline. The reference test asserts both definitions independently, so changing either
+deadline fails. See [final Schedule 8812 instructions, page 1, Valid SSN and joint filers](https://www.irs.gov/pub/irs-prior/i1040s8--2025.pdf)
+and the [2026 draft, printed page 1](https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf).
+Temporary mutations allowing the qualifying SSN on or after the deadline, and requiring the other joint filer's
+TIN strictly before the deadline, each failed the new reference test. The original bytes were restored afterward.
+For **EITC**, both joint filers and every child counted need employment-valid, timely SSNs under its separate rule.
+A timely ITIN/ATIN application resulting in issuance counts as timely under the ODC instructions. These distinct
+rules are sourced in the child-credit and EITC program evidence and reference tests.
+
+**Dependent care, retained for later modelling:** [26 USC 21(a)(2), (c)](https://uscode.house.gov/us/usc/119-134/t26/s21/)
+supplies the enacted 2026 credit parameters. Qualified expense ceilings are $3,000 for one qualifying person and
+$6,000 for two or more. The maximum rate is 50%; reduce it one percentage point per $2,000 or fraction of AGI
+above $15,000, stopping at 35%. A second reduction subtracts one percentage point per $2,000 above $75,000 for
+single/HOH, or per $4,000 above $150,000 jointly, stopping at 20%. Each reduction rounds positive excess AGI upward
+to the next step. Excluded section 129 benefits reduce the expense ceiling, and earned-income limits also apply.
+The 2025 amendment's effective-date note confirms application after December 31, 2025; no 2025 rate is carried
+forward. The [draft 2026 Form 2441 instructions, line 8 schedule](https://www.irs.gov/pub/irs-dft/i2441--dft.pdf)
+corroborate every band and retain `publicationStatus: draft`; they are not the final evidence for these amounts.
+
+[Final 2026 Publication 15-B](https://www.irs.gov/pub/irs-prior/p15b--2026.pdf), What's New and Table 2-1, and
+[26 USC 129(a), (b)](https://uscode.house.gov/us/usc/119-134/t26/s129/) establish the dependent-care assistance/FSA
+exclusion at $7,500 per filing unit, shared across joint spouses; $3,750 applies to married filing separately.
+The latter is retained as a parameter only, without adding separate returns to launch support. The health FSA's
+$3,400 salary-reduction limit and $680 carryover remain separate. The care amounts are published, not estimated;
+the launch assumption is no care expenses or dependent-care FSA election, not a statutory zero entitlement.
 
 SSA's wage-base table independently confirms $184,500 for 2026:
 [SSA contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html).
@@ -152,6 +182,12 @@ fixtures do not claim engine coverage or publication eligibility, and no snapsho
 - Identification fixtures cover one/two ITIN filers, either joint filer supplying the qualifying SSN, two joint
   qualifying SSNs, non-employment SSNs, dependent ITIN/ATIN and late/missing TINs. A single ITIN filer and eligible
   older dependent retain ODC eligibility; two joint ITIN filers retain ODC but cannot satisfy CTC/ACTC or EITC.
+- Care-credit parameter checks cover all three statuses at $15,000/$15,001, $17,000/$17,001 and $43,000/$43,001;
+  the intermediate 35% plateau; both sides of the $75,000 or $150,000 second reduction; each status's next step;
+  and $103,000/$103,001 or $206,000/$206,001 before and at the 20% floor. At maximum rate, the expense ceilings
+  yield $1,500 for one person and $3,000 for two or more, before liability and earned-income limits. These are
+  independent statutory parameter calculations, not engine results. Exact reference assertions also protect the
+  $7,500/$3,750 exclusion and both not-yet-modelled flags. Existing worksheet/golden expectations are unchanged.
 - Draft published tax lookup rows preserve $0/$1/$2 low rows, $25 bands below $3,000 and $50 bands thereafter,
   with examples on both sides of their boundaries. Joint taxable income $25,300–$25,349 has $2,543 tax.
   The printed page 64 EITC footnote pays $5 on joint three-child income $70,200–$70,243 and zero at $70,244.
@@ -167,7 +203,7 @@ into federal production data; no federal default requires the local, ACS, FHWA o
 ## Validation and remaining work
 
 Validation commands use `fnm exec --using=26`. Exact dependencies were installed with `npm ci`.
-The 23 federal reference/data tests pass, and the production loader accepts the federal-only collection.
+The 26 federal reference/data tests pass, and the production loader accepts the federal-only collection.
 Full `npm run check` results are recorded in the draft pull request after the final edits.
 
 `npm run year-diff -- 2026 --data data/us` reports `no other year to compare 2026 with` (exit 1), as expected:
