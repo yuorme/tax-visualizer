@@ -1,0 +1,238 @@
+import {
+  amount,
+  byStatus,
+  CoverageError,
+  conformWages,
+  dependentExemptions,
+  excess,
+  federalLines,
+  group,
+  limitedItemized,
+  makeBase,
+  medicalExpenses,
+  number,
+  requireElection,
+} from "../../shared.ts";
+import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+import { conforming, electedTax, matchElection, scheduleA, section68 } from "./common.ts";
+
+export const arizona: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    deduction =
+      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      Math.min(
+        amount(input.quantities.annualCharitableGifts, "gifts") *
+          number(p, "charitable-standard-percentage", "fraction"),
+        byStatus(p, "charitable-standard-cap", input.filingUnit.filingStatus),
+      );
+  } else {
+    const federal = scheduleA(context);
+    const total =
+      Math.min(federal.allowedSalt, number(p, "itemized-salt-cap", "USD/year")) +
+      excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-agi-floor", "fraction")) +
+      federal.mortgageDeduction +
+      federal.charityDeduction;
+    deduction = total - section68(context, total);
+  }
+  return [makeBase(input, { ...income, deduction, exemptions: number(p, "personal-exemption", "USD/year") })];
+};
+
+export const idaho: StateBaseFormula = context => {
+  const { input, program, programs } = context;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const health = programs.find(p => p.program === "id-aftertax-health-deduction");
+  if (!health) throw new CoverageError("id-aftertax-health-deduction", "Required health deduction component missing");
+  const income = conformWages(input, conforming);
+  const premiums = input.workers.reduce(
+    (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0),
+    0,
+  );
+  const medical = excess(
+    medicalExpenses(input),
+    income.adjustedGrossIncome * number(health.params, "medical-agi-floor", "fraction"),
+  );
+  const healthSubtraction = Math.round(input.elections.state === "standard" ? premiums : excess(premiums, medical));
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    deduction = byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus);
+  } else {
+    const federal = scheduleA(context);
+    const taxRemoved = excess(federal.allowedSalt, amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
+    deduction = Math.max(0, federal.deduction - taxRemoved);
+  }
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction,
+        subtractions: income.subtractions + healthSubtraction,
+        deduction,
+        exemptions: number(program.params, "personal-exemption", "USD/year"),
+      },
+      { healthSubtraction, medicalDeduction: Math.round(medical) },
+    ),
+  ];
+};
+
+/** Hawaii and Oregon have their own sourced cash-gift and medical parameters. */
+function cashGifts(context: BaseRuleContext, floorKey: string) {
+  const { input, program } = context;
+  return excess(
+    Math.min(
+      amount(input.quantities.annualCharitableGifts, "gifts"),
+      federalLines(input).adjustedGrossIncome * number(program.params, "cash-charity-agi-cap", "fraction"),
+    ),
+    federalLines(input).adjustedGrossIncome * number(program.params, floorKey, "fraction"),
+  );
+}
+
+export const hawaii: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  let deduction: number;
+  let lines = {};
+  if (input.elections.state === "standard") {
+    deduction =
+      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      Math.min(
+        amount(input.quantities.annualCharitableGifts, "gifts"),
+        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+        byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
+      );
+  } else {
+    const medical = Math.round(
+      excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
+    );
+    const charity = Math.round(cashGifts(context, "cash-charity-agi-floor"));
+    const tax =
+      income.adjustedGrossIncome < byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
+        ? electedTax(context)
+        : 0;
+    const total =
+      medical +
+      charity +
+      Math.round(tax) +
+      Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax")) +
+      Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+    const limited = limitedItemized(
+      total,
+      medical,
+      income.adjustedGrossIncome,
+      number(p, "itemized-reduction-start", "USD/year"),
+      number(p, "itemized-reduction-rate", "fraction"),
+      number(p, "itemized-reduction-cap", "fraction"),
+    );
+    deduction = limited.deduction;
+    lines = {
+      medicalDeduction: medical,
+      charityDeduction: charity,
+      itemizedBeforeLimitation: total,
+      itemizedReduction: limited.reduction,
+    };
+  }
+  const perPerson = number(p, "exemption-per-person", "USD/year");
+  return [
+    makeBase(input, { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) }, lines),
+  ];
+};
+
+export const oregon: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = conformWages(input, conforming);
+  let deduction: number;
+  if (input.elections.state === "standard") {
+    deduction =
+      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      Math.min(
+        amount(input.quantities.annualCharitableGifts, "gifts"),
+        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+        byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
+      );
+  } else {
+    const federal = scheduleA(context);
+    const property = amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax");
+    const tax = input.elections.federal === "itemized-sales-tax" ? electedTax(context) : 0;
+    const total =
+      Math.min(property + tax, federal.saltCap) +
+      amount(input.quantities.annualMortgageInterest, "mortgage") +
+      excess(medicalExpenses(input), income.adjustedGrossIncome * number(p, "medical-floor", "fraction")) +
+      cashGifts(context, "cash-charity-floor");
+    deduction = total - section68(context, total);
+  }
+  return [makeBase(input, { ...income, deduction, exemptions: 0 })];
+};
+
+export const newMexico: StateBaseFormula = context => {
+  const { input, program } = context;
+  const p = program.params;
+  matchElection(context);
+  const income = conformWages(input, conforming);
+  const federal = federalLines(input);
+  let addback = 0;
+  if (input.elections.federal === "itemized-income-tax") {
+    const tax = electedTax(context);
+    const totalTax = tax + amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax");
+    // PIT-1 line 10 explicitly rounds the tax ratio to four decimal places.
+    const scale = 10 ** 4;
+    const ratio = totalTax > 0 ? Math.round((tax / totalTax) * scale) / scale : 0;
+    addback = Math.round(
+      Math.min(
+        federal.allowedSalt * ratio,
+        excess(federal.deduction, byStatus(p, "standard-deduction", input.filingUnit.filingStatus)),
+      ),
+    );
+  }
+  const count = dependentExemptions(input, 1);
+  const dependent =
+    input.filingUnit.filingStatus === "single" ? 0 : excess(count, 1) * number(p, "dependent-deduction", "USD/year");
+  const status = input.filingUnit.filingStatus;
+  const perPerson =
+    income.adjustedGrossIncome <= byStatus(p, "low-middle-maximum-agi", status)
+      ? excess(
+          number(p, "low-middle-exemption-per-person", "USD/year"),
+          excess(income.adjustedGrossIncome, byStatus(p, "low-middle-full-exemption-through", status)) *
+            number(group(p["low-middle-reduction-rate"], "rate"), status, "fraction"),
+        )
+      : 0;
+  const lowMiddle = Math.round(perPerson * (input.filingUnit.adults.length + count));
+  return [
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome + addback,
+        additions: income.additions + addback,
+        deduction: federal.deduction,
+        exemptions: dependent + lowMiddle,
+      },
+      { stateIncomeTaxAddback: addback, dependentDeduction: dependent, lowMiddleExemption: lowMiddle },
+    ),
+  ];
+};
+
+export const utah: StateBaseFormula = context => {
+  matchElection(context);
+  return [
+    makeBase(
+      context.input,
+      { ...conformWages(context.input, conforming), deduction: 0, exemptions: 0 },
+      {
+        qualifiedExemptThreshold: byStatus(
+          context.program.params,
+          "qualified-exempt-threshold",
+          context.input.filingUnit.filingStatus,
+        ),
+      },
+    ),
+  ];
+};

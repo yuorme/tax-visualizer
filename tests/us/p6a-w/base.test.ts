@@ -1,0 +1,168 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import {
+  calculateStateBase,
+  createStateBaseCalculator,
+  stateBaseCandidates,
+} from "../../../src/us/engine/state/base/index.ts";
+import { rules, westBaseCoverage } from "../../../src/us/engine/state/base/regions/w/index.ts";
+import { assertExpected, complete, data, type GoldenCase, inputFor } from "./helpers.ts";
+
+const cases: GoldenCase[] = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"));
+const options = (c: GoldenCase) => ({ ...c.options, federalData: data.federal });
+const regional = createStateBaseCalculator(rules);
+
+for (const c of cases) {
+  test(`West independent golden: ${c.id}`, () => {
+    const input = inputFor(c);
+    const before = structuredClone(input);
+    const result = complete(calculateStateBase(input, options(c)));
+    assertExpected(result, c.expected);
+    assert.deepEqual(result, complete(regional(input, options(c))), "production registry includes the regional rule");
+    const iterable = complete(stateBaseCandidates(input, options(c)));
+    const candidates = [...iterable];
+    assert.equal(candidates.length, 1, "West follows the federal filing unit without spouse allocation");
+    assert.equal(candidates[0].filing, "federal-unit");
+    assert.deepEqual(candidates[0].bases, result);
+    assert.deepEqual([...iterable], candidates, "reusable candidates");
+    assert.deepEqual(
+      result[0].adultIds,
+      input.filingUnit.adults.map(a => a.id),
+    );
+    assert.equal(result[0].filingStatus, input.filingUnit.filingStatus);
+    assert.equal(result[0].election, input.elections.state);
+    assert.deepEqual(input, before, "input is immutable");
+  });
+}
+
+test("fixtures preserve the twelve-jurisdiction base inventory and pinned source provenance", () => {
+  assert.deepEqual(
+    data.jurisdictions.map(j => j.jurisdiction),
+    ["US-AK", "US-AZ", "US-CO", "US-HI", "US-ID", "US-MT", "US-NM", "US-NV", "US-OR", "US-UT", "US-WA", "US-WY"],
+  );
+  const manifest = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "inputs/imports.json"), "utf8"));
+  const hash = (file: string) =>
+    createHash("sha256")
+      .update(fs.readFileSync(path.join(import.meta.dirname, "inputs", file)))
+      .digest("hex");
+  for (const file of manifest.files) {
+    assert.match(file.commit, /^[a-f0-9]{40}$/);
+    assert.equal(hash(file.fixturePath), file.fixtureSha256, file.fixturePath);
+  }
+  assert.equal(hash("2026/sources.yaml"), manifest.sourceIndexSha256);
+  const found = new Set<string>();
+  for (const j of data.jurisdictions) {
+    assert.equal(j.incomeTax.base.status, "available");
+    if (j.incomeTax.base.status !== "available") throw new Error("fixture");
+    for (const p of j.incomeTax.base.programs) {
+      found.add(p.program);
+      assert.ok(p.program === "verified-zero" || rules[p.program], p.program);
+      if (p.params["model-enabled"] === false) assert.ok(Object.hasOwn(westBaseCoverage.limits, p.program));
+    }
+  }
+  assert.deepEqual([...found].sort(), [...Object.keys(rules), "verified-zero"].sort());
+  assert.equal(Object.keys(westBaseCoverage.limits).length, 6);
+});
+
+test("required federal elections and prohibited spouse arrangements fail through both public APIs", () => {
+  for (const jurisdiction of ["US-CO", "US-MT", "US-NM", "US-UT"] as const) {
+    for (const [federalElection, stateElection] of [
+      ["standard", "itemized"],
+      ["itemized-income-tax", "standard"],
+      ["itemized-sales-tax", "standard"],
+    ] as const) {
+      const input = inputFor({ jurisdiction, wages: [100000], federalElection, stateElection });
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete");
+    }
+  }
+  for (const jurisdiction of data.jurisdictions.map(j => j.jurisdiction)) {
+    const input = inputFor({ jurisdiction, wages: [90000, 30000] });
+    assert.equal(
+      calculateStateBase(input, { federalData: data.federal, filing: "separate-on-one-return" }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase(input, { federalData: data.federal, deductionAllocation: [0, 0] }).status,
+      "incomplete",
+    );
+  }
+});
+
+test("zero bases require no-deduction and reject federal subtraction", () => {
+  for (const jurisdiction of ["US-AK", "US-NV", "US-WA", "US-WY"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000] });
+    assert.equal(
+      calculateStateBase({ ...input, elections: { ...input.elections, state: "standard" } }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase({ ...input, elections: { ...input.elections, state: "itemized" } }).status,
+      "incomplete",
+    );
+    assert.equal(
+      calculateStateBase({
+        ...input,
+        pass: "final",
+        federal: {
+          pass: "final",
+          lines: input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt,
+        },
+        federalTaxSubtraction: 1,
+      }).status,
+      "incomplete",
+    );
+  }
+});
+
+test("independent itemization requires current federal parameters; disabled special facts cannot be activated", () => {
+  for (const jurisdiction of ["US-AZ", "US-ID", "US-OR"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000], stateElection: "itemized", gifts: 1000 });
+    assert.equal(calculateStateBase(input).status, "incomplete");
+    assert.equal(stateBaseCandidates(input).status, "incomplete");
+    assert.equal(
+      calculateStateBase(input, { federalData: { ...data.federal, year: 2027 } as unknown as typeof data.federal })
+        .status,
+      "incomplete",
+    );
+  }
+  for (const jurisdiction of ["US-AZ", "US-HI", "US-ID"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000] });
+    if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+    for (const p of input.data.incomeTax.base.programs.filter(p => p.params["model-enabled"] === false)) {
+      p.params["model-enabled"] = true;
+      assert.equal(calculateStateBase(input, { federalData: data.federal }).status, "incomplete");
+      assert.equal(stateBaseCandidates(input, { federalData: data.federal }).status, "incomplete");
+      p.params["model-enabled"] = false;
+    }
+  }
+});
+
+test("unknown rules, missing health component, wrong units and invalid payment facts are explicit gaps", () => {
+  const input = inputFor({ jurisdiction: "US-ID", wages: [100000] });
+  if (input.data.incomeTax.base.status !== "available") throw Error("fixture");
+  input.data.incomeTax.base.programs = input.data.incomeTax.base.programs.filter(
+    p => p.program !== "id-aftertax-health-deduction",
+  );
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  const other = inputFor({ jurisdiction: "US-AZ", wages: [100000], stateElection: "itemized" });
+  for (const payment of [-1, Number.NaN, Number.POSITIVE_INFINITY])
+    assert.equal(
+      calculateStateBase(other, { federalData: data.federal, itemizedIncomeOrSalesTax: payment }).status,
+      "incomplete",
+    );
+  if (other.data.incomeTax.base.status !== "available") throw Error("fixture");
+  other.data.incomeTax.base.programs[0].program = "unknown-west-program";
+  assert.equal(calculateStateBase(other).status, "incomplete");
+  const wrong = inputFor({ jurisdiction: "US-OR", wages: [100000] });
+  if (wrong.data.incomeTax.base.status !== "available") throw Error("fixture");
+  const deduction = wrong.data.incomeTax.base.programs[0].params["standard-deduction"];
+  if (typeof deduction !== "object" || deduction === null || !("fields" in deduction)) throw Error("fixture");
+  const single = deduction.fields.single;
+  if (typeof single !== "object" || single === null || !("unit" in single)) throw Error("fixture");
+  single.unit = "percent";
+  assert.equal(calculateStateBase(wrong).status, "incomplete");
+});
