@@ -109,12 +109,12 @@ When no other model is available, a fresh session of the author's model reviews 
 `high` effort. Every same-model review's verdict header says "same-model review".
 
 ## Running agents
-The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two
-agents on the same file at once. `tests/golden/*.json` count as one file across provinces, so only one open pull
-request changes existing goldens. Exception: new fields or program entries in `src/data/schema.ts` need no exclusive
-ownership (editing existing ones does). Each agent, whatever the tool, works in its own git
-worktree under `.claude/worktrees/` (ignored by git), branched from `origin/main`, never in the main checkout
-another session may be using. Every branch gets a reviewer pass before it merges; give the reviewer the pull
+The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
+on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
+file across provinces, so only one open pull request changes existing goldens. Exception: new fields or program entries
+in `src/data/schema.ts` need no exclusive ownership (editing existing ones does). Each agent, whatever the tool, works
+in its own git worktree under `.claude/worktrees/` (ignored by git), branched from `origin/main`, never in the main
+checkout another session may be using. Every branch gets a reviewer pass before it merges; give the reviewer the pull
 request number from the agent's report.
 
 See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, stacked branches, and data splits.

@@ -23,6 +23,7 @@ Dispatching:
   and the model and effort from the tier table.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files, tier and effort, base branch, and the evidence of done (checks, pull request, year-diff for data).
+  Take counts and ranges (years, provinces) from the repo or the issue, not memory ([M8](../retros/milestone-8.md)).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
