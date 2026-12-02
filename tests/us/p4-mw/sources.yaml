@@ -327,3 +327,73 @@ p4-mw-nd-local:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-ne-schedule:
+  label: 2026 Nebraska Tax Calculation Schedule for Individual Income Tax
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/2026_tax_calculation_schedule.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-estimated:
+  label: 8-014-2025 Rev. 11-2025
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_1040N-ES.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-return:
+  label: Form 1040N - 2026 Nebraska Individual Income Tax Return
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-book:
+  label: 8-307-2025
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-credit-law:
+  label: NEBRASKA LEGISLATURE
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2715.07
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-liability-cap:
+  label: NEBRASKA LEGISLATURE
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2715
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-sales:
+  label: Nebraska Sales and Use Tax
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/businesses/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-ptc:
+  label: Form PTC - Nebraska Property Tax Credit
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_ptc.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-gas:
+  label: Fuel Tax Rates
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/motor-fuels/fuel-tax-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ne-tax-expenditures:
+  label: 2026 Tax Expenditure Report
+  publisher: Nebraska Department of Revenue / Legislature
+  url: https://revenue.nebraska.gov/sites/default/files/doc/research/tax-expenditure/2026_Tax_Expenditure_Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

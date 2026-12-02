@@ -117,3 +117,16 @@ The formula retains the two single-tax comparisons and joint-tax difference; a j
 Local income zero is an estimated inference from the state's comprehensive January 2026 local-tax inventory.
 Gasoline is 23 cents plus 0.025-cent inspection fee, or 23.025 cents per gallon. Individualized property-bill
 credits are not reapplied through the income return.
+
+## Nebraska
+
+Final 2026 schedule has a 4.55% top rate; retain each published base tax rather than recomputing its cent rounding.
+Standard deductions are $8,850 single/separate, $12,950 head of household, and $17,700 joint.
+Final 2026 Form 1040N verifies the $176 nonrefundable personal/dependent credit and 10% refundable federal-EITC match.
+Final 2025 deduction-election instructions are carried forward: federal standard requires Nebraska standard;
+federal itemizers can choose Nebraska standard or federal itemized less state/local income taxes.
+When state AGI additions are below $5,000, the statutory cap limits state tax after nonrefundable credits to
+federal tax before credits. Local income zero is explicitly an estimated inventory inference.
+Form PTC refunds 100% of eligible community-college property taxes paid. The total-bill household input lacks
+that component; default its eligible share to zero, conservatively estimated, pending a parcel-specific amount.
+The positive statutory rule is retained. Gasoline is 31.8-cent excise plus 0.9-cent petroleum-release fee.

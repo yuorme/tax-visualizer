@@ -1,0 +1,1591 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-NE
+name: Nebraska
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ne-base
+        program: ne-adjusted-gross-income-deductions
+        stage: state-base
+        effective: &a1
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses: &a3
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-mw-ne-estimated
+            - p4-mw-ne-book
+          vintage: 2026; 2025
+          basis: carry-forward
+          estimated: true
+          derivation: Use published 2026 standard amounts with final 2025 nonindexed deduction-election instructions
+            carried forward. Ordinary under-65 adults are not claimable as dependents.
+        params:
+          starting-point: federal-agi
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 8850
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ne-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 12950
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ne-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              married-filing-jointly:
+                status: available
+                value: 17700
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ne-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              married-filing-separately:
+                status: available
+                value: 8850
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-mw-ne-estimated
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+          deduction-election: Federal standard requires Nebraska standard. Federal itemizers may choose greater of
+            Nebraska standard and federal itemized deductions less state/local income taxes. Preserve federal
+            allowed sales-tax deduction when elected; do not subtract property taxes.
+          personal-exemption-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ne-estimated
+                - p4-mw-ne-book
+              vintage: 2026; 2025
+              basis: carry-forward
+              estimated: true
+              derivation: Use published 2026 standard amounts with final 2025 nonindexed deduction-election instructions
+                carried forward. Ordinary under-65 adults are not claimable as dependents.
+  schedule:
+    status: available
+    programs:
+      - id: ne-schedule-single
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - single
+        evidence: &a2
+          sources:
+            - p4-mw-ne-schedule
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 4130
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 101.6
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 24760
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 825.71
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 39900
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 1514.58
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-married-filing-separately
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 4130
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 101.6
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 24760
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 825.71
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 39900
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 1514.58
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-married-filing-jointly
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 8250
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 202.95
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 49530
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 1651.88
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 79800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 3029.16
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+      - id: ne-schedule-head-of-household
+        program: brackets-with-published-base-tax
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - head-of-household
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0246
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 7700
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0351
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 189.42
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 39620
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 1309.81
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 59160
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0455
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                base-tax:
+                  status: available
+                  value: 2198.88
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-ne-schedule
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          calculation: Use published base tax plus rate times excess; preserve publisher cent rounding. The two highest
+            brackets have the same rate in 2026.
+  credits:
+    status: available
+    programs:
+      - id: ne-personal-credit
+        program: per-person-nonrefundable-credit
+        stage: state-credit
+        effective: *a1
+        filingStatuses: *a3
+        evidence:
+          sources:
+            - p4-mw-ne-return
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          per-person:
+            status: available
+            value: 176
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ne-return
+              vintage: "2026"
+              basis: published
+              estimated: false
+          counts: taxpayer plus spouse on joint return plus claimed federal dependents
+          refundable: false
+      - id: ne-federal-liability-cap
+        program: ne-federal-tax-liability-cap
+        stage: state-credit
+        effective: *a1
+        filingStatuses: *a3
+        evidence:
+          sources:
+            - p4-mw-ne-liability-cap
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          maximum-additions-exclusive:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ne-liability-cap
+              vintage: "2026"
+              basis: published
+              estimated: false
+          calculation: If Nebraska AGI additions are below the threshold, cap Nebraska tax after nonrefundable credits
+            at federal income tax liability before federal credits. Apply before refundable credits.
+      - id: ne-eitc
+        program: federal-eitc-match
+        stage: state-credit
+        effective: *a1
+        filingStatuses: *a3
+        evidence:
+          sources:
+            - p4-mw-ne-return
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence:
+              sources:
+                - p4-mw-ne-return
+              vintage: "2026"
+              basis: published
+              estimated: false
+          refundable: true
+  federalSubtraction:
+    status: available
+    programs:
+      - id: ne-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a1
+        filingStatuses: *a3
+        evidence:
+          sources:
+            - p4-mw-ne-return
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ne-return
+              vintage: "2026"
+              basis: published
+              estimated: false
+employeePayroll:
+  status: available
+  programs:
+    - id: ne-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective: *a1
+      filingStatuses: *a3
+      evidence:
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026; undated
+        basis: carry-forward
+        estimated: true
+        derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+          NE. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+          excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-ui-financing
+              - p4-mw-ui-2026
+              - p4-mw-leave-inventory
+            vintage: 2025; 2026; undated
+            basis: carry-forward
+            estimated: true
+            derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+              NE. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+              excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: ne-community-college-credit
+      program: eligible-property-tax-refund
+      stage: housing-credit
+      effective: *a1
+      filingStatuses: *a3
+      evidence:
+        sources:
+          - p4-mw-ne-ptc
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Form PTC refunds all qualifying community-college property taxes paid, excluding bond/override
+          amounts. The contract supplies only the total bill and no parcel/college component. Conservatively
+          assume zero eligible component until supplied; this is an input assumption, not a zero statutory
+          credit. Owner annual bill is a steady-state paid-tax proxy.
+      params:
+        refundable: true
+        tenure: owner
+        rate:
+          status: available
+          value: 1
+          unit: fraction
+          evidence:
+            sources:
+              - p4-mw-ne-ptc
+            vintage: "2026"
+            basis: published
+            estimated: false
+        default-eligible-fraction-of-total-bill:
+          status: available
+          value: 0
+          unit: fraction
+          evidence:
+            sources:
+              - p4-mw-ne-ptc
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Form PTC refunds all qualifying community-college property taxes paid, excluding bond/override
+              amounts. The contract supplies only the total bill and no parcel/college component.
+              Conservatively assume zero eligible component until supplied; this is an input assumption, not a
+              zero statutory credit. Owner annual bill is a steady-state paid-tax proxy.
+        excludes: bonded indebtedness, voter override levies, applied bill credits, and property taxes at least five
+          years delinquent
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a4
+      sources:
+        - p4-mw-ne-tax-expenditures
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Infer no local wage income tax from the state tax inventory and state-only individual-income tax
+        distribution; no affirmative local prohibition located. Local property and sales taxes remain
+        separate.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a4
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a4
+sales:
+  stateRate:
+    status: available
+    value: 5.5
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-ne-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 1.48
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 6.98
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.055. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.055. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-mw-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.055
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 339
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 389
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 422
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 448
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 469
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 499
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 474
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 544
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 591
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 628
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 657
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 699
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 541
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 622
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 675
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 716
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 751
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 798
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 598
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 687
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 745
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 791
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 829
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 880
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 647
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 742
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 806
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 856
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 897
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 954
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 691
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 793
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 861
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 914
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 958
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 1019
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 730
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 839
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 911
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 967
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1013
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 1078
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 767
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 880
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 957
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1016
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1063
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1131
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 801
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 920
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 999
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1060
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1111
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1181
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 846
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 971
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1055
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1119
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1173
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1247
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 903
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1037
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1126
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1195
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1252
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1332
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 956
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1098
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1192
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1265
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1325
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1410
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1003
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1153
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1252
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1328
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1392
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1481
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1048
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1204
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1308
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1388
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1454
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1547
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1095
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1257
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1366
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1449
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1518
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1615
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1144
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1313
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1427
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1514
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1586
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1688
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1189
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1366
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1484
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1575
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1650
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1755
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1233
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1416
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1539
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1633
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1710
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1819
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1483
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1703
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1850
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1963
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2058
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 2189
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 2240566000
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 176913024300
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 279200
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1194
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 2240566000 / 176913024300; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.012664788298461077
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 1485949
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 19499636100 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 19499636100
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 19499636100 miles/year. Divide 19499636100 by 1485949
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13122.681935921084
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective: *a1
+        rate:
+          status: available
+          value: 0.327
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+              - p4-mw-ne-gas
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 31.8-cent excise in each official 2026 half-year plus 0.9-cent petroleum-release fee = 32.7 cents
+              per gallon.
