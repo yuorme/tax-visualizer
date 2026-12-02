@@ -257,3 +257,10 @@ p4-mw-oh-draft:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: draft
+p4-mw-sd-guide:
+  label: July 2026 • South Dakota Department of Revenue
+  publisher: South Dakota Department of Revenue
+  url: https://dor.sd.gov/media/avyep2sr/2026-7_sales-use-tax-guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

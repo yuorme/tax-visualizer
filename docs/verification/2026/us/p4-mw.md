@@ -84,3 +84,10 @@ is estimated. Credits include $20 per exemption below $30,000 taxable income; th
 7.5% Ohio-AGI floor; pre-tax payroll premiums are excluded. Local income stays explicitly missing for #420.
 Gasoline is 38.5 cents per gallon in both EIA snapshots, excluding gross-receipts and local taxes.
 The draft publisher's worked exemption case is $75,000 MAGI, joint couple plus one dependent: $6,450 exemptions.
+
+## South Dakota
+
+The official July 2026 sales/use guide verifies no personal income tax and inventories municipal sales taxes.
+State wage income and local income are available zero. Individualized elderly/disability property relief is
+outside the under-65 nondisabled wage-household scope. State sales rate is 4.2%; gasoline is 28-cent excise
+plus 2-cent tank inspection fee, or 30 cents per gallon. Both EIA snapshots agree.
