@@ -143,7 +143,8 @@ to the same program data as before the audit, with source-list additions and rev
 Federal gasoline fuel charge was 17.61¢/L through March 31, 2025 and zero from April 1, 2025. CRA shows the
 January 2025 quarterly payment from the 2023 base year and the final April 2025 payment from the 2024 base year.
 The charge and consumer rebate both have zero 2026 calendar-year activity in these three provinces, which accounts
-for all three `carbon` removals. [CRA fuel charge rates][federal-carbon-rates], [CRA rebate history][federal-carbon-credit].
+for all three `carbon` removals. [CRA fuel charge rates][federal-carbon-rates],
+[CRA rebate history][federal-carbon-credit].
 
 ## Source index entries for the merged audit
 
