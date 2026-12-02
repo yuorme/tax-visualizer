@@ -43,15 +43,15 @@ harness's subagent totals. Everything comes from the dispatch log.
 | #420 Ohio local (#451) | Data | Codex Sol `xhigh` | 0.57M | Codex Astra `high` ×1 | 0.11M | 1 + fixes |
 | #421 Pennsylvania local (#450) | Data | Codex Sol `xhigh` | 0.49M | Codex Astra `high` ×1 | 0.16M | 1 + fixes |
 
-**What the extra rounds fixed.** #407: user decisions, then issue sizing and ownership (P6 stage interfaces, P8
-split, golden files per issue). #410: the itemizing check used spending instead of tax, plus boundary tests. #411:
-three untested adapter fields, added after its first approval. #412: three interface gaps (state itemizable amounts, gallons, per-line payroll
-coverage), then local-levy validation. #413: current place populations and signed BLS refunds, then a lost
-tie-break test. #446: ITIN/SSN rules, then the deadline wording, then stored dependent-care rules. #444: NY medical
+**What the extra rounds fixed.** #407: user decisions, then issue sizing and ownership (P6 stage interfaces, P8 split,
+golden files per issue). #410: the itemizing check used spending instead of tax, plus boundary tests. #411: three
+untested adapter fields, added after its first approval. #412: three interface gaps (state itemizable amounts, gallons,
+per-line payroll coverage), then local-levy validation. #413: current place populations and signed BLS refunds, then a
+lost tie-break test. #446: ITIN/SSN rules, then the deadline wording, then stored dependent-care rules. #444: NY medical
 floor and child credit, ME indexing, MA/RI payroll, VT; then NY line 41 and stored credits. #442: CA rounding, OR/WA
-payroll and relief, AZ/ID/UT; then CalEITC figures and King County. #443: AL itemization and tables, KY local
-rates, AR/LA/OK; then AL married-separate property tax and KY levies. #445: DC Calculation J, GA/DE credits, VA,
-WV and resident tables; then DC's launch flag and GA's foster-adoption age cutoff.
+payroll and relief, AZ/ID/UT; then CalEITC figures and King County. #443: AL itemization and tables, KY local rates,
+AR/LA/OK; then AL married-separate property tax and KY levies. #445: DC Calculation J, GA/DE credits, VA, WV and
+resident tables; then DC's launch flag and GA's foster-adoption age cutoff.
 
 Data collection used about 9.9M Codex coder tokens and 2.4M review tokens. One South Atlantic round's total wasn't
 recorded, so its figure is a lower bound. The two Sonnet reviews of #407 ran after #406 had already made Codex
@@ -72,11 +72,11 @@ found modelled errors or a launch flag (#445's DC Calculation J, worth up to $1,
 
 ## Time lost
 
-- **Stops on contract gaps: 6 of 6.** All five first-wave collectors (four regional plus federal: #414, #415, #417, #418, #419) and the
-  federal engine (#422) stopped on one value or fact the contract couldn't hold (New Jersey's −0.02% sales
-  component, CA renter-credit facts, Delaware's employer-size rule, Mississippi's care credit, saver's-credit and
-  TIN facts). Each needed an orchestrator decision and a resume. The collector role file and my briefs both said to
-  stop on any gap.
+- **Stops on contract gaps: 6 of 6.** All five first-wave collectors (four regional plus federal: #414, #415, #417,
+  #418, #419) and the federal engine (#422) stopped on one value or fact the contract couldn't hold (New Jersey's −0.02%
+  sales component, CA renter-credit facts, Delaware's employer-size rule, Mississippi's care credit, saver's-credit and
+  TIN facts). Each needed an orchestrator decision and a resume. The collector role file and my briefs both said to stop
+  on any gap.
 - **Resumed sessions grew large.** Fix rounds on resumed collector sessions added 0.5–1.2M tokens each (#419 round
   3 took the West session from 1.29M to 2.04M). The same kind of round in a fresh session cost 0.12–0.18M
   (#418, #419 and #417 final rounds).
@@ -96,7 +96,8 @@ collector's local check missed.
 1. **Estimate and continue on single-value gaps** (6 of 6 first runs stopped). `docs/agents/data-collector.md` now
    says to apply the common-case assumption or a conservative estimate, flag it and continue, and to stop only when
    a whole rule can't be expressed. It also records the user's rule to collect, for the assigned year and
-   jurisdictions, parameters for dependent-care and narrow-population credits the engine doesn't model yet. This replaces the old "stop and report" sentence.
+   jurisdictions, parameters for dependent-care and narrow-population credits the engine doesn't model yet. This
+   replaces the old "stop and report" sentence.
 2. **Fresh sessions past 400k tokens** (resumed fix rounds cost 0.5–1.2M; fresh ones 0.12–0.18M).
    `docs/agents/orchestrator.md` now sends findings to the author's session only until it passes 400k tokens,
    merged into the existing mechanical-fix rule.
