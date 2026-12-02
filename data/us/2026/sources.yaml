@@ -552,3 +552,281 @@ p4-sc-tx-ui:
   vintage: "2024"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-ne-fhwa-drivers-2024:
+  label: 2024 DL-201 licensed drivers
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fhwa-vm2-2024:
+  label: 2024 VM-2 functional-system travel
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fhwa-vm4-2024:
+  label: 2024 VM-4 vehicle shares
+  publisher: Federal Highway Administration
+  vintage: "2024"
+  url: https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-budget-2026:
+  label: AB
+  publisher: New York State Legislature
+  vintage: 2026 enacted A10009C
+  url: https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-care-form:
+  label: Instructions for Form IT-216 Claim for Child and Dependent Care Credit
+    Tax Year 2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it216i_2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-cbd-toll:
+  label: Central Business District toll tax credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law, reviewed2025-11-19
+  url: https://www.tax.ny.gov/pit/credits/central-business-district-toll-credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-child-instructions:
+  label: Instructions for Form IT-213 Claim for Empire State Child Credit Tax Year
+    2025
+  publisher: New York Department of Taxation and Finance
+  vintage: 2025-2026
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it213i.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-clean-heating:
+  label: Clean heating fuel credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law through2028
+  url: https://www.tax.ny.gov/pit/credits/clean_heating_fuel_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-college:
+  label: College tuition credit or itemized deduction
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/college_tuition_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-college-form272:
+  label: IT272 college tuition credit and itemized deduction form
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it272_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-credit-expenditures-2026:
+  label: "Personal income tax: Tax expenditure estimates"
+  publisher: New York Department of Taxation and Finance
+  vintage: FY2027 report published2026, tax-year2026 parameters
+  url: https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-cross-credits-2026:
+  label: Cross-article tax credits
+  publisher: New York Department of Taxation and Finance
+  vintage: FY2027 report published2026, current law
+  url: https://www.tax.ny.gov/data/stats/ter/fiscal-year27/cross-article-tax-credits.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-itemized-form:
+  label: Form IT-196 New York Resident, Nonresident, and Part-Year Resident
+    Itemized Deductions Tax Year 2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-ltc:
+  label: Long-term care insurance credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/longterm_care_insurance_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-noncustodial:
+  label: Noncustodial parent earned income credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/nceic.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-nursing:
+  label: Nursing home assessment credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/nursing_home_assessment_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-nyc-credits:
+  label: New York City credits
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-organ:
+  label: Organ donation credit
+  publisher: New York Department of Taxation and Finance
+  vintage: Current law beginning2025
+  url: https://www.tax.ny.gov/pit/credits/organ-donation-credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ny-volunteer:
+  label: Volunteer firefighters' and ambulance workers' credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026 law/guidance in force
+  url: https://www.tax.ny.gov/pit/credits/volunteerfirefighters.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-irs-2025:
+  label: 2025 Schedule A optional state sales tax tables
+  publisher: Internal Revenue Service
+  vintage: "2025"
+  url: https://www.irs.gov/instructions/i1040sca
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-kff-2026:
+  label: Shared national premium source; only local benchmark worksheet uses its
+    single premium here
+  publisher: KFF
+  vintage: "2026"
+  url: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-acs-2025:
+  label: ACS1 2025 NY housing, E001 in B25077 B25090 B25082 B25064
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-child-2026:
+  label: p4-ne-ny-child-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-disability:
+  label: p4-ne-ny-disability
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-eitc:
+  label: p4-ne-ny-eitc
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/credits/earned_income_credit.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-estimated-2026:
+  label: p4-ne-ny-estimated-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-fuel-2026:
+  label: p4-ne-ny-fuel-2026
+  publisher: New York Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pdf/2026/petrol/pt101_126.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-it214-2025:
+  label: p4-ne-ny-it214-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it214i_2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-it214-form-2025:
+  label: p4-ne-ny-it214-form-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it214_fill_in.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-itemized-2025:
+  label: p4-ne-ny-itemized-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it196i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-2026:
+  label: p4-ne-ny-pfl-2026
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-examples-2026:
+  label: Paid Family Leave
+  publisher: New York Paid Family Leave
+  vintage: "2026"
+  url: https://paidfamilyleave.ny.gov/2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-population-2025:
+  label: p4-ne-ny-population-2025
+  publisher: US Census Bureau
+  vintage: "2025"
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-resident-2025:
+  label: p4-ne-ny-resident-2025
+  publisher: New York Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-sales:
+  label: Find sales tax rates
+  publisher: New York DTF
+  vintage: current statutory general rate
+  url: https://www.tax.ny.gov/bus/st/rates.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-spill:
+  label: p4-ne-ny-spill
+  publisher: New York Office of the State Comptroller
+  vintage: "2025"
+  url: https://www.osc.ny.gov/files/about/pdf/oil-spill-annual-report-2025.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-star:
+  label: Types of STAR
+  publisher: New York Department of Taxation and Finance
+  vintage: 2026-27 school year
+  url: https://www.tax.ny.gov/pit/property/star/types.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-r2-ny-historic-instructions:
+  label: Instructions for Form IT-237 Claim for Historic Homeownership
+    Rehabilitation Credit
+  publisher: New York Department of Taxation and Finance
+  vintage: 2025 IT237 instructions, updated2025-12-12
+  url: https://www.tax.ny.gov/forms/current-forms/it/it237i.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-sales-2026:
+  label: January 1, 2026 population-weighted sales rates
+  publisher: Tax Foundation
+  vintage: 2026-01-01
+  url: https://taxfoundation.org/data/all/state/sales-tax-rates/
+  retrievedOn: 2026-12-02
+  publicationStatus: final

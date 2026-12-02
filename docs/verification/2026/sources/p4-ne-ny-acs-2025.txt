@@ -1,0 +1,31 @@
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+Retrieved: 2026-12-02
+SHA-256 of original: 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+Extraction: selected publisher rows; original exceeds fetch-source limit or API requires a key. NY state, first estimate E001, not margin of error; ACS1 2025.
+
+GEO_ID|B25077_E001|B25077_M001
+0400000US36|470900|5866
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25090.dat
+Retrieved: 2026-12-02
+SHA-256 of original: de416cf2b861cfe14e30ce1278a87d813fa30693450d7f6415e8e1b555a5ecd0
+Extraction: selected publisher rows; original exceeds fetch-source limit or API requires a key. NY state, first estimate E001, not margin of error; ACS1 2025.
+
+GEO_ID|B25090_E001|B25090_M001|B25090_E002|B25090_M002|B25090_E003|B25090_M003
+0400000US36|33388878200|401390358|19673057000|285477374|13715821300|299935840
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25082.dat
+Retrieved: 2026-12-02
+SHA-256 of original: 4db69c6f29eee4d7fe117c5c9dc054be8c1bf7f64cfb6ab29c8a6065b0b9a3c7
+Extraction: selected publisher rows; original exceeds fetch-source limit or API requires a key. NY state, first estimate E001, not margin of error; ACS1 2025.
+
+GEO_ID|B25082_E001|B25082_M001|B25082_E002|B25082_M002|B25082_E003|B25082_M003
+0400000US36|2737130199700|41856315780|1558870616600|30278535315|1178259583100|31477023341
+
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25064.dat
+Retrieved: 2026-12-02
+SHA-256 of original: 64d6cb88fb9760c558f4255e27e722cf2fccd3b901a062a7155849f460627886
+Extraction: selected publisher rows; original exceeds fetch-source limit or API requires a key. NY state, first estimate E001, not margin of error; ACS1 2025.
+
+GEO_ID|B25064_E001|B25064_M001
+0400000US36|1704|14

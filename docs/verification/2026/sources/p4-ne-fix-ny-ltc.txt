@@ -1,0 +1,27 @@
+Title: Long-term care insurance credit
+URL: https://www.tax.ny.gov/pit/credits/longterm_care_insurance_credit.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 49f337948617732a53617432e217b7672738f0888778e31c97a69f105be49003
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Long-term care insurance credit
+
+## Who is eligible?
+
+You're entitled to this nonrefundable credit if you or your business pays premiums for qualifying long-term care insurance policies.
+
+Note: Individual taxpayers (including nonresident and part-year resident taxpayers) may claim the credit only if the taxpayer’s New York adjusted gross income is less than $250,000.
+
+## How much is the credit?
+
+The allowable credit is 20% of the premiums paid during the tax year for the purchase of, or for continuing coverage under a qualifying long-term care insurance policy.
+
+Note: For individual taxpayers (including nonresident and part-year resident taxpayers) the credit amount cannot exceed $1,500.
+
+## Additional information
+
+- Form CT-249, Claim for Long-Term Care Insurance Credit, and its instructions (for corporations); or
+- Form IT-249, Claim for Long-Term Care Insurance Credit, and its instructions (for all others).
+
+Updated: November 22, 2024
