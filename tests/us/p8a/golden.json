@@ -84,6 +84,13 @@
   "round3": {
     "caSubtractedIncomeBoundaries": [
       {
+        "grossWages": 29999.996,
+        "premium": 0,
+        "income": 29999.996,
+        "spending": 7779.310344827586,
+        "salesTax": 699.36
+      },
+      {
         "grossWages": 32768.01,
         "premium": 2768.02,
         "income": 29999.99,

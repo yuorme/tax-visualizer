@@ -111,9 +111,9 @@ component clearing, missing home/worker/rate/cell/conversion data, dated fuel ga
 
 The model assumes full-year residence/work, adults under 65, and only ordinary covered wages. IRS table income
 is the sum of P5 federal income wages: there is no other AGI adjustment or specified nontaxable income in this
-launch household. Printed whole-dollar upper bounds include cents below the next band; selection first normalizes
-the summed nonnegative income to cents, then floors to whole dollars without interpolation. This removes binary
-subtraction/summation noise while keeping an income one cent below a cutoff in the lower band. Alaska's BLS grid
+launch household. Printed whole-dollar upper bounds include fractional dollars below the next band; selection adds
+an income-scaled floating-point epsilon, then floors to whole dollars without interpolation. This removes binary
+subtraction/summation noise while keeping fractional-cent income below a cutoff in the lower band. Alaska's BLS grid
 uses gross household wages before deductions, while both IRS-derived methods retain P5 income wages. Family size
 counts all listed dependents plus the adults. Missing cells stay missing; an entered spending amount can supply
 the missing base.
@@ -249,6 +249,25 @@ and state `missing` instead of `inapplicable` with unknown mileage. After the fi
 The original 27 goldens remain unchanged; `round3` adds four CA cases and nine numeric expected outputs,
 bringing totals to 31 cases and 104 numeric expectations (CA 18, NY 4, TX 3, AK 4, NH 2).
 Distinct evidence assertions also reject dropping exempt-period citations in an isolated mutation check.
+
+## Review fix round four
+
+Addresses the should-fix finding in the [round-three review](https://github.com/yuorme/tax-visualizer/pull/455#issuecomment-7358723427).
+Coder: Codex Sol (`gpt-6.1-sol`), effort `medium`.
+
+Cent rounding moved the $30,000 cutoff half a cent early. Selection now adds
+`Number.EPSILON * max(1, abs(tableIncome))` before whole-dollar flooring. Near $30,000 that tolerance is about
+$0.00000000000666, enough to correct the existing `29999.999999999996` subtraction result while preserving
+the reviewer's $29,999.996 wage, which is $0.004 below the boundary. The three prior cutoff goldens are unchanged.
+
+The added CA single-filer golden has $29,999.996 gross wages and zero premium deductions. Its income stays in
+the IRS $20,000–$29,999 band described above, so the independent calculation is $564 / .0725
+= $7,779.31034482758620689655 taxable spending; multiplying by .0899 gives exactly $699.36 sales tax.
+This adds one CA case and three numeric expectations: 32 total cases and 107 numeric expectations
+(CA 19, NY 4, TX 3, AK 4, NH 2). No existing golden input or expected value changes.
+
+Before the resolver change, the new regression failed with $8,786.206896551725 spending while the other
+48 targeted tests passed. Full validation runs after the final edits; the round-four PR comment records the result.
 
 ## Validation
 

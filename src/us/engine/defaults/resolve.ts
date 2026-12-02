@@ -93,8 +93,8 @@ function spending(
       : workers.status === "complete"
         ? workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0)
         : 0;
-  // Normalize currency to cents before flooring: wage subtraction can put an exact cutoff just below it.
-  const income = Math.floor(Math.round(tableIncome * 100) / 100);
+  // Correct binary arithmetic noise at whole-dollar cutoffs without rounding fractional-cent income.
+  const income = Math.floor(tableIncome + Number.EPSILON * Math.max(1, Math.abs(tableIncome)));
   const row = grid.rows.find(
     r =>
       income >= r.incomeFrom &&
