@@ -39,7 +39,7 @@ import { PUBLIC_PENSION_RESPONSIVE_STEPS, PUBLIC_PENSION_STEPS } from "./public-
 import { checkQuebecHealthFund } from "./qc-health-fund.mjs";
 import { checkQuebecSpouseSavings } from "./qc-line-431.mjs";
 import { COMPARISON_STEPS, DARK_CHILDCARE_STEP, RESPONSIVE_STEPS } from "./responsive.mjs";
-import { RETIREMENT_RESPONSIVE_STEPS, RETIREMENT_STEPS } from "./retirement.mjs";
+import { DARK_RETIREMENT_STEP, RETIREMENT_RESPONSIVE_STEPS, RETIREMENT_STEPS } from "./retirement.mjs";
 import { axeViolations, COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } from "./rules.mjs";
 import { SELF_EMPLOYMENT_RESPONSIVE_STEPS, SELF_EMPLOYMENT_STEPS } from "./self-employment.mjs";
 import { SENIOR_RESPONSIVE_STEPS, SENIOR_STEPS } from "./senior-income.mjs";
@@ -1484,7 +1484,7 @@ async function responsiveChecks() {
         DARK_CHILDCARE_STEP,
         focusRings,
         PORTFOLIO_RESPONSIVE_STEPS[0],
-        RETIREMENT_RESPONSIVE_STEPS[0],
+        DARK_RETIREMENT_STEP,
         SENIOR_SUPPLEMENT_RESPONSIVE_STEPS[0],
         SENIOR_SUPPLEMENT_RESPONSIVE_STEPS[2],
         ...CALCULATION_PENDING_STEPS,

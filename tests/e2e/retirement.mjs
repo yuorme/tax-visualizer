@@ -619,7 +619,7 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
   ],
   [
     "layout: the pension payable-from date shows only with a QPP stop, and #270's example shows $1,376 of QPP",
-    async p => {
+    async (p, scan) => {
       await load(p, { ...EXAMPLE, retirement: [{ ...EXAMPLE_ENTRY, qppStop: { year: null, month: 5 } }] });
       await open(p);
       const field = p.locator("#ret-qppPayableFrom-field");
@@ -639,19 +639,18 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       assert.ok(right <= width, `the payable date ends at ${right}, past ${width}`);
       assert.equal((await inspect(p)).scrollWidth <= width, true);
       const tip = p.getByRole("button", { name: "About the pension payable-from month", exact: true });
-      await tip.scrollIntoViewIfNeeded();
-      await settle(p);
-      await tip.focus();
+      await focusTooltip(p, tip);
       const text = await p.textContent("#tip");
       assert.match(text, /not the month the first payment arrives/);
       assert.match(text, /the following month/);
       const box = await p.locator("#tip").boundingBox();
       assert.ok(box.x >= 0 && box.x + box.width <= width, "tooltip fits width");
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
+      await scan("QPP payable-from date and tooltip");
       await p.keyboard.press("Escape");
       await tip.blur();
     },
-    { contrast: true },
+    { contrast: ["QPP payable-from date and tooltip"] },
   ],
   [
     "layout: the contribution-entry notice fits beside the results",
@@ -671,4 +670,16 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       await load(p);
     },
   ],
+];
+
+// Both mobile themes scan the elections and the payable-from field. Group the two dark states in one checkpoint.
+const [electionsName, elections, electionsScans] = RETIREMENT_RESPONSIVE_STEPS[0];
+const [, payableFrom, payableFromScans] = RETIREMENT_RESPONSIVE_STEPS[1];
+export const DARK_RETIREMENT_STEP = [
+  electionsName,
+  async (p, scan) => {
+    await elections(p, scan);
+    await payableFrom(p, scan);
+  },
+  { contrast: [...electionsScans.contrast, ...payableFromScans.contrast] },
 ];

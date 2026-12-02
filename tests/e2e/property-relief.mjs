@@ -672,7 +672,7 @@ export async function checkAtlanticRelief(p) {
   await settle(p);
 }
 
-/** #310: historical data, required special facts, ledger and persisted controls in every viewport/theme. */
+/** #310: historical data, required special facts, ledger and persisted controls at 375px in light mode. */
 export async function checkHistoricalRelief(p) {
   await seed(p, {
     year: 2019,
