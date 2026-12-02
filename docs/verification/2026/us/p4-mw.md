@@ -104,3 +104,16 @@ The resident form requires its 50-dollar tax table through $100,000; the publish
 Kansas DOR explicitly says local jurisdictions cannot impose income tax. Gasoline: 25.03 cents per gallon,
 including environmental assurance and inspection fees, excluding local tax. Individualized K-40H property-refund
 programs remain outside the first-release property-relief scope, rather than being presented as generic renter credits.
+
+## North Dakota
+
+Published 2026 ND-1ES brackets: 0%, 1.95%, 2.5%, with filing-status-specific thresholds. Federal taxable income
+is the starting point, preserving federal deduction elections. No state EITC is invented.
+The 2026 marriage-credit worksheet was not located: the 2025 worksheet's $81,036 joint-income threshold,
+$47,550 lower-earner offset, and $312 maximum are projected by the ratio 49,575/48,475 of the published
+2026/2025 single zero-band thresholds, rounded to dollars. This is explicitly an index proxy, not a published
+official factor or enacted 2026 credit amount. Replace the three projected values together with the final worksheet.
+The formula retains the two single-tax comparisons and joint-tax difference; a joint return alone is insufficient.
+Local income zero is an estimated inference from the state's comprehensive January 2026 local-tax inventory.
+Gasoline is 23 cents plus 0.025-cent inspection fee, or 23.025 cents per gallon. Individualized property-bill
+credits are not reapplied through the income return.

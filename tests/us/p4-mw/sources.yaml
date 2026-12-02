@@ -292,3 +292,38 @@ p4-mw-ks-exemption:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-nd-estimated:
+  label: Form ND-1ES 20265
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/software-developer/individual-income-forms/28709-form-nd-1es-2026%20final.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-book:
+  label: Individual Income Tax Return and Booklet 2025
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/forms/individual/2025-iit/2025-individual-income-tax-booklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-income:
+  label: Income Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-sales:
+  label: Sales and Use Tax
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sales-and-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-nd-local:
+  label: Local Taxes by Location Guideline
+  publisher: North Dakota Office of State Tax Commissioner
+  url: https://www.tax.nd.gov/sites/www/files/documents/guidelines/business/sales-use/local-taxes-by-location.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

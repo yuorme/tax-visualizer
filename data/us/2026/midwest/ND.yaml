@@ -1,0 +1,1278 @@
+# Tax year 2026 only. Program params are inputs for P6/P7, not implemented tax formulas.
+jurisdiction: US-ND
+name: North Dakota
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: nd-base
+        program: federal-taxable-income-with-modifications
+        stage: state-base
+        effective: &a1
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses: &a3
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-nd-income
+            - p4-mw-nd-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          starting-point: federal-taxable-income
+          section125: follows-federal-w2
+          traditional401k: follows-federal-w2
+          deduction-election: Matches the federal standard/itemized election and eligible federal deduction amounts; no
+            separate state personal exemption for ordinary wages.
+          additional-personal-exemption:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-nd-income
+                - p4-mw-nd-estimated
+              vintage: "2026"
+              basis: published
+              estimated: false
+  schedule:
+    status: available
+    programs:
+      - id: nd-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - single
+        evidence: &a2
+          sources:
+            - p4-mw-nd-estimated
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 49575
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 250400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - head-of-household
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 66400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 277600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 82800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 304850
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+      - id: nd-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective: *a1
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a2
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 41400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.0195
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+            - fields:
+                from:
+                  status: available
+                  value: 152425
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+                rate:
+                  status: available
+                  value: 0.025
+                  unit: fraction
+                  evidence:
+                    sources:
+                      - p4-mw-nd-estimated
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
+          tax-table-rule: Final return uses 50-dollar bands below $100,000; 2026 estimated schedules are exact outside
+            the table. The 2025 table is evidence of rule shape, not a 2026 indexed table.
+  credits:
+    status: available
+    programs:
+      - id: nd-marriage-credit
+        program: nd-marriage-penalty-worksheet
+        stage: state-credit
+        effective: *a1
+        filingStatuses:
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-mw-nd-book
+            - p4-mw-nd-estimated
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
+            offset $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band thresholds,
+            49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index, not a
+            claimed final 2026 credit publication.
+        params:
+          joint-taxable-income-above:
+            status: available
+            value: 82875
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-nd-book
+                - p4-mw-nd-estimated
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
+                offset $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band thresholds,
+                49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index, not a
+                claimed final 2026 credit publication.
+          lower-spouse-qualified-income-above:
+            status: available
+            value: 48629
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-nd-book
+                - p4-mw-nd-estimated
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
+                offset $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band thresholds,
+                49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index, not a
+                claimed final 2026 credit publication.
+          maximum:
+            status: available
+            value: 319
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-nd-book
+                - p4-mw-nd-estimated
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
+                offset $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band thresholds,
+                49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index, not a
+                claimed final 2026 credit publication.
+          refundable: false
+          calculation: When both eligibility thresholds are exceeded, subtract the lower-spouse offset from that spouse
+            qualified income. Compute single schedule tax on that excess and on joint taxable income minus
+            that excess. Credit is positive joint schedule tax less the sum of those two single taxes, limited
+            by cap and remaining liability.
+          qualified-income: For supported wage households, each spouse taxable W-2 wages; follows federal wage
+            exclusions. No pension/self-employment facts assumed.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: nd-federal-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective: *a1
+        filingStatuses: *a3
+        evidence: *a4
+        params:
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-nd-income
+                - p4-mw-nd-estimated
+              vintage: "2026"
+              basis: published
+              estimated: false
+employeePayroll:
+  status: available
+  programs:
+    - id: nd-other-worker-payroll
+      program: verified-zero
+      stage: employee-payroll
+      effective: *a1
+      filingStatuses: *a3
+      evidence:
+        sources:
+          - p4-mw-ui-financing
+          - p4-mw-ui-2026
+          - p4-mw-leave-inventory
+        vintage: 2025; 2026; undated
+        basis: carry-forward
+        estimated: true
+        derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+          ND. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+          excluded.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-ui-financing
+              - p4-mw-ui-2026
+              - p4-mw-leave-inventory
+            vintage: 2025; 2026; undated
+            basis: carry-forward
+            estimated: true
+            derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
+              ND. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
+              excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: nd-income-return-housing-credit
+      program: verified-zero
+      stage: housing-credit
+      effective: *a1
+      filingStatuses: *a3
+      evidence:
+        sources:
+          - p4-mw-nd-book
+        vintage: "2025"
+        basis: carry-forward
+        estimated: true
+        derivation: No generic housing credit on the wage income return. Primary-residence credit is a property-bill
+          program, already-relieved bills must not receive it again; individualized property relief outside
+          launch supported credit rules.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-mw-nd-book
+            vintage: "2025"
+            basis: carry-forward
+            estimated: true
+            derivation: No generic housing credit on the wage income return. Primary-residence credit is a property-bill
+              program, already-relieved bills must not receive it again; individualized property relief
+              outside launch supported credit rules.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: &a5
+      sources:
+        - p4-mw-nd-local
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: January 2026 state-administered local tax inventory lists sales/use/gross-receipts, lodging and
+        vehicle rental taxes, and no wage-income levy. Infer zero county/city employee income tax for the
+        ordinary wage household; not a prohibition on all local taxes.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a5
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence: *a5
+sales:
+  stateRate:
+    status: available
+    value: 5
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-nd-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 2.09
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1, 2026 population-weighted local component, as printed; precision retained.
+  combinedRate:
+    status: available
+    value: 7.09
+    unit: percent
+    evidence:
+      sources:
+        - p4-mw-sales-2026
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
+        during 2026 are not reweighted. Published rounding can differ from state plus printed local.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.05. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-mw-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.05. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-mw-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.05
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 284
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 330
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 362
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 386
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 406
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 435
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 391
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 455
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 498
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 531
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 560
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 599
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 444
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 516
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 565
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 602
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 634
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 679
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 488
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 567
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 619
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 662
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 697
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 745
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 526
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 611
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 668
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 714
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 752
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 804
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 561
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 650
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 712
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 760
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 799
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 856
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 591
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 686
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 751
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 801
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 843
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 903
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 619
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 718
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 786
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 839
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 884
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 945
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 646
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 748
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 820
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 874
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 920
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 985
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 679
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 788
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 862
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 920
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 969
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1037
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 724
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 839
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 918
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 980
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1031
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1104
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 764
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 886
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 969
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1034
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1089
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1165
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 800
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 928
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1016
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1084
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1140
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1220
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 835
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 968
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1058
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1129
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1188
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1271
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 869
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1008
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1103
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1176
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1238
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1325
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 907
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1051
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1150
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1227
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1291
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1381
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 941
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1091
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1193
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1274
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1340
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1434
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 974
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1129
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1235
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1317
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1386
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1484
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1162
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1346
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1472
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1570
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1651
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1767
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 611825400
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 69589272800
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 281700
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1071
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 611825400 / 69589272800; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-mw-acs-housing-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.008791949899496578
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 590836
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 8108406400 miles/year."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 8108406400
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 8108406400 miles/year. Divide 8108406400 by 590836 licensed
+        drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-mw-fhwa-drivers-2024
+        - p4-mw-fhwa-vm2-2024
+        - p4-mw-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13723.61602881341
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective: *a1
+        rate:
+          status: available
+          value: 0.23025
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-mw-eia-2026-1
+              - p4-mw-eia-2026-2
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Both EIA snapshots: 23-cent gasoline excise plus 0.025-cent inspection = 23.025 cents per US
+              gallon; no general sales tax."
