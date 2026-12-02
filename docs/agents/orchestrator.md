@@ -31,8 +31,9 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows. Mechanical fixes (wrapping, citations,
-  wording, index rows) go to a fresh session of the same agent and model at `medium`, since a resume reloads it all.
+- Send review findings back to the author's session where the tool allows, until its running total passes 400k
+  tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
+  fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Keep fix rounds on the pull request's validation path. For Markdown-only pull requests, file nits in other file
   types as follow-up issues or drop them.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.

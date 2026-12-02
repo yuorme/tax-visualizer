@@ -21,6 +21,8 @@ Steps:
    - Every new/changed engine rule path has golden coverage in this PR, with independently checked expectations
      and material boundaries; passing old fixtures or capturing engine output alone does not establish coverage.
    - New data years have reference tests from outside sources.
+   - Findings in data the engine doesn't use yet (flagged not modelled) are should-fix, never blocking, unless a
+     value is plainly wrong; the pull request that first uses them reviews them in full (Milestone 10 retro).
 4. Spot-check any new or changed figures against their listed sources where you can, using the cached text in
    `docs/verification/<year>/sources/` first. For a data year, check each value the pull request's year-diff
    output flags.
