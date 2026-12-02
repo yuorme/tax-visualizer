@@ -65,8 +65,9 @@ re-review. CA, TX and NY were re-checked before the pilot was pinned.
 MW) per region. Examples: NY's medical floor at 7.5% instead of 10%, Iowa school surtaxes stale in 105 of 324
 districts, CalEITC figures differing from FTB's published 2026 manual, Pennsbury residents charged the non-resident
 rate. Of the 9 follow-up regional and federal rounds, 2 requested changes only in entries the engine won't use at
-launch (#446 rounds 3 and 4), costing about 0.11M review tokens plus their fix rounds. The other follow-ups also
-found modelled errors or a launch flag (#445's DC Calculation J, worth up to $1,396).
+launch (#446 rounds 3 and 4); together with their fix rounds they added two review cycles to the federal data. Of
+the other seven, five found modelled errors or a launch flag (#445's DC Calculation J saved $1,396 in the reviewed
+example) and two approved pilot integration (#444, #442).
 
 **Post-merge defects:** none found yet for #438–#441.
 
@@ -101,6 +102,6 @@ collector's local check missed.
 2. **Fresh sessions past 400k tokens** (resumed fix rounds cost 0.5–1.2M; fresh ones 0.12–0.18M).
    `docs/agents/orchestrator.md` now sends findings to the author's session only until it passes 400k tokens,
    merged into the existing mechanical-fix rule.
-3. **Stored-only data never blocks** (2 of 9 follow-up rounds, about 0.11M review tokens, were driven only by it).
+3. **Stored-only data never blocks** (2 of 9 follow-up rounds were driven only by it).
    `docs/agents/reviewer.md` now lists findings in not-yet-modelled entries as deferred unless a value is plainly
    wrong: they don't block approval, and the pull request that first uses that data must resolve them.
