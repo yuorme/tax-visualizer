@@ -1,0 +1,26 @@
+{
+  "country": "US",
+  "year": 2026,
+  "home": "US-TX",
+  "residenceAndWork": "full-year-same-jurisdiction",
+  "employment": "ordinary-covered-private-sector",
+  "filingUnit": {
+    "filingStatus": "married-filing-jointly",
+    "eligibleForFilingStatus": true,
+    "adults": [
+      { "id": "a", "age": 37, "eligibleSsn": true, "grossAnnualWages": 100 },
+      { "id": "b", "age": 35, "eligibleSsn": true, "grossAnnualWages": 50, "annualHealthPremium": 0 }
+    ],
+    "dependents": []
+  },
+  "tenure": "owner",
+  "household": { "annualTaxableSpending": 0 },
+  "homeOverrides": {
+    "home": "US-TX",
+    "year": 2026,
+    "annualPropertyBill": 0,
+    "combinedSalesPercent": 0,
+    "countyEffectivePercentOfGross": 0,
+    "cityEffectivePercentOfGross": 0
+  }
+}

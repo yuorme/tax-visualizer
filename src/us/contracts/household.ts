@@ -1,0 +1,135 @@
+import { z } from "zod";
+import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
+
+const workerSchema = z.strictObject({
+  id: z.string().min(1),
+  age: nonnegativeSchema.int().max(64),
+  eligibleSsn: z.boolean(),
+  grossAnnualWages: nonnegativeSchema,
+  // Omitted means default. Explicit zero is an entry, even when the default is zero too.
+  annualHealthPremium: nonnegativeSchema.optional(),
+  healthPremiumTreatment: z.enum(["section125", "after-tax"]).optional(),
+  traditional401kAnnual: nonnegativeSchema.optional(),
+  roth401kAnnual: nonnegativeSchema.optional(),
+});
+
+export const filingUnitSchema = z
+  .strictObject({
+    filingStatus: filingStatusSchema,
+    // Eligibility is entered explicitly; a Canadian marital status cannot select US joint filing.
+    eligibleForFilingStatus: z.literal(true),
+    defaultPremiumPayerId: z.string().min(1).optional(),
+    adults: z.array(workerSchema).min(1).max(2),
+    dependents: z.array(
+      z.strictObject({
+        id: z.string().min(1),
+        age: nonnegativeSchema.int(),
+        eligibleSsn: z.boolean(),
+        monthsInHome: nonnegativeSchema.int().max(12),
+        relationship: z.enum(["child", "stepchild", "foster-child", "sibling", "descendant", "other"]),
+        fullTimeStudent: z.boolean(),
+        permanentlyDisabled: z.boolean(),
+        eitcQualifyingChild: z.boolean(),
+        childTaxCreditQualifyingChild: z.boolean(),
+        otherDependentCreditEligible: z.boolean(),
+      }),
+    ),
+  })
+  .superRefine((u, ctx) => {
+    const requiredAdults = u.filingStatus === "married-filing-jointly" ? 2 : 1;
+    if (u.adults.length !== requiredAdults)
+      ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
+    const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
+    if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["defaultPremiumPayerId"],
+        message: "premium payer must be an adult in this filing unit",
+      });
+    }
+  });
+export type FilingUnit = z.infer<typeof filingUnitSchema>;
+
+export const householdEntriesSchema = z.strictObject({
+  annualTaxableSpending: nonnegativeSchema.optional(),
+  homeValue: nonnegativeSchema.optional(),
+  monthlyQualifyingRent: nonnegativeSchema.optional(),
+  qualifyingRentMonths: nonnegativeSchema.int().max(12).optional(),
+  annualMiles: nonnegativeSchema.optional(),
+  litresPer100Km: nonnegativeSchema.optional(),
+  annualMortgageInterest: nonnegativeSchema.optional(),
+  annualCharitableGifts: nonnegativeSchema.optional(),
+  annualUnreimbursedMedical: nonnegativeSchema.optional(),
+});
+
+export const homeOverridesSchema = z
+  .strictObject({
+    home: jurisdictionSchema,
+    year: taxYearSchema,
+    annualPropertyBill: nonnegativeSchema.optional(),
+    propertyReliefAlreadyIncluded: z.boolean().optional(),
+    combinedSalesPercent: percentSchema.optional(),
+    countyEffectivePercentOfGross: percentSchema.optional(),
+    cityEffectivePercentOfGross: percentSchema.optional(),
+  })
+  .superRefine((o, ctx) => {
+    if (
+      o.home === "US-DC" &&
+      (o.countyEffectivePercentOfGross !== undefined || o.cityEffectivePercentOfGross !== undefined)
+    ) {
+      ctx.addIssue({ code: "custom", message: "DC has no county/city override" });
+    }
+    if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
+      ctx.addIssue({ code: "custom", message: "property relief flag requires an actual bill" });
+    }
+  });
+
+export const scenarioSchema = z
+  .strictObject({
+    country: z.literal("US"),
+    year: taxYearSchema,
+    home: jurisdictionSchema,
+    residenceAndWork: z.literal("full-year-same-jurisdiction"),
+    employment: z.literal("ordinary-covered-private-sector"),
+    filingUnit: filingUnitSchema,
+    tenure: z.enum(["owner", "renter"]),
+    household: householdEntriesSchema,
+    homeOverrides: homeOverridesSchema.optional(),
+  })
+  .superRefine((s, ctx) => {
+    if (s.homeOverrides && (s.homeOverrides.home !== s.home || s.homeOverrides.year !== s.year)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["homeOverrides"],
+        message: "overrides must match the saved home and year",
+      });
+    }
+    if (s.tenure === "renter" && s.homeOverrides?.annualPropertyBill !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["homeOverrides", "annualPropertyBill"],
+        message: "renter has no direct owner bill",
+      });
+    }
+  });
+export type UsScenario = z.infer<typeof scenarioSchema>;
+
+/** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
+export function parseScenario(raw: unknown): UsScenario {
+  return scenarioSchema.parse(raw);
+}
+
+/** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */
+export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsScenario {
+  const valid = scenarioSchema.parse(scenario);
+  if (valid.home === home) return valid;
+  const { homeOverrides: _discarded, ...rest } = valid;
+  return scenarioSchema.parse({ ...rest, home });
+}
+
+/** An integrator calls this per bar; destination and region changes must not mutate the saved scenario. */
+export function overridesFor(scenario: UsScenario, jurisdiction: UsScenario["home"]) {
+  const valid = scenarioSchema.parse(scenario);
+  return valid.home === jurisdiction ? valid.homeOverrides : undefined;
+}

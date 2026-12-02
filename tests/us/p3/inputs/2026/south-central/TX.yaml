@@ -1,0 +1,58 @@
+jurisdiction: US-TX
+name: Texas (synthetic contract fixture)
+year: 2026
+incomeTax:
+  base: { status: missing, reason: Base is deferred to P6a }
+  schedule:
+    status: available
+    programs:
+      - id: fixture-schedule
+        program: verified-zero
+        stage: state-schedule
+        effective: { from: "2026-01-01", through: "2026-12-31" }
+        filingStatuses: [single, head-of-household, married-filing-jointly]
+        evidence: &evidence
+          sources: [fixture]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          amount: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  credits: { status: missing, reason: Credit implementation is deferred to P6c }
+  federalSubtraction: { status: missing, reason: Subtraction implementation is deferred to P6d }
+employeePayroll: { status: missing, reason: Payroll is deferred to P7 }
+housingCredits: { status: missing, reason: Housing credits are deferred to P6c }
+localIncome:
+  status: available
+  countyEffectivePercentOfGross: { status: available, value: 0, unit: percent, evidence: *evidence }
+  cityEffectivePercentOfGross: { status: available, value: 0, unit: percent, evidence: *evidence }
+  basicEffectivePercentOfGross: { status: available, value: 0, unit: percent, evidence: *evidence }
+sales:
+  stateRate: { status: missing, unit: percent, reason: Not provided }
+  weightedLocalRate: { status: missing, unit: percent, reason: Not provided }
+  combinedRate: { status: missing, unit: percent, reason: Not provided }
+  spending:
+    method: irs-state-cell
+    evidence: &carried
+      sources: [fixture]
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Synthetic earlier-edition cells and heading rate carried together for this fixture.
+    incomeUnit: USD/year
+    familySizeUnit: count
+    valueUnit: USD/year
+    headingRate: { status: available, value: 0.05, unit: fraction, evidence: *carried }
+    rows:
+      - { incomeFrom: 0, incomeThrough: null, familySizeFrom: 1, familySizeThrough: null, value: 600 }
+housing:
+  medianOwnerValue: { status: missing, unit: USD, reason: Not provided }
+  ownerEffectiveRate: { status: missing, unit: fraction, reason: Not provided }
+  aggregateOwnerTaxes: { status: missing, unit: USD/year, reason: Not provided }
+  aggregateOwnerValue: { status: missing, unit: USD, reason: Not provided }
+  monthlyGrossRent: { status: missing, unit: USD/month, reason: Not provided }
+driving:
+  milesPerDriver: { status: missing, unit: miles/driver/year, reason: Not provided }
+  lightDutyMiles: { status: missing, unit: miles/year, reason: Not provided }
+  licensedDrivers: { status: missing, unit: count, reason: Not provided }
+  gasoline: { status: missing, reason: Not provided }
