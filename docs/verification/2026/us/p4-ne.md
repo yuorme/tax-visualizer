@@ -129,6 +129,19 @@ for later support. This can overstate low-income owner burden. NH's spending fal
 script over all 46 positive-rate donor jurisdictions, using each 2025 IRS cell divided by its own heading rate,
 weighted by Vintage 2025 Census population. It averages implied spending, not tax amounts, over 114 matching cells.
 
+## Rhode Island
+
+Final inflation advisory ADV 2025-22 supplies 2026 standard deductions, $5,250 exemptions, the $261,000–$290,800
+phaseout in $7,450 steps and all three uniform brackets (top 5.99%). The enacted high-income surtax starts in
+2027 and is excluded. Current statute supplies refundable 16% federal EITC. The resident instructions and RI1040H
+posted in November are visibly **draft**, and registry/evidence preserve that status. Their wage-base, care-credit
+and housing-eligibility descriptions are estimated pending final forms; ordinary under65 non-disabled adults
+cannot claim RI1040H. Schedule use below the tax-table cutoff is an estimated fallback.
+
+DLT's 2026 quick reference gives combined TDI/TCI at 1.1% on $100,000 per worker, derived $1,100 cap, and explicitly
+zero employee UI. TCI is not charged a second time. Covered gross wages conservatively approximate the payroll
+base until Section125 exclusions are verified. An official statewide local-income zero remains unverified.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations

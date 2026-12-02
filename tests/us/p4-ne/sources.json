@@ -462,5 +462,53 @@
     "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-ri-rates-2026": {
+    "label": "2025 Inflation Adjustments",
+    "publisher": "Rhode Island Division of Taxation",
+    "vintage": "2026",
+    "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2025-11/ADV_2025_22_Inflation_Adjustments.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ri-resident-2026": {
+    "label": "2026 1040R Instructions_112026_Layout 1",
+    "publisher": "Rhode Island Division of Taxation",
+    "vintage": "2026",
+    "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040R%20Instructions_112026_b.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "draft"
+  },
+  "p4-ne-ri-housing-2026": {
+    "label": "2026 1040H_Layout 1",
+    "publisher": "Rhode Island Division of Taxation",
+    "vintage": "2026",
+    "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%201040H_bd.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "draft"
+  },
+  "p4-ne-ri-income-law": {
+    "label": "Title 44 Taxation",
+    "publisher": "Rhode Island General Assembly",
+    "vintage": "current statute",
+    "url": "https://webserver.rilegislature.gov/Statutes/TITLE44/44-30/44-I/44-30-2.6.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ri-payroll-2026": {
+    "label": "UNEMPLOYMENT TDI/TCI",
+    "publisher": "Rhode Island Department of Labor and Training",
+    "vintage": "2026",
+    "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-12/FINAL%202026%20Quick%20Reference.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ri-acs-2025": {
+    "label": "ACS1 2025 Rhode Island housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }
