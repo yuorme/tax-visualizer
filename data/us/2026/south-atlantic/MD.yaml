@@ -1,0 +1,4086 @@
+# 2026 only. Sources are staged in tests/us/p4-sa/sources.json for P4-fed integration.
+# Formula program IDs describe collected rule shapes; P6/P7 implement them.
+jurisdiction: US-MD
+name: Maryland
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: md-resident-base
+        program: md-resident-base-v1
+        stage: state-base
+        effective: &a3
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a2
+          sources:
+            - p4-sa-md-return
+            - p4-sa-md-phaseout
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Resident form structural parameters and enacted itemized phaseout carried to2026; fixed nonindexed
+            amounts unchanged.
+        filingStatuses: &a5
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-income: federal-adjusted-gross-income
+          section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
+          traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
+          roth401k-treatment: no deduction
+          national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
+            deduction-election inputs; do not duplicate national constants.
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 3400
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-sa-md-deduction-law
+                    - p4-sa-bls-chained-cpi
+                  vintage: "2025"
+                  basis: derived
+                  estimated: true
+                  derivation: "2026 IRC 1(f)(3) September-August C-CPI means: 177.2058333333 / 173.0158333333 = 1.0242174367.
+                    Increase each 2025 amount separately and floor the INCREASE to $50: 3350 + 50 = 3400; 6700
+                    + 150 = 6850. Single $3400 independently confirmed by 2026 MW507."
+              head-of-household:
+                status: available
+                value: 6850
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 6850
+                unit: USD/year
+                evidence: *a1
+              married-filing-separately:
+                status: available
+                value: 3400
+                unit: USD/year
+                evidence: *a1
+          exemption-bands:
+            fields:
+              single-and-separate:
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 3200
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 100000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 1600
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 125000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 800
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 150000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+              joint-and-head:
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 3200
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 150000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 1600
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 175000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 800
+                      unit: USD/year
+                      evidence: *a2
+                - fields:
+                    agi-above:
+                      status: available
+                      value: 200000
+                      unit: USD/year
+                      evidence: *a2
+                    per-person:
+                      status: available
+                      value: 0
+                      unit: USD/year
+                      evidence: *a2
+          two-income-subtraction-cap:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *a2
+          two-income-subtraction-rule: Joint return, lesser spouse qualifying income, capped at stated amount.
+            Exemptions include taxpayer, spouse and eligible dependents.
+          deduction-election: May use state standard despite federal itemization; itemize only with federal itemization.
+            Remove state/local income taxes. Reduce otherwise allowed itemization by phaseout; floor at zero.
+            No assumed 80% cap.
+          itemized-phaseout-rate:
+            status: available
+            value: 7.5
+            unit: percent
+            evidence: *a2
+          itemized-phaseout-threshold:
+            fields:
+              single:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence: *a2
+  schedule:
+    status: available
+    programs:
+      - id: md-single-schedule
+        program: md-single-schedule-v1
+        stage: state-schedule
+        effective: *a3
+        evidence: &a4
+          sources:
+            - p4-sa-md-withholding
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 3
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4.75
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 125000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.25
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 250000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.75
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 500000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.25
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 1000000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a4
+      - id: md-joint-head-schedule
+        program: md-joint-head-schedule-v1
+        stage: state-schedule
+        effective: *a3
+        evidence: *a4
+        filingStatuses:
+          - head-of-household
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 2
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 3
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 2000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 3000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 4.75
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 175000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.25
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 225000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.5
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 300000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 5.75
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 600000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.25
+                  unit: percent
+                  evidence: *a4
+            - fields:
+                from:
+                  status: available
+                  value: 1200000
+                  unit: USD/year
+                  evidence: *a4
+                rate:
+                  status: available
+                  value: 6.5
+                  unit: percent
+                  evidence: *a4
+  credits:
+    status: available
+    programs:
+      - id: md-eitc-reconciliation
+        program: md-eitc-reconciliation-v1
+        stage: state-credit
+        effective: *a3
+        evidence: *a2
+        filingStatuses: *a5
+        params:
+          nonrefundable-federal-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a2
+          refundable-federal-percent:
+            status: available
+            value: 45
+            unit: percent
+            evidence: *a2
+          unmarried-childless-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a2
+          rule: Unmarried single/HOH without qualifying child use 100%; married with or without children use 50%
+            nonrefundable and 45% refundable threshold. Nonrefundable credit=min(state pre-credit tax,
+            eligible federal fraction). Refundable amount=max(0, refundable fraction*federal EITC - state
+            PRE-CREDIT tax), only after worksheet eligibility. Never subtract state tax after nonrefundable
+            credit in the refundable formula. Local EITC is separate and not added to state credit. No
+            minimum-age restriction for otherwise eligible childless taxpayer.
+      - id: md-poverty-credit
+        program: md-poverty-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: *a2
+        filingStatuses: *a5
+        params:
+          earned-income-percent:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a2
+          poverty-first-person:
+            status: available
+            value: 15960
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          poverty-additional-person:
+            status: available
+            value: 5680
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sa-poverty
+              vintage: "2026"
+              basis: published
+              estimated: false
+          rule: If both federal AGI and earned income are below family poverty threshold, credit=min(5% earned income,
+            state tax remaining after nonrefundable EITC). 2026 poverty table derived from HHS, not the
+            obsolete 2025 form table.
+      - id: md-child-credit
+        program: md-child-credit-v1
+        stage: state-credit
+        effective: *a3
+        evidence: *a2
+        filingStatuses: *a5
+        params:
+          per-child:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a2
+          income-phaseout-start:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence: *a2
+          phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a2
+          reduction-per-step-per-child:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          ordinary-age-under:
+            status: available
+            value: 6
+            unit: years
+            evidence: *a2
+          disabled-age-under:
+            status: available
+            value: 17
+            unit: years
+            evidence: *a2
+          refundable: true
+          rule: "Each eligible child: reduce $500 by $50 per commenced $1000 of federal AGI above $15000, floor zero;
+            child under 6 or qualifying disabled child under 17."
+      - id: md-dependent-care-default
+        program: md-dependent-care-default-v1
+        stage: state-credit
+        effective: *a3
+        evidence: &a6
+          sources:
+            - p4-sa-collection-assumptions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Authorized common-case collection assumptions; see the verification note. Values are explicit
+            estimates, not verified absence of a program.
+        filingStatuses: *a5
+        params:
+          eligible-expenses-default:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a6
+          explanation: No care-expense/subsidy inputs; conservative zero for both care credit and dependent-care
+            subtraction. This is not a verified zero statutory benefit.
+  federalSubtraction:
+    status: available
+    programs:
+      - id: md-no-federal-tax-subtraction
+        program: md-no-federal-tax-subtraction-v1
+        stage: state-federal-subtraction
+        effective: *a3
+        evidence: &a7
+          sources:
+            - p4-sa-md-return
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Resident deduction/subtraction inventory contains no deduction for federal income tax in the
+            scoped ordinary wage calculation; assume zero, not a deduction inferred from federal SALT.
+        filingStatuses: *a5
+        params:
+          annual-amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a7
+          explanation: No federal income-tax subtraction in ordinary resident wage route.
+employeePayroll:
+  status: available
+  programs:
+    - id: md-no-2026-famli-contribution
+      program: md-no-2026-famli-contribution-v1
+      stage: employee-payroll
+      effective: *a3
+      evidence: &a8
+        sources:
+          - p4-sa-md-leave
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a5
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a8
+        explanation: Contributions begin January1,2027; no2026 employee FAMLI liability.
+housingCredits:
+  status: available
+  programs:
+    - id: md-homeowners-credit
+      program: md-homeowners-credit-v1
+      stage: housing-credit
+      effective: *a3
+      evidence: &a9
+        sources:
+          - p4-sa-md-owner-credit
+          - p4-sa-md-renter-credit
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a5
+      params:
+        household-income-cap:
+          status: available
+          value: 60000
+          unit: USD/year
+          evidence: *a9
+        net-assets-cap:
+          status: available
+          value: 200000
+          unit: USD/year
+          evidence: *a9
+        taxed-assessment-cap:
+          status: available
+          value: 300000
+          unit: USD/year
+          evidence: *a9
+        income-contribution-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence: *a9
+              rate:
+                status: available
+                value: 0
+                unit: percent
+                evidence: *a9
+          - fields:
+              from:
+                status: available
+                value: 8000
+                unit: USD/year
+                evidence: *a9
+              rate:
+                status: available
+                value: 4
+                unit: percent
+                evidence: *a9
+          - fields:
+              from:
+                status: available
+                value: 12000
+                unit: USD/year
+                evidence: *a9
+              rate:
+                status: available
+                value: 6.5
+                unit: percent
+                evidence: *a9
+          - fields:
+              from:
+                status: available
+                value: 16000
+                unit: USD/year
+                evidence: *a9
+              rate:
+                status: available
+                value: 9
+                unit: percent
+                evidence: *a9
+        unknown-asset-eligibility-default: false
+        default-policy: Conservatively ineligible where asset facts are unavailable. Program reduces bill; avoid
+          subtracting twice if using actual net property bill or ACS effective owner rate.
+    - id: md-renters-credit
+      program: md-renters-credit-v1
+      stage: housing-credit
+      effective: *a3
+      evidence: *a9
+      filingStatuses: *a5
+      params:
+        maximum:
+          status: available
+          value: 1000
+          unit: USD/year
+          evidence: *a9
+        rent-property-tax-percent:
+          status: available
+          value: 15
+          unit: percent
+          evidence: *a9
+        unknown-subsidy-eligibility-default: false
+        under-sixty-eligibility: Dependent under18 in household and prior-year household income under applicable
+          poverty guideline; not public/subsidized housing; additional tests in application.
+        default-policy: "Gross ACS rent is a proxy and may contain utilities. No rent/subsidy/asset breakdown:
+          conservatively assume not eligible until supported; max is not automatic credit."
+localIncome:
+  basicEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-local-assumptions
+        - p4-sa-md-withholding
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 2.829008737131399
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-sa-local-assumptions
+        vintage: "2026"
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-local-assumptions
+        - p4-sa-md-withholding
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 0.2655047270007551
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 6265347. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-sa-census-counties
+        - p4-sa-local-assumptions
+        - p4-sa-md-withholding
+      vintage: 2025; 2026
+    status: available
+    unit: percent
+    value: 2.563504010130644
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-001
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-001
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 66848
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1890.96
+        id: md-003
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                  Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No
+                  benchmark credit; full-year resident worker."
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1890.96
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                  Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No
+                  benchmark credit; full-year resident worker. Period liability 1890.96 / gross 75000 × 100."
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.52128
+            evidence:
+              basis: derived
+              derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                Maryland taxable income 68400. Anne Arundel marginal: 50000*0.027 + 18400*0.0294. No benchmark
+                credit; full-year resident worker."
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-003
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 603380
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-005
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-005
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 847650
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-009
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-009
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 94484
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-011
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-011
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 34116
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2072.52
+        id: md-013
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2072.52
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker. Period
+                  liability 2072.52 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.76336
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-013
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 176677
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1874.16
+        id: md-015
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1874.16
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker. Period
+                  liability 1874.16 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.49888
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0274. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-015
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 107131
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2072.52
+        id: md-017
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2072.52
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker. Period
+                  liability 2072.52 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.76336
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0303. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-017
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 176593
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2257.2000000000003
+        id: md-019
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2257.2000000000003
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker. Period
+                  liability 2257.2000000000003 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 3.0096000000000003
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-019
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 33628
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2024.64
+        id: md-021
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                  Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income
+                  band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker."
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2024.64
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                  Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income
+                  band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker.
+                  Period liability 2024.64 / gross 75000 × 100."
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.69952
+            evidence:
+              basis: derived
+              derivation: "Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give
+                Maryland taxable income 68400. Frederick selects 2.96% of all taxable income at this income
+                band, not marginal brackets: 68400*0.0296. No benchmark credit; full-year resident worker."
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-021
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 302883
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1812.6
+        id: md-023
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1812.6
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker. Period
+                  liability 1812.6 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.4168
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0265. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-023
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 28370
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2093.04
+        id: md-025
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2093.04
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker. Period
+                  liability 2093.04 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.79072
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0306. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-025
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 266446
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-027
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-027
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 339183
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2257.2000000000003
+        id: md-029
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2257.2000000000003
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker. Period
+                  liability 2257.2000000000003 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 3.0096000000000003
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.033. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-029
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 19565
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-031
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-031
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 1074582
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-033
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-033
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 970374
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-035
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-035
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 54448
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-037
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-037
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 116692
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-039
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-039
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 24973
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1641.6000000000001
+        id: md-041
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1641.6000000000001
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker. Period
+                  liability 1641.6000000000001 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.1888
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.024. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-041
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 38238
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2017.8
+        id: md-043
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2017.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker. Period
+                  liability 2017.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.6904
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0295. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-043
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 157731
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        id: md-045
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-045
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 106899
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 1539
+        id: md-047
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 1539
+            component: county
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker. Period
+                  liability 1539 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.052
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.0225. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-047
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 54459
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 2188.8
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: md-510
+        levies:
+          - annualTaxAtBenchmark:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 2188.8
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence:
+                basis: derived
+                derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                  taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker. Period
+                  liability 2188.8 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-sa-local-assumptions
+                  - p4-sa-md-withholding
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 2.9184
+            evidence:
+              basis: derived
+              derivation: Single gross 75000, no salary reductions, standard deduction 3400 and exemption 3200 give Maryland
+                taxable income 68400. 68400 * 0.032. No benchmark credit; full-year resident worker.
+              estimated: true
+              sources:
+                - p4-sa-local-assumptions
+                - p4-sa-md-withholding
+              vintage: "2026"
+            id: md-510
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Maryland taxable net income after the state deduction and exemptions. Baltimore City is assigned
+                to city only.
+              kind: state-taxable-income
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6265347. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-sa-census-counties
+              - p4-sa-local-assumptions
+              - p4-sa-md-withholding
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 569997
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-sa-census-counties
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 6265347
+  status: available
+sales:
+  stateRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-md-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January1,2026 population-weighted local sales component, published January20.
+        Survey-weighted default held for2026; Virginia mandatory1%local levy is included in5.3%state component
+        by publisher convention.
+  combinedRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-sa-sales-defaults
+      vintage: "2026"
+      basis: published
+      estimated: false
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.06. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-sa-irs-cells
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.06. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-sa-irs-cells
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.06
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 301
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 350
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 386
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 413
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 436
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 469
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 413
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 481
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 529
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 567
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 598
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 643
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 468
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 545
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 599
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 642
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 677
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 727
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 515
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 599
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 658
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 704
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 743
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 798
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 555
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 646
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 709
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 759
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 800
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 860
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 590
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 687
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 754
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 806
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 851
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 914
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 623
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 724
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 794
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 850
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 897
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 964
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 652
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 759
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 832
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 891
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 939
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 1008
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 679
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 790
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 866
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 927
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 978
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 1051
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 715
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 832
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 912
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 976
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1030
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 1106
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 761
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 885
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 970
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1038
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1095
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 1176
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 803
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 933
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1024
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1095
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1155
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 1240
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 841
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 977
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1071
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1147
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1210
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 1298
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 877
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1019
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1117
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1194
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1260
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 1353
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 914
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1061
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1164
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1244
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1312
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1409
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 953
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1106
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1213
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1297
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1367
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1467
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 988
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1148
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1258
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1346
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1419
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1522
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1023
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1187
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1301
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1391
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1467
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1575
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1219
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1414
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1549
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1655
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1745
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1873
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 7952609200
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 871583103600
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 445800
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1822
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 7952609200 / 871583103600; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-sa-acs-housing
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.009124326948460134
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-sa-drivers
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 4331257
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 53278383900 miles/year."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 53278383900
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 53278383900 miles/year. Divide 53278383900 by 4331257
+        licensed drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-sa-drivers
+        - p4-sa-vm2
+        - p4-sa-vm4
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 12300.905695505946
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.4621
+          unit: USD/US-gallon
+          evidence: &a10
+            sources:
+              - p4-sa-eia-fuel
+              - p4-sa-md-fuel-chart-2025
+              - p4-sa-md-fuel-chart-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: EIA state/fees46.21cents Jan-Jun,46.81cents Jul-Dec. Includes fuel-specific
+              sales-and-use-equivalent levy13.0/12.7cents; not general retail6%sales already collected on
+              shared spending. Federal fuel tax excluded.
+      - effective:
+          from: 2026-07-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.4681
+          unit: USD/US-gallon
+          evidence: *a10
