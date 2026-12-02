@@ -1,4 +1,4 @@
-# P7 payroll projection. Unused contract fields explicitly unavailable. See imports.json.
+# Payroll projection from the pinned regional collector. See imports.json.
 jurisdiction: US-DC
 name: District of Columbia
 year: 2026
@@ -18,31 +18,38 @@ incomeTax:
 employeePayroll:
   status: available
   programs:
-    - id: dc-paid-family-leave
-      program: verified-zero
+    - id: dc-employer-only-paid-leave
+      program: dc-employer-only-paid-leave-v1
       stage: employee-payroll
       effective:
         from: 2026-01-01
         through: 2026-12-31
+      evidence:
+        sources:
+          - p4-sa-dc-payroll
+          - p4-sa-dc-leave-law
+        vintage: "2026"
+        basis: published
+        estimated: false
       filingStatuses:
         - single
         - head-of-household
         - married-filing-jointly
-      evidence: &a1
-        sources:
-          - p7-dc-pfl
-          - p7-dc-pfl-2026
-        vintage: "2026"
-        basis: published
-        estimated: false
+        - married-filing-separately
       params:
-        amount:
+        annual-amount:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a1
-        reason: Paid Family Leave is entirely employer funded; no worker paycheck
-          deduction permitted.
+          evidence:
+            sources:
+              - p4-sa-dc-payroll
+              - p4-sa-dc-leave-law
+            vintage: "2026"
+            basis: published
+            estimated: false
+        explanation: DC law requires employer to pay the entire PFL contribution and
+          prohibits deduction from employee wages; verified employee zero.
 housingCredits:
   status: missing
   reason: Outside this P7 payroll fixture

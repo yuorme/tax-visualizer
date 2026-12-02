@@ -253,7 +253,7 @@
       "id": "dc-employer-only",
       "jurisdiction": "US-DC",
       "workers": [{ "grossAnnualWages": 1000000 }],
-      "expected": [{ "id": "dc-paid-family-leave", "status": "calculated", "amount": 0 }]
+      "expected": [{ "id": "dc-employer-only-paid-leave", "status": "calculated", "amount": 0 }]
     },
     {
       "id": "ca-missing-rate",

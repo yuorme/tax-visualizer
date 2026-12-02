@@ -1,0 +1,120 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-AZ
+name: Arizona
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: az-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-az-payroll
+          - p4-w-dol-tdi
+        vintage: 2023; 2026
+        basis: derived
+        estimated: true
+        derivation: Arizona prohibits employee financing of unemployment contributions.
+          DOL temporary-disability inventory has no Arizona employee TDI
+          program; common-case ordinary job has no mandatory employee
+          disability/PFML contribution. Paid sick-leave wages are employer-paid,
+          not an employee payroll levy.
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-az-payroll
+              - p4-w-dol-tdi
+            vintage: 2023; 2026
+            basis: derived
+            estimated: true
+            derivation: Arizona prohibits employee financing of unemployment contributions.
+              DOL temporary-disability inventory has no Arizona employee TDI
+              program; common-case ordinary job has no mandatory employee
+              disability/PFML contribution. Paid sick-leave wages are
+              employer-paid, not an employee payroll levy.
+        reason: No mandatory non-FICA employee state contribution in the ordinary
+          covered wage model.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

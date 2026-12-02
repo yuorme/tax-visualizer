@@ -1,0 +1,3100 @@
+{
+  "year": 2026,
+  "expectations": "New cases authored from official rate publications and independent Decimal calculations documented in docs/verification/2026/us/p7.md; no engine imports, runs, or snapshots.",
+  "cases": [
+    {
+      "id": "regional-ak-ordinary",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 271.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-al-ordinary",
+      "jurisdiction": "US-AL",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "al-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ar-ordinary",
+      "jurisdiction": "US-AR",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ar-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-az-ordinary",
+      "jurisdiction": "US-AZ",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "az-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ca-ordinary",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ca-state-disability",
+          "status": "calculated",
+          "amount": 1300.0
+        },
+        {
+          "id": "ca-other-employee-payroll-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-co-ordinary",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 440.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ct-ordinary",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 500.0
+        }
+      ]
+    },
+    {
+      "id": "regional-dc-ordinary",
+      "jurisdiction": "US-DC",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "dc-employer-only-paid-leave",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-de-ordinary",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 400.0
+        }
+      ]
+    },
+    {
+      "id": "regional-fl-ordinary",
+      "jurisdiction": "US-FL",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "fl-employee-program-default",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ga-ordinary",
+      "jurisdiction": "US-GA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ga-employee-program-default",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-hi-ordinary",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 390.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "regional-ia-ordinary",
+      "jurisdiction": "US-IA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ia-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-id-ordinary",
+      "jurisdiction": "US-ID",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "id-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-il-ordinary",
+      "jurisdiction": "US-IL",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "il-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-in-ordinary",
+      "jurisdiction": "US-IN",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "in-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ks-ordinary",
+      "jurisdiction": "US-KS",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ks-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ky-ordinary",
+      "jurisdiction": "US-KY",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ky-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-la-ordinary",
+      "jurisdiction": "US-LA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "la-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ma-ordinary",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 180.0
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 280.0
+        }
+      ]
+    },
+    {
+      "id": "regional-md-ordinary",
+      "jurisdiction": "US-MD",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "md-no-2026-famli-contribution",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-me-ordinary",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 500.0
+        }
+      ]
+    },
+    {
+      "id": "regional-mi-ordinary",
+      "jurisdiction": "US-MI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mi-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-mn-ordinary",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 440.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-mo-ordinary",
+      "jurisdiction": "US-MO",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mo-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ms-ordinary",
+      "jurisdiction": "US-MS",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ms-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-mt-ordinary",
+      "jurisdiction": "US-MT",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mt-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-nc-ordinary",
+      "jurisdiction": "US-NC",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nc-employee-program-default",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-nd-ordinary",
+      "jurisdiction": "US-ND",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nd-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ne-ordinary",
+      "jurisdiction": "US-NE",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ne-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-nh-ordinary",
+      "jurisdiction": "US-NH",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nh-no-mandatory-worker-premium",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-nj-ordinary",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 190.0
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 230.0
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "regional-nm-ordinary",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 9.0
+        }
+      ]
+    },
+    {
+      "id": "regional-nv-ordinary",
+      "jurisdiction": "US-NV",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nv-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ny-ordinary",
+      "jurisdiction": "US-NY",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ny-paid-family-leave",
+          "status": "calculated",
+          "amount": 411.91
+        },
+        {
+          "id": "ny-disability",
+          "status": "estimated",
+          "amount": 31.2
+        }
+      ]
+    },
+    {
+      "id": "regional-oh-ordinary",
+      "jurisdiction": "US-OH",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "oh-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ok-ordinary",
+      "jurisdiction": "US-OK",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ok-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-or-ordinary",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 600.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 100.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "regional-pa-ordinary",
+      "jurisdiction": "US-PA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "pa-employee-unemployment",
+          "status": "calculated",
+          "amount": 70.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ri-ordinary",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-sc-ordinary",
+      "jurisdiction": "US-SC",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "sc-employee-program-default",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-sd-ordinary",
+      "jurisdiction": "US-SD",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "sd-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-tn-ordinary",
+      "jurisdiction": "US-TN",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "tn-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-tx-ordinary",
+      "jurisdiction": "US-TX",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "tx-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-ut-ordinary",
+      "jurisdiction": "US-UT",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ut-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-va-ordinary",
+      "jurisdiction": "US-VA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "va-no-2026-paid-leave-contribution",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-vt-ordinary",
+      "jurisdiction": "US-VT",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "vt-child-care-contribution",
+          "status": "estimated",
+          "amount": 110.0
+        }
+      ]
+    },
+    {
+      "id": "regional-wa-ordinary",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 807.159
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 580.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-wi-ordinary",
+      "jurisdiction": "US-WI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wi-other-worker-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-wv-ordinary",
+      "jurisdiction": "US-WV",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wv-employee-program-default",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "regional-wy-ordinary",
+      "jurisdiction": "US-WY",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wy-employee-payroll-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-zero",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "co-regional-zero",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-zero",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "de-regional-zero",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-zero",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-zero",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "me-regional-zero",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-zero",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-zero",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nm-regional-zero",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "or-regional-zero",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pa-regional-zero",
+      "jurisdiction": "US-PA",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "pa-employee-unemployment",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-zero",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "vt-regional-zero",
+      "jurisdiction": "US-VT",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "vt-child-care-contribution",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-zero",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-54200-below",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 54199
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 270.995
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-54200-at",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 54200
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 271.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-54200-above",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 54201
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 271.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-two-workers",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 542.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "co-regional-184500-below",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 811.7956
+        }
+      ]
+    },
+    {
+      "id": "co-regional-184500-at",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 811.8
+        }
+      ]
+    },
+    {
+      "id": "co-regional-184500-above",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 811.8
+        }
+      ]
+    },
+    {
+      "id": "co-regional-two-workers",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 880.0
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-184500-below",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 922.495
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-184500-at",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 922.5
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-184500-above",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 922.5
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-two-workers",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 1000.0
+        }
+      ]
+    },
+    {
+      "id": "de-regional-184500-below",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 737.996
+        }
+      ]
+    },
+    {
+      "id": "de-regional-184500-at",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 738.0
+        }
+      ]
+    },
+    {
+      "id": "de-regional-184500-above",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 738.0
+        }
+      ]
+    },
+    {
+      "id": "de-regional-two-workers",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 800.0
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-78000-below",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 77999
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 389.995
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-78000-at",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 78000
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 390.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-78000-above",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 78001
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 390.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-two-workers",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 780.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-184500-below",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 332.0982
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 516.5972
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-184500-at",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 332.1
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 516.6
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-184500-above",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 332.1
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 516.6
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-two-workers",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 360.0
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 560.0
+        }
+      ]
+    },
+    {
+      "id": "me-regional-184500-below",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 922.495
+        }
+      ]
+    },
+    {
+      "id": "me-regional-184500-at",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 922.5
+        }
+      ]
+    },
+    {
+      "id": "me-regional-184500-above",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 922.5
+        }
+      ]
+    },
+    {
+      "id": "me-regional-two-workers",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 1000.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-185000-below",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 184999
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 813.9956
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-185000-at",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 185000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 814.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-185000-above",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 185001
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 814.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-two-workers",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 880.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-44800-below",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 44799
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 85.1181
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 103.0377
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.356175
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.039575
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-44800-at",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 44800
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 85.12
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 103.04
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-44800-above",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 44801
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 85.1219
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 103.0423
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-171100-below",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 171099
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 325.0881
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 393.5277
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-171100-at",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 171100
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 325.09
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 393.53
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-171100-above",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 171101
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 325.09
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 393.53
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-two-workers",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 380.0
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 460.0
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 342.72
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 38.08
+        }
+      ]
+    },
+    {
+      "id": "or-regional-184500-below",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1106.994
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 184.499
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "or-regional-184500-at",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1107.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 184.5
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "or-regional-184500-above",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1107.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 184.501
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "or-regional-two-workers",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1200.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 200.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 37.44
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-100000-below",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 99999
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1099.989
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-100000-at",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-100000-above",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 100001
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 1100.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-two-workers",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 2200.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-184500-below",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 184499
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1489.20028341
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 1070.0942
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-184500-at",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 184500
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1489.208355
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 1070.1
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-184500-above",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 184501
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1489.208355
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 1070.1058
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-two-workers",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1614.318
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 1160.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 418.912
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-deductions",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 225.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "co-regional-deductions",
+      "jurisdiction": "US-CO",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "co-famli",
+          "status": "estimated",
+          "amount": 352.0
+        }
+      ]
+    },
+    {
+      "id": "ct-regional-deductions",
+      "jurisdiction": "US-CT",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ct-paid-leave",
+          "status": "estimated",
+          "amount": 350.0
+        }
+      ]
+    },
+    {
+      "id": "de-regional-deductions",
+      "jurisdiction": "US-DE",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "de-full-coverage-state-plan",
+          "status": "estimated",
+          "amount": 280.0
+        }
+      ]
+    },
+    {
+      "id": "hi-regional-deductions",
+      "jurisdiction": "US-HI",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "hi-temporary-disability",
+          "status": "estimated",
+          "amount": 390.0
+        },
+        {
+          "id": "hi-prepaid-health-premium-limit",
+          "status": "inapplicable"
+        }
+      ]
+    },
+    {
+      "id": "ma-regional-deductions",
+      "jurisdiction": "US-MA",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ma-pfml-family",
+          "status": "estimated",
+          "amount": 144.0
+        },
+        {
+          "id": "ma-pfml-medical",
+          "status": "estimated",
+          "amount": 224.0
+        }
+      ]
+    },
+    {
+      "id": "me-regional-deductions",
+      "jurisdiction": "US-ME",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "me-pfml",
+          "status": "estimated",
+          "amount": 350.0
+        }
+      ]
+    },
+    {
+      "id": "mn-regional-deductions",
+      "jurisdiction": "US-MN",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "mn-paid-leave",
+          "status": "estimated",
+          "amount": 352.0
+        },
+        {
+          "id": "mn-other-payroll",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nj-regional-deductions",
+      "jurisdiction": "US-NJ",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nj-temporary-disability",
+          "status": "calculated",
+          "amount": 152.0
+        },
+        {
+          "id": "nj-family-leave",
+          "status": "calculated",
+          "amount": 184.0
+        },
+        {
+          "id": "nj-unemployment",
+          "status": "calculated",
+          "amount": 171.36
+        },
+        {
+          "id": "nj-workforce",
+          "status": "calculated",
+          "amount": 19.04
+        }
+      ]
+    },
+    {
+      "id": "nm-regional-deductions",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 9.0
+        }
+      ]
+    },
+    {
+      "id": "or-regional-deductions",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 420.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 50.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "pa-regional-deductions",
+      "jurisdiction": "US-PA",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "pa-employee-unemployment",
+          "status": "calculated",
+          "amount": 56.0
+        }
+      ]
+    },
+    {
+      "id": "ri-regional-deductions",
+      "jurisdiction": "US-RI",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ri-tdi-tci",
+          "status": "calculated",
+          "amount": 550.0
+        },
+        {
+          "id": "ri-ui-worker-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "vt-regional-deductions",
+      "jurisdiction": "US-VT",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "vt-child-care-contribution",
+          "status": "estimated",
+          "amount": 55.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-deductions",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 80000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 645.7272
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 464.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pa-regional-million",
+      "jurisdiction": "US-PA",
+      "workers": [
+        {
+          "grossAnnualWages": 1000000
+        }
+      ],
+      "expected": [
+        {
+          "id": "pa-employee-unemployment",
+          "status": "calculated",
+          "amount": 700.0
+        }
+      ]
+    },
+    {
+      "id": "vt-regional-million",
+      "jurisdiction": "US-VT",
+      "workers": [
+        {
+          "grossAnnualWages": 1000000
+        }
+      ],
+      "expected": [
+        {
+          "id": "vt-child-care-contribution",
+          "status": "estimated",
+          "amount": 1100.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-million",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 1000000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 1489.208355
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 5800.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nm-regional-first-dollar",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 1
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 9.0
+        }
+      ]
+    },
+    {
+      "id": "nm-regional-nonworker-spouse",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 9.0
+        }
+      ]
+    },
+    {
+      "id": "or-regional-first-dollar",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 1
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 0.006
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 0.001
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "or-regional-nonworker-spouse",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 600.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 100.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-first-dollar",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 1
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 0.00807159
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 0.0058
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-nonworker-spouse",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        },
+        {
+          "grossAnnualWages": 0
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 807.159
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 580.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "nm-regional-two-workers",
+      "jurisdiction": "US-NM",
+      "workers": [
+        {
+          "grossAnnualWages": 1
+        },
+        {
+          "grossAnnualWages": 1
+        }
+      ],
+      "expected": [
+        {
+          "id": "nm-workers-compensation-assessment",
+          "status": "estimated",
+          "amount": 18.0
+        }
+      ]
+    },
+    {
+      "id": "ak-regional-all-wages-excluded",
+      "jurisdiction": "US-AK",
+      "workers": [
+        {
+          "grossAnnualWages": 10000,
+          "section125Reduction": 6000,
+          "traditional401kReduction": 3000,
+          "roth401kPayment": 1000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ak-unemployment-employee",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "ak-other-employee-programs-zero",
+          "status": "estimated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "or-regional-all-health-excluded",
+      "jurisdiction": "US-OR",
+      "workers": [
+        {
+          "grossAnnualWages": 10000,
+          "section125Reduction": 10000
+        }
+      ],
+      "expected": [
+        {
+          "id": "or-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "or-statewide-transit",
+          "status": "calculated",
+          "amount": 0.0
+        },
+        {
+          "id": "or-workers-benefit-fund",
+          "status": "estimated",
+          "amount": 18.72
+        }
+      ]
+    },
+    {
+      "id": "wa-regional-unknown-program",
+      "jurisdiction": "US-WA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "wa-paid-family-medical-leave",
+          "status": "calculated",
+          "amount": 807.159
+        },
+        {
+          "id": "wa-cares-long-term-care",
+          "status": "estimated",
+          "amount": 580.0
+        },
+        {
+          "id": "wa-workers-compensation-employee",
+          "status": "estimated",
+          "amount": 209.456
+        },
+        {
+          "id": "wa-ui-employee-zero",
+          "status": "estimated",
+          "amount": 0.0
+        },
+        {
+          "id": "unimplemented-worker-program",
+          "status": "missing"
+        }
+      ],
+      "variation": "unknown-program"
+    },
+    {
+      "id": "ca-estimated-nonworker-premium",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000,
+          "section125Reduction": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000
+        },
+        {
+          "grossAnnualWages": 0,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ca-state-disability",
+          "status": "calculated",
+          "amount": 1170.0
+        },
+        {
+          "id": "ca-other-employee-payroll-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ca-estimated-after-tax-premium",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000,
+          "afterTaxPremium": 10000,
+          "traditional401kReduction": 20000,
+          "roth401kPayment": 5000,
+          "estimatedPremium": true
+        }
+      ],
+      "expected": [
+        {
+          "id": "ca-state-disability",
+          "status": "calculated",
+          "amount": 1300.0
+        },
+        {
+          "id": "ca-other-employee-payroll-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ]
+    },
+    {
+      "id": "ca-january-through-june",
+      "jurisdiction": "US-CA",
+      "workers": [
+        {
+          "grossAnnualWages": 100000
+        }
+      ],
+      "expected": [
+        {
+          "id": "ca-state-disability",
+          "status": "missing"
+        },
+        {
+          "id": "ca-other-employee-payroll-zero",
+          "status": "calculated",
+          "amount": 0.0
+        }
+      ],
+      "variation": "early-end"
+    }
+  ]
+}

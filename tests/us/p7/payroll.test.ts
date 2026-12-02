@@ -20,6 +20,7 @@ type Variation =
   | "estimated-premium"
   | "excluded-filing-status"
   | "partial-year"
+  | "early-end"
   | "missing-weeks";
 interface Fixture {
   id: string;
@@ -32,12 +33,15 @@ interface Fixture {
     traditional401kReduction?: number;
     roth401kPayment?: number;
     afterTaxPremium?: number;
+    estimatedPremium?: boolean;
   }[];
   expected: { id: string; status: TaxLine["status"]; amount?: number }[];
 }
 
 const read = (file: string) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
-const golden: { year: 2026; cases: Fixture[] } = read("golden.json");
+const originalGolden: { year: 2026; cases: Fixture[] } = read("golden.json");
+const regionalGolden: { year: 2026; cases: Fixture[] } = read("regional-golden.json");
+const golden = { year: originalGolden.year, cases: [...originalGolden.cases, ...regionalGolden.cases] };
 const inputs = path.join(import.meta.dirname, "inputs");
 const data = loadYear(2026, inputs);
 const calculator: EmployeePayrollCalculator = calculateEmployeePayroll;
@@ -105,6 +109,9 @@ function applyVariation(jurisdiction: JurisdictionData, variation: Variation | u
     case "partial-year":
       first.effective.from = "2026-07-01";
       return;
+    case "early-end":
+      first.effective.through = "2026-06-30";
+      return;
     case "missing-weeks":
       list[1].params.weeks = { status: "missing", unit: "weeks/year", reason: "Synthetic missing week assumption" };
       return;
@@ -154,6 +161,22 @@ function inputFor(f: Fixture): Parameters<EmployeePayrollCalculator>[0] {
   assert.ok(original);
   const jurisdiction = structuredClone(original);
   applyVariation(jurisdiction, f.variation);
+  for (const [index, w] of f.workers.entries()) {
+    if (w.estimatedPremium) {
+      workers[index].healthPremium = {
+        status: "available",
+        value: w.afterTaxPremium ?? w.section125Reduction ?? 0,
+        unit: "USD/year",
+        origin: "Default",
+        evidence: {
+          ...programs(jurisdiction)[0].evidence,
+          basis: "derived",
+          estimated: true,
+          derivation: "Synthetic estimated premium for coverage sensitivity tests",
+        },
+      };
+    }
+  }
   if (f.variation === "estimated-premium") {
     workers[0].healthPremium = {
       status: "available",
@@ -184,13 +207,11 @@ function assertKnownPreserved(actual: readonly TaxLine[], expected: readonly Tax
   assert.equal("amount" in actual[0], false);
 }
 
-test("P7 uses the production loader on unchanged payroll selections from the pinned pilot", () => {
+test("P7 uses the production loader on unchanged selections from the pinned pilot and all regional collectors", () => {
   const manifest = read("inputs/imports.json");
   assert.equal(manifest.commit, "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97");
-  assert.deepEqual(
-    data.jurisdictions.map(j => j.jurisdiction),
-    ["US-CA", "US-DC", "US-NY", "US-TX"],
-  );
+  assert.equal(data.jurisdictions.length, 51);
+  assert.equal(manifest.projections.length, 51);
   for (const projection of manifest.projections) {
     const raw = parse(fs.readFileSync(path.join(inputs, projection.target), "utf8"));
     const hash = createHash("sha256").update(JSON.stringify(raw[projection.selection])).digest("hex");
@@ -200,11 +221,32 @@ test("P7 uses the production loader on unchanged payroll selections from the pin
   }
   // P7 must neither depend on nor fabricate federal tax coverage.
   assert.equal(data.federal.payroll.status, "missing");
+  const inventory = read("inputs/regional-inventory.json");
+  const recorded = new Set<string>();
+  for (const draft of inventory)
+    for (const record of draft.records) {
+      const column = data.jurisdictions.find(j => j.jurisdiction === record.jurisdiction);
+      assert.ok(column);
+      assert.deepEqual(
+        programs(column).map(({ id, program }) => ({ id, program })),
+        record.programs,
+      );
+      for (const program of record.programs) recorded.add(program.program);
+      const lines = calculator(inputFor(fixture(`regional-${record.jurisdiction.slice(3).toLowerCase()}-ordinary`)));
+      assert.ok(
+        lines.every(line => line.status !== "missing"),
+        record.jurisdiction,
+      );
+    }
+  assert.equal(recorded.size, 36);
+  for (const number of [450, 451])
+    assert.equal(inventory.find((d: { pr: number }) => d.pr === number).records.length, 0);
 });
 
 test("P7 golden cases have unique IDs and independently authored expectations", () => {
   assert.equal(new Set(golden.cases.map(f => f.id)).size, golden.cases.length);
   assert.equal(golden.year, data.year);
+  assert.equal(originalGolden.year, regionalGolden.year);
 });
 for (const f of golden.cases) {
   test(`P7 golden: ${f.id}`, () => {
@@ -365,8 +407,8 @@ test("verified-zero requires sourced numeric zero and preserves the pilot TX est
   assert.equal(calculator(input)[0].status, "calculated");
   const program = programs(input.jurisdiction)[0];
   for (const value of [1, undefined]) {
-    if (value === undefined) delete program.params.amount;
-    else available(program.params.amount).value = value;
+    if (value === undefined) delete program.params["annual-amount"];
+    else available(program.params["annual-amount"]).value = value;
     const bad = calculator(input)[0];
     assert.equal(bad.status, "missing");
     assert.equal("amount" in bad, false);
@@ -405,4 +447,83 @@ test("all supported filing statuses and default/user-entered labels leave the pa
   assert.deepEqual(defaultLines[1], expected[1]);
   const head = { ...base, filingUnit: { ...base.filingUnit, filingStatus: "head-of-household" as const } };
   assert.deepEqual(calculator(head), expected);
+});
+
+test("DC uses the South Atlantic collector's annual-amount rule through the production loader", () => {
+  const manifest = read("inputs/imports.json");
+  const projection = manifest.projections.find((p: { target: string }) => p.target === "2026/south-atlantic/DC.yaml");
+  assert.equal(projection.commit, "e5c15f62c23d13b2a32b29edd7386f59c5392011");
+  const input = inputFor(fixture("dc-employer-only"));
+  assert.equal(programs(input.jurisdiction)[0].program, "dc-employer-only-paid-leave-v1");
+  const line = calculator(input)[0];
+  assert.equal(line.status, "calculated");
+  assert.equal(numeric(line), 0);
+  assert.equal(line.id, "dc-employer-only-paid-leave");
+});
+
+test("WA consumes published total/share/cap data and retains known lines when one parameter is missing", () => {
+  const baseline = inputFor(fixture("regional-wa-ordinary"));
+  const known = calculator(baseline);
+  assertAmount(numeric(known[0]), 807.159);
+  assertAmount(numeric(known[1]), 580);
+  assertAmount(numeric(known[2]), 209.456);
+  assert.equal(known[0].status, "calculated");
+  for (const key of ["total-rate", "employee-share", "wage-base-cap"]) {
+    const input = structuredClone(baseline);
+    delete programs(input.jurisdiction)[0].params[key];
+    const result = calculator(input);
+    assertKnownPreserved(result, known);
+  }
+  const unused = structuredClone(baseline);
+  available(programs(unused.jurisdiction)[0].params["employee-rate"]).value = 0;
+  available(programs(unused.jurisdiction)[0].params["annual-maximum"]).value = 0;
+  assert.deepEqual(calculator(unused), known, "Unused derived summaries must not replace published factors");
+  const unknown = calculator(inputFor(fixture("wa-regional-unknown-program")));
+  assert.deepEqual(unknown.slice(0, known.length), known);
+  assert.equal(unknown.at(-1)?.status, "missing");
+});
+
+test("irrelevant Default premium evidence stays out of SDI while a contributing premium is retained", () => {
+  for (const id of ["ca-estimated-nonworker-premium", "ca-estimated-after-tax-premium"]) {
+    const input = inputFor(fixture(id));
+    const defaultPremium = input.workers.find(
+      w => w.healthPremium.status === "available" && w.healthPremium.origin === "Default",
+    )?.healthPremium;
+    assert.ok(defaultPremium?.status === "available" && defaultPremium.origin === "Default");
+    const line = calculator(input)[0];
+    assert.ok(line.status === "calculated");
+    assert.equal(line.evidence.includes(defaultPremium.evidence), false);
+  }
+  const input = inputFor(fixture("ca-default-estimated-premium"));
+  const line = calculator(input)[0];
+  const premium = input.workers[0].healthPremium;
+  assert.ok(premium.status === "available" && premium.origin === "Default");
+  assert.ok(line.status === "estimated" && line.evidence.includes(premium.evidence));
+});
+
+test("the HI prepaid-health rule never becomes an extra payroll tax", () => {
+  const lines = calculator(inputFor(fixture("regional-hi-ordinary")));
+  assert.equal(lines[1].id, "hi-prepaid-health-premium-limit");
+  assert.equal(lines[1].status, "inapplicable");
+  assert.equal("amount" in lines[1], false);
+});
+
+test("rate-form verified zero requires an explicit available zero percentage", () => {
+  for (const code of ["nh", "ri"]) {
+    const input = inputFor(fixture(`regional-${code}-ordinary`));
+    const list = programs(input.jurisdiction);
+    const index = list.findIndex(p => p.program === "verified-zero");
+    const original = calculator(input);
+    for (const value of [1, undefined]) {
+      if (value === undefined) delete list[index].params.rate;
+      else available(list[index].params.rate).value = value;
+      const lines = calculator(input);
+      assert.equal(lines[index].status, "missing");
+      assert.equal("amount" in lines[index], false);
+      assert.deepEqual(
+        lines.filter((_, i) => i !== index),
+        original.filter((_, i) => i !== index),
+      );
+    }
+  }
 });

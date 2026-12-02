@@ -22,33 +22,91 @@ function unlimited(program: Program, key: string): void {
     throw new PayrollGap(`${key}: this rule requires explicit unlimited coverage`);
 }
 
+type Exclusion = "health" | "traditional" | "roth";
+
+/** Apply caps to each worker after the program's own exclusions, never to household combined wages. */
+function wageContribution(
+  workers: readonly WorkerWageBases[],
+  rate: number,
+  cap: number,
+  evidence: Evidence[],
+  exclusions: readonly Exclusion[] = [],
+): number {
+  return workers.reduce((sum, worker) => {
+    const reductions = {
+      health: { amount: worker.section125Reduction, input: worker.healthPremium },
+      traditional: { amount: worker.traditional401kReduction, input: worker.traditional401k },
+      roth: { amount: worker.roth401kPayment, input: worker.roth401k },
+    };
+    const base = worker.grossAnnualWages - exclusions.reduce((total, key) => total + reductions[key].amount, 0);
+    const subject = Math.min(cap, Math.max(0, base));
+    for (const key of exclusions) {
+      const { amount, input } = reductions[key];
+      // An unused zero premium, after-tax premium or reduction above a binding cap cannot taint this line.
+      if (
+        rate > 0 &&
+        amount > 0 &&
+        Math.min(cap, Math.max(0, base + amount)) !== subject &&
+        (key !== "health" || worker.healthPremiumTreatment === "section125") &&
+        input.status === "available" &&
+        input.origin === "Default"
+      ) {
+        evidence.push(input.evidence);
+      }
+    }
+    return sum + subject * rate;
+  }, 0);
+}
+
+function zeroContribution(program: Program, key: string, evidence: Evidence[]): number {
+  const amount = datum(program, key, "USD/year", evidence);
+  if (amount !== 0) throw new PayrollGap(`${key}: verified employee zero requires an explicit zero`);
+  return amount;
+}
+
+function weeklyContribution(
+  workers: readonly WorkerWageBases[],
+  rate: number,
+  cap: number,
+  weeks: number,
+  wageCap = Infinity,
+): number {
+  if (weeks <= 0) throw new PayrollGap("weeks: must be positive for the equal-week wage proxy");
+  return workers.reduce(
+    (sum, worker) => sum + Math.min(Math.min(worker.grossAnnualWages / weeks, wageCap) * rate, cap) * weeks,
+    0,
+  );
+}
+
+function activeWorkerCharge(workers: readonly WorkerWageBases[], annual: number): number {
+  return workers.reduce((sum, worker) => sum + (worker.grossAnnualWages > 0 ? annual : 0), 0);
+}
+
 function contribution(program: Program, workers: readonly WorkerWageBases[], evidence: Evidence[]): number {
   switch (program.program) {
     case "verified-zero": {
-      const amount = datum(program, "amount", "USD/year", evidence);
-      if (amount !== 0) throw new PayrollGap("amount: verified-zero requires an explicit zero");
-      return amount;
+      if (Object.hasOwn(program.params, "amount")) return zeroContribution(program, "amount", evidence);
+      // NH and RI publish an explicit zero employee percentage rather than an annual dollar amount.
+      const rate = datum(program, "rate", "percent", evidence);
+      if (rate !== 0) throw new PayrollGap("rate: verified employee zero requires an explicit zero");
+      return rate;
     }
+    case "dc-employer-only-paid-leave-v1":
+    case "fl-employee-program-default-v1":
+    case "ga-employee-program-default-v1":
+    case "md-no-2026-famli-contribution-v1":
+    case "nc-employee-program-default-v1":
+    case "sc-employee-program-default-v1":
+    case "va-no-2026-paid-leave-contribution-v1":
+    case "wv-employee-program-default-v1":
+      return zeroContribution(program, "annual-amount", evidence);
     case "ca-state-disability": {
       const rate = datum(program, "rate", "fraction", evidence);
       const share = datum(program, "employee-share", "fraction", evidence);
       unlimited(program, "wage-ceiling");
       unlimited(program, "annual-contribution-cap");
-      for (const worker of workers) {
-        const premium = worker.healthPremium;
-        if (
-          worker.healthPremiumTreatment === "section125" &&
-          premium.status === "available" &&
-          premium.origin === "Default"
-        ) {
-          evidence.push(premium.evidence);
-        }
-      }
       // Ordinary covered wages: qualifying cafeteria health premiums are exempt; retirement deferrals are not.
-      return workers.reduce(
-        (sum, worker) => sum + Math.max(0, worker.grossAnnualWages - worker.section125Reduction) * rate * share,
-        0,
-      );
+      return wageContribution(workers, rate * share, Infinity, evidence, ["health"]);
     }
     case "ny-paid-family-leave": {
       const rate = datum(program, "rate", "percent", evidence) / 100;
@@ -59,9 +117,107 @@ function contribution(program: Program, workers: readonly WorkerWageBases[], evi
       const rate = datum(program, "rate", "percent", evidence) / 100;
       const cap = datum(program, "weekly-cap", "USD/week", evidence);
       const weeks = datum(program, "weeks", "weeks/year", evidence);
-      if (weeks <= 0) throw new PayrollGap("weeks: must be positive for the equal-week wage proxy");
       // The data explicitly assumes equal covered weeks and the maximum permitted pass-through.
-      return workers.reduce((sum, worker) => sum + Math.min((worker.grossAnnualWages / weeks) * rate, cap) * weeks, 0);
+      return weeklyContribution(workers, rate, cap, weeks);
+    }
+    case "wa-paid-family-medical-leave": {
+      const total = datum(program, "total-rate", "fraction", evidence);
+      const share = datum(program, "employee-share", "fraction", evidence);
+      const cap = datum(program, "wage-base-cap", "USD/year", evidence);
+      return wageContribution(workers, total * share, cap, evidence);
+    }
+    case "wa-cares-long-term-care": {
+      const rate = datum(program, "rate", "fraction", evidence);
+      unlimited(program, "wage-ceiling");
+      return wageContribution(workers, rate, Infinity, evidence);
+    }
+    case "ak-unemployment-employee": {
+      const rate = datum(program, "rate", "fraction", evidence);
+      const cap = datum(program, "wage-base-cap", "USD/year", evidence);
+      return wageContribution(workers, rate, cap, evidence, ["health", "traditional", "roth"]);
+    }
+    case "co-famli": {
+      const total = datum(program, "total-rate", "fraction", evidence);
+      const share = datum(program, "employee-share", "fraction", evidence);
+      const cap = datum(program, "wage-cap", "USD/year", evidence);
+      return wageContribution(workers, total * share, cap, evidence);
+    }
+    case "capped-worker-wage-contribution": {
+      const rate = datum(program, "rate", "fraction", evidence);
+      const cap = datum(program, "wage-cap", "USD/year", evidence);
+      return wageContribution(workers, rate, cap, evidence);
+    }
+    case "de-full-coverage-state-plan-v1": {
+      const rate = ["employee-parental-rate", "employee-medical-rate", "employee-family-care-rate"].reduce(
+        (sum, key) => sum + datum(program, key, "percent", evidence) / 100,
+        0,
+      );
+      const cap = datum(program, "per-worker-wage-cap", "USD/year", evidence);
+      return wageContribution(workers, rate, cap, evidence, ["health"]);
+    }
+    case "or-paid-family-medical-leave": {
+      const total = datum(program, "total-rate", "fraction", evidence);
+      const share = datum(program, "employee-share", "fraction", evidence);
+      const cap = datum(program, "wage-cap", "USD/year", evidence);
+      return wageContribution(workers, total * share, cap, evidence, ["health"]);
+    }
+    case "ct-paid-leave":
+    case "me-pfml":
+    case "ma-pfml-family":
+    case "ma-pfml-medical":
+    case "nj-temporary-disability":
+    case "nj-family-leave":
+    case "nj-unemployment":
+    case "nj-workforce":
+    case "ri-tdi-tci": {
+      const rate = datum(program, "rate", "percent", evidence) / 100;
+      const cap = datum(program, "annual-wage-cap", "USD/year", evidence);
+      const exclusions: Exclusion[] =
+        program.program === "ri-tdi-tci"
+          ? ["health", "traditional"]
+          : program.program === "ct-paid-leave" || program.program === "me-pfml"
+            ? ["health"]
+            : [];
+      return wageContribution(workers, rate, cap, evidence, exclusions);
+    }
+    case "pa-employee-unemployment":
+    case "vt-child-care-contribution": {
+      const rate = datum(program, "rate", "percent", evidence) / 100;
+      return wageContribution(
+        workers,
+        rate,
+        Infinity,
+        evidence,
+        program.program === "vt-child-care-contribution" ? ["health", "traditional"] : [],
+      );
+    }
+    case "or-statewide-transit": {
+      const rate = datum(program, "rate", "fraction", evidence);
+      unlimited(program, "wage-ceiling");
+      return wageContribution(workers, rate, Infinity, evidence, ["health", "traditional"]);
+    }
+    case "hi-temporary-disability": {
+      const rate = datum(program, "rate", "fraction", evidence);
+      const cap = datum(program, "weekly-cap", "USD/week", evidence);
+      const weeks = datum(program, "assumed-paid-weeks", "weeks/year", evidence);
+      const wageCap = datum(program, "weekly-wage-base", "USD/week", evidence);
+      return weeklyContribution(workers, rate, cap, weeks, wageCap);
+    }
+    case "nm-workers-compensation-assessment": {
+      const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
+      const quarters = datum(program, "qualifying-quarters-assumed", "count", evidence);
+      return activeWorkerCharge(workers, fee * quarters);
+    }
+    case "or-workers-benefit-fund":
+    case "wa-workers-compensation-employee": {
+      const hourly = datum(program, "employee-hourly-amount", "USD", evidence);
+      const hours = datum(
+        program,
+        program.program === "or-workers-benefit-fund" ? "assumed-annual-hours" : "annual-hours-per-active-worker",
+        "count",
+        evidence,
+      );
+      return activeWorkerCharge(workers, hourly * hours);
     }
     default:
       throw new PayrollGap(`Unsupported employee payroll program: ${program.program}`);
@@ -109,6 +265,14 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = ({ filingUnit
         status: "inapplicable",
         reason: "Program does not apply to this filing status",
         evidence: [program.evidence],
+      };
+    }
+    if (program.program === "hi-prepaid-health-premium-limit" && program.params["tax-line-item"] === false) {
+      return {
+        ...line,
+        status: "inapplicable",
+        evidence: [program.evidence],
+        reason: "Prepaid health limits adjust the health premium; they are not an additional employee payroll tax",
       };
     }
     const evidence = [program.evidence];

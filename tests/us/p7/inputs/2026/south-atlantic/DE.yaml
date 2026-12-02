@@ -1,0 +1,229 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-DE
+name: Delaware
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: de-full-coverage-state-plan
+      program: de-full-coverage-state-plan-v1
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-sa-de-leave
+          - p4-sa-de-labor
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer
+          on state plan, all three coverages, maximum permitted50% employee
+          share. No private plans. Employee parental .32%/2=.16%, medical
+          .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage
+          definition and published2026 SSA wage base corroborated by Maryland
+          FAMLI FAQ."
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        wage-base: social-security-wages after Section125; traditional401k does not
+          reduce this base
+        per-worker-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-md-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-parental-rate:
+          status: available
+          value: 0.16
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-de-labor
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer
+              on state plan, all three coverages, maximum permitted50% employee
+              share. No private plans. Employee parental .32%/2=.16%, medical
+              .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage
+              definition and published2026 SSA wage base corroborated by
+              Maryland FAMLI FAQ."
+        employee-medical-rate:
+          status: available
+          value: 0.2
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-de-labor
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer
+              on state plan, all three coverages, maximum permitted50% employee
+              share. No private plans. Employee parental .32%/2=.16%, medical
+              .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage
+              definition and published2026 SSA wage base corroborated by
+              Maryland FAMLI FAQ."
+        employee-family-care-rate:
+          status: available
+          value: 0.04
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-de-labor
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer
+              on state plan, all three coverages, maximum permitted50% employee
+              share. No private plans. Employee parental .32%/2=.16%, medical
+              .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage
+              definition and published2026 SSA wage base corroborated by
+              Maryland FAMLI FAQ."
+        combined-employee-rate:
+          status: available
+          value: 0.4
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-de-labor
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Orchestrator decision #427/P7: assume25+employee Delaware employer
+              on state plan, all three coverages, maximum permitted50% employee
+              share. No private plans. Employee parental .32%/2=.16%, medical
+              .40%/2=.20%, family .08%/2=.04%. Cap uses statutory OASDI wage
+              definition and published2026 SSA wage base corroborated by
+              Maryland FAMLI FAQ."
+        maximum-annual-per-worker:
+          status: available
+          value: 738
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-de-leave
+              - p4-sa-md-leave
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 184500 * .004 =738 under the authorized full-coverage maximum-share
+              assumption.
+        employer-total-rate:
+          status: available
+          value: 0.8
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employer-size-at-least:
+          status: available
+          value: 25
+          unit: count
+          evidence:
+            sources:
+              - p4-sa-de-leave
+            vintage: "2026"
+            basis: published
+            estimated: false
+        private-plans-modelled: false
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture
