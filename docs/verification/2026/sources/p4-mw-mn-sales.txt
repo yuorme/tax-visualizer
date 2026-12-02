@@ -1,0 +1,198 @@
+Title: Taxes and Rates
+URL: https://www.revenue.state.mn.us/so/node/9576
+Fetched: 2026-12-02
+SHA-256 of the original: bee54298f0934316ee6627f360305840bd6525c76ce15174a86a531caf8c8e55
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+#### Automatic translation disclaimer
+
+Minnesota Department of Revenue provides automatic translation for our website (revenue.state.mn.us) into Spanish, Somali, and Hmong, using Google Translate. Please remember, the English language version is considered the most accurate. In the event of a disagreement or discrepancy between the translation and the original English version of this website or any notice or disclaimer, the original version will prevail.
+
+For more information about the automatic website translation visit, Translation Disclaimer.
+
+Español | Hmong | Afsoomaali
+
+#### Descargo de responsabilidad de traducción automática
+
+El Departamento de Ingresos de Minnesota proporciona traducción automática de nuestro sitio web (revenue.state.mn.us) al español, somalí y hmong mediante Google Translate. Recuerde que la versión en inglés se considera la más precisa. En caso de desacuerdo o discrepancia entre la traducción y la versión original en inglés de este sitio web o cualquier aviso o exención de responsabilidad, prevalecerá la versión original.
+
+Para más información sobre la traducción automática de sitios web, visite Descargo de responsabilidad de traducción.
+
+#### Kev lees qhov meej ntawm cov lus txhais automatic
+
+Minnesota Department of Revenue muaj cov lus cia li (automatic) txhais rau hauv peb lub website (revenue.state.mn.us) los ua lub Spanish, Somali, thiab Hmoob, uas pev siv Google Translate. Thov nco ntsoov tias, cov lus Askiv (English) yog cov meej tshaj lawm. Yog thaum twg muaj kev tsis sib to taub lossis cov lus txhais tsis meej yuam kev thiab cov lus Askiv (English) hauv qhov website no lossis cov lus qhia lossis tsis lees paub ntawd, daim tseem tseem thiaj li nres tau xwb.
+
+Yog xav paub ntxiv txog qhov cia li (automatic) lub website mus saib ntawm, Tsis Lees qhov Meej Ntawm cov Lus Txhais.
+
+#### Afeefta tarjumaada tooska ah
+
+Minnesota Department of Revenue waxay bixisaa turjumaadda tooska ah ee websaydkeena (revenue.state.mn.us) iyadoona lagu turjumayo luuqadaha Isbaanish, Af-Somali, iyo Hmong, iyadoo la isticmaalayo Google Translate. Fadlan xasuusnoow, nooca luqadda Ingiriisiga ayaa loo arkaa kan ugu saxsan. Haddii ay dhacdo khilaaf ama farqi u dhexeeya tarjumaada iyo nooca Ingiriisiga orijinaalka ah ee websyadkan ama ogeysiis kasta ama afeef, nooca orijinaalka ah ayaa guulaysan doona.
+
+Wixii macluumaad dheeraad ah oo ku saabsan tarjumaada tooska ah ee websaydka booqo, Afeef Turjumaada.
+
+Skip to content
+
+[image: Minnesota Department of Revenue]
+[image: Print version of logo]
+
+- [image: Print Page] [image: Print Guide]
+
+## Guide Menu
+
+Back to Sales Tax Fact Sheets and Industry Guides
+Minnesota Sales and Use Tax Business Guide
+
+- Who Needs to Register?
+- Registering Your Business
+- Taxes and Rates
+- Sales Price
+- Taxable Sales
+- Nontaxable Sales
+- Special Exemptions and Nonprofits
+- Filing Returns and Recordkeeping
+- Subtracting Sales Tax from Receipts
+- Payment Information
+- Taxpayer Rights
+- Amending a Sales Tax Return
+
+How Are We Doing?
+
+Rate Our Website
+
+field_block:node:guide:field_last_updated
+Last Updated
+April 02, 2026
+field_block:node:guide:title
+
+# Taxes and Rates
+
+field_block:node:guide:body
+
+Sales tax is charged by the seller and applied to retail sales of taxable services and tangible personal property sold in Minnesota.
+
+Sales tax is a transaction tax. The seller must look at each transaction to determine its taxability.
+
+Sales tax is imposed at the state and local levels.
+
+## Calculating Sales Tax
+
+To figure the sales tax rate, combine the state general tax rate (6.875%) and all applicable local tax rates (local taxes, special local taxes, and special taxes). Apply the total rate to the taxable sales price. Rate charts are available at various percentages. See Rate Charts.
+
+You may either:
+
+- Add sales tax to the selling price. Show the tax separately on the receipt or invoice
+- Include sales tax in the selling price. Mark the item “tax included” on the receipt or invoice, or post a sign indicating that tax is included.
+
+You must subtract the sales tax from your total receipts before filing your sales tax return. For more information, see Subtracting Sales Tax from Receipts.
+
+### Penny Shortage - Impact on Cash Payments
+
+The U.S. Treasury Department has stopped minting the penny. As a result, pennies are becoming scarce, and retailers may not be able to give exact change when customers pay in cash.
+
+Until further notice, there is no change in how to calculate sales tax, regardless of whether the customer pays with cash, credit or debit card, or another method.
+
+Note: Our guidance may change following changes to state or federal law or policy. If there are changes, we will update this page.
+
+#### Rounding
+
+If you cannot give exact change when a customer pays in cash and choose to round the total amount due to the next lowest, next highest, or nearest nickel, it does not impact the amount of sales tax you must collect and remit. Charge sales tax on the sales price and do not make any adjustment due to rounding.
+
+This guidance only applies to cash transactions and does not apply to any rounding greater than 4 cents.
+
+It is important to keep good records to determine the correct amount of state and local taxes you owe.
+
+#### Filing Your Sales and Use Tax Return in e-Services
+
+When you file your sales tax return, report the full amount of taxable sales without rounding on the General Rate Sales Tax line and any applicable local tax lines. Do not adjust your taxable sales or gross receipts due to rounding.
+
+## Sourcing Rules
+
+There are five general sourcing rules that determine where a sale takes place and what taxes are due.
+
+General sourcing rules have an order. Start with rule 1. If it does not apply, go to rule 2. When rule 2 does not apply, go to rule 3. The majority of sales fall into rule 1, 2, or 3.
+
+- Seller’s Address – when the purchaser picks up the product at the seller’s location, charge tax based on the business location.
+- Delivery Address – when the customer directs the seller to ship the product or service to a location, charge tax based on the location where the product or service is delivered.
+- Billing Address – when 1 or 2 does not apply, charge tax based on the customer address in your records.
+- When the above do not apply, charge tax based on the customer’s address obtained during the transaction (for example, the address on a customer’s check).
+- When an address is not available, charge tax based on the address from where the item was shipped or the service was provided.
+
+Note: For more information, see Minnesota Statutes 297A.668 and 297A.669.
+
+## Local Sales Taxes
+
+Some cities and counties have local sales and use taxes. All sellers, regardless of location, must collect local based on where the customer receives the taxable product or service.
+
+To determine the sales tax rate, use the location where the customer receives the product, typically a business or delivery address. We offer resources to help you determine the total tax rate (state and local) on our website. You can:
+
+- Use our Sales Tax Rate Calculator. If you have a street address, it will identify the nine-digit ZIP Code for you. Best to use when you have one or two addresses at a time.
+- Use our Sales Tax Rate Map. You can visually confirm your location of interest by entering an address.
+- Download our Sales Tax Rate Spreadsheet to use at your desk. You must know the nine-digit ZIP Code. Best for use when you have multiple nine-digit ZIP Codes to look up at one time.
+- Download our Sales Tax Rates and Boundaries Tables to program into your point of sale system. (From the Streamlined Sales Tax website.)
+
+For more information, see:
+
+- Local Sales Tax Information
+- Local Sales Tax Rate Guide
+
+Note: These options do not provide information on most special local taxes (see below). You must add any special local taxes to the total sales tax rate.
+
+## Special Local Taxes
+
+Special local taxes apply to specific types of sales, including:
+
+- Admissions
+- Entertainment
+- Food and beverages, including restaurants
+- Liquor
+- Lodging accommodations
+
+Note: Some special local taxes are administered by a local government and not the Minnesota Department of Revenue. For questions, contact the city or county that administers the tax.
+
+For more information on special local taxes administered by the department, see:
+
+- Minneapolis Special Local Taxes
+- Special Local Taxes
+
+## Special Tax Rates
+
+Some items have additional taxes in addition to the state general rate sales tax. These items include:
+
+- Cannabis products, see Cannabis Tax
+- Liquor sales, beer, wine, and other alcoholic beverages, see Eating Establishments
+- Manufactured homes and park trailers, see Manufactured Homes, Park Trailers and Modular Homes
+- Motor vehicle short-term rentals, see Motor Vehicles
+- Motor vehicle sales, see Motor Vehicles
+- Waste management services, see Solid Waste Management Tax
+
+## Use Tax
+
+If you buy equipment, supplies, or other taxable items for your business and the seller does not charge Minnesota sales tax, you owe use tax on the cost of the items. If your business is located in an area with a local tax, you may also owe local use tax.
+
+Some common situations where you may owe use tax include:
+
+- You buy taxable items or services online without paying sales tax
+- You withdraw an item from inventory to use (instead of selling it), donate, or give away
+- You buy taxable items outside of Minnesota
+- You buy taxable items in another Minnesota city or county with a lower or no local sales tax
+
+For more information, see Use Tax for Businesses.
+
+## Connect With Us
+
+- Email
+- Facebook
+- Twitter
+- LinkedIn
+- YouTube
+- Instagram
+
+## Get email updates
+
+Get the latest news and insights straight to your inbox.
+
+© 2026 Minnesota Department of Revenue
+
+- Equal Opportunity
+- State of Minnesota

@@ -439,3 +439,157 @@ p4-mw-wi-homestead-instructions:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-mn-inflation:
+  label: Inflation Adjusted Amounts for 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-12/inflation-adjusted-amounts-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-schedule:
+  label: Minnesota income tax brackets, standard deduction and dependent exemption amounts for tax year 2026
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/mndor-pp/21641?type=html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-local:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/477A.016
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-credit-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0661
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-working-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0671
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-rent-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/290.0693
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-sales:
+  label: Taxes and Rates
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/so/node/9576
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-book:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-family:
+  label: 2026 M1CWFC, Minnesota Child and Working Family Credits
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage:
+  label: 2026 M1MA, Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1ma-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-marriage-algorithm:
+  label: Computation of the Marriage Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/marriage-credit-computation-steps-ty2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent:
+  label: 2026 M1RENT, Renter's Credit
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1rent-26-grid.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-algorithm:
+  label: Renter Schedule for Property Tax Refunds (algorithms)
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/renter-schedule-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-rent-instructions:
+  label: 2026 Minnesota Individual Income Tax Return (M1) Instructions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1-inst-26_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-amt:
+  label: 2026 M1MT, Alternative Minimum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1mt-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-itemized:
+  label: 2026 M1SA, Minnesota Itemized Deductions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1sa-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-children:
+  label: 2026 M1DQC, Dependents and Qualifying Children
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1dqc-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-modifications:
+  label: 2026 M1M, Income Additions and Subtractions
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-11/m1m-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-mw-mn-leave:
+  label: Minnesota Paid Leave Small Employer Premium Rate Designation
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/deed/assets/paid-leave-small-employer-premium-rate-designation-acc_tcm1045-716947.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-leave-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/268B.01
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-payroll-wages:
+  label: Reportable wages and exclusions
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/uimn/employers/publications/emp-hbook/reportable-wages.jsp
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-local-inventory:
+  label: Minnesota’s State & Local Tax System
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2025-07/shares-state-and-local-taxes-march-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

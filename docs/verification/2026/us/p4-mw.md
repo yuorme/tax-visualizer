@@ -145,3 +145,27 @@ dependent deduction. Its complete income-reduction and credit tables are numeric
 Traditional 401(k) contributions are added back to homestead household resources. Assume taxable private housing,
 no assistance or veterans credit, and heat included in rent (conservative 20% rent equivalent), all estimated.
 Local income is prohibited by Wisconsin statute. Gasoline is 30.9-cent excise plus 2-cent inspection fee.
+
+## Minnesota
+
+The final inflation bulletin supplies 2026 brackets, standard deductions, $5,300 dependent exemption and phaseout
+thresholds, and child/working-credit amounts. Resident forms and their algorithms remain vendor final drafts;
+their rules are marked estimated. State itemization is independent of federal, excludes income/sales tax, caps
+property tax at $10,000 ($5,000 separate), and uses a 10% medical floor. Standard and ordinary itemized deductions
+have the 3%/10% AGI reduction, capped at 80%; protected medical expenses are treated by the itemized worksheet.
+Nonitemizers' charitable subtraction applies the draft worksheet's 1% AGI reduction, then $500, then 50%.
+State AMT is 6.75%, with its own exemptions and phaseout; mortgage interest is not an M1MT subtraction.
+Child credit is $1,800 per qualifying child under 18, not the federal under-17 definition. Working credit is 4%
+of earnings capped at $9,690, with additional amounts for qualifying older children. They phase out together.
+Assume no prior-year advances/minimum-credit base, qualifying student status where absent, and ordinary eligibility.
+Marriage credit retains the lookup-cell midpoint rule below $125,000 lesser-spouse earnings and direct formula above.
+The publisher's worked example produces a $9 credit; the final inflation bulletin supersedes a draft MFS bracket typo.
+
+Renter credit uses 17% of qualifying rent, its income/coplay/cap rows and dependent subtraction. Household annual rent
+proxies a CRP; no assistance, special housing or CRP line-A adjustment is assumed. The dependent subtractions derive
+from $5,300 times the statutory cumulative multipliers. Individualized homeowner refunds remain outside launch scope.
+Paid Leave charges the maximum 0.44% employee share on covered wages up to $185,000 per worker ($814 maximum).
+The cap is the rounded Social Security limit. Covered wages include both cafeteria contributions and 401(k) deferrals,
+as the statute and DEED reportable-wages guidance specify. Small-employer classification does not alter that maximum
+employee share. Local income is zero under the statute and official inventory. Gasoline snapshots give 32.7 cents,
+including inspection; no active cleanup fee is shown in either snapshot, an explicit annual proxy assumption.
