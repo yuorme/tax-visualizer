@@ -1,0 +1,29 @@
+Title: State and Local Sales Tax Rates, 2024
+URL: https://taxfoundation.org/data/all/state/2024-sales-taxes/
+Fetched: 2026-12-02
+SHA-256 of the original: c27a163dddaaafbd4300913bb605c59e528276e462560b7a3cb7e7f01bed2b8a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Key Findings
+
+- Forty-five states and the District of Columbia collect statewide sales taxes.
+- Local sales taxes are collected in 38 states. In some cases, they can rival or even exceed state rates.
+- The five states with the highest average combined state and local sales taxA sales tax is levied on retail sales of goods and services and, ideally, should apply to all final consumption with few exemptions. Many governments exempt goods like groceries; base broadening, such as including groceries, could keep rates lower. A sales tax should exempt business-to-business transactions which, when taxed, cause tax pyramiding. rates are Louisiana (9.56 percent), Tennessee (9.55 percent), Arkansas (9.45 percent), Washington (9.38 percent), and Alabama (9.29 percent).
+- Local sales tax increases in the Twin Cities metro region of Minnesota, as well as in Milwaukee, Wisconsin, are responsible for the greatest movement in states’ average sales tax rates in the past six months.
+- Sales tax rates differ by state, but sales tax bases also impact how much revenue is collected from a tax and how the tax affects the economy.
+- Sales tax rate differentials can induce consumers to shop across borders or buy products online.
+
+## Introduction
+
+Retail sales taxes are an essential part of most states’ revenue toolkits, responsible for 32 percent of state tax collections and 13 percent of local tax collections (24 percent of combined collections). They also benefit from being more pro-growth than the other major state tax, the individual income taxAn individual income tax (or personal income tax) is levied on the wages, salaries, investments, or other forms of income an individual or household earns. The U.S. imposes a progressive income tax where rates increase with income. The Federal Income Tax was established in 1913 with the ratification of the 16th Amendment. Though barely 100 years old, individual income taxes are the largest source, because they introduce fewer economic distortions.
+
+Forty-five states impose state-level sales taxes, while consumers also face local sales taxes in 38 states, including Alaska, which does not impose a statewide tax. These local rates can be substantial, and some states with moderate statewide sales tax rates actually impose quite high combined state and local rates compared to other states. This report provides a population-weighted average of local sales taxes as of January 1, 2024, to give a sense of the average local rate for each state. Table 1 provides a full state-by-state listing of state and local sales tax rates.
+
+## Combined State and Local Sales Tax Rates
+
+Five states forego statewide sales taxes: Alaska, Delaware, Montana, New Hampshire, and Oregon. Of these, only Alaska allows localities to impose local sales taxes.[1]
+
+The five states with the highest average combined state and local sales tax rates are Louisiana (9.56 percent), Tennessee (9.55 percent), Arkansas (9.45 percent), Washington (9.38 percent), and Alabama (9.29 percent). The five states with the lowest average combined rates are Alaska (1.82 percent), Hawaii (4.50 percent), Wyoming (5.44 percent), Maine (5.50 percent), and Wisconsin (5.70 percent).
+
+[image: 2024 sales taxes including 2024 sales tax rates 2024 state and local sales tax rates]

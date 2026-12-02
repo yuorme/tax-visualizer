@@ -284,3 +284,36 @@ estimated and understates local relief. Expanded2027 rules, disability/survivor 
 Fuel Jan-Jun55.4¢ +(1.48+.04+.01)/42; Jul-Dec56.5¢ +(1.49+.04+.01)/42. HST dates official;
 spill fees EIA. Exclude general sales, bordercounty1¢ and unentered .3% wholesale Petroleum Products
 Tax as conservative zero; the latter is an explicit unsourced per-gallon component, not verified zero.
+
+## Alaska
+
+Official DCRA November4,2026 Tax Facts verifies state income0 and sales0; local wage absence is an
+inference from the municipal inventory, estimated. Employee UI is published.50% on54200, max271,
+per earner. Current FAQ and official handbook exclude both qualifying401(k) and Section125 health
+from UI wages; do not apply the ordinary federal FICA base. Other employee program absence inferred.
+Mandatory owner exemption starts65; under65 disability/surviving spouse and optional local exemptions
+assumed absent, estimated. PFD cash transfer is outside launch scope. Fuel8¢+.95¢ surcharge=8.95¢ all year.
+
+BLS2025 ZIPs return403 and the official mirror has no2025 ZIP. Use official mirror2024 complete
+Interview/Diary microdata as explicitly estimated nominal carryforward under the orchestrator fallback.
+Do not claim the requested2025 vintage; refreshing it remains open. All original ZIP/source-selection
+XLSX hashes and289 selected UCCs are retained in the manifest. The normalized packet has
+21558 Interview and12507 Diary observations, explicit zeros for nonpurchasers, all signed costs,
+and25 income/family cells (0-24999/25000-49999/50000-74999/75000-99999/100000+, family1/2/3/4/5+).
+Every cell contains at least33 records from each survey; no pooling or invented observations.
+
+Interview uses FINCBTXM/FAM_SIZE/FINLWT21 and MTBI REF_YR2024 from all five collection quarters.
+MO_SCOPE first-year Jan0/Feb1/Mar2/rest3, fifth-quarter Jan3/Feb2/Mar1. Calendar weight=FINLWT21
+×scope/3; annualization12/scope; exclude scope0. Diary uses FINCBEFM and all source-selected EXPD
+costs in four2024 cohort quarters, retaining imputed rows whose expense dates are blank, weightFINLWT21
+and factor52. Each survey has its own denominator; never join independent survey households.
+
+Include ordinary groceries/local meals/alcohol, household/apparel/personal/recreation goods and
+selected repair/personal services. Exclude rent/utilities, health/premiums, tuition/finance/cash,
+mortgage/property bills, gasoline, registration/tolls and out-of-town spending. These are conservative
+municipal-taxability assumptions, because Alaska local bases/caps vary. Remove source-period
+general sales using uniform 0.07479120784589662, derived from unrounded TFJuly2024
+combined rates and Census2024 populations for50states+DC. It over-removes tax on exempt purchases
+including much food, conservatively reducing spending. No inflation or Alaska price-level adjustment.
+No2025 shutdown weight correction applies to complete2024 reference data. The unchanged
+alaska-spending.ts computes the grid; inputs pin the manifest, guide, taxability and rate evidence.

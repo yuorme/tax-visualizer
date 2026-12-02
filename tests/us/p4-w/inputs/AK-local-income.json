@@ -1,0 +1,403 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AK",
+  "sources": {
+    "p4-w-population-west": {
+      "label": "population-west",
+      "publisher": "US Census Bureau",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-w-ak-income": {
+      "label": "Alaska DCRA official Tax Facts (revised November 4, 2026)",
+      "publisher": "Alaska Department of Commerce",
+      "url": "https://www.commerce.alaska.gov/web/dcra/officeofthestateassessor/alaskataxfacts",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-w-population-west",
+      "path": "../../../../docs/verification/2026/sources/p4-w-population-west.txt",
+      "sha256": "1d740bdac79d24cc975d54acaacc30c0d0ed22c9f53088795d6996ea2b86a855"
+    },
+    {
+      "source": "p4-w-ak-income",
+      "path": "../../../../docs/verification/2026/sources/p4-w-ak-income.txt",
+      "sha256": "0f2cb3da3824442566c5d904574feb3340be5d34113bb02abbf7ee34bf6e1ec5"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-w-ak-income"
+  },
+  "populationSource": "p4-w-population-west",
+  "statePopulation": 737270,
+  "counties": [
+    {
+      "id": "county-013",
+      "residents": 3479,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-016",
+      "residents": 5240,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-016",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-020",
+      "residents": 287155,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-020",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-050",
+      "residents": 18391,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-050",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-060",
+      "residents": 847,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-060",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-063",
+      "residents": 6553,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-066",
+      "residents": 2666,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-066",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-068",
+      "residents": 1616,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-068",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-070",
+      "residents": 4483,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-070",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-090",
+      "residents": 93972,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-090",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-100",
+      "residents": 2068,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-100",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-105",
+      "residents": 2271,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-105",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-110",
+      "residents": 31609,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-110",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-122",
+      "residents": 61951,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-122",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-130",
+      "residents": 13549,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-130",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-150",
+      "residents": 12387,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-150",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-158",
+      "residents": 7932,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-158",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-164",
+      "residents": 1357,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-164",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-170",
+      "residents": 118666,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-170",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-180",
+      "residents": 9830,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-180",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-185",
+      "residents": 10582,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-185",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-188",
+      "residents": 7095,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-188",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-195",
+      "residents": 3394,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-195",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-198",
+      "residents": 5777,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-198",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-220",
+      "residents": 8319,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-220",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-230",
+      "residents": 1104,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-230",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-240",
+      "residents": 7270,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-240",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-275",
+      "residents": 2007,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-275",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-282",
+      "residents": 672,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-282",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    },
+    {
+      "id": "county-290",
+      "residents": 5028,
+      "places": [],
+      "areas": [
+        {
+          "id": "untaxed-290",
+          "levyKeys": [],
+          "noLevySource": "p4-w-ak-income"
+        }
+      ]
+    }
+  ],
+  "levies": []
+}

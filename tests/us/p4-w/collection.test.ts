@@ -34,6 +34,7 @@ function assembledYear() {
 }
 
 test("P4-W production columns validate through the loader with an isolated federal fixture", () => {
+  assert.deepEqual(codes.sort(), ["AK", "AZ", "CA", "CO", "HI", "ID", "MT", "NM", "NV", "OR", "UT", "WA", "WY"]);
   const year = assembledYear();
   assert.deepEqual(
     year.jurisdictions.map(j => j.jurisdiction),
@@ -44,7 +45,9 @@ test("P4-W production columns validate through the loader with an isolated feder
 
 test("P4-W pinned publisher packets reproduce default inputs through the unchanged derivation CLIs", () => {
   const year = assembledYear();
-  for (const file of fs.readdirSync(path.join(import.meta.dirname, "inputs")).filter(f => f.endsWith(".json"))) {
+  for (const file of fs
+    .readdirSync(path.join(import.meta.dirname, "inputs"))
+    .filter(f => /^[A-Z]{2}-.+\.json$/.test(f))) {
     const code = file.slice(0, 2);
     const kind = file.slice(3, -5);
     const script = kind === "irs" ? "irs-spending" : kind;
@@ -199,4 +202,68 @@ test("California publisher references: Smith example, published top wage rate, t
   assert.equal(ca.driving.gasoline.periods[1].effective.from, "2026-07-01");
   assert.ok(Math.abs(amount(ca.driving.gasoline.periods[0].rate) - 0.6342857142857143) < 1e-14);
   assert.ok(Math.abs(amount(ca.driving.gasoline.periods[1].rate) - 0.6563571428571429) < 1e-14);
+});
+
+test("Hawaii Brown tax-table example and published employee-premium limits", () => {
+  const hi = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-HI");
+  assert.ok(hi);
+  if (hi.incomeTax.schedule.status !== "available" || hi.employeePayroll.status !== "available") {
+    throw new Error("Hawaii inputs unavailable");
+  }
+  const table = hi.incomeTax.schedule.programs.find(p => p.id === "hi-published-tax-table");
+  assert.ok(table && Array.isArray(table.params.rows));
+  assert.equal(table.params.rows.length, 2000);
+  const brown = table.params.rows.find(p => typeof p === "object" && "fields" in p && amount(p.fields.from) === 23250);
+  assert.ok(brown && typeof brown === "object" && "fields" in brown);
+  assert.equal(amount(brown.fields["through-exclusive"]), 23300);
+  assert.equal(amount(brown.fields["married-filing-jointly"]), 399);
+  const tdi = hi.employeePayroll.programs.find(p => p.id === "hi-temporary-disability");
+  assert.ok(tdi);
+  // DLIR's $300 wage / $2.40 premium example is limited by half the actual plan premium.
+  assert.equal(Math.min(300 * amount(tdi.params.rate), amount(tdi.params["weekly-cap"]), 2.4 * 0.5), 1.2);
+  assert.equal(amount(tdi.params["weekly-cap"]), 7.5);
+});
+
+test("Oregon enacted EITC and published schedule differ from superseded withholding estimates", () => {
+  const or = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-OR");
+  assert.ok(or);
+  if (or.incomeTax.schedule.status !== "available" || or.incomeTax.credits.status !== "available") {
+    throw new Error("Oregon inputs unavailable");
+  }
+  const joint = or.incomeTax.schedule.programs.find(p => p.id === "or-schedule-married-filing-jointly");
+  assert.ok(joint && Array.isArray(joint.params.brackets));
+  const bracket = joint.params.brackets[2];
+  assert.ok(bracket && typeof bracket === "object" && "fields" in bracket);
+  // DOR's Allan/Louise example publishes $5,312 before credits for $68,000 taxable income.
+  assert.equal(amount(bracket.fields["base-tax"]) + (68000 - amount(bracket.fields.from)) * 0.0875, 5312);
+  const eitc = or.incomeTax.credits.programs.find(p => p.id === "or-earned-income-credit");
+  assert.ok(eitc);
+  assert.equal(amount(eitc.params["ordinary-federal-eitc-fraction"]), 0.14);
+  assert.equal(amount(eitc.params["youngest-dependent-under3-fraction"]), 0.17);
+});
+
+test("Washington hourly employee withholding and Alaska published UI cap retain their distinct bases", () => {
+  const year = assembledYear();
+  const wa = year.jurisdictions.find(j => j.jurisdiction === "US-WA");
+  const ak = year.jurisdictions.find(j => j.jurisdiction === "US-AK");
+  assert.ok(wa && ak);
+  if (wa.employeePayroll.status !== "available" || ak.employeePayroll.status !== "available") {
+    throw new Error("Washington/Alaska payroll unavailable");
+  }
+  const wc = wa.employeePayroll.programs.find(p => p.id === "wa-workers-compensation-employee");
+  assert.ok(wc);
+  // L&I's published 2026 class 4904 employee column is $0.10070 per hour.
+  assert.equal(amount(wc.params["employee-hourly-amount"]), 0.1007);
+  assert.ok(Math.abs((0.0099 + 0.0003 + 0.1912) / 2 - amount(wc.params["employee-hourly-amount"])) < 1e-15);
+  assert.equal(wc.evidence.estimated, true);
+  const ui = ak.employeePayroll.programs.find(p => p.id === "ak-unemployment-employee");
+  assert.ok(ui);
+  assert.equal(amount(ui.params["annual-maximum"]), 271);
+  assert.equal(amount(ui.params.rate) * amount(ui.params["wage-base-cap"]), 271);
+  assert.equal(ui.params["health125-reduces-wages"], true);
+  assert.equal(ui.params["traditional401k-reduces-wages"], true);
+  assert.equal(ak.sales.spending.method, "bls-alaska");
+  assert.equal(ak.sales.spending.rows.length, 25);
+  assert.equal(ak.sales.spending.evidence.estimated, true);
+  assert.match(ak.sales.spending.evidence.derivation ?? "", /2024.*carried forward/);
 });
