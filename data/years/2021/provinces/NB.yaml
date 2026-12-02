@@ -22,6 +22,7 @@ salesTax: {rate: 0.15, label: 15% HST}
 # Estimated (derived): owner-occupied Moncton pays the city's $1.6497 per $100 plus the provincial $0.0194
 # cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $1.1233 provincial residential rate is fully
 # offset by the residential tax credit. No combined rate is published.
+# SNB's 2021–2022 annual report omits the levy. Fredericton's 2021 budget lists it under Assessment & Collection.
 propertyTax: {rate: 0.016691, city: Moncton, estimated: true}
 childBenefit:
   name: NB Child Tax Benefit
@@ -73,7 +74,7 @@ sources:
   - {label: "CRA, New Brunswick HST calculation sheet (unchanged 2016 parameters)", url: https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/bnfts/rltd_prgrms/nbhstccs-eng.pdf}
   - {label: "City of Moncton, budget information: 2021 tax rate $1.6497 per $100", url: "https://www.moncton.ca/en/budget"}
   - {label: "New Brunswick Real Property Tax Act, s. 5(2.01)-(2.02) (cost of assessment) and s. 5(4) (owner-occupied credit)", url: "https://laws.gnb.ca/en/pdf/cs/R-2.pdf"}
-  - {label: "Service New Brunswick, Evaluation of Property Tax Assessment Methodology, p. 18 (residential credit and separate cost-of-assessment tax)", url: "https://www2.snb.ca/content/dam/snb/assessment/evaluation-property-tax-assessment-methodology-nb.pdf"}
+  - {label: "City of Fredericton, 2021 Annual Budget, property tax rates (provincial assessment levy)", url: "https://www.fredericton.ca/sites/default/files/2023-05/budget_book_2021_-_final.pdf#page=78"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Statistics Canada 25-10-0060-01 household energy consumption, selected CSV rows"

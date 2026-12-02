@@ -1,0 +1,99 @@
+Title: Service New Brunswick Annual Report 2022–2023, Property Assessment Services
+URL: https://www.gnb.ca/content/dam/snb/publications/annual-report-2022-2023.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 56a6a5da82bc90e280bdf9d1c09acd8cbe24153b47fb93e4f96acdb5c31b4c14
+Publication date modified: 2023-10-04
+PDF pages: 46-47 of 78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 46 of 78 ---
+
+46
+Highlights:
+• The Land Registry continued experiencing higher than normal volume of registrations due to
+the increased activity in the real estate market for the first three quarters of the fiscal year. In
+the last quarter, processing times for registrations returned to pre-COVID standards.
+• The final phase of the Land Registry system modernization was completed with the launching
+of Real Property Online (RPOL). The RPOL now provides online fee-based real property
+information including rights, restrictions, and obligations on individual land parcels to the
+public in real-time. Previously this data was only available through PLANET user accounts,
+Land Registry kiosks in service centres or by contacting the Provincial Land Registry Office.
+• The Corporate Registry continued working on the modernization of SNB’s Business Registry
+legislation and customer facing services. Legislative changes related to modernizing Limited
+Liability Partnerships came into force on April 1, 2022, and legislation to ensure corporate
+transparency by adding new provisions to the Business Corporations Act came into force on
+June 10, 2022.
+• An Act to Amend the Business Corporations Act was introduced into the Legislature on
+November 24, 2022. This Bill is the first major update to the Act since its introduction in 1981
+and considers significant changes to business operations in the digital age. It will also offer
+more flexibility to businesses operating in New Brunswick and significantly reduce regulatory
+burden. The next phase of the project will see improvements to customer experience by
+offering a fully digital end-to-end service experience.
+• Vital Statistics partnered with Service Canada to complete the first phase of an Electronic
+Death Registration Project enabling funeral directors to enter the civil data for deceased
+individuals electronically. The next phase has commenced and will provide medical
+practitioners and coroners with the same electronic submission platform to provide a
+completely digital death registration process.
+• Amendments to General Regulation 87-30 under the Vital Statistics Act was enacted on January
+12, 2023, preventing third party external service providers from applying for marriage and
+birth certificates on an individuals’ behalf. This change will ensure New Brunswickers applying
+for their vital event certificates use the most secure, cost efficient and timely means to obtain
+this government service.
+Property Assessment Services
+SNB is responsible for the valuation and classification of all real property in New Brunswick.
+Property Assessment is a vital component in the processes of real property taxation.
+The Assessment Act states that all property in the province is to be assessed at its real and
+true (market) value as of January 1 of the year for which the assessment is determined.
+Individual property assessments are then compiled to produce municipal and provincial
+assessment bases.
+These bases are shared with the Department of Environment and Local Government, which
+produces the tax bases for each municipality, and rural district.
+
+--- PDF page 47 of 78 ---
+
+47
+Individual property assessments are also provided to the Department of Finance and
+Treasury Board. These are then used, along with municipal and provincial property tax
+rates, to produce an annual property tax notice (bill).
+Property assessors are responsible for maintaining an inventory of all real property
+information as well as administering many property tax-related benefits programs.
+PROPERTY ASSESSMENT ERRORS
+Tax year Number of Factual* Errors
+2022 564
+2021 776
+2020 865
+2019 1,568
+2018 2,117
+*A factual error is the result of incorrect property data/characterisics used in the calculation of a property value.
+On November 23, 2017, the Auditor General of New Brunswick released a public report,
+Service New Brunswick Residential Property Assessment – Special Examination. The report
+included 25 recommendations, of which 22 were directed at SNB. SNB agreed with
+all recommendations and executed an action plan to address the outstanding issues.
+The Auditor General performed a follow-up audit in 2021 and reported six of the
+SNB recommendations were not implemented. Four of these relate to limited system
+functionality.
+In early 2023, following a comprehensive Request for Proposal process, the SNB Board
+of Directors, Policy and Priorities Board and Treasury Board authorized Service New
+Brunswick to proceed with Tyler Technologies, Inc. as its partner to replace Property
+Assessment Services’ current Computer Assisted Mass Appraisal System. The multi-year
+project will address the remaining Auditor General recommendations, as well as modernize
+and streamline the property assessment function and service delivery to Local Government
+and property owners.
+PROPERTY ASSESSMENT STATISTICS
+Tax year Number of
+properties
+Assessment
+Base (Billion $)
+Request for
+Review*
+Per cent of
+property accounts
+Appeals (Assessment
+Board)
+2022 474,467 73.0 8,983 1.9 168
+2021 472,098 67.2 5,368 1.1 90
+2020 471,082 66.1 5,941 1.3 192
+2019 469,948 64.4 5,439 1.2 118
+2018 468,744 62.8 3,956 0.8 127
+* Figures from 2021 onward include online inquiries which may not result in a formal request for review.

@@ -22,6 +22,7 @@ salesTax: {rate: 0.15, label: 15% HST}
 # Estimated (derived): owner-occupied Moncton pays the city's $1.5472 per $100 plus the provincial $0.0194
 # cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.9361 provincial residential rate is fully
 # offset by the residential tax credit. No combined rate is published.
+# SNB's 2022–2023 annual report omits the levy. Grand Bay-Westfield's 2022 annual report lists it.
 propertyTax: {rate: 0.015666, city: Moncton, estimated: true}
 childBenefit:
   name: NB Child Tax Benefit
@@ -73,7 +74,7 @@ sources:
   - {label: "New Brunswick Finance, child benefit and working supplement annual amounts and reduction rates", url: https://www2.gnb.ca/content/gnb/en/departments/finance/taxes/child_tax_benefit.html}
   - {label: "City of Moncton, budget information: 2022 tax rate $1.5472 per $100", url: "https://www.moncton.ca/en/budget"}
   - {label: "New Brunswick Real Property Tax Act, s. 5(2.01)-(2.02) (cost of assessment) and s. 5(4) (owner-occupied credit)", url: "https://laws.gnb.ca/en/pdf/cs/R-2.pdf"}
-  - {label: "Service New Brunswick, Evaluation of Property Tax Assessment Methodology, p. 18 (residential credit and separate cost-of-assessment tax)", url: "https://www2.snb.ca/content/dam/snb/assessment/evaluation-property-tax-assessment-methodology-nb.pdf"}
+  - {label: "Town of Grand Bay-Westfield, 2022 Annual Report, property tax rates (provincial assessment levy)", url: "https://grandbaywestfield.ca/wp-content/uploads/2021/03/2022-Annual-Report-Final.pdf#page=15"}
   - label: "Carbon history: Statistics Canada, Canadian Vehicle Survey: Annual 2009 (53-223-X)"
     url: https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf
   - label: "Carbon history: Statistics Canada 25-10-0060-01 household energy consumption, selected CSV rows"
