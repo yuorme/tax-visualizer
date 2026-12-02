@@ -5,9 +5,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { listYears, loadCpi, loadYear } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
-import { historyComparison } from "../src/engine/history.ts";
+import { historyComparison, scaleHousehold } from "../src/engine/history.ts";
 import { blank, compute, type Household, type Person } from "../src/engine/index.ts";
 import type { RetirementPayroll } from "../src/engine/payroll.ts";
+import { calculateJob } from "../src/ui/calculation-jobs.ts";
 import { retirementTooltips } from "../src/ui/notes.ts";
 import {
   compactRetirements,
@@ -327,6 +328,35 @@ test("each history row uses that year's age: born June 1955 contributes until Ju
   // A plausible wrong reading: every row at the selected year's age. 2025 would lose its six contributing months.
   const fixed = compute(data(2025), on, household([{ ...person, age: 71, birthMonth: 6 }]));
   assert.notEqual(result.rows.find(row => row.year === 2025)?.provinces[0].tax, fixed.total);
+});
+
+test("the history calculation job preserves the real-dollar retirement tax breakdown", () => {
+  const retirement = [entry({ birthYear: 1955 })];
+  const selectedYears = [data(2024), data(2025)];
+  const input = inputFor(retirement);
+  const answer = calculateJob({
+    kind: "history",
+    years: selectedYears,
+    cpi,
+    retirement,
+    inputs: Object.fromEntries(selectedYears.map(y => [y.year, input(y)])),
+    home: "ON",
+    mode: "real",
+    selfEmployment: false,
+    seniorIncome: false,
+    publicPensions: false,
+    seniorBenefits: false,
+  });
+  assert.equal(answer.kind, "history");
+  assert.deepEqual(answer.comparison, retirementHistory(selectedYears, cpi, retirement, input, "ON", "real"));
+  assert.deepEqual(rowYears(answer.comparison), [2024, 2025]);
+  for (const { year, factor, provinces } of answer.comparison.rows) {
+    const y = data(year);
+    const province = y.provinces.find(p => p.code === "ON");
+    assert.ok(province);
+    const expected = compute(y, province, scaleHousehold(input(y), factor));
+    assert.equal(provinces[0].breakdown.payroll, expected.payroll / factor);
+  }
 });
 
 test("the selected year says when results don't use what was entered", () => {

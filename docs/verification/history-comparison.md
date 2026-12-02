@@ -47,7 +47,7 @@ the old-year claim is $7,999, raising base-dollar tax by $0.20. Manual claims de
 ## Display checks
 
 Browser tests compare table values with the engine, exercise real and nominal modes, change income and province,
-reload saved settings and return to the provincial view at 375 px, 430 px and desktop widths in light and dark mode.
+reload saved settings and return to Nationwide at 375 px, 430 px and desktop widths in light and dark mode.
 History holds household composition and monetary purchasing power fixed; it does not age the household or estimate
 historical house-price appreciation. Coverage is limited to programs represented in each installed year's data.
 
