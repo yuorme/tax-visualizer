@@ -141,9 +141,9 @@
       "tenure": "renter",
       "months": 6,
       "expected": {
-        "ca-renter-credit": 60
+        "ca-renter-credit": 0
       },
-      "net": 940
+      "net": 1000
     },
     {
       "id": "ca-renter-55831-6",
@@ -191,9 +191,9 @@
       "status": "head-of-household",
       "tenure": "renter",
       "expected": {
-        "ca-renter-credit": 120
+        "ca-renter-credit": 0
       },
-      "net": 880
+      "net": 1000
     },
     {
       "id": "ca-joint-renter-over",
@@ -218,9 +218,9 @@
       "surcharge": 50,
       "expected": {
         "ca-exemption-credits": 158,
-        "ca-renter-credit": 42
+        "ca-renter-credit": 0
       },
-      "net": 50
+      "net": 92
     },
     {
       "id": "ca-recapture-available",
@@ -233,9 +233,9 @@
       "recapture": 20,
       "expected": {
         "ca-exemption-credits": 158,
-        "ca-renter-credit": 60
+        "ca-renter-credit": 0
       },
-      "net": 52
+      "net": 112
     },
     {
       "id": "ca-zero-tax-cap",

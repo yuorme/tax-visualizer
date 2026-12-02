@@ -2754,7 +2754,7 @@ housingCredits:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      evidence:
+      evidence: &a2
         sources:
           - p4-ne-ny-it214-2025
           - p4-ne-ny-it214-form-2025
@@ -3206,6 +3206,90 @@ housingCredits:
         star-treatment: Owner taxes must be net of STAR. ACS taxes paid and actual bills may already reflect
           exemptions. Basic STAR varies by school district and prior-year income; no additional statewide
           amount is asserted. Missing individual facts must remain a coverage gap.
+        refundable: true
+        senior-age-from:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a2
+        senior-credit-table:
+          - fields:
+              agi-through:
+                status: available
+                value: 3000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 375
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 330
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 7000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 300
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 9000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 260
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 11000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 230
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 14000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *a2
+          - fields:
+              agi-through:
+                status: available
+                value: 18000
+                unit: USD/year
+                evidence: *a2
+              amount:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence: *a2
     - id: ny-enhanced-star
       program: ny-enhanced-star
       stage: housing-credit

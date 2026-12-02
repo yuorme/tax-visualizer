@@ -18,11 +18,17 @@ export interface CreditResult {
   /** Nonrefundable credits may be barred from offsetting AMT or a surcharge. */
   liabilityLimit?: number;
 }
-export interface CreditDefinition {
+export interface CreditComponentDefinition {
   /** Statutory ordering belongs to the formula, never to YAML array order. */
   order: number;
-  refundable: boolean;
+  /** Defaults to the entry's params.refundable. Composite shapes may read their named component metadata. */
+  refundability?: (program: Program) => boolean;
   scope: "filing-unit" | "state-unit";
   calculate: (environment: CreditEnvironment, program: Program) => CreditResult;
 }
+export type CreditDefinition =
+  | CreditComponentDefinition
+  | {
+      components: readonly (CreditComponentDefinition & { id: string })[];
+    };
 export type CreditRegistry = Readonly<Record<string, CreditDefinition>>;

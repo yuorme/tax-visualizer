@@ -1,5 +1,5 @@
 {
-  "method": "Copy parsed credit subtrees only; unused contract fields are missing scaffolding. NY numeric age bounds supplement the source parameter names without changing copied values.",
+  "method": "Copy parsed credit subtrees only; unused contract fields are missing scaffolding. NY numeric age bounds supplement the source parameter names without changing copied values. Round2 supplements IT-214 metadata/TableA; original fields and both existing NY child ages remain unchanged.",
   "projections": [
     {
       "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
@@ -36,7 +36,19 @@
           "child-age-under"
         ],
         "reason": "Expose numeric bounds from source names/official eligibility in data, avoiding statutory ages in formulas."
-      }
+      },
+      "supplements": [
+        {
+          "program": "ny-real-property-credit",
+          "collection": "housingCredits",
+          "fields": [
+            "refundable",
+            "senior-age-from",
+            "senior-credit-table"
+          ],
+          "reason": "IT-214 refundability and line7/TableA selection for an older claimed dependent. Official 2025 form carried to 2026 under the original evidence."
+        }
+      ]
     },
     {
       "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",

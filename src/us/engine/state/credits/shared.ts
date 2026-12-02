@@ -1,8 +1,15 @@
 import type { Evidence, ResolvedInput, StateFilingStatus } from "../../../contracts/values.ts";
+import type { Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, type Fields, group, number, positive, rows } from "../../federal/parameters.ts";
 import type { CreditDefinition, CreditEnvironment, CreditInput } from "./types.ts";
 
 export { amount, CoverageError, group, number, positive, rows };
+
+export function dataRefundability(program: Program): boolean {
+  if (typeof program.params.refundable !== "boolean")
+    throw new CoverageError(program.id, "Expected jurisdiction refundability metadata");
+  return program.params.refundable;
+}
 
 export function byStatus(params: Fields, key: string, status: StateFilingStatus): number {
   return number(group(params[key], key), status, "USD/year");
@@ -39,9 +46,24 @@ export function federalEitc(environment: CreditEnvironment, params: Fields): num
 }
 export const federalEitcCredit: CreditDefinition = {
   order: 100,
-  refundable: true,
   scope: "filing-unit",
   calculate: (environment, program) => ({ amount: federalEitc(environment, program.params) }),
+};
+
+/** Shared collected match shape: MI and OH select refundability using the same entry-level flag. */
+export const federalEitcMatch: CreditDefinition = {
+  order: 100,
+  scope: "filing-unit",
+  calculate: ({ input }, { params }) => ({
+    amount: federalLines(input).earnedIncomeCredit * number(params, "rate", "fraction"),
+  }),
+};
+
+export const verifiedZeroCredit: CreditDefinition = {
+  order: 0,
+  scope: "state-unit",
+  refundability: program => program.params.refundable === true,
+  calculate: () => ({ amount: 0 }),
 };
 
 /** A refundable property-tax excess, capped after applying a rate to the WHOLE income. */

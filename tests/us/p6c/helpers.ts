@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { type FilingUnit, parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalReturnLines, SharedHouseholdQuantities } from "../../../src/us/contracts/stages.ts";
 import type { Covered, FilingStatus, Jurisdiction, ResolvedInput, Unit } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -27,8 +27,11 @@ export interface Fixture {
   stateAgi?: number;
   status?: FilingStatus;
   adultAge?: number;
+  adultAges?: number[];
   eligibleSsn?: boolean;
+  childEligibleSsns?: boolean[];
   childAges?: number[];
+  dependentRelationships?: FilingUnit["dependents"][number]["relationship"][];
   childrenQualify?: boolean;
   tenure?: "owner" | "renter";
   months?: number;
@@ -61,7 +64,7 @@ export function input(fixture: Fixture): CreditInput {
       eligibleForFilingStatus: true,
       adults: wages.map((grossAnnualWages, i) => ({
         id: `adult-${i}`,
-        age: fixture.adultAge ?? 40,
+        age: fixture.adultAges?.[i] ?? fixture.adultAge ?? 40,
         eligibleSsn: fixture.eligibleSsn ?? true,
         grossAnnualWages,
         annualHealthPremium: 0,
@@ -69,9 +72,9 @@ export function input(fixture: Fixture): CreditInput {
       dependents: (fixture.childAges ?? []).map((age, i) => ({
         id: `child-${i}`,
         age,
-        eligibleSsn: fixture.eligibleSsn ?? true,
+        eligibleSsn: fixture.childEligibleSsns?.[i] ?? fixture.eligibleSsn ?? true,
         monthsInHome: 12,
-        relationship: "child",
+        relationship: fixture.dependentRelationships?.[i] ?? "child",
         fullTimeStudent: false,
         permanentlyDisabled: false,
         eitcQualifyingChild: fixture.childrenQualify ?? true,

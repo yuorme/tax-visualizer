@@ -1,5 +1,6 @@
 import {
   amount,
+  CoverageError,
   federalEitc,
   federalLines,
   number,
@@ -14,7 +15,6 @@ import type { CreditRegistry } from "./types.ts";
 export const newYorkCredits: CreditRegistry = {
   "ny-household": {
     order: 10,
-    refundable: false,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
@@ -22,18 +22,22 @@ export const newYorkCredits: CreditRegistry = {
         const row = upperRow(params, "single-table", income);
         return { amount: row ? number(row, "amount", "USD/year") : 0 };
       }
+      if (input.base.filingStatus === "married-filing-separately")
+        throw new CoverageError(
+          "base.filingStatus",
+          "Separate NY returns are outside the full-year same-jurisdiction pilot",
+        );
       const row = upperRow(params, "joint-head-table", income);
       const exemptions = input.filingUnit.adults.length + input.filingUnit.dependents.length;
       const credit = row
         ? number(row, "one-exemption", "USD/year") +
           (exemptions - 1) * number(row, "per-additional-exemption", "USD/year")
         : 0;
-      return { amount: input.base.filingStatus === "married-filing-separately" ? Math.round(credit / 2) : credit };
+      return { amount: credit };
     },
   },
   "ny-earned-income": {
     order: 100,
-    refundable: true,
     scope: "filing-unit",
     calculate: (environment, { params }) => ({
       amount: Math.max(
@@ -44,7 +48,6 @@ export const newYorkCredits: CreditRegistry = {
   },
   "ny-empire-child": {
     order: 110,
-    refundable: true,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const children = input.filingUnit.dependents.filter(
@@ -67,7 +70,7 @@ export const newYorkCredits: CreditRegistry = {
             ? "phaseout-separate"
             : "phaseout-single-head";
       const roundDown = positive(params, "agi-round-down-to", "USD/year");
-      const income = Math.floor(federalLines(input).adjustedGrossIncome / roundDown) * roundDown;
+      const income = Math.floor(Math.round(federalLines(input).adjustedGrossIncome) / roundDown) * roundDown;
       const steps = Math.floor(
         Math.max(0, income - number(params, thresholdKey, "USD/year")) / positive(params, "phaseout-step", "USD/year"),
       );
@@ -77,7 +80,6 @@ export const newYorkCredits: CreditRegistry = {
   },
   "ny-real-property-credit": {
     order: 120,
-    refundable: true,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
@@ -100,7 +102,10 @@ export const newYorkCredits: CreditRegistry = {
         tax = Math.round(rent * percentage(params, "rent-tax-equivalent"));
       }
       const share = upperRow(params, "income-share-table", income);
-      const credit = upperRow(params, "under-65-credit-table", income);
+      const senior = [...input.filingUnit.adults, ...input.filingUnit.dependents].some(
+        person => person.age >= number(params, "senior-age-from", "years"),
+      );
+      const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
       return {
         amount:
           share && credit && tax > Math.round(income * percentage(share, "rate"))

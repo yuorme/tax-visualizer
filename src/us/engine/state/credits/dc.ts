@@ -19,7 +19,6 @@ import type { CreditRegistry } from "./types.ts";
 export const districtCredits: CreditRegistry = {
   "dc-eitc-with-children-v1": {
     order: 100,
-    refundable: true,
     scope: "filing-unit",
     calculate: (environment, { params }) => {
       const { input, federalData } = environment;
@@ -45,7 +44,6 @@ export const districtCredits: CreditRegistry = {
   },
   "dc-eitc-without-children-v1": {
     order: 100,
-    refundable: true,
     scope: "filing-unit",
     calculate: ({ input, federalData }, { params }) => {
       if (
@@ -91,17 +89,24 @@ export const districtCredits: CreditRegistry = {
   },
   "dc-child-tax-credit-conservative-default-v1": {
     order: 110,
-    refundable: true,
     scope: "filing-unit",
     calculate: (_environment, { params }) => ({ amount: number(params, "annual-default", "USD/year") }),
   },
   "dc-schedule-h-v1": {
     order: 120,
-    refundable: true,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input }, { params, effective }) => {
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       if (income > number(params, "non-senior-income-cap", "USD/year")) return { amount: 0 };
+      if (input.quantities.tenure === "renter") {
+        const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+        const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
+        if (months !== entireYear)
+          throw new CoverageError(
+            "quantities.qualifyingRentMonths",
+            "Full-year ownership or tenancy cannot be established from partial-year qualifying rent; remaining tenure history is unavailable",
+          );
+      }
       const tax =
         input.quantities.tenure === "owner"
           ? Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"))

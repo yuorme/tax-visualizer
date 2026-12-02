@@ -39,25 +39,44 @@ unit gets zero refundable credits, so summing unit liabilities preserves the hou
 NY households retain their ordinary joint filing status; this branch does not introduce a separate NY election.
 
 Missing collections, required numeric inputs, national reference data or prerequisite credits produce `incomplete`.
-Unknown active program IDs, inconsistent refundability, duplicate IDs, partial-year programs and mismatched units
+Unknown active program IDs, missing refundability metadata, duplicate IDs, partial-year programs and mismatched units
 also produce gaps. Only explicit collector inventory flags disable entries. Default housing evidence propagates
-to the affected credit. Copied parameter estimate flags are retained even when the calculated amount is zero.
+to the affected credit. Evidence follows the parameters and inputs actually read, including zero-credit exits.
 
 ## Regional extension contract
 
-Each follow-up owns its `regions/<r>/index.ts` and local helpers. All five empty exports are already imported by
-`registry.ts`, so region work needs no edit to shared files. Export a `CreditRegistry` keyed by collected **program**
-ID, with a `CreditDefinition` containing statutory `order`, `refundable`, `scope`, and a pure `calculate` function.
-The definition consumes `CreditEnvironment` and the matched program's parameters. Return an entitlement, an
-optional nonrefundable liability limit, and any extra input evidence. The pipeline caps nonrefundable amounts
-and reconciles refunds. `combineCreditRegistries` rejects duplicate formula registrations instead of overwriting.
+Each follow-up owns its `regions/<r>/index.ts` and local helpers. All five modules are imported by `registry.ts`;
+region work needs no shared-file edits. Export `credits: CreditRegistry`, keyed by collected **program** ID, and
+`jurisdictions`, the verified coverage codes. The registry combines both exports; the public
+`stateCreditCoverage.jurisdictions` automatically includes those codes. Add a code only after all of its in-scope
+credits have been verified. Tests assert that exported definitions and coverage codes reached the registry/list;
+they do not require regions to remain empty.
+
+A single component has statutory `order`, `scope`, and pure `calculate`. Refundability defaults to the matched
+entry's `params.refundable`; one formula can therefore serve both refundable MI and nonrefundable OH data.
+For example, a Midwest module exports `{ "federal-eitc-match": federalEitcMatch }` and its verified jurisdiction
+codes. Both entries use the same implementation, while their collected flags select their own treatment.
+`verified-zero` is registered centrally once; regions must not register duplicate copies. All other duplicate
+formula registrations are rejected by `combineCreditRegistries`.
+
+A composite definition instead supplies `components`, each with a unique `id` and its own `order`, `scope` and
+`calculate`. An optional `refundability(program)` resolves component-specific metadata; it is needed when the
+data names separate nonrefundable/refundable percentage fields rather than a single boolean. All components
+are sorted together with other programs before calculation, so a later component can consume an earlier
+component's allowed offset and can be separated by another program. The pipeline caps nonrefundable entitlements
+and reconciles refunds. `tests/us/p6c/examples/` contains test-only MD and MI/OH examples; it does not implement
+the regional issues' complete eligibility rules or add their jurisdictions to production coverage.
 
 `shared.ts` exposes validated unit-aware parameter access, status amounts, income-table selection, federal EITC
 percentages, whole-income property-tax excess, decimal truncation and resolved-input evidence. Reuse
-`federalEitcCredit` with the region's refundability where that shape fits; exceptional rules get distinct IDs.
+`federalEitcCredit` or `federalEitcMatch` where the collected percentage/rate shape fits; exceptional rules get IDs.
 Cross-credit dependencies read `entitlements` or `applied` by formula ID and must fail when prerequisites are absent.
 Use `state-unit` for credits separately eligible on each state return and `filing-unit` for once-per-household awards.
 Every extension needs its own sourced inputs and independent golden cases, including eligibility and caps.
+Composite keys are `<formula-id>:<component-id>` in `entitlements`/`applied`, and their formula key is the running
+sum. Result and return-line IDs use `<program-id>:<component-id>`; aggregate program return lines remain available.
+Evidence follows numeric reads automatically, including the federal data used by a component and earlier credit
+lines it reads. Return extra `evidence` only for consumed inputs/calculations outside those tracked objects.
 
 ## Pinned inputs and the numeric-age gap
 
@@ -76,14 +95,21 @@ the production wage-base function, national credit references and an actual P5-t
 | South Atlantic #445 | `e5c15f62c23d13b2a32b29edd7386f59c5392011` | `data/us/2026/south-atlantic/DC.yaml`: both collections |
 
 Source records come from the pilot `data/us/2026/sources.yaml` and DC's `tests/us/p4-sa/sources.json`.
-There are 78 referenced source records. No other region's numerical input was copied.
+There are 78 referenced source records in the pilot year fixture. Round 2 additionally copies four single-program
+projections for test-only MD, MI, OH and SD examples, with five source records, into `inputs/regional-examples.json`.
+Each records its full commit, original path, source index and semantic hash. Production year validation checks
+the assembled example column and references. No other regional program or production data file is copied.
 
 NY's collected `ny-empire-child` encodes ages in names/text (`under-four`, `age-four-through-sixteen`) but omits
 numeric age datums. The projection adds published `younger-child-age-under: 4 years` and `child-age-under: 17 years`
 with the existing official child-credit evidence. Original selected values are unchanged, and the projection hash
-test excludes only these two declared supplements. **The NY collector must add these two numeric fields before
+test excludes the declared supplements. **The NY collector must add these two numeric fields before
 production integration**; a qualifying child with unsupplemented parameters reports a gap rather than a guessed
 age threshold. This is a data-shape gap, not a change to the household or stage contracts.
+Round 2 separately supplements `ny-real-property-credit` with its explicit published refundability flag,
+`senior-age-from` and the official IT-214 Table A as `senior-credit-table`. These use the original IT-214 evidence
+and its 2025-to-2026 carry-forward status. Their source values and provenance are described below; original
+parameters and the two pre-existing child-age datums are unchanged. Collectors must carry the IT-214 metadata too.
 
 ## Independent sources and calculations
 
@@ -95,7 +121,8 @@ the copied evidence; they are not described as final 2026 forms.
   permits six months and ordinary taxable property. With projected personal credit 158, federal AGI 260,779 is
   one dollar above the projected threshold: `ceil(1 / 2500) × 6 = 6`, leaving 152. At joint AGI 521,562 with one
   dependent, personal credit is `316 - 2×6 = 304`, dependent credit is `491 - 6 = 485`, total 789. With regular
-  tax 200 and surcharge 50, personal 158 leaves only 42 available for the renter credit; net tax remains 50.
+  tax 200 and surcharge 50, personal 158 leaves only 42 for a renter credit **if rent was actually paid**;
+  that paid-rent example has net tax 50.
 - [FTB 3514 instructions](https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html), EITC worksheet and young-child
   lines 26–28; [2026 volunteer manual](https://www.ftb.ca.gov/help/free-tax-help/5130.pdf) and
   [October indexing notice](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html): published 2026 maxima
@@ -146,7 +173,8 @@ uses actual P5 results at single wages 20,000: federal EITC zero, DC childless E
 ## Golden mapping and validation
 
 `tests/us/p6c/golden.json` adds 151 cases and 325 numeric expectations: 174 credit amounts and 151 signed nets.
-CA has 55 cases / 127 values; NY 70 / 145; DC 25 / 52; TX one / one. Every prior golden file is unchanged.
+CA has 55 cases / 127 values; NY 70 / 145; DC 25 / 52; TX one / one. Round 2 corrects four zero-rent CA cases in
+this file as explained below; every unrelated case and all pre-P6c golden files are unchanged.
 The net values combine only the explicitly enumerated independent credit amounts and synthetic schedule inputs.
 
 | Rule paths | New golden case families |
@@ -180,7 +208,9 @@ for the child relationship tests but permits ITINs and tests the state's ages in
 
 The household consists only of the filing unit and ordinary wages; no outside co-resident income, additional
 property, special assessments or exempt housing is assumed. Owners occupy one principal residence all year;
-rental months refer to the same principal residence. NY qualifying rent is already adjusted, out-of-pocket rent;
+rental months refer to the same principal residence. DC renters need full-year qualifying months; fewer months
+report incomplete tenure history rather than a refund, because the remainder could involve other ownership/tenancy
+that the contract cannot identify. NY qualifying rent is already adjusted, out-of-pocket rent;
 the ACS gross-rent fallback remains an estimated proxy because utility/board breakdowns are absent. Owner taxes
 are already net of bill relief/STAR. No extra Basic STAR amount can be inferred from the shared property inputs.
 Schedule H is a separate income-tax credit and is applied once even if bill relief is already included.
@@ -194,6 +224,91 @@ The DC child-credit zero is the collector's **estimated conservative 2026 defaul
 temporary-law reasoning retained in evidence. Final 2026 forms must be checked before publication. CA projected
 tables, thresholds and YCTC slope likewise remain estimated. No broader coverage or finality is implied.
 
-No whole rule was blocked by the contract. Integration follow-ups are the two NY age datums, binding federal data
+No whole rule was blocked by the contract. Integration follow-ups are the NY data supplements, binding federal data
 through the factory, exposing coverage copy, and regional implementations #463–#467. New year back-fill is outside
 this 2026-only US launch scope.
+
+## Round 2: review corrections and independent checks
+
+Coder: Codex `gpt-6.1-sol`, effort `xhigh`.
+Addresses the [Astra high review of 04033c3](https://github.com/yuorme/tax-visualizer/pull/470#issuecomment-7360924323).
+No finding is disputed. The deferred federal-data binding and existing two NY child-age datums are unchanged.
+
+The registry now supports a program with independently ordered nonrefundable and refundable components.
+The test-only married MD example consumes the original `md-eitc-reconciliation-v1` percentage fields:
+federal EITC 1,000 and pre-credit tax 100 give entitlement `1000×50% = 500`, an allowed offset of 100,
+and refund `max(0,1000×45%-100) = 350`. Net tax is `100-100-350 = -350`.
+It uses **pre-credit** tax in the refund subtraction. Another test inserts a separate program between the two
+components and verifies their order and the earlier applied offset. The
+[MD resident booklet](https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf),
+instructions 18/21 and refund worksheet, supplies the reconciliation shape. This interface example does not
+claim to implement complete MD eligibility, the unmarried-childless route, elections or local EITC.
+
+MI and OH use the identical collected `federal-eitc-match` ID and 30% rate, with opposite `refundable` flags.
+At federal EITC 1,000 and tax 100, MI refunds 300 (net -200); OH offsets only 100 (net zero).
+The test also swaps the flags without replacing the implementation. The MI/OH/SD single-program projections are
+pinned to `7e6fc99f451811a43a971f822c390856815755e0`; MD is pinned to
+`e5c15f62c23d13b2a32b29edd7386f59c5392011`. File paths, selected IDs, hashes and publisher records are in
+`inputs/regional-examples.json`. These fixtures validate through the production year validator and do not
+register real regional coverage. The centrally registered `verified-zero` uses the pinned SD absence record.
+
+CA's [2026 manual, renter qualification](https://www.ftb.ca.gov/help/free-tax-help/5130.pdf#page=37) and
+[Form 540 renter record](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html) require rent **paid**, not merely
+rental-month eligibility. Four original CA cases had explicit zero annual rent and therefore cannot receive
+their old awards. Their inputs remain locked; only four credit expectations and four signed nets change.
+For example, the original six-month single case changes from credit 60/net 940 to credit zero/net 1,000.
+The ordering example changes from net 50 to 92: regular tax 200 plus surcharge 50 minus exemption 158,
+with no renter offset. Its recapture counterpart changes from net 52 to 112. The head-of-household zero-rent
+case also loses its award. New positive-rent cases preserve the intended six-month, five-month, ordering and
+recapture boundaries independently; paid-rent ordering still gives exemption 158, renter offset 42 and net 50.
+State-AGI/federal-AGI crossing cases verify that CA rent uses the rounded **state** AGI. A joint CalEITC case
+with adults aged 17 and 18 verifies spouse-only age eligibility.
+
+[DC Code 47-1806.06(b)(4)](https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.06) requires ownership
+or rent-paying tenancy during the entire calendar year. At income 10,000, six qualifying months at 1,000/month
+must not produce the old `6000×20%-10000×3% = 900` award. The stage now reports incomplete tenure history:
+the contract cannot identify ownership/tenancy during the other six months. Eleven qualifying months also
+report a gap; twelve establish the rental-year condition. Owners retain the documented full-year ownership
+assumption. An otherwise ineligible over-income return can still establish zero without unknown housing facts.
+
+Whole-dollar form lines precede threshold tests. The
+[FTB exemption worksheet](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html) rounds AGI 260,778.49 to
+260,778, allowing 158; at 260,778.50 it rounds to 260,779, allowing 152. Both sides of the next step are covered.
+[IT-201 whole-dollar instructions](https://www.tax.ny.gov/forms/current-forms/it/it201i.htm) round line 19 first;
+the [IT-213 worksheet](https://www.tax.ny.gov/pdf/2025/inc/it213i_2025.pdf) then rounds down to whole thousands.
+AGI 75,999.49 becomes 75,999 and retains 1,000 for a three-year-old. AGI 75,999.50 becomes 76,000;
+the rounded reduction 17 leaves 983. These cases cannot be satisfied by rounding only after threshold lookup.
+
+The numeric-read evidence tracker replaces the old recursive walk of all parameters. Unused rent-subsidy
+defaults no longer mark a DC owner's Schedule H estimated. Used default housing values are retained even on
+an eligibility exit, and unused later inputs are excluded. A DC child-only ITIN case triggers the hypothetical
+federal calculation; its result now carries the estimated federal table evidence actually consumed. Dependency
+map reads also carry prior credit evidence. The accompanying tests check both positive and zero-credit paths.
+
+[IT-214 line 7 and Tables A/B](https://www.tax.ny.gov/pdf/current_forms/it/it214_fill_in.pdf) select Table A when
+the claimant, spouse or any claimed dependent is at least 65. A 40-year-old with a claimed 65-year-old dependent,
+AGI 18,000 and qualifying owner tax 1,171 receives 150; a 64-year-old dependent leaves the Table B award 50.
+The Table A maximum is 375 at income through 3,000, with subsequent awards 330, 300, 260, 230, 200 and 150
+through the source's respective income bands. Every band has a separate independent case; income above 18,000
+still receives zero. This corrects the existing property-credit rule without adding senior-filer inputs.
+The unsupported NY separate-filer household-credit branch now reports a gap; no half-credit constant remains.
+
+Both pinned D-40 credit cases are copied unchanged into `inputs/d40-examples.json`, with original commit, path
+and selection hash. The child example uses the **supplied** federal EITC 2,000, giving `2000×85% = 1700` refund.
+The twelve-month renter example uses AGI 20,000 and rent 18,000:
+`18000×20%-20000×3% = 3000`, capped at 1,475. Neither example manufactures a full federal/state return.
+The child-only ITIN, spouse-only age, CA state-AGI and filing-status-filter tests cover all four surviving
+mutations identified by the reviewer.
+
+Round 2 adds 28 pilot cases / 59 numeric expectations in `round2-golden.json`, two explicit coverage-gap cases,
+and four registry examples / 12 numeric expectations in `registry-golden.json`. Together with the original file,
+there are 183 calculation cases / 396 numeric expectations. New pilot counts/values are CA 11/24, NY 12/24,
+DC 5/11. Each registry example adds one case and three expected totals. The only changed baseline expectations
+are the four CA zero-rent cases / eight values above; no input, assertion or tolerance was weakened and no capture ran.
+Validation: 206 targeted P6c tests, typechecking and `npm run check` with browser permission.
+Both full runs passed lint, typechecking, all 13,390 tests, build and inventory. Their browser runs timed out
+in existing Canadian checks: first the GIS ledger (`gis-allowance.mjs:48`), then a visible pension checkbox's
+bounding-box lookup (`senior-income.mjs:412`). The retry passed GIS. Browser validation uses all three supported
+shards (`features`, `desktop`, `responsive`) with a fresh browser per shard. No Canadian/UI file changed and no
+browser check or expectation was weakened.
+All three shards passed: 40 pages, 323 states, 28 contrast scans and four full accessibility scans.

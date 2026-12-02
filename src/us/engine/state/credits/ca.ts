@@ -18,7 +18,6 @@ import type { CreditRegistry } from "./types.ts";
 export const californiaCredits: CreditRegistry = {
   "ca-exemption-credits": {
     order: 10,
-    refundable: false,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const personal = byStatus(params, "personal", input.base.filingStatus);
@@ -26,7 +25,8 @@ export const californiaCredits: CreditRegistry = {
         Math.ceil(
           Math.max(
             0,
-            federalLines(input).adjustedGrossIncome - byStatus(params, "phaseout-start", input.base.filingStatus),
+            Math.round(federalLines(input).adjustedGrossIncome) -
+              byStatus(params, "phaseout-start", input.base.filingStatus),
           ) / positive(params, "phaseout-step", "USD/year"),
         ) * number(params, "phaseout-reduction-per-exemption", "USD/year");
       return {
@@ -39,14 +39,14 @@ export const californiaCredits: CreditRegistry = {
   },
   "ca-renter-credit": {
     order: 20,
-    refundable: false,
     scope: "state-unit",
     calculate: ({ input }, { params }) => ({
       amount:
         input.quantities.tenure === "renter" &&
-        input.base.adjustedGrossIncome <= byStatus(params, "maximum-agi", input.base.filingStatus) &&
+        Math.round(input.base.adjustedGrossIncome) <= byStatus(params, "maximum-agi", input.base.filingStatus) &&
         amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") >=
-          number(params, "minimum-rental-months", "months")
+          number(params, "minimum-rental-months", "months") &&
+        amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
           ? byStatus(params, "amount", input.base.filingStatus)
           : 0,
       liabilityLimit: regularLiability(input),
@@ -54,7 +54,6 @@ export const californiaCredits: CreditRegistry = {
   },
   "ca-earned-income-credit": {
     order: 100,
-    refundable: true,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const earned = earnedIncome(input);
@@ -90,7 +89,6 @@ export const californiaCredits: CreditRegistry = {
   },
   "ca-young-child-credit": {
     order: 110,
-    refundable: true,
     scope: "filing-unit",
     calculate: ({ input, entitlements }, { params }) => {
       const earned = earnedIncome(input);

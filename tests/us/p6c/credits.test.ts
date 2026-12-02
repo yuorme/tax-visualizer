@@ -5,33 +5,26 @@ import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
-import type { StateCreditCalculator } from "../../../src/us/contracts/stages.ts";
 import { calculateFederal } from "../../../src/us/engine/federal/index.ts";
 import { group } from "../../../src/us/engine/federal/parameters.ts";
-import {
-  calculateStateCredits,
-  combineCreditRegistries,
-  createStateCreditCalculator,
-  stateCreditRegistry,
-} from "../../../src/us/engine/state/credits/index.ts";
-import { credits as mw } from "../../../src/us/engine/state/credits/regions/mw/index.ts";
-import { credits as ne } from "../../../src/us/engine/state/credits/regions/ne/index.ts";
-import { credits as sa } from "../../../src/us/engine/state/credits/regions/sa/index.ts";
-import { credits as sc } from "../../../src/us/engine/state/credits/regions/sc/index.ts";
-import { credits as w } from "../../../src/us/engine/state/credits/regions/w/index.ts";
-import { federalEitcCredit } from "../../../src/us/engine/state/credits/shared.ts";
+import { calculateStateCredits, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { calculate, complete, data, entry, type Fixture, input, near } from "./helpers.ts";
 
 const golden: { year: number; cases: Fixture[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),
 );
+const round2: {
+  cases: Fixture[];
+  gaps: { id: string; income: number; annualRent: number; months: number; path: string }[];
+} = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "round2-golden.json"), "utf8"));
+const cases = [...golden.cases, ...round2.cases];
 const fixture = (id: string): Fixture => {
-  const found = golden.cases.find(c => c.id === id);
+  const found = cases.find(c => c.id === id);
   assert.ok(found, id);
   return found;
 };
 
-for (const f of golden.cases) {
+for (const f of cases) {
   test(`independent golden: ${f.id}`, () => {
     const result = complete(calculate(input(f)));
     const credits = [...result.nonrefundableCredits, ...result.refundableCredits];
@@ -62,13 +55,17 @@ test("only the four pilot jurisdictions are copied and all exercised data uses t
         );
         for (const field of projection.supplement.fields) delete p.params[field];
       }
+      for (const supplement of projection.supplements ?? []) {
+        const p = d[supplement.collection].programs.find((p: { program: string }) => p.program === supplement.program);
+        for (const field of supplement.fields) delete p.params[field];
+      }
       assert.equal(sha(JSON.stringify([d.incomeTax.credits, d.housingCredits])), projection.selectionSha256);
     }
   }
 });
 
 test("statutory order is stable when the collector reverses YAML order", () => {
-  const value = input(fixture("ca-order-protect-surcharge"));
+  const value = input(fixture("ca-paid-renter-order"));
   const income = value.data.incomeTax.credits;
   const housing = value.data.housingCredits;
   assert.equal(income.status, "available");
@@ -256,7 +253,7 @@ test("invalid period, refundability, duplicate credit and mismatched return unit
     },
     (value: ReturnType<typeof input>) => {
       if (value.data.incomeTax.credits.status === "available")
-        value.data.incomeTax.credits.programs[0].params.refundable = true;
+        value.data.incomeTax.credits.programs[0].params.refundable = "unknown";
     },
     (value: ReturnType<typeof input>) => {
       if (value.data.incomeTax.credits.status === "available")
@@ -266,32 +263,6 @@ test("invalid period, refundability, duplicate credit and mismatched return unit
     const value = input(fixture("ca-personal-260778"));
     mutate(value);
     assert.equal(calculate(value).status, "incomplete");
-  }
-});
-
-test("regional registry stubs accept local additions and the shared EITC shape supports either refundability", () => {
-  for (const region of [w, sc, ne, sa, mw]) assert.deepEqual(region, {});
-  assert.throws(() => combineCreditRegistries(stateCreditRegistry, stateCreditRegistry), /Duplicate/);
-  for (const refundable of [true, false]) {
-    const value = input(fixture("ny-eitc-order-20"));
-    if (value.data.incomeTax.credits.status !== "available") throw new Error("No programs");
-    value.data.incomeTax.credits.programs = value.data.incomeTax.credits.programs.filter(
-      p => p.program === "ny-earned-income",
-    );
-    const p = value.data.incomeTax.credits.programs[0];
-    p.program = "regional-example-v1";
-    p.params.refundable = refundable;
-    const calculator: StateCreditCalculator = createStateCreditCalculator({
-      registry: combineCreditRegistries(stateCreditRegistry, {
-        "regional-example-v1": { ...federalEitcCredit, refundable },
-      }),
-    });
-    const result = complete(calculator(value));
-    assert.equal(result.netIncomeTax, refundable ? -280 : 0);
-    assert.equal(
-      (refundable ? result.refundableCredits : result.nonrefundableCredits)[0].amount,
-      refundable ? 300 : 20,
-    );
   }
 });
 
@@ -326,4 +297,102 @@ test("estimated housing inputs propagate their sources into the credit evidence"
   assert.equal(result.refundableCredits[0].amount, 800);
   assert.equal(result.refundableCredits[0].evidence.estimated, true);
   assert.ok(result.refundableCredits[0].evidence.sources.includes("p4-sa-dc-housing-law"));
+});
+
+for (const gap of round2.gaps) {
+  test(`independent coverage boundary: ${gap.id}`, () => {
+    const value = input({ ...fixture("dc-rent-excess"), ...gap });
+    const result = calculate(value);
+    assert.equal(result.status, "incomplete");
+    if (result.status === "incomplete") assert.equal(result.gaps[0].path, gap.path);
+    assert.ok(!("value" in result), "Partial tenure must not produce a refund amount");
+  });
+}
+
+test("program filing-status filtering precedes calculation, including unregistered excluded programs", () => {
+  const value = input(fixture("ca-personal-260778"));
+  const programs = value.data.incomeTax.credits;
+  if (programs.status !== "available") throw new Error("No programs");
+  programs.programs[0].filingStatuses = ["married-filing-jointly"];
+  programs.programs[0].program = "deliberately-unregistered-inapplicable-formula";
+  const result = complete(calculate(value));
+  assert.deepEqual(result.nonrefundableCredits, []);
+  assert.equal(result.netIncomeTax, 1000);
+});
+
+test("the unsupported NY separate-filer household election reports a gap", () => {
+  const value = input(fixture("ny-household-5000"));
+  value.base.filingStatus = "married-filing-separately";
+  assert.equal(calculate(value).status, "incomplete");
+});
+
+test("both pinned D-40 credit examples are exercised without substituting calculated federal amounts", () => {
+  const pinned = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "inputs/d40-examples.json"), "utf8"));
+  assert.equal(createHash("sha256").update(JSON.stringify(pinned.cases)).digest("hex"), pinned.sha256);
+  const child = pinned.cases.find((c: { id: string }) => c.id === "child-eitc-refund");
+  const renter = pinned.cases.find((c: { id: string }) => c.id === "schedule-h-renter");
+  const a = complete(calculate(input(fixture("dc-pinned-d40-child-refund"))));
+  const b = complete(calculate(input(fixture("dc-pinned-d40-renter"))));
+  assert.equal(a.netIncomeTax, child.netIncomeTax);
+  assert.equal(a.refundableCredits[0].amount, child.refundableCredits);
+  assert.equal(b.refundableCredits[0].amount, renter.credit);
+});
+
+test("provenance follows only parameters and inputs read, including zero-credit eligibility exits", () => {
+  const owner = input(fixture("dc-housing-10000-1775"));
+  // The original data has an estimated unknown-rental-supplement leaf. It is irrelevant to an owner.
+  assert.equal(complete(calculate(owner)).refundableCredits[0].evidence.estimated, false);
+  const unusedTax = {
+    status: "available" as const,
+    value: 0,
+    unit: "USD/year" as const,
+    origin: "Default" as const,
+    evidence: {
+      sources: ["unused-property-input"],
+      vintage: "2025",
+      basis: "survey-proxy" as const,
+      estimated: true,
+      derivation: "Synthetic unused property-input provenance marker",
+    },
+  };
+  owner.jurisdictionInputs.annualOwnerTax = unusedTax;
+  if (owner.federal.pass !== "final") throw new Error("Expected final");
+  owner.federal.lines.adjustedGrossIncome = 67601;
+  const over = complete(calculate(owner)).refundableCredits[0];
+  assert.equal(over.amount, 0);
+  assert.equal(over.evidence.estimated, false);
+  assert.ok(!over.evidence.sources.includes("unused-property-input"));
+  const ny = input(fixture("ny-property-value-over"));
+  ny.jurisdictionInputs.annualOwnerTax = unusedTax;
+  ny.quantities.homeValue = {
+    status: "available",
+    value: 85001,
+    unit: "USD",
+    origin: "Default",
+    evidence: { ...unusedTax.evidence, sources: ["eligibility-home-value"] },
+  };
+  const denied = complete(calculate(ny)).refundableCredits[0];
+  assert.equal(denied.amount, 0);
+  assert.ok(denied.evidence.sources.includes("eligibility-home-value"));
+  assert.ok(!denied.evidence.sources.includes("unused-property-input"));
+  const rent = input(fixture("ca-renter-55830-6"));
+  rent.jurisdictionInputs.annualQualifyingRent = {
+    ...unusedTax,
+    evidence: { ...unusedTax.evidence, sources: ["eligibility-rent-paid"] },
+  };
+  const zero = complete(calculate(rent)).nonrefundableCredits[0];
+  assert.equal(zero.amount, 0);
+  assert.ok(zero.evidence.sources.includes("eligibility-rent-paid"));
+});
+
+test("DC ITIN computation carries the estimated federal table it actually used", () => {
+  const value = input(fixture("dc-child-only-itin"));
+  const result = complete(calculate(value)).refundableCredits.find(c => c.programId === "dc-eitc-with-children");
+  assert.ok(result);
+  assert.equal(result.amount, 3763);
+  assert.equal(result.evidence.estimated, true);
+  if (data.federal.incomeTax.status !== "available") throw new Error("No federal programs");
+  const layout = data.federal.incomeTax.programs.find(p => p.program === "us-federal-table-layout-v1");
+  assert.ok(layout);
+  for (const source of layout.evidence.sources) assert.ok(result.evidence.sources.includes(source));
 });

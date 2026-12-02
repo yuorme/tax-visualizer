@@ -1,12 +1,12 @@
 import { californiaCredits } from "./ca.ts";
 import { districtCredits } from "./dc.ts";
 import { newYorkCredits } from "./ny.ts";
-import { credits as midwest } from "./regions/mw/index.ts";
-import { credits as northeast } from "./regions/ne/index.ts";
-import { credits as southAtlantic } from "./regions/sa/index.ts";
-import { credits as southCentral } from "./regions/sc/index.ts";
-import { credits as west } from "./regions/w/index.ts";
-import { federalEitcCredit } from "./shared.ts";
+import * as midwest from "./regions/mw/index.ts";
+import * as northeast from "./regions/ne/index.ts";
+import * as southAtlantic from "./regions/sa/index.ts";
+import * as southCentral from "./regions/sc/index.ts";
+import * as west from "./regions/w/index.ts";
+import { federalEitcCredit, verifiedZeroCredit } from "./shared.ts";
 import type { CreditRegistry } from "./types.ts";
 
 /** Duplicate formula IDs fail during registration instead of silently overriding another region. */
@@ -22,13 +22,27 @@ export function combineCreditRegistries(...registries: readonly CreditRegistry[]
 }
 
 export const stateCreditRegistry = combineCreditRegistries(
-  { "us-state-federal-eitc-v1": federalEitcCredit },
+  { "us-state-federal-eitc-v1": federalEitcCredit, "verified-zero": verifiedZeroCredit },
   californiaCredits,
   newYorkCredits,
   districtCredits,
-  west,
-  southCentral,
-  northeast,
-  southAtlantic,
-  midwest,
+  west.credits,
+  southCentral.credits,
+  northeast.credits,
+  southAtlantic.credits,
+  midwest.credits,
 );
+
+export const stateCreditJurisdictions = [
+  ...new Set([
+    "US-CA",
+    "US-TX",
+    "US-NY",
+    "US-DC",
+    ...west.jurisdictions,
+    ...southCentral.jurisdictions,
+    ...northeast.jurisdictions,
+    ...southAtlantic.jurisdictions,
+    ...midwest.jurisdictions,
+  ]),
+];
