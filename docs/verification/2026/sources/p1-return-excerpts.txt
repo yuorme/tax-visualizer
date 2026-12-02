@@ -1,0 +1,54 @@
+Short publisher extracts for the 2026 P1 worksheets, checked 2026-12-02.
+Quoted fragments are verbatim. Tables below retain only the relevant columns.
+
+IRS, draft 2026 Publication 1040, August 28, printed p. 2, example and Sample Table
+https://www.irs.gov/pub/irs-dft/p1040--dft.pdf
+“A married couple is filing a joint return.” The example starts with $25,300
+taxable income on line 15 and carries the table amount to line 16.
+At least     But less than     Married filing jointly
+25,300          25,350                2,543
+In the EIC table, joint return with no qualifying children:
+26,750          26,800                    3
+The starred cell's footnote gives $1 at $26,800 through $26,819 inclusive.
+
+California FTB, 2026 Tax Rate Schedules, Schedule Y, worked example
+https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+“Chris and Pat Smith are filing a joint tax return using Form 540.”
+Their line 19 is $125,000. Step 2 subtracts $118,996, leaving $6,004.
+Step 3 shows × .08 = $480.32. Step 4 adds $4,109.92 = $4,590.24.
+“they will enter $4,590 on Form 540, line 31.”
+
+California FTB, 2025 Form 3514 booklet, Earned Income Tax Credit Table
+https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html
+“At least” / “But not over”               0 qualifying children
+       26,751       26,800                          57
+       26,801       26,850                          56
+The inclusive upper endpoint applies to the carried-forward 2026 estimate.
+
+NY Department of Taxation and Finance, 2026 IT-2105-I, p. 3, joint Worksheet 1
+https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf
+Line 3 uses 5.40% of taxable income. Line 4 uses the p. 10 rate schedule.
+Line 5 is their difference. Line 6 takes NYAGI above $107,650. Line 7:
+“Divide line 6 by $50,000 and round the result to the fourth decimal place.”
+Line 8 multiplies lines 5 and 7. Line 9 adds this increment to line 4.
+
+NY Department of Taxation and Finance, 2025 IT-201-I, line 40, Table 2
+https://www.tax.ny.gov/forms/current-forms/it/it201i.htm#line-40
+“New York State household credit table 2” uses federal AGI. Column 2 counts
+both spouses on the joint return with no dependents. Amounts carried into P1:
+Over        but not over       column 2, dollars of credit
+25,000          28,000                    45
+28,000          32,000                    25
+SHA-256 of the HTML: c417d2eb9dbbb613456476a75b17092174dd5205b47fa27cd50357a8c7d2a447
+
+IRS, 2025 Schedule A instructions, pp. 3–4 and 12–18, estimated 2026 carry-forward
+https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf
+The optional general sales tax worksheet adds state tax (line 1) and local
+tax (line 6). TX and CA scale the state tax by the local-to-heading rate
+ratio. CA's heading includes 1.25% uniform local tax. NY instead multiplies
+the applicable local 1% cell by the local percentage. NY areas use A, B or D.
+Table B gives the largest family-size-two amount among those three for each
+income band (for $120,000–139,999: A $162, B $196, D $177).
+Tax Foundation's 2026-01-01 maximum local rates are 2% TX, 5.25% CA and
+4.875% NY. Using the maximum gives an estimated ceiling for the election.
+https://taxfoundation.org/data/all/state/sales-tax-rates/
