@@ -1,0 +1,461 @@
+Title: Prince Edward Island Income Tax Act, July 1 2026 consolidation
+URL: https://www.princeedwardisland.ca/sites/default/files/0432/I-01-Income%20Tax%20Act_1.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: a96492409a83bfd2ffed99e4ffe3366feaf24474d6fd782bb5300c574a328d3f
+Publication date modified: 2026-07-22
+PDF pages: 13,16,30-31,36-41 of 81
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 81 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 7
+c t Current to: July 1, 2026 Page 13
+7. Amount of tax payable
+The tax payable under this Part for a taxation year by an individual on the individual’s taxable
+income or taxable income earned in Canada, as the case may be, (in this Division referred to
+as the “amount taxable”) for the 2026 and subsequent taxation years is
+(a) 9.50% of the amount taxable if the amount taxable does not exceed $33,928;
+(b) if the amount taxable exceeds $33,928 and does not exceed $65,820, the maximum
+amount determinable in respect of the taxation year under clause (a) plus 13.47% of
+the amount by which the amount taxable exceeds $33,928 for the year;
+(c) if the amount taxable exceeds $65,820 and does not exceed $106,890, the maximum
+amount determinable in respect of the taxation year under clause (b) plus 16.60% of
+the amount by which the amount taxable exceeds $65,820;
+(d) if the amount taxable exceeds $106,890 and does not exceed $142,520, the maximum
+amount determinable in respect of the taxation year under clause (c) plus 17.62% of
+the amount by which the amount taxable exceeds $106,890;
+(e) if the amount taxable exceeds $142,520 and does not exceed $200,000, the maximum
+amount determinable in respect of the taxation year under clause (d) plus 19.00% of
+the amount by which the amount taxable exceeds $142,520; and
+(f) if the amount taxable exceeds $200,000, the maximum amount determinable in respect
+of the taxation year under clause (e) plus 20.00% of the amount by which the amount
+taxable exceeds $200,000. R.S.P.E.I. 1974, Cap. I-1, s.6; 1975,c.47,s.2; 1979,c.9,s.3; 1986,c.13,s.4;
+2000,c.1,s.7; 2000,c.12,s.2; 2007,c.26,s.1; 2007,c.26,s.5; 2023,c.3,s.3; 2024,c.69,s.1; 2025,c.6,s.1;
+2026,c.12,s.1.
+Subdivision b - Adjustments to Tax
+8. CPP/QPP disability benefits and other lump sum payments for previous years
+There shall be added in computing an individual’s tax payable under this Part for a taxation
+year the amount determined by the formula
+A × B
+where
+A is the provincial percentage; and
+B is the total of
+(a) the amount added under section 120.3 of the Federal Act for the purpose of computing
+the individual’s tax payable under Part I of the Federal Act for the taxation year;
+(b) the amount added under section 120.31 of the Federal Act for the purpose of computing
+the individual’s tax payable under Part I of the Federal Act for the taxation year; and
+(c) the amount added under section 40 of the Federal ITAR for the purpose of computing
+the individual’s tax payable under Part I of the Federal Act for the taxation year.
+R.S.P.E.I. 1974, Cap. I-1, s.7; 1993,c.11,s.5; 2000,c.1,s.8; 2000,c.12,s.2.
+
+--- PDF page 16 of 81 ---
+
+PART II — INCOME TAX
+Section 10 Income Tax Act
+Page 16 Current to: July 1, 2026 t c
+A is the appropriate percentage for the year; and
+B is 15% of the amount, if any, by which the individual’s income for the year would
+exceed $36,600
+if, in computing that income, no amount were included in respect of a gain from a disposition
+of property to which section 79 of the Federal Act applies and as if no amount were deductible
+under paragraph 20(1)(ww) of the Federal Act.
+Pension credit
+(3) For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, there may be deducted an amount determined by the formula
+A x B
+where
+A is the appropriate percentage for the year; and
+B is the lesser of
+(a) $1,000; and
+(b) the amount determined under paragraph (b) of the description of B in subsection 118(3)
+of the federal Act and used in computing the individual’s deduction under that section
+for the taxation year.
+Non-resident not entitled to deduction
+(3.1) An individual described in clause 3(b) is not entitled to deduct an amount under subsection (3)
+for a taxation year.
+Application of Federal Act provisions
+(4) Subsections 118(4),(5) and (6) of the Federal Act apply to subsection (1) and
+subsections 118(7) and (8) of the Federal Act apply to subsection (3).
+Young child tax credit
+(5) Repealed by 2026,c.12,s.2. 1983,c.21,s.1;1992,c.17,s.3; 2000,c.1,s.9; 2000,c.12,s.2; ; 2003,c.10,s.1;
+2006,c.9,s.1; 2007,c.26,s.2; 2007,c.26,s.6; 2016,c.11,s.1; 2017,c.67,s.1; 2018,c.29,s.1; 2018,c.50,s.1; 2019,c.7,s.1;
+2020,c.48,s.1(2),1(1); 2021,c.38,s.1; 2022,c.60.s.1; 2023,c.3,s.1,4; 2024,c.69,s.2; 2025,c.6,s.2(1),(2).
+10. Charitable and other gifts
+For the purpose of computing the tax payable under this Part by an individual for a taxation
+year, if the individual is entitled to a deduction under subsection 118.1(3) of the Federal Act
+for the year, there may be deducted such amount as determined by the formula
+(A × B) + [C × (D - B)]
+where
+A is the appropriate percentage for the year;
+B is the lesser of $200 and the amount determined for D;
+C is the highest percentage; and
+D is the amount of the individual’s total gifts used to determine the deducted amount
+under subsection 118.1(3) of the Federal Act by the individual for the year. R.S.P.E.I. 1974, Cap.
+I-1, s.8; 1977,c.19,s.2; 2000,c.1,s.10; 2000,c.12,s.2; 2008,c.19,s.1; 2013,c.16,s.1.
+
+--- PDF page 30 of 81 ---
+
+PART II — INCOME TAX
+Section 32 Income Tax Act
+Page 30 Current to: July 1, 2026 t c
+(v) a person in respect of whom an amount is deducted under this section by any
+other individual for the year; and
+(d) “qualified relation” of an individual for a taxation year means the person who, at the
+end of the year, is the individual’s cohabiting spouse or common-law partner, within
+the meaning of section 122.6 of the Federal Act.
+Low income tax reduction
+(2) Subject to subsection (3), where an eligible individual for a taxation year applies in writing by
+filing with the individual’s return of income under this Act for the year a prescribed form,
+containing prescribed information, the amount, if any, by which the total of
+(a) $350;
+(b) $350 for a person who is the qualified relation of the individual for the year;
+(c) $350, where the individual has no qualified relation for the year and is entitled to
+deduct an amount for the year under subsection 118(1) of the federal act by reason of
+paragraph (b) thereof in respect of a qualified dependant of the individual for the year;
+(d) the product obtained when $300 is multiplied by the number of the qualified
+dependants of the individual for the year, other than a qualified dependant in respect
+of whom an amount is included by reason of clause (c) in computing an amount
+deductible pursuant to this subsection for the year;
+(e) $250, where the individual, before the end of the year, has attained the age of sixty-
+five years; and
+(f) $250, where the person who is the qualified relation of the individual for the year has
+attained the age of sixty-five years before the end of the year,
+exceeds
+(g) 5% of the amount, if any, by which the individual’s adjusted income for the year
+exceeds $23,000,
+may be deducted from the eligible individual’s tax otherwise payable under subdivisions a to f
+for the taxation year.
+Restriction on number of applicants
+(3) Notwithstanding subsection (2), where an individual is a qualified relation of another
+individual for a taxation year, only one of those individuals may apply under subsection (2) for
+the year.
+Transfer of unused credit
+(4) Notwithstanding subsection (3), where an eligible individual (in this subsection referred to as
+the “applying eligible individual”) has applied under subsection (2) for a taxation year, a
+qualified relation of the applying eligible individual, if the qualified relation is also an eligible
+individual, may deduct from the qualified relation’s tax otherwise payable under subdivisions
+a to f for the taxation year an amount determined by the formula
+A - B
+where
+A is the amount determined pursuant to subsection (2) which the applying eligible
+individual may deduct from the applying eligible individual’s tax otherwise payable under
+subdivisions a to f for the taxation year; and
+B is the lesser of
+
+--- PDF page 31 of 81 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 33
+c t Current to: July 1, 2026 Page 31
+(a) the amount that, but for subsection (2), would be the applying eligible individual’s tax
+otherwise payable under subdivisions a to f for the taxation year, and
+(b) the amount deducted pursuant to subsection (2) by the applying eligible individual
+from the applying eligible individual’s tax otherwise payable under subdivisions a to f
+for the taxation year.
+Regulations
+(5) The Lieutenant Governor in Council may make regulations adjusting annually the dollar
+amounts set out in subsection (2).
+Non-residents and part-year residents
+(6) For the purpose of this section, the income of a person who is non-resident at any time in a
+taxation year is deemed to be equal to the amount that would, if the person were resident in
+Canada throughout the year, be the person’s income for the year.
+Exclusions
+(7) Notwithstanding subsection (1), a person shall be deemed
+(a) not to be an eligible individual for a taxation year;
+(b) not to be a qualified dependant of an individual for a taxation year; and
+(c) not to be a qualified relation of an individual for a taxation year,
+where the person
+(d) dies before the end of the taxation year;
+(e) is, at the end of the taxation year, a person described in paragraph 149(1)(a) or (b) of
+the Federal Act; or
+(f) is, at the end of the taxation year, confined to a prison or similar institution, and has
+been so confined for a total amount of time in the taxation year exceeding six months.
+R.S.P.E.I. 1974, Cap. I-1, s.30; 1987,c.34,s.10; 1990,c.23,s.16; 1999,c.30,s.1; 2000,c.1,s.18;
+2000,c.12,s.2; 2005,c.10,s.2; 2006,c.9,s.5; 2015,c.8,s.1; 2015,c.31,s.1; 2016,c.11,s.2; 2018,c.50,s.2;
+2019,c.7,s.2; 2020,c.48,s.6; 2021,c.38,s.3; 2023,c.3,s.2,7; 2024,c.69,s.3; 2025,c.6,s.3(1),(2).
+Subdivision h - Multi-jurisdictional and Non-resident Individuals
+33. Multi-jurisdictional and non-resident individuals
+Notwithstanding subdivisions a to g, the tax payable under subdivisions a to g for a taxation
+year by an individual
+(a) who resided in Prince Edward Island on the last day of the taxation year but had income
+earned in the taxation year outside Prince Edward Island; or
+(b) who did not reside in Prince Edward Island on the last day of the taxation year but had
+income earned in the taxation year in Prince Edward Island,
+shall be the amount determined by the formula
+A × B/C
+where
+A is the tax otherwise payable by the individual under subdivisions a to g;
+B is the individual’s income earned in the taxation year in Prince Edward Island; and
+
+--- PDF page 36 of 81 ---
+
+PART II — INCOME TAX
+Section 36 Income Tax Act
+Page 36 Current to: July 1, 2026 t c
+(c) was residing in the province
+(i) on December 31 of the taxation year, or
+(ii) on the date of death, where the individual died in the year.
+Payment of amount by which deduction exceeds tax otherwise payable
+(2) Subject to subsection (3), the Minister shall pay to an individual the amount, if any, by which
+the deduction to which the individual is entitled under this section for a taxation year exceeds
+the individual’s tax payable under this Act for the taxation year calculated without reference to
+this section.
+Application of amount owed to individual to his or her liabilities to the Sovereign
+(3) Where an individual is liable or about to become liable to make a payment to the Sovereign in
+right of Canada or the Sovereign in right of the Province of Prince Edward Island or another
+province of Canada, the Minister may apply all or part of the amount referred to in
+subsection (2) to pay that liability.
+Restriction on deduction
+(4) No amount may be deducted pursuant to this section on a separate return of income filed
+pursuant to subsection 70(2) or 150(4), paragraph 104(23)(d) or paragraph 128(2)(e) of the
+Federal Act. 2012,c.20,s.1; 2022,c.62,s.37.
+Subdivision n – Island Essentials Benefit
+36.3 Interpretation
+(1) In this section,
+(a) “adjusted income” means adjusted income as defined in subsection 122.5(1) of the
+Federal Act;
+(b) “cohabiting spouse or common-law partner” of an individual at any time means a
+cohabiting spouse or common-law partner as defined in section 122.6 of the Federal
+Act;
+(c) “eligible individual” means an individual who is resident in the province before a
+month specified in subsection (8), is an eligible individual as defined in
+subsection 122.5(1) of the Federal Act and is not excluded from this definition by
+virtue of subsection 122.5(2) of the Federal Act;
+(d) “qualified dependant” means a qualified dependant as defined in subsection 122.5(1)
+of the Federal Act who is not excluded from this definition by virtue of
+subsection 122.5(2) of the Federal Act;
+(e) “qualified relation” means a qualified relation as defined in subsection 122.5(1) of
+the Federal Act who is not excluded from this definition by virtue of
+subsection 122.5(2) of the Federal Act;
+(f) “return of income” means a return of income as defined in subsection 122.5(1) of the
+Federal Act;
+(g) “shared-custody parent” means a shared-custody parent as defined in section 122.6
+of the Federal Act but with the words “qualified dependant” in that section defined
+as in clause (d).
+
+--- PDF page 37 of 81 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 36
+c t Current to: July 1, 2026 Page 37
+Application of definition
+(2) In applying the definition of return of income in subsection 122.5(1) of the Federal Act for the
+purposes of this section, references to Canada are not to be read as references to Prince Edward
+Island.
+Deemed payment on account of tax
+(3) An amount determined in accordance with subsection (4) is deemed to be an amount paid by
+an individual on account of the individual’s tax payable pursuant to this Act for a taxation year
+during each of the months specified for that year pursuant to subsection (8) where the
+individual:
+(a) is an eligible individual;
+(b) has filed a return of income for the taxation year; and
+(c) has applied for the taxation year pursuant to subsection 122.5(3) of the Federal Act.
+Calculation of amount
+(4) The amount described in subsection (3) is the amount A calculated in accordance with the
+following formula:
+A = ¼ x (310 + B + C - D)
+where:
+B is the amount B determined in accordance with subsection (5);
+C is the amount C determined in accordance with subsection (6); and
+D is the amount D determined in accordance with subsection (7).
+Amount B
+(5) For the purposes of subsection (4), the amount B is
+(a) $55, where the individual has a qualified relation in relation to the specified month; or
+(b) $55, where the individual
+(i) has no qualified relation in relation to the specified month, but
+(ii) is entitled to deduct an amount for the taxation year pursuant to
+subsection 118(1)(b) of the Federal Act with respect to a qualified dependant
+in relation to the specified month.
+Amount C
+(6) For the purposes of subsection (4), the amount C is equal to 0.5% of the amount, if any, by
+which the individual’s adjusted income for the taxation year exceeds $30,000, to a maximum
+of $0.
+Amount D
+(7) For the purposes of subsection (4), the amount D is equal to 1.0% of the amount, if any, by
+which the individual’s adjusted income for the taxation year exceeds $95,000.
+Specified months
+(8) For the purposes of this section, the months specified for a taxation year are July and October
+of the immediately following taxation year and January and April of the second immediately
+following taxation year.
+
+--- PDF page 38 of 81 ---
+
+PART II — INCOME TAX
+Section 36 Income Tax Act
+Page 38 Current to: July 1, 2026 t c
+Calculation of amount - July 2022
+(8.1) Where the month referred to in subsection (3) is July 2022,
+(a) the formula in subsection (4) shall be read as follows:
+A = ¼ x (1,270 + B + C - D);
+(b) the value of the amount B is $655; and
+(c) the percentage stated in subsection (7) shall be read as 4%.
+Calculation of amount - January 2023
+(8.2) Where the month referred to in subsection (3) is January 2023,
+(a) the formula in subsection (4) shall be read as follows:
+A = ¼ x (2,110 + B + C - D);
+(b) the value of the amount B is $2,055;
+(c) the percentage stated in subsection (7) shall be read as 9%; and
+(d) the amount stated in subsection (7) shall be read as $100,000.
+Minimum Payment
+(8.3) Despite subsections (4) to 7), an amount determined under subsection (3) for a specified month
+shall not be less than $43.75.
+Application of Federal Act
+(9) Subsections 122.5(3.1) and (3.2) of the Federal Act apply for the purposes of this section.
+Dollar amount to be used
+(10) In applying subsection 122.5(3.1) of the Federal Act for the purposes of this section, the amount
+in dollars to be used in paragraph (a) or (b) of that subsection is $43.76 and not the amount
+specified in that paragraph.
+Reference deemed to be to subsection (3)
+(11) In applying subsection 122.5(3.2) of the Federal Act for the purposes of this section, the
+references to subsection (3) are deemed to be references to subsection (3) of this section.
+Application of Federal Act
+(12) Subject to subsections (13) and (14), subsections 122.5(5), (6), (6.1) and (6.2) of the Federal
+Act apply for the purposes of this section.
+Reference not to Prince Edward Island
+(13) In applying subsection 122.5(6.2) of the Federal Act for the purposes of this section, the
+reference to Canada is not to be read as a reference to Prince Edward Island.
+Bankruptcy in taxation year
+(14) For the purposes of this section, where an individual becomes bankrupt in a taxation year, the
+individual’s income for the year includes the individual’s income for the taxation year that
+begins on January 1 of the calendar year that includes the date of the bankruptcy.
+Resident in PEI
+(15) In applying section 122.5(6.1) of the Federal Act for the purposes of this section, that section
+shall be read as including the following paragraph:
+(d) an individual becomes or ceases to be resident in Prince Edward Island.
+
+--- PDF page 39 of 81 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 36
+c t Current to: July 1, 2026 Page 39
+Shared-custody parent, formula
+(16) Notwithstanding subsection (4), if an eligible individual is a shared-custody parent in respect
+of the qualified dependant at the beginning of a month, the amount deemed by subsection (3)
+to have been paid during a specified month is equal to the amount determined by the following
+formula:
+1/2 × (A + B)
+where
+A is the amount determined by the formula in subsection (4), calculated without reference to
+this subsection, and
+B is the amount determined by the formula in subsection (4), calculated without reference to
+this subsection and subparagraph (b)(ii) of the definition “eligible individual” in section 122.6
+of the Federal Act.
+More than one qualified dependant
+(17) If an eligible individual has more than one qualified dependant, subsection (16) applies only if
+all dependants are in shared custody.
+Regulations
+(18) The Lieutenant Governor in Council may make regulations prescribing
+(a) a month specified pursuant to subsection (8) in which an increased amount shall be
+paid under subsection (3); and
+(b) the dollar amounts and percentages to be used in the formula set out in subsection (4)
+for the purpose of calculating the increased amount. 2012(2nd),c.22,s.24; 2016,c.11,s.3;
+2022,c.60,s.5; 2022,c.61,s.1; 2022,c.77,s.1., 2026,c.12,s.7; 2026,c.12,s.8;
+Subdivision n.1 – Child Benefit
+36.3.1 Interpretation
+(1) In this section,
+(a) “adjusted income” means adjusted income as defined in section 122.6 of the Federal
+Act;
+(b) “base taxation year” means a base taxation year as defined in section 122.6 of the
+Federal Act;
+(c) “cohabiting spouse or common-law partner” means a cohabiting spouse or
+common-law partner as defined in section 122.6 of the Federal Act;
+(d) “eligible individual” means an eligible individual as defined in section 122.6 of the
+Federal Act;
+(e) “qualified dependant” means a qualified dependant as defined in section 122.6 of the
+Federal Act;
+(f) “return of income” means return of income as defined in section 122.6 of the Federal
+Act;
+(g) “shared-custody parent” means a shared-custody parent as defined in section 122.6
+of the Federal Act.
+
+--- PDF page 40 of 81 ---
+
+PART II — INCOME TAX
+Section 36 Income Tax Act
+Page 40 Current to: July 1, 2026 t c
+Deemed overpayment
+(2) If a person and, if the Minister so demands, the person’s cohabiting spouse or common-law
+partner at the end of a taxation year have filed a return of income for the year, an overpayment
+on account of the person’s liability under this Subdivision for the year is deemed to have arisen
+during a month in relation to which the year is the base taxation year, equal to the amount
+determined by the formula
+(A x B) / 12
+where
+A is
+(a) $410, if the eligible individual’s adjusted income is less than $45,000;
+(b) $290, if the eligible individual’s adjusted income is $45,000 or more but not more than
+$80,000;
+(c) $0, if the eligible individual’s adjusted income is more than $80,000; and
+B is the number of qualified dependants in respect of whom the person was an eligible
+individual at the beginning of the month.
+Shared-custody parent
+(3) Notwithstanding subsection (2), if an eligible individual is a shared-custody parent in respect
+of one or more qualified dependants at the beginning of a month, the overpayment deemed by
+subsection (2) to have arisen during the month is equal to the amount determined by the formula
+1/2 × (A + B)
+where
+A is the amount determined by the formula in subsection (2), calculated without reference
+to this subsection; and
+B is the amount determined by the formula in subsection (2), calculated without reference
+to this subsection and subparagraph (b)(ii) of the definition of “eligible individual” referred to
+in subsection (1).
+Application of Federal Act
+(4) Subsections 122.61(3) and (3.1) and 122.62(1), (2), (4), (5), (6), (7), (8), (9), (10) and (11) of
+the Federal Act apply in respect of an overpayment.
+Amount not to be charged, etc.
+(5) A refund of an amount deemed by this section to be an overpayment on account of a person’s
+liability under this subdivision for a taxation year
+(a) shall not be subject to the operation of any law relating to bankruptcy or insolvency;
+(b) cannot be assigned, charged, attached or given as security;
+(c) does not qualify as a refund of tax for the purposes of the Tax Rebate Discounting Act
+(Canada);
+(d) cannot be retained by way of deduction or set-off under the Financial Administration
+Act (Canada); and
+(e) is not garnishable moneys for the purposes of the Family Orders and Agreements
+Enforcement Assistance Act (Canada). 2024,c.69,s.4; 2026,c12,s.9.
+
+--- PDF page 41 of 81 ---
+
+Income Tax Act PART II — INCOME TAX
+Section 37
+c t Current to: July 1, 2026 Page 41
+Subdivision o – Political Contribution Deduction
+36.4 Definitions
+(1) In this section,
+(a) “candidate” means a person who has been officially nominated as a candidate pursuant
+to the Election Act R.S.P.E.I. 1988, Cap. E-1.1;
+(b) “donation in kind” means any property other than money given or provided to or for
+the benefit of a recognized party or a candidate without compensation from the
+recognized party or candidate, and includes services of an employee of the taxpayer
+provided to a recognized party or a candidate without compensation from the
+recognized party or candidate;
+(c) “individual” means a person other than a corporation and, notwithstanding the
+definition “individual” in section 1, does not include a trust or estate;
+(d) “registered party” means a political party registered under section 24 of the Election
+Act.
+Deduction for political contributions
+(2) In respect of the aggregate amount of contributions, other than donations in kind, made by a
+taxpayer who is an individual to candidates and recognized parties during the taxation year,
+that taxpayer may deduct from the amount of tax which that taxpayer would otherwise be
+required to pay under this Act an amount equal to the lesser of
+(a) the amount of the tax payable; and
+(b) where the aggregate amount contributed
+(i) does not exceed $100, 75% of the aggregate amount contributed,
+(ii) exceeds $100 but does not exceed $550, $75 plus 50% of the amount by which
+the aggregate amount contributed exceeds $100 but does not exceed $550, and
+(iii) exceeds $550, the lesser of
+(A) $300 plus 33⅓% of the amount by which the aggregate amount
+contributed exceeds $550, and
+(B) $500.
+Receipts
+(3) Payment of each amount that is included in the aggregate amount of contributions in respect of
+which a deduction is claimed under subsection (2) shall be proved by filing with the Minister
+receipts containing prescribed information, signed by the official agent of the recognized party
+or the official agent of the candidate, as the case may be. 2020,c.48,s.8.
+DIVISION C — COMPUTATION OF TAX FOR CORPORATIONS
+Subdivision a - Computation of Tax
+37. Tax payable by corporation
+(1) The tax payable by a corporation under this Part for a taxation year is 15% of the corporation’s
+taxable income earned in the year in Prince Edward Island.
