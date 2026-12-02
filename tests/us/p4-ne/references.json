@@ -24,7 +24,7 @@
     {
       "jurisdiction": "US-NH",
       "ratePercent": 0,
-      "sources": ["p4-ne-nh-zero"]
+      "sources": ["p4-ne-fix-nh-acfr"]
     },
     {
       "jurisdiction": "US-RI",
@@ -104,19 +104,19 @@
       "id": "nj-child-low",
       "jurisdiction": "US-NJ",
       "taxableIncome": 30000,
-      "creditPerChild": 1000,
-      "sources": ["p4-ne-nj-child"],
-      "estimated": true,
-      "derivation": "Published 2025 table carried forward to 2026; qualifying child age5 or younger."
+      "creditPerChild": 1250,
+      "sources": ["p4-ne-fix-nj-child-law-2026"],
+      "estimated": false,
+      "derivation": "Enacted 2026 table in P.L.2026,c.26: qualifying child age5 or younger, taxable income30000."
     },
     {
       "id": "nj-child-first-step",
       "jurisdiction": "US-NJ",
       "taxableIncome": 30001,
-      "creditPerChild": 800,
-      "sources": ["p4-ne-nj-child"],
-      "estimated": true,
-      "derivation": "Published 2025 table carried forward to 2026."
+      "creditPerChild": 1000,
+      "sources": ["p4-ne-fix-nj-child-law-2026"],
+      "estimated": false,
+      "derivation": "Enacted 2026 table in P.L.2026,c.26: first reduced band begins at taxable income30001."
     },
     {
       "id": "vt-child-first-step",

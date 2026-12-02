@@ -820,7 +820,7 @@
       "key": "nyc",
       "id": "nyc-resident",
       "component": "city",
-      "source": "p4-ne-ny-resident-2025",
+      "source": "p4-ne-ny-estimated-2026",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "local-taxable-income",
@@ -833,7 +833,7 @@
       "calculation": {
         "kind": "worksheet",
         "taxForEffectivePeriod": 2201,
-        "derivation": "Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable. NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits carried forward. No EITC or household credit at benchmark."
+        "derivation": "Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable. NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or household credit at benchmark."
       }
     },
     {

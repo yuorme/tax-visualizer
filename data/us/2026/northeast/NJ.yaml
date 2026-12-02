@@ -1,4 +1,4 @@
-# Tax year 2026 only. Authorized UEZ sales approximation; enacted income/payroll schedules and estimated credit/housing fallbacks.
+# Tax year 2026 only. 2026 parameters and review corrections; unmodelled programs are flagged, estimates retain derivations.
 jurisdiction: US-NJ
 name: New Jersey
 year: 2026
@@ -150,8 +150,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor 0
+                      times rate 1.4/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 1.4
@@ -181,8 +184,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      20000 times rate 1.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 1.75
@@ -212,8 +218,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      35000 times rate 3.5/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 3.5
@@ -243,8 +252,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      40000 times rate 5.525/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 5.525
@@ -274,8 +286,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      75000 times rate 6.37/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 6.37
@@ -305,8 +320,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      500000 times rate 8.97/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 8.97
@@ -336,8 +354,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      1000000 times rate 10.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 10.75
@@ -396,8 +417,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor 0
+                      times rate 1.4/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 1.4
@@ -427,8 +451,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      20000 times rate 1.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 1.75
@@ -458,8 +485,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      50000 times rate 2.45/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 2.45
@@ -489,8 +519,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      70000 times rate 3.5/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 3.5
@@ -520,8 +553,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      80000 times rate 5.525/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 5.525
@@ -551,8 +587,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      150000 times rate 6.37/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 6.37
@@ -582,8 +621,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      500000 times rate 8.97/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 8.97
@@ -613,8 +655,11 @@ incomeTax:
                     sources:
                       - p4-ne-nj-estimated-2026
                     vintage: "2026"
-                    basis: published
-                    estimated: false
+                    basis: derived
+                    estimated: true
+                    derivation: "Convert official NJ-1040-ES rate-times-income-minus-constant schedule to tax-at-floor: floor
+                      1000000 times rate 10.75/100 minus published subtraction constant. For20000
+                      at1.75%,20000*.0175-70=280. Derived schedule coordinate, not a published tax-at-floor."
                 rate:
                   status: available
                   value: 10.75
@@ -688,12 +733,10 @@ incomeTax:
           through: 2026-12-31
         evidence:
           sources:
-            - p4-ne-nj-child
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-            publication separately.
+            - p4-ne-fix-nj-child-law-2026
+          vintage: 2026 enacted June30
+          basis: published
+          estimated: false
         filingStatuses:
           - single
           - head-of-household
@@ -740,16 +783,14 @@ incomeTax:
                       publication separately.
                 credit:
                   status: available
-                  value: 1000
+                  value: 1250
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
             - fields:
                 through:
                   status: available
@@ -765,16 +806,14 @@ incomeTax:
                       publication separately.
                 credit:
                   status: available
-                  value: 800
+                  value: 1000
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
             - fields:
                 through:
                   status: available
@@ -790,16 +829,14 @@ incomeTax:
                       publication separately.
                 credit:
                   status: available
-                  value: 600
+                  value: 750
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
             - fields:
                 through:
                   status: available
@@ -815,16 +852,14 @@ incomeTax:
                       publication separately.
                 credit:
                   status: available
-                  value: 400
+                  value: 500
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
             - fields:
                 through:
                   status: available
@@ -840,18 +875,272 @@ incomeTax:
                       publication separately.
                 credit:
                   status: available
-                  value: 200
+                  value: 250
                   unit: USD/year
                   evidence:
                     sources:
-                      - p4-ne-nj-child
-                    vintage: "2025"
-                    basis: carry-forward
-                    estimated: true
-                    derivation: Carry final2025 child credit to2026 pending final2026 return instructions; tax brackets use2026
-                      publication separately.
+                      - p4-ne-fix-nj-child-law-2026
+                    vintage: 2026 enacted June30
+                    basis: published
+                    estimated: false
           income-definition: NJ taxable income, not federal AGI; nonnegative eligible credit per claimed child. Separate
             filers ineligible.
+      - id: nj-child-dependent-care
+        program: nj-child-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nj-care
+            - p4-ne-fix-nj-credits2026-report
+          vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+          basis: carry-forward
+          estimated: true
+          derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+            ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026 expansion
+            bills as law.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          taxable-income-cap:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-care
+                - p4-ne-fix-nj-credits2026-report
+              vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+              basis: carry-forward
+              estimated: true
+              derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                expansion bills as law.
+          federal-credit-bands-through:
+            - fields:
+                income-through:
+                  status: available
+                  value: 30000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 50
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 60000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 40
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 90000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 30
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 120000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 20
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+            - fields:
+                income-through:
+                  status: available
+                  value: 150000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+                federal-credit-percent:
+                  status: available
+                  value: 10
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-nj-care
+                      - p4-ne-fix-nj-credits2026-report
+                    vintage: 2021-2025 published table; 2027 tax expenditure report published2026-03-10
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current2026-published Treasury expenditure report explicitly labels table2025. Carry enacted
+                      ongoing percentage schedule to2026 pending final2026 return; do not treat introduced2026
+                      expansion bills as law.
+          refundable: true
+          eligibility: NJ resident eligible for federal IRC21; child under13 or incapable spouse/dependent,
+            work/search-for-work care. Use2026 federal credit, no stale1050/2100 federal maximum.
+            Published2025 NJ bands carried pending2026 instructions; no separate dollar cap.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: nj-wounded-warrior-caregiver
+        program: nj-wounded-warrior-caregiver
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-nj-caregiver
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          compensation-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 675
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          income-single-separate:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          income-joint-head-survivor:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-nj-caregiver
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualified relative caregiver of service member disabled by service on/after September11,2001;
+            lesser federal veteran disability compensation or675. Multiple caregivers allocate by care expense
+            share. File NJ1040HW if no return otherwise required.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
   federalSubtraction:
     status: available
     programs:
@@ -1218,15 +1507,13 @@ housingCredits:
         through: 2026-12-31
       evidence:
         sources:
-          - p4-ne-nj-anchor-current
-          - p4-ne-nj-anchor-appropriation-2026
-        vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+          - p4-ne-fix-nj-anchor
+        vintage: 2025 benefit facts
         basis: derived
         estimated: true
-        derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-          amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-          income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-          award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+        derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+          benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+          published, not inferred from appropriations. Do not duplicate same-year bill relief.
       filingStatuses:
         - single
         - head-of-household
@@ -1239,98 +1526,1555 @@ housingCredits:
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         owner-full-cap:
           status: available
           value: 1500
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         owner-reduced-income-through:
           status: available
           value: 250000
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         owner-reduced-cap:
           status: available
           value: 1000
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         tenant-income-through:
           status: available
           value: 150000
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         tenant-award:
           status: available
           value: 450
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-nj-anchor-current
-              - p4-ne-nj-anchor-appropriation-2026
-            vintage: 2025 benefit paid2026; FY2026 benefit on2024 facts
+              - p4-ne-fix-nj-anchor
+            vintage: 2025 benefit facts
             basis: derived
             estimated: true
-            derivation: Current2026 payment uses prior2025 facts; retained FY2026 appropriation confirms1500/1000/450
-              amounts on2024 facts. Carry amount schedule forward and proxy missing prior
-              income/residence/property taxes with2026 household facts. This is an estimated recurring annual
-              award, not an assertion of enacted tax-year2026 ANCHOR amounts.
+            derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
+              benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
+              published, not inferred from appropriations. Do not duplicate same-year bill relief.
         rule: Under65 ordinary household. Owner award no more than qualifying property taxes paid; tenant flat award.
           Prior-year NJ gross income and principal-residence tenure determine eligibility;2026 proxy
           explicitly estimated. Exclude senior250 supplement, StayNJ and SeniorFreeze in ordinary under65
           non-disabled scope. Do not subtract if bill already nets same award.
+    - id: nj-senior-property-programs
+      program: nj-senior-property-programs
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-nj-anchor
+          - p4-ne-fix-nj-freeze
+          - p4-ne-fix-nj-staynj
+        vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        anchor-age65-supplement:
+          status: available
+          value: 250
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        anchor-age65-tenant:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        senior-freeze-income-2025:
+          status: available
+          value: 172475
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        senior-freeze-income-2024:
+          status: available
+          value: 168268
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-age-minimum:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-original-property-share:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-original-cap:
+          status: available
+          value: 6500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-2026-payment-fraction:
+          status: available
+          value: 75
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-nj-staynj
+            vintage: 2026/2027 payment-year guidance
+            basis: derived
+            estimated: true
+            derivation: 2026 original quarterly award paid full Q1 andQ2; Q3 entitlement split halfQ3/halfQ4, total3
+              original quarters =75%. A payment-year conversion, not2026 tax-year entitlement.
+        staynj-2027-payment-income-cap:
+          status: available
+          value: 200000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-nj-anchor
+              - p4-ne-fix-nj-freeze
+              - p4-ne-fix-nj-staynj
+            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+            basis: published
+            estimated: false
+        staynj-2027-payment-bands:
+          - fields:
+              income-through:
+                status: available
+                value: 100000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 6500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+          - fields:
+              income-through:
+                status: available
+                value: 150000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+          - fields:
+              income-through:
+                status: available
+                value: 200000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+              cap:
+                status: available
+                value: 4000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-nj-anchor
+                    - p4-ne-fix-nj-freeze
+                    - p4-ne-fix-nj-staynj
+                  vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+                  basis: published
+                  estimated: false
+        eligibility: Retain payment-year2026 rules and published2025-fact application paid2027; no assertion
+          of2026-income schedule. SeniorFreeze reimburses qualifying increase over base-year net tax;
+          principal-home ownership sinceDec31,2022,65+ or eligible disability. StayNJ net of
+          ANCHOR/Freeze/other same-year property relief and taxes, age65+, excludes mobile homes/renters.
+          Future2026-income indexed Freeze limit not published; no invented value.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
 localIncome:
-  status: missing
-  reason: Jersey City payroll levy is employer-only and excluded. No complete official statewide local employee
-    income-tax zero inventory retained.
+  basicEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 9548215. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-census-local-tax
+        - p4-ne-fix-county-pop2025
+      vintage: 2024 state/local finance, published2026; 2025
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-ne-fix-census-local-tax
+        vintage: 2024 state/local finance, published2026
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 9548215. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-census-local-tax
+        - p4-ne-fix-county-pop2025
+      vintage: 2024 state/local finance, published2026; 2025
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 9548215. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-fix-census-local-tax
+        - p4-ne-fix-county-pop2025
+      vintage: 2024 state/local finance, published2026; 2025
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-001
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 278657
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-003
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 977026
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-005
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 481439
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-007
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 535799
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-009
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 93390
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-011
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 157148
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-013
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 896379
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-015
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 312638
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-017
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 735033
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-019
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 131781
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-021
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 399289
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-023
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 883335
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-025
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 651035
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-027
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 524251
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-029
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 673746
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-031
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 531624
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-033
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 66280
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-035
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 356486
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-037
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 148063
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-039
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 601863
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: nj-untaxed-041
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              9548215. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-fix-census-local-tax
+              - p4-ne-fix-county-pop2025
+            vintage: 2024 state/local finance, published2026; 2025
+          status: available
+          unit: count
+          value: 112953
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-ne-fix-county-pop2025
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 9548215
+  status: available
 sales:
   stateRate:
     status: available

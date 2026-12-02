@@ -96,8 +96,16 @@ test("all nine state top wage rates match retained external references, includin
     );
     assert.ok(schedules.length > 0);
     for (const schedule of schedules) {
-      const value = schedule.params["top-wage-rate"] ?? schedule.params["agi-flat-tax-rate"] ?? schedule.params.rate;
-      assert.equal(number(value), reference.ratePercent, schedule.id);
+      const p = schedule.params;
+      const bracketRate = Array.isArray(p.brackets) ? number(grouped(p.brackets.at(-1) as Parameter).rate) : 0;
+      const operative =
+        bracketRate +
+        (p["surcharge-rate"] ? number(p["surcharge-rate"]) : 0) +
+        (p["surtax-rate"] ? number(p["surtax-rate"]) : 0) +
+        (p["wage-rate"] ? number(p["wage-rate"]) : 0) +
+        (p.rate ? number(p.rate) : 0);
+      assert.equal(Math.round(operative * 100) / 100, reference.ratePercent, schedule.id);
+      if (p["agi-flat-tax-rate"]) assert.equal(number(p["agi-flat-tax-rate"]), reference.ratePercent);
     }
   }
 });
@@ -124,9 +132,7 @@ test("published worksheet cases independently exercise the collected parameters"
     } else if (c.annualWages !== undefined && c.annualPremium !== undefined) {
       const p = programs(j.employeePayroll).find(p => p.id === "me-pfml");
       assert.ok(p);
-      // The uncapped published case identifies the rate; the capped case's published dollar award
-      // identifies the implied wage base independently. The federal collector owns the production cap.
-      const expected = c.annualWages === 50000 ? (c.annualWages * number(p.params.rate)) / 100 : 184500 * 0.005;
+      const expected = (Math.min(c.annualWages, number(p.params["annual-wage-cap"])) * number(p.params.rate)) / 100;
       assert.equal(expected, c.annualPremium, c.id);
     } else if (c.creditPerChild !== undefined && c.jurisdiction === "US-NJ") {
       const p = programs(j.incomeTax.credits).find(p => p.id === "nj-child-credit");
@@ -227,4 +233,360 @@ test("New York independent local worksheet preserves NYC, Yonkers and untaxed re
   assert.equal(number(ny.localIncome.population.stateTotal), 20002427);
   const independent = ((8584629 * 2201 + 212603 * 563) * 100) / (20002427 * 75000);
   assert.equal(number(ny.localIncome.basicEffectivePercentOfGross), independent);
+});
+
+const parameterSet = (set: ProgramSet, id: string) => {
+  const p = programs(set).find(p => p.id === id);
+  assert.ok(p, id);
+  return p.params;
+};
+// Remove binary representation noise at exact half-cent ties before decimal half-up comparison.
+const dollars = (n: number) => Math.round(n * 100 + 1e-6) / 100;
+const initialTax = (p: Record<string, Parameter>, income: number) => {
+  assert.ok(Array.isArray(p.brackets));
+  const b = p.brackets.map(grouped).findLast(b => number(b.from) <= income);
+  assert.ok(b);
+  return number(b["tax-at-floor"]) + ((income - number(b.from)) * number(b.rate)) / 100;
+};
+const payroll = (p: Record<string, Parameter>, gross: number, premium = 0, retirement = 0) => {
+  const wages =
+    gross -
+    (p["exclude-section-125"] === true ? premium : 0) -
+    (p["exclude-traditional-401k"] === true ? retirement : 0);
+  const base = p["annual-wage-cap"] ? Math.min(wages, number(p["annual-wage-cap"])) : wages;
+  const tax = (base * number(p.rate)) / 100;
+  return dollars(p["annual-cap"] && typeof p["annual-cap"] !== "string" ? Math.min(tax, number(p["annual-cap"])) : tax);
+};
+
+test("Astra NY examples: 10% medical floor and separate line40 limitation before line46", () => {
+  const p = parameterSet(ny.incomeTax.base, "ny-itemized");
+  assert.equal(Math.max(0, 20000 - (80000 * number(p["medical-floor"])) / 100), 12000);
+  for (const [status, threshold] of [
+    ["single", 340700],
+    ["head", 374800],
+    ["joint", 408850],
+    ["separate", 204400],
+  ] as const) {
+    assert.equal(number(p[`line-40-threshold-${status}`]), threshold);
+    const reduction = Math.min(
+      (20000 * number(p["line-40-subject-deductions-cap"])) / 100,
+      ((threshold + 1000 - number(p[`line-40-threshold-${status}`])) * number(p["line-40-agi-reduction-rate"])) / 100,
+    );
+    assert.equal(20000 - reduction, 19970, status);
+  }
+  // At $1m AGI, $12k excluded medical leaves only $8k subject to the 80% limit.
+  const limited = (total: number, excluded: number) =>
+    total -
+    Math.min(
+      (Math.max(0, total - excluded) * number(p["line-40-subject-deductions-cap"])) / 100,
+      ((1000000 - number(p["line-40-threshold-single"])) * number(p["line-40-agi-reduction-rate"])) / 100,
+    );
+  assert.equal(limited(20000, 12000), 13600);
+  assert.equal(limited(20000, 20000), 20000);
+  assert.match(String(p["line-40-excluded-deductions"]), /4 .*14 .*16a .*20 .*29 .*30 .*37 /);
+});
+
+test("Astra NY child examples round AGI down: 75001, 75999 and first reduction at76000", () => {
+  const p = parameterSet(ny.incomeTax.credits, "ny-empire-child");
+  assert.equal(p["round-phaseout-up"], false);
+  const credit = (agi: number) => {
+    const unit = number(p["agi-round-down-to"]);
+    const rounded = Math.floor(agi / unit) * unit;
+    const steps = Math.max(0, (rounded - number(p["phaseout-single-head"])) / number(p["phaseout-step"]));
+    return Math.max(0, number(p["under-four"]) - steps * number(p["reduction-per-step"]));
+  };
+  assert.equal(credit(75001), 1000);
+  assert.equal(credit(75999), 1000);
+  assert.equal(credit(76000), 983.5);
+});
+
+test("Astra Maine indexing:2600 property base, dependent315 and statutory credit rounding", () => {
+  const me = column("US-ME");
+  const property = parameterSet(me.housingCredits, "me-property-fairness");
+  for (const [key, expected] of [
+    ["single", 2600],
+    ["head-zero-one-dependent", 3350],
+    ["head-two-plus-dependent", 4150],
+  ] as const) {
+    const value = property[`benefit-base-${key}`];
+    assert.equal(number(value), expected);
+    assert.ok(typeof value === "object" && "evidence" in value && value.evidence.estimated);
+  }
+  const dependent = parameterSet(me.incomeTax.credits, "me-dependent-credit");
+  assert.equal(number(dependent["per-dependent"]), 315);
+  assert.equal(number(dependent["per-dependent"]) * number(dependent["under-six-multiplier"]), 630);
+  for (const [status, expected] of [
+    ["single", 102350],
+    ["head", 127950],
+    ["joint", 153500],
+    ["separate", 76750],
+  ] as const) {
+    assert.equal(number(dependent[`phaseout-${status}`]), expected);
+  }
+  const steps = Math.ceil((102351 - number(dependent["phaseout-single"])) / number(dependent["phaseout-step"]));
+  assert.equal(number(dependent["per-dependent"]) - steps * number(dependent["reduction-per-step"]), 295);
+  for (const [id, income, expected] of [
+    ["me-sales-fairness-single", 26050, 155],
+    ["me-sales-fairness-single", 26051, 145],
+    ["me-sales-fairness-head-of-household", 39050, 220],
+    ["me-sales-fairness-married-filing-jointly", 52100, 220],
+  ] as const) {
+    const p = parameterSet(me.incomeTax.credits, id);
+    assert.ok(Array.isArray(p["income-table"]));
+    const row = p["income-table"]
+      .map(grouped)
+      .find(b => income >= number(b["income-from"]) && income <= number(b["income-through"]));
+    assert.ok(row && Array.isArray(row.amounts));
+    assert.equal(number(row.amounts[0]), expected);
+  }
+});
+
+test("Astra MA and RI payroll examples use the correct Section125 and401k bases", () => {
+  const ma = column("US-MA");
+  const family = parameterSet(ma.employeePayroll, "ma-pfml-family");
+  const medical = parameterSet(ma.employeePayroll, "ma-pfml-medical");
+  assert.equal(family["exclude-section-125"], false);
+  assert.equal(medical["exclude-section-125"], false);
+  assert.equal(payroll(family, 75000, 1672) + payroll(medical, 75000, 1672), 345);
+  const ri = parameterSet(column("US-RI").employeePayroll, "ri-tdi-tci");
+  assert.equal(ri["exclude-section-125"], true);
+  assert.equal(ri["exclude-traditional-401k"], true);
+  assert.equal(payroll(ri, 75000, 1672, 10000), 696.61);
+  assert.equal(payroll(ri, 110000, 1672, 10000), 1081.61, "exclude before cap");
+  assert.equal(payroll(ri, 111672, 1672, 10000), 1100, "exact cap after exclusions");
+});
+
+test("Astra RI deduction example retains3290 at290800 and zero strictly above", () => {
+  const p = parameterSet(column("US-RI").incomeTax.base, "ri-federal-agi-base");
+  const allowance = (agi: number) => {
+    if (agi > number(p["phaseout-end"])) return 0;
+    const steps = Math.ceil(Math.max(0, agi - number(p["phaseout-agi-start"])) / number(p["phaseout-step"]));
+    return dollars(
+      (number(p["standard-single-separate"]) + number(p["personal-dependent-exemption"])) *
+        Math.max(0, 1 - (steps * number(p["phaseout-step-percent"])) / 100),
+    );
+  };
+  assert.equal(allowance(261000), 16450);
+  assert.equal(allowance(261001), 13160);
+  assert.equal(allowance(290800), 3290);
+  assert.equal(allowance(290801), 0);
+});
+
+test("Astra VT medical example allows16750 in addition to ordinary allowances", () => {
+  const vt = column("US-VT");
+  const ordinary = parameterSet(vt.incomeTax.base, "vt-federal-agi-base");
+  const medical = parameterSet(vt.incomeTax.base, "vt-medical-deduction");
+  assert.equal(medical["requires-federal-itemization"], true);
+  assert.equal(medical["subtract-standard-deduction"], true);
+  assert.equal(medical["subtract-personal-exemptions"], true);
+  assert.equal(
+    Math.max(
+      0,
+      30000 - number(ordinary["standard-single-separate"]) - number(ordinary["personal-dependent-exemption"]),
+    ),
+    16750,
+  );
+});
+
+test("VT county-weighted renter estimate applies county eligibility before averaging", () => {
+  const p = parameterSet(column("US-VT").housingCredits, "vt-renter-credit");
+  assert.ok(Array.isArray(p["county-schedule"]));
+  const counties = p["county-schedule"].map(grouped);
+  assert.equal(counties.length, 14);
+  const total = number(p["population-total"]);
+  assert.equal(
+    counties.reduce((s, c) => s + number(c.residents), 0),
+    total,
+  );
+  const award = (income: number) =>
+    counties.reduce((s, c) => {
+      assert.ok(
+        Array.isArray(c["maximum-awards"]) &&
+          Array.isArray(c["full-credit-income-limits"]) &&
+          Array.isArray(c["partial-credit-income-limits"]),
+      );
+      const eli = number(c["full-credit-income-limits"][0]);
+      const vli = number(c["partial-credit-income-limits"][0]);
+      return (
+        s +
+        (number(c.residents) *
+          number(c["maximum-awards"][0]) *
+          Math.max(0, Math.min(1, (vli - income) / (vli - eli)))) /
+          total
+      );
+    }, 0);
+  // Independent decimal calculation from the retained VT tables and Census rows: numerator1121267307.50.
+  assert.equal(dollars(award(0)), 1739.31);
+  assert.equal(dollars(award(40000)), 737.29);
+  assert.equal(award(100000), 0);
+  const addison = counties.find(c => c.county === "Addison");
+  assert.ok(addison && Array.isArray(addison["maximum-awards"]));
+  assert.equal(number(addison["maximum-awards"][0]), 1655);
+});
+
+test("operative surtaxes and high brackets reconcile independent schedule calculations", () => {
+  const me = parameterSet(column("US-ME").incomeTax.schedule, "me-tax-single");
+  const meTax =
+    initialTax(me, 2000000) +
+    (Math.max(0, 2000000 - number(me["surcharge-over-taxable"])) * number(me["surcharge-rate"])) / 100;
+  assert.equal(dollars(meTax), 162480.23);
+  const ma = parameterSet(column("US-MA").incomeTax.schedule, "ma-wage-schedule");
+  const maTax =
+    (2000000 * number(ma["wage-rate"])) / 100 +
+    (Math.max(0, 2000000 - number(ma["surtax-over-taxable"])) * number(ma["surtax-rate"])) / 100;
+  assert.equal(maTax, 135690);
+  assert.equal(
+    dollars(initialTax(parameterSet(column("US-RI").incomeTax.schedule, "ri-uniform-schedule"), 400000)),
+    20827.53,
+  );
+  for (const p of programs(column("US-VT").incomeTax.schedule)) {
+    assert.equal(number(p.params["minimum-tax-agi-over"]), 150000);
+    assert.equal((200000 * number(p.params["minimum-rate"])) / 100, 6000);
+  }
+});
+
+test("every operative bracket row is exercised above its boundary and within its band", () => {
+  const reference = read(path.join(import.meta.dirname, "operative-references.json")) as {
+    cases: { jurisdiction: string; program: string; taxableIncome: number; initialTaxCents: number; source: string }[];
+  };
+  for (const c of reference.cases) {
+    assert.ok(sources[c.source], c.source);
+    const p = parameterSet(column(c.jurisdiction).incomeTax.schedule, c.program);
+    assert.equal(
+      Math.round(dollars(initialTax(p, c.taxableIncome)) * 100),
+      c.initialTaxCents,
+      `${c.program}@${c.taxableIncome}`,
+    );
+  }
+});
+
+test("all capped payroll programs use operative wage or dollar caps at high wages", () => {
+  for (const [code, id, expected] of [
+    ["US-CT", "ct-paid-leave", 922.5],
+    ["US-ME", "me-pfml", 922.5],
+    ["US-MA", "ma-pfml-family", 332.1],
+    ["US-MA", "ma-pfml-medical", 516.6],
+    ["US-NJ", "nj-temporary-disability", 325.09],
+    ["US-NJ", "nj-family-leave", 393.53],
+    ["US-NJ", "nj-unemployment", 171.36],
+    ["US-NJ", "nj-workforce", 19.04],
+    ["US-RI", "ri-tdi-tci", 1100],
+    ["US-NY", "ny-paid-family-leave", 411.91],
+  ] as const)
+    assert.equal(payroll(parameterSet(column(code).employeePayroll, id), 300000), expected, id);
+  const pa = parameterSet(column("US-PA").employeePayroll, "pa-employee-unemployment");
+  assert.equal(payroll(pa, 75000, 1672, 10000), 52.5, "PA employee-funded cafeteria and401k retained");
+  assert.equal(payroll(pa, 300000), 210, "PA worker tax uncapped");
+  const db = parameterSet(ny.employeePayroll, "ny-disability");
+  assert.equal(number(db["weekly-cap"]) * number(db.weeks), 31.2);
+});
+
+test("minor review examples preserve NJ derived280 floor and published ANCHOR amounts", () => {
+  for (const p of programs(column("US-NJ").incomeTax.schedule)) {
+    assert.ok(Array.isArray(p.params.brackets));
+    const b = p.params.brackets.map(grouped).find(b => number(b.from) === 20000);
+    assert.ok(b);
+    assert.equal(number(b["tax-at-floor"]), 280);
+    const v = b["tax-at-floor"];
+    assert.ok(typeof v === "object" && "evidence" in v && v.evidence.estimated && v.evidence.basis === "derived");
+  }
+  const anchor = parameterSet(column("US-NJ").housingCredits, "nj-anchor-prior-year-proxy");
+  assert.equal(number(anchor["owner-full-cap"]), 1500);
+  assert.equal(number(anchor["tenant-award"]), 450);
+  const nyPacket = read(path.join(import.meta.dirname, "packets/NY-local-income.json")) as {
+    levies: { source: string; calculation: { derivation: string } }[];
+  };
+  assert.equal(nyPacket.levies[0].source, "p4-ne-ny-estimated-2026");
+  assert.match(nyPacket.levies[0].calculation.derivation, /2026 IT-2105-I page 8/);
+});
+
+test("zero-local inventories and primary CT NH RI extracts remain reviewable", () => {
+  for (const code of ["US-CT", "US-ME", "US-MA", "US-NH", "US-NJ", "US-RI", "US-VT"]) {
+    const local = column(code).localIncome;
+    assert.ok(local.status === "available");
+    assert.equal(number(local.basicEffectivePercentOfGross), 0, code);
+  }
+  for (const id of [
+    "p4-ne-ct-local-zero",
+    "p4-ne-fix-nh-acfr",
+    "p4-ne-fix-nh-ui69",
+    "p4-ne-fix-nh-pfml-currentlaw",
+    "p4-ne-fix-ri-local-zero",
+  ]) {
+    const text = fs.readFileSync(path.join(root, "docs/verification/2026/sources", `${id}.txt`), "utf8");
+    assert.match(text, /SHA-256 of the original: [a-f0-9]{64}/, id);
+    assert.doesNotMatch(text, /paraphrased official search-index|not a successful original-document/);
+  }
+});
+
+test("all nine credit inventories preserve unmodelled dependent-care and narrow-population parameters", () => {
+  const inventory: Record<string, string[]> = {
+    "US-CT": [
+      "ct-dependent-care-inventory",
+      "ct-stillbirth-credit",
+      "ct-family-child-care-home-owner",
+      "ct-prior-minimum-tax-credit",
+      "ct-senior-disabled-homeowner",
+      "ct-senior-disabled-renter",
+    ],
+    "US-ME": [
+      "me-child-dependent-care",
+      "me-adult-dependent-care",
+      "me-student-loan-repayment",
+      "me-fairness-age-disability-extension",
+    ],
+    "US-MA": [
+      "ma-dependent-care-replaced",
+      "ma-child-family-adult-extension",
+      "ma-senior-circuit-breaker",
+      "ma-residential-improvement-credits",
+      "ma-conservation-land-donation",
+      "ma-community-investment",
+    ],
+    "US-NH": ["nh-dependent-care-inventory", "nh-veterans-property-relief"],
+    "US-NJ": ["nj-child-dependent-care", "nj-wounded-warrior-caregiver", "nj-senior-property-programs"],
+    "US-NY": [
+      "ny-dependent-care-2026",
+      "ny-noncustodial-earned-income",
+      "ny-volunteer-fire-ambulance",
+      "ny-college-tuition",
+      "ny-long-term-care-insurance",
+      "ny-nursing-assessment",
+      "nyc-dependent-care-inventory",
+      "ny-enhanced-star",
+      "ny-solar-energy-equipment",
+      "ny-geothermal-energy",
+      "ny-historic-homeownership",
+      "ny-organ-donation",
+      "ny-central-business-district-toll",
+      "ny-conservation-easement",
+      "ny-clean-heating-fuel",
+      "ny-employer-compensation-expense-wage-credit",
+    ],
+    "US-PA": ["pa-child-dependent-care", "pa-property-tax-rent-rebate"],
+    "US-RI": ["ri-child-dependent-care", "ri-elderly-disabled-property", "ri-residential-lead-credit"],
+    "US-VT": [
+      "vt-dependent-care",
+      "vt-elderly-disabled",
+      "vt-veteran",
+      "vt-education-savings",
+      "vt-farm-income-averaging",
+    ],
+  };
+  for (const [code, ids] of Object.entries(inventory)) {
+    const c = column(code);
+    const all = [...programs(c.incomeTax.credits), ...programs(c.housingCredits)];
+    for (const id of ids) {
+      const p = all.find(p => p.id === id);
+      assert.ok(p, id);
+      assert.equal(p.params["modelled-at-launch"], false, id);
+      assert.equal(p.params["not-yet-modelled"], true, id);
+      assert.ok(p.evidence.sources.length > 0, id);
+    }
+  }
+  const care = parameterSet(ny.incomeTax.credits, "ny-dependent-care-2026");
+  assert.ok(Array.isArray(care["expense-caps-by-person-count"]));
+  assert.equal(number(care["expense-caps-by-person-count"][4]), 9000);
+  assert.equal((9000 * number(care["initial-rate"])) / 100, 4950);
+  assert.equal(number(parameterSet(column("US-MA").housingCredits, "ma-senior-circuit-breaker")["credit-cap"]), 2890);
 });

@@ -26,6 +26,9 @@ and FHWA publications are reused. New publications use `fetch-source`; its gener
 to preserve ownership. Census API returned a Missing Key HTML page. Instead, selected state E001 rows from the
 2025 ACS1 downloadable summary files and state/county/NYC/Yonkers rows from Vintage 2025 population CSV are retained
 with original-file hashes. Full source files exceed the CLI's extract limit. Failed downloads are not evidence.
+For the RI wage FAQ, `fetch-source` returned403; a direct primary-page web read succeeded. Its verbatim body is
+retained with that retrieval method and no invented original-response hash. CT's oversized stillbirth chapter
+and VT's collapsed credit panels use selected primary text with original-file hashes.
 
 ## New York pilot
 
@@ -35,7 +38,15 @@ rounding and the flat 10.9% tax above $25 million AGI. Its schedule is an estima
 the final resident tax table is available. Final 2025 IT-196 itemized rules and IT-201 household credits are carried
 forward, explicitly estimated. State EITC is 30% of federal EITC less household credit, refundable for full-year
 residents. The enacted 2026 Empire State child credit is $1,000 under four and $500 at ages four through sixteen;
-the earlier $330 amount is not used. Private-sector wage exclusions follow the retained official cafeteria-plan memo.
+the earlier $330 amount is not used. Round federal AGI **down to whole thousands** before its phaseout: a head of
+household with one three-year-old retains $1,000 at $75,001 and $75,999, then receives $983.50 at $76,000.
+Private-sector wage exclusions follow the retained official cafeteria-plan memo.
+
+IT-196's medical floor is **10%**: $20,000 expenses at $80,000 AGI gives $12,000. Its separate line40 limitation
+precedes line46: thresholds are $340,700 single, $374,800 head, $408,850 joint and $204,400 separate, with a 3%
+reduction capped at 80% of subject deductions. Medical, investment interest, casualty/theft, gambling losses and
+the other deductions identified by lines4,14,16a,20,29,30,37 are excluded from that limitation. These final2025
+parameters remain estimated carry-forwards until final2026 IT-196 appears.
 
 The [official PFL examples](https://paidfamilyleave.ny.gov/2026) give $2.24 weekly at $519 wages and $4.32 at $1,000.
 The rate is 0.432% of gross pay per worker, annual cap $411.91. Disability is estimated employer incidence: assume
@@ -51,7 +62,8 @@ NYC/Yonkers use the required single $75,000 gross benchmark. Subtract the shared
 $8,000 NY standard deduction: taxable income is $65,328. NY tax is
 `round(586 + .054 × (65328 − 13900)) = 3363`. NYC tax is
 `round(1813 + .03876 × (65328 − 50000)) − 63 − round(21 + .00228 × (65328 − 12000)) = 2201`.
-Yonkers is `round(3363 × .1675) = 563`. School credits are a marked 2025 carry-forward. The 62 county populations
+Yonkers is `round(3363 × .1675) = 563`. Both school credits cite **2026 IT-2105-I page8**, without a2025 carry.
+The 62 county populations
 reconcile to 20,002,427. The five NYC counties total 8,584,629; Yonkers has 212,603; all other residents contribute
 zero. Thus Basic is `100 × (8584629 × 2201 + 212603 × 563) / (20002427 × 75000)` percent, entirely city.
 There are no overlapping taxing districts requiring older block allocation.
@@ -83,8 +95,8 @@ minimum tax / 5.5% of adjusted federal AMTI cap is retained, using current feder
 exemption amounts. CT Paid Leave is 0.5% of FICA wages up to the shared federal Social Security base per employee.
 
 Local zero carries the General Assembly's historical finding that municipalities lack income-tax authority.
-The original report could only be retrieved through the official search index; this is marked estimated pending
-current legal verification. EIA's 25¢ gasoline excise omits the petroleum gross earnings tax. OP161 and Schedule A
+The full primary2004 report is now cached with its original-file hash; the legal carry-forward remains estimated.
+EIA's 25¢ gasoline excise omits the petroleum gross earnings tax. OP161 and Schedule A
 supply its 8.1% gross-receipts rate and $3 wholesale-price cap. A conservative annual proxy includes the capped
 levy: `0.25 + 3 × 0.0881 = 0.5143` dollars per gallon. The rounded effective 8.81% is `8.1% / (1 − 8.1%)`, since
 separately invoiced product tax is in first-sale gross earnings. This estimated upper-bound proxy can overstate
@@ -94,14 +106,26 @@ tax at lower wholesale prices; it excludes general sales and federal tax. Other 
 
 Revised 2026 schedules and both official phaseout worksheets provide all filing-status brackets, deductions,
 personal exemptions and the new 2% surcharge. The top wage rate is 7.15% plus 2% = 9.15%. Current amended
-36 MRS 5219-SS overrides the stale revenue summary: $300 per qualifying dependent, doubled under age six;
-phaseout starts at $100,000 single, $125,000 head, $150,000 joint and $75,000 separate, reducing $20 for each
-$500 or fraction over the limit. Final 2025 EITC shape is carried forward: 25% with children, 50% without,
-with ITIN and age-18 modifications. Final 2025 fairness tables are estimated carry-forwards, with the enacted
-2026 under65 property-credit maximum updated to $1,500 from statute. Rent-equivalent and income-share rules,
-utility exclusions and separate-filer ineligibility are retained. PFML worker share assumes full permitted 0.5%
-withholding on eligible wages up to the shared Social Security base. Official examples give $250 annual at
-$50,000 wages and $922.50 at $200,000 wages. No official local-income zero has yet been verified.
+36 MRS 5219-SS and5403 override the stale revenue summary. The indexed dependent amount is **$315**, doubled
+under age six, using $300 times the BLS twelve-month C-CPI-U mean ending June2025 divided by the June2023 mean,
+rounded down to $5. The indexed phaseout thresholds are $102,350 single, $127,950 head, $153,500 joint and $76,750
+separate, rounded down to $50, with $20 reductions for each $500 or fraction. The published2026 indexing factors
+and cached BLS monthly observations support the calculations; all calculated amounts are **estimated** because
+the assessor's final worksheet and its particular BLS revision vintage may differ.
+
+Both fairness credits now use statutory indexing and downward rounding. Under65 property benefit bases are
+**$2,600/$3,350/$4,150**, from $2,050/$2,650/$3,250 times1.279 rounded down to $50. The indexed senior base is
+$4,200. Sales fairness bases are $155 single and $220 joint/head, plus indexed dependent additions; its income
+thresholds are $26,050/$39,050/$52,100. The $500/$750/$1,000 phaseout steps and $10/$15/$20 decrements are
+unindexed. Calculated tables are estimated; the enacted2026 under65 property-credit maximum is $1,500.
+Rent-equivalent, income-share, utility-exclusion and separate-filer rules remain. Final2025 EITC shape is carried
+forward:25% with children,50% without, including ITIN and age18 modifications.
+
+PFML worker share assumes full permitted0.5% withholding on eligible wages up to **$184,500 per worker**. The
+operative cap is collected numerically, derived from the official $922.50 capped example divided by0.005; the
+SSA page was inaccessible. Official examples give $250 annual at $50,000 wages and $922.50 at $200,000 wages.
+OPLA's official2022 municipal-powers analysis expressly excludes local sales/income taxes; the estimated legal
+carry-forward is replayed through the local-income derivation script.
 
 ## Massachusetts
 
@@ -109,22 +133,29 @@ Enacted 2026 wages are taxed at 5%, plus 4% over $1,107,750 taxable income. Ordi
 $2,000 FICA deduction, rent deduction, federal-itemization condition for medical relief, no-tax status, low-income
 credit, refundable 40% EITC and $440 child/family credit are retained. TIR 24-4 supplies the child credit; the
 under13 child age test differs from the federal CTC. Employee PFML assumes full permitted 0.18% family plus 0.28%
-medical withholding up to the shared Social Security base. Employer contributions are excluded.
+medical withholding up to the shared Social Security base of $184,500 per worker. **Employee-funded Section125
+and401(k) amounts stay in both wage bases**; employer contributions are excluded. At $75,000 gross, full employee
+withholding is **$345.00** even with a $1,672 employee health premium. The shared numeric cap is supported by the
+official ME capped-premium example as well as MA's Social Security cap rule.
 
 The final 2025 charitable deduction shape is carried forward, with TIR 26-4's enacted nonconformity to the federal
 nonitemizer allowance and 0.5% floor. The current MA statute adopts January2024 IRC170, whose 60% cash exception
 expires before2026. Use the baseline **50%** contribution-base cap for ordinary cash gifts to public charities as
 a conservative interpretive estimate, with the regulation, statute and archived IRC retained. Recheck explicit
 final MA guidance; no federal0.5% floor or federal-itemization requirement is imported. Noncash gifts/special donees
-need lower limits. The ordinary under65 household cannot claim the age65 circuit breaker. Local zero is unverified.
+need lower limits. The ordinary under65 household cannot claim the age65 circuit breaker; its official2026
+parameters are nevertheless retained as unmodelled. Methuen's official FY2027 budget states that local income
+taxes are prohibited; Census2024 state/local income-tax receipts reconcile to zero local collections. The
+statewide legal inference and carry-forward are estimated.
 
 ## New Hampshire
 
-DRA explicitly verifies zero tax on W-2 wages and zero general sales tax. Direct downloads returned HTTP403;
-clearly labelled paraphrased official search-index evidence is retained, with no fictitious original hash.
-NHES verifies employer-funded UI and the state PFML guide verifies voluntary private-sector purchase. The zero
-mandatory employee-premium inventory carries that classification forward and is estimated. No voluntary policy
-premium is included. A separate official statewide local-income inventory remains missing.
+The primary2024 state ACFR explicitly verifies zero tax on wages and zero general sales tax; carry-forward to2026
+is estimated. RSA282-A:69 prohibits deducting employer UI contributions from employee pay. RSA21-I:100 supplies
+the voluntary private-sector FMLI classification. These cached primary extracts replace all four search-index
+paraphrases, which are removed. The zero mandatory worker-premium classification remains estimated; voluntary
+policy premiums are excluded. Allenstown's official tax inventory and the ACFR support the estimated statewide
+local-zero inference, replayed through the unchanged derivation script.
 
 RSA 198:57 supplies the homeowner education-tax relief formula, $37,000/$47,000 income limits, $220,000 equalized
 value cap and stepped award fractions. Town education rates and equalization ratios are unavailable in the
@@ -136,15 +167,20 @@ weighted by Vintage 2025 Census population. It averages implied spending, not ta
 ## Rhode Island
 
 Final inflation advisory ADV 2025-22 supplies 2026 standard deductions, $5,250 exemptions, the $261,000–$290,800
-phaseout in $7,450 steps and all three uniform brackets (top 5.99%). The enacted high-income surtax starts in
+phaseout in $7,450 steps and all three uniform brackets (top 5.99%). Each phaseout step removes **20%**. Exactly
+$290,800 AGI retains20% of a single filer's $11,200 deduction plus $5,250 exemption, or **$3,290**; zero applies
+strictly above that endpoint. The enacted high-income surtax starts in
 2027 and is excluded. Current statute supplies refundable 16% federal EITC. The resident instructions and RI1040H
-posted in November are visibly **draft**, and registry/evidence preserve that status. Their wage-base, care-credit
-and housing-eligibility descriptions are estimated pending final forms; ordinary under65 non-disabled adults
+posted in November are visibly **draft**, and registry/evidence preserve that status. Their housing-eligibility
+descriptions are estimated pending final forms; the care-credit percentage now cites current statute. Ordinary
+under65 non-disabled adults
 cannot claim RI1040H. Schedule use below the tax-table cutoff is an estimated fallback.
 
 DLT's 2026 quick reference gives combined TDI/TCI at 1.1% on $100,000 per worker, derived $1,100 cap, and explicitly
-zero employee UI. TCI is not charged a second time. Covered gross wages conservatively approximate the payroll
-base until Section125 exclusions are verified. An official statewide local-income zero remains unverified.
+zero employee UI. TCI is not charged a second time. The primary DLT FAQ excludes employee Section125 premiums
+and traditional401(k) deferrals **before** applying the cap. At $75,000 gross less $1,672 and $10,000, TDI is
+**$696.61**. The2026 House Fiscal Local Aid report, page62, explicitly verifies that municipalities have no
+income/sales-tax authority. Its primary PDF is cached and the local zero is replayed through the derivation script.
 
 ## Vermont
 
@@ -154,33 +190,49 @@ ordinary base, 3% minimum-tax comparison above $150,000 AGI, charitable credit a
 forward. Current statutes supply refundable $1,000 child credit through age six, its $20-per-$1,000-or-fraction
 phaseout over $125,000 per child, and refundable EITC at 38% with children or 100% without.
 
+The medical deduction is collected for **federal itemizers**: allowed federal medical deductions less Vermont
+standard deduction and all personal exemptions, floored at zero. A single taxpayer with $30,000 allowed medical
+deductions receives **$16,750** after the $7,850 standard deduction and $5,400 exemption.
+
 The CCC guide defines the employee wage base by IRC3401 withholding wages, uncapped. Assume the employer withholds
 the maximum 0.11%; mark incidence and the carry-forward estimated. JFO explicitly verifies local-income zero in
 2025, carried forward. Housing statute and 2026 legislative highlights retain owner education/municipal components
 and the one-time **12.5% / $3,250** renter expansion for claims filed in 2027 on 2026 income. The later $50,000 owner
-circuit-breaker ceiling starts claims filed in 2028; retain $47,000. County FMR/income limits, town spending/valuation
-adjustments and bill components remain unavailable. Conservative owner/renter default awards are zero, estimated;
-the statutory positive-award shapes and known limits are retained. This overstates some low-income housing burden.
+circuit-breaker ceiling starts claims filed in2028; retain $47,000. The renter program now retains all14 published
+county tables, eight family-size columns, and full/partial eligibility limits. Published2025 awards and limits
+are carried to2026 as estimates; multiply awards by1.25 for the enacted expansion, capped at $3,250. Cells clipped
+at the old $2,500 maximum become a conservative $3,125, since the original unclipped amount is unknown.
+
+Use Census Vintage2025 county populations (total644,663), calculate each county's income phaseout, then weight
+the resulting awards. The one-bedroom full-award default is **$1,739.31**, and $40,000 income yields **$737.29**;
+Addison's full award is $1,655. This replaces the blanket zero renter award. Town spending/valuation and owner
+bill components remain unavailable; the conservative owner default remains estimated zero. The positive owner
+rule and its limits are retained for later support.
 
 ## New Jersey
 
 2026 NJ1040ES supplies the two schedules (top 10.75%), $10,000/$20,000 gross-income filing thresholds, $1,000 adult
 and $1,500 dependent exemptions, optional college-dependent exemption, and **2%**, not federal 7.5%, medical floor.
 The multiply-minus schedule offsets are preserved when converting to tax at bracket floor, including published
-half-dollar differences. Schedule use below $100,000 is an estimated tax-table fallback. No general standard or
+half-dollar differences. **Every converted tax-at-floor amount in both schedules is marked estimated/derived**;
+for example,$20,000×1.75%−$70=$280. Schedule use below $100,000 is an estimated tax-table fallback.
+No general standard or
 itemized deduction applies. TB39 confirms Section125 salary reductions are taxable NJ wages while qualifying
 traditional401k deferrals are excluded. Medical deductions can include qualifying premiums taxed in NJ.
 
 Current Treasury guidance supplies refundable 40% EITC with childless age18 eligibility. The final 2025 refundable
-child table ($1,000 through age five, falling in taxable-income steps to $200 through $80,000) is carried forward.
+child credit was increased by **P.L.2026,c.26**, effective tax-year2026, to $1,250/$1,000/$750/$500/$250 in the
+existing taxable-income bands. The two published-table reference expectations therefore change from $1,000/$800
+to $1,250/$1,000; this is an independently verified enacted data correction, not a golden recapture.
 Payroll is collected per worker: TDI 0.19% / $171,100 / $325.09, FLI 0.23% / $171,100 / $393.53, UI 0.3825% and
 workforce 0.0425%, both on $44,800. The employer handbook includes elected125 and401k reductions in remuneration.
 
 The $15,000 property deduction versus $50 credit and 18% rent equivalent are carried forward and counted once.
-ANCHOR's current payment relies on 2025 facts; an enacted FY2026 appropriation confirms the earlier $1,500/$1,000
-owner and $450 tenant schedule. Its amount schedule and same-year income/residence proxy are explicitly estimated,
-not labelled enacted tax-year2026 amounts. The sales approximation follows the orchestrator's direction above.
-Jersey City's employer-only payroll tax is excluded; a complete official statewide employee-local zero is missing.
+ANCHOR's current published payment schedule relies on2025 facts and confirms the $1,500/$1,000 owner and $450
+tenant amounts. Only the same-year income/residence proxy is estimated; payment-year figures are distinguished
+from tax-year2026 entitlement. The sales approximation follows the orchestrator's direction above. Census2024
+state/local income-tax receipts reconcile to zero local collections. P.L.2018,c.68 authorizes an **employer**
+payroll levy, not employee withholding. The inferred statewide employee-local zero is estimated and replayed.
 
 ## Pennsylvania
 
@@ -193,9 +245,12 @@ $27,750 for unmarried/two children.
 
 The new Working Pennsylvanians refundable credit is **10% of same-year federal EITC**; the current webpage's $805
 maximum is based on 2025 federal parameters and is not imposed as a 2026 cap. Employee UI is 0.07% uncapped;
-the employer's $10,000 wage base does not apply. Gross wages conservatively approximate any unverified125 payroll
-exclusion. Ordinary under65 non-disabled non-widowed households cannot claim PTRR; widow/disability extensions
-need facts outside the current household contract. All PA local income remains explicitly missing for its
+the employer's $10,000 wage base does not apply. The2026 UCP36 handbook page9 chart explicitly includes
+**employee-financed** cafeteria benefits in UC remuneration; traditional401(k) deferrals also remain included.
+The chart is an image, so its relevant rows are visually transcribed alongside the original PDF hash. At $75,000,
+employee UC is $52.50 even with those salary reductions. Ordinary under65 non-disabled non-widowed households
+cannot claim PTRR; its widow/disability parameters are nevertheless retained as unmodelled. All PA local income
+remains explicitly missing for its
 separate collector. Sales state rate is verified against Revenue; weighted local/combined defaults use TF.
 
 The final fuel reconciliation uses Revenue's explicit 2026 statement that the 57.6¢ gasoline rate has an additional
@@ -211,44 +266,110 @@ its own pushed `WIP #415` checkpoint. This remains a review-only draft for #414 
 `tests/us/p4-ne/references.json` supplies all nine external state top wage rates (including verified NH zero) and
 eleven published worksheet/table cases: CT initial tax, NY PFL, ME PFML, NJ child steps, VT child phaseout and PA
 forgiveness. The tests calculate those cases independently from retained parameters. They also replay 28 pinned
-P3a packets (housing, driving and spending for every state, plus NY local income) and validate all nine YAML files
+P3a packets in the original review; the fix round expands this to **35**: housing, driving and spending for every
+state, plus local-income defaults for all eight states owned here. All nine YAML files validate
 through the production loader. The real federal file/source integration and executable engine reference suite
 belong to later issues; these checks do not certify unimplemented engine formulas.
+
+The fix-round tests include every Astra dollar example and phaseout endpoint. An independent2026 schedule
+fixture supplies **202 initial-tax calculations**, two inside every operative bracket row across filing statuses,
+before recapture/credits. Separate checks exercise high brackets, surtaxes, payroll exclusions and all
+payroll caps at high wages. Expectations come from retained publisher schedules and documented arithmetic,
+not engine captures. Fifteen scratch mutations were all killed: ME top rate, wage cap and premium rate; MA surtax
+and125 inclusion; RI phaseout fraction and401(k) exclusion; NY medical floor, premature child phaseout, PFL cap
+and NYC benchmark; VT medical exemption and middle threshold; CT and NJ middle rates. Each mutated file was restored.
+
+## Unmodelled credit inventory
+
+The [user decision on #425](https://github.com/yuorme/tax-visualizer/issues/425#issuecomment-7351952312) supersedes
+the previous collection exclusion. All nine states retain 47 dependent-care and narrow-population program entries
+with `modelled-at-launch: false`, `not-yet-modelled: true`, sources and a launch assumption.
+These flags mean **no launch computation**; they do not imply a zero statutory award. CT and NH explicitly
+inventory the absence of a general2026 dependent-care income-tax credit; MA records its replacement by the
+child/family credit. Care expenses and special eligibility are assumed absent. Employer/business investment
+programs, pass-through credits and other-state/part-year reconciliation remain outside this wage-household
+collection; an employee's NY ECEP wage credit and CT's licensed-home-owner credit are nevertheless retained.
+
+- **CT:** nonrefundable $2,500 stillbirth credit; enacted2026 refundable $500 per licensed family child-care home;
+  prior minimum-tax credit and carryforward; senior/disabled homeowner and renter income bands and award tables.
+  The OPM letter's2025-benefit limits used in2026 applications are carried as estimated2026-benefit parameters
+  for2027 applications. The new family-caregiver credit begins2027 and is excluded from2026; see the cached
+  [2026 legislative summary](../sources/p4-ne-fix-ct-developments.txt).
+- **ME:** child-care credit at25% of federal, doubled for qualified quality child care, refundable up to $500;
+  adult-dependent-care parameters and separate $500 refundable limit; $2,500 annual/$25,000 lifetime student-loan
+  repayment credit with earned-income eligibility; age65/disabled-veteran property-fairness extensions, including
+  the indexed $4,200 base and $2,000 maximum. Indexed dollar values remain estimated.
+- **MA:** replaced dependent-care-credit inventory; $440 child/family adult-dependent extension, counted once;
+  official2026 senior circuit breaker, $2,890 maximum and $77,000/$96,000/$115,000 income caps; lead, septic and
+  solar residential credits;50% conservation-land donation capped at $75,000 under current statute, overriding
+  the old regulation's $50,000;50% certified community investments of at least $1,000, refundable or five-year
+  carryforward. Current law makes that program permanent with a $15million annual allocation from2025, overriding
+  the regulation's printed2025 sunset and old allocation.
+- **NH:** veterans, disabled veterans, blind and elderly property relief, including statutory minima and local
+  options. The2027 increase in the standard veteran credit is explicitly excluded. No statewide award is invented
+  for optional municipal choices; elderly income/asset and assessed-value conditions are preserved.
+- **NY:** enacted2026 child/dependent-care expense caps of $3,000/$6,000/$7,500/$8,500/$9,000 by person count,
+  earned-income limits, AGI rate formula and high-income reduction; noncustodial EITC; $200/$400 volunteer credit;
+  college tuition;20% long-term-care insurance up to $1,500 with AGI below $250,000; nursing-home assessment;
+  NYC dependent care and enhanced STAR. Also retained are25% solar up to $5,000;25% geothermal up to $10,000 with
+  enacted2026 refundability at FAGI≤$180,000 joint or≤$90,000 other;20% historic-home rehabilitation up to $25,000
+  under the post2024 law; refundable lifetime $10,000 organ donation; actual nonbusiness CBD tolls for zone
+  residents with NYAGI<$60,000;25% conservation-easement property taxes up to $5,000; biodiesel heating fuel up to
+  20¢ per gallon; and the employee ECEP wage-credit dependency. FY2027 tax-expenditure publications supply2026
+  law. Final2025 tuition/NYC care table details remain estimated carry-forwards, including published midpoint
+  NYC percentage bands; actual expenses and special eligibility are never assumed.
+- **NJ:** refundable dependent-care fractions50/40/30/20/10% through the five income bands, using same-year
+  federal credit, with no obsolete2025 federal-dollar cap; wounded-warrior caregiver100% of qualifying disability
+  compensation up to $675; senior ANCHOR supplement, Senior Freeze and StayNJ. Published payment-year2026
+  benefits use2025 facts. StayNJ's2026 payment reduction and published2027 claim-year changes are distinguished
+  from unpublished2026-income indexed Freeze limits. Carrying the2025 care table is estimated.
+- **PA:** refundable100% of same-year federal dependent-care credit, without the webpage's2025 dollar caps;
+  PTRR age65, widow50 and disability18 eligibility, base awards and50% supplement. Published2025 income bands,
+  including the $48,110 maximum, are conservatively carried to2026 income claimed2027 and marked estimated.
+- **RI:**25% of federal dependent-care credit under current statute;2026 draft age65/disabled property relief,
+  maximum $715 and income cap $41,425, plus its income-share table; lead mitigation/abatement amounts $1,500/$5,000.
+  The $60,350 lead-income figure is a priority criterion, not a universal eligibility ceiling. Draft2026 source
+  status remains visible and related values estimated.
+- **VT:**72% of federal dependent-care credit;24% of federal elderly/disabled credit; $250 veteran credit with
+  its $25,000–$30,000 phaseout;10% qualified VSAC529 contributions with $2,500 per-taxpayer/beneficiary base;
+  and24% of the federal ScheduleJ farm-income-averaging reduction. Current statutes and Taxes guidance are cached.
 
 Every derived default is estimated: ACS1 2025 survey proxies and owner aggregate ratios, FHWA 2024 light-duty
 travel per licensed driver, 2025 IRS cells/heading pairs and NH's weighted fallback, TF January local/combined
 sales snapshots, and NYC/Yonkers benchmark/population weighting. Additional estimates are the carried resident
 deduction/credit/AMT rules described by state above; tax-schedule fallbacks below table cutoffs; VT preliminary
-brackets; RI draft descriptions; full permitted employer-to-worker premium incidence; RI/PA gross payroll-base
-proxies; dated EIA fuel snapshot timing; CT capped petroleum levy; MA cash-charity interpretation; NJ UEZ and
-ANCHOR approximations; and NH/VT conservative zero housing awards. Their derivations are in each evidence envelope.
+brackets; RI draft descriptions; full permitted employer-to-worker premium incidence; ME statutory indexing and
+shared SS-cap derivation; dated EIA fuel snapshot timing; CT capped petroleum levy; MA cash-charity interpretation;
+NJ converted bracket floors, UEZ and ANCHOR household-year approximations; inferred/carried local zeros; the
+unmodelled-credit carry-forwards above; VT's county renter weighting and NH/VT conservative zero owner awards.
+Their derivations are in each evidence envelope. RI/PA payroll exclusions are now sourced, without gross-base proxies.
 
 Unresolved sources/inputs:
 
-- Official statewide local-income zero inventories for ME, MA, NH, RI and NJ. These are `missing`, never zero.
-  CT and VT legal-zero inventories are explicitly estimated carry-forwards. PA local income is intentionally
-  specialist-owned and missing here.
-- NH town education-tax rate/equalization ratio; VT county FMR/ELI/VLI and owner town/bill components. Known rules
-  are retained, with estimated zero awards until those inputs are supplied. NY STAR district/prior-income amount
+- PA local income is intentionally specialist-owned and missing here. Every other owned state has a reproduced
+  local default; legal sources, inferred statewide coverage and carry-forwards are distinguished in evidence.
+- NH town education-tax rate/equalization ratio and VT owner town/bill components. Known rules
+  are retained, with estimated zero owner awards until those inputs are supplied. NY STAR district/prior-income amount
   is not asserted; unknown prior residence, utility/subsidy and net-bill facts remain limitations.
 - Final VT rate schedule, final RI resident forms, and final resident tables/2026 confirmations for marked
-  carry-forwards. MA's static-Code cash-gift cap and RI/PA Section125 payroll exclusions need explicit confirmation.
+  carry-forwards. MA's static-Code cash-gift cap needs explicit final guidance. VT county2026 final eligibility
+  tables and unclipped old maximum-award cells remain estimated from the last published tables.
 - No standalone official worked wage-tax case was located for MA, NH or RI. Their published top rates (including
   NH zero) are retained; do not describe independent hypothetical calculations as publisher-worked examples.
-- NH direct DRA/PFML/NHES downloads returned HTTP403. Clearly labelled official-index paraphrases retain the
-  zero/voluntary-program evidence, without claiming original-document hashes.
+- Final2026 confirmations/indexed thresholds for unmodelled credits flagged as carry-forwards; no future indexed
+  amount is silently labelled enacted. The original NH HTTP403 gaps are resolved with primary ACFR/statute extracts.
 
 No whole tax rule needs a contract change. Program parameters preserve the known shapes, and authorized estimates
 handle scalar/geographic defaults. Missing household facts limit application; they are not labelled exact coverage.
-Do not publish the missing local-income columns or unresolved housing relief as verified complete estimates.
+Do not publish PA local income or unresolved owner relief as verified complete estimates.
 
 ## Validation and year diff
 
-`npm ci` used the exact lockfile under Node26. Final **`npm run check` passed**: lint/typecheck, all 12,839 tests,
-build, e2e inventory and browser smoke tests. All seven regional tests pass, including all 28 derivation packets.
-The first browser launch was sandbox-blocked at macOS Mach-port registration; an escalated isolated retry reached
-a childcare click timeout while the full unit suite ran concurrently. A fresh complete escalated check passed,
-including that unchanged childcare sequence and the responsive/accessibility checks. No check was weakened.
+`npm ci` used the exact lockfile under Node26. The fix-round **`npm run check` passed**: lint, typecheck, all
+**12,852 tests**, build and browser checks. All **20 regional tests** pass, including 35 derivation packets,
+every reviewer example and 202 operative bracket calculations; all 15 scratch mutations are killed. The browser
+run covered 38 pages and 321 states, 28 contrast scans and 4 full accessibility scans, using the required macOS
+process permission. No existing check or baseline is weakened.
 
 `npm run year-diff -- 2026` completed successfully, reporting:
 

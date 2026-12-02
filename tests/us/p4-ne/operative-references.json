@@ -1,0 +1,1419 @@
+{
+  "derivation": "Independent calculations from transcribed 2026 publisher schedule rows at each threshold plus1 and1000. Initial schedule tax before recapture, surtax or credits, rounded to cents solely for comparison. NJ floor coordinates derived from publisher multiplication-minus-constant rows; VT preliminary rows retain publisher rounded bases. These are calculated reference cases, not publisher-worked household examples or engine snapshots.",
+  "cases": [
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 1,
+      "initialTaxCents": 2,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 1000,
+      "initialTaxCents": 2000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 10001,
+      "initialTaxCents": 20005,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 11000,
+      "initialTaxCents": 24500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 50001,
+      "initialTaxCents": 200006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 51000,
+      "initialTaxCents": 205500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 100001,
+      "initialTaxCents": 475006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 101000,
+      "initialTaxCents": 481000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 200001,
+      "initialTaxCents": 1075007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 201000,
+      "initialTaxCents": 1081500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 250001,
+      "initialTaxCents": 1400007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 251000,
+      "initialTaxCents": 1406900,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 500001,
+      "initialTaxCents": 3125007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-single",
+      "taxableIncome": 501000,
+      "initialTaxCents": 3131990,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 1,
+      "initialTaxCents": 2,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 1000,
+      "initialTaxCents": 2000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 20001,
+      "initialTaxCents": 40005,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 21000,
+      "initialTaxCents": 44500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 100001,
+      "initialTaxCents": 400006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 101000,
+      "initialTaxCents": 405500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 200001,
+      "initialTaxCents": 950006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 201000,
+      "initialTaxCents": 956000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 400001,
+      "initialTaxCents": 2150007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 401000,
+      "initialTaxCents": 2156500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 500001,
+      "initialTaxCents": 2800007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 501000,
+      "initialTaxCents": 2806900,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 1000001,
+      "initialTaxCents": 6250007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-jointly",
+      "taxableIncome": 1001000,
+      "initialTaxCents": 6256990,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 1,
+      "initialTaxCents": 2,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 1000,
+      "initialTaxCents": 2000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 10001,
+      "initialTaxCents": 20005,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 11000,
+      "initialTaxCents": 24500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 50001,
+      "initialTaxCents": 200006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 51000,
+      "initialTaxCents": 205500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 100001,
+      "initialTaxCents": 475006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 101000,
+      "initialTaxCents": 481000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 200001,
+      "initialTaxCents": 1075007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 201000,
+      "initialTaxCents": 1081500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 250001,
+      "initialTaxCents": 1400007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 251000,
+      "initialTaxCents": 1406900,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 500001,
+      "initialTaxCents": 3125007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-married-filing-separately",
+      "taxableIncome": 501000,
+      "initialTaxCents": 3131990,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 1,
+      "initialTaxCents": 2,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 1000,
+      "initialTaxCents": 2000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 16001,
+      "initialTaxCents": 32005,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 17000,
+      "initialTaxCents": 36500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 80001,
+      "initialTaxCents": 320006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 81000,
+      "initialTaxCents": 325500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 160001,
+      "initialTaxCents": 760006,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 161000,
+      "initialTaxCents": 766000,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 320001,
+      "initialTaxCents": 1720007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 321000,
+      "initialTaxCents": 1726500,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 400001,
+      "initialTaxCents": 2240007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 401000,
+      "initialTaxCents": 2246900,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 800001,
+      "initialTaxCents": 5000007,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-CT",
+      "program": "ct-tax-head-of-household",
+      "taxableIncome": 801000,
+      "initialTaxCents": 5006990,
+      "source": "p4-ne-ct-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 1,
+      "initialTaxCents": 6,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 1000,
+      "initialTaxCents": 5800,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 27401,
+      "initialTaxCents": 158907,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 28400,
+      "initialTaxCents": 165650,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 64851,
+      "initialTaxCents": 411707,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-single",
+      "taxableIncome": 65850,
+      "initialTaxCents": 418850,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 1,
+      "initialTaxCents": 6,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 1000,
+      "initialTaxCents": 5800,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 41101,
+      "initialTaxCents": 238407,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 42100,
+      "initialTaxCents": 245150,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 97301,
+      "initialTaxCents": 617807,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-head-of-household",
+      "taxableIncome": 98300,
+      "initialTaxCents": 624950,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 1,
+      "initialTaxCents": 6,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 1000,
+      "initialTaxCents": 5800,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 54851,
+      "initialTaxCents": 318107,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 55850,
+      "initialTaxCents": 324850,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 129751,
+      "initialTaxCents": 823707,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-jointly",
+      "taxableIncome": 130750,
+      "initialTaxCents": 830850,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 1,
+      "initialTaxCents": 6,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 1000,
+      "initialTaxCents": 5800,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 27401,
+      "initialTaxCents": 158907,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 28400,
+      "initialTaxCents": 165650,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 64851,
+      "initialTaxCents": 411707,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-ME",
+      "program": "me-tax-married-filing-separately",
+      "taxableIncome": 65850,
+      "initialTaxCents": 418850,
+      "source": "p4-ne-me-rates-2026"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 1,
+      "initialTaxCents": 4,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3750,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 82051,
+      "initialTaxCents": 307693,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 83050,
+      "initialTaxCents": 312438,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 186451,
+      "initialTaxCents": 803594,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-RI",
+      "program": "ri-uniform-schedule",
+      "taxableIncome": 187450,
+      "initialTaxCents": 809578,
+      "source": "p4-ne-fix-ri-es"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 1,
+      "initialTaxCents": 3,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3350,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 50751,
+      "initialTaxCents": 170007,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 51750,
+      "initialTaxCents": 176600,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 122851,
+      "initialTaxCents": 645908,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 123850,
+      "initialTaxCents": 653500,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 256301,
+      "initialTaxCents": 1660109,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-single",
+      "taxableIncome": 257300,
+      "initialTaxCents": 1668850,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 1,
+      "initialTaxCents": 3,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3350,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 68001,
+      "initialTaxCents": 227807,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 69000,
+      "initialTaxCents": 234400,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 175501,
+      "initialTaxCents": 937308,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 176500,
+      "initialTaxCents": 944900,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 284151,
+      "initialTaxCents": 1763009,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-head-of-household",
+      "taxableIncome": 285150,
+      "initialTaxCents": 1771750,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 1,
+      "initialTaxCents": 3,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3350,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 84701,
+      "initialTaxCents": 283707,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 85700,
+      "initialTaxCents": 290300,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 204751,
+      "initialTaxCents": 1076108,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 205750,
+      "initialTaxCents": 1083700,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 312051,
+      "initialTaxCents": 1891609,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-jointly",
+      "taxableIncome": 313050,
+      "initialTaxCents": 1900350,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 1,
+      "initialTaxCents": 3,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3350,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 42351,
+      "initialTaxCents": 141907,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 43350,
+      "initialTaxCents": 148500,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 102376,
+      "initialTaxCents": 538008,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 103375,
+      "initialTaxCents": 545600,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 156026,
+      "initialTaxCents": 945809,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-VT",
+      "program": "vt-schedule-married-filing-separately",
+      "taxableIncome": 157025,
+      "initialTaxCents": 954550,
+      "source": "p4-ne-vt-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 1,
+      "initialTaxCents": 1,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 1000,
+      "initialTaxCents": 1400,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 20001,
+      "initialTaxCents": 28002,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 21000,
+      "initialTaxCents": 29750,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 35001,
+      "initialTaxCents": 54254,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 36000,
+      "initialTaxCents": 57750,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 40001,
+      "initialTaxCents": 71756,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 41000,
+      "initialTaxCents": 77275,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 75001,
+      "initialTaxCents": 265131,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 76000,
+      "initialTaxCents": 271495,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 500001,
+      "initialTaxCents": 2972384,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 501000,
+      "initialTaxCents": 2981345,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 1000001,
+      "initialTaxCents": 7457386,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-a",
+      "taxableIncome": 1001000,
+      "initialTaxCents": 7468125,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 1,
+      "initialTaxCents": 1,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 1000,
+      "initialTaxCents": 1400,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 20001,
+      "initialTaxCents": 28002,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 21000,
+      "initialTaxCents": 29750,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 50001,
+      "initialTaxCents": 80502,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 51000,
+      "initialTaxCents": 82950,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 70001,
+      "initialTaxCents": 129554,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 71000,
+      "initialTaxCents": 133050,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 80001,
+      "initialTaxCents": 164506,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 81000,
+      "initialTaxCents": 170025,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 150001,
+      "initialTaxCents": 551256,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 151000,
+      "initialTaxCents": 557620,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 500001,
+      "initialTaxCents": 2780759,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 501000,
+      "initialTaxCents": 2789720,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 1000001,
+      "initialTaxCents": 7265761,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NJ",
+      "program": "nj-schedule-b",
+      "taxableIncome": 1001000,
+      "initialTaxCents": 7276500,
+      "source": "p4-ne-nj-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 1,
+      "initialTaxCents": 4,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3900,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 8501,
+      "initialTaxCents": 33204,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 9500,
+      "initialTaxCents": 37600,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 11701,
+      "initialTaxCents": 47305,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 12700,
+      "initialTaxCents": 52450,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 13901,
+      "initialTaxCents": 58605,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 14900,
+      "initialTaxCents": 64000,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 80651,
+      "initialTaxCents": 419106,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 81650,
+      "initialTaxCents": 425000,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 215401,
+      "initialTaxCents": 1214107,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 216400,
+      "initialTaxCents": 1220950,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 1077551,
+      "initialTaxCents": 7119810,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 1078550,
+      "initialTaxCents": 7129450,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 5000001,
+      "initialTaxCents": 44971410,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 5001000,
+      "initialTaxCents": 44981700,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 25000001,
+      "initialTaxCents": 250971411,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-single",
+      "taxableIncome": 25001000,
+      "initialTaxCents": 250982300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 1,
+      "initialTaxCents": 4,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3900,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 12801,
+      "initialTaxCents": 49904,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 13800,
+      "initialTaxCents": 54300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 17651,
+      "initialTaxCents": 71205,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 18650,
+      "initialTaxCents": 76350,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 20901,
+      "initialTaxCents": 87905,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 21900,
+      "initialTaxCents": 93300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 107651,
+      "initialTaxCents": 556406,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 108650,
+      "initialTaxCents": 562300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 269301,
+      "initialTaxCents": 1510107,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 270300,
+      "initialTaxCents": 1516950,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 1616451,
+      "initialTaxCents": 10738110,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 1617450,
+      "initialTaxCents": 10747750,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 5000001,
+      "initialTaxCents": 43389410,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 5001000,
+      "initialTaxCents": 43399700,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 25000001,
+      "initialTaxCents": 249389411,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-head-of-household",
+      "taxableIncome": 25001000,
+      "initialTaxCents": 249400300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 1,
+      "initialTaxCents": 4,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 1000,
+      "initialTaxCents": 3900,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 17151,
+      "initialTaxCents": 66904,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 18150,
+      "initialTaxCents": 71300,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 23601,
+      "initialTaxCents": 95305,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 24600,
+      "initialTaxCents": 100450,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 27901,
+      "initialTaxCents": 117405,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 28900,
+      "initialTaxCents": 122800,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 161551,
+      "initialTaxCents": 839106,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 162550,
+      "initialTaxCents": 845000,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 323201,
+      "initialTaxCents": 1792807,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 324200,
+      "initialTaxCents": 1799650,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 2155351,
+      "initialTaxCents": 14343010,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 2156350,
+      "initialTaxCents": 14352650,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 5000001,
+      "initialTaxCents": 41793910,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 5001000,
+      "initialTaxCents": 41804200,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 25000001,
+      "initialTaxCents": 247793911,
+      "source": "p4-ne-ny-estimated-2026"
+    },
+    {
+      "jurisdiction": "US-NY",
+      "program": "ny-schedule-married-filing-jointly",
+      "taxableIncome": 25001000,
+      "initialTaxCents": 247804800,
+      "source": "p4-ne-ny-estimated-2026"
+    }
+  ]
+}

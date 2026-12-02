@@ -367,38 +367,6 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
-  "p4-ne-nh-zero": {
-    "label": "p4-ne-nh-zero",
-    "publisher": "NH Department of Revenue Administration",
-    "vintage": "2026",
-    "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-nh-sales-zero": {
-    "label": "p4-ne-nh-sales-zero",
-    "publisher": "NH Department of Revenue Administration",
-    "vintage": "2026",
-    "url": "https://www.revenue.nh.gov/faq/does-new-hampshire-have-sales-tax",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-nh-pfml": {
-    "label": "p4-ne-nh-pfml",
-    "publisher": "NH Paid Family and Medical Leave",
-    "vintage": "2023",
-    "url": "https://www.paidfamilymedicalleave.nh.gov/sites/g/files/ehbemt781/files/documents/nh-pfml-worker-toolkit-for-employer-sponsored-group-plan_4.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-nh-ui": {
-    "label": "p4-ne-nh-ui",
-    "publisher": "NH Employment Security",
-    "vintage": "2026",
-    "url": "https://www.nhes.nh.gov/forms/documents/nhes-0165-ucb-quicktips.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
   "p4-ne-nh-property-law": {
     "label": "TITLE XV EDUCATION",
     "publisher": "New Hampshire General Court",
@@ -639,22 +607,6 @@
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
-  "p4-ne-nj-anchor-current": {
-    "label": "Official Site of The State of New Jersey",
-    "publisher": "New Jersey Division of Taxation",
-    "vintage": "2025 benefit paid2026",
-    "url": "https://www.nj.gov/treasury/taxation/anchor/",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-nj-anchor-appropriation-2026": {
-    "label": "FISCAL YEAR 2026",
-    "publisher": "New Jersey Treasury",
-    "vintage": "FY2026 benefit on2024 facts",
-    "url": "https://www.nj.gov/treasury/omb/publications/26approp/FY2026AppropriationsHandbook-Full.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
   "p4-ne-nj-acs-2025": {
     "label": "ACS1 2025 New Jersey housing E001",
     "publisher": "US Census Bureau",
@@ -700,14 +652,6 @@
     "publisher": "Pennsylvania Department of Labor and Industry",
     "vintage": "2026",
     "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf",
-    "retrievedOn": "2026-12-02",
-    "publicationStatus": "final"
-  },
-  "p4-ne-pa-housing-eligibility": {
-    "label": "Property Tax/Rent Rebate Program",
-    "publisher": "Pennsylvania Department of Revenue",
-    "vintage": "2025 claim paid2026",
-    "url": "https://www.pa.gov/agencies/revenue/ptrr",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   },
@@ -844,6 +788,534 @@
     "publisher": "Maine Department of Labor",
     "vintage": "2026",
     "url": "https://www1.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-itemized-form": {
+    "label": "Form IT-196 New York Resident, Nonresident, and Part-Year Resident Itemized Deductions Tax Year 2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-child-instructions": {
+    "label": "Instructions for Form IT-213 Claim for Empire State Child Credit Tax Year 2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025-2026",
+    "url": "https://www.tax.ny.gov/pdf/current_forms/it/it213i.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-index-law": {
+    "label": "Title 36, §5403: Annual adjustments for inflation",
+    "publisher": "Maine Legislature",
+    "vintage": "2026 law",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5403.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-index-definition": {
+    "label": "Title 36, §5402: Definitions",
+    "publisher": "Maine Legislature",
+    "vintage": "2026 law",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5402.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-sales-credit-law": {
+    "label": "Title 36, §5213-A: Sales tax fairness credit",
+    "publisher": "Maine Legislature",
+    "vintage": "2026 law",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5213-A.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-bls-api": {
+    "label": "p4-ne-fix-bls-api",
+    "publisher": "US Bureau of Labor Statistics",
+    "vintage": "2022-2025 monthly C-CPI-U, retrieved 2026-12-02",
+    "url": "https://api.bls.gov/publicAPI/v2/timeseries/data/SUUR0000SA0?startyear=2022&endyear=2025",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-pfml-wages": {
+    "label": "Wage contributions & reporting for Paid Family and Medical Leave",
+    "publisher": "Massachusetts Department of Family and Medical Leave",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/wage-contributions-reporting-for-paid-family-and-medical-leave",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ri-es": {
+    "label": "2026 RI-1040ES",
+    "publisher": "Rhode Island Division of Taxation",
+    "vintage": "2026",
+    "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-01/2026%20RI-1040ES_w.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ri-wages": {
+    "label": "DLT employer tax FAQ, employee benefit contributions",
+    "publisher": "Rhode Island Department of Labor and Training",
+    "vintage": "Current guidance, updated 2025-07-15",
+    "url": "https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-medical": {
+    "label": "Vermont Medical Deduction",
+    "publisher": "Vermont Department of Taxes",
+    "vintage": "Current rule effective since2019; 2025 worksheet",
+    "url": "https://tax.vermont.gov/medical-deduction",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-renter-awards": {
+    "label": "Calculator and Credit Amounts",
+    "publisher": "Vermont Department of Taxes",
+    "vintage": "2025 claims filed2026",
+    "url": "https://tax.vermont.gov/individuals/renter-credit/calculator-and-credit-amounts",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-renter-limits": {
+    "label": "Income Eligibility Limits",
+    "publisher": "Vermont Department of Taxes",
+    "vintage": "2025 claims filed2026",
+    "url": "https://tax.vermont.gov/individuals/renter-credit/income-eligibility-limits",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-county-pop": {
+    "label": "Census 2025 county population estimates, Vermont rows",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-child-law-2026": {
+    "label": "P.L. 2026, c.026 (S4531)",
+    "publisher": "New Jersey Legislature",
+    "vintage": "2026 enacted June30",
+    "url": "https://pub.njleg.state.nj.us/Bills/2026/PL26/26_.HTM",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-anchor": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025 benefit facts",
+    "url": "https://www.nj.gov/treasury/taxation/anchor/calculated.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ct-credit-inventory": {
+    "label": "Other Helpful Information",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2025 resident instructions, current inventory",
+    "url": "https://portal.ct.gov/drs/individuals/resident-income-tax/other-helpful-information",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ct-law-supp2026": {
+    "label": "Chapter 229 - Income Tax",
+    "publisher": "Connecticut General Assembly",
+    "vintage": "2026 supplement",
+    "url": "https://prdext3.cga.ct.gov/2026/sup/chap_229.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ct-circuit-breaker-law": {
+    "label": "Chapter 204a - Property Tax Relief for Elderly Homeowners and Renters and Persons with Permanent Total Disability",
+    "publisher": "Connecticut General Assembly",
+    "vintage": "Current law",
+    "url": "https://prdext3.cga.ct.gov/current/pub/chap_204a.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-care-law": {
+    "label": "Title 36, §5218: Income tax credit for child care expenses",
+    "publisher": "Maine Legislature",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5218.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-adult-care-law": {
+    "label": "Title 36, §5218-A: Income tax credit for adult dependent care expenses",
+    "publisher": "Maine Legislature",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://legislature.maine.gov/statutes/36/title36sec5218-A.html",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-student-loan": {
+    "label": "Student Loan Repayment Tax Credit (SLRTC) FAQ",
+    "publisher": "Maine Revenue Services",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www1.maine.gov/revenue/faq/student-loan-repayment-tax-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-senior-2026": {
+    "label": "Senior Circuit Breaker Tax Credit",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/info-details/senior-circuit-breaker-tax-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-residential-credits": {
+    "label": "Residential Property Tax Credits",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.mass.gov/info-details/residential-property-tax-credits",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nh-acfr": {
+    "label": "2024 - ACFR",
+    "publisher": "New Hampshire Department of Administrative Services",
+    "vintage": "2024 ACFR",
+    "url": "https://www.gc.nh.gov/lba/Budget/FiscalItems/2025-04-18_Agenda_Items/SONH_FY24_ACFR_SECURED.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nh-ui69": {
+    "label": "TITLE XXIII LABOR",
+    "publisher": "New Hampshire General Court",
+    "vintage": "Current law",
+    "url": "https://gc.nh.gov/rsa/html/XXIII/282-A/282-A-69.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nh-pfml-currentlaw": {
+    "label": "TITLE I THE STATE AND ITS GOVERNMENT",
+    "publisher": "New Hampshire General Court",
+    "vintage": "Current law",
+    "url": "https://gc.nh.gov/rsa/html/I/21-I/21-I-100.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nh-property-exemptions": {
+    "label": "TITLE V TAXATION",
+    "publisher": "New Hampshire General Court",
+    "vintage": "2026 law including explicitly future2027 provisions",
+    "url": "https://gc.nh.gov/rsa/html/V/72/72-mrg.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-budget-2026": {
+    "label": "AB",
+    "publisher": "New York State Legislature",
+    "vintage": "2026 enacted A10009C",
+    "url": "https://www.assembly.state.ny.us/2026budget/2026_bills/enacted/A10009c.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-volunteer": {
+    "label": "Volunteer firefighters' and ambulance workers' credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/volunteerfirefighters.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-college": {
+    "label": "College tuition credit or itemized deduction",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/college_tuition_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-ltc": {
+    "label": "Long-term care insurance credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/longterm_care_insurance_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-noncustodial": {
+    "label": "Noncustodial parent earned income credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/nceic.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-nursing": {
+    "label": "Nursing home assessment credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/nursing_home_assessment_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-nyc-credits": {
+    "label": "New York City credits",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.tax.ny.gov/pit/credits/new_york_city_credits.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-care": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2021-2025 published table",
+    "url": "https://www.nj.gov/treasury/taxation/depcarecred.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-caregiver": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.nj.gov/treasury/taxation/military/woundedwarrior.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-freeze": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025 benefit paid2026",
+    "url": "https://www.nj.gov/treasury/taxation/ptr/eligibility.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-staynj": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2026/2027 payment-year guidance",
+    "url": "https://www.nj.gov/treasury/taxation/staynj/index.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-credits2026-report": {
+    "label": "Rising to the Mission:",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2027 tax expenditure report published2026-03-10",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/taxexpenditurereport2027.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-pa-care": {
+    "label": "Child and Dependent Care Enhancement Tax Credit",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/personal-income-tax/child-and-dependent-care-credit",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-pa-ptrr-current": {
+    "label": "Property Tax/Rent Rebate Program",
+    "publisher": "Pennsylvania Department of Revenue",
+    "vintage": "2025 facts, claims2026",
+    "url": "https://www.pa.gov/agencies/revenue/ptrr",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-pa-uc-wages": {
+    "label": "Pennsylvania",
+    "publisher": "Pennsylvania Department of Labor and Industry",
+    "vintage": "2026 UCP36 page9, visual chart transcribed",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc_employershandbook.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ri-lead-draft2026": {
+    "label": "2026 RI-6238_v2_Layout 1",
+    "publisher": "Rhode Island Division of Taxation",
+    "vintage": "2026 draft posted2026-11-06",
+    "url": "https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/2026%20RI-6238_bd.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "draft"
+  },
+  "p4-ne-fix-vt-care-law": {
+    "label": "32 V.S.A. § 5828c. Child and dependent care credit",
+    "publisher": "Vermont Legislature",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://legislature.vermont.gov/statutes/section/32/151/05828c",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-veteran-law": {
+    "label": "32 V.S.A. § 5830g. Vermont veteran tax credit",
+    "publisher": "Vermont Legislature",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://legislature.vermont.gov/statutes/section/32/151/05830g",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-vt-credits-full": {
+    "label": "Vermont individual tax credit inventory including secondary accordion region",
+    "publisher": "Vermont Department of Taxes",
+    "vintage": "2026 law/guidance in force",
+    "url": "https://tax.vermont.gov/individuals/personal-income-tax/tax-credits",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ri-local-zero": {
+    "label": "State Aid to Local Governments",
+    "publisher": "Rhode Island House Fiscal Advisory Staff",
+    "vintage": "2026 local aid report",
+    "url": "https://www.rilegislature.gov/housefiscalreport/2020/Local%20Aid%202026%20Edition.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-me-local-zero": {
+    "label": "Feb 15 2022  9:00AM",
+    "publisher": "Maine Legislature, Office of Policy and Legal Analysis",
+    "vintage": "2022 legislative legal analysis",
+    "url": "https://legislature.maine.gov/testimony/resources/JUD20220215%40OPLA132907307239128030.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nh-local-zero": {
+    "label": "Budgets, elections and the tax rate process",
+    "publisher": "Town of Allenstown, NH Tax Collector",
+    "vintage": "Current official municipal tax inventory",
+    "url": "https://www.allenstownnh.gov/1484/Budgets-elections-and-the-tax-rate-proce",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-census-local-tax": {
+    "label": "Census2024 state/local individual income tax totals, MA and NJ",
+    "publisher": "US Census Bureau",
+    "vintage": "2024 state/local finance, published2026",
+    "url": "https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-local-report": {
+    "label": "City of Methuen, Massachusetts",
+    "publisher": "City of Methuen, Massachusetts",
+    "vintage": "FY2027 budget published2026",
+    "url": "https://www.methuen.gov/DocumentCenter/View/5817/FY27-Budget-Document",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-stillbirth-law": {
+    "label": "CGS12-704i stillbirth credit",
+    "publisher": "Connecticut General Assembly",
+    "vintage": "Current law",
+    "url": "https://prdext3.cga.ct.gov/current/pub/chap_229.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-star": {
+    "label": "Types of STAR",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026-27 school year",
+    "url": "https://www.tax.ny.gov/pit/property/star/types.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ct-relief-opm-letter": {
+    "label": "25-2920 - State of Connecticut - Qualifying Income Limits 2026",
+    "publisher": "Connecticut Office of Policy and Management (official letter mirrored by Town of Ledyard)",
+    "vintage": "2025 benefit facts; applications2026",
+    "url": "https://ledyardct.legistar.com/gateway.aspx?ID=f81e7ff7-8e12-4fcf-8439-f6d6b9b7081e.pdf&M=F",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-credit-law": {
+    "label": "Section 6",
+    "publisher": "Massachusetts General Court",
+    "vintage": "Current Chapter62 Section6",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-care-form": {
+    "label": "Instructions for Form IT-216 Claim for Child and Dependent Care Credit Tax Year 2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it216i_2025.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-nj-local-payroll-law": {
+    "label": "P.L. 2018, c.068 A4163 1R",
+    "publisher": "New Jersey Legislature",
+    "vintage": "2018 enacted, current authorization",
+    "url": "https://pub.njleg.state.nj.us/Bills/2018/PL18/68_.HTM",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-county-pop2025": {
+    "label": "Census2025 Northeast state/county population selected columns",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-college-form272": {
+    "label": "IT272 college tuition credit and itemized deduction form",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/pdf/current_forms/it/it272_fill_in.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-credit-expenditures-2026": {
+    "label": "Personal income tax: Tax expenditure estimates",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "FY2027 report published2026, tax-year2026 parameters",
+    "url": "https://www.tax.ny.gov/data/stats/ter/fiscal-year27/personal-income-tax.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-cross-credits-2026": {
+    "label": "Cross-article tax credits",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "FY2027 report published2026, current law",
+    "url": "https://www.tax.ny.gov/data/stats/ter/fiscal-year27/cross-article-tax-credits.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-cbd-toll": {
+    "label": "Central Business District toll tax credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "Current law, reviewed2025-11-19",
+    "url": "https://www.tax.ny.gov/pit/credits/central-business-district-toll-credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-clean-heating": {
+    "label": "Clean heating fuel credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "Current law through2028",
+    "url": "https://www.tax.ny.gov/pit/credits/clean_heating_fuel_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ny-organ": {
+    "label": "Organ donation credit",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "Current law beginning2025",
+    "url": "https://www.tax.ny.gov/pit/credits/organ-donation-credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-community-statute": {
+    "label": "Section 6M",
+    "publisher": "Massachusetts General Court",
+    "vintage": "Current law, permanent program and2025 onward allocation",
+    "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section6m",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fix-ma-community-credit": {
+    "label": "Regulation 830 CMR 62.6M.1: Community Investment Tax Credit",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "Current regulation; statutory extension supersedes printed2025 expiration",
+    "url": "https://www.mass.gov/regulations/830-CMR-626m1-community-investment-tax-credit",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
   }

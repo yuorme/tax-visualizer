@@ -1,4 +1,4 @@
-# Tax year 2026 only. Enacted schedules; carried credits and conservative capped petroleum-tax proxy are estimated.
+# Tax year 2026 only. 2026 collection; unmodelled credit programs retain official parameters and launch exclusions.
 jurisdiction: US-CT
 name: Connecticut
 year: 2026
@@ -11130,6 +11130,144 @@ incomeTax:
               derivation: Carry final 2025 CT-1040 credit parameters to 2026 pending final resident instructions.
           refundable: true
           eligibility: Full-year CT resident qualifying for federal EITC; additional 250 once per return, not per child.
+      - id: ct-dependent-care-inventory
+        program: ct-dependent-care-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ct-credit-inventory
+            - p4-ne-fix-ct-law-supp2026
+          vintage: 2025 resident instructions, current inventory; 2026 supplement
+          basis: carry-forward
+          estimated: true
+          derivation: Infer zero2026 general dependent-care credit from complete DRS resident-credit inventory and2026
+            statutory supplement; not an assertion that federal credit is unavailable.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          state-credit:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ct-credit-inventory
+                - p4-ne-fix-ct-law-supp2026
+              vintage: 2025 resident instructions, current inventory; 2026 supplement
+              basis: carry-forward
+              estimated: true
+              derivation: Infer zero2026 general dependent-care credit from complete DRS resident-credit inventory and2026
+                statutory supplement; not an assertion that federal credit is unavailable.
+          availability: Resident personal-credit inventory has no general child/dependent-care credit in2026. New
+            family-caregiver credit begins2027 and is excluded here.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ct-stillbirth-credit
+        program: ct-stillbirth-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-stillbirth-law
+          vintage: Current law
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          amount:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ct-stillbirth-law
+              vintage: Current law
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: "CGS12-704i: fetal-death certificate filed; child would have been a federal dependent. Credit in
+            year of fetal death, against income tax other than withholding; no refund beyond liability."
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ct-prior-minimum-tax-credit
+        program: ct-prior-minimum-tax-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-ct-amt-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 CT6251/CT8801 linkage to2026 pending final instructions.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          credit-base: Prior Connecticut minimum tax on deferral items under CT8801; exclude permanent differences.
+            Limit to current regular income tax over current Connecticut minimum tax; carry unused credit
+            forward. No fixed dollar award.
+          fixed-cap: false
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ct-family-child-care-home-owner
+        program: ct-family-child-care-home-owner
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ct-law-supp2026
+          vintage: 2026 supplement
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          amount-per-licensed-home:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ct-law-supp2026
+              vintage: 2026 supplement
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: CGS12-704j, enactedPA25-168sec372 effective tax-year2026. Taxpayer owns family child care home
+            described19a-77, licensed19a-87b. Credit per home, not per child or care expense. Pass-through
+            ownership rules retained in statute.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
   federalSubtraction:
     status: available
     programs:
@@ -11193,8 +11331,20 @@ employeePayroll:
             vintage: "2026"
             basis: published
             estimated: false
-        annual-wage-cap: Current federal Social Security contribution-and-benefit base, per employee; supplied by
-          federal payroll data.
+        annual-wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ct-pfml-2026
+              - p4-ne-me-pfml-examples-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State program caps wages at federal SocialSecurity base. Official2026 Maine premium example gives
+              capped922.50 at0.5%, implying same shared184500 base. Numeric representation derived for cap
+              regression, not an employer cap.
         wage-base: "FICA taxable wages: exclude Section125 benefits; traditional401k deferrals remain included."
 housingCredits:
   status: available
@@ -11310,44 +11460,1695 @@ housingCredits:
         calculation: Credit min(qualifying home taxes paid, maximum, precredit income tax); reduce in 15% increments
           for each step or fraction above AGI limit, floor zero. Only owner primary-residence taxes in this
           model; motor vehicle credit excluded. Do not repeat relief included on actual bill.
+    - id: ct-senior-disabled-homeowner
+      program: ct-senior-disabled-homeowner
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ct-relief-opm-letter
+          - p4-ne-fix-ct-circuit-breaker-law
+        vintage: 2025 benefit facts; applications2026; Current law
+        basis: carry-forward
+        estimated: true
+        derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+          uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction and
+          net bill treatment. Renewal households can require preceding schedule."
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No senior/disability or expense facts at launch; program retained for later modelling. No
+          duplicate relief on a bill net of these credits.
+        income-single-cap:
+          status: available
+          value: 46300
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        income-married-cap:
+          status: available
+          value: 56500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        claim-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        surviving-spouse-age:
+          status: available
+          value: 50
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        disability-alternative: true
+        residency-minimum-years:
+          status: available
+          value: 1
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        bands-through:
+          - fields:
+              income-through:
+                status: available
+                value: 23300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-tax-percent:
+                status: available
+                value: 50
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-tax-percent:
+                status: available
+                value: 40
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 1250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 400
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 350
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 31200
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-tax-percent:
+                status: available
+                value: 40
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-tax-percent:
+                status: available
+                value: 30
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 750
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 350
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 38800
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-tax-percent:
+                status: available
+                value: 30
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-tax-percent:
+                status: available
+                value: 20
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 750
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 46300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-tax-percent:
+                status: available
+                value: 20
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-tax-percent:
+                status: available
+                value: 10
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 56500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-tax-percent:
+                status: available
+                value: 10
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-tax-percent:
+                status: available
+                value: 0
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+        eligibility: CGS12-170aa. Principal-home owner65+ or qualifying permanent total disability; surviving
+          spouse50+ continuing previously eligible household. Reduction bounded by table minimum/maximum and
+          actual liability; actual bill already net of relief receives no second credit.
+    - id: ct-senior-disabled-renter
+      program: ct-senior-disabled-renter
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ct-relief-opm-letter
+          - p4-ne-fix-ct-circuit-breaker-law
+        vintage: 2025 benefit facts; applications2026; Current law
+        basis: carry-forward
+        estimated: true
+        derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+          uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction and
+          net bill treatment. Renewal households can require preceding schedule."
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No senior/disability or expense facts at launch; program retained for later modelling. No
+          duplicate relief on a bill net of these credits.
+        income-single-cap:
+          status: available
+          value: 46300
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        income-married-cap:
+          status: available
+          value: 56500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        claim-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        surviving-spouse-age:
+          status: available
+          value: 50
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        disability-alternative: true
+        residency-minimum-years:
+          status: available
+          value: 1
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-fix-ct-relief-opm-letter
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: 2025 benefit facts; applications2026; Current law
+            basis: carry-forward
+            estimated: true
+            derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+              uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year distinction
+              and net bill treatment. Renewal households can require preceding schedule."
+        qualifying-rent-utilities-percent:
+          status: available
+          value: 35
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: Current law
+            basis: published
+            estimated: false
+        income-share:
+          status: available
+          value: 5
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ct-circuit-breaker-law
+            vintage: Current law
+            basis: published
+            estimated: false
+        bands-through:
+          - fields:
+              income-through:
+                status: available
+                value: 23300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 900
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 700
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 400
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 31200
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 700
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 38800
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 46300
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 250
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 50
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+          - fields:
+              income-through:
+                status: available
+                value: 56500
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-maximum:
+                status: available
+                value: 150
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-maximum:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              married-minimum:
+                status: available
+                value: 50
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+              unmarried-minimum:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-fix-ct-relief-opm-letter
+                    - p4-ne-fix-ct-circuit-breaker-law
+                  vintage: 2025 benefit facts; applications2026; Current law
+                  basis: carry-forward
+                  estimated: true
+                  derivation: "2026-tax-year storage: published OPMincome/grant table applies2025 facts filed2026. Carry
+                    uninflated table to2026 facts filed2027 pending next OPMletter. Preserve claim-year
+                    distinction and net bill treatment. Renewal households can require preceding schedule."
+        eligibility: CGS12-170d/e. Eligible65+/disabled/survivor tenant, including qualifying mobile/cooperative home,
+          full statutory income test. Award35% eligible rent/electric/gas/water/fuel less5% qualifying income,
+          table cap/floor, assistance/proportionate occupancy adjustments. Telephone excluded; do not count
+          utilities twice.
 localIncome:
-  status: available
-  countyEffectivePercentOfGross:
-    status: available
-    value: 0
-    unit: percent
-    evidence:
-      sources:
-        - p4-ne-ct-local-zero
-      vintage: 2004 report, law in force
-      basis: carry-forward
-      estimated: true
-      derivation: Carry the OLR-confirmed absence of municipal income-tax authority to 2026; no new local
-        authorization identified.
-  cityEffectivePercentOfGross:
-    status: available
-    value: 0
-    unit: percent
-    evidence:
-      sources:
-        - p4-ne-ct-local-zero
-      vintage: 2004 report, law in force
-      basis: carry-forward
-      estimated: true
-      derivation: Carry the OLR-confirmed absence of municipal income-tax authority to 2026; no new local
-        authorization identified.
   basicEffectivePercentOfGross:
-    status: available
-    value: 0
-    unit: percent
     evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 3688496. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
       sources:
         - p4-ne-ct-local-zero
-      vintage: 2004 report, law in force
-      basis: carry-forward
+        - p4-ne-fix-county-pop2025
+      vintage: 2004 report, law in force; 2025
+    status: available
+    unit: percent
+    value: 0
+  benchmark:
+    dependents: 0
+    filingStatus: single
+    grossAnnualWages:
+      evidence:
+        basis: derived
+        derivation: Selected single-worker benchmark; no dependents; same residence and workplace.
+        estimated: true
+        sources:
+          - p4-ne-ct-local-zero
+        vintage: 2004 report, law in force
+      status: available
+      unit: USD/year
+      value: 75000
+    residenceAndWork: same-locality
+  cityEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 3688496. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
       estimated: true
-      derivation: Carry the OLR-confirmed absence of municipal income-tax authority to 2026; no new local
-        authorization identified.
+      sources:
+        - p4-ne-ct-local-zero
+        - p4-ne-fix-county-pop2025
+      vintage: 2004 report, law in force; 2025
+    status: available
+    unit: percent
+    value: 0
+  countyEffectivePercentOfGross:
+    evidence:
+      basis: derived
+      derivation: Within each county, preserve current place resident counts and assign county residents minus place
+        residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
+        within each place or remainder, using integer largest remainders (ties by area ID). Include verified
+        untaxed areas. Area residents reconcile to county counts and state total 3688496. At single-worker
+        gross 75000, no dependents, same residence/work locality, weight each area's period local dollars /
+        gross × 100 by residents / state total. County and city each include their assigned district levies
+        once; Basic is their sum.
+      estimated: true
+      sources:
+        - p4-ne-ct-local-zero
+        - p4-ne-fix-county-pop2025
+      vintage: 2004 report, law in force; 2025
+    status: available
+    unit: percent
+    value: 0
+  population:
+    areas:
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-110
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 994115
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-120
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 337697
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-130
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 177311
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-140
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 463349
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-150
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 98096
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-160
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 114690
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-170
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 578741
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-180
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 284015
+      - cityAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: USD/year
+          value: 0
+        id: ct-untaxed-190
+        levies: []
+        residents:
+          evidence:
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              3688496. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-ne-ct-local-zero
+              - p4-ne-fix-county-pop2025
+            vintage: 2004 report, law in force; 2025
+          status: available
+          unit: count
+          value: 640482
+    stateTotal:
+      evidence:
+        basis: survey-proxy
+        derivation: Census county/state resident estimates retained as the 2026 allocation denominators.
+        estimated: true
+        sources:
+          - p4-ne-fix-county-pop2025
+        vintage: "2025"
+      status: available
+      unit: count
+      value: 3688496
+  status: available
 sales:
   stateRate:
     status: available

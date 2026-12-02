@@ -1,7 +1,0 @@
-Title: NH Department of Revenue Administration official indexed evidence
-URL: https://www.revenue.nh.gov/faq/does-new-hampshire-have-sales-tax
-Fetched: 2026-12-02
-Retrieval: fetch-source attempted, direct HTTP403. Official search-index text inspected 2026-12-02.
-This is a paraphrased evidence note, not a successful original-document extract; no original hash is asserted.
-================================================================================
-The official FAQ states that there is no general sales tax on goods purchased in New Hampshire.

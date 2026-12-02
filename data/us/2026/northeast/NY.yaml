@@ -1,4 +1,4 @@
-# Tax year 2026 only. Enacted brackets. Estimated resident-table fallbacks, survey defaults and derivations accompany each field.
+# Tax year 2026 only. 2026 collection; unmodelled credit programs retain official parameters and launch exclusions.
 jurisdiction: US-NY
 name: New York
 year: 2026
@@ -97,11 +97,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-itemized-2025
+            - p4-ne-fix-ny-itemized-form
           vintage: "2025"
           basis: carry-forward
           estimated: true
-          derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending final form; independently allowed
-            NY election.
+          derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+            adjustments and line 46.
         filingStatuses:
           - single
           - head-of-household
@@ -110,16 +111,17 @@ incomeTax:
         params:
           medical-floor:
             status: available
-            value: 7.5
+            value: 10
             unit: percent
             evidence:
               sources:
                 - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
               vintage: "2025"
               basis: carry-forward
               estimated: true
-              derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending final form; independently allowed
-                NY election.
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
           income-tax-deduction: false
           real-property-tax-cap: No federal TCJA SALT cap; remove state/local income tax. Mortgage interest and gifts
             follow pre-TCJA federal rules and NY adjustments.
@@ -279,6 +281,91 @@ incomeTax:
               estimated: true
               derivation: Carry final 2025 IT-196 itemized-deduction rules to 2026 pending final form; independently allowed
                 NY election.
+          line-40-threshold-single:
+            status: available
+            value: 340700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-threshold-head:
+            status: available
+            value: 374800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-threshold-joint:
+            status: available
+            value: 408850
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-threshold-separate:
+            status: available
+            value: 204400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-agi-reduction-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-subject-deductions-cap:
+            status: available
+            value: 80
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ny-itemized-2025
+                - p4-ne-fix-ny-itemized-form
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final 2025 IT-196 to 2026 pending final resident form. Line 40 limitation precedes NY
+                adjustments and line 46.
+          line-40-excluded-deductions: IT-196 lines 4 (medical), 14 (investment interest), 16a (qualified
+            contributions), 20 (casualty/theft), 29 (gambling), 30 (income-producing property casualty/theft),
+            37 (federal qualified disaster loss).
+          line-40-calculation: "Before lines 41-49: total itemized deductions less min(80% of positive total less
+            excluded deductions, 3% of positive federal AGI less filing-status threshold). If excluded
+            deductions equal/exceed total, no reduction. Then remove state/local income taxes and other NY
+            adjustments; apply line 46 separately."
   schedule:
     status: available
     programs:
@@ -2523,7 +2610,8 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-child-2026
-          vintage: "2026"
+            - p4-ne-fix-ny-child-instructions
+          vintage: 2026; 2025-2026
           basis: published
           estimated: false
         filingStatuses:
@@ -2603,8 +2691,2092 @@ incomeTax:
               basis: published
               estimated: false
           refundable: true
-          eligibility: Full-year NY resident, qualifying child under 17 at year end, valid SSN or ITIN. Use each 1000 or
-            fraction thereof above threshold.
+          eligibility: Full-year NY resident, qualifying child under 17 at year end, valid SSN or ITIN. Round federal
+            AGI DOWN to whole thousands before comparing threshold; each complete 1000 above threshold reduces
+            credit 16.50. Full credit through 75999 single/head, first reduction at 76000.
+          agi-round-down-to:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-ny-child-2026
+                - p4-ne-fix-ny-child-instructions
+              vintage: 2026; 2025-2026
+              basis: published
+              estimated: false
+          round-phaseout-up: false
+      - id: ny-dependent-care-2026
+        program: ny-dependent-care-2026
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-budget-2026
+          vintage: 2026 enacted A10009C
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          expense-caps-by-person-count:
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-ne-fix-ny-budget-2026
+                vintage: 2026 enacted A10009C
+                basis: published
+                estimated: false
+            - status: available
+              value: 6000
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-ne-fix-ny-budget-2026
+                vintage: 2026 enacted A10009C
+                basis: published
+                estimated: false
+            - status: available
+              value: 7500
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-ne-fix-ny-budget-2026
+                vintage: 2026 enacted A10009C
+                basis: published
+                estimated: false
+            - status: available
+              value: 8500
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-ne-fix-ny-budget-2026
+                vintage: 2026 enacted A10009C
+                basis: published
+                estimated: false
+            - status: available
+              value: 9000
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-ne-fix-ny-budget-2026
+                vintage: 2026 enacted A10009C
+                basis: published
+                estimated: false
+          initial-rate:
+            status: available
+            value: 55
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          rate-reduction-start:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          rate-reduction-per-agi-dollar-percentage-points:
+            status: available
+            value: 0.00025
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          minimum-rate:
+            status: available
+            value: 4
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          credit-phaseout-start:
+            status: available
+            value: 750000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          credit-phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          credit-reduction-per-step:
+            status: available
+            value: 20
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          refundable: true
+          qualifying-child-age-under:
+            status: available
+            value: 13
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-ny-budget-2026
+              vintage: 2026 enacted A10009C
+              basis: published
+              estimated: false
+          eligibility: New TaxLaw606(c-2), applies2026; actual qualifying employment/full-time-student care expenses.
+            Cap expenses by own earned income or lower spouse earned income. Five-or-more-person expense
+            cap9000. Exclude reimbursed/government/dependent-care-account payments, payments to dependents or
+            own child under19. Physically/mentally incapable spouse/dependent can qualify. MFS generally
+            excluded except statutory living-apart exception. Credit floor0;20-dollar reduction per
+            complete1000 over750000; pre2025 IRC references.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ny-noncustodial-earned-income
+        program: ny-noncustodial-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-noncustodial
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          one-child-federal-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-noncustodial
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          childless-federal-multiplier:
+            status: available
+            value: 2.5
+            unit: multiplier
+            evidence:
+              sources:
+                - p4-ne-fix-ny-noncustodial
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          minimum-age:
+            status: available
+            value: 18
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-ny-noncustodial
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Full-year NY resident parent of nonresident-in-household child under18, support order via SCU for
+            at least half year, all court-ordered support paid. Greater20% hypothetical federal one-child EIC
+            without joint phaseout or2.5 times hypothetical childless EIC; mutually exclusive ordinary NY
+            EITC.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ny-volunteer-fire-ambulance
+        program: ny-volunteer-fire-ambulance
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-volunteer
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-qualified-taxpayer:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-volunteer
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          joint-both-qualified:
+            status: available
+            value: 400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-volunteer
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Active qualifying volunteer for full year; no related volunteer property exemption for same
+            owner. Not a second payment when real property exemption claimed for same service.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ny-college-tuition
+        program: ny-college-tuition
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-college
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-student-credit-cap:
+            status: available
+            value: 400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          per-student-itemized-deduction-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          election: Full-year resident chooses college tuition credit or NY itemized tuition deduction, not both;
+            qualified undergraduate tuition only, net grants/reimbursement. Amounts from IT272 worksheet; no
+            ordinary dependent-care credit for school tuition.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+          low-expense-total-threshold:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college-form272
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT272 tuition-credit calculation to2026 pending final form. Qualified expense
+                total is return-wide; limit tuition per eligible student before aggregating.
+          low-expense-credit-cap:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college-form272
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT272 tuition-credit calculation to2026 pending final form. Qualified expense
+                total is return-wide; limit tuition per eligible student before aggregating.
+          qualified-expense-cap-per-student:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college-form272
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT272 tuition-credit calculation to2026 pending final form. Qualified expense
+                total is return-wide; limit tuition per eligible student before aggregating.
+          regular-credit-rate:
+            status: available
+            value: 4
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-college-form272
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 IT272 tuition-credit calculation to2026 pending final form. Qualified expense
+                total is return-wide; limit tuition per eligible student before aggregating.
+          calculation: If total qualified tuition after per-student10000 limit is below5000, credit equals lesser of
+            total qualified tuition and200. Otherwise4% of total qualified tuition. Refundable full-year
+            resident credit; choose credit or adjusted itemized tuition deduction, never both.
+      - id: ny-long-term-care-insurance
+        program: ny-long-term-care-insurance
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-ltc
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-ltc
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-ltc
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          agi-strictly-below:
+            status: available
+            value: 250000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-ltc
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: Qualifying long-term care policy premiums; no ordinary employer medical-premium credit. Unused
+            credit may be carried forward under IT249.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: ny-nursing-assessment
+        program: ny-nursing-assessment
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-nursing
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          assessment-credit-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-nursing
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Directly paid qualifying nursing-home assessment; own funds, not private insurance,
+            Medicaid/Medicare or public funds. Do not include assessment paid by another claimant.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+      - id: nyc-dependent-care-inventory
+        program: nyc-dependent-care-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-nyc-credits
+          vintage: 2026 law/guidance in force
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          maximum-state-credit-percent:
+            status: available
+            value: 75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          federal-agi-cap:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          child-age-under:
+            status: available
+            value: 4
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2026 law/guidance in force
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: NYC resident qualifies for NY state care credit with actual expenses; use IT216 NYC worksheet for
+            applicable percentage. Municipality credit, separate from state tax and Basic75000 benchmark (zero
+            at benchmark). No launch care expenses.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+            computed. Retain statutory parameters for future implementation.
+          state-credit-percent-full-through-agi:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+          phaseout-agi-step:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+          reduction-per-step-percentage-points:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+          phaseout-start-percent:
+            status: available
+            value: 75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+          phaseout-instructions: 75% through25000; each200 AGI band above25000 reduces3 percentage points (first
+            band735/1000=73.5% per official midpoint table, then70.5%,67.5%,...). Zero above30000. Retained
+            full table is authoritative, not a simple ceiling-step formula.
+          percentage-table-over-through:
+            - fields:
+                agi-over:
+                  status: available
+                  value: 25000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 25200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 73.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 25200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 25400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 70.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 25400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 25600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 67.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 25600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 25800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 64.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 25800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 26000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 61.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 26000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 26200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 58.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 26200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 26400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 55.50000000000001
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 26400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 26600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 52.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 26600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 26800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 49.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 26800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 27000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 46.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 27000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 27200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 43.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 27200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 27400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 40.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 27400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 27600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 37.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 27600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 27800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 34.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 27800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 28000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 31.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 28000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 28200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 28.499999999999996
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 28200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 28400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 25.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 28400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 28600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 22.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 28600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 28800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 19.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 28800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 29000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 16.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 29000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 29200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 13.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 29200
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 29400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 10.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 29400
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 29600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 7.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 29600
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 29800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+            - fields:
+                agi-over:
+                  status: available
+                  value: 29800
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                agi-through:
+                  status: available
+                  value: 30000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+                state-credit-percent:
+                  status: available
+                  value: 1.5
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-fix-ny-care-form
+                      - p4-ne-fix-ny-nyc-credits
+                    vintage: 2025; 2026 law/guidance in force
+                    basis: carry-forward
+                    estimated: true
+                    derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                      percentage table to2026 pending final2026 municipal worksheet; apply only to state
+                      credit attributable to under4 children.
+          full-credit-percent-through25000:
+            status: available
+            value: 75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+          zero-over-agi:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-care-form
+                - p4-ne-fix-ny-nyc-credits
+              vintage: 2025; 2026 law/guidance in force
+              basis: carry-forward
+              estimated: true
+              derivation: Current municipal credit guidance retains75% maximum and30000 AGI cap. Carry final2025 IT216 NYC
+                percentage table to2026 pending final2026 municipal worksheet; apply only to state credit
+                attributable to under4 children.
+      - id: ny-solar-energy-equipment
+        program: ny-solar-energy-equipment
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-credit-expenditures-2026
+          vintage: FY2027 report published2026, tax-year2026 parameters
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: Principal NY residence; purchase/install qualified solar equipment, lease or power-purchase
+            agreement spanning at least10years. Qualified costs only, shared-property ownership allocation;
+            aggregate statutory credit cap.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-geothermal-energy
+        program: ny-geothermal-energy
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-credit-expenditures-2026
+          vintage: FY2027 report published2026, tax-year2026 parameters
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-cost-percent:
+            status: available
+            value: 25
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          refundable-federal-agi-cap-joint-survivor:
+            status: available
+            value: 180000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          refundable-federal-agi-cap-other:
+            status: available
+            value: 90000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          minimum-lease-term:
+            status: available
+            value: 10
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          maximum-lease-credit-term:
+            status: available
+            value: 15
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          eligibility: 606(g-4). System placed in service2026 uses10000 cap enacted for July1,2025 onward. Installed in
+            NY residential property that is taxpayer residence. Refundability effective2026 at FAGI<=caps;
+            otherwise nonrefundable with five-year carryforward. Exclude interest, finance charges, grants and
+            costs used for another credit. Allocate shared costs; leased aggregate payments limited
+            to25percent and overall cap.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-historic-homeownership
+        program: ny-historic-homeownership
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-credit-expenditures-2026
+          vintage: FY2027 report published2026, tax-year2026 parameters
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-rehabilitation-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          credit-cap:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: FY2027 report specifies return to pre2010 law after Dec31,2024:25000 per residence, nonrefundable
+            with unused credit carried forward. Owner-occupied qualified historic home in
+            targeted/community-renewal area with governing-body preservation program. Do not import
+            expired50000 cap or <=60000 refundable amendment.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-organ-donation
+        program: ny-organ-donation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-credit-expenditures-2026
+            - p4-ne-fix-ny-organ
+          vintage: FY2027 report published2026, tax-year2026 parameters; Current law beginning2025
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          qualified-unreimbursed-cost-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+                - p4-ne-fix-ny-organ
+              vintage: FY2027 report published2026, tax-year2026 parameters; Current law beginning2025
+              basis: published
+              estimated: false
+          lifetime-credit-cap:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+                - p4-ne-fix-ny-organ
+              vintage: FY2027 report published2026, tax-year2026 parameters; Current law beginning2025
+              basis: published
+              estimated: false
+          lifetime-claims:
+            status: available
+            value: 1
+            unit: count
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+                - p4-ne-fix-ny-organ
+              vintage: FY2027 report published2026, tax-year2026 parameters; Current law beginning2025
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Full-year NY resident living organ donor; unreimbursed travel/lodging/lost wages in
+            transplantation tax year. No credit for donation receiving Living Donor Support Program benefits.
+            Replaces old deduction from2025.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-central-business-district-toll
+        program: ny-central-business-district-toll
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-cbd-toll
+          vintage: Current law, reviewed2025-11-19
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          nonbusiness-tolls-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-cbd-toll
+              vintage: Current law, reviewed2025-11-19
+              basis: published
+              estimated: false
+          ny-agi-strictly-below:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-cbd-toll
+              vintage: Current law, reviewed2025-11-19
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Primary residence in NYC Congestion Relief Zone; actual nonbusiness zone tolls paid in2026. No
+            assumed toll expense or statewide default.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-clean-heating-fuel
+        program: ny-clean-heating-fuel
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-clean-heating
+          vintage: Current law through2028
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          minimum-biodiesel-percent:
+            status: available
+            value: 6
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-clean-heating
+              vintage: Current law through2028
+              basis: published
+              estimated: false
+          credit-per-biodiesel-percentage-point:
+            status: available
+            value: 0.01
+            unit: USD/US-gallon
+            evidence:
+              sources:
+                - p4-ne-fix-ny-clean-heating
+              vintage: Current law through2028
+              basis: published
+              estimated: false
+          maximum-credit-per-gallon:
+            status: available
+            value: 0.2
+            unit: USD/US-gallon
+            evidence:
+              sources:
+                - p4-ne-fix-ny-clean-heating
+              vintage: Current law through2028
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Qualifying bioheating fuel purchased before Jan1,2029 for NY residential space heating/hot water;
+            one cent per biodiesel percentage point per gallon, capped20c. Heating fuel is separate from
+            gasoline; no imputed purchase volume.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
+      - id: ny-employer-compensation-expense-wage-credit
+        program: ny-employer-compensation-expense-wage-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-fix-ny-credit-expenditures-2026
+          vintage: FY2027 report published2026, tax-year2026 parameters
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          employer-covered-wages-over:
+            status: available
+            value: 40000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          statutory-ecep-rate:
+            status: available
+            value: 5
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-fix-ny-credit-expenditures-2026
+              vintage: FY2027 report published2026, tax-year2026 parameters
+              basis: published
+              estimated: false
+          refundable: false
+          eligibility: Employee of employer electing ECEP only. Credit based on eligible covered wages over40000
+            and5percent ECEP rate, adjusted by effective NY personal-income-tax rate calculated before credits
+            per606(ccc); unused credit carried forward. No employer election assumed. Preserve formula
+            dependency; not a general5percent wage credit.
+          modelled-at-launch: false
+          not-yet-modelled: true
+          launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+            preserve parameters without computing a credit.
   federalSubtraction:
     status: available
     programs:
@@ -3203,6 +5375,97 @@ housingCredits:
         star-treatment: Owner taxes must be net of STAR. ACS taxes paid and actual bills may already reflect
           exemptions. Basic STAR varies by school district and prior-year income; no additional statewide
           amount is asserted. Missing individual facts must remain a coverage gap.
+    - id: ny-enhanced-star
+      program: ny-enhanced-star
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ny-star
+        vintage: 2026-27 school year
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-ny-star
+            vintage: 2026-27 school year
+            basis: published
+            estimated: false
+        income-cap-2026-2027:
+          status: available
+          value: 110750
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ny-star
+            vintage: 2026-27 school year
+            basis: published
+            estimated: false
+        eligibility: Primary owner-occupied home, Enhanced STAR age/income tests; local district determines award, no
+          fixed statewide amount. Use2026-27 school-year income limit;113550 and91700 exemption on webpage are
+          for2027-28 and excluded. Do not double count relief already on property bill.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
+          computed. Retain statutory parameters for future implementation.
+    - id: ny-conservation-easement
+      program: ny-conservation-easement
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-fix-ny-cross-credits-2026
+        vintage: FY2027 report published2026, current law
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        eligible-land-property-taxes-percent:
+          status: available
+          value: 25
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-fix-ny-cross-credits-2026
+            vintage: FY2027 report published2026, current law
+            basis: published
+            estimated: false
+        credit-cap:
+          status: available
+          value: 5000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-fix-ny-cross-credits-2026
+            vintage: FY2027 report published2026, current law
+            basis: published
+            estimated: false
+        refundable: true
+        eligibility: 606(kk). School/county/city/town tax on land under qualifying perpetual conservation easement
+          held by conservation agency and filed with DEC; satisfy IRC170(h). Combined with other property-tax
+          credits cannot exceed actual eligible tax; no duplicate housing relief.
+        modelled-at-launch: false
+        not-yet-modelled: true
+        launch-assumption: No qualifying expenses, certified property or special eligibility supplied at launch;
+          preserve parameters without computing a credit.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
@@ -3452,13 +5715,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: USD/year
               value: 2201
@@ -3471,14 +5735,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark. Period liability 2201 / gross
-                  75000 × 100.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark. Period liability 2201 / gross 75000 × 100.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: percent
               value: 2.9346666666666668
@@ -3486,13 +5750,14 @@ localIncome:
               basis: derived
               derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                 NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 +
-                0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                carried forward. No EITC or household credit at benchmark.
+                0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or
+                household credit at benchmark.
               estimated: true
               sources:
                 - p4-ne-kff-2026
-                - p4-ne-ny-resident-2025
-              vintage: 2025; 2026
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
             id: nyc-resident
             onlyAboveBenchmark: false
             statutoryBase:
@@ -4806,13 +7071,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: USD/year
               value: 2201
@@ -4825,14 +7091,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark. Period liability 2201 / gross
-                  75000 × 100.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark. Period liability 2201 / gross 75000 × 100.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: percent
               value: 2.9346666666666668
@@ -4840,13 +7106,14 @@ localIncome:
               basis: derived
               derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                 NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 +
-                0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                carried forward. No EITC or household credit at benchmark.
+                0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or
+                household credit at benchmark.
               estimated: true
               sources:
                 - p4-ne-kff-2026
-                - p4-ne-ny-resident-2025
-              vintage: 2025; 2026
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
             id: nyc-resident
             onlyAboveBenchmark: false
             statutoryBase:
@@ -5292,13 +7559,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: USD/year
               value: 2201
@@ -5311,14 +7579,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark. Period liability 2201 / gross
-                  75000 × 100.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark. Period liability 2201 / gross 75000 × 100.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: percent
               value: 2.9346666666666668
@@ -5326,13 +7594,14 @@ localIncome:
               basis: derived
               derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                 NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 +
-                0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                carried forward. No EITC or household credit at benchmark.
+                0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or
+                household credit at benchmark.
               estimated: true
               sources:
                 - p4-ne-kff-2026
-                - p4-ne-ny-resident-2025
-              vintage: 2025; 2026
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
             id: nyc-resident
             onlyAboveBenchmark: false
             statutoryBase:
@@ -5964,13 +8233,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: USD/year
               value: 2201
@@ -5983,14 +8253,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark. Period liability 2201 / gross
-                  75000 × 100.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark. Period liability 2201 / gross 75000 × 100.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: percent
               value: 2.9346666666666668
@@ -5998,13 +8268,14 @@ localIncome:
               basis: derived
               derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                 NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 +
-                0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                carried forward. No EITC or household credit at benchmark.
+                0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or
+                household credit at benchmark.
               estimated: true
               sources:
                 - p4-ne-kff-2026
-                - p4-ne-ny-resident-2025
-              vintage: 2025; 2026
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
             id: nyc-resident
             onlyAboveBenchmark: false
             statutoryBase:
@@ -6140,13 +8411,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: USD/year
               value: 2201
@@ -6159,14 +8431,14 @@ localIncome:
                 basis: derived
                 derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                   NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21
-                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                  carried forward. No EITC or household credit at benchmark. Period liability 2201 / gross
-                  75000 × 100.
+                  + 0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                  school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC
+                  or household credit at benchmark. Period liability 2201 / gross 75000 × 100.
                 estimated: true
                 sources:
                   - p4-ne-kff-2026
-                  - p4-ne-ny-resident-2025
-                vintage: 2025; 2026
+                  - p4-ne-ny-estimated-2026
+                vintage: "2026"
               status: available
               unit: percent
               value: 2.9346666666666668
@@ -6174,13 +8446,14 @@ localIncome:
               basis: derived
               derivation: Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable.
                 NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 +
-                0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits
-                carried forward. No EITC or household credit at benchmark.
+                0.00228*(65328-12000)) = 143; net 2201. 2026 IT-2105-I page 8 publishes both the 63 fixed
+                school credit and the 21 plus .228% rate-reduction credit; no credit carry-forward. No EITC or
+                household credit at benchmark.
               estimated: true
               sources:
                 - p4-ne-kff-2026
-                - p4-ne-ny-resident-2025
-              vintage: 2025; 2026
+                - p4-ne-ny-estimated-2026
+              vintage: "2026"
             id: nyc-resident
             onlyAboveBenchmark: false
             statutoryBase:
