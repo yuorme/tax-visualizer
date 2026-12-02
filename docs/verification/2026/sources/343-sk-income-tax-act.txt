@@ -1,0 +1,285 @@
+Title: Saskatchewan Income Tax Act, 2000
+URL: https://publications.saskatchewan.ca/api/v1/products/583/formats/806/download
+Fetched: 2026-12-01
+SHA-256 of the original: ea60d22a777ca65a8236c1451e26846c16b6a1d750969283f94e36e5b34625a1
+Publication date modified: 2026-09-16
+PDF pages: 24-26,35-36,43,72 of 174
+Text extract made with the `fetch-source` helpers from the official PDF downloaded with curl. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 174 ---
+
+24c I‑2.01 INCOME TAX, 2000
+(2) For the 2021 and subsequent taxation years, the formula set out in subsection (1)
+applies subject to the dollar amounts and the description of B being adjusted in
+accordance with subsection 51(3).
+2020, c 25, s 7.
+Pension credit
+18(1) For the purpose of computing the tax payable pursuant to this Act for a
+taxation year by an individual resident in Saskatchewan on the last day of the
+taxation year there may be deducted a pension credit in an amount H calculated in
+accordance with the following formula:
+H = AP x B
+where:
+AP is the appropriate percentage for the taxation year; and
+B is the lesser of $1,000 and the amount calculated in accordance with
+paragraph (b) of the description of B in subsection 118(3) of the federal Act.
+(2) Repealed. 2019, c 5, s 5.
+2000, c I‑2.01, s 18; 2004, c 39, s 5; 2019, c 5, s 5.
+Dependent child credit
+19(1) (1) Subject to subsections (1.1), (2) and (3), for the purpose of computing
+the tax payable pursuant to this Act for the taxation years 2017 through 2020 by
+an individual who is resident in Saskatchewan on the last day of the taxation year,
+there may be deducted a dependent child credit in an amount I determined in
+accordance with the following formula:
+I = AP × Y × QD
+where:
+AP is the appropriate percentage for the taxation year;
+Y is $6,094; and
+QD is the number of children to whom subsection (2) applies.
+(1.01) Subject to subsections (1.1), (2) and (3), for the 2021 through 2024 taxation
+years, the formula set out in subsection (1) applies subject to the dollar amount in Y
+being adjusted in accordance with subsection 51(3).
+(1.1) Subsection (1) or (1.01) applies with respect to an individual who, on the last
+day of the taxation year:
+(a) does not have a cohabiting spouse or common-law partner as defined in
+section 122.6 of the federal Act;
+
+--- PDF page 25 of 174 ---
+
+25c I‑2.01INCOME TAX, 2000
+(b) has a cohabiting spouse or common-law partner, as defined in section 122.6
+of the federal Act, whose taxable income for the taxation year is greater than
+the individual’s taxable income for the taxation year; or
+(c) has a cohabiting spouse or common-law partner, as defined in section 122.6
+of the federal Act, whose taxable income for the taxation year is equal to the
+individual’s taxable income for the taxation year and the cohabiting spouse
+or common‑law partner renounces his or her entitlement to claim a deduction
+pursuant to subsection (1) or (1.01).
+(2) Subsection (1) or (1.01) applies with respect to a child who:
+(a) is residing with the individual on the last day of the taxation year or,
+in the case of a child who dies during the taxation year, is residing with the
+individual on the date of the child’s death; and
+(b) is a qualified dependant, as defined in section 122.6 of the federal Act, of
+the individual at any time during the taxation year.
+(3) If an individual claims an equivalent‑to‑spouse credit pursuant to section 13
+for a taxation year with respect to a child described in subsection (2), the individual
+is not entitled to a dependent child credit pursuant to subsection (1) or (1.01) with
+respect to that child for that taxation year.
+(4) Subject to subsections (1.1), (2) and (3), for the purpose of computing the
+tax payable pursuant to this Act for the taxation years 2025 through 2028 by an
+individual who is resident in Saskatchewan on the last day of the taxation year, there
+may be deducted a dependent child credit in an amount I determined in accordance
+with the following formula:
+(a) for the 2025 taxation year:
+I = AP ×Y ×QD
+where:
+AP is the appropriate percentage for the taxation year;
+Y is $7,704; and
+QD is the number of children to whom subsection (2) applies;
+(b) for the 2026 taxation year:
+I = AP × Y × QD
+where:
+AP = the appropriate percentage for the taxation year;
+Y is $8,358; and
+QD is the number of children to whom subsection (2) applies;
+
+--- PDF page 26 of 174 ---
+
+26c I‑2.01 INCOME TAX, 2000
+(c) for the 2027 taxation year:
+I = AP × (Y + $500) × QD
+where:
+AP = the appropriate percentage for the taxation year;
+Y = $8,358 and is adjusted in accordance with subsection 51(3); and
+QD is the number of children to whom subsection (2) applies;
+(d) for the 2028 taxation year:
+I = AP × (Y + $500) × QD
+where:
+AP = the appropriate percentage for the taxation year;
+Y = (Y + $500) as determined in accordance with clause (c) and is adjusted
+in accordance with subsection 51(3); and
+QD is the number of children to whom subsection (2) applies.
+(5) Subject to subsections (1.1), (2) and (3), for the purpose of computing the tax
+payable pursuant to this Act for the 2029 and subsequent taxation years by an
+individual who is resident in Saskatchewan on the last day of the taxation year, there
+may be deducted a dependent child credit in an amount I determined in accordance
+with the following formula:
+I = AP × (Y × QD)
+where:
+AP is the appropriate percentage for the taxation year;
+Y is Y for the preceding taxation year and adjusted in accordance with
+subsection 51(3); and
+QD is the number of children to whom subsection (2) applies.
+(5.1) For greater certainty, for the purposes of subsection (5):
+(a) Y for the 2029 taxation year is deemed to be the amount determined as Y
+for the 2028 taxation year pursuant to clause (4)(d), together with the $500
+increase applied; and
+(b) subsection 51(3) applies to the amount calculated in accordance with
+clause (a).
+2000, c I‑2.01, s 19; 2001, c 17, s 8; 2004, c 39, s 6;
+2008, c 31, s 6; 2011, c 7, s 6; 2020, c 25, s 8; 2024,
+c 22, s 8; 2025, c 6, s6; 2026, c 20, s 6.
+
+--- PDF page 35 of 174 ---
+
+35c I‑2.01INCOME TAX, 2000
+(b) provides the certificate or certificates mentioned in subsection (4) and
+subsections 19.3(4) and 19.4(4) as and when requested by the minister;
+(c) has not deducted an amount pursuant to section 19.3 or 19.4 for the
+taxation year; and
+(d) has not excluded an amount in accordance with subsection 81(4) of the
+federal Act in computing the individual’s income for the taxation year.
+(4) If the minister so demands, an individual making a claim pursuant to this
+section with respect to a taxation year shall provide to the minister all or any of
+the following:
+(a) a written certificate from the Saskatchewan Public Safety Agency that
+attests to the number of hours of eligible volunteer search and rescue services
+the individual performed in the year;
+(b) a written certificate from each fire department to which the individual
+provided eligible volunteer firefighting services for the year that attests to
+the number of hours of eligible volunteer firefighting services the individual
+performed in the year for that department;
+(c) a written certificate from the provincial health authority that attests to
+the number of hours of eligible volunteer emergency medical first responder
+services the individual performed in the year.
+2019, c 5, s 6; 2026, c 20, s 10.
+Senior supplementary credit
+20(1) For the purpose of computing the tax payable pursuant to this Act for the
+taxation years 2017 through 2020 by an individual described in subsection (2),
+there may be deducted a senior supplementary credit in an amount J determined
+in accordance with the following formula:
+J = AP × Y
+where:
+AP is the appropriate percentage for the taxation year; and
+Y is $1,292.
+(1.1) For the 2021 through 2024 taxation years, the formula set out in subsection (1)
+applies subject to the dollar amount in Y being adjusted in accordance with
+subsection 51(3).
+
+--- PDF page 36 of 174 ---
+
+36c I‑2.01 INCOME TAX, 2000
+(1.2) For the purpose of computing the tax payable pursuant to this Act for the
+taxation years 2025 through 2028 by an individual described in subsection (2),
+there may be deducted a senior supplementary credit in an amount J determined
+in accordance with the following formula:
+(a) for the 2025 taxation year:
+J = AP ×Y
+where:
+AP is the appropriate percentage for the taxation year; and
+Y is $2,028;
+(b) for the 2026 taxation year:
+J = AP × $2,569
+where AP is the appropriate percentage for the taxation year;
+(c) for the 2027 taxation year:
+J = AP × (Y + $500)
+where:
+AP is the appropriate percentage for the taxation year; and
+Y is $2,569 and is adjusted in accordance with subsection 51(3);
+(d) for the 2028 taxation year:
+J = AP × (Y + $500)
+where:
+AP is the appropriate percentage for the taxation year; and
+Y is (Y + $500) as determined in accordance with clause (c) and is adjusted
+in accordance with subsection 51(3).
+(1.3) For the purpose of computing the tax payable pursuant to this Act for
+the 2029 and subsequent taxation years by an individual described in subsection (2),
+there may be deducted a senior supplementary credit in an amount J determined
+in accordance with the following formula:
+J = AP × Y
+where:
+AP is the appropriate percentage for the taxation year; and
+Y is Y as determined for the preceding taxation year and is adjusted in
+accordance with subsection 51(3).
+(1.31) For greater certainty, for the purposes of subsection (1.3):
+(a) Y for the 2029 taxation year is deemed to be the amount determined as Y
+for the 2028 taxation year pursuant to clause (1.2)(d), together with the $500
+increase applied; and
+(b) subsection 51(3) applies to the amount calculated in accordance with
+clause (a)
+
+--- PDF page 43 of 174 ---
+
+43c I‑2.01INCOME TAX, 2000
+Interest on student loan credit
+27(1) Subject to subsections (2) and (3), for the purpose of computing the tax
+payable pursuant to this Act for a taxation year by an individual, there may be
+deducted a credit with respect to interest on student loans in an amount determined
+in accordance with section 118.62 of the federal Act.
+(2) In applying section 118.62 of the federal Act for the purposes of subsection (1),
+the following is to be substituted for the words enclosed in the second set of
+parentheses in the description of B in that section:
+(or in any of the five preceding taxation years that are after 1997, to the extent
+that it was not included in computing a deduction pursuant to this section
+or pursuant to section 118.62 of the federal Act for any other taxation year).
+(3) The amount of interest claimed by an individual pursuant to this section for a
+taxation year must be the same as the amount of interest claimed by the individual
+pursuant to section 118.62 of the federal Act for the taxation year.
+2000, c I‑2.01, s 27.
+EI and CPP contributions credit
+28 For the purpose of computing the tax payable pursuant to this Act for a
+taxation year by an individual, there may be deducted a credit with respect to
+premiums pursuant to the Employment Insurance Act (Canada) and contributions
+pursuant to the Canada Pension Plan in an amount determined in accordance with
+section 118.7 of the federal Act.
+2000, c I‑2.01, s 28.
+Transfer of unused credits
+29(1) Subject to subsections (2), (2.1), (6) and (7), for the purpose of computing the
+tax payable pursuant to this Act for a taxation year by an individual who is eligible
+to deduct an amount pursuant to section 118.8 of the federal Act with respect to
+credits transferred to the individual by another person, there may be deducted an
+amount determined in accordance with section 118.8 of the federal Act.
+(2) In applying section 118.8 of the federal Act for the purposes of this section, the
+description of B in that section is to be read as if it includes a reference to sections 19
+and 20 of this Act.
+(2.1) In applying section 118.8 of the federal Act for the purposes of this section,
+the description of C in that section is to be read as if it includes a reference to
+section 19.4 of this Act.
+(3) Subject to subsection (6), for the purpose of computing the tax payable pursuant
+to this Act for a taxation year by a parent or grandparent who is eligible to deduct
+an amount pursuant to section 118.9 of the federal Act with respect to credits
+transferred by an individual to the parent or grandparent, there may be deducted
+an amount determined in accordance with section 118.9 of the federal Act.
+(4) Subject to subsections (5), (5.1), (6) and (7), section 118.81 of the federal Act
+applies for the purposes of this section.
+
+--- PDF page 72 of 174 ---
+
+72c I‑2.01 INCOME TAX, 2000
+Credits in separate returns
+50 Where a separate return of income with respect to an individual is filed pursuant
+to subsection 70(2), 104(23) or 150(4) of the federal Act for a particular period and
+another return of income pursuant to this Act with respect to the individual is filed
+for a period ending in the calendar year in which the particular period ends, for
+the purpose of computing the tax payable pursuant to this Act by the individual in
+those returns, the total of all deductions claimed in all those returns pursuant to
+any of sections 18, 19.11, 19.12, 19.2, 19.3, 19.4, 19.5, 21 to 28, subsection 29(3) and
+section 39.3 of this Act cannot exceed the total that could be deducted pursuant to
+those provisions for the taxation year with respect to the individual if no separate
+returns were filed pursuant to subsections 70(2), 104(23) and 150(4) of the federal Act.
+2000, c I‑2.01, s 50; 2012, c 17, s 11; 2021, c 14,
+s 4; 2025, c 6, s15; 2025, c 24, s7.
+Indexing
+51(1) Where an amount set out in any provision of this Act is to be adjusted in
+accordance with this section for a taxation year, the adjusted amount is the amount
+NA calculated in accordance with subsection (3) or (5) for that taxation year.
+(2) Subsections 117.1(3) and (4) of the federal Act apply for the purposes of this
+section.
+(3) For amounts that are to be adjusted in accordance with this subsection, the
+adjusted amount is the amount NA calculated in accordance with the following
+formula:
+[ ]( )NA = NP + NP × – 1A
+B
+where:
+NP:
+(a) for the first taxation year for which an adjustment to the amount
+is required, is the actual amount set out in the provision of this Act; and
+(b) for each subsequent taxation year, is the amount that would, but for
+the application of subsection 117.1(3) of the federal Act, be the value of
+NA calculated for the immediately preceding taxation year;
+A is the Consumer Price Index for the 12‑month period that ends on
+September 30 of the year immediately preceding the taxation year
+for which the adjustment is required; and
+B is the Consumer Price Index for the 12‑month period immediately
+preceding the period mentioned in the description of A.

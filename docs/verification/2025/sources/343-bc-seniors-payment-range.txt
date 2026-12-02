@@ -1,0 +1,44 @@
+Title: B.C. Senior’s Supplement payment range, May 2025
+URL: https://archive.news.gov.bc.ca/releases/news_releases_2024-2028/2025SDPR0004-000463.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: b8a72a85e655fd662baeff9c21b9fd87bdf6b97fa8aeb1a35293834109d7257e
+Publication date modified: 2025-05-20
+PDF pages: 2 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 2 ---
+
+Connect with the Province of B.C. at: news.gov.bc.ca/connect
+Ministry of Social Development and Poverty
+Reduction
+Media Relations
+778 584-0705
+Contact:
+programs such as Old Age Security (OAS) and the Guaranteed Income Supplement (GIS). Any
+questions about delivery of these supports should be directed to the federal government
+through Service Canada at 1 800 277-9914
+Through the provincial Senior͛ s Supplement, the B.C. government tops up federal assistance
+amounts for seniors with low incomes. The Senior͛ s Supplement ranges from $1 to $100 for
+singles and $2 to $220.50 for couples.
+The provincial Senior͛ s Supplement, if paid by mailed cheques, will be delivered by Canada Post
+volunteers as part of the Socio-Economic Cheque Delivery program. This program prioritizes
+delivery to ensure essential benefits reach seniors who rely on them.
+Concerns and contact information
+Anyone concerned about not receiving their assistance cheque or Senior͛ s Supplement, or who
+has questions, is encouraged to contact the ministry at 1 866 866-0800 to discuss options. To
+make other arrangements for the Senior͛ s Supplement, recipients can also email:
+FASBSENI@gov.bc.ca
+Learn More:
+Locations and office hours of Ministry of Social Development and Poverty Reduction offices and
+Service BC offices offering ministry services are available
+here: https://www2.gov.bc.ca/gov/content?id=5658DF77EF6645308225C98B39112198
+For more information about income assistance, visit: https://www2.gov.bc.ca/gov/content?
+id=618B0DF0FFF4468AA591F48F27E86D10
+For more information about disability assistance, visit: https://www2.gov.bc.ca/gov/content?
+id=F0457B051B5346D284B1C586374CF2E1
+For more information about the provincial Senior͛ s Supplement,
+visit: https://www2.gov.bc.ca/gov/content/family-social-supports/seniors/financial-legal-
+matters/income-security-programs/seniors-supplement
+For more information about the federal assistance for seniors, such as OAS and GIS,
+visit: https://www.canada.ca/en/employment-social-development/campaigns/seniors.html
