@@ -1,22 +1,25 @@
-import workerSource from "virtual:calculation-worker";
-import type { CalculationAnswer, CalculationJob } from "./calculation-jobs.ts";
 import type { CalculationReply, CalculationRequest } from "./calculation-worker.ts";
 
-/** Keep display-only renders free of calculation. Termination also stops the worker's nested province shards. */
-export class CalculationClient {
-  private readonly cache = new Map<string, CalculationAnswer>();
-  private readonly source = new Blob([workerSource], { type: "text/javascript" });
-  private readonly url = URL.createObjectURL(this.source);
+/** Keep display-only renders free of calculation. Termination also stops the worker's child workers. */
+export class CalculationClient<Job, Answer extends object> {
+  private readonly cache = new Map<string, Answer>();
+  private readonly source: Blob;
+  private readonly url: string;
   private readonly workerCount = Math.min(4, Math.max(1, navigator.hardwareConcurrency || 1));
   private worker?: Worker;
   private pending?: {
     key: string;
-    promise: Promise<CalculationAnswer | undefined>;
-    resolve: (answer: CalculationAnswer | undefined) => void;
+    promise: Promise<Answer | undefined>;
+    resolve: (answer: Answer | undefined) => void;
     reject: (error: Error) => void;
   };
 
-  calculate(job: CalculationJob): Promise<CalculationAnswer | undefined> {
+  constructor(workerSource: string) {
+    this.source = new Blob([workerSource], { type: "text/javascript" });
+    this.url = URL.createObjectURL(this.source);
+  }
+
+  calculate(job: Job): Promise<Answer | undefined> {
     const key = JSON.stringify(job);
     const cached = this.cache.get(key);
     if (cached) {
@@ -25,9 +28,9 @@ export class CalculationClient {
     }
     if (this.pending?.key === key) return this.pending.promise;
     this.cancel();
-    let resolve!: (answer: CalculationAnswer | undefined) => void;
+    let resolve!: (answer: Answer | undefined) => void;
     let reject!: (error: Error) => void;
-    const promise = new Promise<CalculationAnswer | undefined>((yes, no) => {
+    const promise = new Promise<Answer | undefined>((yes, no) => {
       resolve = yes;
       reject = no;
     });
@@ -43,7 +46,7 @@ export class CalculationClient {
     try {
       const worker = this.worker ?? new Worker(this.url);
       this.worker = worker;
-      worker.onmessage = (event: MessageEvent<CalculationReply>) => {
+      worker.onmessage = (event: MessageEvent<CalculationReply<Answer>>) => {
         if (this.pending !== pending) return;
         if ("error" in event.data) {
           fail(new Error(event.data.error));
@@ -59,7 +62,7 @@ export class CalculationClient {
         fail(new Error(event.message));
       };
       worker.onmessageerror = () => fail(new Error("Unable to read calculation results"));
-      worker.postMessage({ job, workerCount: this.workerCount, source: this.source } satisfies CalculationRequest);
+      worker.postMessage({ job, workerCount: this.workerCount, source: this.source } satisfies CalculationRequest<Job>);
     } catch (error) {
       fail(error instanceof Error ? error : new Error(String(error)));
     }
