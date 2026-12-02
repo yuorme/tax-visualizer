@@ -1,0 +1,182 @@
+// Federal figures only in this round. Regional reference cases are added during the later #414 assembly.
+// Expectations are transcribed from the publisher sources, never captured from a US engine.
+import assert from "node:assert/strict";
+import test from "node:test";
+import { federal, value } from "../../us/p4-fed/parameters.ts";
+
+const statuses = ["single", "head-of-household", "married-filing-jointly"];
+
+test("US 2026: Rev. Proc. 2025-32 sections 4.01/4.14 schedules, standard deductions and 37% top rate", () => {
+  const starts = [
+    [0, 12400, 50400, 105700, 201775, 256225, 640600],
+    [0, 17700, 67450, 105700, 201750, 256200, 640600],
+    [0, 24800, 100800, 211400, 403550, 512450, 768700],
+  ];
+  const baseTaxes = [
+    [0, 1240, 5800, 17966, 41024, 58448, 192979.25],
+    [0, 1770, 7740, 16155, 39207, 56631, 191171],
+    [0, 2480, 11600, 35932, 82048, 116896, 206583.5],
+  ];
+  for (const [i, status] of statuses.entries()) {
+    const at = (...keys: (string | number)[]) => value("federal-ordinary-income", "schedules", status, ...keys);
+    assert.equal(at("standard-deduction"), [16100, 24150, 32200][i]);
+    assert.deepEqual(
+      starts[i].map((_, j) => at("brackets", j, "income-from")),
+      starts[i],
+    );
+    assert.deepEqual(
+      baseTaxes[i].map((_, j) => at("brackets", j, "tax-at-lower-bound")),
+      baseTaxes[i],
+    );
+    assert.deepEqual(
+      starts[i].map((_, j) => at("brackets", j, "rate")),
+      [0.1, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+    );
+  }
+});
+
+test("US 2026: IRS EITC maxima, phaseout thresholds and enacted credit percentages", () => {
+  assert.equal(value("federal-eitc", "investment-income-ceiling"), 12200);
+  assert.equal(value("federal-eitc", "childless-minimum-age"), 25);
+  assert.equal(value("federal-eitc", "childless-maximum-age-exclusive"), 65);
+  const categories = [
+    [8680, 664, 0.0765, 0.0765, 10860, 18140, 19540, 26820],
+    [13020, 4427, 0.34, 0.1598, 23890, 31160, 51593, 58863],
+    [18290, 7316, 0.4, 0.2106, 23890, 31160, 58629, 65899],
+    [18290, 8231, 0.45, 0.2106, 23890, 31160, 62974, 70244],
+  ];
+  for (const [i, expected] of categories.entries()) {
+    const at = (...keys: (string | number)[]) => value("federal-eitc", "categories", i, ...keys);
+    assert.deepEqual(
+      [
+        at("earned-income-at-maximum"),
+        at("maximum-credit"),
+        at("phase-in-rate"),
+        at("phase-out-rate"),
+        at("phaseout-start", "single"),
+        at("phaseout-start", "married-filing-jointly"),
+        at("phaseout-complete", "single"),
+        at("phaseout-complete", "married-filing-jointly"),
+      ],
+      expected,
+    );
+    assert.equal(at("phaseout-start", "head-of-household"), expected[4]);
+    assert.equal(at("phaseout-complete", "head-of-household"), expected[6]);
+  }
+});
+
+test("US 2026: final Schedule 8812 child, other-dependent, phaseout and ACTC parameters", () => {
+  for (const [key, expected] of Object.entries({
+    "child-credit": 2200,
+    "other-dependent-credit": 500,
+    "child-age-exclusive": 17,
+    "phaseout-income-step": 1000,
+    "phaseout-reduction-per-step": 50,
+    "refundable-child-ceiling": 1700,
+    "refundable-earned-income-floor": 2500,
+    "refundable-earned-income-rate": 0.15,
+    "payroll-alternative-minimum-children": 3,
+  }))
+    assert.equal(value("federal-child-credits", key), expected);
+  for (const [i, status] of statuses.entries()) {
+    assert.equal(value("federal-child-credits", "phaseout-start", status), [200000, 200000, 400000][i]);
+  }
+});
+
+test("US 2026: final Form 8880 saver credit bands and per-person contribution cap", () => {
+  assert.equal(value("federal-savers-credit", "contribution-cap-per-adult"), 2000);
+  assert.equal(value("federal-savers-credit", "minimum-age"), 18);
+  const ceilings = [
+    [24250, 26250, 40250],
+    [36375, 39375, 60375],
+    [48500, 52500, 80500],
+  ];
+  for (const [i, status] of statuses.entries()) {
+    assert.deepEqual(
+      ceilings[i].map((_, j) => value("federal-savers-credit", "schedules", status, j, "agi-through")),
+      ceilings[i],
+    );
+    assert.deepEqual(
+      ceilings[i].map((_, j) => value("federal-savers-credit", "schedules", status, j, "credit-rate")),
+      [0.5, 0.2, 0.1],
+    );
+  }
+});
+
+test("US 2026: enacted AMT exemptions, 50% phaseout, taxable-excess threshold and rates", () => {
+  for (const [i, status] of statuses.entries()) {
+    assert.equal(value("federal-amt", "exemption", status), [90100, 90100, 140200][i]);
+    assert.equal(value("federal-amt", "exemption-phaseout-start", status), [500000, 500000, 1000000][i]);
+    assert.equal(value("federal-amt", "exemption-phaseout-complete", status), [680200, 680200, 1280400][i]);
+  }
+  assert.equal(value("federal-amt", "exemption-phaseout-rate"), 0.5);
+  assert.equal(value("federal-amt", "upper-rate-start"), 244500);
+  assert.equal(value("federal-amt", "lower-rate"), 0.26);
+  assert.equal(value("federal-amt", "upper-rate"), 0.28);
+});
+
+test("US 2026: corrected SALT cap; medical and charitable floors; exact statutory section 68 ratio", () => {
+  const at = (...keys: (string | number)[]) => value("federal-itemized-deductions", ...keys);
+  assert.equal(at("salt", "maximum-deduction"), 40400);
+  assert.equal(at("salt", "minimum-cap"), 10000);
+  assert.equal(at("salt", "magi-phase-down-start"), 505000);
+  assert.equal(at("salt", "phase-down-rate"), 0.3);
+  assert.equal(at("medical", "agi-floor-rate"), 0.075);
+  assert.equal(at("charity", "cash-agi-ceiling-rate"), 0.6);
+  assert.equal(at("charity", "itemized-agi-floor-rate"), 0.005);
+  for (const [i, status] of statuses.entries()) {
+    assert.equal(at("charity", "nonitemizer-cash-limit", status), [1000, 1000, 2000][i]);
+    assert.equal(at("high-income-limitation", "taxable-income-threshold", status), [640600, 640600, 768700][i]);
+  }
+  assert.equal(at("high-income-limitation", "numerator"), 2);
+  assert.equal(at("high-income-limitation", "denominator"), 37);
+  assert.equal(at("mortgage", "acquisition-debt-limit"), 750000);
+  assert.equal(at("mortgage", "grandfathered-acquisition-debt-limit"), 1000000);
+});
+
+test("US 2026: IRS Notice 2025-67 deferral and Roth catch-up thresholds; FSA is separate from premiums", () => {
+  for (const [key, expected] of Object.entries({
+    "elective-deferral-limit": 24500,
+    "catch-up-minimum-age": 50,
+    "catch-up-limit": 8000,
+    "higher-catch-up-minimum-age": 60,
+    "higher-catch-up-maximum-age": 63,
+    "higher-catch-up-limit": 11250,
+    "roth-catch-up-wage-threshold": 150000,
+  }))
+    assert.equal(value("federal-retirement-deferrals", key), expected);
+  assert.equal(value("federal-section125", "health-fsa-salary-reduction-limit"), 3400);
+  assert.equal(value("federal-section125", "health-fsa-maximum-carryover"), 680);
+});
+
+test("US 2026: IRS/SSA covered wage base and employee FICA; annual Additional Medicare filing-unit thresholds", () => {
+  assert.equal(value("federal-social-security", "wage-base-per-worker"), 184500);
+  assert.equal(value("federal-social-security", "employee-rate"), 0.062);
+  assert.equal(value("federal-medicare", "employee-rate"), 0.0145);
+  assert.equal(value("federal-medicare", "additional-rate"), 0.009);
+  assert.equal(value("federal-medicare", "employer-additional-withholding-threshold"), 200000);
+  for (const [i, status] of statuses.entries()) {
+    assert.equal(value("federal-medicare", "additional-threshold", status), [200000, 200000, 250000][i]);
+  }
+});
+
+test("US 2026: KFF worker contributions, federal gasoline including LUST and exact NIST conversions", () => {
+  assert.equal(federal.defaults.health.singleAnnualPremium.status, "available");
+  assert.equal(federal.defaults.health.familyAnnualPremium.status, "available");
+  if (federal.defaults.health.singleAnnualPremium.status === "available")
+    assert.equal(federal.defaults.health.singleAnnualPremium.value, 1672);
+  if (federal.defaults.health.familyAnnualPremium.status === "available")
+    assert.equal(federal.defaults.health.familyAnnualPremium.value, 7471);
+  assert.equal(federal.gasoline.status, "available");
+  if (federal.gasoline.status === "available") {
+    const period = federal.gasoline.periods[0];
+    assert.deepEqual(period.effective, { from: "2026-01-01", through: "2026-12-31" });
+    assert.equal(period.rate.status, "available");
+    if (period.rate.status === "available") assert.equal(period.rate.value, 0.184);
+  }
+  for (const [key, expected] of Object.entries({ kmPerMile: 1.609344, litresPerUsGallon: 3.785411784 })) {
+    const datum = federal.defaults[key as "kmPerMile" | "litresPerUsGallon"];
+    assert.equal(datum.status, "available");
+    if (datum.status === "available") assert.equal(datum.value, expected);
+  }
+});

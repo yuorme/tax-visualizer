@@ -1,0 +1,75 @@
+{
+  "purpose": "Independent parameter worksheets for 2026 collection; not engine captures or end-to-end liability goldens.",
+  "scheduleCases": [
+    { "status": "single", "taxableIncome": 700000, "tax": 214957.25 },
+    { "status": "head-of-household", "taxableIncome": 700000, "tax": 213149 },
+    { "status": "married-filing-jointly", "taxableIncome": 800000, "tax": 218164.5 }
+  ],
+  "saltCaps": [
+    { "magi": 504999, "cap": 40400 },
+    { "magi": 505000, "cap": 40400 },
+    { "magi": 505001, "cap": 40399.7 },
+    { "magi": 600000, "cap": 11900 },
+    { "magi": 606334, "cap": 10000 },
+    { "magi": 1000000, "cap": 10000 }
+  ],
+  "childPhaseouts": [
+    { "magi": 200000, "credit": 2200 },
+    { "magi": 200001, "credit": 2150 },
+    { "magi": 201000, "credit": 2150 },
+    { "magi": 201001, "credit": 2100 }
+  ],
+  "saverBoundaries": [
+    { "status": "single", "agi": 24250, "perAdultCredit": 1000 },
+    { "status": "single", "agi": 24251, "perAdultCredit": 400 },
+    { "status": "single", "agi": 26250, "perAdultCredit": 400 },
+    { "status": "single", "agi": 26251, "perAdultCredit": 200 },
+    { "status": "single", "agi": 40250, "perAdultCredit": 200 },
+    { "status": "single", "agi": 40251, "perAdultCredit": 0 },
+    { "status": "head-of-household", "agi": 36375, "perAdultCredit": 1000 },
+    { "status": "head-of-household", "agi": 36376, "perAdultCredit": 400 },
+    { "status": "head-of-household", "agi": 39375, "perAdultCredit": 400 },
+    { "status": "head-of-household", "agi": 39376, "perAdultCredit": 200 },
+    { "status": "head-of-household", "agi": 60375, "perAdultCredit": 200 },
+    { "status": "head-of-household", "agi": 60376, "perAdultCredit": 0 },
+    { "status": "married-filing-jointly", "agi": 48500, "perAdultCredit": 1000 },
+    { "status": "married-filing-jointly", "agi": 48501, "perAdultCredit": 400 },
+    { "status": "married-filing-jointly", "agi": 52500, "perAdultCredit": 400 },
+    { "status": "married-filing-jointly", "agi": 52501, "perAdultCredit": 200 },
+    { "status": "married-filing-jointly", "agi": 80500, "perAdultCredit": 200 },
+    { "status": "married-filing-jointly", "agi": 80501, "perAdultCredit": 0 }
+  ],
+  "amt": {
+    "status": "single",
+    "amti": 600000,
+    "exemption": 40100,
+    "taxableExcess": 559900,
+    "tentativeMinimumTax": 151882
+  },
+  "payroll": {
+    "coveredWages": [200000, 200000],
+    "socialSecurity": 22878,
+    "medicare": 5800,
+    "additionalMedicareJoint": 1350,
+    "singleWorkerAtCap": 11439
+  },
+  "deductions": {
+    "agi": 100000,
+    "medicalExpenses": 10000,
+    "medicalDeduction": 2500,
+    "cashGifts": 10000,
+    "itemizedCharity": 9500,
+    "nonitemizedCharitySingle": 1000,
+    "section68PreDeductionIncome": 700000,
+    "section68OtherwiseAllowed": 100000,
+    "section68Reduction": 3210.810810810811
+  },
+  "driving": {
+    "miles": 10000,
+    "litresPer100Km": 9,
+    "gallons": 382.6293366872448,
+    "gasolineTaxRounded": 70.4,
+    "nrcanWeightedLitresPer100Km": 9.014700692688884
+  },
+  "retirement": { "ordinaryCatchupTotal": 32500, "higherCatchupTotal": 35750 }
+}
