@@ -1,0 +1,83 @@
+import type { FilingUnit } from "../../contracts/household.ts";
+import type { FilingStatus } from "../../contracts/values.ts";
+import type { FederalData } from "../../data/schema.ts";
+import { byStatus, CoverageError, group, number, positive, program, rows } from "./parameters.ts";
+
+function scheduleTax(income: number, status: FilingStatus, data: FederalData): number {
+  const p = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
+  const schedule = group(group(p.schedules, "schedules")[status], status);
+  const brackets = rows(schedule.brackets, "brackets");
+  const bracket = brackets.findLast(b => income >= number(b, "income-from", "USD/year"));
+  if (!bracket) throw new CoverageError("brackets", "No applicable income bracket");
+  return (
+    number(bracket, "tax-at-lower-bound", "USD/year") +
+    (income - number(bracket, "income-from", "USD/year")) * number(bracket, "rate", "fraction")
+  );
+}
+
+/** IRS lookup amounts below the table ceiling; schedule arithmetic above it. No rounding of entered wages. */
+export function regularIncomeTax(income: number, status: FilingStatus, data: FederalData): number {
+  const table = program(data, "incomeTax", "us-federal-table-layout-v1", status).params;
+  if (income >= number(table, "regular-tax-table-income-ceiling-exclusive", "USD/year")) {
+    return scheduleTax(income, status, data);
+  }
+  const low = rows(table["regular-tax-table-low-rows"], "regular-tax-table-low-rows").find(
+    row =>
+      income >= number(row, "income-from", "USD/year") && income < number(row, "income-through-exclusive", "USD/year"),
+  );
+  if (low) return number(low, "tax", "USD/year");
+  const band = rows(table["regular-tax-table-bands"], "regular-tax-table-bands").find(
+    row =>
+      income >= number(row, "income-from", "USD/year") && income < number(row, "income-through-exclusive", "USD/year"),
+  );
+  if (!band) throw new CoverageError("regular-tax-table-bands", "No applicable tax table band");
+  const from = number(band, "income-from", "USD/year");
+  const width = positive(band, "band-width", "USD/year");
+  const midpoint = from + Math.floor((income - from) / width) * width + width / 2;
+  return Math.round(scheduleTax(midpoint, status, data));
+}
+
+export function earnedIncomeCredit(unit: FilingUnit, earned: number, agi: number, data: FederalData): number {
+  const p = program(data, "incomeTax", "us-federal-eitc-v1", unit.filingStatus).params;
+  if (earned <= 0 || !unit.adults.every(a => a.eligibleSsn)) return 0;
+  // The explicit qualifying-child fact supplies the relationship, age, student, disability and residence tests.
+  const children = unit.dependents.filter(d => d.eitcQualifyingChild && d.eligibleSsn).length;
+  if (
+    !children &&
+    !unit.adults.some(
+      a =>
+        a.age >= number(p, "childless-minimum-age", "years") &&
+        a.age < number(p, "childless-maximum-age-exclusive", "years"),
+    )
+  )
+    return 0;
+  const category = rows(p.categories, "categories").find(c =>
+    c["children-comparison"] === "at-least"
+      ? children >= number(c, "qualifying-children", "count")
+      : children === number(c, "qualifying-children", "count"),
+  );
+  if (!category) throw new CoverageError("categories", "No applicable EITC child category");
+  const end = byStatus(category, "phaseout-complete", unit.filingStatus);
+  if (Math.max(earned, agi) >= end) return 0;
+  const layout = program(data, "incomeTax", "us-federal-table-layout-v1", unit.filingStatus).params;
+  const width = positive(layout, "eitc-table-band-width", "USD/year");
+  const start = byStatus(category, "phaseout-start", unit.filingStatus);
+  const maximum = number(category, "maximum-credit", "USD/year");
+  const lookup = (income: number, phaseIn: boolean) => {
+    const from = Math.floor(income / width) * width;
+    // IRS assigns the maximum to any row intersecting the plateau, including either transition row.
+    const maximumStart = number(category, "earned-income-at-maximum", "USD/year");
+    if (from + width > maximumStart && from <= start) return maximum;
+    // Partial final rows average only the eligible interval, as verified against publisher footnotes.
+    const midpoint = (from + Math.min(from + width, end)) / 2;
+    const initial = phaseIn ? Math.min(maximum, midpoint * number(category, "phase-in-rate", "fraction")) : maximum;
+    return Math.round(
+      Math.max(
+        0,
+        Math.min(initial, maximum - Math.max(0, midpoint - start) * number(category, "phase-out-rate", "fraction")),
+      ),
+    );
+  };
+  // Worksheet A: AGI below the phaseout start does not trigger a second table lookup.
+  return Math.min(lookup(earned, true), agi > start ? lookup(agi, false) : maximum);
+}

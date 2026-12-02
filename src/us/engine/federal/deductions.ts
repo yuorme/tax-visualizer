@@ -1,0 +1,92 @@
+import type { UsScenario } from "../../contracts/household.ts";
+import type { DeductionCandidate } from "../../contracts/stages.ts";
+import type { FilingStatus } from "../../contracts/values.ts";
+import type { FederalData } from "../../data/schema.ts";
+import { amount, byStatus, CoverageError, group, number, positive, program, resolve } from "./parameters.ts";
+
+export function deductions(
+  scenario: UsScenario,
+  candidate: DeductionCandidate,
+  agi: number,
+  data: FederalData,
+  status: FilingStatus,
+) {
+  const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
+  const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
+  const charity = group(p.charity, "charity");
+  const gifts = amount(resolve(scenario.household.annualCharitableGifts, data.defaults.annualCharitableGifts), "gifts");
+  if (candidate.elections.federal === "standard") {
+    const cashDeduction = Math.min(gifts, byStatus(charity, "nonitemizer-cash-limit", status));
+    return {
+      deduction:
+        number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
+        cashDeduction,
+      allowedSalt: 0,
+      saltCap: 0,
+      medicalDeduction: 0,
+      charityDeduction: cashDeduction,
+      mortgageDeduction: 0,
+      itemizedBeforeLimitation: 0,
+      section68Reduction: 0,
+      amtDeduction: cashDeduction,
+    };
+  }
+  const salt = group(p.salt, "salt");
+  const saltCap = Math.max(
+    number(salt, "minimum-cap", "USD/year"),
+    number(salt, "maximum-deduction", "USD/year") -
+      Math.max(0, agi - number(salt, "magi-phase-down-start", "USD/year")) *
+        number(salt, "phase-down-rate", "fraction"),
+  );
+  let electedTax: number;
+  if (candidate.elections.federal === "itemized-income-tax") {
+    const paid = candidate.estimatedStateLocalIncomeTaxPaid;
+    if (paid.status === "incomplete")
+      throw new CoverageError("estimatedStateLocalIncomeTaxPaid", paid.gaps.map(g => g.reason).join("; "));
+    electedTax = paid.value.value;
+  } else if (candidate.elections.federal === "itemized-sales-tax") {
+    electedTax = amount(candidate.eligibleGeneralSalesTax, "eligibleGeneralSalesTax");
+  } else {
+    throw new CoverageError("elections.federal", "Unsupported federal deduction election");
+  }
+  const allowedSalt = Math.min(
+    saltCap,
+    electedTax + amount(candidate.deductibleRealPropertyTax, "deductibleRealPropertyTax"),
+  );
+  const mortgageDeduction = amount(
+    resolve(scenario.household.annualMortgageInterest, data.defaults.annualMortgageInterest),
+    "mortgageInterest",
+  );
+  // Entered medical expenses are already eligible after-tax expenses, per the household contract.
+  const medicalDeduction = Math.max(
+    0,
+    amount(
+      resolve(scenario.household.annualUnreimbursedMedical, data.defaults.annualUnreimbursedMedical),
+      "unreimbursedMedical",
+    ) -
+      agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction"),
+  );
+  const charityDeduction = Math.max(
+    0,
+    Math.min(gifts, agi * number(charity, "cash-agi-ceiling-rate", "fraction")) -
+      agi * number(charity, "itemized-agi-floor-rate", "fraction"),
+  );
+  const itemizedBeforeLimitation = allowedSalt + mortgageDeduction + medicalDeduction + charityDeduction;
+  const limitation = group(p["high-income-limitation"], "high-income-limitation");
+  const section68Reduction =
+    (Math.min(itemizedBeforeLimitation, Math.max(0, agi - byStatus(limitation, "taxable-income-threshold", status))) *
+      number(limitation, "numerator", "count")) /
+    positive(limitation, "denominator", "count");
+  return {
+    deduction: itemizedBeforeLimitation - section68Reduction,
+    allowedSalt,
+    saltCap,
+    medicalDeduction,
+    charityDeduction,
+    mortgageDeduction,
+    itemizedBeforeLimitation,
+    section68Reduction,
+    // AMT disallows SALT and ignores section 68; it retains the other supported deductions.
+    amtDeduction: mortgageDeduction + medicalDeduction + charityDeduction,
+  };
+}
