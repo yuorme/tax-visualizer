@@ -1,4 +1,4 @@
-import { california, defaults, federal, newYork, states, units, wageStudy } from "./parameters.ts";
+import { california, defaults, federal, newYork, states, taxYear, units, wageStudy } from "./parameters.ts";
 
 export type State = keyof typeof states;
 export const columns = ["TX", "CA", "NY"] as const;
@@ -138,7 +138,7 @@ export function compare(h: Scenario) {
   const bars = columns.map(state => {
     const d = states[state];
     const local =
-      state === h.home && h.homeOverrides?.state === state && h.homeOverrides.year === 2026
+      state === h.home && h.homeOverrides?.state === state && h.homeOverrides.year === taxYear
         ? h.homeOverrides
         : undefined;
     const property = input(local?.propertyBill, homeValue.value * d.ownerRate, defaults.housing.source, true);
@@ -146,14 +146,14 @@ export function compare(h: Scenario) {
     const county = input(
       local?.countyPercent,
       d.countyPercent,
-      "2026 resident county wage levies, % gross",
+      `${taxYear} resident county wage levies, % gross`,
       false,
       100,
     );
     const city = input(
       local?.cityPercent,
       d.cityPercent,
-      state === "NY" ? defaults.nyLocal.source : "2026 resident city wage levies, % gross",
+      state === "NY" ? defaults.nyLocal.source : `${taxYear} resident city wage levies, % gross`,
       state === "NY",
       100,
     );
@@ -174,8 +174,10 @@ export function compare(h: Scenario) {
       state === "TX" ? 0 : !income ? null : state === "CA" ? californiaTax(agi) : newYorkTax(agi, income.federalEic);
     if (workers.some(w => w.traditional.value > 0) && agi <= federal.saverLimit) gaps.push("Saver’s credit");
     // The supported cases elect standard everywhere. Flag edits for which itemizing could win.
-    // A conservative ceiling covers both the optional sales table and the estimated sales actually paid.
-    const optionalSalesBound = d.salesCells[band] / d.cellRate;
+    // Schedule A worksheet line 6 uses a local table for NY and scales the state cell for CA and TX.
+    const stateSalesTax = d.salesCells[band];
+    const localTaxPerPercent = "localSalesCells" in d ? d.localSalesCells[band] : stateSalesTax / (100 * d.cellRate);
+    const optionalSalesBound = stateSalesTax + localTaxPerPercent * d.maxLocalSalesPercent;
     const saltBound =
       charges.property +
       Math.max(

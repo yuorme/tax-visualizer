@@ -58,6 +58,99 @@ test("NY worksheet 1 recaptures the benefit of the lower brackets as AGI rises",
   assert.equal(atAgi(107650).bars[2].stateIncome, 4614); // 1174 + .054 × (91600 − 27900)
   assert.equal(atAgi(132650).bars[2].stateIncome, 6130); // halfway from schedule to flat tax
   assert.equal(compare(advanced).bars[2].stateIncome, 6382);
+  // Line 7 rounds .58422 to .5842: 6191.194 + 332.60 × .5842 = 6385.49892.
+  assert.equal(atAgi(136861).bars[2].stateIncome, 6385);
+});
+
+test("NY household credit Table 2 column 2 includes the upper AGI endpoint", () => {
+  for (const [agi, credit] of [
+    [27999, 45],
+    [28000, 45],
+    [28001, 25],
+  ]) {
+    assert.equal(atAgi(agi).bars[2].stateIncome, 466 - credit);
+  }
+});
+
+test("the saver's credit gap includes $80,500 for a joint filer with a deferral", () => {
+  for (const [agi, eligible] of [
+    [80499, true],
+    [80500, true],
+    [80501, false],
+  ] as const) {
+    const { bars } = compare({
+      ...basic,
+      workers: [{ gross: agi + 1000, traditional: 1000, premium: 0 }, { gross: 0 }],
+    });
+    for (const bar of bars) {
+      assert.deepEqual(bar.gaps, eligible ? ["Saver’s credit"] : []);
+      assert.equal(bar.total === null, eligible);
+    }
+  }
+});
+
+test("the pilot completes all three worksheets through $150,000 AGI", () => {
+  for (const agi of [149999, 150000, 150001]) {
+    for (const bar of atAgi(agi).bars) {
+      assert.deepEqual(bar.gaps, agi > 150000 ? ["Income outside pilot worksheets"] : []);
+      assert.equal(bar.total === null, agi > 150000);
+    }
+  }
+});
+
+test("a $1.1M CA home at $150k AGI has a complete TX bar", () => {
+  const [tx] = compare({ home: "CA", homeValue: 1100000, workers: [{ gross: 150000, premium: 0 }, { gross: 0 }] }).bars;
+  assert.equal(tx.charges.property, 13697.12);
+  assert.deepEqual(tx.gaps, []);
+  assert.equal(tx.total, 42215.94);
+});
+
+test("the TX sales election uses the larger of the state-plus-local table and actual tax", () => {
+  // $839 state + $839 × 2% / 6.25% = $1,107.48. The whole-dollar bill can tip the federal election.
+  for (const bill of [31092, 31093]) {
+    const [tx] = compare({
+      ...basic,
+      spending: 0,
+      homeOverrides: { state: "TX", year: 2026, propertyBill: bill },
+    }).bars;
+    assert.equal(tx.charges.sales, 0);
+    assert.deepEqual(tx.gaps, bill === 31093 ? ["Itemized election"] : []);
+  }
+  const [tx] = compare({
+    ...basic,
+    spending: 14000,
+    homeOverrides: { state: "TX", year: 2026, propertyBill: 31092 },
+  }).bars;
+  assert.equal(tx.charges.sales, 1148);
+  assert.deepEqual(tx.gaps, ["Itemized election"]);
+});
+
+test("only NY's state election tips when the home bill exceeds $16,050", () => {
+  for (const bill of [16050, 16051]) {
+    const bars = compare({ ...basic, home: "NY", homeOverrides: { state: "NY", year: 2026, propertyBill: bill } }).bars;
+    assert.deepEqual(
+      bars.map(b => b.gaps),
+      [[], [], bill === 16051 ? ["Itemized election"] : []],
+    );
+    assert.equal(bars[2].total === null, bill === 16051);
+  }
+});
+
+test("only after-tax premiums enter the medical deduction above the 7.5% floor", () => {
+  // Same $60,000 AGI and $16,000 TX bill. Only the after-tax payment adds $25,000 − $4,500.
+  for (const afterTax of [false, true]) {
+    const {
+      agi,
+      bars: [tx],
+    } = compare({
+      ...basic,
+      homeOverrides: { state: "TX", year: 2026, propertyBill: 16000 },
+      workers: [{ gross: afterTax ? 60000 : 85000, premium: 25000, afterTax }, { gross: 0 }],
+    });
+    assert.equal(agi, 60000);
+    assert.deepEqual(tx.gaps, afterTax ? ["Itemized election"] : []);
+    assert.equal(tx.total === null, afterTax);
+  }
 });
 
 test("Social Security stops per worker; joint Additional Medicare starts on the next dollar", () => {
@@ -139,9 +232,14 @@ test("home quantities travel with the family; clearing a home entry restores the
 });
 
 test("unsupported elections and income ranges produce a subtotal; override percentages accept zero through 100", () => {
+  const capped = compare(cap).bars;
   assert.deepEqual(
-    compare(cap).bars.map(b => b.total),
+    capped.map(b => b.total),
     [null, null, null],
+  );
+  assert.deepEqual(
+    capped.map(b => b.subtotal),
+    [25463.22, 27650.86, 29447.18],
   );
   const h: Scenario = { ...basic, homeOverrides: { state: "TX", year: 2026, propertyBill: 40000, salesPercent: 100 } };
   assert.equal(compare(h).bars[0].total, null);

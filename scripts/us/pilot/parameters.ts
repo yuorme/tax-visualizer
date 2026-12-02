@@ -1,5 +1,7 @@
 // 2026 only. Sources, worksheet lines and reproductions are in docs/verification/2026/us/p1.md.
 // USD, annual wages; tax schedules contain [lower bound, tax at bound, marginal rate].
+export const taxYear = 2026;
+
 export const federal = {
   standard: 32200,
   schedule: [
@@ -74,6 +76,7 @@ export const newYork = {
   recaptureStart: 107650,
   recaptureWidth: 50000,
   recaptureRate: 0.054,
+  // 2025 IT-201-I line 40, household credit Table 2, column 2, carried forward for this slice.
   householdCredits: [
     [28000, 45],
     [32000, 25],
@@ -120,6 +123,7 @@ export const states = {
     cityPercent: 0,
     gas: { value: 0.2, estimated: false, source: "Texas 2026 motor fuels tax, USD/US gal" },
     cellRate: 0.0625,
+    maxLocalSalesPercent: 2,
     salesCells: [
       452, 624, 708, 778, 839, 893, 942, 987, 1029, 1084, 1155, 1219, 1277, 1331, 1387, 1447, 1502, 1555, 1854,
     ],
@@ -137,6 +141,7 @@ export const states = {
       source: "CDTFA L-1025 and UST fee, 2026 day-weighted USD/US gal",
     },
     cellRate: 0.0725,
+    maxLocalSalesPercent: 5.25,
     salesCells: [
       476, 650, 734, 805, 866, 921, 970, 1015, 1056, 1110, 1180, 1243, 1301, 1355, 1410, 1469, 1522, 1574, 1867,
     ],
@@ -150,6 +155,9 @@ export const states = {
     cityPercent: defaults.nyLocal.cityPercent,
     gas: { value: 0.241774, estimated: false, source: "EIA Jan/July 2026, NY PT-101 and spill fees, USD/US gal" },
     cellRate: 0.04,
+    maxLocalSalesPercent: 4.875,
+    // Largest applicable NY optional local cell at 1%, family size two (2025 Schedule A, Table B).
+    localSalesCells: [82, 112, 125, 136, 146, 154, 162, 170, 177, 186, 196, 206, 215, 223, 232, 238, 250, 258, 295],
     salesCells: [274, 379, 431, 473, 511, 544, 575, 602, 628, 661, 705, 744, 780, 813, 848, 885, 919, 952, 1136],
   },
 };
