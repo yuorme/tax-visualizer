@@ -1,8 +1,9 @@
-// Federal figures only in this round. Regional reference cases are added during the later #414 assembly.
+// Federal and CA/TX/NY pilot references; rates exclude employee payroll and local taxes.
 // Expectations are transcribed from the publisher sources, never captured from a US engine.
 import assert from "node:assert/strict";
 import test from "node:test";
 import { federal, parameter, value } from "../../us/p4-fed/parameters.ts";
+import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../../us/p4-fed/pilot-parameters.ts";
 
 const statuses = ["single", "head-of-household", "married-filing-jointly"];
 
@@ -141,6 +142,22 @@ test("US 2026: enacted Form 2441 care-credit and dependent-care FSA parameters a
   assert.equal(value("federal-dependent-care-fsa", "annual-exclusion-limit-married-filing-separately"), 3750);
 });
 
+test("US 2026: section 21/129 deemed income requires five student months or over half-year shared residence", () => {
+  // 21(e)(7) defines student; 21(d)(2)(B) incorporates 21(b)(1)(C); 129(b)(2) imports the same rule.
+  const student =
+    "Student status under 21(e)(7) requires full-time enrollment at an educational organization during at least " +
+    "5 calendar months of the tax year.";
+  const residence =
+    "Under 21(b)(1)(C), an incapable spouse must share the taxpayer's principal residence for more than half the tax year.";
+  for (const id of ["federal-child-dependent-care-credit", "federal-dependent-care-fsa"]) {
+    assert.equal(parameter(id, "modelled"), false, id);
+    const rule = parameter(id, "deemed-earned-income-rule");
+    assert.equal(typeof rule, "string");
+    assert.ok(String(rule).includes(student), `${id}: full-time enrollment in at least five calendar months`);
+    assert.ok(String(rule).includes(residence), `${id}: shared principal residence for more than half the year`);
+  }
+});
+
 test("US 2026: final Form 8880 saver credit bands and per-person contribution cap", () => {
   assert.equal(value("federal-savers-credit", "contribution-cap-per-adult"), 2000);
   assert.equal(value("federal-savers-credit", "minimum-age"), 18);
@@ -158,6 +175,49 @@ test("US 2026: final Form 8880 saver credit bands and per-person contribution ca
       ceilings[i].map((_, j) => value("federal-savers-credit", "schedules", status, j, "credit-rate")),
       [0.5, 0.2, 0.1],
     );
+  }
+});
+
+test("US 2026: FTB publishes a 13.3% California top wage rate including the behavioral-health surcharge", () => {
+  // FTB 2026 Tax Rate Schedules: 12.3%; Summary of Federal Income Tax Changes: 13.3% with the 1% surcharge.
+  // https://www.ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf
+  const schedules = pilotPrograms(pilotColumn("CA").incomeTax.schedule);
+  const surcharge = schedules.find(p => p.id === "ca-behavioral-health-tax");
+  assert.ok(surcharge);
+  assert.equal(pilotAmount(surcharge.params.rate), 0.01);
+  assert.equal(pilotAmount(surcharge.params.threshold), 1000000);
+  for (const status of statuses) {
+    const schedule = schedules.find(p => p.id === `ca-schedule-${status}`);
+    assert.ok(schedule);
+    assert.ok(Array.isArray(schedule.params.brackets));
+    const rate = pilotAmount(pilotFields(schedule.params.brackets.at(-1)).rate);
+    assert.equal(Math.round(rate * 10000), 1230);
+    assert.equal(Math.round((rate + pilotAmount(surcharge.params.rate)) * 10000) / 100, 13.3);
+  }
+});
+
+test("US 2026: Texas government and Comptroller verify a zero personal wage income-tax rate", () => {
+  // https://www.texas.gov/business-taxes/taxes and A Field Guide to the Taxes of Texas, December 2025, p. 1.
+  const schedules = pilotPrograms(pilotColumn("TX").incomeTax.schedule);
+  assert.equal(schedules.length, 1);
+  const schedule = schedules[0];
+  assert.equal(schedule.program, "verified-zero");
+  assert.equal(schedule.evidence.estimated, false);
+  assert.ok(schedule.evidence.sources.includes("p4-sc-tx-taxes"));
+  assert.ok(schedule.evidence.sources.includes("p4-sc-tx-guide"));
+  assert.equal(pilotAmount(schedule.params.amount), 0);
+  for (const status of statuses) assert.ok(schedule.filingStatuses.includes(status as "single"));
+});
+
+test("US 2026: New York IT-2105-I publishes a 10.9% top wage rate for every supported filing status", () => {
+  // https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf, schedules and high-income recapture worksheets.
+  const schedules = pilotPrograms(pilotColumn("NY").incomeTax.schedule);
+  for (const status of statuses) {
+    const schedule = schedules.find(p => p.filingStatuses.includes(status as "single"));
+    assert.ok(schedule);
+    assert.ok(Array.isArray(schedule.params.brackets));
+    assert.equal(pilotAmount(pilotFields(schedule.params.brackets.at(-1)).rate), 10.9);
+    assert.equal(pilotAmount(schedule.params["agi-flat-tax-rate"]), 10.9);
   }
 });
 

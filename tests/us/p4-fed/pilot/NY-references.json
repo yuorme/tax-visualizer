@@ -5,9 +5,7 @@
     {
       "jurisdiction": "US-NY",
       "ratePercent": 10.9,
-      "sources": [
-        "p4-ne-ny-estimated-2026"
-      ]
+      "sources": ["p4-ne-ny-estimated-2026"]
     }
   ],
   "publishedCases": [
@@ -16,20 +14,14 @@
       "jurisdiction": "US-NY",
       "weeklyWages": 519,
       "weeklyPremium": 2.24,
-      "sources": [
-        "p4-ne-ny-pfl-2026",
-        "p4-ne-ny-pfl-examples-2026"
-      ]
+      "sources": ["p4-ne-ny-pfl-2026", "p4-ne-ny-pfl-examples-2026"]
     },
     {
       "id": "ny-pfl-mid-week",
       "jurisdiction": "US-NY",
       "weeklyWages": 1000,
       "weeklyPremium": 4.32,
-      "sources": [
-        "p4-ne-ny-pfl-2026",
-        "p4-ne-ny-pfl-examples-2026"
-      ]
+      "sources": ["p4-ne-ny-pfl-2026", "p4-ne-ny-pfl-examples-2026"]
     }
   ]
 }

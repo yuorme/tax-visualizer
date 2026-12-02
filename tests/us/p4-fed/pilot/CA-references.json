@@ -1,9 +1,6 @@
 {
   "topWageRatePercent": 13.3,
-  "topRateSources": [
-    "p4-w-ca-top-rate",
-    "p4-w-ca-schedules"
-  ],
+  "topRateSources": ["p4-w-ca-top-rate", "p4-w-ca-schedules"],
   "workedCases": [
     {
       "label": "FTB 2026 Smith joint Form 540 line 31",

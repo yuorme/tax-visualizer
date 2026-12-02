@@ -1,9 +1,6 @@
 {
   "topWageRatePercent": 0,
-  "sources": [
-    "p4-sc-tx-taxes",
-    "p4-sc-tx-guide"
-  ],
+  "sources": ["p4-sc-tx-taxes", "p4-sc-tx-guide"],
   "workedCases": [
     {
       "description": "Statutory zero applied to a single full-year Texas resident with $75,000 wages",

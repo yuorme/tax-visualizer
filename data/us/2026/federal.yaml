@@ -384,6 +384,9 @@ incomeTax:
         deemed-earned-income-rule: Under 26 USC 21(d)(2), for each month a spouse is a full-time student or incapable
           of self-care, treat that spouse as gainfully employed with earned income of at least the monthly minimum.
           Apply to only one spouse in any month; the minimum depends on the year's number of qualifying persons.
+          Student status under 21(e)(7) requires full-time enrollment at an educational organization during at least
+          5 calendar months of the tax year. Under 21(b)(1)(C), an incapable spouse must share the taxpayer's principal
+          residence for more than half the tax year.
         expense-limit-one-person: { status: available, value: 3000, unit: USD/year, evidence: *care-credit }
         expense-limit-two-or-more-persons: { status: available, value: 6000, unit: USD/year, evidence: *care-credit }
         maximum-rate: { status: available, value: 0.5, unit: fraction, evidence: *care-credit }
@@ -441,6 +444,9 @@ incomeTax:
           full-time student or incapable of self-care; treat that spouse as gainfully employed with earned income of
           at least the monthly minimum. Apply to only one spouse in any month; the minimum depends on the year's
           number of qualifying persons. Section 129(e)(1) uses section 21(b)(2)'s employment-related expenses.
+          Student status under 21(e)(7) requires full-time enrollment at an educational organization during at least
+          5 calendar months of the tax year. Under 21(b)(1)(C), an incapable spouse must share the taxpayer's principal
+          residence for more than half the tax year.
         annual-exclusion-limit-married-filing-separately:
           { status: available, value: 3750, unit: USD/year, evidence: *care-fsa }
         limit-unit: filing-unit

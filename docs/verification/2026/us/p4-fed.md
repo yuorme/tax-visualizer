@@ -4,16 +4,17 @@ Issue [#414](https://github.com/yuorme/tax-visualizer/issues/414), **2026 only**
 Collector dispatch: Codex Sol (`gpt-6.1-sol`), effort `xhigh`, class Data. Reviewer assigned: Codex Astra, `high`.
 Base: `b5f5c67`, including contract #439 and derivation scripts #441.
 
-This round supplies the national file, federal source registry, initial federal references and independent
-parameter worksheets. Regional collection, CA/TX/NY assembly, the integrated data PR and engine liability goldens
-remain later work. No production US formula or publication gate is activated. Existing Canadian and P1 goldens
-are unchanged. All edits stay within the brief's owned paths.
+The initial round supplies the national file, federal source registry, federal references and independent
+parameter worksheets. The [pilot assembly](p4-pilot.md) adds approved CA/TX/NY inputs and their source records.
+The integrated data PR and engine liability goldens remain later work. No production US formula or publication
+gate is activated. Existing Canadian and P1 goldens are unchanged.
 
 ## Contract and parameter conventions
 
-The production `loadYear(2026)` validates the collection with no regional files present. Every numeric parameter
-has an available/missing envelope, units and evidence referring to `sources.yaml`. All collected numbers are
-available; absence of an implemented formula must still produce a coverage gap in the future engine.
+The production `loadYear(2026)` validates the federal collection together with the three pilot jurisdictions.
+Every numeric parameter has an available/missing envelope, units and evidence referring to `sources.yaml`.
+All collected numbers are available; absence of an implemented formula must still produce a coverage gap in the
+future engine.
 
 The open P3 program contract can represent the collected parameters without changes. P5 owns the launch formula
 implementations, parameter validation and behavior tests. Entries marked `modelled: false` retain official
@@ -110,9 +111,14 @@ corroborate every band and retain `publicationStatus: draft`; they are not the f
 at under 13 and the deemed-earned-income monthly minimum at $250 for one qualifying person or $500 for two or more.
 For each month a spouse is a full-time student or incapable of self-care, that spouse is treated as gainfully
 employed with at least this earned income; only one spouse may use the rule in any month.
+Student status under section 21(e)(7) requires full-time enrollment at an educational organization during at least
+five calendar months of the tax year. For an incapable spouse, sections 21(d)(2) and 21(b)(1)(C) require the same
+principal residence as the taxpayer for more than half the tax year. A spouse studying only in September does not
+qualify as a student; sharing a residence for exactly half the year does not satisfy the incapable-spouse rule.
 [26 USC 129(b)(2), (e)(1)](https://uscode.house.gov/us/usc/119-134/t26/s129/) applies the same deemed-income rule
 and section 21 employment-related expense definition to the FSA exclusion. Both retained programs now store the
-exclusive age cutoff and monthly minima directly, with reference assertions; both remain `modelled: false`.
+exclusive age cutoff and monthly minima directly, and both descriptions retain the student and residence
+conditions. Reference assertions protect the two conditions separately in each program; both remain `modelled: false`.
 
 [Final 2026 Publication 15-B](https://www.irs.gov/pub/irs-prior/p15b--2026.pdf), What's New and Table 2-1, and
 [26 USC 129(a), (b)](https://uscode.house.gov/us/usc/119-134/t26/s129/) establish the dependent-care assistance/FSA
