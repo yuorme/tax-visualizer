@@ -1,0 +1,51 @@
+Title: Official Colorado publication co-famli-wages
+URL: https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+📢 FAMLI WAGES UPDATE: Gross Wages will Include Pre-Tax Amounts (https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4)
+citeturn26view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4","lineno":null}); Total lines: 44
+L0: # 📢 FAMLI WAGES UPDATE: Gross Wages will Include Pre-Tax Amounts
+L1: 
+L2: Colorado Department of Labor and Employment sent this bulletin at 09/14/2023 04:40 PM MDT
+L3: 
+L4: 【0†View as a webpage  /  Share】
+L5: 【1†Image: Colorado Family and Medical Leave Insurance Program - FAMLI】
+L6: 
+L7: * * *
+L8: 
+L9: # 📢 FAMLI WAGES UPDATE: Gross Wages will Include Pre-Tax Amounts
+L10: 
+L11: September 14, 2023
+L12: 
+L13: * * *
+L14: # Dear Employers and Third Party Administrators,
+L15: The FAMLI Division has an important update to share about our new definition of “wages:” FAMLI wages will include pre-tax amounts. This is a change from previous guidance limiting gross wages to post-tax amounts. After receiving a lot of feedback that the old definition of wages was too complicated, the Division recently amended the definition of “wages” to mean “gross wages” and will include typical employer compensation.
+L16: Premiums and benefits will be calculated using this new definition starting January 1, 2024. Gross wages will include the following pre-tax amounts:
+L17:   * Salary
+L18:   * Hourly wage
+L19:   * Overtime
+L20:   * Tips
+L21:   * Bonuses
+L22:   * Commissions
+L23:   * Piece rate
+L24:   * Employer-provided paid leave (PTO, sick, vacation, etc.)
+L25:   * Disability benefits paid by the employer and not by a third-party
+L26:   * Parental leave paid by the employer and not by a third party
+L27:   * The value of lodging or meals used as a credit toward the minimum wage
+L28: Gross wages will not include:
+L29:   * Severance payments
+L30:   * Employer contributions to, or payouts from, a deferred compensation plan
+L31:   * Profit-sharing
+L32:   * Pensions or retirement plan payments
+L33:   * Expense reimbursements (mileage, travel, moving, per diems, etc)
+L34:   * Non-monetary payments (except lodging or meals to the extent they’re used as a credit toward the minimum wage)
+L35: As noted above, this is pre-tax gross wages.  For example, if an employee is paid a $1,000 weekly salary and chooses to have their $100 health insurance contribution deducted on a pre-tax basis, their pre-tax gross wage is $1,000.   For future reference, the new definition of wages can be found on the 【2†Employer's page†famli.colorado.gov】 under Important FAMLI Matters. To review the complete set of newly adopted rule amendments please refer to our 【3†Rules page†famli.colorado.gov】.  Thank you.
+L36: ## Let’s Get Social!
+L37: 
+L38: FAMLI is now on INSTA! Be sure to follow us and engage with the account at @coloradofamli. And don’t forget, we’re also on Facebook, Twitter, and LinkedIn. 【4†website†famli.colorado.gov】  |  contact us (CDLE_FAMLI_info@state.co.us) 【5†Manage Subscriptions†public.govdelivery.com】  |  【6†Unsubscribe】  |  【7†Subscriber Help†subscriberhelp.govdelivery.com】
+L39: 
+L40: 
+L41: Powered by
+L42: 
+L43: 【8†Privacy Policy†www.colorado.gov】 | | 【9†Help†subscriberhelp.granicus.com】

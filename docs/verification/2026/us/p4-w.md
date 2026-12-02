@@ -114,3 +114,16 @@ from IRS 2026 amounts. Family credit and refundable increased-excise credit reta
 Local income is preempted by section 43-201; employee UI financing is prohibited by section 23-735.
 Narrow SSI disability/parent/adoption/care/contribution cases are assumed absent. Fuel is 18¢ + 1¢ UST all year.
 ADOR publishes a 2.5% rate and a $2,000 × 2.5% = $50 withholding example; that example is not annual liability.
+
+## Colorado
+
+The 2026 rate is 4.4%; 2027 graduated ballot parameters are excluded. Federal taxable base adds back
+state income tax and, above $300,000 AGI, deduction excess over $1,000 single/$2,000 joint (HOH conservatively single).
+AMT is 3.47% of adjusted federal AMTI after federal exemption, less regular Colorado tax. The November 2026 charity
+publication applies the new 0.5% AGI floor plus $500, even when federal nonitemizer charity is deducted.
+Child credit uses final 2026 bands; EITC is 25%, Family Affordability is zero. TABOR is estimated zero pending
+final audited accounts. FAMLI is 0.44% employee gross wages before pretax deductions, capped at $184,500.
+Local derivation uses 2025 Census county/place counts and four current monthly city levies; Aurora is repealed.
+Other localities continue the sourced Boulder inventory, flagged estimated. Fuel is 29.175¢ Jan–Jun,
+30.175¢ Jul–Sep and 29.8625¢ Oct–Dec. Worked references: $125,000 × 4.4% = $5,500 and charity $12,500
+minus $2,500 AGI floor minus $500 = $9,500. Narrow care, senior/disability and contribution credits assumed absent.

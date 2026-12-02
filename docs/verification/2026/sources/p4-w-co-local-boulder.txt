@@ -1,0 +1,39 @@
+Title: Boulder 2015 occupational privilege tax inventory
+URL: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+Fetched: 2026-12-02
+Extraction: official web search text, page 2. Direct fetch-source failed. No original-response hash asserted; pins hash extract bytes. Inventory carried forward except separately sourced Aurora repeal.
+
+INFORMATION PACKET (https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2#page=2)
+citeturn41search1 [wordlim: 200] Published: 11.5 years ago; Crawled: last week; Cities may impose an occupational privilege tax (OPT). ... An OPT is currently in place in Denver, Aurora, Greenwood Village, Sheridan and Glendale.
+# BACKGROUND AND ANALYSIS
+
+## A. The Occupation Privilege Tax in Colorado
+
+Municipalities in Colorado are not permitted to collect an income tax. That right is reserved for the state. Cities may impose an occupational privilege tax (OPT). This is often referred to as a head tax because of the way it is imposed. Specifically, the OPT, in its pure form, imposes a flat dollar amount on each employee working within the boundaries of the municipality. In other words, it is a tax per head rather than a percent of income.
+
+An OPT is currently in place in Denver, Aurora, Greenwood Village, Sheridan and Glendale. Table 1 illustrates the OPT rates paid by employees in their corresponding municipalities.
+
+**Table 1**  
+**Rate Paid by Employee**
+
+<table id="e1">
+
+|  | City/County Denver | City of Aurora | Greenwood Village | Sheridan | Glendale |
+|---|---:|---:|---:|---:|---:|
+| OPT Rate per Employee per Month | $5.75 | $2.00 | $2.00 | $3.00 | $5.00 |
+
+</table>
+
+In addition, the employer pays an equivalent tax for each employee they employ. For example, if an employer had a 100 employees and the OPT rate was $2 per month, the employer would deduct $2 per month from each employee’s pay and match it with an employer contribution of $2 per employee, for a total OPT of $400 each month.
+
+The OPT applies to anyone who works within the city. The OPT applies to all employees who are employed by the employer including contract employees.
+
+None of the five entities have any type of mechanism that adjusts the rate up or down in future years. That is the rate does not change based on index of any kind.
+
+Table 2 illustrates the total OPT that would be collected based on the tax rates in various cities. For illustrative purposes no exemptions are used.
+
+---
+
+Information Item　　　　　　　　　　　　　　　　　2B　　Page 2--------------------------------------------------------------------------------
+
+

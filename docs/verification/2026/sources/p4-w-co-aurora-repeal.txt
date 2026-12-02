@@ -1,0 +1,620 @@
+Title: Official publisher selection co-aurora-repeal
+URL: https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool after fetch-source direct request failed. No original-response hash asserted; derivation pins hash these bytes.
+
+Occupational Privilege Tax - City of Aurora (https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704)
+citeturn37view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704","pattern":"repealed"}); Total lines: 1101
+L477:       * 【452†Trails & Bike Maps】
+L491:       * 【466†Aquatic Fitness Programs】
+L492:       * 【467†Southeast Indoor Pool】
+L493:       * 【468†Lifeguard Hiring】
+L494:     * 【469†Recreation】
+L495:       * 【470†Adaptive Recreation & Inclusion Services】
+L496:       * 【471†Adult Sports】
+L497:       * 【472†Camps】
+L498:       * 【473†Dog Parks/ Dog Training】
+L499:       * 【474†City of Aurora eSports】
+L500:       * 【475†Fitness & Wellness】
+L501:       * 【476†Golf】
+L502:       * 【477†Lifetime Learning】
+L503:       * 【478†Martial Arts】
+L504:       * 【479†Memberships】
+L505:       * 【480†Older Adult Programs】
+L506:       * 【481†Pools & Swimming】
+L507:       * 【482†Preschool】
+L508:       * 【483†Activity Guide】
+L509:       * 【484†Recreation Centers】
+L510:       * 【485†Rec Sale】
+L511:       * 【486†Reservoirs】
+L512:       * 【487†Sports Field Rentals】
+L513:       * 【488†Tennis, Pickleball & Racquet Sports】
+L514:       * 【489†Youth Services】
+L515:       * 【490†Youth Sports】
+L516:       * 【491†Sports】
+L517:       * 【492†Parks, Recreation & Open Space News】
+L518:     * 【493†Reservoirs】
+L519:       * 【494†Aurora Reservoir】
+L520:       * 【495†Quincy Reservoir】
+L521:       * 【496†Annual Passes and Day Passes】
+L522:       * 【497†Fishing at Aurora Reservoir】
+L523:       * 【498†Boating】
+L524:       * 【499†Reservoir Events】
+L525:   * 【12†City Hall】
+L526:     * 【13†About Aurora】
+L527:       * 【14†Addressing】
+L528:       * 【15†Aurora History】
+L529:       * 【16†Aurora Weather】
+L530:       * 【17†Awards & Honors】
+L531:       * 【18†Contact Information】
+L532:       * 【19†Data & Demographics】
+L533:       * 【20†Education】
+L534:       * 【21†Relocation Resources】
+L535:     * 【22†Departments】
+L536:       * 【23†City Attorney】
+L537:       * 【24†City Clerk】
+L538:       * 【25†City Manager】
+L539:       * 【26†Civil Service】
+L540:       * 【27†Communications and Marketing】
+L541:       * 【28†Court Administration】
+L542:       * 【29†Development Services】
+L543:       * 【30†Finance】
+L544:       * 【31†Fire Rescue】
+L545:       * 【32†General Management】
+L546:       * 【33†Housing and Community Services】
+L547:       * 【34†Human Resources】
+L548:       * 【35†Information Technology】
+L549:       * 【36†Intergovernmental Relations】
+L550:       * 【37†Internal Audit】
+L551:       * 【38†Judicial】
+L552:       * 【39†Library and Cultural Services】
+L553:       * 【40†Parks, Recreation & Open Space】
+L554:       * 【41†Planning and Business Development】
+L555:       * 【42†Police】
+L556:       * 【43†Public Defender】
+L557:       * 【44†Public Works】
+L558:       * 【45†Water Department】
+L559:     * 【46†Boards & Commissions】
+L560:       * 【47†Boards & Commissions Calendar】
+L561:       * 【48†Arts and Culture Commission】
+L562:       * 【49†Aurora Immigrant and Refugee Commission】
+L563:       * 【50†Aurora Youth Commission】
+L564:       * 【51†Board of Adjustment & Appeals】
+L565:       * 【52†Building Code, Contractor Appeals & Standards Board】
+L566:       * 【53†Business Advisory Board】
+L567:       * 【54†Career Service Commission】
+L568:       * 【55†Citizen's Advisory Budget Committee】
+L569:       * 【56†Citizens' Advisory Committee on Housing and Community Development】
+L570:       * 【57†Citizens' Water Advisory Commission】
+L571:       * 【58†Civic Engagement Commission】
+L572:       * 【59†Civil Service Commission】
+L573:       * 【60†Commission for Older Adults】
+L574:       * 【61†Election Commission】
+L575:       * 【62†General Employees' Retirement Board】
+L576:       * 【63†Historic Preservation Commission】
+L577:       * 【64†Human Relations Commission】
+L578:       * 【65†Judicial Performance Commission】
+L579:       * 【66†Library Board】
+L580:       * 【67†Metro Water Recovery Board】
+L581:       * 【68†Oil and Gas Advisory Committee】
+L582:       * 【69†Parks, Recreation, and Open Space Advisory Board】
+L583:       * 【70†Planning & Zoning Commission】
+L584:       * 【71†Public Defender Commission】
+L585:     * 【72†Build Up Aurora】
+L586:     * 【73†Census 2020】
+L587:     * 【74†City Finances & Budget】
+L588:       * 【75†City Budget】
+L589:       * 【76†Investor Information】
+L590:       * 【77†Financial Management】
+L591:       * 【78†Pensions】
+L592:       * 【79†Service Fees】
+L593:       * 【80†Bids, Proposals & Purchasing Services】
+L594:     * 【81†City Management】
+L595:       * 【82†Strategic Planning】
+L596:     * 【83†Contact Us】
+L597:       * 【84†Privacy】
+L598:       * 【85†Office of ADA Compliance and Accessibility】
+L599:       * 【86†Google Translate Disclaimer】
+L600:       * 【87†Social Media Posting and Commenting Policy】
+L601:     * 【88†City of Aurora Elections】
+L602:       * 【89†Election Results】
+L603:       * 【90†Campaign Finance】
+L604:       * 【91†Elections Archives】
+L605:       * 【92†Running For Office】
+L606:       * 【93†Voter Resources】
+L607:       * 【94†Citizen Initiated Petitions】
+L608:       * 【95†Ward Redistricting】
+L609:       * 【96†2026 Election】
+L610:     * 【97†Flag Notification】
+L611:     * 【98†Grant Programs】
+L612:       * 【99†ARPA Grant Programs】
+L613:       * 【100†Neighborhood Grants】
+L614:       * 【101†Housing Rehabilitation Programs】
+L615:       * 【102†Northwest Aurora Arts Grants】
+L616:       * 【103†Aurora History Museum and Historic Sites Community Grants】
+L617:     * 【104†Intergovernmental Relations】
+L618:     * 【105†International and Immigrant Affairs】
+L619:       * 【106†Community Outreach】
+L620:       * 【107†Comprehensive Plan Updates】
+L621:       * 【108†Health Powers Life】
+L622:       * 【109†Natural Helpers Program】
+L623:       * 【110†Language Access Plan】
+L624:       * 【111†International & Immigrant Affairs Calendar】
+L625:     * 【112†Investor Information】
+L626:     * 【113†Maps】
+L627:       * 【114†Aurora Water Maps】
+L628:       * 【115†Development Maps】
+L629:       * 【116†Wards and Neighborhoods Maps】
+L630:       * 【117†Licensing and Permits Maps】
+L631:       * 【118†Police and Fire Maps】
+L632:       * 【119†Parks and Recreation Maps】
+L633:       * 【120†Planning and Zoning Maps】
+L634:       * 【121†City Services Maps】
+L635:       * 【122†Other Entities Maps】
+L636:       * 【123†Property Information】
+L637:     * 【124†Marijuana Regulations】
+L638:     * 【125†Mayor & City Council】
+L639:       * 【126†Mayor & Council Members】
+L640:       * 【127†Mayor & City Council Calendar】
+L641:       * 【128†Council Meetings】
+L642:       * 【129†Policy Committees】
+L643:       * 【130†Town Meetings】
+L644:       * 【131†Council Rules】
+L645:       * 【132†Request a Proclamation】
+L646:       * 【133†Mission, Vision & Goals】
+L647:     * 【134†Media & News Updates】
+L648:       * 【135†Media Contacts】
+L649:       * 【136†Media Kit】
+L650:       * 【137†News Updates】
+L651:       * 【138†Newsletters】
+L652:       * 【139†Social Media】
+L653:     * 【140†Office of Experience and Engagement】
+L654:       * 【141†Dr. Martin Luther King Jr. Commemoration】
+L655:       * 【142†Aurora Community of Faith (ACOF)】
+L656:       * 【143†ReACT】
+L657:     * 【144†Online Services】
+L658:     * 【145†Public Records】
+L659:       * 【146†Codes & Ordinances】
+L660:       * 【147†Legal Notices】
+L661:       * 【148†Environmental Records】
+L662:       * 【149†Records Requests】
+L663:     * 【150†Television & Cable Services】
+L664:       * 【151†Cable & Web Channels】
+L665:       * 【152†AuroraTV.org】
+L666:       * 【153†Popular Programs】
+L667:       * 【154†Comcast/Xfinity Cable Issues】
+L668:       * 【155†Film Permits】
+L669:       * 【156†Volunteer & Intern Program】
+L670:       * 【157†Video Production & Audio-Visual Services】
+L671:       * 【158†Request for Services】
+L672:     * 【159†The Core 4 Values】
+L673:     * 【160†Working for the City】
+L674:       * 【161†Benefits & Retirement】
+L675:       * 【162†Public Safety Employment】
+L676:     * 【163†Authorities】
+L677:       * 【164†Recovery of Yield Authority】
+L678:   * 【165†Business Services】
+L679:     * 【166†Economic & Business Development】
+L680:       * 【167†Development Opportunities】
+L681:       * 【168†Aurora: Here for Business】
+L682:       * 【169†Transit Oriented Development】
+L683:       * 【170†Urban Renewal and Redevelopment】
+L684:       * 【171†Aurora Downtown Development Authority】
+L685:     * 【172†Development Center】
+L686:       * 【173†Codes & Rules】
+L687:       * 【174†Office of Development Assistance】
+L688:       * 【175†Permitting】
+L689:       * 【176†Fees】
+L690:       * 【177†Inspections & Certificate of Occupancy】
+L691:       * 【178†Land Surveying】
+L692:       * 【179†Tools & Resources】
+L693:       * 【180†Aurora Water Design Standards, Specifications and Fees】
+L694:       * 【181†Land Review Services】
+L695:       * 【182†Affordable Housing Resources for Developers】
+L696:       * 【183†Online Portal Instructions】
+L697:       * 【184†Aurora Careers in Construction Donation Fund】
+L698:     * 【185†Building Division】
+L699:       * 【186†Permits】
+L700:       * 【187†Building Fees】
+L701:       * 【188†Plan Review】
+L702:       * 【189†Contractor Licensing and Lookup】
+L703:       * 【190†Building Inspections】
+L704:       * 【191†Documents】
+L705:       * 【192†Permit Fee Calculator】
+L706:       * 【193†Building Permit Statistics】
+L707:       * 【194†Adopted Building Codes】
+L708:     * 【195†Planning】
+L709:       * 【196†Planning & Zoning Commission】
+L710:       * 【197†Long Range Planning】
+L711:     * 【198†Licenses & Permits】
+L712:       * 【199†Business Licensing】
+L713:       * 【200†Liquor Licensing】
+L714:       * 【201†Contractor Licensing】
+L715:       * 【202†Small Cell】
+L716:       * 【203†Fiber Optic】
+L717:       * 【204†Land Review Services】
+L718:       * 【205†Online Transport Permits】
+L719:       * 【206†Tobacco, Psychoactive Products and Drug Paraphernalia】
+L720:     * 【207†Taxes】
+L721:       * 【208†Admission Tax】
+L722:       * 【209†Claim for Refund】
+L723:       * 【210†Combined Tax Rates】
+L724:       * 【211†Lodger's Tax】
+L725:       * 【500†Occupational Privilege Tax】
+L726:       * 【213†Purchasing a Business】
+L727:       * 【214†Sales Tax】
+L728:       * 【215†Special Event Tax Return】
+L729:       * 【216†Tax Guides】
+L730:       * 【217†Use Tax】
+L731:       * 【218†Marijuana Enforcement Division】
+L732:       * 【219†Voluntary Disclosure】
+L733:       * 【220†Tax and Licensing Calendar】
+L734:       * 【221†Tips and Comments】
+L735:       * 【222†Carryout Bag Fee】
+L736:     * 【223†Small Business Services】
+L737:       * 【224†Business Recognition Awards】
+L738:       * 【225†Mobile Food Vendor Toolkit】
+L739:       * 【226†Small Business Development Center (SBDC)】
+L740:     * 【227†Doing Business with the City】
+L741:     * 【228†Marijuana and Hemp Licensing】
+L742:       * 【229†Applicant Information】
+L743:       * 【230†Forms, Regulations & Publications】
+L744:       * 【231†Zoning & Buffering Maps】
+L745:       * 【232†Hemp】
+L746:       * 【233†Retail Marijuana Delivery and Transporter】
+L747:     * 【234†Public Safety for Business】
+L748:       * 【235†Emergency Preparedness】
+L749:       * 【236†Do-It-Yourself Kits】
+L750:       * 【237†Police for Business】
+L751:       * 【238†Fire for Business Information】
+L752:     * 【239†Aurora4Biz】
+L753:     * 【240†Aurora Chamber of Commerce】
+L754:   * 【241†Residents】
+L755:     * 【242†Animal Services】
+L756:       * 【243†Aurora Animal Shelter】
+L757:       * 【244†Field Services】
+L758:       * 【245†Licenses】
+L759:       * 【246†Veterinary & Behavioral Services】
+L760:       * 【247†Aurora Animal Services Calendar】
+L761:     * 【248†Book an Event or Facility】
+L762:       * 【249†Athletic Field Rentals】
+L763:       * 【250†Community and Meeting Rooms】
+L764:       * 【251†Shelter Rentals】
+L765:       * 【252†Recreation Rentals】
+L766:     * 【253†Code Enforcement】
+L767:       * 【254†Health and Housing Codes】
+L768:       * 【255†Neighborhood Zoning Codes】
+L769:       * 【256†Code Enforcement Response Priorities】
+L770:       * 【257†Manufactured Houses & Trailers】
+L771:       * 【258†Residential Code Violations】
+L772:       * 【259†Seasonal Codes】
+L773:       * 【260†Snow Removal Responsibilities】
+L774:       * 【261†Donation Bin Information】
+L775:       * 【262†Neglected or Derelict Properties】
+L776:     * 【263†Housing & Community Development】
+L777:       * 【264†Down Payment Assistance (Currently Closed)】
+L778:       * 【265†Fair Housing】
+L779:       * 【266†Aurora Housing Strategy】
+L780:       * 【267†Financial Management Counseling】
+L781:       * 【268†Foreclosure Prevention Counseling】
+L782:       * 【269†Homelessness in Aurora】
+L783:       * 【270†Housing Rehabilitation Programs】
+L784:       * 【271†Mortgage Assistance Program】
+L785:       * 【272†Reverse Mortgages】
+L786:       * 【273†Homebuyer Education Seminars】
+L787:       * 【274†Reports and Studies】
+L788:       * 【275†Public Notices】
+L789:       * 【276†Pre-Purchase Counseling】
+L790:     * 【277†Education】
+L791:       * 【278†Schools & Higher Learning】
+L792:       * 【279†Animal Services Education】
+L793:       * 【280†Homeownership Seminars】
+L794:       * 【281†Neighbor to Neighbor Roundtables】
+L795:       * 【282†Water Conservation Classes】
+L796:     * 【283†Environmental Resources】
+L797:       * 【284†Airport Noise】
+L798:       * 【285†Energy Action Plan】
+L799:       * 【286†Highway 30 Landfill Remediation】
+L800:     * 【287†Home Improvement】
+L801:     * 【288†Neighborhood Planning】
+L802:     * 【289†Neighborhood Resources】
+L803:       * 【290†Block Parties】
+L804:       * 【291†Community Gardens】
+L805:       * 【292†Mobile Home Park Resources】
+L806:       * 【293†Neighborhood Crime Prevention】
+L807:       * 【294†Neighborhood/Community Groups】
+L808:       * 【295†Metropolitan Districts】
+L809:       * 【296†Neighborhood Grants】
+L810:       * 【297†Emergency Cooling Stations】
+L811:       * 【298†Aurora Mobile Response Team】
+L812:     * 【299†Oil and Gas Drilling】
+L813:     * 【300†Other Utilities】
+L814:     * 【301†Park Aurora】
+L815:       * 【302†Apply for a Parking Permit】
+L816:       * 【303†Pay for Parking】
+L817:       * 【304†How to Pay a Parking Citation】
+L818:       * 【305†Aurora Parking Services and Programs】
+L819:       * 【306†Aurora Parking Facilities】
+L820:       * 【307†Aurora Parking Policies】
+L821:       * 【308†Disabled-Accessible Parking】
+L822:     * 【309†Public Safety】
+L823:       * 【310†Police】
+L824:       * 【311†Fire Rescue】
+L825:       * 【312†Our Commitment to Progress】
+L826:       * 【313†Crime Prevention】
+L827:       * 【314†Office of Emergency Management】
+L828:       * 【315†Aurora 911】
+L829:       * 【316†Courts & Detention】
+L830:       * 【317†Public Safety Recruiting】
+L831:     * 【318†Older Adult Resources】
+L832:       * 【319†Other Older Adult Resources and Links】
+L833:     * 【320†Streets, Traffic and Snow Removal】
+L834:       * 【321†Roadwork & Construction Projects】
+L835:       * 【322†Snow Removal】
+L836:       * 【323†Traffic Signals & Signs】
+L837:       * 【324†Park Aurora】
+L838:       * 【325†Alleys】
+L839:       * 【326†Guardrail】
+L840:     * 【327†Together We Keep Aurora Beautiful】
+L841:     * 【328†Transportation & Mobility Resources】
+L842:       * 【329†Bicycle and Pedestrian Planning】
+L843:       * 【330†Shared Mobility Program】
+L844:       * 【331†Park Aurora】
+L845:       * 【332†Transit Information】
+L846:       * 【333†Transportation Planning】
+L847:       * 【334†E-Bikes and Dirt Bikes】
+L848:     * 【335†Trash & Recycling】
+L849:       * 【336†Recycling Opportunities】
+L850:     * 【337†Aurora Water】
+L851:       * 【338†Billing and Rates】
+L852:       * 【339†Drought】
+L853:       * 【340†Water Conservation】
+L854:       * 【341†Where Our Water Comes From】
+L855:       * 【342†Lead Service Line Replacement Program】
+L856:       * 【343†Engineer, Contractor and Developer Resources】
+L857:       * 【344†Water Construction Projects】
+L858:       * 【345†Flood Resources】
+L859:       * 【346†Stormwater and Drainage Design Information】
+L860:       * 【347†Jobs @ Aurora Water】
+L861:       * 【348†Education and Resources for Teachers and Students】
+L862:       * 【349†Water Tour】
+L863:       * 【350†HOA/Metro District Stormwater Pond Resources】
+L864:       * 【351†Wild Horse Reservoir】
+L865:       * 【352†Homeowner Services and Information】
+L866:       * 【353†Wastewater】
+L867:       * 【354†Get to Know Aurora Water】
+L868:       * 【355†Aurora Water News】
+L869:     * 【356†Volunteer, Donate & Sponsor】
+L870:       * 【357†Aurora Civic Engagement Academy】
+L871:       * 【358†Aurora Volunteer Center】
+L872:       * 【359†Donation Opportunities】
+L873:       * 【360†Event Volunteers】
+L874:       * 【361†Library & Cultural Volunteers】
+L875:       * 【362†Neighborhood Services Volunteers】
+L876:       * 【363†Park & Recreation Volunteers】
+L877:       * 【364†Police Volunteers】
+L878:       * 【365†Snow Busters】
+L879:       * 【366†Spirit of Aurora】
+L880:       * 【367†Sponsorship Opportunities】
+L881:       * 【368†Water Volunteers】
+L882:       * 【369†Give Real Change】
+L883:       * 【370†Aurora Youth Civic Engagement Academy】
+L884:     * 【371†Youth Programs & Resources】
+L885:       * 【372†Bicycle Safety】
+L886:       * 【373†Empowering: APD Guide for Aurora's Youth】
+L887:       * 【374†Kids Police District】
+L888:       * 【375†Youth Violence Prevention Program】
+L889:       * 【376†Camps】
+L890:       * 【377†Youth Camps】
+L891:   * 【378†Things To Do】
+L892:     * 【379†Aurora Eats Dining Guide】
+L893:     * 【380†Aurora Fox Arts Center/Theatre】
+L894:     * 【381†Aurora History Museum】
+L895:       * 【382†Visit the AHMHS】
+L896:       * 【383†About the Aurora History Museum】
+L897:       * 【384†Membership】
+L898:       * 【385†Bloomberg Connects】
+L899:       * 【386†Events and Programs】
+L900:       * 【387†Exhibits at the Aurora History Museum】
+L901:       * 【388†Aurora History Museum Collections】
+L902:       * 【389†Education】
+L903:       * 【390†Historic Preservation】
+L904:       * 【391†Volunteer】
+L905:       * 【392†Festival of Wreaths】
+L906:       * 【393†Aurora History】
+L907:       * 【394†Donate to the Aurora History Museum】
+L908:       * 【395†Aurora History Museum and Historic Sites Calendar】
+L909:     * 【396†Aurora Public Library】
+L910:       * 【397†Library Catalog】
+L911:       * 【398†Locations & Hours】
+L912:       * 【399†Programs and Events】
+L913:       * 【400†APL Strategic and Facilities Master Plan】
+L914:       * 【401†Bookmobile and Outreach】
+L915:       * 【402†Room Reservations】
+L916:       * 【403†Virtual Library】
+L917:       * 【404†Using the Library】
+L918:       * 【405†Community Connections】
+L919:       * 【406†Get Involved】
+L920:       * 【407†APL News】
+L921:     * 【408†Cultural Services】
+L922:       * 【409†Art in Public Places】
+L923:       * 【410†Visual Arts】
+L924:       * 【411†Arts, History & Culture Upcoming Events】
+L925:       * 【412†Aurora Cultural Arts District】
+L926:       * 【413†Aurora Dance Arts】
+L927:       * 【414†Theatre】
+L928:       * 【415†Music】
+L929:       * 【416†Outreach】
+L930:       * 【417†Pottery & Bicentennial Art Center】
+L931:       * 【418†Resources】
+L932:       * 【419†Aurora Creates Archive】
+L933:     * 【420†Events】
+L934:       * 【421†Calendar】
+L935:       * 【422†Colorado Remembers】
+L936:       * 【423†4th of July Spectacular】
+L937:       * 【424†Aurora Fest】
+L938:       * 【425†Holiday Tree Lighting】
+L939:       * 【426†Music at the Movies】
+L940:       * 【427†Veterans Salute】
+L941:       * 【428†Party for Pollinators】
+L942:       * 【429†Aurora Center for Active Adults (ACAA) Events】
+L943:       * 【430†Turkey Trot】
+L944:     * 【431†Golf】
+L945:       * 【432†Book a Tee Time】
+L946:       * 【433†Leagues and Clubs】
+L947:       * 【434†Events & Registration】
+L948:       * 【435†Fees and Information】
+L949:       * 【436†Gift Cards】
+L950:       * 【437†Golf Courses】
+L951:       * 【438†Host a Golf Tournament】
+L952:       * 【439†Junior Golf Camps/Programs】
+L953:       * 【440†Jr. Golf Scholarship Information】
+L954:       * 【441†Lessons】
+L955:       * 【442†Parks, Recreation and Open Space News】
+L956:     * 【443†Historic Sites】
+L957:     * 【444†Parks, Open Space & Trails】
+L958:       * 【445†Aurora Sports Park】
+L959:       * 【446†Forestry】
+L960:       * 【447†Nature & Open Space】
+L961:       * 【448†Nature Centers】
+L962:       * 【449†Parks】
+L963:       * 【450†Park Permits】
+L964:       * 【451†Shelter Rentals】
+L965:       * 【452†Trails & Bike Maps】
+L966:       * 【453†Commemorative Bench Program】
+L967:       * 【454†Sagebrush Park Playground Renovation】
+L968:     * 【455†Places of Interest】
+L969:       * 【456†Aurora Water-wise Garden】
+L970:       * 【457†7/20 Memorial】
+L971:       * 【458†Colorado Freedom Memorial】
+L972:     * 【459†Pools & Swimming】
+L973:       * 【460†C.A.R.A. Swim Team】
+L974:       * 【461†Central Indoor Pool】
+L975:       * 【462†Moorhead Indoor Pool】
+L976:       * 【463†Outdoor Pools & Splash Pads】
+L977:       * 【464†Swim Lessons】
+L978:       * 【465†Utah Indoor Pool】
+L979:       * 【466†Aquatic Fitness Programs】
+L980:       * 【467†Southeast Indoor Pool】
+L981:       * 【468†Lifeguard Hiring】
+L982:     * 【469†Recreation】
+L983:       * 【470†Adaptive Recreation & Inclusion Services】
+L984:       * 【471†Adult Sports】
+L985:       * 【472†Camps】
+L986:       * 【473†Dog Parks/ Dog Training】
+L987:       * 【474†City of Aurora eSports】
+L988:       * 【475†Fitness & Wellness】
+L989:       * 【476†Golf】
+L990:       * 【477†Lifetime Learning】
+L991:       * 【478†Martial Arts】
+L992:       * 【479†Memberships】
+L993:       * 【480†Older Adult Programs】
+L994:       * 【481†Pools & Swimming】
+L995:       * 【482†Preschool】
+L996:       * 【483†Activity Guide】
+L997:       * 【484†Recreation Centers】
+L998:       * 【485†Rec Sale】
+L999:       * 【486†Reservoirs】
+L1000:       * 【487†Sports Field Rentals】
+L1001:       * 【488†Tennis, Pickleball & Racquet Sports】
+L1002:       * 【489†Youth Services】
+L1003:       * 【490†Youth Sports】
+L1004:       * 【491†Sports】
+L1005:       * 【492†Parks, Recreation & Open Space News】
+L1006:     * 【493†Reservoirs】
+L1007:       * 【494†Aurora Reservoir】
+L1008:       * 【495†Quincy Reservoir】
+L1009:       * 【496†Annual Passes and Day Passes】
+L1010:       * 【497†Fishing at Aurora Reservoir】
+L1011:       * 【498†Boating】
+L1012:       * 【499†Reservoir Events】
+L1013: 【501†Skip Sidebar Navigation】
+L1014: 
+L1015: 【500†Sidebar Menu】
+L1016: 
+L1017: 【502†Last item for navigation】
+L1018: # Occupational Privilege Tax
+L1019: ## Occupational Privilege Tax Repeal - Reminder
+L1020: The city of Aurora Occupational Privilege Tax will be repealed effective Jan. 1, 2025. Businesses are required to continue to collect the tax until the repeal effective date of Jan. 1, 2025. The December 2024 and 4th quarter 2024 returns will be the last returns filed and are due Jan. 31, 2025. The city will continue to accept amended returns, returns for any periods prior to January 2025 and refund claims. A copy of the signed ordinance can be found 【503†here, Ordinance 2022-77】.
+L1021: 【504†Image: Construction Site†cdnsm5-hosted.civiclive.com】
+L1022: ### Occupational Privilege Tax (OPT) General Information
+L1023: 
+L1024: The city of Aurora imposes an Occupational Privilege Tax (OPT) on individuals who work within the city limits.
+L1025: 
+L1026: Employees and Employers are subject to OPT of $2 per month if:
+L1027: 
+L1028:   * Gross earnings are $250 or more per calendar month
+L1029: 
+L1030:   * Employee works within the city of Aurora for any period of time during such month
+L1031: An “employee” is any person who is subject to federal income tax withholding pursuant to the provision of the Federal Internal Revenue Code of 1986.
+L1032: ### OPT Rate
+L1033: 
+L1034: Employers are required to match the Employee OPT of $2.00 per month, remitting to the city a total of $4 per month per employee.
+L1035: 
+L1036:   * Employee: $2 per month (withheld from paycheck monthly).
+L1037: 
+L1038:   * Employer Match: $2 per month for each taxable employee.
+L1039: 
+L1040: Note: Religious, charitable and eleemosynary organizations are exempt from paying the Employer Match portion of OPT tax. However, the employer is still required to withhold and remit the employee portion for employees of such organizations.
+L1041: ### When to File
+L1042: 
+L1043: Occupational Privilege Tax returns are due on the last day of the month following the taxable period. For example, if your business is required to remit OPT monthly, the tax return and payment are due on the last day of the month following the previous month (the taxable period).
+L1044: 
+L1045: OPT returns must be filed monthly if more than 25 employees and quarterly if less than 25 employees.
+L1046: ### Employees Who Work in More than One City
+L1047: 
+L1048: When an employee otherwise subject to the Employee Occupational Privilege Tax performs services for a single employer within the City of Aurora and one or more other cities which levy an Employee Occupational Privilege Tax, both the Employee and Employer Occupational Privilege Tax shall be payable to the city in which the most hours were worked.
+L1049: ### Employees with More Than One Aurora Employer
+L1050: 
+L1051: Employees with more than one Aurora employer should provide their secondary employer with a 【505†Withholding Certificate/AOPT Form】 to avoid duplicate withholding for the same month. All employers are still liable for the employer portion of OPT on the same employee.
+L1052: 
+L1053: Please view the Aurora Tax Code, 【506†Section 130-404†aurora.municipal.codes】 and 【507†130-464†aurora.municipal.codes】 for more information.
+L1054: ### Links:
+L1055: 
+L1056:   * 【505†Withholding Certificate/AOPT Form】
+L1057: 
+L1058: 【508†File Aurora Taxes Online†aurorataxportal.gentaxcpc.net】
+L1059: 
+L1060: [Input]
+L1061: 
+L1062: ### Contact Info
+L1063: 
+L1064: Locate Us
+L1065: 
+L1066: 【509†15151 E. Alameda Parkway Aurora, CO 80012†goo.gl】
+L1067: 
+L1068: Contact Us
+L1069: 
+L1070: 303.739.7000
+L1071: 
+L1072: 【510†Email[email protected]】
+L1073: 
+L1074: 【86†Google Translate Disclaimer】
+L1075: ### Useful Links
+L1076: 
+L1077:   * 【85†Accessibility】
+L1078:   * 【83†Contact Us】
+L1079:   * 【511†Notice of Non-Discrimination】
+L1080:   * 【512†Privacy Policy】
+L1081:   * 【513†Work for the City of Aurora】
+L1082: 
+L1083: 【1†City of Aurora Colorado】
+L1084: 
+L1085:   * 【6†Like Us on Facebook†www.facebook.com】
+L1086:   * 【7†Follow Us on X/Twitter†www.twitter.com】
+L1087:   * 【8†Follow Us on NextDoor†nextdoor.com】
+L1088:   * 【514†Watch Us on Youtube†www.youtube.com】
+L1089:   * 【9†Follow Us on Instagram†www.instagram.com】
+L1090:   * 【10†Follow Us on LinkedIn†www.linkedin.com】
+L1091:   * 【5†AuroraTV†www.auroratv.org】
+L1092: ### Accreditations
+L1093: 
+L1094:   * 【515†PSW Logo†www.awwa.org】
+L1095:   * 【516†IAS Bldg Logo†www.iasonline.org】
+L1096:   * 【517†ISO Class 1 Logo†www.powerdms.com】
+L1097:   * 【518†APWA Logo†www.apwa.net】
+L1098:   * 【519†Intl Accredited Agency Logo†cpse.org】
+L1099: 
+L1100: City of Aurora | All Rights Reserved | Powered by 【520†CivicLive†www.civiclive.com】 | © 2026 Civiclive.
+
+

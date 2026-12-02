@@ -112,6 +112,43 @@ test("West state top wage rates agree with the independently collected publisher
   }
 });
 
+test("Colorado published current-law case, 2026 credits, FAMLI cap and October fuel change", () => {
+  const co = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-CO");
+  assert.ok(co);
+  assert.equal(co.incomeTax.schedule.status, "available");
+  assert.equal(co.incomeTax.credits.status, "available");
+  assert.equal(co.employeePayroll.status, "available");
+  if (
+    co.incomeTax.schedule.status !== "available" ||
+    co.incomeTax.credits.status !== "available" ||
+    co.employeePayroll.status !== "available"
+  )
+    throw new Error("Colorado inputs unavailable");
+  const flat = co.incomeTax.schedule.programs.find(p => p.id === "co-flat-income-tax");
+  assert.ok(flat);
+  assert.equal(125000 * amount(flat.params.rate), 5500);
+  const eitc = co.incomeTax.credits.programs.find(p => p.id === "co-earned-income-credit");
+  assert.ok(eitc);
+  assert.equal(amount(eitc.params["fraction-of-federal-eitc"]), 0.25);
+  const family = co.incomeTax.credits.programs.find(p => p.id === "co-family-affordability-unavailable");
+  assert.ok(family);
+  assert.equal(amount(family.params.amount), 0);
+  const famli = co.employeePayroll.programs.find(p => p.id === "co-famli");
+  assert.ok(famli);
+  assert.equal(amount(famli.params["wage-cap"]), 184500);
+  assert.equal(Math.round(184500 * amount(famli.params["employee-rate"]) * 100), 81180);
+  assert.equal(co.driving.gasoline.status, "available");
+  if (co.driving.gasoline.status !== "available") throw new Error("Colorado gasoline unavailable");
+  assert.deepEqual(
+    co.driving.gasoline.periods.map(p => [p.effective.from, p.rate.value]),
+    [
+      ["2026-01-01", 0.29175],
+      ["2026-07-01", 0.30175],
+      ["2026-10-01", 0.298625],
+    ],
+  );
+});
+
 test("California publisher references: Smith example, published top wage rate, tax-table boundary and projections", () => {
   const ca = assembledYear().jurisdictions.find(j => j.jurisdiction === "US-CA");
   assert.ok(ca);

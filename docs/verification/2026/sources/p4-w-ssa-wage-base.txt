@@ -1,0 +1,180 @@
+Title: Official publisher selection ssa-wage-base
+URL: https://www.ssa.gov/oact/cola/cbb.html
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool after fetch-source direct request failed. No original-response hash asserted; derivation pins hash these bytes.
+
+Contribution and Benefit Base (https://www.ssa.gov/oact/cola/cbb.html)
+citeturn36view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: find({"ref_id":"https://www.ssa.gov/oact/cola/cbb.html","pattern":"2026"}); Total lines: 171
+L0: 【0†Skip to main content】
+L1: 
+L2: 【1†Image: U.S. flag】 An official website of the United States government Here's how you know
+L3: 
+L4: Official websites use .gov
+L5: A .gov website belongs to an official government organization in the United States.
+L6: 
+L7: Secure .gov websites use HTTPS
+L8: A lock ( ) or https:// means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+L9: 
+L10: 【2†...】
+L11: 【3†Social Security's digital-first strategy delivers best performance in agency history. Click here to learn more.】
+L12: 
+L13: 【4†Social Security】
+L14: 
+L15: 【5†X】 Benefits
+L16: 
+L17: BY PHASE
+L18: 
+L19:   * 【6†Prepare】
+L20:   * 【7†Apply】
+L21:   * 【8†Manage benefits】
+L22: 
+L23: BY TYPE
+L24: 
+L25:   * 【9†Retirement】
+L26:   * 【10†Disability】
+L27:   * 【11†Survivor】
+L28:   * 【12†Family】
+L29:   * 【13†Supplemental Security Income (SSI)】
+L30: 
+L31: * * *
+L32: 
+L33: 【14†Benefits overview】
+L34: 
+L35: Medicare
+L36:   * 【15†Plan for Medicare】
+L37:   * 【16†Sign up for Medicare】
+L38:   * 【17†Request to lower IRMAA】
+L39:   * 【18†Apply for Part D Extra Help】
+L40:   * 【19†Manage Medicare benefits】
+L41: 
+L42: Card & record
+L43: 
+L44:   * 【20†Number & card】
+L45:   * 【21†Personal record】
+L46: 
+L47: [Input] [Input]
+L48: 
+L49: 【22†Español】 【23†Sign in†secure.ssa.gov】 【24†Menu】
+L50: ## Contribution and Benefit Base
+L51: 【25†Automatic Determinations】 【26†Cost-of-Living Adjustment】 【27†Tax data】 【28†Wage-indexed amounts】  | Social Security's Old-Age, Survivors, and Disability Insurance (OASDI) program limits the amount of earnings subject to taxation for a given year. The same annual limit also applies when those earnings are used in a benefit computation. This limit changes each year with changes in the national 【29†average wage index】. We call this annual limit the contribution and benefit base.
+L52: This amount is also commonly referred to as the taxable maximum. For earnings in 2027, this base is 【30†$192,300】. The OASDI 【31†tax rate】 for wages paid in 2027 is set by statute at 6.2 percent for employees and employers, each. Thus, an individual with wages equal to or larger than $192,300 would contribute $11,922.60 to the OASDI program in 2027, and his or her employer would contribute the same amount. The OASDI tax rate for self-employment income in 2027 is 12.4 percent.
+L53: For Medicare's Hospital Insurance (HI) program, the taxable maximum was the same as that for the OASDI program for 1966-1990. Separate HI taxable maximums of $125,000, $130,200, and $135,000 were applicable in 1991-1993, respectively. After 1993, there has been no limitation on HI-taxable earnings. Tax rates under the HI program are 1.45 percent for employees and employers, each, and 2.90 percent for self-employed persons.
+L54: Contribution and benefit bases, 1937-2027
+L55: Year Amount
+L56: 1937-50 $3,000
+L57: 1951-54 3,600
+L58: 1955-58 4,200
+L59: 1959-65 4,800
+L60: 1966-67 6,600
+L61: 1968-71 7,800
+L62: 1972 9,000
+L63: 1973 10,800
+L64: 1974 13,200
+L65: 1975 14,100
+L66: 1976 15,300
+L67: 1977 16,500
+L68: 1978 17,700
+L69: 1979 22,900
+L70: 1980 25,900
+L71: 1981 29,700
+L72: 1982 32,400
+L73: 1983 35,700
+L74: 1984 37,800
+L75: 1985 39,600
+L76: 1986 42,000
+L77: 1987 43,800
+L78: 1988 45,000
+L79: 1989 48,000
+L80: 1990 51,300
+L81:  |
+L82: Year Amount
+L83: 1991 $53,400
+L84: 1992 55,500
+L85: 1993 57,600
+L86: 1994 60,600
+L87: 1995 61,200
+L88: 1996 62,700
+L89: 1997 65,400
+L90: 1998 68,400
+L91: 1999 72,600
+L92: 2000 76,200
+L93: 2001 80,400
+L94: 2002 84,900
+L95: 2003 87,000
+L96: 2004 87,900
+L97: 2005 90,000
+L98: 2006 94,200
+L99: 2007 97,500
+L100: 2008 102,000
+L101: 2009 106,800
+L102: 2010 106,800
+L103: 2011 106,800
+L104: 2012 110,100
+L105: 2013 113,700
+L106: 2014 117,000
+L107: 2015 118,500
+L108:  |
+L109: Year Amount
+L110: 2016 $118,500
+L111: 2017 127,200
+L112: 2018 128,400
+L113: 2019 132,900
+L114: 2020 137,700
+L115: 2021 142,800
+L116: 2022 147,000
+L117: 2023 160,200
+L118: 2024 168,600
+L119: 2025 176,100
+L120: 2026 184,500
+L121: 2027 192,300
+L122: Note: Amounts for 1937-1974 and for 1979-1981 were set by statute; all other amounts were determined under automatic adjustment provisions of the Social Security Act.
+L123: Support
+L124: 
+L125:   * 【32†Contact us】
+L126:   * 【33†FAQs】
+L127:   * 【34†Find an office】
+L128:   * 【35†Forms】
+L129:   * 【36†Publications】
+L130:   * 【37†Report fraud†secure.ssa.gov】
+L131: 
+L132: Languages
+L133: 
+L134:   * 【22†Español】
+L135:   * 【38†Other languages】
+L136:   * 【39†Plain language】
+L137: 
+L138: Services for
+L139: 
+L140:   * 【40†Employers & businesses】
+L141:   * 【41†Government agencies】
+L142:   * 【42†Other groups】
+L143:   * 【43†Representatives】
+L144: 
+L145: About
+L146: 
+L147:   * 【44†Careers】
+L148:   * 【45†Chief actuary data】
+L149:   * 【46†Communications】
+L150:   * 【47†Financial reports】
+L151:   * 【48†Initiatives】
+L152:   * 【49†Research & policy】
+L153: 
+L154: 【50†Image】
+L155: SSA.gov
+L156: 
+L157: An official website of the 【4†Social Security Administration】
+L158: 
+L159: * * *
+L160: 
+L161:   * 【51†About SSA】
+L162:   * 【52†Accessibility statement】
+L163:   * 【53†Civil rights and compliance】
+L164:   * 【54†FOIA requests】
+L165:   * 【55†Privacy policy】
+L166:   * 【56†Performance reports】
+L167:   * 【57†Office of the Inspector General†oig.ssa.gov】
+L168:   * 【58†System status†status.ssa.gov】
+L169: 
+L170: Looking for U.S. government information and services? 【59†Visit USA.gov†usa.gov】
+
+

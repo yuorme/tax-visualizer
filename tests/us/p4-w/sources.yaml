@@ -307,3 +307,164 @@ p4-w-acs-az:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-co-sheridan:
+  label: Occupational Privilege Tax
+  publisher: City of Sheridan
+  url: https://ci.sheridan.co.us/288/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-bluebook:
+  label: 2026 Colorado State Ballot Information Booklet
+  publisher: Colorado Legislative Council
+  url: https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible_1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-tabor:
+  label: Schedule of TABOR Revenue Fiscal Year 2026
+  publisher: Colorado Office of the State Auditor
+  url: https://content.leg.colorado.gov/sites/default/files/documents/audits/2657p-schedule-of-tabor-revenue-fy26-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-2026:
+  label: City and County of Denver Mayor’s 2026 Budget
+  publisher: City and County of Denver
+  url: https://denvergov.org/files/assets/public/v/4/finance/documents/budget/2026/final-2026-budget-book.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-places:
+  label: co-places
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_8.csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-guide:
+  label: Colorado Department of Revenue co-guide
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/individual-income-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-child:
+  label: Colorado Department of Revenue co-child
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-child-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-eitc:
+  label: Colorado Department of Revenue co-eitc
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-family:
+  label: Colorado Department of Revenue co-family
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-family-affordability-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-sales:
+  label: Official Colorado publication co-sales
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/sales-tax-guide
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-fuel-rates:
+  label: Official Colorado publication co-fuel-rates
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/fuel-tax-and-fee-rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-charity:
+  label: Colorado qualifying charitable contribution subtraction
+  publisher: Colorado Department of Revenue
+  url: https://tax.colorado.gov/income-tax-topics-charitable-contributions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-law:
+  label: SENATE BILL 25-144
+  publisher: Colorado General Assembly
+  url: https://leg.colorado.gov/sites/default/files/2025a_144_signed.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-rate:
+  label: Official Colorado publication co-famli-rate
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-wages:
+  label: Official Colorado publication co-famli-wages
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-share:
+  label: Colorado State University -->
+  publisher: Colorado State University
+  url: https://hr.colostate.edu/csu-famli-sunlife/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver:
+  label: Official Colorado publication co-denver
+  publisher: City and County of Denver
+  url: https://www.denvergov.org/files/assets/public/v/1/finance/documents/treasury/tax-guides/taxguidetopic47_licensesandregistration.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-glendale:
+  label: Official Colorado publication co-glendale
+  publisher: City of Glendale
+  url: https://www.glendale.co.us/355/Occupational-Privilege-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-greenwood:
+  label: Official Colorado publication co-greenwood
+  publisher: City of Greenwood Village
+  url: https://www.greenwoodvillage.com/1220/Occupational-Privilege-Tax-OPT
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-local-boulder:
+  label: Boulder 2015 occupational privilege tax inventory
+  publisher: City of Boulder
+  url: https://documents.bouldercolorado.gov/WebLink/edoc/129158/2B%20%20Occupational%20Privilege%20Tax%20%28OPT%29%20aka%20Head%20Tax.pdf?dbid=0&repo=LF8PROD2
+  vintage: "2015"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-aurora-repeal:
+  label: Official publisher selection co-aurora-repeal
+  publisher: City of Aurora
+  url: https://www.auroragov.org/cms/One.aspx?pageId=16562746&portalId=16242704
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ssa-wage-base:
+  label: Official publisher selection ssa-wage-base
+  publisher: Social Security Administration
+  url: https://www.ssa.gov/oact/cola/cbb.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-co:
+  label: ACS 2025 one-year Colorado housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

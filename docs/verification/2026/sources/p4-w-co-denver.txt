@@ -1,0 +1,73 @@
+Title: Official Colorado publication co-denver
+URL: https://www.denvergov.org/files/assets/public/v/1/finance/documents/treasury/tax-guides/taxguidetopic47_licensesandregistration.pdf
+Fetched: 2026-12-02
+Extraction: official publisher text via web tool; direct fetch-source Colorado domain requests returned HTTP 403. Exact tool response below; no original-response hash asserted. Packet hashes pin these extract bytes.
+
+Tax Guide Topic 47 - Licenses and Registration (https://www.denvergov.org/files/assets/public/v/1/finance/documents/treasury/tax-guides/taxguidetopic47_licensesandregistration.pdf)
+citeturn30view0 [wordlim: 200] Crawled: last week; Content type: application/pdf; Number of pages: 2; Source: open({"ref_id":"https://www.denvergov.org/files/assets/public/v/1/finance/documents/treasury/tax-guides/taxguidetopic47_licensesandregistration.pdf","lineno":null}); Total lines: 66
+L0@P0: 47-1 of 2
+L1@P0: City and County of Denver, Colorado
+L2@P0: TAX GUIDE
+L3@P0: Topic No. 47
+L4@P0: LICENSES AND REGISTRATION
+L5@P0: There are four types of licenses granted by the Denver Department of Excise and Licenses that pertain to
+L6@P0: the collection of Denver’s excise taxes. They are:
+L7@P0: RETAIL SALES LICENSE (SALES TAX LICENSE)
+L8@P0: A Retail Sales License, also referred to as a “sales tax license” is required for any retailer or vendor who is
+L9@P0: selling, leasing, or granting a license to use taxable tangible personal property, products, or services to retail
+L10@P0: user or purchase in Denver. No fee shall be charged for a retail sales license.
+L11@P0: SPECIAL EVENT RETAIL SALES LICENSE
+L12@P0: Businesses making retail sales at special events can be issued a special event retail sales license good for
+L13@P0: that event only. Special events are defined as being less than two weeks in duration. Participants in special
+L14@P0: events who hold regular retail sales licenses do not need to pay this fee. A person engaged in retail sales at
+L15@P0: more than three (3) special sales events in any two-year period must apply to for a retail sales license.
+L16@P0: No fee shall be charged for a special event license.
+L17@P0: RETAILER’S USE TAX LICENSE
+L18@P0: This license is the same as, and has the same requirements as a retail sales license, except it is for
+L19@P0: retailers/vendors whose business is located outside Denver who are engaged in business in the city. No fee
+L20@P0: shall be charged for a retail use license.
+L21@P0: LODGER’S TAX LICENSE
+L22@P0: A lodger’s tax license is required for any vendor who provides lodging or accommodations in Denver for a
+L23@P0: period of less than thirty (30) consecutive days. No fee shall be charged for a lodger’s tax license.
+L24@P0: All registrations must be renewed on a biennial basis effective on January 1st of every even numbered year.
+L25@P0: Note: The above licenses are not licenses to engage in business within the City. A separate business license
+L26@P0: must be obtained from the Department of Excise and Licenses, if applicable.
+L27@P0: In addition to the above licenses, there are two other types of tax reporting accounts to facilitate payment
+L28@P0: of taxes. They are:
+L29@P0: CONSUMER'S USE TAX ACCOUNT
+L30@P0: Any person who stores, uses, distributes, or consumes taxable tangible personal property, products, or
+L31@P0: services within Denver, on which the retailer/vendor does not collect Denver tax, shall report and pay the
+L32@P0: consumer's use tax. If the person is not required to have a sales tax, the means of reporting the use tax
+L33@P0-1: liability is with a consumer's use tax account. No fee shall be charged for a consumer’s use license.47-2 of 2
+L34@P1: OCCUPATIONAL PRIVILEGE TAX ACCOUNT
+L35@P1: EMPLOYEES who perform sufficient services within Denver to earn $500 per month are required to pay
+L36@P1: the EMPLOYEE Occupational Privilege tax at the rate of $5.75 per month. The tax is withheld by the
+L37@P1: employer. In addition, EMPLOYERS are required to pay a BUSINESS Occupational Privilege tax at the
+L38@P1: rate of $4.00 per month for each taxable employee, owner, partner, or manager. Thus, a total of $9.75 per
+L39@P1: month per employee must be remitted to the City by the EMPLOYER.
+L40@P1: Businesses located in Denver who do not have any taxable employees are required to pay the $4.00 per
+L41@P1: month BUSINESS Occupational Privilege tax for each owner, partner or manager actively participating in
+L42@P1: the business. There is no $500 compensation minimum for self-employed owners or proprietors. No fee
+L43@P1: shall be charged for an occupational privilege tax license.
+L44@P1: Sales, Retailer's Use, and Lodger's tax licenses, as well as Consumer's Use and Occupational Privilege tax
+L45@P1: reporting accounts, may all be obtained by completing a single application form available from the Treasury
+L46@P1: Division at www.denvergov.org/treasury.
+L47@P1: RELATED TAX GUIDE TOPICS
+L48@P1: Lodger’s Tax
+L49@P1: Sales Tax
+L50@P1: Use Tax
+L51@P1: Occupational Privilege Tax
+L52@P1: 
+L53@P1: ∗ DRMC Section 32-1. Enforcement by director of excise and licenses to have exclusive licensing powers.
+L54@P1: ∗ DRMC Section 32-82. Lodgings.
+L55@P1: ∗ DRMC Section 32-107. Retail sales license and occupational tax registration.
+L56@P1: ∗ DRMC Section 53-70 (a), (b). Retail License - Required.
+L57@P1: ∗ DRMC Section 53-71. Exemption.
+L58@P1: ∗ DRMC Section 53-120. Retail License - Required.
+L59@P1: ∗ DRMC Section 53-170. Lodger’s License - Required.
+L60@P1: * DRMC Section 53-210. Registration required.
+L61@P1: * DRMC Section 53-260. Registration required.
+L62@P1: THE ABOVE INFORMATION IS A SUMMARY IN LAYMAN'S TERMS OF THE RELEVANT DENVER TAX
+L63@P1: LAW FOR THIS INDUSTRY OR BUSINESS SEGMENT. IT IS NOT INTENDED FOR LEGAL PURPOSES TO
+L64@P1: BE SUBSTITUTED FOR THE FULL TEXT OF THE DRMC AND APPLICABLE RULES AND REGULATIONS.
+L65@P1: Revised 1/2021

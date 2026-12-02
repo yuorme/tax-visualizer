@@ -40,5 +40,28 @@
       "Narrow special-credit/SSI/parent exceptions assumed absent; nonindexed 2025 procedures carried.",
       "Common ACS/IRS/FHWA/sales/fuel defaults."
     ]
+  },
+  "CO": {
+    "topWageRatePercent": 4.4,
+    "topRateSources": ["p4-w-co-bluebook"],
+    "workedCases": [
+      {
+        "label": "2026 Blue Book current-law tax, not proposed 2027 schedule",
+        "source": "p4-w-co-bluebook",
+        "taxableIncome": 125000,
+        "tax": 5500
+      },
+      {
+        "label": "2026 charity publication, credited gifts excluded",
+        "source": "p4-w-co-charity",
+        "agi": 500000,
+        "netGifts": 12500,
+        "subtraction": 9500
+      }
+    ],
+    "estimates": [
+      "FAMLI full employee share and uniform months; local inventory continuation after Aurora repeal.",
+      "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts."
+    ]
   }
 }

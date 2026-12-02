@@ -1,0 +1,149 @@
+Title: Colorado Department of Revenue co-eitc
+URL: https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit
+Fetched: 2026-12-02
+Extraction: official publisher text retrieved through the web tool. Direct fetch-source requests returned HTTP 403. The following is the exact tool response, not an original-response hash claim. Packet SHA-256 pins the saved extract bytes.
+
+Income Tax Topics: Earned Income Tax Credit | Department of Revenue - Taxation (https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit)
+citeturn18view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/income-tax-topics-earned-income-tax-credit","lineno":null}); Total lines: 142
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Income Tax Topics: Earned Income Tax Credit
+L63: ## Notice
+L64: 
+L65: The Colorado Earned Income Tax Credit (EITC) will be reduced in Tax Year 2026 (calendar year 2027). Please see the 【39†EITC Assistant】 for additional information.
+L66: 
+L67: 【40†Download Income Tax Topics: Earned Income Tax Credit】
+L68: The federal earned income credit (“federal EITC”) is a refundable tax credit for low- and middle-income working individuals and families whose earnings are below an income threshold. Colorado also offers a refundable earned income tax credit (“Colorado EITC”) for residents of Colorado, based on the federal credit. Under certain circumstances, taxpayers who are not eligible for the federal EITC may still be eligible to claim the Colorado EITC.
+L69: This publication is designed to provide general guidance regarding the Colorado EITC and to supplement the guidance provided in the 【41†Colorado Individual Income Tax Guide】. Nothing in this publication modifies or is intended to modify Colorado’s statutes or regulations. Taxpayers are encouraged to consult their tax advisors for guidance regarding specific situations.
+L70: 
+L71: 【42†[Tax Education] 2026 Colorado Family Affordability Tax Credit and Earned Income Tax Credit Updates】
+L72: ## General requirements
+L73: 
+L74: Taxpayers must meet Colorado residency requirements and generally must claim an allowable federal EITC to qualify for the Colorado EITC. However, certain taxpayers who may not claim the federal EITC may still be eligible for the Colorado EITC. General residency and eligibility requirements are further described below.
+L75: ### Colorado residency
+L76: 
+L77: The Colorado EITC is allowed to Colorado resident individuals,  including full-year residents and part-year residents. Nonresidents of Colorado cannot claim the Colorado EITC. Please see Part 1 of the 【41†Colorado Individual Income Tax Guide】 for additional information regarding Colorado residency.
+L78: ### Eligibility for Colorado EITC
+L79: 
+L80: In general, the Colorado EITC is allowed only to resident individuals who claim and are allowed a federal EITC on their federal income tax return for the same tax year.
+L81: However, starting with tax year 2020, the Colorado EITC is also allowed to resident individuals based on the federal EITC they would have been allowed, but were not allowed solely because the resident individual, their spouse, or one or more of their dependents did not have a social security number (SSN) that is valid for employment. To qualify for the Colorado EITC, the resident individual, their spouse, and their dependents, if applicable, must meet all other requirements for the federal EITC.
+L82: For additional information, please see the 【43†Colorado Earned Income Tax Credit Schedule for ITIN Filers or Certain Filers Under Age 25】 (DR 0104TN).
+L83: Additionally, beginning with tax year 2022, resident individuals under age 25 who do not have a qualifying child and who do not qualify for the federal EITC may be able to claim the Colorado EITC. To qualify for the Colorado EITC, these resident individuals must have a work-eligible social security number and must be either:
+L84:   * Age 24 at the end of the tax year if they are a specified student; or
+L85:   * Age 19-24 at then end of the tax year if they are not a specified student; or
+L86:   * Age 18-24 at the end of the tax year if they are a qualified former foster youth or qualified homeless youth.
+L87: 
+L88: For more information regarding these qualifying criteria, please see the 【43†Colorado Earned Income Tax Credit Schedule for ITIN Filers or Certain Filers Under Age 25】 (DR 0104TN).
+L89: ### Claiming the credit
+L90: 
+L91: To claim the Colorado EITC, taxpayers must complete and submit the Individual Credit Schedule (DR 0104CR), along with their Colorado Individual Income Tax Return (DR 0104).
+L92: 
+L93: The taxpayer must also complete the form DR 0104TN in either of the following situations:
+L94: 
+L95:   * the taxpayer, their spouse, or any of their dependents do not have an SSN that is valid for employment; or
+L96:   * the taxpayer is under age 25 at the end of the tax year and does not have a qualifying child.
+L97: Forms and instructions are available online at 【44†Tax.Colorado.gov/individual-income-tax-forms】. For information about obtaining an ITIN (Individual Taxpayer Identification Number), please visit the IRS website at 【45†IRS.gov/individuals/individual-taxpayer-identification-number†www.irs.gov】.
+L98: ### Calculating the credit
+L99: 
+L100: In general, the Colorado EITC a taxpayer may claim is equal to a percentage of the federal EITC the taxpayer claimed and was allowed for the same tax year.  The percentages vary by tax year and are shown in the following table.
+L101: 
+L102: Credit Percentages
+L103: Tax Year(s)  | Credit Percentage
+L104: --- | ---
+L105: 2017-2021  | 10%
+L106: 2022  | 20%
+L107: 2023  | 50%
+L108: 2024  | 50%
+L109: 2025  | 50%
+L110: 2026 and later  | 25%
+L111: The percentages in the preceding table are also used to calculate the Colorado EITC for taxpayers who cannot claim the federal credit, but who qualify to claim the Colorado EITC using form DR 0104TN.
+L112: For tax years 2020 and later, if the taxpayer, their spouse, or any of their dependents did not have an SSN that is valid for employment, and therefore could not claim the federal EITC, the Colorado EITC is equal to a percentage of the federal EITC the taxpayer would have been allowed, but for the fact that the taxpayer, their spouse, or one or more of their dependents do not have an SSN that is valid for employment.
+L113: For tax years 2022 and later, if the taxpayer was under age 25 at the end of the tax year and did not have a qualifying child, and therefore could not claim the federal EITC, the Colorado EITC is equal to a percentage of the federal EITC the taxpayer would have been allowed under the minimum age requirements in section 32(n)(1) of the Internal Revenue Code.
+L114: ### Refundability
+L115: 
+L116: If the allowable Colorado EITC exceeds the tax otherwise due, the difference will be refunded to the taxpayer.
+L117: ### Part-year residents
+L118: The Colorado EITC a part-year resident may claim must be apportioned with the same percentage that is used to calculate their Colorado income tax on their Part-Year Resident/Nonresident Tax Calculation Schedule (DR 0104PN).
+L119: After calculating the Colorado EITC they would have been eligible for as a full year resident, as described earlier in this publication, a part-year resident must multiply the credit by the apportionment percentage (not to exceed 100%) from line 34 of their Part-Year Resident/Nonresident Tax Calculation Schedule (DR 0104PN).
+L120: ### Effect on other public assistance
+L121: 
+L122: In determining an individual’s eligibility for any other public or medical assistance benefits authorized under state law or under any other publicly funded programs, the Colorado EITC is not considered to be income or resources.
+L123: ### Additional resources
+L124: 
+L125: The following is a list of statutes, regulations, forms, and guidance pertaining to the Colorado EITC. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals with specific questions should consult their tax advisors.
+L126: ### Statutes and regulations
+L127: 
+L128:   * § 39-22-123.5, C.R.S. Earned income tax credit.
+L129:   * Rule 39-22-123.5. Earned income tax credit.
+L130:   * 26 U.S.C. § 32. Earned income.
+L131:   * 26 C.F.R. § 1.32-2. Earned income credit for taxable years beginning after December 31, 1978.
+L132: ### Forms and guidance
+L133:   * 【46†Tax.Colorado.gov】
+L134:   * 【44†Tax.Colorado.gov/individual-income-tax-forms】
+L135:   * 【41†Colorado Individual Income Tax Guide】
+L136:   * 【47†Colorado Individual Credit Schedule】 (DR 0104CR)
+L137:   * 【43†Colorado Earned Income Tax Credit for ITIN Filers Schedule】 (DR 0104TN)
+L138:   * 【48†IRS.gov/credits-deductions/individuals/earned-income-tax-credit-eitc†www.irs.gov】
+L139:   * 【49†Form 1040 and 1040-SR Instructions †www.irs.gov】
+L140:   * 【50†IRS Publication 596, Earned Income Credit (EIC)†www.irs.gov】
+L141:   * 【51†IRS Publication 3524, EITC Eligibility Checklist†www.irs.gov】

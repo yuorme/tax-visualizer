@@ -1,0 +1,181 @@
+Title: Colorado qualifying charitable contribution subtraction
+URL: https://tax.colorado.gov/income-tax-topics-charitable-contributions
+Fetched: 2026-12-02
+Extraction: web tool official text after direct fetch-source HTTP403. No original-response hash asserted; pins hash these bytes.
+
+Income Tax Topics: Charitable Contributions | Department of Revenue - Taxation (https://tax.colorado.gov/income-tax-topics-charitable-contributions)
+citeturn42view0 [wordlim: 200] Crawled: today; Content type: text/html; Source: open({"ref_id":"https://tax.colorado.gov/income-tax-topics-charitable-contributions","lineno":null}); Total lines: 172
+L0: 【0†Skip to main content】 【1†iframe†www.googletagmanager.com】
+L1: 
+L2: 【2†Image】 【3†Image】
+L3: 
+L4: Search [Input] 【2†Image: Search】
+L5: 
+L6: [Button: Menu]
+L7: 
+L8: Languages
+L9: 
+L10:   * 【4†English】
+L11:   * 【4†Español (Spanish)】
+L12:   * 【4†አማርኛ (Amharic)】
+L13:   * 【4†العربية (Arabic)】
+L14:   * 【4†简体中文 (Chinese, Simplified)】
+L15:   * 【4†Français (French)】
+L16:   * 【4†Deutsch (German)】
+L17:   * 【4†한국어 (Korean)】
+L18:   * 【4†Русский (Russian)】
+L19:   * 【4†Tagalog (Tagalog)】
+L20:   * 【4†Tiếng Việt (Vietnamese)】
+L21: 
+L22: 【5†Image: Close main menu】
+L23:   * Individuals
+L24:     * 【6†All resources for individuals】
+L25:     * 【7†Where's my refund?】
+L26:     * 【8†TABOR】
+L27:     * 【9†File income taxes】
+L28:     * 【10†Payments】
+L29:     * 【11†I got a letter in the mail】
+L30:     * 【12†Credits & Rebates】
+L31:     * 【13†Estates & Trusts】
+L32:     * 【14†Severance Tax】
+L33:     * 【15†Consumer Use Tax】
+L34:     * 【16†Charities & Nonprofits】
+L35:     * 【17†Tax Fraud Prevention】
+L36:   * Businesses
+L37:     * 【18†Businesses】
+L38:     * 【19†Start a business in Colorado】
+L39:     * 【20†Sales & Use Tax】
+L40:     * 【21†Business Income Tax】
+L41:     * 【22†Withholding Tax】
+L42:     * 【23†Excise Taxes】
+L43:     * 【16†Charities & Nonprofits】
+L44:     * 【24†SALT Parity】
+L45:     * 【11†I got a letter in the mail】
+L46:     * 【19†New Business】
+L47:   * Learning & Guidance
+L48:     * 【25†All Training Materials】
+L49:     * 【26†Individual income tax help】
+L50:     * 【27†Online services assistance】
+L51:     * 【28†Sales & Use tax questions】
+L52:     * 【29†Employee wage withholding guidance】
+L53:     * 【30†Special event sales tax information】
+L54:     * 【31†Resources for tax professionals】
+L55:     * 【32†Tax Guidance Publications】
+L56:     * 【33†Tax Help Videos】
+L57:     * 【34†Tax Tips】
+L58:     * 【35†Webinars】
+L59:   * 【36†Forms】
+L60:   * 【37†Tax Newsroom】
+L61:   * 【38†Contact Us】
+L62: # Income Tax Topics: Charitable Contributions
+L63: 
+L64: 【39†Download Income Tax Topics: Charitable Contributions】
+L65: 
+L66: Revised November 2026
+L67: 
+L68: Any individual who claims the basic standard deduction on their federal income tax return and is therefore unable to claim a federal itemized deduction for charitable contributions can claim a subtraction on their Colorado return for a portion of any qualifying charitable contributions they make during the tax year.
+L69: This publication is designed to provide general guidance regarding the charitable contribution subtraction and is intended to supplement guidance provided in the 【40†Colorado Individual Income Tax Guide】. Nothing in this publication modifies or is intended to modify the requirements of Colorado’s statutes and regulations. Taxpayers are encouraged to consult their tax advisors for guidance regarding specific situations.
+L70: ## Eligible taxpayers
+L71: 
+L72: The charitable contribution subtraction is allowed only to taxpayers who satisfy all three of the following requirements:
+L73: 
+L74:   1. The taxpayer must be either an individual or two individuals filing a joint return;
+L75:   2. The taxpayer must have claimed the standard deduction, instead of itemized deductions, on their federal income tax return for the tax year; and
+L76:   3. The taxpayer must have made qualifying charitable contributions during the tax year.
+L77: A taxpayer who satisfies all of these requirements can claim the charitable contribution subtraction, even if the taxpayer has claimed a charitable contribution deduction on line 12f of their federal Form 1040 or Form 1040-SR for tax year 2026.
+L78: ### Taxpayers who cannot claim the subtraction
+L79: 
+L80: Taxpayers cannot claim the charitable contribution subtraction if they claim itemized deductions on Schedule A of their federal Form 1040 or Form 1040-SR. Anyone who claims itemized deductions on Schedule A of their federal return cannot claim any charitable contribution subtraction on their Colorado return.
+L81: Additionally, the charitable contribution subtraction cannot be claimed by any taxpayer who is not allowed to claim a standard deduction on their federal return. Taxpayers who cannot claim a federal standard deduction and therefore cannot claim the charitable contribution subtraction include, but are not limited to:
+L82:   * taxpayers who can be claimed as a dependent by another taxpayer;
+L83:   * married individuals filing separate returns if either spouse claims itemized deductions;
+L84:   * non-resident alien individuals;
+L85:   * individuals who file a federal tax return for a period of less than 12 months in order to change their annual accounting period;
+L86:   * estates, trusts, corporations and other legal entities.
+L87: ## Qualifying charitable contributions
+L88: 
+L89: A contribution must meet the qualifications applicable to the federal charitable contribution deduction in order to be eligible for the charitable contribution subtraction. Contributions of both money and property can qualify for the subtraction, but the contribution must be made to a qualified organization to be eligible for the subtraction. Examples of qualified and nonqualified organizations are listed below.
+L90: Certain rules and limitations relating to the subtraction are discussed below. Please see 【41†IRS Publication 526†www.irs.gov】 for additional information regarding qualifications.
+L91: ### Non-monetary contributions of property
+L92: Non-monetary contributions of property made to qualified organizations are generally eligible for the charitable contribution subtraction. However, contributions of clothing and household items qualify for the subtraction only if either the items are in good used condition or better or the item of clothing or household item is valued at more than $500 by a qualified appraisal. Please see IRS Publication 526 for additional information regarding qualified appraisals.
+L93: ### Contributions from which you benefit
+L94: 
+L95: A taxpayer who receives or expects to receive a financial or economic benefit as a result of making a contribution cannot claim the subtraction for any part of the contribution that represents the value of the benefit they receive. The allowable subtraction for contributions that exceed the amount of benefit the taxpayer receives in return is discussed later in this publication.
+L96: ### Certain non-qualifying contributions
+L97: The Colorado charitable contribution subtraction cannot be claimed for any contribution that does not qualify for the federal charitable contribution deduction. Qualified charitable distributions and contributions of services are two types of nonqualifying contributions and are discussed briefly below. For additional information about non-qualifying contributions, please see the section titled “Contributions You Can’t Deduct” in 【41†IRS Publication 526†www.irs.gov】.
+L98: #### Qualified charitable distributions
+L99: 
+L100: Qualified charitable distributions, made directly by the trustee of an individual retirement arrangement (IRA), that are excluded from federal taxable income do not qualify for the subtraction. Please see 【41†IRS Publication 526†www.irs.gov】 for additional information about qualified charitable distributions.
+L101: 
+L102: #### Contributions of services
+L103: 
+L104: Contributions of services do not qualify for the subtraction.
+L105: ## Qualified organizations
+L106: 
+L107: Contributions made to the following types of organizations will generally qualify for the charitable contribution subtraction:
+L108: 
+L109:   * Religious organizations including churches, temples, synagogues, or mosques;
+L110:   * Nonprofit charitable organizations;
+L111:   * Nonprofit educational organizations; and
+L112:   * Nonprofit hospitals and medical research organizations.
+L113: This is not an exhaustive list of qualified organizations. Qualified organizations can be verified online at 【42†IRS.gov/TEOS†www.irs.gov】. Please see 【41†IRS Publication 526†www.irs.gov】 for additional information regarding qualified organizations.
+L114: ### Nonqualified organizations
+L115: 
+L116: Contributions made to the following types of organizations generally do not qualify for the charitable contribution subtraction:
+L117:   * Civic leagues, social and sports clubs, labor unions, and chambers of commerce;
+L118:   * Foreign organizations (except certain Canadian, Israeli, and Mexican charities);
+L119:   * Groups that are run for personal profit;
+L120:   * Groups whose purpose is to lobby for legislative changes;
+L121:   * Homeowners’ associations; and
+L122:   * Political groups or candidates for public office.
+L123: This is not an exhaustive list of nonqualified organizations. Please see IRS Publication 526 for additional information regarding qualified and nonqualified organizations.
+L124: ## Calculating the allowable subtraction
+L125: In general, the charitable contribution subtraction is calculated by subtracting $500 from the total amount of qualifying contributions made by the taxpayer during the tax year. For example, if a taxpayer who is eligible to take the charitable contribution subtraction made qualifying contributions totaling $1,200 during the tax year, the taxpayer could claim a charitable contribution subtraction of $700. However, there are a variety of other federal rules that may affect the calculation of the subtraction.
+L126: Some of these rules are described below. Additional information regarding these rules can be found in 【41†IRS Publication 526†www.irs.gov】.
+L127: ### Contributions from which you benefit
+L128: If a taxpayer receives a benefit as a result of making a contribution to a qualified organization, only the amount of the contribution that is more than the value of the benefit received may qualify for the subtraction. If a taxpayer pays more than fair market value to a qualified organization for goods or services, the excess may be a charitable contribution. For the excess amount to qualify, the taxpayer must pay it with the intent to make a charitable contribution.
+L129: #### Contributions that qualify for tax credits
+L130: In general, if a taxpayer who makes a charitable contribution receives or expects to receive a state or local tax credit as a result of the contribution, then the amount that is eligible for the subtraction is reduced by the amount of the credit, even if the taxpayer cannot claim the credit in the tax year. The required reduction does not apply if the state or local tax credit allowed for the contribution is 15% or less of the contribution.
+L131: State tax credits that may reduce the amount of the contribution that is eligible for subtraction include, but are not limited to, the child care contribution credit and the enterprise zone contribution credit. Please see the example later in this publication for an illustration of the application of this rule.
+L132: ### Valuing contributions of property
+L133: For non-monetary contributions of property, the amount of the charitable contribution is generally the fair market value of the property at the time of the contribution, not the original cost of the property. The fair market value of used clothing and household goods is usually far less than what was paid for them when they were new and is determined by the price the used item would sell for in a consignment store or thrift shop.
+L134: Please see 【43†IRS Publication 561†www.irs.gov】 for guidance in valuing donated property.
+L135: A subtraction claimed in excess of $5,000 for a noncash charitable contribution of one item or a group of similar items generally requires an appraisal.
+L136: ### Limitation based on adjusted gross income
+L137: 
+L138: The allowable amount of the charitable contribution subtraction is subject to the same limitations as the federal charitable contribution deduction. In general, the federal deduction is limited to a percentage of the taxpayer’s adjusted gross income (AGI Please see 【41†IRS Publication 526†www.irs.gov】 for additional information regarding these limits.
+L139: ### 0.5% floor
+L140: 
+L141: For tax years 2026 and later, based on federal law, a 0.5% floor applies in determining the allowable subtraction. In general, a taxpayer’s qualifying charitable contributions are only that portion of their otherwise eligible contributions that exceed 0.5% of their adjusted gross income. Please see the example later in this publication for an illustration of the application of this rule.
+L142: ### Example
+L143: 
+L144: An individual makes two charitable contributions of $10,000 each (totaling $20,000) that meet the requirements for deduction under federal law. However, the individual does not claim itemized deductions on their federal income tax return and is therefore eligible to claim the Colorado charitable contribution subtraction.
+L145: The first $10,000 charitable contribution also qualifies for a $5,000 child care contribution credit. Consequently, the amount that is eligible for the subtraction is reduced by the amount of the credit. Only the $5,000 net contribution that remains after deducting the $5,000 credit may be eligible for the subtraction.
+L146: The second $10,000 charitable contribution qualifies for a $2,500 enterprise zone contribution credit. Consequently, the amount that is eligible for the subtraction is reduced by the amount of the credit. Only the $7,500 net contribution that remains after deducting the $2,500 credit may be eligible for the subtraction.
+L147: The individual’s net contributions that may be eligible for subtraction total $12,500 ($5,000 plus $7,500).
+L148: The individual’s adjusted gross income is $500,000, resulting in a $2,500 floor ($500,000 times 0.5%). This $2,500 floor must be deducted from the individual’s $12,500 net contributions, resulting in $10,000. The allowable subtraction is determined by deducting $500, as required by Colorado law, from their $10,000 in qualifying charitable contributions. Therefore, the individual’s allowable qualifying charitable contribution subtraction is $9,500.
+L149: ### No carryforward of excess subtraction
+L150: Any excess charitable contributions that cannot be subtracted because of the limitations discussed above cannot be carried forward or carried back and subtracted on any subsequent or prior Colorado income tax return. Additionally, if the charitable contribution deduction a taxpayer claims on their federal return is limited, the taxpayer cannot claim a charitable contribution subtraction on their Colorado return for the current year, prior year, or subsequent year for the excess contributions.
+L151: ## Claiming the subtraction
+L152: Eligible taxpayers who make qualifying charitable contributions can claim the charitable contribution subtraction by entering the appropriate amount on the applicable line (“Qualifying Charitable Contribution”) of 【44†form DR 0104AD, Subtractions from Income Schedule】. Any charitable contribution subtraction claimed by a part-year resident or nonresident on form DR 0104AD is not entered on the subtractions line on 【45†form DR 0104PN, Part-Year Resident/Nonresident Calculation Schedule】.
+L153: ### Substantiation requirements
+L154: Taxpayers claiming the charitable contribution subtraction must retain records sufficient to verify any contributions for which the subtraction was claimed. Additionally, taxpayers may be required to submit documentation with their Colorado return, including, for example, a completed 【46†IRS Form 8283†www.irs.gov】, depending on the amount of their cash and noncash contributions.
+L155: Please see the substantiation requirements in 【41†IRS Publication 526†www.irs.gov】 and the instructions for Colorado form DR 0104AD and 【47†IRS Schedule A†www.irs.gov】 for additional information.
+L156: ## Additional Resources
+L157: 
+L158: The following is a list of statutes, regulations, forms, and guidance pertaining to the charitable contribution subtraction. This list is not, and is not intended to be, an exhaustive list of authorities that govern the tax treatment of every situation. Individuals and businesses with specific questions should consult their tax advisors.
+L159: ### Statutes and regulations
+L160: 
+L161:   * § 39-22-104, C.R.S. Income tax imposed on individuals.
+L162:   * Rule 39-22-104(4)(m). Charitable contribution subtraction.
+L163:   * Rule 39-22-110. Apportionment of tax for part-year residents and nonresident individuals.
+L164:   * 26 U.S.C. § 170. Charitable contributions.
+L165:   * 26 C.F.R. §§ 1.170A-1 through 1.170A-18.
+L166: ### Forms and guidance
+L167: 
+L168:   * 【48†Tax.Colorado.gov 】
+L169:   * 【49†Subtractions from Income Schedule (DR 0104AD)】
+L170:   * 【41†IRS Publication 526†www.irs.gov】
+L171:   * 【43†IRS Publication 561†www.irs.gov】
+
+
