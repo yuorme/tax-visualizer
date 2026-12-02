@@ -67,7 +67,7 @@ When one issue needs another's unmerged work, branch from that branch (stacked),
 (GitHub retargets it to `main` when the parent merges), and say so in "Blocked by".
 
 Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
-collector), each owning its own files on its own branch and reviewed on its own; group a large set's
+collector), each owning its own files, branch and draft pull request, reviewed on its own; group a large set's
 jurisdictions into one milestone per region (Milestone 10 retro). The federal collector merges the reviewed branches
 when they finish, then writes the reference tests, captures the golden results and opens the one pull request
 that gets the full review. Collectors cache what they read with
