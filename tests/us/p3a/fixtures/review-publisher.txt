@@ -1,0 +1,17 @@
+Synthetic P3a review regression extract — repository test authors, not production data.
+Original local fixture extension: Vintage 2025 county-specific places a=34 and b=33; county remainder=33.
+Review local county population=100, Vintage 2025 city population=70; old block city=50 and outside=50.
+Single worker benchmark=75000, city gross-wage rate=1%; city liability=750, weighted contribution=0.70%.
+Overlap extension: split the current city's 70 residents using old district block weights 2:1 -> 47,23.
+County-place crossing test: county one pop=60 has city part=40; county two pop=40 has city part=30.
+Unequal fee/credit test: gross tax 750 plus 80 fee less 30 credit=800; a credit of 1000 floors at zero.
+Refund test: replace first original clothing cost 105 with -105; weighted clothing=800, food=520, total=1320.
+Bounds test: all interview observations have weight=1, factor=1, tax=5%.
+Income -100, family 1, cost 105; income 10000, family 1, cost 315.
+Income 10000, family 2, cost 630; income 19999, family 2, cost 840.
+Income 10000, family 3, cost 945; income 20000, family 1, cost 1260.
+Income [0,19999], family [1,1]: spending=200; family [2,2]: spending=700.
+Income [20000,open], family [1,open]: spending=1200.
+IRS first cell income [0,19999]: AL 600 at 5%, AZ 900 at 10%; populations 1 and 3 -> 9750.
+IRS second cell income [20000,open]: AL 1200 at 5%, AZ 3000 at 10% -> 28500.
+All current population and IRS sources use 2025; old block source is 2020.

@@ -1,0 +1,57 @@
+Title: ACS one-year housing variable definitions
+Publisher: US Census Bureau
+Vintage: 2025
+Retrieved: 2026-12-02
+Extraction: selected _001E variable metadata; no numeric state estimates
+
+URL: https://api.census.gov/data/2025/acs/acs1/groups/B25090.json
+Publisher response SHA-256: c53a7da7009eda48a17432208203a49c8644cf85ecd7f50dfc57466abc8f7f73
+{
+  "variable": "B25090_001E",
+  "label": "Estimate!!Aggregate real estate taxes paid (dollars):",
+  "concept": "Mortgage Status by Aggregate Real Estate Taxes Paid (Dollars)",
+  "predicateType": "int",
+  "group": "B25090",
+  "limit": 0,
+  "predicateOnly": true,
+  "universe": "Owner-occupied housing units"
+}
+
+URL: https://api.census.gov/data/2025/acs/acs1/groups/B25082.json
+Publisher response SHA-256: 7bafda06d84e2c89761322220ef2a4e1e5b95c94ec25995edd029fe66872bf26
+{
+  "variable": "B25082_001E",
+  "label": "Estimate!!Aggregate value (dollars):",
+  "concept": "Aggregate Value (Dollars) by Mortgage Status",
+  "predicateType": "int",
+  "group": "B25082",
+  "limit": 0,
+  "predicateOnly": true,
+  "universe": "Owner-occupied housing units"
+}
+
+URL: https://api.census.gov/data/2025/acs/acs1/groups/B25077.json
+Publisher response SHA-256: e6015369f4190aab95cc54aeb44c5d0a117c2563613e5f3a1947632e435b62e5
+{
+  "variable": "B25077_001E",
+  "label": "Estimate!!Median value (dollars)",
+  "concept": "Median Value (Dollars)",
+  "predicateType": "int",
+  "group": "B25077",
+  "limit": 0,
+  "predicateOnly": true,
+  "universe": "Owner-occupied housing units"
+}
+
+URL: https://api.census.gov/data/2025/acs/acs1/groups/B25064.json
+Publisher response SHA-256: a69890f848712be40cc8f9e2494b209cf550308e8bf64ad75b1128b2ad3f3e72
+{
+  "variable": "B25064_001E",
+  "label": "Estimate!!Median gross rent",
+  "concept": "Median Gross Rent (Dollars)",
+  "predicateType": "int",
+  "group": "B25064",
+  "limit": 0,
+  "predicateOnly": true,
+  "universe": "Renter-occupied housing units paying cash rent"
+}

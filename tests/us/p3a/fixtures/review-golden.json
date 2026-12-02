@@ -1,0 +1,16 @@
+{
+  "local": {
+    "populations": [70, 30],
+    "cityPercent": 0.7,
+    "overlapPopulations": [47, 23, 30],
+    "feeAndCreditTax": 800
+  },
+  "alaska": {
+    "refundClothing": 800,
+    "refundTotal": 1320,
+    "boundedCells": [200, 700, 1200]
+  },
+  "irs": {
+    "fallbackRows": [9750, 28500]
+  }
+}

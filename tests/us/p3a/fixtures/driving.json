@@ -1,0 +1,63 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TX",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic hand-worked P3a fixture; not production data",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2024",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "publisher.txt",
+      "sha256": "36baa694e20d6869cd10738fe96845d18d1d479e891b2c8292e79dc48027d9fd"
+    }
+  ],
+  "vm2Source": "fixture",
+  "vm4Source": "fixture",
+  "driversSource": "fixture",
+  "licensedDrivers": 100,
+  "roads": [
+    {
+      "id": "rural-interstate",
+      "millionVehicleMiles": 1,
+      "carPercent": 40,
+      "lightTruckPercent": 20
+    },
+    {
+      "id": "rural-other-arterials",
+      "millionVehicleMiles": 0,
+      "carPercent": null,
+      "lightTruckPercent": null
+    },
+    {
+      "id": "rural-other",
+      "millionVehicleMiles": 0,
+      "carPercent": null,
+      "lightTruckPercent": null
+    },
+    {
+      "id": "urban-interstate",
+      "millionVehicleMiles": 0,
+      "carPercent": null,
+      "lightTruckPercent": null
+    },
+    {
+      "id": "urban-other-arterials",
+      "millionVehicleMiles": 0,
+      "carPercent": null,
+      "lightTruckPercent": null
+    },
+    {
+      "id": "urban-other",
+      "millionVehicleMiles": 2,
+      "carPercent": 50,
+      "lightTruckPercent": 30
+    }
+  ]
+}

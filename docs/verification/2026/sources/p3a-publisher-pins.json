@@ -1,0 +1,48 @@
+{
+  "p3a-irs-2025": {
+    "url": "https://www.irs.gov/instructions/i1040sca",
+    "vintage": "2025",
+    "publisher": "Internal Revenue Service",
+    "path": "p3a-irs-2025.txt",
+    "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+  },
+  "p3a-fhwa-vm2-2024": {
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm",
+    "vintage": "2024",
+    "publisher": "Federal Highway Administration",
+    "path": "p3a-fhwa-vm2-2024.txt",
+    "sha256": "570452f5b13794de398132b2d1f2bdebaeee002a50950b9942f27126f7a1cba1"
+  },
+  "p3a-fhwa-vm4-2024": {
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm",
+    "vintage": "2024",
+    "publisher": "Federal Highway Administration",
+    "path": "p3a-fhwa-vm4-2024.txt",
+    "sha256": "1c9453734940bc139cba35d650da0b10a8e5cf25814a0e8052abd5ff9b2d6b76"
+  },
+  "p3a-fhwa-drivers-2024": {
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm",
+    "vintage": "2024",
+    "publisher": "Federal Highway Administration",
+    "path": "p3a-fhwa-drivers-2024.txt",
+    "sha256": "b8704a67450667eaf24e06103abd16a92e1091305080ec0677702c745596a7f9"
+  },
+  "p3a-bls-method": {
+    "url": "https://www.bls.gov/cex/pumd-getting-started-guide.htm",
+    "vintage": "methodology retrieved 2026-12-02",
+    "publisher": "Bureau of Labor Statistics",
+    "path": "p3a-bls-method.txt",
+    "sha256": "9a2f23504fbc8965d5247bd414601305c6bc15307ece73f09114c518f4b0ffa1"
+  },
+  "p3a-census-relationships": {
+    "url": "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html",
+    "vintage": "2020 boundaries",
+    "publisher": "US Census Bureau",
+    "path": "p3a-census-relationships.txt",
+    "sha256": "a76bdc3f6aa0850b047f55d1080b9e9d5c2e99765a249ae2305ab3c844179db8"
+  },
+  "p3a-acs-definitions": {
+    "path": "p3a-acs-definitions.txt",
+    "sha256": "fcd01fd3863866f4e4de5b20403fc84f2b962252dadee9d8860c181a062c7697"
+  }
+}

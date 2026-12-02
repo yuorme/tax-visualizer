@@ -1,0 +1,206 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TX",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic hand-worked P3a fixture; not production data",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "fixture-places": {
+      "label": "Synthetic current place counts for the original local fixture",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "publisher.txt",
+      "sha256": "36baa694e20d6869cd10738fe96845d18d1d479e891b2c8292e79dc48027d9fd"
+    },
+    {
+      "source": "fixture-places",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "fixture"
+  },
+  "populationSource": "fixture",
+  "statePopulation": 100,
+  "counties": [
+    {
+      "id": "county-one",
+      "residents": 100,
+      "blocksSource": "fixture",
+      "blocks": [
+        {
+          "id": "0",
+          "residents": 1
+        },
+        {
+          "id": "1",
+          "residents": 1
+        },
+        {
+          "id": "2",
+          "residents": 1
+        }
+      ],
+      "areas": [
+        {
+          "id": "area-a",
+          "blockIds": ["0"],
+          "levyKeys": ["county", "city", "district", "above"]
+        },
+        {
+          "id": "area-b",
+          "blockIds": ["1"],
+          "levyKeys": ["county"]
+        },
+        {
+          "id": "area-c",
+          "blockIds": ["2"],
+          "levyKeys": [],
+          "noLevySource": "fixture"
+        }
+      ],
+      "places": []
+    }
+  ],
+  "levies": [
+    {
+      "key": "county",
+      "id": "county",
+      "component": "county",
+      "source": "fixture",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Synthetic state-taxable-income benchmark worksheet"
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 60000,
+        "baseSource": "fixture",
+        "baseDerivation": "Synthetic independently supplied benchmark base; see publisher.txt.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          },
+          {
+            "from": 30000,
+            "rateFraction": 0.02
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "city",
+      "id": "city",
+      "component": "city",
+      "source": "fixture",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Synthetic gross-wages benchmark worksheet"
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "fixture",
+        "baseDerivation": "Synthetic independently supplied benchmark base; see publisher.txt.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 50,
+        "nonrefundableCredit": 50
+      }
+    },
+    {
+      "key": "district",
+      "id": "district",
+      "component": "city",
+      "source": "fixture",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-income-tax",
+        "definition": "Synthetic state-income-tax benchmark worksheet"
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 2000,
+        "baseSource": "fixture",
+        "baseDerivation": "Synthetic independently supplied benchmark base; see publisher.txt.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.1
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "above",
+      "id": "above",
+      "component": "city",
+      "source": "fixture",
+      "onlyAboveBenchmark": true,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Synthetic gross-wages benchmark worksheet"
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "fixture",
+        "baseDerivation": "Synthetic independently supplied benchmark base; see publisher.txt.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0
+          },
+          {
+            "from": 100000,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    }
+  ]
+}
