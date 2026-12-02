@@ -1,0 +1,596 @@
+Title: Summary of New Brunswick Tax Expenditures - 2024
+URL: https://www2.gnb.ca/content/dam/gnb/Departments/fin/pdf/Taxes-Impots/summary-nb-tax-expenditures-2024.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 72401259ed070f9bbc3f551bb0f72f9cd06ef621355befab70cdbc258ec70f8c
+Publication date modified: 2025-12-18
+PDF pages: all 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+Summary of
+New Brunswick
+Tax Expenditures – 2024
+Finance and Treasury Board
+December 2025
+
+--- PDF page 2 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+Summary of New Brunswick Tax Expenditures – 2024
+Published by:
+Department of Finance and Treasury Board
+Government of New Brunswick
+P.O. Box 6000
+Fredericton, New Brunswick
+E3B 5H1
+Canada
+Internet: www.gnb.ca/finance
+Contact us: NBTax@gnb.ca
+December 2025
+Translation:
+Translation Bureau, Service New Brunswick
+ISBN 978-1-4605-4240-8
+ISSN 2562-9476
+Think Recycling!
+
+--- PDF page 3 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+1
+Introduction
+This document reports the estimated cost of features of the provincial tax system in terms of
+forgone provincial revenues. Specifically, it reports on New Brunswick tax expenditures, providing
+a brief description of each measure; its objective; historical information; other considerations; and
+the estimated cost of each.
+There are interactions between various provisions of the tax system, particularly in the area of
+income taxation. The forgone revenue for each tax expenditure item has been estimated based
+on the assumption that other provisions of the tax system remain unchanged. Since there is
+interaction between personal income tax credits, for example, elimination of one would leave
+some tax filers more room to claim other unused credits or tax reductions. Such interactions are
+accounted for in the report. However, if changes to tax credits were considered, the impact on
+provincial revenue may differ based on factors such as timing, what changes are occurring, and
+potential implications on other revenue. For these reasons, the costs of each individual item are
+not additive to provide an overall cost of New Brunswick’s tax expenditures.
+Tax expenditures can help achieve social and/or economic benefits. In large part, the primary
+beneficiaries of tax expenditures are individuals, including low-income and seniors.
+These broadly defined tax expenditures are presented as follows:
+• New Brunswick’s “individual” tax expenditures, including tax credits, rebates, exemptions, and
+relief programs provided to individuals.
+• New Brunswick’s “business” tax expenditures, including tax credits, rebates, and exemptions
+that benefit businesses.
+• New Brunswick’s “other” tax expenditures, including exemptions, and rebates provided to non-
+profit organizations, institutions or municipalities.
+Changes to Tax Expenditures Since the 2023 Edition
+Personal Income Tax
+Legislation was introduced to allow qualified individuals to claim a provincial non-refundable tax
+credit for volunteer firefighters and search and rescue volunteers beginning in the 2024 taxation
+year.
+The New Brunswick Low-Income Seniors’ Benefit was increased from $400 to $600 for the 2023
+and 2024 taxation years. For 2025 and subsequent taxation years the benefit amount will be
+annually indexed to the Consumer Price Index.
+Real Property Tax
+The Housing Development Incentive Program aims to encourage the development of new rental
+housing units. First effective for the 2023 property tax year, the program consists of phasing in
+assessment values on newly constructed apartment buildings with two or more units and existing
+buildings being repurposed to increase rental units. The program phases-in the assessment value
+over three years: at 33 per cent in the first year, 66 per cent in the second year and 100 per cent
+in year three.
+
+--- PDF page 4 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+2
+Key Terminology
+Credit – non-refundable: An amount subtracted from tax payable. Non-refundable tax credits
+can only be used to reduce taxes payable, providing relief against taxes paid previously or
+currently owing. If tax credits are greater than taxes payable, there are no additional amounts
+returned to the taxpayer. With a non-refundable tax credit, the taxpayer must have tax payable to
+receive the credit; if there is no tax payable the taxpayer will not receive any portion of the non-
+refundable credit. Example: if a taxpayer has a $2,000 non-refundable tax credit and their tax
+payable is $1,500, then the value of the credit they will receive is $1,500 (amount of taxes
+payable).
+Credit – refundable: With a refundable tax credit, taxpayers receive the full value of the credit
+regardless of the amount of taxes payable. With a refundable tax credit, if the value of the tax
+credit is greater than the amount of tax payable, the balance is paid to the taxpayer. Example: if
+a taxpayer has a $2,000 refundable tax credit and their income tax payable is $1,500, then the
+value of the refundable credit they will receive is $2,000 ($1,500 subtracted from tax payable, and
+$500 paid to the taxpayer). Under accounting rules, refundable tax credits are often reported as
+provincial spending programs given their nature.
+Deduction: An amount subtracted from total income in determining net income, or from net
+income in determining taxable income. (Note: Under the Canada-New Brunswick Tax Collection
+Agreement, the federal government determines “taxable income”, so New Brunswick does not
+have the ability to use deductions for income tax purposes).
+Deferral: Refers to instances where a taxpayer can delay paying taxes (all or a portion) to some
+future period.
+Exemption: The non-taxation of certain taxpayers, income, gains or goods and services. Note:
+under the Canada-New Brunswick Tax Collection Agreement, the federal government determines
+“taxable income,” so New Brunswick does not have the ability to use exemptions for income tax
+purposes. The federal government also administers the province’s Harmonized Sales Tax and
+defines the common tax base.
+Rebate and refund: An amount of tax paid that is refunded to the taxpayer.
+
+--- PDF page 5 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+3
+New Brunswick Tax Expenditures: Individuals
+Property Tax Programs
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Property Tax Deferral
+Program for Seniors
+2012 To provide property tax relief to senior
+homeowners and help them stay in their
+own homes longer.
+2024 $138,776
+Property Tax Allowance 1994 To provide property tax relief to low-income
+homeowners on their principal residence
+(owner-occupied residential property).
+2024 $4,184,297
+Residential Property Tax
+Credit
+MEANS TO IMPLEMENT
+ZERO-RATE AS
+LEGISLATED
+Between 1975
+and 1978
+To provide property tax relief to
+homeowners and encourage home
+ownership.
+2024 $275,240,531
+Harmonized Sales Tax (HST) Programs
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Tax Rebate for Specially
+Equipped Vehicles for the
+Disabled
+1997 To provide tax relief on vehicles specially
+equipped with devices that enable access by
+a wheelchair or scooter, or auxiliary driving
+controls that are used to facilitate the
+operation of the vehicle by a disabled
+individual.
+2023-2024 $49,080
+HST Rebate on Books 1997 To support literacy and education in the
+province by providing tax relief on book
+purchases.
+2024 $5,145,000
+
+--- PDF page 6 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+4
+New Brunswick Tax Expenditures: Individuals
+Personal Income Tax Programs
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+New Brunswick Dividend
+Tax Credit
+BENCHMARK TAX
+SYSTEM1
+2000 To overcome the double taxation of dividend
+income in the corporate and personal
+income tax system. New Brunswick’s two-
+rate Dividend Tax Credit structure is
+designed to recognize that dividend income
+has been subject to corporate income tax at
+the general corporate income tax rate and/or
+the small business corporate income tax
+rate. This helps ensure that the tax system
+does not interfere with business structures
+or the decision to pay salaries versus
+dividends.
+2024 $128,015,879
+Foreign Tax Credit
+BENCHMARK TAX
+SYSTEM1
+2000 Foreign tax credits, at both federal and
+provincial levels, are designed to avoid
+double taxation as the income to be taxed in
+Canada has been taxed outside Canada
+already.
+2023 $4,247,151
+Low-Income Tax
+Reduction
+2001 To reduce New Brunswick tax payable for
+low-income individuals and families. Assists
+in reducing the barriers to work.
+2023 $51,955,714
+New Brunswick Child Tax
+Benefit and Working
+Income Supplement
+1997 To provide financial assistance to low-
+income families with children.
+2023-2024 $7,175,346
+School Supplement
+Program
+2011 To assist low-income families in New
+Brunswick with the cost of back-to-school
+supplies for their school aged children.
+2024 $1,246,650
+
+--- PDF page 7 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+5
+New Brunswick Tax Expenditures: Individuals
+Personal Income Tax Programs
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Political Contributions Tax
+Credit (Personal)
+2000 To encourage contributions to a registered
+provincial political party, riding association or
+independent candidate for election to the
+New Brunswick legislature.
+2023 $442,884
+Low-Income Seniors’
+Benefit
+1997 To mitigate the impact of the HST on low-
+income seniors.
+2023-2024 $31,019,600
+Seniors’ Home
+Renovation Tax Credit
+2015 To provide tax breaks to allow seniors or
+their families to renovate their homes to stay
+independent longer.
+2023 $267,828
+New Brunswick HST
+Credit
+2016 To help protect low-to-middle-income New
+Brunswickers from the increase of the
+provincial portion of the HST rate by two
+percentage points.
+2023-2024 $92,826,712
+Non-Refundable Personal Income Tax Credit Block
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Basic Personal Amount
+BENCHMARK TAX
+SYSTEM
+2000 Contributes to tax fairness by ensuring that
+no tax is paid on a basic amount of income.1
+2024 $653,572,019
+Age Amount 2000 Objectives of this measure are:
+(1) To provide income support or tax relief
+for seniors.
+(2) To achieve a social objective.1
+2024 $52,502,810
+
+--- PDF page 8 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+6
+New Brunswick Tax Expenditures: Individuals
+Non-Refundable Personal Income Tax Credit Block
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Spouse or Common-Law
+Partner Amount
+2000 Recognizes that a taxpayer whose spouse
+or common-law partner has little or no
+income has a reduced ability to pay tax
+relative to a single taxpayer with the same
+income.2
+2024 $12,701,469
+Amount for Eligible
+Dependent
+2000 Recognizes that a taxpayer without a
+spouse or common-law partner who is
+supporting a dependent has a reduced
+ability to pay tax relative to a taxpayer with
+the same income and no such dependent.1
+2024 $9,406,945
+Caregiver Amount 2000 Recognizes that individuals providing in-
+home care for elderly or infirm family
+members have reduced ability to pay tax
+compared to other taxpayers with similar
+income.2
+2024 $3,374,563
+Credit for CPP
+Contribution
+BENCHMARK TAX
+SYSTEM
+2000 Ensures a consistent treatment of Canada
+Pension Plan contributions and benefits.1
+2024 $98,246,0682
+Credit for EI Premium
+BENCHMARK TAX
+SYSTEM
+2000 Ensures a consistent treatment of
+Employment Insurance premiums and
+benefits.1
+2024 $25,093,681
+
+--- PDF page 9 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+7
+New Brunswick Tax Expenditures: Individuals
+Non-Refundable Personal Income Tax Credit Block
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Pension Income Amount 2000 Objectives of providing the pension income
+amount are:
+(1) To provide income support or tax relief.
+(2) To achieve a social objective.1
+2024 $13,664,468
+Disability Amount 2000 Improves tax fairness by recognizing the
+effect of a severe and prolonged disability on
+an individual’s ability to pay tax.1
+2024 $20,665,771
+Credit for interest Paid on
+Student Loans
+2000 Helps individuals manage their student debt
+loads by providing tax relief for interest
+payments on student loans.1
+2024 $1,558,095
+Tuition Tax Credit Reinstated for
+the 2019
+Taxation Year
+Provides students with assistance by
+recognizing post-secondary education
+costs.1
+2024 $24,982,192
+Medical Expense Credit 2000 Recognizes the effect of above-average
+medical and disability related expenses on
+the ability of an individual to pay income
+tax.1
+2024 $39,029,588
+Charitable Gifts Credit 2000 To encourage charitable gifts and
+donations.1
+2024 $35,588,162
+Volunteer Firefighters and
+Search and Rescue
+Volunteers Amount
+2024 To recognize the valuable service that
+volunteer firefighters and search and rescue
+volunteers provide and to help encourage
+recruitment and retention.
+2024 $1,092,623
+
+--- PDF page 10 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+8
+New Brunswick Tax Expenditures: Businesses
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Small Business Investor
+Tax Credit
+2003 To help provide access to equity financing
+for small businesses and lessen the reliance
+on debt financing.
+2024 $17,902,437
+Research and
+Development Tax Credit
+1994 To encourage research and development
+activity in the province.
+2023 $15,160,146
+Labour Sponsored
+Venture Capital Tax
+Credit
+1993 To encourage the availability of venture
+capital financing for small and medium-sized
+New Brunswick companies.
+2023 $16,375
+Farmland Identification
+Program (FLIP)
+1979 To encourage the continued use of farmland
+for agricultural purposes.
+2024 $7,600,000
+Property Tax Abatement
+Program for Heritage
+Properties
+2006 To support the restoration and utilization of
+designated heritage properties.
+2024 $0
+Real Property Tax
+Exemptions: Crude Oil
+Storage Tanks and
+Pipelines
+1981 To support the competitiveness of
+infrastructure that is important for economic
+development.
+2024 $597,909
+Real Property Tax
+Exemptions: Fishing
+Harbours
+1999 To support the provincial fishing industry. 2024 $135,411
+Real Property Tax
+Exemptions: Rail Right-of-
+Way, Major Cargo Ports
+and Airports
+1997 To support the financial viability of
+transportation infrastructure that is important
+for economic development and the
+competitiveness of the New Brunswick
+economy.
+2024 $6,156,056
+
+--- PDF page 11 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+9
+New Brunswick Tax Expenditures: Businesses
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Housing Development
+Incentive Program
+2023 To help encourage the development of new
+rental housing units.
+2024 $747,905
+Fuel Tax Exemption
+Program
+1932 To ensure defined off-road usage/activity is
+not subject to road-user taxes and to help
+ensure the tax competitiveness of primary
+sectors.
+2023-2024 $17,165,478
+Financial Corporation
+Capital Tax Employment
+Tax Credit
+2016 To support business service centres in the
+New Brunswick banking sector.
+2024 $5,934,981
+
+--- PDF page 12 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+10
+New Brunswick Tax Expenditures: Other
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Assessment Reduction
+Program
+1998 To provide property tax relief to those
+qualifying charitable and non-profit
+organizations which provide significant
+social benefits to individuals and
+communities.
+2024 $5,712,775
+Real Property Tax
+Exemptions: Agricultural
+Societies or Agricultural
+Fair Associations
+1967 To provide property tax relief to agricultural
+societies and fair associations which
+promote and serve the agriculture industry.
+2024 $385,752
+Real Property Tax
+Exemptions: Arenas
+1998 To provide property tax relief to arenas,
+which provide social benefits to
+communities.
+2024 $5,290,901
+Real Property Tax
+Exemptions: Churches
+1967 To provide property tax relief to churches
+and church property, which provide social
+benefits to the public.
+2024 $16,529,116
+Real Property Tax
+Exemptions: Literary, Art,
+Science and Historical
+Societies
+1967
+(Historical
+societies added
+in 1970)
+To provide property tax relief to literary, art,
+science and historical societies, institutions
+and associations, which provide tourism and
+educational benefits, as well as promote
+and preserve heritage and cultural diversity.
+2024 $1,163,719
+Real Property Tax
+Exemptions: Not-For-
+Profit, Low Rental
+Housing Accommodations
+2005 To provide property tax relief to qualifying
+not-for-profit low rental housing
+organizations and to encourage the
+provision of more affordable housing by the
+non-profit sector.
+2024 $2,351,671
+Real Property Tax
+Exemptions: Parks
+1994 To support the financial viability of parks,
+which provide social benefits to the public
+(e.g. recreation, preservation of natural
+landscape, etc.).
+2024 $28,955
+
+--- PDF page 13 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+11
+New Brunswick Tax Expenditures: Other
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Real Property Tax
+Exemptions: Universities
+1967 To provide property tax relief to the four
+publicly funded universities to help prevent
+the creation of additional barriers to quality
+post-secondary education and support the
+competitiveness of New Brunswick
+universities with similar institutions in other
+jurisdictions.
+2024 $27,689,401
+Real Property Tax
+Exemptions: Voluntary
+Fire Associations
+1971 To provide property tax relief to voluntary
+fire associations that provide social and
+security benefits to the public.
+2024 $948,538
+Real Property Tax
+Exemptions: Public
+Libraries
+2013 To provide property tax relief to public
+libraries in recognition of the important
+public service they perform.
+2024 $950,777
+HST Rebate for
+Charitable Organizations
+1997 To provide sales tax relief for charitable
+organizations in recognition of benefits
+provided to the public.
+2024 $12,498,000
+HST Rebate for
+Municipalities
+1997 To mitigate some of the impact of the HST
+on municipalities.
+2024 $40,944,000
+HST Rebate for Qualifying
+Non-Profit Organizations
+1997 To provide tax relief for, and mitigate the
+impact of, the HST on qualifying non-profit
+organizations in recognition of benefits
+provided to the public.
+2024 $3,488,000
+Research and
+Development Tax Credit
+for Universities
+1997 To support research and development
+activity at New Brunswick universities.
+2023-2024 $193,908
+
+--- PDF page 14 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+12
+New Brunswick Tax Expenditures: Other
+Tax Expenditure Implementation
+Year Objective Data Year Program Cost
+Property Tax Exemption
+for Local Government
+Transit Facilities
+2020 To provide property tax relief to local
+government transit facilities to reduce
+operational costs and promote public transit
+as a low-cost and environmentally friendly
+initiative.
+2024 $536,113
+Temporary Property Tax
+Relief Program
+2022 To help manage property tax increases due
+to rising assessments for owners of eligible
+residential rental properties (4 or more units)
+and non-residential properties.
+2024 $26,146,350
+
+--- PDF page 15 of 15 ---
+
+Summary of New Brunswick Tax Expenditures – 2024
+13
+Endnotes
+1. Defined by the federal government.
+2. Credit for CPP Contribution: From 2019 to 2023, the Canada Pension Plan (CPP) is being gradually enhanced and contributions
+under the enhanced portion will be deductible from total income. From 2024 to 2025, a second higher limit will be introduced, a
+second earnings ceiling in addition to the first earnings ceiling. The costing reflects the total program cost which includes the
+enhanced CPP cost and the CPP core contributions cost.

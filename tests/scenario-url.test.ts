@@ -110,6 +110,39 @@ test("retirement inputs round-trip for each person, keeping a birth year rather 
   assert.ok(!JSON.stringify(people).includes("age"), "people carry no derived age");
 });
 
+test("the receipt and payable-from dates round-trip independently; links from before the payable date still restore", () => {
+  const people = [blank(60000), blank(30000)];
+  const payable = { ...emptyRetirement(), birthYear: 1959, birthMonth: 1, qppStop: { year: 2025, month: 5 } };
+  const both = {
+    ...scenarioDefaults(context, 2025),
+    people,
+    adults: 2,
+    retirement: [
+      { ...payable, qppPayableFrom: { year: 2025, month: 6 } },
+      { ...payable, pensionSince: { year: 2025, month: 6 }, qppPayableFrom: { year: 2025, month: null } },
+    ],
+  };
+  const hash = scenarioHash(both, context);
+  assert.deepEqual(readScenario(hash, context), both);
+  const link = JSON.parse(new URLSearchParams(hash.slice(1)).get("retirement") ?? "null");
+  assert.deepEqual(link[0].qppPayableFrom, { year: 2025, month: 6 });
+  assert.equal(Object.hasOwn(link[0], "pensionSince"), false, "no receipt date is invented");
+  assert.deepEqual([link[1].pensionSince, link[1].qppPayableFrom], [{ year: 2025, month: 6 }, { year: 2025 }]);
+  // A link written before this field existed: every other field restores as it was, and the new date stays blank.
+  const old = `#s=1&year=2025&retirement=${encodeURIComponent(JSON.stringify([{ birthYear: 1956, birthMonth: 12, pensionSince: { year: 2021, month: 7 }, qppStop: { year: 2026, month: 3 } }]))}`;
+  assert.deepEqual(readScenario(old, context)?.retirement, [
+    {
+      ...emptyRetirement(),
+      birthYear: 1956,
+      birthMonth: 12,
+      pensionSince: { year: 2021, month: 7 },
+      qppStop: { year: 2026, month: 3 },
+    },
+  ]);
+  const unchanged = { ...scenarioDefaults(context, 2025), people: [blank(40000)], retirement: [retirement] };
+  assert.ok(!scenarioHash(unchanged, context).includes("qppPayableFrom"), "an unused payable date adds nothing");
+});
+
 test("links without retirement inputs have no retirement field and restore none", () => {
   const empty = { ...scenarioDefaults(context), retirement: [emptyRetirement()] };
   assert.equal(scenarioHash(empty, context), "#s=1&year=2026");

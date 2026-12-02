@@ -902,8 +902,8 @@
         }
       },
       "expected": {
-        "netTotal": 6274.349,
-        "benefits": 5177.12,
+        "netTotal": 6234.129,
+        "benefits": 5217.34,
         "breakdown.pensionSplit.federal.amount": 4000,
         "breakdown.pensionSplit.saving": 366,
         "list.0.ti": 54000,

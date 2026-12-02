@@ -17,7 +17,10 @@ lowIncomeReduction:
   params: {amount: 818, rate: 0.03, threshold: 22358}
   estimated: true   # 2025 figures indexed by 2%
 salesTax: {rate: 0.15, label: "15% HST"}
-propertyTax: {rate: 0.0136, city: Moncton}
+# Estimated (derived): owner-occupied Moncton pays the city's $1.3614 per $100 plus the provincial $0.0194
+# cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully
+# offset by the residential tax credit. No combined rate is published.
+propertyTax: {rate: 0.013808, city: Moncton, estimated: true}
 # NRCan also lists a Provincial Clean Fuels Adjuster here (8.0¢ a litre on gasoline): an allowance that
 # the Energy and Utilities Board builds into the regulated pump price to pass on suppliers' cost of the federal
 # Clean Fuel Regulations. It isn't a tax paid to government, so it isn't counted.
@@ -51,7 +54,10 @@ sources:
   - {"label": "2026 New Brunswick Personal Tax Credits Return", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/td1nb/td1nb-26e.pdf"}
   - {label: "CRA NB 2025 guide, claimant and transfer rules", url: "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/new-brunswick/5004-pc.html"}
   - {label: "CRA NB428 2025, reduction order and unused balance", url: "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.pdf"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of Moncton, budget information: 2026 tax rate $1.3614 per $100", url: "https://www.moncton.ca/en/budget"}
+  - {label: "New Brunswick, Summary of Tax Expenditures 2024: residential property tax credit implements the zero provincial rate on owner-occupied homes", url: "https://www2.gnb.ca/content/dam/gnb/Departments/fin/pdf/Taxes-Impots/summary-nb-tax-expenditures-2024.pdf"}
+  - {label: "New Brunswick Real Property Tax Act, s. 5(2.01)-(2.02) ($0.0194 per $100 on all real property, 2011 on)", url: "https://laws.gnb.ca/en/pdf/cs/R-2.pdf"}
+  - {label: "Service New Brunswick, Evaluation of Property Tax Assessment Methodology, p. 18 (cost of assessment 0.0194; owner-occupied credit offsets the 0.5617 provincial rate)", url: "https://www2.snb.ca/content/dam/snb/assessment/evaluation-property-tax-assessment-methodology-nb.pdf"}
   - {label: "Natural Resources Canada, Fuel Consumption Levies in Canada (provincial gasoline tax, rates as of September 2, 2026)", url: "https://natural-resources.canada.ca/domestic-international-markets/fuel-consumption-levies-canada"}
   - {label: "Statistics Canada, Canadian Vehicle Survey: Annual 2009, Tables 3-1 and 4-1 (distance per light vehicle)", url: "https://www150.statcan.gc.ca/n1/pub/53-223-x/53-223-x2009000-eng.pdf"}
 

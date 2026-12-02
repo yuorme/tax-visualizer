@@ -101,6 +101,7 @@ export function retirementEditor(selected: () => Retirement | null, change: (ent
     const stopped = (date: MonthDraft) => date.year !== null && date.month !== null;
     element("ret-cppRestart-field").hidden = !stopped(entry.cppStop);
     element("ret-qppRestart-field").hidden = !stopped(entry.qppStop);
+    element("ret-qppPayableFrom-field").hidden = !stopped(entry.qppStop); // it qualifies only a QPP stop
     for (const button of payButtons)
       button.setAttribute("aria-pressed", String((button.dataset.retPay === "month") === (entry.weights !== null)));
     months.hidden = entry.weights === null;

@@ -1,0 +1,10 @@
+Title: City of Charlottetown, Charlottetown Approves $181-Million Budget
+URL: https://www.charlottetown.ca/news/current_news/charlottetown_approves__181-_million_budget/
+Fetched: 2026-12-01
+SHA-256 of the original: unavailable (fetch-source found no text: the article body is rendered by script)
+Manual evidence extract from the official page as retrieved by the web browsing tool.
+================================================================================
+
+Posted 03/31/2025. The article states: "There will be no increase to Charlottetown's residential and commercial tax rates in the 2025-26 fiscal year."
+The article gives no cents-per-$100 figure. The 2024 municipal resident rate of $0.67 per $100 is in
+docs/verification/2024/sources/provincial-property-charlottetown.txt (Town of Stratford's 2024 comparison).

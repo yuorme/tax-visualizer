@@ -1,0 +1,120 @@
+Title: Evaluation of Property Tax Assessment Methodology in New Brunswick
+URL: https://www2.snb.ca/content/dam/snb/assessment/evaluation-property-tax-assessment-methodology-nb.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: a06d332d37d0390cb24d8a4a93575e57ad78fe093c837a48b5da092ba2a8ae68
+Publication date modified: 2026-05-12
+PDF pages: 17-19 of 264
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 17 of 264 ---
+
+15International Property Tax Institute Report for PAS/SNB
+Timetable
+2.10 IPTI considers it is helpful to set out the timetable of main events within the New Brunswick tax
+year which provides an outline of how the various participants in the property tax system interact
+and work together. IPTI’s focus is on the role of PAS, but we want to show how PAS activities tie in
+with other parts of the provincial government and with local governments. The timetable shown
+below is based on IPTI’s understanding of events from the current year.
+January
+• January is the beginning of the property tax year in New Brunswick.
+• January 1 is the “state and condition date” which is the date at which the physical
+characteristics of a property are taken into account for valuation purposes.
+• January 1 of the previous year is the “antecedent valuation date” used by PAS when
+preparing their valuations for the current tax year.
+• During the first week in January, Environment and Local Government (ELG) delivers
+approved local property tax rates to Finance and Treasury Board (FTB).
+• On the third Monday in January, PAS sends out the Property Assessment Notices to property
+owners informing them about the assessed value of their property for the tax year.
+• The Property Assessment Notice sets out:
+o the “assessed value” (i.e. real and true value) of the property (distinguishing between
+any residential and non-residential classifications) and the “assessment for taxation”. It
+is only the latter which appears on the property tax notice (i.e. bill) in due course.
+o historical assessed values of the property for the previous five years.
+o whether or not the Spike Protection Mechanism (SPM) applies to the property. The SPM
+sets a limit (10%) on the amount that the assessment for taxation of eligible properties
+can be increased from one year to another (with some exceptions).
+• The 30-day Request for Review (RfR) period opens enabling property owners to challenge
+the assessed value of their property.
+• At the same time as the Property Assessment Notices are sent out, ELG publish the relevant
+tax rates. This enables taxpayers to calculate and forecast what their property tax bill is likely
+to be.
+• From January onwards, taxpayers are likely to contact PAS – or possibly their local
+government and/or other parts of the provincial government (e.g. ELG or FTB) – to raise any
+concerns they may have with regard to their Property Assessment Notice.
+• PAS respond to RfRs by triaging them and dealing with concerns raised by property owners.
+• PAS assessors deal with a large number of calls/enquiries during January.
+• PAS also starts work on sales verification and validation; this process continues throughout
+the year.
+
+--- PDF page 18 of 264 ---
+
+16International Property Tax Institute Report for PAS/SNB
+February
+• FTB runs tax notice production the first weekend of February.
+• As taxpayers have 30 days from the date (i.e. in January) that the Property Assessment
+Notices are sent out to make a formal Request for Review (RfR), most of these requests will
+be received by PAS during February when the RfR window closes.
+• PAS continue to work on RfRs.
+• PAS also start work on preparing their Market Adjustment Factors (MAFs) that will be
+applied to assessed values for the following tax year. MAFs are used by PAS as part of the
+process of updating assessed values from one year to another. MAFs are applied as an index
+to cost-based valuations to bring them into line with movements in market values.
+March
+• On the first day of March (or the first Monday following if March 1st falls on a weekend) FTB
+send out the Property Tax Notices, i.e. the property tax bills.
+• Property Tax Notices identify:
+o property taxes payable to local governments (described on the notice as “Local Tax”)
+o the local property tax rates are determined by each local government (they set the tax
+rate for residential properties and the tax rate for non-residential properties which is
+based on a prescribed ratio of between 1.4 and 1.7 times the residential tax rate)
+o provincial property tax (the levy) which is applicable to specified properties (described on
+the Notice under “Provincial Tax”)
+• The provincial property tax rates (levy) are as follows:
+o the provincial residential tax rate is 0.5617 (but in the case of owner-occupied residential
+properties, the provincial levy is offset (100%) by what is described as the “Residential Tax
+Credit”)
+o the provincial residential (other) tax rate is 1.0345
+o the provincial non-residential tax rate is 1.8560
+• The Property Tax Notice will also show any additional tax or levy payable such as:
+o The provincial levy labelled “Cost of Assessment” which is a fixed rate of 0.0194.
+o Owner-Occupied Provincial Services (rate of 0.4115/$100 of assessment); this is applied to
+areas of a local government for which the roads, streets or highways are under the control
+of the Minister of Transportation and Infrastructure.
+o Local Services – residential – this includes the cost of fire or police services. Often seen in
+taxing authorities that choose a Rural Community or Rural Municipality model where
+services are provided by the province.
+
+--- PDF page 19 of 264 ---
+
+17International Property Tax Institute Report for PAS/SNB
+March (continued)
+o Business Improvement Area – on behalf of each Business Improvement Area (BIA)
+Corporation, in accordance with the Business Improvement Areas Act, the province levies
+and collects a business improvement area levy at a rate determined by the BIA Corporations.
+This rate applies to real property that is classified as non-residential and is not to exceed
+$0.20 per $100 of assessed value.
+o Remedial Costs – local governments provide a notice to property owners for remediation or
+demolition of a building or cleanup of a property. If the work is not completed by the
+property owner, the local government completes the work and invoices the property
+owner. The cost is added to the property tax bill and collected by FTB.
+• The Property Tax Notice displays historical property taxes for each of the last five years.
+• PAS continues to deal with enquiries, RfRs and appeals.
+April
+• PAS continues with preparatory work on the new assessed values for the following tax year.
+• PAS issues amended Property Assessment Notices and FTB issues amended Property Tax
+Notices for any changes pertaining to the current tax year.
+• PAS continues to deal with enquiries, RfRs and appeals; this work continues every month.
+• RfRs are legislated to be cleared within 90 days of receipt or, if that requirement is not met,
+property owners can appeal directly to the APAT.
+May
+• May 31 is the deadline for payment of property tax; payments are required to be sent to FTB.
+• However, some qualifying taxpayers may opt to spread their payments out over 12 months
+using the “Property Tax Equalized Payment Plan”. This program was originally created for
+residential owner-occupiers, but is expanding to all properties, including businesses, in 2026.
+• Penalties are applied to late payments on the first of each month at a rate of 0.7591% (9.5%
+annually). In cases of continued non-compliance, FTB transfers accounts in arrears to SNB
+collection services and, if deemed uncollectable, will proceed to FTB enforced collection and
+possible tax sale of the property in order to realize the amount of property tax payable.
+• PAS continues to deal with outstanding RfRs and appeals. Their target (for 2025) was to clear
+80% RfRs by the end of May; in fact, that target was achieved by the end of April.

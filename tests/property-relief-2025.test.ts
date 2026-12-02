@@ -126,7 +126,7 @@ for (const [code, program, expected] of [
   ["NL", "stjohns-senior-property-reduction", 682.5],
   ["YT", "yukon-home-owners-grant", 500],
   ["NT", "nwt-yellowknife-senior-property-relief", 2000],
-  ["NS", "ns-senior-property-rebate", 365],
+  ["NS", "ns-senior-property-rebate", 800],
 ] as const)
   test(`2025 household integration: ${code}`, () => {
     const p = year.provinces.find(p => p.code === code);

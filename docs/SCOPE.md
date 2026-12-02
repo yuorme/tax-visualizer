@@ -267,7 +267,10 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   continuous retirement-pension receipt, independent CPP/QPP stop/restart elections, and monthly
   earnings weights (equal monthly pay by default). CPP includes the 70th birthday month. QPP has no upper
   age or employee stop election in 2019–2023; from 2024 it includes the whole year turning 72.
-  Turning 65 alone stops neither plan. QPP optional elections retain annual ceilings/exemption;
+  Turning 65 alone stops neither plan. From 2024 a QPP stop also qualifies when an optional "CPP or QPP retirement
+  pension payable from" month, shown once the stop date is complete, is no later than the month after delivery
+  (#270, #361). It is saved and linked separately from the receipt month; CPP stops still need receipt by delivery.
+  QPP optional elections retain annual ceilings/exemption;
   the annual burden excludes excess withholding. EI/QPIP continue on employment income. One continuing employer,
   no disability/death or pension cancellation. Every installed year has employee payroll coverage;
   legacy inputs remain available in every year. Business payroll uses verified timing under #14 and #237:
@@ -500,7 +503,10 @@ Marked `estimated: true` in the data files where they appear:
   continuity for July 2026 to June 2027 (see [verification](verification/116-nwt-child-benefit.md)).
 - New Brunswick low-income reduction uses 2025 figures indexed by 2%. Newfoundland and Labrador's individual and
   family thresholds provisionally use 2025 figures indexed by 1.1%, pending the 2026 return form.
-- Property tax rates for Whitehorse, Yellowknife and Iqaluit (rough 1%).
+- Reference-city property tax rates for Saskatoon and Winnipeg (taxable share of value), Iqaluit (residential
+  class 7/8 as a proxy), Halifax (sum of the 2026/27 component rates), Yellowknife (municipal plus school
+  by-law mills) and Moncton (city rate plus the provincial assessment tax), each derived from published 2026
+  rates. See [verification](verification/87-city-property-tax.md).
 - Quebec living-alone amount applied to any household with one adult.
 - Quebec living-alone line 275 income base provisionally continues the 2025 Schedule B pending the 2026 form;
   the 2026 amounts are published.

@@ -1,0 +1,37 @@
+Title: 87-iqaluit-2026-mill-rate-bylaw
+URL: https://iqaluit.ca/sites/default/files/by-law_no._1029_2026_mill_rate_by-law_eng.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 5b5a945d79dc0b3b556c95941f47a8c458bd0a04956663b318cd7bdb430ad00f
+Publication date modified: 2025-12-15
+PDF pages: all 6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 6 ---
+
+
+
+--- PDF page 2 of 6 ---
+
+
+
+--- PDF page 3 of 6 ---
+
+
+
+--- PDF page 4 of 6 ---
+
+
+
+--- PDF page 5 of 6 ---
+
+
+
+--- PDF page 6 of 6 ---
+
+Manual transcription supplement (the original PDF is scanned; automated text extraction is empty).
+Visually checked against the downloaded original on 2026-12-01.
+PDF page 1, section 2.1, and PDF page 5, Schedule C:
+Residential: Classification 7/8 — 15.73 Mills
+Residential: Classification 9/10/11 — 22.84 Mills
+PDF page 2 records first, second and third and final readings on December 9, 2025.
