@@ -1,64 +1,24 @@
-import type { historyComparison } from "../engine/history.ts";
+import { type ChartColumn, type ChartMetric, type ChartSeries, chartValue, type Segment } from "./chart-model.ts";
 import { $, closest, qs } from "./dom.ts";
-import { kMoney, signedMoney as money, pct } from "./notes.ts";
-import { provinceFlags } from "./province-flags.ts";
-import type { ChartMetric } from "./scenario-url.ts";
-
-type HistoryProvince = ReturnType<typeof historyComparison>["rows"][number]["provinces"][number];
-
-// The engine's breakdown keys, in stacking order, paired with their chart colours and tooltip labels.
-const segments = [
-  ["fed", "f", "Federal income tax"],
-  ["prov", "p", "Provincial / territorial income tax"],
-  ["payroll", "y", "CPP/QPP, EI & health premiums"],
-  ["wh", "w", "Foreign tax withheld"],
-  ["sales", "s", "Sales tax"],
-  ["property", "h", "Property tax"],
-  ["fuel", "g", "Fuel tax"],
-  ["carbon", "c", "Carbon pricing"],
-] as const;
-const benefits = ["benefits", "ben", "Benefits and credits"] as const;
-type Segment = (typeof segments)[number] | typeof benefits;
-export type SegmentKey = Segment[0];
-
-export interface ChartColumn extends HistoryProvince {
-  id: string;
-  label: string;
-  gross: number;
-  afterTax: number;
-  // Only Nationwide has marginal rates, province flags and detailed single-year tax calculations.
-  province?: {
-    marginal: number;
-    quebec: boolean;
-    role: "home" | "dest" | undefined;
-    benefitLabel: string;
-    base: number;
-    note: (kind: SegmentKey) => string;
-  };
-}
+import { kMoney, signedMoney as money, pct } from "./format.ts";
 
 export const chartTips = new WeakMap<Element, string>();
 const compactAmount = new Intl.NumberFormat("en-CA", { notation: "compact", maximumFractionDigits: 0 });
-const compactTick = new Intl.NumberFormat("en-CA", {
-  style: "currency",
-  currency: "CAD",
-  notation: "compact",
-  maximumFractionDigits: 1,
-});
 
-function value(col: ChartColumn, metric: ChartMetric) {
-  return metric === "after-tax" ? col.afterTax : metric === "usd" ? col.tax : col.rate;
-}
-function stackTop(col: ChartColumn, metric: ChartMetric) {
-  return metric === "usd" ? col.gross : col.income > 0 ? col.gross / col.income : 0;
+function stackTop<Key extends string>(col: ChartColumn<Key>, metric: ChartMetric) {
+  return metric === "usd" ? col.grossTax : col.income > 0 ? col.grossTax / col.income : 0;
 }
 
-function renderAxis(columns: ChartColumn[], metric: ChartMetric) {
-  const minNet = Math.min(0, ...columns.map(col => value(col, metric)));
+function renderAxis<Key extends string>(
+  columns: ChartColumn<Key>[],
+  metric: ChartMetric,
+  compactTick: Intl.NumberFormat,
+) {
+  const minNet = Math.min(0, ...columns.map(col => chartValue(col, metric)));
   let hi: number, lo: number;
   const ticks: number[] = [];
   if (metric !== "pct") {
-    const maxValue = Math.max(1, ...columns.map(col => (metric === "after-tax" ? col.afterTax : col.gross)));
+    const maxValue = Math.max(1, ...columns.map(col => (metric === "after-tax" ? col.afterTax : col.grossTax)));
     const step =
       [500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000].find(
         st => Math.ceil((maxValue * 1.04) / st) + Math.ceil((-minNet * 1.04) / st) <= 6,
@@ -83,7 +43,7 @@ function renderAxis(columns: ChartColumn[], metric: ChartMetric) {
   };
   $("cc-y").innerHTML =
     ticks.map(t => `<span style="top:calc(var(--plot-h) * ${1 - (t - lo) / span})">${tickLabel(t)}</span>`).join("") +
-    (columns[0]?.province
+    (columns[0]?.detail
       ? '<span class="key" style="top:calc(var(--plot-h) + 24px + var(--flag-row))">marg.</span>'
       : "");
   $("cc-grid").innerHTML = ticks
@@ -100,52 +60,53 @@ function valueLabel(net: number, metric: ChartMetric, narrow: boolean) {
   return sign + (narrow ? `${Math.round(amount / 1000)}k` : kMoney(amount));
 }
 
-function segmentTip(col: ChartColumn, [key, , name]: Segment) {
-  const amount = col.breakdown[key];
-  const base = col.province?.base ?? col.income;
-  const share = base > 0 ? (key === "benefits" ? -amount : amount) / base : 0;
-  const note = col.province?.note(key);
-  const formatted = key === "benefits" ? `−${money(-amount)}` : money(amount);
+function segmentTip<Key extends string>(col: ChartColumn<Key>, [key, , name]: Segment<Key>, offset = false) {
+  const amount = col.amount(key);
+  const base = col.detail?.base ?? col.income;
+  const share = base > 0 ? (offset ? -amount : amount) / base : 0;
+  const note = col.detail?.note(key);
+  const formatted = offset ? `−${money(-amount)}` : money(amount);
   return `<b>${col.name} · ${name}</b><span class="t-num">${formatted} a year · ${pct(share)} of income</span>
     ${note ? `<span class="t-sub">${note}.</span>` : ""}
-    <span class="t-sub t-num">Net total: ${money(col.tax)} · ${pct(col.rate)} of income</span>`;
+    <span class="t-sub t-num">Net total: ${money(col.netTax)} · ${pct(col.effectiveRate)} of income</span>`;
 }
 
-function createColumn(col: ChartColumn) {
+function createColumn<Key extends string>(col: ChartColumn<Key>, segments: readonly Segment<Key>[]) {
   const el = document.createElement("li");
   el.className = "col";
   el.id = col.id;
-  const flag = col.province
-    ? `<img class="province-flag" src="${provinceFlags[col.code]}" data-province="${col.code}" alt="" aria-hidden="true" width="72" height="52">`
-    : "";
   el.innerHTML = `<div class="col-plot"><span class="cv"></span><span class="net-bar"></span><div class="stack">${segments.map(([, c]) => `<i class="${c}"></i>`).join("")}</div><i class="ben"></i></div>
-    <button type="button" class="code" tabindex="-1" title="${col.name}">${flag}${col.label}${col.province?.quebec ? "<sup>†</sup>" : ""}</button>${col.province ? '<div class="cm"></div><div class="tag"></div>' : ""}`;
+    <button type="button" class="code" tabindex="-1" title="${col.name}">${col.detail?.iconHtml ?? ""}${col.label}${col.detail?.marker ? `<sup>${col.detail.marker}</sup>` : ""}</button>${col.detail ? '<div class="cm"></div><div class="tag"></div>' : ""}`;
   return el;
 }
 
 /** Draw the supplied columns in order. A stable ID preserves the inspected column across input changes. */
-export function renderChart(columns: ChartColumn[], metric: ChartMetric, showStack: boolean, narrow: boolean) {
+export function renderChart<Key extends string>(
+  columns: ChartColumn<Key>[],
+  series: ChartSeries<Key>,
+  metric: ChartMetric,
+  showStack: boolean,
+  narrow: boolean,
+) {
+  const { segments, offset } = series;
   const ids = new Set(columns.map(col => col.id));
   for (const el of Array.from(list.children)) if (!ids.has(el.id)) el.remove();
-  const { pos, span } = renderAxis(columns, metric);
+  const { pos, span } = renderAxis(columns, metric, series.compactTick);
   let longestNegativeLabel = 0;
   for (const [i, col] of columns.entries()) {
-    const el = document.getElementById(col.id) ?? createColumn(col);
+    const el = document.getElementById(col.id) ?? createColumn(col, segments);
     if (list.children[i] !== el) list.insertBefore(el, list.children[i] ?? null);
-    const net = value(col, metric);
+    const net = chartValue(col, metric);
     const netBar = qs(el, ".net-bar");
     netBar.style.bottom = `${pos(Math.min(0, net))}%`;
     netBar.style.height = `${(Math.abs(net) / span) * 100}%`;
-    const { province } = col;
+    const { detail } = col;
     const description =
       metric === "after-tax"
-        ? `${col.name} · Total income ${money(col.income)} · Net tax ${money(col.tax)} · After-tax income ${money(net)}`
-        : `${col.name} · ${money(col.tax)} net tax · ${pct(col.rate)} of income${province ? ` · ${pct(province.marginal)} marginal` : ` · Total income ${money(col.income)}`}`;
+        ? `${col.name} · Total income ${money(col.income)} · Net tax ${money(col.netTax)} · After-tax income ${money(net)}`
+        : `${col.name} · ${money(col.netTax)} net tax · ${pct(col.effectiveRate)} of income${detail ? ` · ${pct(detail.marginal)} marginal` : ` · Total income ${money(col.income)}`}`;
     const inspect = qs(el, ".code");
-    inspect.setAttribute(
-      "aria-label",
-      province ? `${col.label}${province.quebec ? "†" : ""} · ${description}` : description,
-    );
+    inspect.setAttribute("aria-label", detail ? `${col.label}${detail.marker ?? ""} · ${description}` : description);
     chartTips.set(inspect, description);
     chartTips.set(netBar, description);
     const top = stackTop(col, metric);
@@ -153,43 +114,43 @@ export function renderChart(columns: ChartColumn[], metric: ChartMetric, showSta
       const stack = qs(el, ".stack");
       stack.style.bottom = `${pos(0)}%`;
       stack.style.height = `${(Math.max(0, top) / span) * 100}%`;
-      const last = segments.findLast(([key]) => col.breakdown[key] > 0.5) ?? segments[0];
+      const last = segments.findLast(([key]) => col.amount(key) > 0.5) ?? segments[0];
       for (const segment of segments) {
         const [key, c] = segment;
         const seg = qs(el, `.${c}`);
-        seg.style.height = `${col.gross > 0 ? (col.breakdown[key] / col.gross) * 100 : 0}%`;
+        seg.style.height = `${col.grossTax > 0 ? (col.amount(key) / col.grossTax) * 100 : 0}%`;
         seg.classList.toggle("end", segment === last);
         chartTips.set(seg, segmentTip(col, segment));
       }
       const ben = qs(el, ".ben");
       ben.style.bottom = `${pos(net)}%`;
       ben.style.height = `${((top - net) / span) * 100}%`;
-      ben.hidden = -col.breakdown.benefits < 0.5;
-      chartTips.set(ben, segmentTip(col, benefits));
+      ben.hidden = -col.amount(offset[0]) < 0.5;
+      chartTips.set(ben, segmentTip(col, offset, true));
     }
     const cv = qs(el, ".cv");
     cv.textContent = valueLabel(net, metric, narrow);
     cv.classList.toggle("is-negative", net < 0);
     cv.style.setProperty("--value-position", `${pos(net < 0 ? net : Math.max(0, showStack ? top : net))}%`);
     if (net < 0) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);
-    if (province) {
-      qs(el, ".cm").textContent = narrow ? (province.marginal * 100).toFixed(1) : pct(province.marginal);
-      el.classList.toggle("is-home", province.role === "home");
-      el.classList.toggle("is-dest", province.role === "dest");
-      qs(el, ".tag").textContent = province.role === "home" ? "home" : province.role === "dest" ? "dest." : "";
-      const roleLabel = province.role === "home" ? " (home)" : province.role === "dest" ? " (destination)" : "";
+    if (detail) {
+      qs(el, ".cm").textContent = narrow ? (detail.marginal * 100).toFixed(1) : pct(detail.marginal);
+      el.classList.toggle("is-home", detail.role === "home");
+      el.classList.toggle("is-dest", detail.role === "dest");
+      qs(el, ".tag").textContent = detail.role === "home" ? "home" : detail.role === "dest" ? "dest." : "";
+      const roleLabel = detail.role === "home" ? " (home)" : detail.role === "dest" ? " (destination)" : "";
       const summary =
         metric === "after-tax"
           ? `after-tax income ${money(net)}`
-          : `net ${pct(col.rate)} of income, marginal ${pct(province.marginal)}, total ${money(col.tax)}${-col.breakdown.benefits > 0.5 ? ` after ${money(-col.breakdown.benefits)} of ${province.benefitLabel}` : ""}`;
+          : `net ${pct(col.effectiveRate)} of income, marginal ${pct(detail.marginal)}, total ${money(col.netTax)}${-col.amount(offset[0]) > 0.5 ? ` after ${money(-col.amount(offset[0]))} of ${detail.benefitLabel}` : ""}`;
       el.setAttribute("aria-label", `${col.name}${roleLabel}: ${summary}`);
     } else {
-      const breakdown = [...segments, benefits].map(([key, , name]) => `${name} ${money(col.breakdown[key])}`);
+      const breakdown = [...segments, offset].map(([key, , name]) => `${name} ${money(col.amount(key))}`);
       el.setAttribute("aria-label", [description, ...breakdown].join(" · "));
     }
   }
   if (columns.length && !list.querySelector('button[tabindex="0"]')) {
-    const first = columns.find(col => col.province?.role === "home") ?? columns[0];
+    const first = columns.find(col => col.detail?.role === "home") ?? columns[0];
     qs($(first.id), "button.code").tabIndex = 0;
   }
   qs($("results"), ".cc").style.setProperty("--negative-label-length", String(longestNegativeLabel));

@@ -1,88 +1,52 @@
-import { PensionSearchCache } from "../engine/household.ts";
-import {
-  type CalculationAnswer,
-  type CalculationJob,
-  calculateJob,
-  calculateProvinces,
-  type ProvinceJob,
-} from "./calculation-jobs.ts";
+/** Each country supplies its calculation and, optionally, sends parts of a job to child workers. */
+export type CalculationRequest<Job> = { job: Job; workerCount: number; source?: Blob };
+export type CalculationReply<Answer> = { answer: Answer } | { error: string };
 
-export type CalculationRequest = { job: CalculationJob; workerCount: number; source?: Blob };
-export type CalculationReply = { answer: CalculationAnswer } | { error: string };
-
-type ProvinceAnswer = Extract<CalculationAnswer, { kind: "provinces" }>;
-
-const workers: Worker[] = [];
-const searchCache = new PensionSearchCache();
-let childWorkerUrl: string | undefined;
-
-function dispatch(worker: Worker, job: ProvinceJob): Promise<ProvinceAnswer> {
-  return new Promise((resolve, reject) => {
-    worker.onmessage = (event: MessageEvent<CalculationReply>) => {
-      if ("error" in event.data) reject(new Error(event.data.error));
-      else if (event.data.answer.kind === "provinces") resolve(event.data.answer);
-      else reject(new Error("Unexpected province calculation reply"));
-    };
-    worker.onerror = event => {
-      event.preventDefault();
-      reject(new Error(event.message));
-    };
-    worker.onmessageerror = () => reject(new Error("Unable to read calculation results"));
-    worker.postMessage({ job, workerCount: 1 } satisfies CalculationRequest);
-  });
+export interface WorkerPool<Job, Answer> {
+  size: number;
+  dispatch: (job: Job, index: number) => Promise<Answer>;
 }
 
-async function calculateInPool(job: ProvinceJob, workerCount: number, source: Blob): Promise<ProvinceAnswer> {
-  // Each context creates its own URL so an opaque file:// origin can also start nested workers.
-  childWorkerUrl ??= URL.createObjectURL(source);
-  const url = childWorkerUrl;
-  const { year } = job;
-  // Keep the same assignments across edits. Manitoba takes about three times as long as a typical province.
-  const weight = (code: string) => (code === "MB" ? 3 : 1);
-  const provinces = [...year.provinces].sort((a, b) => weight(b.code) - weight(a.code));
-  const shards = Array.from({ length: Math.min(workerCount, provinces.length) }, () => ({
-    provinces: [] as typeof provinces,
-    weight: 0,
-  }));
-  for (const province of provinces) {
-    const shard = shards.reduce((lightest, candidate) => (candidate.weight < lightest.weight ? candidate : lightest));
-    shard.provinces.push(province);
-    shard.weight += weight(province.code);
-  }
-  const [local, ...remote] = shards.map(({ provinces }) => ({ ...job, year: { ...year, provinces } }));
-  const replies = remote.map(async (shard, i) => {
-    workers[i] ??= new Worker(url);
-    return dispatch(workers[i], shard);
-  });
-  replies.push(Promise.resolve().then(() => calculateProvinces(local, searchCache)));
-  const answers = await Promise.all(replies);
-  const results = new Map(answers.flatMap(({ results }) => results.map(r => [r.p.code, r])));
-  return {
-    kind: "provinces",
-    results: year.provinces.map(p => {
-      const result = results.get(p.code);
-      if (!result) throw new Error(`Missing calculation results for ${p.code}`);
-      return result;
-    }),
+export function serveCalculations<Job, Answer>(
+  calculate: (job: Job, pool: WorkerPool<Job, Answer>) => Answer | Promise<Answer>,
+) {
+  const workers: Worker[] = [];
+  let childWorkerUrl: string | undefined;
+  self.onmessage = async (event: MessageEvent<CalculationRequest<Job>>) => {
+    const { job, workerCount, source } = event.data;
+    try {
+      const answer = await calculate(job, {
+        size: source && typeof Worker !== "undefined" ? workerCount : 1,
+        dispatch(shard, index) {
+          return new Promise((resolve, reject) => {
+            // A file:// child needs a blob URL created in its own parent's context.
+            if (!source) throw new Error("Missing child worker source");
+            childWorkerUrl ??= URL.createObjectURL(source);
+            workers[index] ??= new Worker(childWorkerUrl);
+            const worker = workers[index];
+            worker.onmessage = (event: MessageEvent<CalculationReply<Answer>>) => {
+              if ("error" in event.data) reject(new Error(event.data.error));
+              else resolve(event.data.answer);
+            };
+            worker.onerror = event => {
+              event.preventDefault();
+              reject(new Error(event.message));
+            };
+            worker.onmessageerror = () => reject(new Error("Unable to read calculation results"));
+            worker.postMessage({ job: shard, workerCount: 1 } satisfies CalculationRequest<Job>);
+          });
+        },
+      });
+      self.postMessage({ answer } satisfies CalculationReply<Answer>);
+    } catch (error) {
+      for (const worker of workers.splice(0)) worker.terminate();
+      if (childWorkerUrl) URL.revokeObjectURL(childWorkerUrl);
+      childWorkerUrl = undefined;
+      self.postMessage({
+        error: error instanceof Error ? error.message : String(error),
+      } satisfies CalculationReply<Answer>);
+    }
   };
+  self.onmessageerror = () =>
+    self.postMessage({ error: "Unable to read calculation input" } satisfies CalculationReply<Answer>);
 }
-
-self.onmessage = async (event: MessageEvent<CalculationRequest>) => {
-  const { job, workerCount, source } = event.data;
-  try {
-    const answer =
-      job.kind !== "provinces"
-        ? calculateJob(job)
-        : job.year.provinces.length > 1 && workerCount > 1 && source && typeof Worker !== "undefined"
-          ? await calculateInPool(job, workerCount, source)
-          : calculateProvinces(job, searchCache);
-    self.postMessage({ answer } satisfies CalculationReply);
-  } catch (error) {
-    for (const worker of workers.splice(0)) worker.terminate();
-    if (childWorkerUrl) URL.revokeObjectURL(childWorkerUrl);
-    childWorkerUrl = undefined;
-    self.postMessage({ error: error instanceof Error ? error.message : String(error) } satisfies CalculationReply);
-  }
-};
-
-self.onmessageerror = () => self.postMessage({ error: "Unable to read calculation input" } satisfies CalculationReply);
