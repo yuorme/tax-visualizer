@@ -34,6 +34,15 @@ Reading results:
 - Log each dispatch's agent, model, effort, tokens and round in a scratch file, for the retro. Approved research pull
   requests that conflict only in `sources/INDEX.md` merge as one batch, queued only once each reviewed head is in it
   with its own files unchanged and every added index row present.
+- For each issue's pull request, log the final head's required `check` time in the dispatch log alongside the token
+  totals. Skip docs-only runs. Find the latest successful `CI` workflow run for the pull request's final head SHA
+  with `gh run list --workflow ci.yml --commit <sha> --json databaseId,conclusion`, then use
+  `gh run view <id> --json jobs`. If the run was re-run, use the latest attempt.
+  Measure wall time from the first job's start to the `check` job's completion, excluding queue time before the
+  first job starts. Record each job's name and duration so the milestone retro can compare median durations by job.
+- Tell the user and file an issue if the required `check` time exceeds 10 minutes or is more than 25% above the
+  last retro's median when available. A check time that crosses either threshold qualifies as a number to tie a
+  process change to in the milestone retro.
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
 and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
