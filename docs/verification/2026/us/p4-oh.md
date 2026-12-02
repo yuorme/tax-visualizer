@@ -1,165 +1,195 @@
 # P4-OH: Ohio local income taxes, 2026
 
-Issue [#420](https://github.com/yuorme/tax-visualizer/issues/420). Data collector: Codex Sol
-(`gpt-6.1-sol`), effort `xhigh`; requested reviewer: Codex Astra, `high`.
-This is the Ohio local supplement for P4-fed integration, not an engine or publication change.
-No existing golden, Canadian data, contract, derivation script, or regional Ohio file changes.
+Issue [#420](https://github.com/yuorme/tax-visualizer/issues/420), draft
+[PR #451](https://github.com/yuorme/tax-visualizer/pull/451). Collector: Codex Sol (`gpt-6.1-sol`), `xhigh`.
+Fix round addresses Codex Astra (`gpt-6.2-astra`), `high`, verdict at `fc97b85` and the #425 credit decision.
+Only Ohio local data, tests, this note and `p4-oh-` extracts change. Canadian goldens, regional Ohio data,
+contracts, engine and shared derivation scripts remain unchanged. Tax year 2026 only.
 
-## Result and coverage
+## Result and files
 
-The estimated Basic local rate is **1.45233635672309% of gross wages**: municipal **1.25536552818997%**
-plus school **0.196970828533119%**. School levies occupy the `county` output component exactly once;
-municipal levies occupy `city`. These labels do not claim that a school levy is a county-government tax.
-No modeled levy starts only above the benchmark, so each `onlyAboveBenchmark` flag is false.
+The estimated Basic default is **1.45856394373687% of gross wages**: municipal/JEDD **1.26159344392915%**
+plus school **0.196970499807711%**. The unchanged P3a CLI returns 1.4585639437368685%; independent rational
+arithmetic returns 1.4585639437368652%. This is an estimated effective rate at $75,000, not a statutory rate.
+School levies occupy `county` once; municipal and JEDD/JEDZ levies occupy `city`. These are output buckets.
 
-`data/us/2026/local/oh/local-income.yaml` is the P3 loader supplement. `schedules.yaml` retains statutory rates,
-tax-base categories, source evidence and published effective ranges, separately from the derived effective rates.
-It has 681 municipal entries (670 positive), 613 current Finder school entries (214 positive: 146 traditional,
-68 earned-income), an explicit inferred-zero entry for school 7105, and the separate 153-schedule JEDD/JEDZ inventory.
-All 884 positive ordinary municipal/school levies appear in the allocation. No 2027 levy is imported.
-All ordinary municipal/school rates used here apply throughout 2026; no source-supported mid-year rate change
-was found in those schedules. RITA's mid-year **agency start** dates are not tax-rate effective dates.
+- `local-income.yaml`: loader supplement, produced by the unchanged `scripts/us/derive/local-income.ts`.
+- `derive-input.json`: pinned normalized inputs; `collect.ts` reproduces it from retained publisher extracts.
+- `schedules.yaml`: 682 municipal schedules (671 positive), 613 current school schedules (214 positive:
+  146 traditional, 68 earned), school 7105 inferred zero, 153 JEDD schedules, and individual municipal zero audits.
+- `credits.yaml`: 668 archived local credit programs, flagged `not-yet-modelled: true`; see #425 below.
+- `sources.yaml`: specialist registry for the federal collector to integrate. The shared source index is not edited.
 
-The default assumes an ordinary adult worker outside special JEDD/JEDZ parcels. Their rates are retained,
-but a statewide compatible boundary allocation was not sourced. This conservative omission can understate tax;
-it is recorded as `estimated: true`, not verified zero. See the gaps below before publication.
+All 885 positive ordinary municipal/school levies are represented. Matched JEDD boundaries add 97 distinct
+levy IDs, including zero-population intersections; 76 matched districts have populated 2020 blocks. There are
+1,005 contextual input worksheets, because municipal tax after a JEDD credit differs from its ordinary variant.
+No levy begins only above the benchmark, and no 2027 parameter is imported.
 
-## Official sources and source discrepancies
+## Official publications and corrections
 
-All extracts have the `p4-oh-` prefix under [sources](../sources/). Original response hashes and retrieval dates
-are in their headers; `derive-input.json` pins every extract's bytes. `sources.yaml` supplies the registry for
-P4-fed to merge into its shared registry. The shared source index remains P4-fed-owned.
+Every extract is under `docs/verification/2026/sources/p4-oh-*`. Headers retain retrieval dates and original
+hashes; the input pins every retained extract's bytes. Large spatial downloads use compact, reproducible
+sufficient statistics with original URLs and hashes, rather than pretending the geometry is a text publication.
 
-- [Finder municipal rates][municipal] retain the original dated rows. [Finder school rates][schools] give tax IDs,
-  IRNs, dates, rates and base labels. The final [2026 school table][school-list] independently confirms the taxing
-  districts and distinguishes traditional and earned bases. Its table contains 214 taxing districts; the general
-  school-information webpage's older count of 210 is not used.
-- [ORC 718.01][muni-law], especially division (R), defines qualifying municipal wages; [718.03][withholding]
-  establishes withholding on that base. [ORC 5748.01][school-law] distinguishes the two resident school bases.
-- [2025 final return instructions][instructions] publish the $2,150 exemption in the $40,001–$80,000 MAGI band.
-  The enacted [HB96 Greenbook][freeze], printed page 2, freezes exemption indexing in 2025 and 2026.
-  This amount is enacted for 2026, not an inflation projection. The older dollar amounts printed directly in
-  ORC 5747.025 are adjusted statutory starting amounts, not the final return's applicable exemption table.
-- [KFF's final 2026 summary][kff] supplies the $1,672 single worker premium used by the shared Basic assumptions.
-- [RITA's 2026 table][rita] and dated profiles supply rates missing from Finder: [Germantown][germantown] 1.5%
-  since January 2020; [North Hampton][north-hampton] 1% since July 2025; [Stockport][stockport] 1% since July 2023.
-  An expired/absent Finder row must not be interpreted as zero where the collecting authority publishes a levy.
-- [Washington Court House's city notice][washington] explicitly reduces the rate from 1.95% to **1.75%** on
-  January 1, 2026. It supersedes Finder's stale 1.95% municipal row. The original row remains visible in
-  `supersededFinder`. Finder's separate Jefferson Township–Washington Court House JEDD row already records 1.75%.
-  A proposed ordinance to retain 1.95% is not treated as enacted.
-- The [Clayton/CCA notice][clayton] confirms 2.5% from January 2026, consistent with Finder. The undated CCA
-  general table's older 1.5% is not used. RITA's table includes distinct Valley View and Valleyview entries;
-  removing spaces from names would incorrectly join the latter's zero to the former's 2% levy.
+- [Finder municipal rates][municipal] and [school rates][schools] retain their dated historical rows.
+  The final [2026 school table][school-list] independently confirms all 214 taxing school districts and bases.
+- [ORC 718.01(R)][muni-law] defines qualifying wages; [718.03][withholding] establishes withholding.
+  [5748.01][school-law] distinguishes traditional and earned school bases. [715.72][jedd-law] supplies JEDD
+  authority and Chapter 718 rules; [718.16][credit-law] requires municipal resident credit for JEDD/JEDZ work
+  to the same extent as work in another municipality.
+- [2025 return instructions][instructions] publish the $2,150 exemption at MAGI $40,001–$80,000.
+  Enacted [HB96 Greenbook][freeze], printed page 2, freezes exemption indexing for 2025 and 2026. The exemption
+  is enacted for 2026, not an inflation projection. School whole-dollar rounding carries forward the 2025
+  instruction as an estimate pending final 2026 instructions. [KFF's 2026 summary][kff] supplies the $1,672 premium.
+- RITA's dated profiles supply omitted/expired Finder levies: [Germantown][germantown] 1.5% since January 2020,
+  [North Hampton][north-hampton] 1% since July 2025, and [Stockport][stockport] 1% since July 2023.
+- [Washington Court House's notice][washington] reduces 1.95% to 1.75% on January 1, 2026, superseding Finder.
+  [Clayton's notice][clayton] confirms its 2.5% 2026 rate. RITA agency start dates are not assumed rate changes.
+- [Woodville's notice][woodville] implements Ordinance 1-2026, passed February 23: **1% from July 1, 2026**,
+  with no commuter credit. Finder and the other rosters omit it. The PDF is scanned; the retained manual
+  transcription was visually checked against a rendered page, including dates, rate and no-credit statement.
+- [Indian Hill's January 2026 bulletin][indian-hill], page 3, confirms enacted **0.5% from January 1, 2026**.
+  The village's [instructions][indian-instructions] and [FAQ][indian-faq] establish a resident Ohio-AGI base,
+  local adjustments and no commuter credit. Carry forward the 2025 base instruction as estimated; the 2026 rate
+  is enacted. Finder's stale 0.45% remains recorded as superseded. Retirement deferrals reduce Ohio AGI and are
+  not added back as municipal qualifying wages. They are zero in this benchmark.
 
-Finder retains three historical municipal codes: `81214` Washington → current Census `81718` Washington Court
-House, `81942` Waverly City → `81935` Waverly village, and `83111` West Carrollton City → `83090` West Carrollton.
-These name/code joins are explicit estimates in `schedules.yaml`; levy IDs preserve the tax authority's code.
-The [Waverly authority extract][waverly] also confirms its 1% wage levy. Other joins use matching published codes.
+Finder's legacy municipal codes join to current Census codes by name: `81214` Washington → `81718` Washington
+Court House; `81942` Waverly City → `81935` Waverly village; `83111` West Carrollton City → `83090` West Carrollton.
+These three joins remain explicit estimates; levy IDs preserve the published tax codes. [Waverly's authority
+publication][waverly] confirms its 1% wage tax. Distinct Valley View and Valleyview names are never collapsed.
 
-## Benchmark and independent worksheets
+## Individual checks of municipalities without a positive schedule
 
-Single adult under 65, no dependents, full-year residence/work in the same municipality and resident school
-district, one ordinary private-sector covered job, $75,000 gross wages. Use the Basic Section 125 single premium
-of $1,672 and zero retirement deferrals. No other income, MAGI adjustment, expense deduction or special credit.
-The $75,000 scenario is selected by the plan, not presented as an officially published taxpayer example.
+All **253** current Census municipalities without a positive schedule have individual records in
+`unlistedMunicipalities`. Each name/code is checked against active Finder, [RITA's 2026 rate/credit table][rita],
+the first [CCA 2026 table][cca], and [Columbus's statewide reference roster][roster]. No other positive match
+is silently assigned zero. Columbus still lists College Corner at 1%; Finder explicitly ends that levy on
+September 12, 2025 and publishes zero from September 13. The stale Columbus entry is recorded and superseded.
+[Beavercreek's taxation page][beavercreek] explicitly confirms no current municipal income tax.
 
-- Municipal qualifying wages: $75,000 − $1,672 = **$73,328**. No FICA wage cap; traditional retirement deferrals
-  would be included in municipal qualifying wages. Same-workplace/residence tax is counted once; no credit for
-  tax paid to a different municipality is assumed.
-- Earned school base: compensation included in MAGI, **$73,328**, without personal exemptions.
-- Traditional school base: MAGI less one exemption, $73,328 − $2,150 = **$71,178**. The state income-tax zero
-  bracket and federal standard deduction do not reduce this school base. City tax does not credit school tax.
-- School worksheets round the resulting liability half-up to whole dollars. The published 2025 SD100 general
-  rounding instruction is carried forward as an estimate pending the final 2026 booklet. Municipal worksheets
-  retain nearest cents as a common-case rounding estimate; no uniform municipality-specific return-rounding
-  rule is claimed. The benchmark worker has no senior credit. Derived liabilities remain estimates even where
-  the underlying statutory rate is published and unestimated.
+Eight zero entries have explicit official support. The other **245** remain conservative, unresolved zero
+estimates after the four-roster check. Absence from several rosters is not a statutory no-tax statement; these
+are individually flagged `estimated: true`, with sources and an explanation. This is the remaining sourcing
+limit, not a claim that every local tax office has reported promptly. Woodville is removed from the zero audit.
 
-The separate `tests/us/p4-oh/worked-2026.json` contains 13 independently calculated cases. Existing goldens are
-untouched. These are data worksheets, not engine snapshots or new engine behavior.
+## Benchmark and worked tests
 
-| Example | Municipal calculation | School calculation | Combined local dollars |
-| --- | --- | --- | ---: |
-| Cleveland / Cleveland CSD | 73,328 × 2.5% = 1,833.20 | Untaxed district | 1,833.20 |
-| Columbus / Westerville CSD | 73,328 × 2.5% = 1,833.20 | Earned: 73,328 × 0.75% = 549.96 → 550 | 2,383.20 |
-| Newark / Newark CSD | 73,328 × 1.75% = 1,283.24 | Traditional: 71,178 × 1% = 711.78 → 712 | 1,995.24 |
-| Bowling Green / Bowling Green CSD | 73,328 × 2.15% = 1,576.55 | Traditional: 71,178 × 1.25% → 890 | 2,466.55 |
-| Washington Court House / its CSD | 73,328 × 1.75% = 1,283.24 | Earned: 73,328 × 1% → 733 | 2,016.24 |
-| Germantown / Valley View LSD | 73,328 × 1.5% = 1,099.92 | Traditional: 71,178 × 1.75% → 1,246 | 2,345.92 |
-| North Hampton / Northwestern LSD | 73,328 × 1% = 733.28 | Earned: 73,328 × 1% → 733 | 1,466.28 |
+Single adult under 65, no dependents; one ordinary covered private-sector job; full-year residence and work at
+the same point. Gross wages $75,000, Section 125 single premium $1,672, no retirement deferrals or other income.
+The benchmark is selected by the plan, not a published taxpayer example. Uniform wages across 365 days are an
+explicit estimate for part-year taxes. Municipal/JEDD worksheets retain nearest cents as a common-case estimate.
 
-Additional cases cover Athens, the Waverly/West Carrollton code joins, Stockport, inferred untaxed Southeastern
-Ross, the 0.25% earned-school rate and the 2% traditional-school rate. Tests check actual municipal/school
-intersection presence for the combined examples, the 884 levy worksheets, statutory bases and effective periods.
+- Ordinary municipal and earned-school base: $75,000 − $1,672 = **$73,328**. Municipal qualifying wages add back
+  traditional retirement deferrals; the earned-school MAGI wage base does not. Neither deducts personal exemptions.
+- Traditional school base: $73,328 − $2,150 = **$71,178**. No state zero bracket or federal standard deduction.
+  School liability rounds half-up to whole dollars. City/JEDD tax does not credit school tax.
+- Indian Hill resident Ohio AGI: **$73,328**, with no personal exemption or adjustment at this wages-only benchmark.
+  $73,328 × 0.5% = **$366.64**. Woodville: $73,328 × 1% × **184/365** = **$369.65**.
 
-## Boundaries, population and allocation
+The 13 original individual cases in `worked-2026.json` are preserved. `review-worked-2026.json` adds ten worked
+area examples. Tests also cover the three May-start JEDD worksheets and senior-credit parameters. These are
+independent data worksheets; the aggregate fixture changes only for the sourced corrections and new boundaries.
 
-The official [Vintage 2025 Ohio subcounty file][population] supplies state **11,900,510**, all 88 county totals,
-and county-specific incorporated-place counts. Its layout defines summary level 157 as county/place parts;
-the published `99990` rows are county balances. Statewide place totals are not substituted for county parts. County/place counts
-use the same vintage. The [2025 place boundaries][places] match that population geography.
+| Review example | Municipal tax after resident credit | JEDD tax | School tax |
+| --- | ---: | ---: | ---: |
+| Woodville, July 1 start | 369.65 | 0 | 0 |
+| Indian Hill, resident Ohio AGI | 366.64 | 0 | 0 |
+| Unincorporated Harpersfield–Geneva JEDD II | 0 | 1,099.92 | 917 |
+| Bedford Heights / Beachwood West JEDZ | 1,466.56 − 1,466.56 = 0 | 1,466.56 | 0 |
+| Columbus / Blendon Township JEDZ | 1,833.20 − 1,466.56 = 366.64 | 1,466.56 | 550 |
+| Minerva Park / Blendon Township JEDZ, no credit | 1,466.56 | 1,466.56 | 550 |
+| Norton / Norton–Barberton JEDZ, 1.5% credit cap | 1,466.56 − 1,099.92 = 366.64 | 1,466.56 | 0 |
+| Perrysburg / Perrysburg Township–Toledo JEDZ | 1,099.92 − 549.96 = 549.96 | 1,099.92 | 356 |
 
-The [2020 PL file][blocks] geographic records at summary level 750 supply all **276,428** blocks, **11,799,448**
-residents, population counts and internal points. Point-in-polygon membership joins them to incorporated places
-and Ohio's official [OGRIP school polygons][boundaries], whose `TAXID` links directly to school-tax schedules.
-Census school relationships alone are not used to establish a school taxing boundary. Block internal points
-are a spatial estimate: no claim is made to know the distribution of residents inside a boundary-crossing block.
+For each overlap, credit = min(resident municipal tax, JEDD tax × factor, wages × credit limit). JEDD tax is
+charged once and the credit reduces municipal tax once. Perrysburg's factor is 50%, capped at 0.75% of wages.
+Norton's 100% factor is capped at 1.5%; Minerva Park has no credit. Columbus, Akron, Stow and Perrysburg use the
+current Columbus roster as estimated 2026 carry-forwards; RITA/CCA's 2026 parameters take precedence.
+The unmatched Sylvania–Toledo polygon remains in a worked area without an unsourced JEDD charge.
+Missing Jersey–New Albany polygons do not erase their three May 1 worksheets:
+$73,328 × 2% × **245/365** = **$984.40** each, retained in the catalog but not assigned invented populations.
 
-`normalize-geography.py` retains exact sums, block counts and sorted block-row hashes for **2,332**
-county/place/school intersections. Its two compact extracts include original download URLs/hashes and all needed
-population columns. The full CSV exceeds `fetch-source`'s 250 KB cap; the command was attempted, then the selected
-unaltered columns were cached with the original hash. Geometry/ZIP responses are pinned by original hashes;
-the reproducible spatial normalization caches their compact derived sufficient statistics.
+## Boundaries, population and independent proof
 
-The unchanged P3a script preserves each 2025 county-place count, then divides it among school intersections
-using 2020 population shares and exact integer largest remainders. It separately divides county population
-minus incorporated-place residents among remainder intersections. Summing blocks within the same intersection
-before passing weights to P3a preserves every denominator, remainder and tie result; no additional rounding
-occurs. Thus the normalized packet has one `block-sum-*` weight per intersection rather than repeated block IDs.
+The [Census Vintage 2025 subcounty file][population] supplies **11,900,510** residents, 88 county totals and
+county-place counts (summary level 157, excluding `99990` balances). County and place counts use the same vintage;
+statewide place totals are not substituted for county parts. [2025 place polygons][places] match that geography.
+The [2020 PL file][blocks] supplies all **276,428** blocks, **11,799,448** residents and internal points.
+Point-in-polygon membership joins current incorporated places, Ohio's [school polygons][boundaries] (`TAXID`),
+and Ohio's [active JEDD/JEDZ polygons][jedd-polygons] (`jedd_id`). Blocks crossing boundaries remain spatial estimates.
 
-The final **2,330** mutually exclusive areas reconcile to every county and place and the state denominator.
-They contain **7,526,884** residents with ordinary municipal levies and **2,383,179** with school levies, with
-overlaps retained. **3,235,977** residents have neither modeled levy and remain in the denominator at zero.
-Franklin County's Columbus/Westerville intersection receives **36,865** residents; the Columbus city tax and
-Westerville school tax appear once each there, rather than treating all Columbus residents as one school district.
+There are 141 active statewide polygon IDs; **138** match the 153 active rate IDs. Matched districts contain
+**487 populated blocks**, **42,975 Census 2020 residents**, in **76** districts with population. These are older
+allocation weights, not current job counts. Unmatched polygon 9069 contains another 584 Census residents.
+Union and Union City retain distinct names and credit rules; a worked overlap regression covers that join.
+No block internal point belongs to multiple active JEDD IDs. Empty/unpopulated districts remain inventoried.
 
-Independent Python `Decimal`/integer arithmetic, written separately from P3a, reproduced population-weighted
-cents of **175,803,998,600** for school and **1,120,461,751,641** for municipal tax. Divide each by
-11,900,510 × 75,000 to obtain the percentage components above. The fixtures retain those integer numerators;
-the derivation's floating-point percentages differ from the exact rational result by less than 0.00000000000001
-percentage points. The tests use the independent rational values and check both numerators exactly.
+`normalize-geography.py` retains exact population sums, block counts, sorted block-row hashes and JEDD ID lists
+for **2,478** intersections. The originals exceed the fetch utility's size cap or contain binary geometry;
+compact normalized extracts retain their URLs/hashes and reproducible sufficient statistics. The unchanged P3a
+script preserves each current county-place count, then splits it among school/JEDD intersections with exact
+integer largest remainders using 2020 weights. It separately allocates each county's unincorporated remainder.
+Summing block populations within an intersection preserves the allocation; stable area IDs break remainder ties.
 
-## Estimates and remaining gaps
+The final **2,476** exclusive areas reconcile to every county, place and the state denominator. They contain
+**7,567,136** residents with municipal/JEDD levies and **2,383,177** with school levies. **3,206,989** residents
+have no modeled levy and remain at zero in the denominator. Franklin's Columbus/Westerville ordinary portion
+has **36,314** residents and the JEDD portion **551**, preserving the combined **36,865**.
 
-All derived defaults, populations used for 2026, allocation counts, benchmark dollars and effective percentages
-are `estimated: true`, with source vintages and derivations. Published underlying 2026 statutory rates are not
-marked projected. There are no indexed-amount projections in this supplement.
+`independent-allocation.py` uses Python Decimal, fractions and integers, reading publisher extracts and geography
+without P3a input/output. It reproduces weighted cents **175,803,705,200** school and **1,126,020,404,656**
+municipal/JEDD. Divide each by 11,900,510 × 75,000 to obtain percentage points. Tests check both integers exactly
+and percentages to 1e-10, unchanged tolerance. The school numerator decreases by 293,400 weighted cents because
+finer intersections change integer remainders; school rates and individual worksheets are unchanged.
 
-- JEDD/JEDZ allocation remains unsourced. The explicit common-case assumption is that benchmark residence and
-  workplace lie outside their parcels. The inventory is not evidence of zero liability inside those districts.
-- For ordinary municipalities omitted from Finder and without another sourced levy, infer zero after the RITA
-  cross-check. This is a conservative default assumption, not a guarantee for every address or an independently
-  verified zero for every collecting authority. RITA supplies the three positive omissions listed above.
-- School 7105 (Southeastern, Ross) lacks an active Finder row; its last historical tax ended in 2004, and the
-  final 2026 taxing list omits it. Record estimated zero, not the expired 0.75%. Its areas have 6,104 allocated
-  residents. Ohio's `Not a School District` polygon (LEA 99997) is separately preserved without a school levy.
-- Nine populated block points, totaling 295 Census residents, fall just outside the Ohio school polygons.
-  Choose the nearest polygon; distances are retained in coordinate degrees, not mislabeled as meters. All nine
-  assigned school districts are untaxed, so these repairs do not create school tax. The choice remains estimated.
-- Youngstown's Trumbull county-place part has one 2025 resident but zero population in all three 2020 school
-  intersections. Assign that one resident to untaxed Girard CSD 7807, the conservative tied zero-tax choice, and
-  discard the other two zero-weight areas. No 2020 resident is lost; this explains 2,332 raw versus 2,330 output areas.
-- Three legacy code/name joins, Census boundary proxies, the Section 125 benchmark, school instruction carry-forward
-  and municipal rounding are the other estimates described above. Address-level commuting credits and JEDD job
-  locations are not inferred from resident populations.
+## Local credits archived for later modelling (#425)
 
-No core municipal or school rule needs a contract change. `local-taxable-income` plus a sourced worksheet
-expresses both school bases and municipal qualifying wages, including rounding. The unresolved JEDD boundaries
-are missing collection evidence, not an unexpressible formula. Review/publication should decide whether the
-documented outside-JEDD assumption is sufficient or commission a separate boundary collection.
+Local credits exist. `credits.yaml` uses open program IDs and numeric datum envelopes, with
+`not-yet-modelled: true`. Its `state-credit` stage is an archival contract envelope for these **local** programs,
+not state-credit work reassigned from the Midwest collector. The launch loader does not attach this inventory
+as state tax. Tests validate every program with the merged contract; federal integration retains the specialist file.
 
-## Reproduction, integration and validation
+- [ORC 5748.06][senior] provides **$50 per school return**, capped at school tax due, if the taxpayer or a
+  joint-return spouse attains age 65 during the year. It applies to traditional and earned bases. The benchmark
+  adult is under 65. Worked examples retain $733 − $50 = **$683** and $20 − min($20, $50) = **$0**; a joint
+  return gets one credit, not one per spouse. This is enacted for 2026, not projected.
+- The other 667 programs retain matched municipal commuter-credit factors and limits, including explicit no-credit
+  parameters for Indian Hill and Woodville. RITA and CCA supply 2026 tables; **222** entries use estimated
+  carry-forwards of Columbus's current reference roster. ORC 718.16 extends these credits to JEDD/JEDZ work.
+  Basic overlap worksheets apply them; the engine does not dynamically calculate household commuting credits.
+- Fredericksburg and the three county-qualified Oakwoods lack unambiguous matching credit parameters; they
+  remain an inventory gap, not an assertion of no credit.
+  No additional local household credit with published 2026 parameters was identified in the checked publications.
+  State credits and dependent-care credits are outside this specialist file.
+
+## Estimates, unresolved evidence and contract fit
+
+All defaults, 2026 population proxies, allocated counts, benchmark dollars and effective percentages are
+`estimated: true`, with derivations. Published statutory 2026 rates are unestimated; there are no indexed projections.
+
+- Rate IDs **9032, 9061, 9062, 9070, 9071, 9072, 9074, 9082, 9102, 9136, 9156, 9157, 9158, 9159, 9160** lack
+  active polygons. Their schedules and worksheets are retained; allocation is conservatively omitted.
+  Polygons **9022, 9069, 9123** lack active 2026 Finder rates. Membership is preserved with levy omitted as an
+  unresolved estimate. Neither set is a verified zero or an invented district population.
+- The 245 individually audited municipal zero assumptions and the 222 Columbus credit carry-forwards remain
+  unresolved estimates. Current active polygons proxy 2026 boundaries; same residence/work proxies job location.
+  Spatial municipality/JEDD overlaps are not certified parcels or observed commuting patterns.
+- School 7105 (Southeastern, Ross) lacks an active Finder row; its last tax ended in 2004 and the final 2026
+  taxing list omits it. Its estimated zero covers 6,104 allocated residents. The `Not a School District` polygon
+  (LEA 99997) remains separate. The school senior credit is zero for the under-65 benchmark.
+- Nine populated block points, totaling 295 residents, fall just outside school polygons. Assign the nearest
+  polygon; distances remain in coordinate degrees. All nine assigned school districts are untaxed.
+- Youngstown's Trumbull county-place part has one current resident and zero 2020 weights. Assign it to untaxed
+  Girard CSD 7807 and discard the other two zero-weight areas, explaining 2,478 raw versus 2,476 output areas.
+- Three legacy code joins, premium benchmark, Indian Hill base instruction, school rounding carry-forward and
+  municipal cents rounding are the other estimates. No actual JEDD job counts are inferred from resident counts.
+
+No core rule needs a contract change. `local-taxable-income` plus worksheets expresses both school bases,
+municipal qualifying wages, partial years and cross-levy credits. `state-adjusted-gross-income` represents Indian
+Hill. Remaining problems are missing evidence. No source, contract or derivation file outside ownership changes.
+
+## Reproduction and validation
 
 ```sh
 fnm exec --using=26 npm ci
@@ -167,27 +197,21 @@ fnm exec --using=26 node --import tsx tests/us/p4-oh/collect.ts
 fnm exec --using=26 node --import tsx scripts/us/derive/local-income.ts \
   data/us/2026/local/oh/derive-input.json > /tmp/p4-oh-derived.json
 fnm exec --using=26 node --import tsx tests/us/p4-oh/write-supplement.ts /tmp/p4-oh-derived.json
+python3 tests/us/p4-oh/independent-allocation.py
 fnm exec --using=26 node --import tsx --test tests/us/p4-oh/collection.test.ts
+fnm exec --using=26 npm run lint
 fnm exec --using=26 npm run check
 ```
 
-To repeat the spatial extraction, download the four originals listed in `p4-oh-geography.txt`, compare their
-SHA-256 hashes, install `shapely==2.0.7` and `pyshp==3.1.10` in a temporary Python environment, then run
-`normalize-geography.py` with the PL ZIP, place ZIP, school GeoJSON and subcounty CSV paths in that order.
-Its population selection and group sums must match the two committed compact extracts.
+To repeat geography, download the five originals in `p4-oh-geography.txt`, verify hashes, install
+`shapely==2.0.7` and `pyshp==3.1.10` in a temporary environment, and pass PL ZIP, place ZIP, school GeoJSON,
+population CSV and active JEDD GeoJSON to `normalize-geography.py`. Selected populations and groups must match.
+The loader test attaches the real supplement and registry to a temporary synthetic federal/regional fixture;
+it does not claim that concurrent federal/Midwest collections are present in this branch.
 
-P4-fed merges the Ohio source registry into its shared `2026/sources.yaml` and retains the specialist file.
-The Midwest regional Ohio file leaves `localIncome` missing for the production loader to attach this supplement.
-The loader test copies the existing synthetic federal/regional fixture to a temporary directory, changes only
-its jurisdiction to OH, and attaches the production supplement with its complete source registry. It does not
-claim the still-separate Midwest/federal collection is present in this branch.
-
-Validation: `npm ci`, the unchanged derivation CLI, independent worksheet arithmetic, source-pin checks,
-production loader attachment and the targeted Ohio tests. Full `npm run check` results are recorded in the PR.
-`npm run year-diff -- 2026` also passed: it compares only `data/years/`, so it reports the existing Canadian
-2025–2026 difference (387 changed, 21 suspiciously unchanged, 27 added, 17 removed, four replaced; 788 opted out).
-Those are unchanged baseline Canadian values, outside this issue; no Ohio or other US value is inspected by that
-command. The Ohio reference/derivation tests supply the relevant year-specific verification here.
+The previous collection ran `year-diff -- 2026`, which only inspects Canadian `data/years/`; its baseline report
+was unchanged. Ohio source-pin, reproduction, loader, worked-example and independent allocation tests provide
+the relevant verification here. Final lint and full check results are recorded on PR #451.
 
 [municipal]: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=Muni%2FOHMuniRateTable.csv
 [schools]: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=SD%2FOHSDRateTable.csv
@@ -195,17 +219,28 @@ command. The Ohio reference/derivation tests supply the relevant year-specific v
 [muni-law]: https://codes.ohio.gov/ohio-revised-code/section-718.01
 [withholding]: https://codes.ohio.gov/ohio-revised-code/section-718.03
 [school-law]: https://codes.ohio.gov/ohio-revised-code/section-5748.01
+[jedd-law]: https://codes.ohio.gov/ohio-revised-code/section-715.72
+[credit-law]: https://codes.ohio.gov/ohio-revised-code/section-718.16
 [instructions]: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf
 [freeze]: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-tax-greenbook-as-enacted-136th-general-assembly.pdf
 [kff]: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf
-[rita]: https://www.ritaohio.com/TaxRatesTable/Home/GetTaxRatesByYear?TaxYear=2026&FilterString=ALL
 [germantown]: https://www.ritaohio.com/municipalities/Home/MemberPage?id=353
 [north-hampton]: https://www.ritaohio.com/municipalities/Home/MemberPage?id=695
 [stockport]: https://www.ritaohio.com/municipalities/Home/MemberPage?id=719
 [washington]: https://cityofwch.com/183/Tax-Department
 [clayton]: https://www.clayton.oh.us/DocumentCenter/View/6946/Clayton-NP-WH
+[woodville]: https://www.villageofwoodville.com/_files/ugd/ef2ef5_7f2c69d239cb4b4280d39b32dcae18ad.pdf
+[indian-hill]: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/0d483799-1-28-26-color-correction.pdf
+[indian-instructions]: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7ab77d05-tax-form-2025-with-instructions-fillable.pdf
+[indian-faq]: https://indianhill.gov/tax-faqs/
+[rita]: https://www.ritaohio.com/TaxRatesTable/Home/GetTaxRatesByYear?TaxYear=2026&FilterString=ALL
+[cca]: https://www.ccaohio.gov/tax-rates
+[roster]: https://municipalities.columbus.gov/PrintAllMunis.aspx
+[beavercreek]: https://beavercreekohio.gov/281/Taxation
 [waverly]: https://webgen1files1.revize.com/waverlyoh/Documents/Village%20By%20Department/Village%20Departments/Income%20Tax/Employer/New%20Employer%20Information7.pdf
 [population]: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_39.csv
 [places]: https://www2.census.gov/geo/tiger/TIGER2025/PLACE/tl_2025_39_place.zip
 [blocks]: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip
 [boundaries]: https://maps.ohio.gov/arcgis/rest/services/Education/ODE_Layers/MapServer/1
+[jedd-polygons]: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0
+[senior]: https://codes.ohio.gov/ohio-revised-code/section-5748.06

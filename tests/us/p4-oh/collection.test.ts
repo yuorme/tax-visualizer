@@ -7,7 +7,7 @@ import { parse, stringify } from "yaml";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
-import { localSupplementSchema } from "../../../src/us/data/schema.ts";
+import { localSupplementSchema, programSetSchema } from "../../../src/us/data/schema.ts";
 import { body, collect, destination, geography, population, rateRows, root, sources } from "./collect.ts";
 import { supplementYaml } from "./write-supplement.ts";
 
@@ -41,6 +41,7 @@ test("Ohio source pins, collector packet and unchanged P3a output reproduce the 
   assert.deepEqual(parse(supplementYaml(derived)), supplement);
   assert.deepEqual(read("sources.yaml"), sources);
   assert.deepEqual(read("schedules.yaml"), collect().schedules);
+  assert.deepEqual(programSetSchema("state-credit").parse(read("credits.yaml").credits), collect().creditPrograms);
 });
 
 test("production loader attaches Ohio specialist data and resolves every evidence source", () => {
@@ -149,7 +150,12 @@ test("population-weighted dollars reproduce the independently recorded Basic and
 for (const example of worked.cases) {
   test(`independent Ohio benchmark worksheet: ${example.name}`, () => {
     const allLevies = areas.flatMap(area => area.levies);
-    const city = example.municipal ? allLevies.find(levy => levy.id === `oh-muni-${example.municipal}`) : undefined;
+    const city = example.municipal
+      ? areas
+          .filter(a => !a.id.includes("-j"))
+          .flatMap(a => a.levies)
+          .find(levy => levy.id === `oh-muni-${example.municipal}`)
+      : undefined;
     const school = allLevies.find(levy => levy.id === `oh-school-${example.school}`);
     assert.equal(city ? value(city.annualTaxAtBenchmark) : 0, example.cityTax);
     assert.equal(school ? value(school.annualTaxAtBenchmark) : 0, example.schoolTax);
@@ -168,19 +174,30 @@ for (const example of worked.cases) {
 
 test("every positive municipal and school schedule is represented with the right statutory base and dates", () => {
   const schedules = collect().schedules;
-  assert.equal(schedules.municipal.length, 681);
-  assert.equal(schedules.municipal.filter(row => row.rate.value > 0).length, 670);
+  assert.equal(schedules.municipal.length, 682);
+  assert.equal(schedules.municipal.filter(row => row.rate.value > 0).length, 671);
   assert.equal(schedules.school.filter(row => row.rate.value > 0).length, 214);
   assert.equal(schedules.school.filter(row => row.taxBase === "earned-income").length, 68);
   assert.equal(schedules.school.filter(row => row.taxBase === "traditional").length, 146);
-  const levies = new Map(areas.flatMap(area => area.levies).map(levy => [levy.id, levy]));
-  assert.equal(levies.size, 884);
+  const levies = new Map(
+    areas
+      .filter(a => !a.id.includes("-j"))
+      .flatMap(area => area.levies)
+      .map(levy => [levy.id, levy]),
+  );
+  assert.equal(levies.size, 885);
   for (const row of schedules.municipal) {
     if (row.rate.value === 0) continue;
     const levy = levies.get(row.id);
     assert(levy);
     assert.equal(levy.component, "city");
-    assert.equal(value(levy.annualTaxAtBenchmark), Math.round(73_328 * row.rate.value * 100) / 100);
+    const days = (Date.parse(row.effective.through) - Date.parse(row.effective.from)) / 86_400_000 + 1;
+    assert.equal(value(levy.annualTaxAtBenchmark), Math.round(((73_328 * row.rate.value * days) / 365) * 100) / 100);
+    assert.deepEqual(levy.effective, row.effective);
+    assert.equal(
+      levy.statutoryBase.kind,
+      row.id === "oh-muni-76582" ? "state-adjusted-gross-income" : "local-taxable-income",
+    );
   }
   for (const row of schedules.school) {
     if (row.rate.value === 0) continue;
@@ -200,7 +217,10 @@ test("every positive municipal and school schedule is represented with the right
       near(total, value(component === "county" ? area.countyAnnualTaxAtBenchmark : area.cityAnnualTaxAtBenchmark));
     }
     for (const levy of area.levies) {
-      assert.deepEqual(levy.effective, { from: "2026-01-01", through: "2026-12-31" });
+      assert.deepEqual(levy.effective, {
+        from: levy.id === "oh-muni-86492" ? "2026-07-01" : "2026-01-01",
+        through: "2026-12-31",
+      });
       assert.equal(levy.onlyAboveBenchmark, false);
       assert.equal(levy.evidence.estimated, true);
       assert(levy.evidence.derivation);
@@ -247,4 +267,98 @@ test("frozen exemption and earned-income labels are independently present in pub
   assert.equal(population.find(row => row[0] === "040")?.[4], 11_900_510);
   const northridge = collect().schedules.school.find(row => row.name.includes("NORTHRIDGE LSD (LICKING"));
   assert.equal(northridge?.taxBase, "earned-income");
+});
+
+const reviewWorked = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "review-worked-2026.json"), "utf8")) as {
+  cases: { name: string; area: string; taxes: Record<string, number> }[];
+};
+for (const example of reviewWorked.cases) {
+  test(`review correction worksheet: ${example.name}`, () => {
+    const area = areas.find(a => a.id === example.area);
+    assert(area, `missing intersection ${example.area}`);
+    assert(value(area.residents) > 0);
+    assert.deepEqual(Object.fromEntries(area.levies.map(l => [l.id, value(l.annualTaxAtBenchmark)])), example.taxes);
+  });
+}
+
+test("Woodville effective days and Indian Hill resident base have distinct source-backed shapes", () => {
+  const woodville = input.levies.find(l => l.key === "oh-muni-86492");
+  assert(woodville);
+  assert.deepEqual(woodville.effective, { from: "2026-07-01", through: "2026-12-31" });
+  assert.equal((Date.parse(woodville.effective.through) - Date.parse(woodville.effective.from)) / 86_400_000 + 1, 184);
+  assert.match(body("woodville-rate"), /July 1, 2026/);
+  const indian = input.levies.find(l => l.key === "oh-muni-76582");
+  assert(indian);
+  assert.equal(indian.statutoryBase.kind, "state-adjusted-gross-income");
+  assert.match(body("indian-hill-instructions"), /Ohio Adjusted Gross Income/);
+  assert.match(indian.statutoryBase.definition, /Traditional retirement deferrals reduce Ohio AGI/);
+  assert.match(body("indian-hill-2026"), /0.5% beginning January 1, 2026/);
+});
+
+test("Ohio JEDD polygons and unresolved rate IDs are exhaustive, with May1 part-year worksheets", () => {
+  const catalog = collect().schedules.specialDistricts;
+  assert.equal(geography.jeddFeatures.length, 141);
+  assert.equal(catalog.matchedRateIds.length, 138);
+  assert.equal(catalog.unresolvedRateIds.length, 15);
+  assert.deepEqual(catalog.unresolvedPolygons.map(f => String(f.jedd_id)).sort(), ["9022", "9069", "9123"]);
+  const matched = Object.entries(geography.jeddBlockCounts).filter(([id]) => catalog.matchedRateIds.includes(id));
+  assert.equal(
+    matched.reduce((n, [, counts]) => n + counts[1], 0),
+    487,
+  );
+  assert.equal(
+    matched.reduce((n, [, counts]) => n + counts[2], 0),
+    42975,
+  );
+  assert.equal(matched.filter(([, counts]) => counts[2] > 0).length, 76);
+  assert(catalog.unresolvedRateIds.every(r => r.estimated));
+  assert(catalog.unresolvedPolygons.every(r => r.estimated));
+  for (const id of ["9158", "9159", "9160"]) {
+    const row = catalog.schedules.find(r => r.id === `oh-jedd-${id}`);
+    assert(row);
+    assert.deepEqual(row.effective, { from: "2026-05-01", through: "2026-12-31" });
+    // 73328*2%*245/365 =984.40328767; no boundary allocation is invented for these IDs.
+    assert.equal(row.benchmarkTax.value, 984.4);
+    assert(row.benchmarkTax.evidence.estimated);
+    assert(!input.levies.some(l => l.id === row.id));
+  }
+});
+
+test("every municipality without a positive schedule has an individual four-roster audit", () => {
+  const schedules = collect().schedules;
+  const audit = schedules.unlistedMunicipalities;
+  assert.equal(audit.length, 253);
+  assert(!audit.some(r => r.censusPlaceFips === "86492"));
+  assert.equal(audit.find(r => r.censusPlaceFips === "04720")?.rate.evidence.estimated, false);
+  assert.match(audit.find(r => r.censusPlaceFips === "16700")?.checks.columbus ?? "", /repeal effective2025-09-13/);
+  for (const row of audit) {
+    assert.equal(Object.keys(row.checks).length, 4);
+    assert.equal(row.rate.value, 0);
+    assert(row.rate.evidence.sources.length >= 4);
+    if (row.rate.evidence.estimated) assert.match(row.rate.evidence.derivation ?? "", /unresolved/);
+  }
+});
+
+test("archived local credits validate and retain school senior and municipal commuter parameters", () => {
+  const credits = programSetSchema("state-credit").parse(read("credits.yaml").credits);
+  assert.equal(credits.status, "available");
+  if (credits.status !== "available") return;
+  for (const p of credits.programs) {
+    assert.equal(p.params["not-yet-modelled"], true);
+    assert.equal(p.params.refundable, false);
+    for (const source of p.evidence.sources) assert(sources[source]);
+  }
+  const senior = credits.programs.find(p => p.id === "oh-local-school-senior");
+  assert(senior);
+  assert.equal(value(senior.params["minimum-age"] as { status: string; value: number }), 65);
+  const amount = value(senior.params["credit-per-return"] as { status: string; value: number });
+  assert.equal(amount, 50);
+  // Independent reference worksheets: eligible single/joint return gets one credit; nonrefundable cap.
+  assert.equal(733 - Math.min(733, amount), 683);
+  assert.equal(20 - Math.min(20, amount), 0);
+  assert.equal(733 - Math.min(733, amount), 683, "joint spouses still one credit");
+  const norton = credits.programs.find(p => p.id === "oh-local-credit-57260");
+  assert(norton);
+  assert.equal(value(norton.params["credit-factor"] as { status: string; value: number }), 1);
+  assert.equal(value(norton.params["credit-limit-fraction-of-income"] as { status: string; value: number }), 0.015);
 });

@@ -1,3 +1,80 @@
+p4-oh-beavercreek-zero:
+  label: Taxation
+  publisher: City of Beavercreek
+  url: https://beavercreekohio.gov/281/Taxation
+  vintage: 2026-12-02
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-cca-credits:
+  label: Tax Rates
+  publisher: Cleveland Central Collection Agency
+  url: https://www.ccaohio.gov/tax-rates
+  vintage: 2026 table
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-columbus-roster:
+  label: City of Columbus municipality tax, reciprocity factor and credit-limit roster
+  publisher: City of Columbus Division of Income Tax
+  url: https://municipalities.columbus.gov/PrintAllMunis.aspx
+  vintage: current roster retrieved 2026-12-02; older effective dates carried forward
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-indian-hill-2026:
+  label: INDIAN HILL
+  publisher: City of the Village of Indian Hill
+  url: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/0d483799-1-28-26-color-correction.pdf
+  vintage: 2026 enacted rate; January 2026 bulletin page 3
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-indian-hill-base:
+  label: Tax Frequently Asked Questions
+  publisher: City of the Village of Indian Hill
+  url: https://indianhill.gov/tax-faqs/
+  vintage: current resident tax instructions; retrieved 2026-12-02
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-indian-hill-instructions:
+  label: MAIL COMPLETED FORM
+  publisher: City of the Village of Indian Hill
+  url: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7ab77d05-tax-form-2025-with-instructions-fillable.pdf
+  vintage: 2025 form published2026; Ohio-AGI basis carried forward
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-jedd-boundaries:
+  label: p4-oh-jedd-boundaries
+  publisher: Ohio DAS OGRIP GIS Support Center
+  url: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0?f=pjson
+  vintage: active polygons retrieved 2026-12-02
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-jedd-credit-law:
+  label: Section 718.16 | Tax credit to person who works in joint economic development zone or district.
+  publisher: Ohio Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-718.16
+  vintage: 2000 law in force for 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-rita-credits:
+  label: p4-oh-rita-credits
+  publisher: Regional Income Tax Agency
+  url: https://www.ritaohio.com/TaxRatesTable/Home/GetTaxRatesByYear?TaxYear=2026&FilterString=ALL
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-school-senior-credit:
+  label: Section 5748.06 | Credit against tax for senior citizens.
+  publisher: Ohio Legislative Service Commission
+  url: https://codes.ohio.gov/ohio-revised-code/section-5748.06
+  vintage: 1989 law in force for 2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-oh-woodville-rate:
+  label: p4-oh-woodville-rate
+  publisher: Village of Woodville Tax Commissioner
+  url: https://www.villageofwoodville.com/_files/ugd/ef2ef5_7f2c69d239cb4b4280d39b32dcae18ad.pdf
+  vintage: 2026 ordinance 1-2026, effective July 1
+  retrievedOn: 2026-12-02
+  publicationStatus: final
 p4-oh-benchmark:
   label: Ohio 2026 local-income benchmark derivation and official-source chain
   publisher: Repository collector worksheet from Ohio official publications and KFF

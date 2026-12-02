@@ -1,7 +1,7 @@
 Title: Ohio 2026 local-income benchmark derivation and official-source chain
 URL: https://codes.ohio.gov/ohio-revised-code/section-5748.01
 Fetched: 2026-12-02
-SHA-256 of the original: 8dfba8c39c052a1e5f4184e8fc0d95607b64f7e89404595e28fae50c25a6226c
+SHA-256 of the original: 08134b695906d999116edcbb67b24be5a06ba6a26c9c22c32b79fd331988379a
 Collector worksheet, not an official original; header hash is the worksheet body hash. Its publication inputs have separately pinned extracts below.
 ================================================================================
 
@@ -15,11 +15,11 @@ School traditional taxable income: 75000 - 1672 - 2150 = USD71178 under ORC5748.
 USD2150 is the published 2025 exemption at MAGI40001-80000; HB96 freezes indexing in both2025 and2026 (LSC Greenbook page2). It is enacted, not an indexed projection.
 No state itemized/standard deduction, state tax zero bracket or resident credit for tax paid to a DIFFERENT municipality is subtracted from these local bases.
 Traditional and earned school liabilities: base times the published district rate, rounded half-up to whole dollars per the published SD100 general instructions. The 2025 rounding instruction is carried forward to2026 as an estimate pending final2026 instructions.
-Municipal liabilities: qualifying wages times the published rate; retained in cents, a common-case estimate without municipality-specific return rounding.
+Municipal liabilities: qualifying wages times the published rate, prorated by inclusive effective days/365; retained in cents, a common-case rounding estimate. Indian Hill instead uses resident Ohio AGI (73328 in this wages-only example), at enacted 0.5%. Woodville starts July1: 73328*0.01*184/365=369.65 rounded cents.
 School senior credit: zero for the assumed adult under65. No school tax credit for city tax paid.
 County component contains school levies once; city component contains municipal levies once. The labels are output buckets, not taxing-government classifications.
-For areas outside an incorporated municipality or omitted from the exhaustive municipal rate table, assume no ordinary municipal income tax. This is an estimate, not proof of zero JEDD/JEDZ liability.
-Assume the benchmark residence/workplace is outside special JEDD/JEDZ parcels. Their schedules are inventoried separately; no statewide compatible boundary allocation was sourced. This conservative estimate may understate local tax.
+For unlisted municipalities, retain individual checks against Finder, RITA2026, CCA2026 and Columbus rosters. Absence is estimated zero, not a verified statutory zero; see schedules.unlistedMunicipalities. Outside municipalities has no ordinary municipal levy.
+Join Ohio active JEDD/JEDZ polygons to the same Census block internal points and split the county/place/school groups by JEDD ID. Assume benchmark work at residence. Apply matched rates and effective days; municipal resident credit=min(municipal tax, JEDD tax*credit factor, qualifying wages*credit limit) under ORC718.16. Current undated roster parameters carried to2026 are estimated. Unmatched rate IDs or polygons are explicitly unresolved estimated omissions, not verified zero.
 All sources below are official publications or the permitted KFF survey; this worksheet is a collector derivation, not a government publication.
 
 municipal-rates: https://thefinder.tax.ohio.gov/api/file-downloads/content?target=Muni%2FOHMuniRateTable.csv
@@ -42,3 +42,25 @@ premiums: https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-
 Normalization gaps retained explicitly: Finder has no active 2026 row for school7105 (Southeastern Ross); its historical tax ends2004 and the final2026 taxing-school list omits it, so infer zero. Ohio GIS identifies LEA99997 as Not a School District; preserve its residents with no school levy. Nine populated block points (295 residents) outside school polygons use the nearest polygon; all nine chosen districts are untaxed. Youngstown/Trumbull has one current resident but all three 2020 school-intersection weights are zero; assign the one resident to untaxed Girard7807 and drop the other two zero-weight areas.
 Municipal joins: Finder81214 WASHINGTON maps to Census81718 Washington Court House; Finder81942 Waverly City maps to Census81935 Waverly village; Finder83111 West Carrollton City maps to Census83090 West Carrollton city. These name/code joins are estimated.
 Authority corrections: Washington Court House city notice supersedes Finder1.95% with enacted1.75% from2026-01-01. RITA profiles supply Germantown1.5% (from2020), North Hampton1% (from2025-07-01), and Stockport1% (from2023-07-01), all omitted from Finder current rows. Effective collection-agency start dates do not change a tax rate.
+
+Review-fix source chain:
+woodville-rate: https://www.villageofwoodville.com/_files/ugd/ef2ef5_7f2c69d239cb4b4280d39b32dcae18ad.pdf
+  Extract SHA-256: f46913ff61875635afef9e76a0c8b1c2bffe2d051b0e90ea6a1fe3a694953e90
+indian-hill-2026: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/0d483799-1-28-26-color-correction.pdf
+  Extract SHA-256: a6e558d3308a6ed4afef570fe5c418c9d7b736ad28c78e900b53e572c926f6bd
+indian-hill-base: https://indianhill.gov/tax-faqs/
+  Extract SHA-256: bb499d59f28e2407dbe6607d7a2ff221921c41f290a663af6325d18d231d49a5
+indian-hill-instructions: https://storage.googleapis.com/proudcity/indianhilloh/2026/01/7ab77d05-tax-form-2025-with-instructions-fillable.pdf
+  Extract SHA-256: d533031493e6aed1aaa33bf189911dd324dfed77e3751c58ffc3cf62edf6c89e
+jedd-boundaries: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0?f=pjson
+  Extract SHA-256: 745384a9912f144214c780892c76195ece8b05c42ff70bfffc5d9d3fa7dd8954
+jedd-credit-law: https://codes.ohio.gov/ohio-revised-code/section-718.16
+  Extract SHA-256: fcff82398a5a84a1ba5dc7b692cb14109dd2d1be594d929437dabc9d2d578927
+rita-credits: https://www.ritaohio.com/TaxRatesTable/Home/GetTaxRatesByYear?TaxYear=2026&FilterString=ALL
+  Extract SHA-256: e02acf743a945672710e0463418210c35677c74e93203490fd0695edee6a1bd0
+cca-credits: https://www.ccaohio.gov/tax-rates
+  Extract SHA-256: 2584fedb3a757150db842cc9c5749ca67510bc1d1a143df77bd45c8697eda14d
+columbus-roster: https://municipalities.columbus.gov/PrintAllMunis.aspx
+  Extract SHA-256: b5042806c1c0d9894f519f45be118e34171abaa6c9f13d33e4a9dc5e9f0d9317
+school-senior-credit: https://codes.ohio.gov/ohio-revised-code/section-5748.06
+  Extract SHA-256: 34cb09ec7e4e5d1b09da693dbb85ed24dfce8bbf645a96da101ffe4a4e84e77b

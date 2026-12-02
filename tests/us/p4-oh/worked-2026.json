@@ -104,16 +104,16 @@
     "blockPopulation2020": 11799448,
     "blockCount": 276428,
     "countyCount": 88,
-    "rawIntersections": 2332,
-    "outputAreas": 2330,
-    "untaxedResidents": 3235977,
-    "municipalResidents": 7526884,
-    "schoolTaxResidents": 2383179,
-    "franklinColumbusWestervilleResidents": 36865,
-    "countyEffectivePercentOfGross": 0.1969708285331189,
-    "cityEffectivePercentOfGross": 1.2553655281899683,
-    "basicEffectivePercentOfGross": 1.4523363567230871,
-    "countyPopulationWeightedCents": 175803998600,
-    "cityPopulationWeightedCents": 1120461751641
+    "rawIntersections": 2478,
+    "outputAreas": 2476,
+    "untaxedResidents": 3206989,
+    "municipalResidents": 7567136,
+    "schoolTaxResidents": 2383177,
+    "franklinColumbusWestervilleResidents": 36314,
+    "countyEffectivePercentOfGross": 0.19697049980771134,
+    "cityEffectivePercentOfGross": 1.2615934439291538,
+    "basicEffectivePercentOfGross": 1.4585639437368652,
+    "countyPopulationWeightedCents": 175803705200,
+    "cityPopulationWeightedCents": 1126020404656
   }
 }

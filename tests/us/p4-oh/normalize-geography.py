@@ -1,6 +1,6 @@
 """Reproduce the compact geography extract from the four pinned official downloads.
 
-Usage: python normalize-geography.py OH-PL.zip OH-place.zip OH-schools.geojson OH-pop.csv
+Usage: python normalize-geography.py OH-PL.zip OH-place.zip OH-schools.geojson OH-pop.csv OH-jedd.geojson
 Requires shapely 2.0.7 and pyshp 3.1.10; prints JSON, without downloading or modifying files.
 Block sums are lossless sufficient statistics for the P3a allocation, not new population estimates.
 """
@@ -19,7 +19,7 @@ from shapely.geometry import Point, shape
 from shapely.strtree import STRtree
 
 
-def normalize(pl_file, place_file, school_file, pop_file):
+def normalize(pl_file, place_file, school_file, pop_file, jedd_file):
     archive = zipfile.ZipFile(place_file)
     reader = shapefile.Reader(
         shp=io.BytesIO(archive.read("tl_2025_39_place.shp")),
@@ -36,6 +36,9 @@ def normalize(pl_file, place_file, school_file, pop_file):
     ]
     place_tree = STRtree([row[1] for row in places])
     school_tree = STRtree([row[1] for row in schools])
+    jedds = [(str(row["properties"]["jedd_id"]), shape(row["geometry"]))
+             for row in json.loads(pathlib.Path(jedd_file).read_text())["features"]]
+    jedd_tree = STRtree([row[1] for row in jedds])
     populations = list(csv.DictReader(open(pop_file, encoding="utf8")))
     # 99990 is the published county balance, not an incorporated place.
     parts = {
@@ -44,6 +47,7 @@ def normalize(pl_file, place_file, school_file, pop_file):
         if row["SUMLEV"] == "157" and row["PLACE"] != "99990"
     }
     groups = collections.defaultdict(list)
+    jedd_block_counts = collections.defaultdict(lambda: [0, 0, 0])
     nearest_school = []
     archive = zipfile.ZipFile(pl_file)
     for line in archive.open("ohgeo2020.pl"):
@@ -71,13 +75,19 @@ def normalize(pl_file, place_file, school_file, pop_file):
         if not school:
             assert district["LEA_ID"] == "99997" and district["NAME"] == "Not a School District"
             school = "9999"
-        groups[(county, place, school)].append((block, residents))
+        jedd_ids = tuple(sorted({jedds[i][0] for i in jedd_tree.query(point, predicate="intersects")}))
+        for jedd_id in jedd_ids:
+            jedd_block_counts[jedd_id][0] += 1
+            jedd_block_counts[jedd_id][1] += int(residents > 0)
+            jedd_block_counts[jedd_id][2] += residents
+        groups[(county, place, school, jedd_ids)].append((block, residents))
     group_rows = []
-    for (county, place, school), blocks in sorted(groups.items()):
+    for (county, place, school, jedd_ids), blocks in sorted(groups.items()):
         digest_input = "".join(f"{block},{pop}\n" for block, pop in sorted(blocks)).encode()
         group_rows.append([
             county, place, school, len(blocks), sum(pop for _, pop in blocks),
             hashlib.sha256(digest_input).hexdigest(),
+            list(jedd_ids),
         ])
     selected = [
         [row["SUMLEV"], row["COUNTY"], row["PLACE"], row["NAME"], int(row["POPESTIMATE2025"])]
@@ -86,18 +96,20 @@ def normalize(pl_file, place_file, school_file, pop_file):
     return {
         "originalSha256": {
             name: hashlib.sha256(pathlib.Path(file).read_bytes()).hexdigest()
-            for name, file in zip(("blocks", "places", "schools", "population"),
-                                  (pl_file, place_file, school_file, pop_file))
+            for name, file in zip(("blocks", "places", "schools", "population", "jedds"),
+                                  (pl_file, place_file, school_file, pop_file, jedd_file))
         },
-        "columns": ["county", "place", "schoolTaxId", "blockCount", "population2020", "sortedBlockSha256"],
+        "columns": ["county", "place", "schoolTaxId", "blockCount", "population2020", "sortedBlockSha256", "jeddIds"],
         "groups": group_rows,
         "nearestSchool": nearest_school,
+        "jeddBlockCountColumns": ["allBlocks", "populatedBlocks", "population2020"],
+        "jeddBlockCounts": dict(sorted(jedd_block_counts.items())),
         "populationColumns": ["sumlev", "county", "place", "name", "population2025"],
         "population": selected,
     }
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 5:
+    if len(sys.argv) != 6:
         raise SystemExit(__doc__)
     print(json.dumps(normalize(*sys.argv[1:]), ensure_ascii=False, separators=(",", ":")))
