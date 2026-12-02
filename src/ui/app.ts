@@ -1630,7 +1630,7 @@ async function renderPage(revision: number) {
   $<HTMLInputElement>("pr-rate").disabled = hasPropertyBill();
   $<HTMLButtonElement>("pr-reset").disabled = hasPropertyBill();
   if (document.activeElement !== $("pr-rate"))
-    $<HTMLInputElement>("pr-rate").value = (+(propRate(home) * 100).toFixed(3)).toString();
+    $<HTMLInputElement>("pr-rate").value = String(roundPercent(propRate(home), 3));
   $("pr-note").textContent =
     propOverride != null
       ? `Your rate (${prov(home).d.propertyTax.city} is ${propRateFmt(prov(home).d.propertyTax.rate)})`
@@ -2658,8 +2658,10 @@ hvRange.addEventListener("input", () => {
 });
 const prIn = $<HTMLInputElement>("pr-rate");
 prIn.addEventListener("input", () => {
-  const v = parseFloat(prIn.value.replace(/[^\d.]/g, ""));
-  propOverride = Number.isFinite(v) && v >= 0 && v <= 10 ? v / 100 : null;
+  const decimal = prIn.value.replace(/[^\d.]/g, "").match(/^(?:\d+\.?\d*|\.\d+)/)?.[0];
+  // Parse the fractional rate in one step so 1.005% becomes 0.01005 exactly at display precision.
+  const rate = Number(`${decimal}e-2`);
+  propOverride = rate <= 0.1 ? rate : null;
   render();
 });
 prIn.addEventListener("blur", () => render());
