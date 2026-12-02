@@ -6,7 +6,7 @@ brackets:
   - [57375, 0.064]
   - [114750, 0.09]
   - [177882, 0.109]
-  - [500000, 0.128]
+  - [500000, 0.128]   # not indexed (Yukon Income Tax Act, s. 6(2)(b), uses federal s. 125(2))
   - [.inf, 0.15]
 basicPersonalAmount: federal      # Yukon's amount mirrors the federal one, including its phase-out
 dividendTaxCredit: {eligible: 0.1202, nonEligible: 0.0067}
@@ -33,14 +33,17 @@ propertyRelief:
     params:
       seniorAge: 65
       residenceDays: 184
-      ordinary: {rate: 0.5, maximum: 450, lowBillBelow: 200, minimumRemaining: 100}
-      senior: {rate: 0.75, maximum: 500}
+      ordinary: {rate: 0.5, maximum: 450, lowBillBelow: 200, minimumRemaining: 100}   # not indexed (Home Owners Grant Act, s. 2(2))
+      senior: {rate: 0.75, maximum: 500}   # not indexed (Home Owners Grant Act, s. 2(3))
 
 sources:
   - {label: "City of Whitehorse, Bylaw 2025-02, 2025 tax levy (residential 1.123 percent)", url: "https://www.whitehorse.ca/whitehorse_bylaws/tax-levy"}
   - {label: "Yukon Finance, Yukon-specific income tax measures (annual child benefit maximum)", url: "https://yukon.ca/yukon-income-tax"}
   - {label: "Yukon Child Benefit Regulation O.I.C. 2023/90, ss. 1–2 (indexation and fixed threshold)", url: "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf"}
   - {label: "Yukon Home Owners Grant Act, RSY 2002 c.110, sections 1–9", url: "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0110/2002-0110.pdf"}
+  - {label: "Yukon Income Tax Act, ss. 6(2)(b) and 6(26) (top bracket limit and pension amount)", url: "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0118/2002-0118.pdf"}
+  - {label: "Federal Income Tax Act, s. 125(2) (business limit)", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-125.html"}
+  - {label: "Federal Income Tax Act, s. 118(3) (pension amount)", url: "https://laws-lois.justice.gc.ca/eng/acts/I-3.3/section-118.html"}
   - {"label": "Yukon Tax", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-c/5011-c-25e.pdf"}
   - {"label": "Territorial Amounts Transferred from your Spouse or Common-Law Partner", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5011-s2/5011-s2-25e.pdf"}
   - {label: "NWT Finance, Budget 2025-2026, B22 (provincial/territorial fuel tax rates at January 30, 2025; regional additions separate)", url: "https://www.fin.gov.nt.ca/sites/fin/files/resources/2025-26_budget_address_and_papers_final_0.pdf"}
@@ -103,5 +106,5 @@ carbon:
 seniorCredits:
   provisionalRules: false
   age: {program: federal-age-copy, params: {}}
-  pension: {program: federal-pension-capped, params: {maximum: 2000}}
+  pension: {program: federal-pension-capped, params: {maximum: 2000}}   # not indexed (Yukon Income Tax Act, s. 6(26), uses federal s. 118(3))
   transfer: schedule2-unused-base
