@@ -76,5 +76,24 @@
     "unsourced": [
       "No official worked annual-liability example located; keep published formula and withholding schedule distinct."
     ]
+  },
+  "MT": {
+    "topWageRatePercent": 5.65,
+    "topRateSources": ["p4-w-mt-rate", "p4-w-mt-guide"],
+    "workedCases": [
+      {
+        "label": "Publication1 installment illustration; estimates include unspecified credits, not a schedule-liability case",
+        "source": "p4-w-mt-guide",
+        "revisedAnnualEstimate": 2700,
+        "quarterlyInstallment": 675,
+        "catchup": 175,
+        "secondQuarterPayment": 850
+      }
+    ],
+    "estimates": [
+      "Nonindexed2EC formula carried; prior receipt/co-resident and qualifying rental assumptions.",
+      "PTAP uses 2024AGI proxy current wages and first418000 value share; retained2026 publisher edition pending original archive.",
+      "2025 IRS all46 donor fallback; local statutory continuation; usual common defaults."
+    ]
   }
 }

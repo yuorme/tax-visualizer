@@ -140,3 +140,18 @@ State/local income and general sales taxes are excluded from itemization, federa
 Local zero is estimated from delegated tax powers/state administration; no official exhaustive inventory found.
 Employee UI is explicitly zero; other ordinary employee-program absence is estimated from official inventory.
 Fuel is 32¢ excise plus 1¢ transfer fee. No official annual worked example located.
+
+## Montana
+
+Final 2026 ordinary brackets: 4.7% through $47,500 single/$71,250 HOH/$95,000 joint, then 5.65%;
+2027 changes excluded. Federal taxable base and election apply; state-income-tax addback cannot reduce the
+remaining deduction below federal standard. No personal exemptions or federal-income-tax deduction. EITC is20%.
+Age62–64 households remain in scope: retain full nonindexed Schedule2EC formula, 15% rent equivalent and $1,150 cap.
+Prior-year cash refundable credits are proxied by current modeled income credits; prior housing refund/other
+co-resident income assumed zero. PTAP uses final2026 bands, current-AGI proxy for required2024AGI, timely
+enrollment and first$418,000 value share of effective owner tax; all assumptions estimated. Current PDFfilename
+serves2027, so a retained official indexed2026 extract pins the actual2026 bands pending archive confirmation.
+2026 assessment/homestead classification changes are documented but ACS2025 effective rate remains a proxy.
+No general sales tax; IRS spending fallback uses all46 positive-heading table jurisdictions and Census2025 weights.
+No city income tax is carried from explicit official2022 statement. Fuel is33¢ +0.75¢ cleanup. Publication1
+worked case is only an installment illustration ($675+$175=$850), not independent schedule liability.
