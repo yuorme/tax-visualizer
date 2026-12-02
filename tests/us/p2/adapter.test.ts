@@ -70,6 +70,39 @@ test("an entered bill or rate of zero affects only its province", () => {
   }
 });
 
+test("benefits coverage is missing for an unmodelled GIS supplement or incomplete property relief", () => {
+  const hh = household(1);
+  const gis = canadianResults(year, {
+    ...hh,
+    people: [{ ...hh.people[0], age: 70, birthMonth: 6, oas: true, gis: true }],
+    useCredits: false,
+  });
+  for (const code of ["YT", "PE"])
+    assert.equal(gis.find(row => row.p.code === code)?.summary.ledger.benefits.coverage, "missing", code);
+  assert.equal(gis.find(row => row.p.code === "BC")?.summary.ledger.benefits.coverage, "estimated");
+
+  // A net Yukon bill omits the grant already applied, so the remaining relief is unknown.
+  const owner = canadianResults(year, { ...hh, propertyTaxBills: { YT: 2550 }, propertyBillBasis: { YT: "net" } });
+  assert.equal(owner.find(row => row.p.code === "YT")?.summary.ledger.benefits.coverage, "missing");
+});
+
+test("a renter with no property bill has an inapplicable property line", () => {
+  const renter = { ...household(0), homeValue: 0, rent: 1200 };
+  for (const { summary } of canadianResults(year, renter))
+    assert.deepEqual(summary.ledger.property, { amount: 0, coverage: "inapplicable", origin: "Default" });
+});
+
+test("adding other income to a pensioner's wages increases cash income and preserves gross wages", () => {
+  const hh = household(1);
+  const pensioner = { ...hh.people[0], age: 70, birthMonth: 6, ord: 4000, cppQpp: 10000 };
+  for (const oth of [0, 6000]) {
+    for (const { summary } of canadianResults(year, { ...hh, people: [{ ...pensioner, oth }] })) {
+      assert.equal(summary.grossWages, 4000);
+      assert.equal(summary.income, 14000 + oth);
+    }
+  }
+});
+
 test("missing fuel coverage, calculated zero fuel and an inapplicable carbon charge remain distinguishable", () => {
   const hh = { ...household(0), driving: { km: 0, lPer100km: 9 } };
   const present = canadianResults(year, hh)[0].summary.ledger;
