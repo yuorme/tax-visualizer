@@ -1,0 +1,38 @@
+Title: Town of Grand Bay-Westfield 2022 Annual Report, property tax rates
+URL: https://grandbaywestfield.ca/wp-content/uploads/2021/03/2022-Annual-Report-Final.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 829325e40b7c31aaf13cea5b15000762765a867461744f1b7b3568ca43266b47
+Publication date modified: 2023-06-27
+PDF pages: 15 of 71
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 15 of 71 ---
+
+15
+2022 General Operating Budget
+PROPERTY TAX RATES
+Assessment Base $435,513,300
+Town Owner Occupied Tax Rate $1.37/$100 of assessment
+Town Commercial Property Tax Rate $2.055/$100 of valuation
+Provincial Residential Property Tax Rate $1.1233/$100 of valuation
+Provincial Commercial Property Tax Rate $2.1860/$100 of valuation
+Town/ Prov. non-home Occupied Tax Rate $2.493/$100 of valuation
+Town/Prov. Commercial Property Tax Rate $4.222/$100 of valuation
+Provincial Property Tax Administrative Fee $0.0194/$100 of valuation
+Revenue
+The Town’s revenue in 2022 totaled $6,606,755 with property tax comprising the largest
+single revenue stream. Noted that approximately 98% of property tax revenue is derived
+from residential property taxes. The Community Funding Grant has been falling.
+Revenue by Source
+Property Tax,
+$5,966,534
+Community
+Funding Grant,
+$265,869
+Surplus , 2nd
+Prev. Yr.,
+$114,719
+Sale of Services,
+$195,709 Other Revenue,
+$109,952

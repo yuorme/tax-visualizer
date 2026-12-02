@@ -39,6 +39,14 @@ const single = (ord: number, extra: Partial<Household> = {}): Household => ({
 const near = (actual: number, expected: number, message: string) =>
   assert.ok(Math.abs(actual - expected) < 0.005, `${message}: ${actual} vs ${expected}`);
 
+test(`${year} owner-occupied Moncton levy includes the provincial cost of assessment`, () => {
+  // Moncton's budget history and Real Property Tax Act s. 5(2.02) give rates per $100 of assessment.
+  const nb = prov("NB");
+  const bill = compute(y, nb, single(0, { homeValue: 100_000 })).property;
+  near(bill, (1.4443 + 0.0194) * 1_000, "Moncton municipal levy plus cost-of-assessment tax");
+  assert.equal(nb.propertyTax.estimated, true);
+});
+
 // CRA final T1 p.5 and line 30000 worksheet p.3 publish $13,520, not T4127's $13,521 payroll minimum.
 // https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5000-d1/5000-d1-23e.pdf
 test("2023 federal BPA matches the final filing worksheet at the taper boundaries and midpoint", () => {

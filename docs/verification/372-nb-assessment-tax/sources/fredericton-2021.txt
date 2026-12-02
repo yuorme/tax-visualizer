@@ -1,0 +1,54 @@
+Title: City of Fredericton 2021 Annual Budget, property tax rates
+URL: https://www.fredericton.ca/sites/default/files/2023-05/budget_book_2021_-_final.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 553d6298d3b06a017a1f1edd6a0c901cacbfe1a1b776eab107af79468f076f1a
+Publication date modified: 2021-06-15
+PDF pages: 78 of 111
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 78 of 111 ---
+
+74
+2021 PROPERTY TAX RATES
+1). *Inside City Rate 1.4311 x 1.5 = 2.1467
+2). (a) Provincial Tax Rate 1.4573 x 1.5 = 2.1860
+3). Provincial Tax Rate (Assessment & Collection) 0.0194
+4). Subtotal $4.3521
+5). Business Improvement Area (BIA) 0.2000
+6). Total Provincial Rate (Commercial) $4.5521
+1). *Inside City Rate 1.4311
+2). (b) Provincial Tax Rate 1.1233
+3). Provincial Tax Rate (Assessment & Collection) 0.0194
+4). Subtotal $2.5738
+5.) Residential Tenancy Administration Fee 0.0486
+6). Total Rate - Non-Owner Occupied $2.6224
+Inside Outside
+1). City Rate $1.4311 $1.0733
+2). Provincial Rate 1.1233 1.1233
+3). Provincial Rate (Assessment & Collection) 0.0194 0.0194
+4). Subtotal 2.5738 2.2160
+5). Less Provincial Tax Credit (1.1233) (1.1233)
+6). Total Tax Bill $1.4505 $1.0927
+NOTES:
+NON-RESIDENTIAL TAX RATE:
+(a)Using PNB's 2020 rates. There was a 33¢ rate reduction to be phased-in over four years from 2013 - 2016. However, the rate reduced from
+$2.186 to $2.1035 in 2013; to $2.0210 in 2014; and in 2015, the rate returned to the original 2013 rate of $2.1860; remains unchanged for 2016 -
+2021.
+(b) Using PNB's 2020 rates. There was a 33.4¢ rate reduction phased-in over four years 2013 - 2016, with the rate reduced from $1.4573 to
+$1.3973 in 2013; to $1.3373 in 2014; to $1.2773 in 2015; to $1.1233 in 2016; remains unchanged for 2017 - 2021.
+NON-RESIDENTIAL (COMMERCIAL)
+RESIDENTIAL
+2021 PROPERTY TAX RATES
+*PNB levies a property tax on non-residential (commercial) property within municipal boundaries. A development in the downtown core pays a
+total rate of $4.5521. Of that total, the City of Fredericton collects $2.1467, or 49% of the total tax charged. PNB collects the majority of the
+property tax in the form of the Provincial Tax Rate, i.e. $2.1860 + 0.0194 = $2.205 per $100 of assessment. The BIA levy of 0.20 is a tax
+imposed upon businesses by themselves through Downtown Fredericton Inc.
+*City receives the revenue. The 1.5 represents the business tax rate.
+*The above Property Tax Rates apply to all properties (land & buildings) within the City limits, per $100 of assessment.
+*Depending on the zoning, the City generally pays the Commercial Property Tax Rate (2 & 3 above).
+*The City also pays the BIA Rate of 20¢ on some buildings, such as City Hall, Police Station, Convention Centre and Parking Garages.
+*Residential Tenancy Administration Fee came into effect on 1992 December 11—which is a fee for the cost of the Rentalsman Office.
+*The combined tax base assessment 2021 over 2020 was increased by 2.18%.
+*The base used for 2020 to set the Tax Rate was $7,767,217,647 which included Federal properties.
+NON-OWNER OCCUPIED RESIDENTIAL

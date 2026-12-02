@@ -1,0 +1,150 @@
+Title: Service New Brunswick Annual Report 2020–2021, Property Assessment Services
+URL: https://www.gnb.ca/content/dam/snb/publications/2020-2021-annual-report.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: da4950daad903fd0031d6f195a6dc0c983a70bccc16c871bd2ee26a57246f863
+Publication date modified: 2021-09-16
+PDF pages: 29-30 of 58
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 29 of 58 ---
+
+23
+Statistics at a Glance
+Registries Activities
+2020-
+2021
+2019-
+2020 Change
+Condominiums
+New corporations 2 3 (1)
+New units approved 26 89 (63)
+Corporate Registry
+Incorporations 2,759 2,471 288
+Registrations 3,723 3,070 653
+Annual return 40,558 41,601 (1,043)
+Certificate of Status/
+certified copies
+4,345 3,794 551
+Land Registry
+Registrations 93,171 85,852 7,319
+Searches 37,047 34,536 2,511
+Certificates
+of Registered
+Ownership sold
+37,769 32,242 5,527
+Personal Property Registry
+Registrations 150,027 153,557 (3.530)
+Searches 73,422 79,231 (5,809)
+Vital Statistics
+Certificates issued
+(all types)
+20,575 28,981 (8,406)
+Change of name
+processed
+288 352 (64)
+Vital events
+registered
+17,639 15,104 2,535
+Highlights
+ The Land Registry Unit has modernized some com-
+ponents of PLANET, the system that supports land
+registration and property mapping. This system mod-
+ernization included the Real Property Information
+Browser used by clients to search Land Registry
+records and its Geographic Information System
+utilized in-house to update the property mapping
+geodatabase.
+ SNB has continued its long-term partnership with
+the Association of Land Surveyors by hosting its
+unregistered plan database in its PLANET system.
+This collaboration is providing more accurate and up
+to date mapping of property lines for land owners.
+ The Corporate Registry launched a plan to modernize
+many aspects of its registry. Targeted consultations
+with stakeholders will take place in 2021-2022 to seek
+input on updates and enhancements to the corporate
+registry landscape in New Brunswick.
+ To accommodate business changes and pressures
+due to the global pandemic, the Corporate Registry
+held off the forfeiture process for a 12-month period.
+ The Corporate Registry also saw a 100% take up
+rate for the receipt of online corporate filings for
+the 2020-2021 fiscal year.
+PROPERTY ASSESSMENT SERVICES
+SNB is responsible for the valuation and classifica-
+tion of all real property in New Brunswick. Property
+Assessment is a vital component in the processes of
+real property taxation.
+The Assessment Act states that all property in the prov-
+ince is to be assessed at its Real and True (market) value
+as of January 1 of the year for which the assessment
+is determined. Individual property assessments are
+then compiled to produce municipal and provincial
+assessment bases.
+These bases are shared with the Department of
+Environment and Local Government, which produces
+the tax bases for each municipality, rural community,
+and local service district.
+Individual property assessments are also provided to
+the Department of Finance and Treasury Board. These
+are then used, along with municipal and provincial
+property tax rates, to produce an annual property
+tax notice (bill).
+Property Assessment Errors
+Tax
+Year
+Number of
+Factual*
+Errors
+Number of
+Administrative**
+Errors
+Total
+Errors
+2020 865 2,868 3,733
+2019 1,568 3,125 4,693
+2018 2,117 3,172 5,289
+* A factual error is the result of incorrect property data /
+characteristics used in the calculation of a property value.
+**An administrative error is the result of an incorrect tax levy
+amount which is unrelated to the property valuation.
+Property assessors are responsible for maintaining
+an inventory of all real property information as well
+as administering many property tax-related benefits
+programs.
+On November 23, 2017, the Auditor General of New
+Brunswick released a public report, Service New
+Brunswick Residential Property Assessment – Special
+Examination. The report included 25 recommendations,
+of which 22 were directed at SNB. SNB agreed with all
+
+--- PDF page 30 of 58 ---
+
+24
+recommendations and has executed an action plan to
+address the outstanding issues. SNB has completed 19
+of the recommendations, with the remaining recom-
+mendations either partially complete or in progress. A
+key recommendation, the separation of the property
+assessment notice from the property tax notice (bill),
+was successfully implemented.
+Property Assessment Statistics
+Tax year Number of
+properties
+Assessment
+Base (Billion $)
+Request for
+review
+Per cent of
+property
+accounts
+Appeals
+(Assessment
+Board)
+2020 471,082 67.2 5,941 1.3 192
+2019 469,948 66.1 5,439 1.1 118
+2018 468,744 64.4 3,956 0.8 127
+2017 467,602 62.8 18,568 4.0 375
+2016 466,022 62.5 7,156 1.5 180
+2015 465,500 61.4 7,951 1.7 319

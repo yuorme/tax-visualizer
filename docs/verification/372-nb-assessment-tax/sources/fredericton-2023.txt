@@ -1,0 +1,55 @@
+Title: City of Fredericton 2023 Annual Budget, property tax rates
+URL: https://www.fredericton.ca/sites/default/files/2023-05/2023_annual_budget_book_-_final.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: fd5c564dad16a68628ef5cbdbf6c5d6a09ddcd3d60ebe043368077cd0b76535e
+Publication date modified: 2022-11-28
+PDF pages: 58 of 81
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 58 of 81 ---
+
+56
+2023 PROPERTY TAX RATES
+1). *Inside City Rate 1.3386 x 1.7 = 2.2756
+2). (a) Provincial Tax Rate 1.8560
+3). Provincial Tax Rate (Assessment & Collection) 0.0194
+4). Subtotal $4.1510
+5). Business Improvement Area (BIA) 0.2000
+6). Total Provincial Rate (Commercial) $4.3510
+1). *Inside City Rate 1.3386
+2). (b) Provincial Tax Rate 0.5617
+3). Provincial Tax Rate (Assessment & Collection) 0.0194
+4). Subtotal $1.9197
+5.) Residential Tenancy Administration Fee 0.0486
+6). Total Rate - Non-Owner Occupied $1.9683
+Inside Outside Saint Marys
+LD
+Former
+LDSD LD
+Lakeside
+Estates LD Lincoln LD
+1). City Rate $1.3386 $1.0565 $0.5159 $0.6286 $0.5862 $0.5042
+2). Provincial Rate 1.1233 1.1233 1.1233 1.1233 1.1233 1.1233
+3). Provincial Rate (Assessment & Collection) 0.0194 0.0194 0.0194 0.0194 0.0194 0.0194
+4). Special Provincial Levy 0.4115 0.4115 0.4115 0.4115
+5). Subtotal 2.4813 2.1992 2.0701 2.1828 2.1404 2.0584
+6) Less Provincial Tax Credit (1.1233) (1.1233) (1.1233) (1.1233) (1.1233) (1.1233)
+7) Total Tax Bill $1.3580 $1.0759 $0.9468 $1.0595 $1.0171 $0.9351
+NO TES:
+NON-RES IDENTIAL TAX RATE:
+2023 PROPERTY TAX RATES
+*PNB levies a property tax on non-residential (commercial) property within municipal boundaries. A development in the downtown core pays a total rate of $4.3510. Of that total, the City
+of Fredericton collects $2.2756, or 52% of the total tax charged. The BIA levy of 0.20 is a tax imposed upon businesses by themselves through Downtown Fredericton Inc.
+*City receives the revenue. The 1.7 represents the business tax rate.
+*The above Property Tax Rates apply to all properties (land & buildings) within the City limits, per $100 of assessment.
+*Depending on the zoning, the City generally pays the Commercial Property Tax Rate (2 & 3 above).
+*The City also pays the BIA Rate of 20¢ on some buildings, such as City Hall, Police Station, Convention Centre and Parking Garages.
+*Residential Tenancy Administration Fee came into effect on 1992 December 11—which is a fee for the cost of the Rentalsman Office.
+*The combined tax base assessment 2023 over 2021 was increased by 23.65%.
+*The base used for 2023 to set the Tax Rate was $10,488,872,280 which does not include Federal properties.
+NON-OWNER OCCUPIED RESIDENTIAL
+(a) GNB reduced the provincial tax rate for non residential properties from $2.1860 to $1.8560 effective 2023.
+(b) GNB reduced the provincial tax rate for non-owner occupied residential properties from $1.1233 to $0.5617 effective 2023.
+NON-RESIDENTIAL (COMMERCIAL)
+RESIDENTIAL

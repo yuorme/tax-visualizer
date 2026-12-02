@@ -1,0 +1,93 @@
+Title: Service New Brunswick Annual Report 2024–2025, Property Assessment Services
+URL: https://www.gnb.ca/content/dam/snb/publications/annual-report-2024-2025.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 662da86109a795222fc67cfe735fc9ce7ca9b300453e0cacbc0ce1cc74ef0cd6
+Publication date modified: 2025-10-20
+PDF pages: 47-48 of 75
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 47 of 75 ---
+
+47
+Property Assessment Services
+SNB is responsible for the valuation and classification of all real property in New Brunswick.
+Property Assessment is a vital component in the processes of real property taxation.
+The Assessment Act states that all property in the province is to be assessed at its real and
+true (market) value as of January 1 of the year preceding the year for which the assessment
+is made. Individual property assessments are then compiled to produce municipal and
+provincial assessment bases.
+These bases are shared with the Department of Environment and Local Government, which
+produces the assessment bases for taxation for each local government and rural district.
+Individual property assessments are also provided to the Department of Finance and
+Treasury Board. These are then used, along with municipal and provincial property tax
+rates, to produce an annual property tax notice (bill).
+Property Assessment Services is responsible for maintaining an inventory of all real
+property information as well as administering many property tax-related benefit programs.
+PROPERTY ASSESSMENT ERRORS
+Tax year Number of factual errors*
+2024 6,280**
+2023 942
+2022 564
+2021 776
+2020 865
+* A factual error is the result of incorrect property data / characteristics used in the calculation of a property value.
+** This increase in 2024 was primarily due to a coding error on farm woodlot properties which resulted in an error in taxation for
+this specific group of properties. Farm woodlots are valued using a formula to result in a tax of one dollar per hectare. This error
+was corrected.
+In early 2023, following a comprehensive Request for Proposal process, the SNB Board
+of Directors, Policy and Priorities Board and Treasury Board authorized Service New
+Brunswick to proceed with Tyler Technologies, Inc. as its partner to replace Property
+Assessment Services’ current Computer Assisted Mass Appraisal System. The multi-year
+project will address remaining Auditor General recommendations of 2017 as well as
+modernize and streamline the property assessment function and service delivery to Local
+Government and property owners.
+The project is following an iterative implementation approach to allow the project team to
+focus on specific deliverables and engage staff and stakeholders earlier. The first phase is
+scheduled to go live on May 5, 2025.
+
+--- PDF page 48 of 75 ---
+
+4 8
+PROPERTY ASSESSMENT STATISTICS
+Tax year Number of
+properties
+Assessment
+base (Billion $)
+Request for
+review*
+Per cent of
+property accounts
+Appeals (Assessment
+Board)
+2024 479,649 89.4 9,970 2.1 264
+2023 477,317 81.0 8,971 1.9 185
+2022 474,467 73.0 8,983 1.9 168
+2021 472,098 67.2 5,368 1.1 90
+2020 471,082 66.1 5,941 1.3 192
+* Figures from 2021 onward include online inquiries which may not result in a formal request for review.
+Overhaul of property assessment and tax system
+The Government of New Brunswick is committed to reviewing and improving
+New Brunswick’s property tax system to ensure stability and fairness.
+Under Finance and Treasury Board leadership, Service New Brunswick is working closely
+along with Environment and Local Government to identify opportunities to improve
+property taxation.
+As part of the overhaul, a third party has been engaged to undertake an independent,
+external review of the New Brunswick property assessment system. Additionally, Property
+Assessment Services has undertaken a plan to increase reinspection across the province
+to meet industry standards and improve fairness. Property Assessment Services also
+continues to enhance existing processes.
+Enterprise Resource Planning
+The Enterprise Resource Planning (ERP) project is a business transformation that is focused
+on taking a common approach to business processes, technology and information in the
+areas of finance, human resources, payroll, procurement, and some operational functions.
+This is for all departments (Part 1), school districts (Part 2) and New Brunswick Community
+College/ Collège communautaire du Nouveau-Brunswick (Part 4). The Enterprise Resource
+Planning project is being co-led by Finance and Treasury Board and Service New Brunswick.
+The ERP project is being introduced to GNB organizations and work areas in phases and
+has been happening over many years. With the updated deployment plan, this is scheduled
+to continue until the end of fiscal year 2027–2028.
+Once fully implemented, Enterprise Resource Planning will:
+• help to provide key information required to measure financial results and support
+analysis through an integrated solution that connects government operations (for
+example, to more easily understand which vendors may owe money to GNB while also
