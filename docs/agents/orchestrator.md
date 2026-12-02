@@ -75,13 +75,13 @@ See [Milestone retros](retros.md#milestone-retros) when writing a milestone retr
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
 
-Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), follow
-the merge path in AGENTS.md. For human merges, add `needs-human`, run `gh pr ready N`, and tell the user.
+Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), check
+[AGENTS.md's human-merge conditions](../../AGENTS.md#merging). If any apply, add `needs-human`, run `gh pr ready N`,
+and tell the user. Otherwise, say the pull request is final and queue it with `gh pr merge N --auto --merge`.
 
-For auto-merge, the orchestrator says the pull request is final and queues it with `gh pr merge N --auto --merge`.
-GitHub merges it once CI passes (at once if it already has) and the repo deletes the branch. Engine and rule changes
-follow this path once the reviewer verifies the golden-test requirements above; the reviewer's model alone does not
-require human review or human merge.
+GitHub merges a queued pull request once CI passes (at once if it already has) and the repo deletes the branch.
+Engine and rule changes follow this path once the reviewer verifies the golden-test requirements above. The
+reviewer's model alone does not require human review or human merge.
 
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
