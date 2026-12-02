@@ -304,7 +304,6 @@ test("local rate components and mutually exclusive resident populations must rec
         residents: count(1),
         countyAnnualTaxAtBenchmark: tax(0),
         cityAnnualTaxAtBenchmark: tax(0),
-        onlyAboveBenchmark: false,
         levies: [],
       },
     ],

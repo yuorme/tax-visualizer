@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import test from "node:test";
+import test, { type TestContext } from "node:test";
 import { stringify } from "yaml";
 import type { Evidence, Unit } from "../../../src/us/contracts/values.ts";
 import { loadYear, validateYear } from "../../../src/us/data/load.ts";
@@ -23,6 +23,17 @@ const datum = <U extends Unit>(value: number, unit: U, source = evidence) => ({
   unit,
   evidence: { ...source },
 });
+function localLoader(t: TestContext) {
+  const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), "us-p3-levies-"));
+  t.after(() => fs.rmSync(temporaryRoot, { recursive: true, force: true }));
+  fs.cpSync(root, temporaryRoot, { recursive: true });
+  return (localIncome: JurisdictionData["localIncome"]) => {
+    const column = fixture().jurisdictions[0];
+    column.localIncome = localIncome;
+    fs.writeFileSync(path.join(temporaryRoot, "2026/south-central/TX.yaml"), stringify(column));
+    return loadYear(2026, temporaryRoot);
+  };
+}
 function localFixture(
   component: "county" | "city" = "county",
 ): Extract<JurisdictionData["localIncome"], { status: "available" }> {
@@ -53,11 +64,11 @@ function localFixture(
           residents: datum(1, "count"),
           countyAnnualTaxAtBenchmark: datum(component === "county" ? 1 : 0, "USD/year"),
           cityAnnualTaxAtBenchmark: datum(component === "city" ? 1 : 0, "USD/year"),
-          onlyAboveBenchmark: false,
           levies: [
             {
               id: "fixture-levy",
               component,
+              onlyAboveBenchmark: false,
               statutoryBase: { kind: "gross-wages", definition: "Covered gross wages before payroll exclusions" },
               effective: { from: "2026-01-01", through: "2026-12-31" },
               evidence,
@@ -152,4 +163,92 @@ test("local levies distinguish statutory bases and dates despite identical bench
   levy.effective.from = "2026-01-01";
   levy.effective.through = "2026-02-30";
   assert.throws(() => validateYear(data));
+});
+
+test("each taxed county/city component requires a levy in that same component", t => {
+  const load = localLoader(t);
+  for (const component of ["county", "city"] as const) {
+    const local = localFixture(component);
+    const area = local.population?.areas[0];
+    assert.ok(area);
+    assert.doesNotThrow(() => load(local));
+    const originalLevy = area.levies[0];
+    area.levies = [];
+    const message = new RegExp(`positive ${component} benchmark tax requires a matching levy`);
+    assert.throws(() => load(local), message);
+    area.levies = [{ ...originalLevy, component: component === "county" ? "city" : "county" }];
+    assert.throws(() => load(local), message);
+  }
+});
+
+test("verified untaxed areas may have no levies", t => {
+  const load = localLoader(t);
+  const local = localFixture();
+  const area = local.population?.areas[0];
+  assert.ok(area);
+  local.countyEffectivePercentOfGross = datum(0, "percent");
+  local.basicEffectivePercentOfGross = datum(0, "percent");
+  area.countyAnnualTaxAtBenchmark = datum(0, "USD/year");
+  area.levies = [];
+  assert.doesNotThrow(() => load(local));
+});
+
+test("one district levy cannot be doubled across county/city into a 2% Basic rate", t => {
+  const load = localLoader(t);
+  const local = localFixture();
+  const area = local.population?.areas[0];
+  assert.ok(area);
+  // Reviewer's counterexample: one $1 levy on $100 gross appears in both components.
+  local.cityEffectivePercentOfGross = datum(1, "percent", derived);
+  local.basicEffectivePercentOfGross = datum(2, "percent", derived);
+  area.cityAnnualTaxAtBenchmark = datum(1, "USD/year");
+  area.levies.push({ ...structuredClone(area.levies[0]), component: "city" });
+  assert.throws(() => load(local), /overlapping dates for the same levy ID within an area/);
+});
+
+test("same-ID levy periods cannot share an endpoint but may be successive or occur in different areas", t => {
+  const load = localLoader(t);
+  const local = localFixture();
+  const population = local.population;
+  assert.ok(population);
+  const area = population.areas[0];
+  area.levies.push(structuredClone(area.levies[0]));
+  area.levies[0].effective.through = "2026-06-30";
+  area.levies[1].effective.from = "2026-06-30";
+  assert.throws(() => load(local), /overlapping dates for the same levy ID within an area/);
+  area.levies[1].effective.from = "2026-07-01";
+  assert.doesNotThrow(() => load(local));
+  population.areas.push({ ...structuredClone(area), id: "second-area" });
+  population.stateTotal = datum(2, "count");
+  assert.doesNotThrow(() => load(local));
+});
+
+test("a mixed area records onlyAboveBenchmark separately on each levy", t => {
+  const load = localLoader(t);
+  const local = localFixture();
+  const area = local.population?.areas[0];
+  assert.ok(area);
+  area.levies.push({
+    ...structuredClone(area.levies[0]),
+    id: "above-benchmark-levy",
+    component: "city",
+    onlyAboveBenchmark: true,
+    annualTaxAtBenchmark: datum(0, "USD/year"),
+    effectivePercentOfGross: datum(0, "percent", derived),
+  });
+  const parsed = load(local).jurisdictions[0].localIncome;
+  assert.ok(parsed.status === "available");
+  assert.deepEqual(
+    parsed.population?.areas[0].levies.map(levy => [levy.id, levy.onlyAboveBenchmark]),
+    [
+      ["fixture-levy", false],
+      ["above-benchmark-levy", true],
+    ],
+  );
+  const raw = JSON.parse(JSON.stringify(local));
+  raw.population.areas[0].onlyAboveBenchmark = true;
+  assert.throws(() => load(raw), /unrecognized_keys[\s\S]*"onlyAboveBenchmark"/);
+  delete raw.population.areas[0].onlyAboveBenchmark;
+  delete raw.population.areas[0].levies[1].onlyAboveBenchmark;
+  assert.throws(() => load(raw), /onlyAboveBenchmark/);
 });

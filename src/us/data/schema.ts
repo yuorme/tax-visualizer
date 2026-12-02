@@ -230,36 +230,73 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           // Mutually exclusive areas include untaxed residents. District levies occur in one component only.
           areas: z
             .array(
-              z.strictObject({
-                id: identifierSchema,
-                residents: datumSchema("count"),
-                countyAnnualTaxAtBenchmark: datumSchema("USD/year"),
-                cityAnnualTaxAtBenchmark: datumSchema("USD/year"),
-                onlyAboveBenchmark: z.boolean(),
-                levies: z.array(
-                  z.strictObject({
-                    id: identifierSchema,
-                    // School/district levies belong to one component, never both.
-                    component: z.enum(["county", "city"]),
-                    statutoryBase: z.strictObject({
-                      kind: z.enum([
-                        "gross-wages",
-                        "federal-adjusted-gross-income",
-                        "state-adjusted-gross-income",
-                        "state-taxable-income",
-                        "local-taxable-income",
-                        "state-income-tax",
-                        "per-worker",
-                      ]),
-                      definition: z.string().min(1),
+              z
+                .strictObject({
+                  id: identifierSchema,
+                  residents: datumSchema("count"),
+                  countyAnnualTaxAtBenchmark: datumSchema("USD/year"),
+                  cityAnnualTaxAtBenchmark: datumSchema("USD/year"),
+                  levies: z.array(
+                    z.strictObject({
+                      id: identifierSchema,
+                      // School/district levies belong to one component, never both.
+                      component: z.enum(["county", "city"]),
+                      onlyAboveBenchmark: z.boolean(),
+                      statutoryBase: z.strictObject({
+                        kind: z.enum([
+                          "gross-wages",
+                          "federal-adjusted-gross-income",
+                          "state-adjusted-gross-income",
+                          "state-taxable-income",
+                          "local-taxable-income",
+                          "state-income-tax",
+                          "per-worker",
+                        ]),
+                        definition: z.string().min(1),
+                      }),
+                      effective: periodSchema,
+                      evidence: evidenceSchema,
+                      annualTaxAtBenchmark: datumSchema("USD/year"),
+                      effectivePercentOfGross: derivedDatumSchema("percent"),
                     }),
-                    effective: periodSchema,
-                    evidence: evidenceSchema,
-                    annualTaxAtBenchmark: datumSchema("USD/year"),
-                    effectivePercentOfGross: derivedDatumSchema("percent"),
-                  }),
-                ),
-              }),
+                  ),
+                })
+                .superRefine((area, ctx) => {
+                  for (const component of ["county", "city"] as const) {
+                    const tax =
+                      component === "county" ? area.countyAnnualTaxAtBenchmark : area.cityAnnualTaxAtBenchmark;
+                    if (
+                      tax.status === "available" &&
+                      tax.value > 0 &&
+                      !area.levies.some(levy => levy.component === component)
+                    ) {
+                      ctx.addIssue({
+                        code: "custom",
+                        path: ["levies"],
+                        message: `positive ${component} benchmark tax requires a matching levy`,
+                      });
+                    }
+                  }
+                  for (let i = 0; i < area.levies.length; i++) {
+                    const levy = area.levies[i];
+                    if (
+                      area.levies
+                        .slice(0, i)
+                        .some(
+                          previous =>
+                            previous.id === levy.id &&
+                            levy.effective.from <= previous.effective.through &&
+                            previous.effective.from <= levy.effective.through,
+                        )
+                    ) {
+                      ctx.addIssue({
+                        code: "custom",
+                        path: ["levies", i],
+                        message: "overlapping dates for the same levy ID within an area",
+                      });
+                    }
+                  }
+                }),
             )
             .min(1),
         })
