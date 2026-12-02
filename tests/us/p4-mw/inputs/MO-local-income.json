@@ -44,7 +44,7 @@
     {
       "source": "p4-mw-place-2025",
       "path": "../../../../docs/verification/2026/sources/p4-mw-place-2025.txt",
-      "sha256": "2f01820d5268b44af25f4f540d2190ae63f28a31330a54a2cdb2e02088f07cb1"
+      "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
     },
     {
       "source": "p4-mw-mo-kc",
@@ -285,20 +285,16 @@
       "residents": 115859,
       "places": [
         {
-          "id": "mo-037-38000-place",
+          "id": "mo-place-38000",
           "source": "p4-mw-place-2025",
           "residents": 99,
-          "areaIds": [
-            "mo-037-38000"
-          ]
+          "areaIds": ["mo-037-38000"]
         }
       ],
       "areas": [
         {
           "id": "mo-037-38000",
-          "levyKeys": [
-            "mo-kansas-city"
-          ]
+          "levyKeys": ["mo-kansas-city"]
         },
         {
           "id": "mo-037-remainder",
@@ -360,20 +356,16 @@
       "residents": 265032,
       "places": [
         {
-          "id": "mo-047-38000-place",
+          "id": "mo-place-38000",
           "source": "p4-mw-place-2025",
           "residents": 144263,
-          "areaIds": [
-            "mo-047-38000"
-          ]
+          "areaIds": ["mo-047-38000"]
         }
       ],
       "areas": [
         {
           "id": "mo-047-38000",
-          "levyKeys": [
-            "mo-kansas-city"
-          ]
+          "levyKeys": ["mo-kansas-city"]
         },
         {
           "id": "mo-047-remainder",
@@ -663,20 +655,16 @@
       "residents": 732994,
       "places": [
         {
-          "id": "mo-095-38000-place",
+          "id": "mo-place-38000",
           "source": "p4-mw-place-2025",
           "residents": 320794,
-          "areaIds": [
-            "mo-095-38000"
-          ]
+          "areaIds": ["mo-095-38000"]
         }
       ],
       "areas": [
         {
           "id": "mo-095-38000",
-          "levyKeys": [
-            "mo-kansas-city"
-          ]
+          "levyKeys": ["mo-kansas-city"]
         },
         {
           "id": "mo-095-remainder",
@@ -1098,20 +1086,16 @@
       "residents": 114400,
       "places": [
         {
-          "id": "mo-165-38000-place",
+          "id": "mo-place-38000",
           "source": "p4-mw-place-2025",
           "residents": 56064,
-          "areaIds": [
-            "mo-165-38000"
-          ]
+          "areaIds": ["mo-165-38000"]
         }
       ],
       "areas": [
         {
           "id": "mo-165-38000",
-          "levyKeys": [
-            "mo-kansas-city"
-          ]
+          "levyKeys": ["mo-kansas-city"]
         },
         {
           "id": "mo-165-remainder",
@@ -1497,20 +1481,16 @@
       "residents": 278144,
       "places": [
         {
-          "id": "mo-510-65000-place",
+          "id": "mo-place-65000",
           "source": "p4-mw-place-2025",
           "residents": 278144,
-          "areaIds": [
-            "mo-510-65000"
-          ]
+          "areaIds": ["mo-510-65000"]
         }
       ],
       "areas": [
         {
           "id": "mo-510-65000",
-          "levyKeys": [
-            "mo-st-louis"
-          ]
+          "levyKeys": ["mo-st-louis"]
         },
         {
           "id": "mo-510-remainder",

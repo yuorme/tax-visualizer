@@ -52,7 +52,7 @@
     {
       "source": "p4-mw-place-2025",
       "path": "../../../../docs/verification/2026/sources/p4-mw-place-2025.txt",
-      "sha256": "2f01820d5268b44af25f4f540d2190ae63f28a31330a54a2cdb2e02088f07cb1"
+      "sha256": "fdbe7a3576ed38949206df02cfbf0e3865dfa2ceaf0259f600d6593e6b2479e0"
     },
     {
       "source": "p4-mw-mi-city-comparison",
@@ -202,20 +202,16 @@
       "residents": 152444,
       "places": [
         {
-          "id": "mi-021-07520-place",
+          "id": "mi-place-07520",
           "source": "p4-mw-place-2025",
           "residents": 8803,
-          "areaIds": [
-            "mi-021-07520"
-          ]
+          "areaIds": ["mi-021-07520"]
         }
       ],
       "areas": [
         {
           "id": "mi-021-07520",
-          "levyKeys": [
-            "mi-benton-harbor"
-          ]
+          "levyKeys": ["mi-benton-harbor"]
         },
         {
           "id": "mi-021-remainder",
@@ -241,48 +237,36 @@
       "residents": 133408,
       "places": [
         {
-          "id": "mi-025-00980-place",
+          "id": "mi-place-00980",
           "source": "p4-mw-place-2025",
           "residents": 7474,
-          "areaIds": [
-            "mi-025-00980"
-          ]
+          "areaIds": ["mi-025-00980"]
         },
         {
-          "id": "mi-025-05920-place",
+          "id": "mi-place-05920",
           "source": "p4-mw-place-2025",
           "residents": 52021,
-          "areaIds": [
-            "mi-025-05920"
-          ]
+          "areaIds": ["mi-025-05920"]
         },
         {
-          "id": "mi-025-75700-place",
+          "id": "mi-place-75700",
           "source": "p4-mw-place-2025",
           "residents": 5246,
-          "areaIds": [
-            "mi-025-75700"
-          ]
+          "areaIds": ["mi-025-75700"]
         }
       ],
       "areas": [
         {
           "id": "mi-025-00980",
-          "levyKeys": [
-            "mi-albion"
-          ]
+          "levyKeys": ["mi-albion"]
         },
         {
           "id": "mi-025-05920",
-          "levyKeys": [
-            "mi-battle-creek"
-          ]
+          "levyKeys": ["mi-battle-creek"]
         },
         {
           "id": "mi-025-75700",
-          "levyKeys": [
-            "mi-springfield"
-          ]
+          "levyKeys": ["mi-springfield"]
         },
         {
           "id": "mi-025-remainder",
@@ -356,34 +340,26 @@
       "residents": 80432,
       "places": [
         {
-          "id": "mi-037-24120-place",
+          "id": "mi-place-24120",
           "source": "p4-mw-place-2025",
           "residents": 2451,
-          "areaIds": [
-            "mi-037-24120"
-          ]
+          "areaIds": ["mi-037-24120"]
         },
         {
-          "id": "mi-037-46000-place",
+          "id": "mi-place-46000",
           "source": "p4-mw-place-2025",
           "residents": 0,
-          "areaIds": [
-            "mi-037-46000"
-          ]
+          "areaIds": ["mi-037-46000"]
         }
       ],
       "areas": [
         {
           "id": "mi-037-24120",
-          "levyKeys": [
-            "mi-east-lansing"
-          ]
+          "levyKeys": ["mi-east-lansing"]
         },
         {
           "id": "mi-037-46000",
-          "levyKeys": [
-            "mi-lansing"
-          ]
+          "levyKeys": ["mi-lansing"]
         },
         {
           "id": "mi-037-remainder",
@@ -397,20 +373,16 @@
       "residents": 13722,
       "places": [
         {
-          "id": "mi-039-34640-place",
+          "id": "mi-place-34640",
           "source": "p4-mw-place-2025",
           "residents": 1969,
-          "areaIds": [
-            "mi-039-34640"
-          ]
+          "areaIds": ["mi-039-34640"]
         }
       ],
       "areas": [
         {
           "id": "mi-039-34640",
-          "levyKeys": [
-            "mi-grayling"
-          ]
+          "levyKeys": ["mi-grayling"]
         },
         {
           "id": "mi-039-remainder",
@@ -448,20 +420,16 @@
       "residents": 109581,
       "places": [
         {
-          "id": "mi-045-46000-place",
+          "id": "mi-place-46000",
           "source": "p4-mw-place-2025",
           "residents": 5113,
-          "areaIds": [
-            "mi-045-46000"
-          ]
+          "areaIds": ["mi-045-46000"]
         }
       ],
       "areas": [
         {
           "id": "mi-045-46000",
-          "levyKeys": [
-            "mi-lansing"
-          ]
+          "levyKeys": ["mi-lansing"]
         },
         {
           "id": "mi-045-remainder",
@@ -487,20 +455,16 @@
       "residents": 401093,
       "places": [
         {
-          "id": "mi-049-29000-place",
+          "id": "mi-place-29000",
           "source": "p4-mw-place-2025",
           "residents": 79306,
-          "areaIds": [
-            "mi-049-29000"
-          ]
+          "areaIds": ["mi-049-29000"]
         }
       ],
       "areas": [
         {
           "id": "mi-049-29000",
-          "levyKeys": [
-            "mi-flint"
-          ]
+          "levyKeys": ["mi-flint"]
         },
         {
           "id": "mi-049-remainder",
@@ -598,34 +562,26 @@
       "residents": 289709,
       "places": [
         {
-          "id": "mi-065-24120-place",
+          "id": "mi-place-24120",
           "source": "p4-mw-place-2025",
           "residents": 46904,
-          "areaIds": [
-            "mi-065-24120"
-          ]
+          "areaIds": ["mi-065-24120"]
         },
         {
-          "id": "mi-065-46000-place",
+          "id": "mi-place-46000",
           "source": "p4-mw-place-2025",
           "residents": 108771,
-          "areaIds": [
-            "mi-065-46000"
-          ]
+          "areaIds": ["mi-065-46000"]
         }
       ],
       "areas": [
         {
           "id": "mi-065-24120",
-          "levyKeys": [
-            "mi-east-lansing"
-          ]
+          "levyKeys": ["mi-east-lansing"]
         },
         {
           "id": "mi-065-46000",
-          "levyKeys": [
-            "mi-lansing"
-          ]
+          "levyKeys": ["mi-lansing"]
         },
         {
           "id": "mi-065-remainder",
@@ -639,34 +595,26 @@
       "residents": 66557,
       "places": [
         {
-          "id": "mi-067-40860-place",
+          "id": "mi-place-40860",
           "source": "p4-mw-place-2025",
           "residents": 12208,
-          "areaIds": [
-            "mi-067-40860"
-          ]
+          "areaIds": ["mi-067-40860"]
         },
         {
-          "id": "mi-067-65860-place",
+          "id": "mi-place-65860",
           "source": "p4-mw-place-2025",
           "residents": 3770,
-          "areaIds": [
-            "mi-067-65860"
-          ]
+          "areaIds": ["mi-067-65860"]
         }
       ],
       "areas": [
         {
           "id": "mi-067-40860",
-          "levyKeys": [
-            "mi-ionia"
-          ]
+          "levyKeys": ["mi-ionia"]
         },
         {
           "id": "mi-067-65860",
-          "levyKeys": [
-            "mi-portland"
-          ]
+          "levyKeys": ["mi-portland"]
         },
         {
           "id": "mi-067-remainder",
@@ -716,20 +664,16 @@
       "residents": 159552,
       "places": [
         {
-          "id": "mi-075-41420-place",
+          "id": "mi-place-41420",
           "source": "p4-mw-place-2025",
           "residents": 31022,
-          "areaIds": [
-            "mi-075-41420"
-          ]
+          "areaIds": ["mi-075-41420"]
         }
       ],
       "areas": [
         {
           "id": "mi-075-41420",
-          "levyKeys": [
-            "mi-jackson"
-          ]
+          "levyKeys": ["mi-jackson"]
         },
         {
           "id": "mi-075-remainder",
@@ -767,34 +711,26 @@
       "residents": 675232,
       "places": [
         {
-          "id": "mi-081-34000-place",
+          "id": "mi-place-34000",
           "source": "p4-mw-place-2025",
           "residents": 201183,
-          "areaIds": [
-            "mi-081-34000"
-          ]
+          "areaIds": ["mi-081-34000"]
         },
         {
-          "id": "mi-081-82960-place",
+          "id": "mi-place-82960",
           "source": "p4-mw-place-2025",
           "residents": 25881,
-          "areaIds": [
-            "mi-081-82960"
-          ]
+          "areaIds": ["mi-081-82960"]
         }
       ],
       "areas": [
         {
           "id": "mi-081-34000",
-          "levyKeys": [
-            "mi-grand-rapids"
-          ]
+          "levyKeys": ["mi-grand-rapids"]
         },
         {
           "id": "mi-081-82960",
-          "levyKeys": [
-            "mi-walker"
-          ]
+          "levyKeys": ["mi-walker"]
         },
         {
           "id": "mi-081-remainder",
@@ -832,20 +768,16 @@
       "residents": 89516,
       "places": [
         {
-          "id": "mi-087-46040-place",
+          "id": "mi-place-46040",
           "source": "p4-mw-place-2025",
           "residents": 9201,
-          "areaIds": [
-            "mi-087-46040"
-          ]
+          "areaIds": ["mi-087-46040"]
         }
       ],
       "areas": [
         {
           "id": "mi-087-46040",
-          "levyKeys": [
-            "mi-lapeer"
-          ]
+          "levyKeys": ["mi-lapeer"]
         },
         {
           "id": "mi-087-remainder",
@@ -871,20 +803,16 @@
       "residents": 97779,
       "places": [
         {
-          "id": "mi-091-39720-place",
+          "id": "mi-place-39720",
           "source": "p4-mw-place-2025",
           "residents": 2347,
-          "areaIds": [
-            "mi-091-39720"
-          ]
+          "areaIds": ["mi-091-39720"]
         }
       ],
       "areas": [
         {
           "id": "mi-091-39720",
-          "levyKeys": [
-            "mi-hudson"
-          ]
+          "levyKeys": ["mi-hudson"]
         },
         {
           "id": "mi-091-remainder",
@@ -982,20 +910,16 @@
       "residents": 42320,
       "places": [
         {
-          "id": "mi-107-08300-place",
+          "id": "mi-place-08300",
           "source": "p4-mw-place-2025",
           "residents": 8623,
-          "areaIds": [
-            "mi-107-08300"
-          ]
+          "areaIds": ["mi-107-08300"]
         }
       ],
       "areas": [
         {
           "id": "mi-107-08300",
-          "levyKeys": [
-            "mi-big-rapids"
-          ]
+          "levyKeys": ["mi-big-rapids"]
         },
         {
           "id": "mi-107-remainder",
@@ -1081,34 +1005,26 @@
       "residents": 177901,
       "places": [
         {
-          "id": "mi-121-56320-place",
+          "id": "mi-place-56320",
           "source": "p4-mw-place-2025",
           "residents": 37224,
-          "areaIds": [
-            "mi-121-56320"
-          ]
+          "areaIds": ["mi-121-56320"]
         },
         {
-          "id": "mi-121-56360-place",
+          "id": "mi-place-56360",
           "source": "p4-mw-place-2025",
           "residents": 9770,
-          "areaIds": [
-            "mi-121-56360"
-          ]
+          "areaIds": ["mi-121-56360"]
         }
       ],
       "areas": [
         {
           "id": "mi-121-56320",
-          "levyKeys": [
-            "mi-muskegon"
-          ]
+          "levyKeys": ["mi-muskegon"]
         },
         {
           "id": "mi-121-56360",
-          "levyKeys": [
-            "mi-muskegon-heights"
-          ]
+          "levyKeys": ["mi-muskegon-heights"]
         },
         {
           "id": "mi-121-remainder",
@@ -1134,20 +1050,16 @@
       "residents": 1288337,
       "places": [
         {
-          "id": "mi-125-65440-place",
+          "id": "mi-place-65440",
           "source": "p4-mw-place-2025",
           "residents": 62077,
-          "areaIds": [
-            "mi-125-65440"
-          ]
+          "areaIds": ["mi-125-65440"]
         }
       ],
       "areas": [
         {
           "id": "mi-125-65440",
-          "levyKeys": [
-            "mi-pontiac"
-          ]
+          "levyKeys": ["mi-pontiac"]
         },
         {
           "id": "mi-125-remainder",
@@ -1269,20 +1181,16 @@
       "residents": 187688,
       "places": [
         {
-          "id": "mi-145-70520-place",
+          "id": "mi-place-70520",
           "source": "p4-mw-place-2025",
           "residents": 42863,
-          "areaIds": [
-            "mi-145-70520"
-          ]
+          "areaIds": ["mi-145-70520"]
         }
       ],
       "areas": [
         {
           "id": "mi-145-70520",
-          "levyKeys": [
-            "mi-saginaw"
-          ]
+          "levyKeys": ["mi-saginaw"]
         },
         {
           "id": "mi-145-remainder",
@@ -1296,20 +1204,16 @@
       "residents": 160486,
       "places": [
         {
-          "id": "mi-147-65820-place",
+          "id": "mi-place-65820",
           "source": "p4-mw-place-2025",
           "residents": 28273,
-          "areaIds": [
-            "mi-147-65820"
-          ]
+          "areaIds": ["mi-147-65820"]
         }
       ],
       "areas": [
         {
           "id": "mi-147-65820",
-          "levyKeys": [
-            "mi-port-huron"
-          ]
+          "levyKeys": ["mi-port-huron"]
         },
         {
           "id": "mi-147-remainder",
@@ -1407,48 +1311,36 @@
       "residents": 1769038,
       "places": [
         {
-          "id": "mi-163-22000-place",
+          "id": "mi-place-22000",
           "source": "p4-mw-place-2025",
           "residents": 649095,
-          "areaIds": [
-            "mi-163-22000"
-          ]
+          "areaIds": ["mi-163-22000"]
         },
         {
-          "id": "mi-163-36280-place",
+          "id": "mi-place-36280",
           "source": "p4-mw-place-2025",
           "residents": 27261,
-          "areaIds": [
-            "mi-163-36280"
-          ]
+          "areaIds": ["mi-163-36280"]
         },
         {
-          "id": "mi-163-38180-place",
+          "id": "mi-place-38180",
           "source": "p4-mw-place-2025",
           "residents": 8248,
-          "areaIds": [
-            "mi-163-38180"
-          ]
+          "areaIds": ["mi-163-38180"]
         }
       ],
       "areas": [
         {
           "id": "mi-163-22000",
-          "levyKeys": [
-            "mi-detroit"
-          ]
+          "levyKeys": ["mi-detroit"]
         },
         {
           "id": "mi-163-36280",
-          "levyKeys": [
-            "mi-hamtramck"
-          ]
+          "levyKeys": ["mi-hamtramck"]
         },
         {
           "id": "mi-163-38180",
-          "levyKeys": [
-            "mi-highland-park"
-          ]
+          "levyKeys": ["mi-highland-park"]
         },
         {
           "id": "mi-163-remainder",

@@ -9,15 +9,15 @@ incomeTax:
       - id: sd-income-base
         program: verified-zero
         stage: state-base
-        effective: &a1
+        effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: &a2
+        filingStatuses:
           - single
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a3
+        evidence: &a1
           sources:
             - p4-mw-sd-guide
           vintage: "2026"
@@ -28,81 +28,85 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-sd-guide
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
   schedule:
     status: available
     programs:
       - id: sd-wage-tax
         program: verified-zero
         stage: state-schedule
-        effective: *a1
-        filingStatuses: *a2
-        evidence: *a3
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-sd-guide
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
   credits:
     status: available
     programs:
       - id: sd-income-credits
         program: verified-zero
         stage: state-credit
-        effective: *a1
-        filingStatuses: *a2
-        evidence: *a3
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-sd-guide
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
   federalSubtraction:
     status: available
     programs:
       - id: sd-federal-subtraction
         program: verified-zero
         stage: state-federal-subtraction
-        effective: *a1
-        filingStatuses: *a2
-        evidence: *a3
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-sd-guide
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
 employeePayroll:
   status: available
   programs:
     - id: sd-other-worker-payroll
       program: verified-zero
       stage: employee-payroll
-      effective: *a1
-      filingStatuses: *a2
-      evidence:
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a2
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -118,26 +122,22 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence:
-            sources:
-              - p4-mw-ui-financing
-              - p4-mw-ui-2026
-              - p4-mw-leave-inventory
-            vintage: 2025; 2026; undated
-            basis: carry-forward
-            estimated: true
-            derivation: DOL employee-UI inventory and CRS mandatory PFML/TDI inventory identify no worker-paid program in
-              SD. Carry the leave inventory to 2026. Employer UI, voluntary plans and paid-time-off benefits
-              excluded.
+          evidence: *a2
 housingCredits:
   status: available
   programs:
     - id: sd-working-age-housing-credit
       program: verified-zero
       stage: housing-credit
-      effective: *a1
-      filingStatuses: *a2
-      evidence:
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a3
         sources:
           - p4-mw-sd-guide
         vintage: "2026"
@@ -150,42 +150,30 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence:
-            sources:
-              - p4-mw-sd-guide
-            vintage: "2026"
-            basis: derived
-            estimated: true
-            derivation: No state income tax or general wage-household housing credit. Individualized elderly/disability
-              and property-bill relief outside supported credit rules.
+          evidence: *a3
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a3
+    evidence: *a1
   cityEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a3
+    evidence: *a1
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a3
+    evidence: *a1
 sales:
   stateRate:
     status: available
     value: 4.2
     unit: percent
-    evidence:
-      sources:
-        - p4-mw-sd-guide
-      vintage: "2026"
-      basis: published
-      estimated: false
+    evidence: *a1
   weightedLocalRate:
     status: available
     value: 1.91
@@ -210,7 +198,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence:
+    evidence: &a4
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.042. No current combined-rate substitution.
@@ -220,14 +208,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence:
-        basis: carry-forward
-        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
-          = cell / 0.042. No current combined-rate substitution.
-        estimated: true
-        sources:
-          - p4-mw-irs-2025
-        vintage: "2025"
+      evidence: *a4
       status: available
       unit: fraction
       value: 0.042
@@ -807,7 +788,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence:
+    evidence: &a5
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -818,35 +799,17 @@ housing:
     unit: USD/year
     value: 872352000
   aggregateOwnerValue:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a5
     status: available
     unit: USD
     value: 87561302100
   medianOwnerValue:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a5
     status: available
     unit: USD
     value: 299100
   monthlyGrossRent:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a5
     status: available
     unit: USD/month
     value: 1089
@@ -907,7 +870,9 @@ driving:
     status: available
     salesTaxExcluded: true
     periods:
-      - effective: *a1
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
         rate:
           status: available
           value: 0.3

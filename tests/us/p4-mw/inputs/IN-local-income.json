@@ -17,6 +17,14 @@
       "vintage": "2025",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-mw-in-county-january": {
+      "label": "State Budget Agency - 2026 Certified Local Income Tax Report",
+      "publisher": "Indiana State Budget Agency",
+      "url": "https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -28,7 +36,12 @@
     {
       "source": "p4-mw-county-2025",
       "path": "../../../../docs/verification/2026/sources/p4-mw-county-2025.txt",
-      "sha256": "3b21c69e6c7b53462ec82c20e2aeca7ade69f2a0f55085c12681c96891f83339"
+      "sha256": "c89fbc7c4f9de88df643a8bb885ef29a0641374a03e255cf587f8e74080d914f"
+    },
+    {
+      "source": "p4-mw-in-county-january",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-in-county-january.txt",
+      "sha256": "7b30084f3bda5a737dfe7e650a08d8c6773662cd061701c8a593239cac831402"
     }
   ],
   "benchmark": {
@@ -45,9 +58,7 @@
       "areas": [
         {
           "id": "in-area-001",
-          "levyKeys": [
-            "in-county-001"
-          ]
+          "levyKeys": ["in-county-001"]
         }
       ]
     },
@@ -58,9 +69,7 @@
       "areas": [
         {
           "id": "in-area-003",
-          "levyKeys": [
-            "in-county-003"
-          ]
+          "levyKeys": ["in-county-003"]
         }
       ]
     },
@@ -71,9 +80,7 @@
       "areas": [
         {
           "id": "in-area-005",
-          "levyKeys": [
-            "in-county-005"
-          ]
+          "levyKeys": ["in-county-005"]
         }
       ]
     },
@@ -84,9 +91,7 @@
       "areas": [
         {
           "id": "in-area-007",
-          "levyKeys": [
-            "in-county-007"
-          ]
+          "levyKeys": ["in-county-007"]
         }
       ]
     },
@@ -97,9 +102,7 @@
       "areas": [
         {
           "id": "in-area-009",
-          "levyKeys": [
-            "in-county-009"
-          ]
+          "levyKeys": ["in-county-009"]
         }
       ]
     },
@@ -110,9 +113,7 @@
       "areas": [
         {
           "id": "in-area-011",
-          "levyKeys": [
-            "in-county-011"
-          ]
+          "levyKeys": ["in-county-011", "in-county-011-october"]
         }
       ]
     },
@@ -123,9 +124,7 @@
       "areas": [
         {
           "id": "in-area-013",
-          "levyKeys": [
-            "in-county-013"
-          ]
+          "levyKeys": ["in-county-013"]
         }
       ]
     },
@@ -136,9 +135,7 @@
       "areas": [
         {
           "id": "in-area-015",
-          "levyKeys": [
-            "in-county-015"
-          ]
+          "levyKeys": ["in-county-015"]
         }
       ]
     },
@@ -149,9 +146,7 @@
       "areas": [
         {
           "id": "in-area-017",
-          "levyKeys": [
-            "in-county-017"
-          ]
+          "levyKeys": ["in-county-017"]
         }
       ]
     },
@@ -162,9 +157,7 @@
       "areas": [
         {
           "id": "in-area-019",
-          "levyKeys": [
-            "in-county-019"
-          ]
+          "levyKeys": ["in-county-019"]
         }
       ]
     },
@@ -175,9 +168,7 @@
       "areas": [
         {
           "id": "in-area-021",
-          "levyKeys": [
-            "in-county-021"
-          ]
+          "levyKeys": ["in-county-021"]
         }
       ]
     },
@@ -188,9 +179,7 @@
       "areas": [
         {
           "id": "in-area-023",
-          "levyKeys": [
-            "in-county-023"
-          ]
+          "levyKeys": ["in-county-023"]
         }
       ]
     },
@@ -201,9 +190,7 @@
       "areas": [
         {
           "id": "in-area-025",
-          "levyKeys": [
-            "in-county-025"
-          ]
+          "levyKeys": ["in-county-025"]
         }
       ]
     },
@@ -214,9 +201,7 @@
       "areas": [
         {
           "id": "in-area-027",
-          "levyKeys": [
-            "in-county-027"
-          ]
+          "levyKeys": ["in-county-027"]
         }
       ]
     },
@@ -227,9 +212,7 @@
       "areas": [
         {
           "id": "in-area-029",
-          "levyKeys": [
-            "in-county-029"
-          ]
+          "levyKeys": ["in-county-029"]
         }
       ]
     },
@@ -240,9 +223,7 @@
       "areas": [
         {
           "id": "in-area-031",
-          "levyKeys": [
-            "in-county-031"
-          ]
+          "levyKeys": ["in-county-031"]
         }
       ]
     },
@@ -253,9 +234,7 @@
       "areas": [
         {
           "id": "in-area-033",
-          "levyKeys": [
-            "in-county-033"
-          ]
+          "levyKeys": ["in-county-033"]
         }
       ]
     },
@@ -266,9 +245,7 @@
       "areas": [
         {
           "id": "in-area-035",
-          "levyKeys": [
-            "in-county-035"
-          ]
+          "levyKeys": ["in-county-035"]
         }
       ]
     },
@@ -279,9 +256,7 @@
       "areas": [
         {
           "id": "in-area-037",
-          "levyKeys": [
-            "in-county-037"
-          ]
+          "levyKeys": ["in-county-037"]
         }
       ]
     },
@@ -292,9 +267,7 @@
       "areas": [
         {
           "id": "in-area-039",
-          "levyKeys": [
-            "in-county-039"
-          ]
+          "levyKeys": ["in-county-039"]
         }
       ]
     },
@@ -305,9 +278,7 @@
       "areas": [
         {
           "id": "in-area-041",
-          "levyKeys": [
-            "in-county-041"
-          ]
+          "levyKeys": ["in-county-041"]
         }
       ]
     },
@@ -318,9 +289,7 @@
       "areas": [
         {
           "id": "in-area-043",
-          "levyKeys": [
-            "in-county-043"
-          ]
+          "levyKeys": ["in-county-043"]
         }
       ]
     },
@@ -331,9 +300,7 @@
       "areas": [
         {
           "id": "in-area-045",
-          "levyKeys": [
-            "in-county-045"
-          ]
+          "levyKeys": ["in-county-045"]
         }
       ]
     },
@@ -344,9 +311,7 @@
       "areas": [
         {
           "id": "in-area-047",
-          "levyKeys": [
-            "in-county-047"
-          ]
+          "levyKeys": ["in-county-047"]
         }
       ]
     },
@@ -357,9 +322,7 @@
       "areas": [
         {
           "id": "in-area-049",
-          "levyKeys": [
-            "in-county-049"
-          ]
+          "levyKeys": ["in-county-049"]
         }
       ]
     },
@@ -370,9 +333,7 @@
       "areas": [
         {
           "id": "in-area-051",
-          "levyKeys": [
-            "in-county-051"
-          ]
+          "levyKeys": ["in-county-051"]
         }
       ]
     },
@@ -383,9 +344,7 @@
       "areas": [
         {
           "id": "in-area-053",
-          "levyKeys": [
-            "in-county-053"
-          ]
+          "levyKeys": ["in-county-053"]
         }
       ]
     },
@@ -396,9 +355,7 @@
       "areas": [
         {
           "id": "in-area-055",
-          "levyKeys": [
-            "in-county-055"
-          ]
+          "levyKeys": ["in-county-055"]
         }
       ]
     },
@@ -409,9 +366,7 @@
       "areas": [
         {
           "id": "in-area-057",
-          "levyKeys": [
-            "in-county-057"
-          ]
+          "levyKeys": ["in-county-057"]
         }
       ]
     },
@@ -422,9 +377,7 @@
       "areas": [
         {
           "id": "in-area-059",
-          "levyKeys": [
-            "in-county-059"
-          ]
+          "levyKeys": ["in-county-059"]
         }
       ]
     },
@@ -435,9 +388,7 @@
       "areas": [
         {
           "id": "in-area-061",
-          "levyKeys": [
-            "in-county-061"
-          ]
+          "levyKeys": ["in-county-061"]
         }
       ]
     },
@@ -448,9 +399,7 @@
       "areas": [
         {
           "id": "in-area-063",
-          "levyKeys": [
-            "in-county-063"
-          ]
+          "levyKeys": ["in-county-063"]
         }
       ]
     },
@@ -461,9 +410,7 @@
       "areas": [
         {
           "id": "in-area-065",
-          "levyKeys": [
-            "in-county-065"
-          ]
+          "levyKeys": ["in-county-065"]
         }
       ]
     },
@@ -474,9 +421,7 @@
       "areas": [
         {
           "id": "in-area-067",
-          "levyKeys": [
-            "in-county-067"
-          ]
+          "levyKeys": ["in-county-067"]
         }
       ]
     },
@@ -487,9 +432,7 @@
       "areas": [
         {
           "id": "in-area-069",
-          "levyKeys": [
-            "in-county-069"
-          ]
+          "levyKeys": ["in-county-069"]
         }
       ]
     },
@@ -500,9 +443,7 @@
       "areas": [
         {
           "id": "in-area-071",
-          "levyKeys": [
-            "in-county-071"
-          ]
+          "levyKeys": ["in-county-071"]
         }
       ]
     },
@@ -513,9 +454,7 @@
       "areas": [
         {
           "id": "in-area-073",
-          "levyKeys": [
-            "in-county-073"
-          ]
+          "levyKeys": ["in-county-073"]
         }
       ]
     },
@@ -526,9 +465,7 @@
       "areas": [
         {
           "id": "in-area-075",
-          "levyKeys": [
-            "in-county-075"
-          ]
+          "levyKeys": ["in-county-075"]
         }
       ]
     },
@@ -539,9 +476,7 @@
       "areas": [
         {
           "id": "in-area-077",
-          "levyKeys": [
-            "in-county-077"
-          ]
+          "levyKeys": ["in-county-077"]
         }
       ]
     },
@@ -552,9 +487,7 @@
       "areas": [
         {
           "id": "in-area-079",
-          "levyKeys": [
-            "in-county-079"
-          ]
+          "levyKeys": ["in-county-079"]
         }
       ]
     },
@@ -565,9 +498,7 @@
       "areas": [
         {
           "id": "in-area-081",
-          "levyKeys": [
-            "in-county-081"
-          ]
+          "levyKeys": ["in-county-081"]
         }
       ]
     },
@@ -578,9 +509,7 @@
       "areas": [
         {
           "id": "in-area-083",
-          "levyKeys": [
-            "in-county-083"
-          ]
+          "levyKeys": ["in-county-083"]
         }
       ]
     },
@@ -591,9 +520,7 @@
       "areas": [
         {
           "id": "in-area-085",
-          "levyKeys": [
-            "in-county-085"
-          ]
+          "levyKeys": ["in-county-085"]
         }
       ]
     },
@@ -604,9 +531,7 @@
       "areas": [
         {
           "id": "in-area-087",
-          "levyKeys": [
-            "in-county-087"
-          ]
+          "levyKeys": ["in-county-087"]
         }
       ]
     },
@@ -617,9 +542,7 @@
       "areas": [
         {
           "id": "in-area-089",
-          "levyKeys": [
-            "in-county-089"
-          ]
+          "levyKeys": ["in-county-089"]
         }
       ]
     },
@@ -630,9 +553,7 @@
       "areas": [
         {
           "id": "in-area-091",
-          "levyKeys": [
-            "in-county-091"
-          ]
+          "levyKeys": ["in-county-091"]
         }
       ]
     },
@@ -643,9 +564,7 @@
       "areas": [
         {
           "id": "in-area-093",
-          "levyKeys": [
-            "in-county-093"
-          ]
+          "levyKeys": ["in-county-093"]
         }
       ]
     },
@@ -656,9 +575,7 @@
       "areas": [
         {
           "id": "in-area-095",
-          "levyKeys": [
-            "in-county-095"
-          ]
+          "levyKeys": ["in-county-095"]
         }
       ]
     },
@@ -669,9 +586,7 @@
       "areas": [
         {
           "id": "in-area-097",
-          "levyKeys": [
-            "in-county-097"
-          ]
+          "levyKeys": ["in-county-097"]
         }
       ]
     },
@@ -682,9 +597,7 @@
       "areas": [
         {
           "id": "in-area-099",
-          "levyKeys": [
-            "in-county-099"
-          ]
+          "levyKeys": ["in-county-099"]
         }
       ]
     },
@@ -695,9 +608,7 @@
       "areas": [
         {
           "id": "in-area-101",
-          "levyKeys": [
-            "in-county-101"
-          ]
+          "levyKeys": ["in-county-101"]
         }
       ]
     },
@@ -708,9 +619,7 @@
       "areas": [
         {
           "id": "in-area-103",
-          "levyKeys": [
-            "in-county-103"
-          ]
+          "levyKeys": ["in-county-103"]
         }
       ]
     },
@@ -721,9 +630,7 @@
       "areas": [
         {
           "id": "in-area-105",
-          "levyKeys": [
-            "in-county-105"
-          ]
+          "levyKeys": ["in-county-105"]
         }
       ]
     },
@@ -734,9 +641,7 @@
       "areas": [
         {
           "id": "in-area-107",
-          "levyKeys": [
-            "in-county-107"
-          ]
+          "levyKeys": ["in-county-107"]
         }
       ]
     },
@@ -747,9 +652,7 @@
       "areas": [
         {
           "id": "in-area-109",
-          "levyKeys": [
-            "in-county-109"
-          ]
+          "levyKeys": ["in-county-109"]
         }
       ]
     },
@@ -760,9 +663,7 @@
       "areas": [
         {
           "id": "in-area-111",
-          "levyKeys": [
-            "in-county-111"
-          ]
+          "levyKeys": ["in-county-111"]
         }
       ]
     },
@@ -773,9 +674,7 @@
       "areas": [
         {
           "id": "in-area-113",
-          "levyKeys": [
-            "in-county-113"
-          ]
+          "levyKeys": ["in-county-113"]
         }
       ]
     },
@@ -786,9 +685,7 @@
       "areas": [
         {
           "id": "in-area-115",
-          "levyKeys": [
-            "in-county-115"
-          ]
+          "levyKeys": ["in-county-115"]
         }
       ]
     },
@@ -799,9 +696,7 @@
       "areas": [
         {
           "id": "in-area-117",
-          "levyKeys": [
-            "in-county-117"
-          ]
+          "levyKeys": ["in-county-117"]
         }
       ]
     },
@@ -812,9 +707,7 @@
       "areas": [
         {
           "id": "in-area-119",
-          "levyKeys": [
-            "in-county-119"
-          ]
+          "levyKeys": ["in-county-119"]
         }
       ]
     },
@@ -825,9 +718,7 @@
       "areas": [
         {
           "id": "in-area-121",
-          "levyKeys": [
-            "in-county-121"
-          ]
+          "levyKeys": ["in-county-121"]
         }
       ]
     },
@@ -838,9 +729,7 @@
       "areas": [
         {
           "id": "in-area-123",
-          "levyKeys": [
-            "in-county-123"
-          ]
+          "levyKeys": ["in-county-123"]
         }
       ]
     },
@@ -851,9 +740,7 @@
       "areas": [
         {
           "id": "in-area-125",
-          "levyKeys": [
-            "in-county-125"
-          ]
+          "levyKeys": ["in-county-125"]
         }
       ]
     },
@@ -864,9 +751,7 @@
       "areas": [
         {
           "id": "in-area-127",
-          "levyKeys": [
-            "in-county-127"
-          ]
+          "levyKeys": ["in-county-127"]
         }
       ]
     },
@@ -877,9 +762,7 @@
       "areas": [
         {
           "id": "in-area-129",
-          "levyKeys": [
-            "in-county-129"
-          ]
+          "levyKeys": ["in-county-129"]
         }
       ]
     },
@@ -890,9 +773,7 @@
       "areas": [
         {
           "id": "in-area-131",
-          "levyKeys": [
-            "in-county-131"
-          ]
+          "levyKeys": ["in-county-131"]
         }
       ]
     },
@@ -903,9 +784,7 @@
       "areas": [
         {
           "id": "in-area-133",
-          "levyKeys": [
-            "in-county-133"
-          ]
+          "levyKeys": ["in-county-133"]
         }
       ]
     },
@@ -916,9 +795,7 @@
       "areas": [
         {
           "id": "in-area-135",
-          "levyKeys": [
-            "in-county-135"
-          ]
+          "levyKeys": ["in-county-135"]
         }
       ]
     },
@@ -929,9 +806,7 @@
       "areas": [
         {
           "id": "in-area-137",
-          "levyKeys": [
-            "in-county-137"
-          ]
+          "levyKeys": ["in-county-137"]
         }
       ]
     },
@@ -942,9 +817,7 @@
       "areas": [
         {
           "id": "in-area-139",
-          "levyKeys": [
-            "in-county-139"
-          ]
+          "levyKeys": ["in-county-139"]
         }
       ]
     },
@@ -955,9 +828,7 @@
       "areas": [
         {
           "id": "in-area-141",
-          "levyKeys": [
-            "in-county-141"
-          ]
+          "levyKeys": ["in-county-141"]
         }
       ]
     },
@@ -968,9 +839,7 @@
       "areas": [
         {
           "id": "in-area-143",
-          "levyKeys": [
-            "in-county-143"
-          ]
+          "levyKeys": ["in-county-143"]
         }
       ]
     },
@@ -981,9 +850,7 @@
       "areas": [
         {
           "id": "in-area-145",
-          "levyKeys": [
-            "in-county-145"
-          ]
+          "levyKeys": ["in-county-145"]
         }
       ]
     },
@@ -994,9 +861,7 @@
       "areas": [
         {
           "id": "in-area-147",
-          "levyKeys": [
-            "in-county-147"
-          ]
+          "levyKeys": ["in-county-147"]
         }
       ]
     },
@@ -1007,9 +872,7 @@
       "areas": [
         {
           "id": "in-area-149",
-          "levyKeys": [
-            "in-county-149"
-          ]
+          "levyKeys": ["in-county-149"]
         }
       ]
     },
@@ -1020,9 +883,7 @@
       "areas": [
         {
           "id": "in-area-151",
-          "levyKeys": [
-            "in-county-151"
-          ]
+          "levyKeys": ["in-county-151"]
         }
       ]
     },
@@ -1033,9 +894,7 @@
       "areas": [
         {
           "id": "in-area-153",
-          "levyKeys": [
-            "in-county-153"
-          ]
+          "levyKeys": ["in-county-153"]
         }
       ]
     },
@@ -1046,9 +905,7 @@
       "areas": [
         {
           "id": "in-area-155",
-          "levyKeys": [
-            "in-county-155"
-          ]
+          "levyKeys": ["in-county-155"]
         }
       ]
     },
@@ -1059,9 +916,7 @@
       "areas": [
         {
           "id": "in-area-157",
-          "levyKeys": [
-            "in-county-157"
-          ]
+          "levyKeys": ["in-county-157"]
         }
       ]
     },
@@ -1072,9 +927,7 @@
       "areas": [
         {
           "id": "in-area-159",
-          "levyKeys": [
-            "in-county-159"
-          ]
+          "levyKeys": ["in-county-159"]
         }
       ]
     },
@@ -1085,9 +938,7 @@
       "areas": [
         {
           "id": "in-area-161",
-          "levyKeys": [
-            "in-county-161"
-          ]
+          "levyKeys": ["in-county-161"]
         }
       ]
     },
@@ -1098,9 +949,7 @@
       "areas": [
         {
           "id": "in-area-163",
-          "levyKeys": [
-            "in-county-163"
-          ]
+          "levyKeys": ["in-county-163"]
         }
       ]
     },
@@ -1111,9 +960,7 @@
       "areas": [
         {
           "id": "in-area-165",
-          "levyKeys": [
-            "in-county-165"
-          ]
+          "levyKeys": ["in-county-165"]
         }
       ]
     },
@@ -1124,9 +971,7 @@
       "areas": [
         {
           "id": "in-area-167",
-          "levyKeys": [
-            "in-county-167"
-          ]
+          "levyKeys": ["in-county-167"]
         }
       ]
     },
@@ -1137,9 +982,7 @@
       "areas": [
         {
           "id": "in-area-169",
-          "levyKeys": [
-            "in-county-169"
-          ]
+          "levyKeys": ["in-county-169"]
         }
       ]
     },
@@ -1150,9 +993,7 @@
       "areas": [
         {
           "id": "in-area-171",
-          "levyKeys": [
-            "in-county-171"
-          ]
+          "levyKeys": ["in-county-171"]
         }
       ]
     },
@@ -1163,9 +1004,7 @@
       "areas": [
         {
           "id": "in-area-173",
-          "levyKeys": [
-            "in-county-173"
-          ]
+          "levyKeys": ["in-county-173"]
         }
       ]
     },
@@ -1176,9 +1015,7 @@
       "areas": [
         {
           "id": "in-area-175",
-          "levyKeys": [
-            "in-county-175"
-          ]
+          "levyKeys": ["in-county-175"]
         }
       ]
     },
@@ -1189,9 +1026,7 @@
       "areas": [
         {
           "id": "in-area-177",
-          "levyKeys": [
-            "in-county-177"
-          ]
+          "levyKeys": ["in-county-177"]
         }
       ]
     },
@@ -1202,9 +1037,7 @@
       "areas": [
         {
           "id": "in-area-179",
-          "levyKeys": [
-            "in-county-179"
-          ]
+          "levyKeys": ["in-county-179"]
         }
       ]
     },
@@ -1215,9 +1048,7 @@
       "areas": [
         {
           "id": "in-area-181",
-          "levyKeys": [
-            "in-county-181"
-          ]
+          "levyKeys": ["in-county-181"]
         }
       ]
     },
@@ -1228,9 +1059,7 @@
       "areas": [
         {
           "id": "in-area-183",
-          "levyKeys": [
-            "in-county-183"
-          ]
+          "levyKeys": ["in-county-183"]
         }
       ]
     }
@@ -1385,7 +1214,7 @@
       "key": "in-county-011",
       "id": "in-county-011",
       "component": "county",
-      "source": "p4-mw-in-withholding",
+      "source": "p4-mw-in-county-january",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "state-taxable-income",
@@ -1393,17 +1222,17 @@
       },
       "effective": {
         "from": "2026-01-01",
-        "through": "2026-12-31"
+        "through": "2026-09-30"
       },
       "calculation": {
         "kind": "schedule",
         "baseAtBenchmark": 74000,
         "baseSource": "p4-mw-in-withholding",
-        "baseDerivation": "Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected deductions. October 2026 published rate applied to Jan-Sep as a conservative estimate because the original January publication was unavailable; only Boone is marked changed in the October table.",
+        "baseDerivation": "Single wage worker $75,000 gross minus $1,000 ordinary personal exemption. Official State Budget Agency CY2026 certified local-income report confirms Boone 1.7000 percent before October 1; DOR October notice marks only Boone changed. Uniform wages prorated for period.",
         "brackets": [
           {
             "from": 0,
-            "rateFraction": 0.0171
+            "rateFraction": 0.017
           }
         ],
         "fixedAnnualAmount": 0,
@@ -3898,6 +3727,35 @@
           {
             "from": 0,
             "rateFraction": 0.016829
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "in-county-011-october",
+      "id": "in-county-011",
+      "component": "county",
+      "source": "p4-mw-in-withholding",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-taxable-income",
+        "definition": "Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments."
+      },
+      "effective": {
+        "from": "2026-10-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 74000,
+        "baseSource": "p4-mw-in-withholding",
+        "baseDerivation": "Single wage worker $75,000 gross minus $1,000 personal exemption. DOR October 2026 rate 1.71 percent applies October 1 through December 31. Uniform wages prorated for period.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.0171
           }
         ],
         "fixedAnnualAmount": 0,

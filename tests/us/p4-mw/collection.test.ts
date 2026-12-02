@@ -21,9 +21,10 @@ test("Midwest collection validates through the production loader with its region
     const fixtureSources = parse(fs.readFileSync(path.join(fixture, "sources.yaml"), "utf8"));
     fs.writeFileSync(path.join(temporary, "2026/sources.yaml"), JSON.stringify({ ...fixtureSources, ...sources }));
     const data = loadYear(2026, temporary);
-    assert.equal(data.jurisdictions.length, fs.readdirSync(directory).filter(n => n.endsWith(".yaml")).length);
+    assert.equal(data.jurisdictions.length, 12);
     for (const column of data.jurisdictions) {
       assert.equal(column.sales.spending.method, "irs-state-cell");
+      assert.equal(column.localIncome.status, column.jurisdiction === "US-OH" ? "missing" : "available");
       if (column.sales.spending.method === "irs-state-cell") {
         assert.equal(column.sales.spending.rows.length, 114);
         assert.equal(column.sales.spending.evidence.estimated, true);

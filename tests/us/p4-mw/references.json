@@ -1,0 +1,56 @@
+{
+  "definition": "Published top state wage income tax rate, excluding federal, payroll, local and credit withdrawal. Official source IDs refer to the regional sources.yaml. Tax Foundation 2026 is an independent compilation cross-check.",
+  "topRates": [
+    { "state": "IA", "percent": 3.8, "source": "p4-mw-ia-rate" },
+    { "state": "IL", "percent": 4.95, "source": "p4-mw-il-withholding" },
+    { "state": "IN", "percent": 2.95, "source": "p4-mw-in-withholding" },
+    { "state": "KS", "percent": 5.58, "source": "p4-mw-ks-estimated" },
+    { "state": "MI", "percent": 4.25, "source": "p4-mw-mi-withholding" },
+    { "state": "MN", "percent": 9.85, "source": "p4-mw-mn-schedule" },
+    { "state": "MO", "percent": 4.7, "source": "p4-mw-mo-estimated" },
+    { "state": "ND", "percent": 2.5, "source": "p4-mw-nd-estimated" },
+    { "state": "NE", "percent": 4.55, "source": "p4-mw-ne-schedule" },
+    { "state": "OH", "percent": 2.75, "source": "p4-mw-oh-law" },
+    { "state": "SD", "percent": 0, "source": "p4-mw-sd-guide" },
+    { "state": "WI", "percent": 7.65, "source": "p4-mw-wi-instructions" }
+  ],
+  "scheduleCalculations": [
+    { "state": "IA", "taxable": 100000, "tax": 3800 },
+    { "state": "IL", "taxable": 100000, "tax": 4950 },
+    { "state": "IN", "taxable": 100000, "tax": 2950 },
+    { "state": "KS", "taxable": 100000, "tax": 5492.6 },
+    { "state": "MI", "taxable": 100000, "tax": 4250 },
+    { "state": "MN", "taxable": 300000, "tax": 23854.99 },
+    { "state": "MO", "taxable": 100000, "tax": 4519.508 },
+    { "state": "ND", "taxable": 300000, "tax": 5156.0875 },
+    { "state": "NE", "taxable": 100000, "tax": 4249.13 },
+    { "state": "OH", "taxable": 100000, "tax": 2365.625 },
+    { "state": "SD", "taxable": 100000, "tax": 0 },
+    { "state": "WI", "taxable": 500000, "tax": 29827.54 }
+  ],
+  "publisherCases": {
+    "mo": {
+      "source": "p4-mw-mo-estimated",
+      "cases": [{ "taxable": 4000, "tax": 60 }, { "taxable": 12300, "tax": 398 }]
+    },
+    "wi": { "source": "p4-mw-wi-instructions", "jointTaxable": 28653, "tableMidpoint": 28650, "tax": 1079 },
+    "mn": {
+      "source": "p4-mw-mn-marriage-algorithm",
+      "lesserEarningsMidpoint": 47500,
+      "jointTaxableMidpoint": 164000,
+      "taxA": 1722.7,
+      "taxB": 8714.3,
+      "taxC": 10445.85,
+      "credit": 9
+    },
+    "oh": { "source": "p4-mw-oh-draft", "magi": 75000, "persons": 3, "exemptions": 6450 },
+    "iaWithholding": {
+      "source": "p4-mw-ia-withholding",
+      "grossBiweekly": 2100,
+      "deductionBiweekly": 500,
+      "annualAllowance": 40,
+      "periods": 26,
+      "withheld": 59.26
+    }
+  }
+}

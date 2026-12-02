@@ -1,6 +1,7 @@
 # P4-MW: 2026 Midwest data
 
 Issue [#416](https://github.com/yuorme/tax-visualizer/issues/416). Regional review collection for #414 integration.
+Collector: Codex `gpt-6.1-sol`, effort `xhigh`; class Data. Assigned review: Codex Astra, effort `high`.
 Owned paths: `data/us/2026/midwest/`, `tests/us/p4-mw/`, this note, and `p4-mw-` source extracts.
 Tax year 2026 only. No engine formulas, existing goldens, contract, or derivation scripts are changed.
 
@@ -96,8 +97,8 @@ Annual housing payments are steady-state proxies for the paid amounts required b
 The local script joins all 92 DOR county schedules to Census Vintage 2025 counties, including every resident.
 Benchmark base: $75,000 gross minus $1,000 exemption, with no other elective adjustments. Each county is a single
 area; no city levy is duplicated. Boone alone is marked changed since January in October's DOR notice.
-Its original January rate was not available from an official archived publication; use the higher published
-October rate for January–September as a conservative estimate, explicitly recorded in its derivation.
+The official CY2026 certified local-income report supplies Boone's 1.7000% earlier rate; DOR supplies 1.71%
+from October 1. Separate periods prorate benchmark wages by days.
 Other rates are unmarked in the October table and therefore unchanged since January.
 Gasoline excluding its general-sales-equivalent use tax is 37 cents January 1–May 5, then 1 cent May 6–December 4.
 DOR Notice 45 overrides EIA snapshots: excise is suspended while the 1-cent inspection fee remains. December 5–31
@@ -111,7 +112,10 @@ is estimated. Credits include $20 per exemption below $30,000 taxable income; th
 (20%/15%/10%/5% tiers, $650 cap, each earner at least $500, MAGI below $500,000); and nonrefundable EITC at
 30% of federal credit. Ordering follows the cited statutes. Eligible unreimbursed medical expenses retain the
 7.5% federal-AGI floor; pre-tax payroll premiums are excluded. Local income stays explicitly missing for #420.
-Gasoline is 38.5 cents per gallon in both EIA snapshots, excluding gross-receipts and local taxes.
+Gasoline is 38.5 cents through October 3, then $0.0001 per gallon under enacted HB 519's holiday through year-end.
+The department's October 2 release prints an inconsistent cent unit; its consumer page and legislative analysis
+specify 0.01 cent, equal to $0.0001. Direct page retrieval failed; an indexed publisher transcription accompanies
+the normally fetched official release. This unit resolution is marked estimated, with the source limitation.
 The draft publisher's worked exemption case is $75,000 MAGI, joint couple plus one dependent: $6,450 exemptions.
 
 ## South Dakota
@@ -196,8 +200,9 @@ from $5,300 times the statutory cumulative multipliers. Individualized homeowner
 Paid Leave charges the maximum 0.44% employee share on covered wages up to $185,000 per worker ($814 maximum).
 The cap is the rounded Social Security limit. Covered wages include both cafeteria contributions and 401(k) deferrals,
 as the statute and DEED reportable-wages guidance specify. Small-employer classification does not alter that maximum
-employee share. Local income is zero under the statute and official inventory. Gasoline snapshots give 32.7 cents,
-including inspection; no active cleanup fee is shown in either snapshot, an explicit annual proxy assumption.
+employee share. Local income is zero under the statute and official inventory. Gasoline is 32.7 cents including
+inspection, plus the 2-cent cleanup fee specifically activated July–October by DOR. That notice overrides EIA's
+snapshot omission; November–December reverts to 32.7 cents. Special-fuel dealer payment lags do not apply to gasoline.
 
 ## Michigan
 
@@ -241,3 +246,34 @@ Kansas City and St. Louis each publish a 1% resident earnings levy. County-speci
 and all remaining county residents feed the unmodified local script. Live/work location is the same at the benchmark;
 no intercity credit applies. Current city rates are annual carry-forward estimates. Gasoline totals 29.99 cents,
 including 0.49-cent fees. Kansas City direct downloads were blocked; a short publisher web extract is retained.
+
+## Verification and integration handoff
+
+The production loader validates all 12 state files with this region's registry. The federal P3 fixture is used
+only as a schema harness; national federal figures and KFF premiums remain #414's responsibility. Forty pinned
+inputs replay the unmodified IRS spending, ACS housing, FHWA driving and local-income CLIs. Iowa's large block
+input uses `.json.fixture` to preserve the existing Biome file-size policy without changing repository configuration;
+it remains ordinary JSON accepted directly by the CLI. Equal evidence objects are shared with bounded YAML anchors;
+round-trip parsing verifies that this changes representation only.
+
+References check published top state wage rates for every state, including South Dakota's zero, apart from federal,
+payroll, local and credit withdrawal. Tax Foundation's annual compilation independently agrees on all twelve top
+rates. Its North Dakota thresholds still show the older $48,475/$244,825 single bands; the official 2026 ND-1ES
+schedule supplies $49,575/$250,400 and controls. The suite also checks independent arithmetic against each schedule,
+Missouri's $60/$398 examples, Wisconsin's $1,079 tax-table example, Minnesota's $9 marriage-credit example,
+Ohio's $6,450 exemption example, and Iowa's $59.26 withholding example. Withholding examples are not annual taxes.
+Illinois's inconsistent Mary example remains a documented publisher discrepancy rather than a locked expectation.
+Engine behavior goldens belong to the later P6/P7 implementations; no existing golden expectations are changed.
+
+`npm run year-diff -- 2026` succeeds, but the script reads only Canadian `data/years/`, not this new US collection.
+Its existing comparison reports 387 changes, 21 suspicious unchanged amounts, 27 additions, 17 removals and four
+replacements. None comes from this branch: no Canadian data changed and there is no 2025 US collection to compare.
+These existing Canadian flags are outside this issue's ownership, so they are not edited or presented as US checks.
+
+Outstanding evidence assumptions are explicit in each datum: final-2025 annual rules carried forward; OH draft
+exemptions and IL tentative credit instructions; projected MI homestead and ND marriage amounts; older demographic,
+spending and driving proxies; local population weighting and IA boundaries; NE community-college share defaulting
+to zero; and the scheduled IN December 5 fuel resumption. Source-fetch gaps are the Ohio holiday consumer page and
+Kansas City direct forms, both with retained publisher extracts. No whole core rule is blocked by the contract.
+Parcel-specific NE credit allocation, MI taxable-value ratio, eligibility facts absent from the household contract,
+and future locality/rate updates remain estimates for review. Ohio local income remains exclusively #420's work.

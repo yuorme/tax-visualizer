@@ -888,3 +888,45 @@ p4-mw-irs-2026-deductions:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-in-gas-license:
+  label: Rates for the Gasoline License Tax and Special Fuel License Tax
+  publisher: Indiana Department of Revenue
+  url: https://www.in.gov/dor/files/dn43.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-in-county-january:
+  label: State Budget Agency - 2026 Certified Local Income Tax Report
+  publisher: Indiana State Budget Agency
+  url: https://www.in.gov/dlgf/files/2026-reports/251125-STATE-BUDGET-AGENCY-2026-Certified-Local-Income-Tax-Report.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-fuel-updates:
+  label: What's New for Petroleum Tax
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/whats-new-petroleum-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-release:
+  label: Ohio Department of Taxation Issues Guidance for 90-Day Motor Fuel Tax Holiday in Ohio
+  publisher: Ohio Department of Taxation
+  url: https://content.govdelivery.com/accounts/OHTAX/bulletins/42d9a3d
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-oh-gas-holiday:
+  label: "Ohio Motor Fuel Tax Holiday: Information for Consumers & Businesses"
+  publisher: Ohio Department of Taxation
+  url: https://tax.ohio.gov/business/motor-fuel-tax/motor-fuel-tax-holiday
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-income-comparison-2026:
+  label: State Individual Income Tax Rates and Brackets, 2026
+  publisher: Tax Foundation
+  url: https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

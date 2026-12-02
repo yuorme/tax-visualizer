@@ -9,15 +9,15 @@ incomeTax:
       - id: il-base
         program: agi-less-personal-exemptions
         stage: state-base
-        effective: &a1
+        effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: &a2
+        filingStatuses:
           - single
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence:
+        evidence: &a1
           sources:
             - p4-mw-il-base
             - p4-mw-il-exemption
@@ -32,82 +32,40 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-il-base
-                - p4-mw-il-exemption
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
           itemized-allowed: false
           personal-exemption:
             status: available
             value: 2925
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-il-base
-                - p4-mw-il-exemption
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
           dependent-exemption:
             status: available
             value: 2925
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-il-base
-                - p4-mw-il-exemption
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a1
           exemption-disallow-above:
             fields:
               single:
                 status: available
                 value: 250000
                 unit: USD/year
-                evidence:
-                  sources:
-                    - p4-mw-il-base
-                    - p4-mw-il-exemption
-                  vintage: "2026"
-                  basis: published
-                  estimated: false
+                evidence: *a1
               head-of-household:
                 status: available
                 value: 250000
                 unit: USD/year
-                evidence:
-                  sources:
-                    - p4-mw-il-base
-                    - p4-mw-il-exemption
-                  vintage: "2026"
-                  basis: published
-                  estimated: false
+                evidence: *a1
               married-filing-jointly:
                 status: available
                 value: 500000
                 unit: USD/year
-                evidence:
-                  sources:
-                    - p4-mw-il-base
-                    - p4-mw-il-exemption
-                  vintage: "2026"
-                  basis: published
-                  estimated: false
+                evidence: *a1
               married-filing-separately:
                 status: available
                 value: 250000
                 unit: USD/year
-                evidence:
-                  sources:
-                    - p4-mw-il-base
-                    - p4-mw-il-exemption
-                  vintage: "2026"
-                  basis: published
-                  estimated: false
+                evidence: *a1
           exemption-rule: Zero entire allowance when federal AGI exceeds threshold; otherwise taxpayer, spouse on joint
             return, and eligible dependents.
   schedule:
@@ -116,9 +74,15 @@ incomeTax:
       - id: il-schedule
         program: marginal-brackets
         stage: state-schedule
-        effective: *a1
-        filingStatuses: *a2
-        evidence:
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
           sources:
             - p4-mw-il-withholding
           vintage: "2026"
@@ -131,30 +95,26 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence:
-                    sources:
-                      - p4-mw-il-withholding
-                    vintage: "2026"
-                    basis: published
-                    estimated: false
+                  evidence: *a2
                 rate:
                   status: available
                   value: 0.0495
                   unit: fraction
-                  evidence:
-                    sources:
-                      - p4-mw-il-withholding
-                    vintage: "2026"
-                    basis: published
-                    estimated: false
+                  evidence: *a2
   credits:
     status: available
     programs:
       - id: il-eitc
         program: federal-eitc-match-expanded
         stage: state-credit
-        effective: *a1
-        filingStatuses: *a2
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
         evidence:
           sources:
             - p4-mw-il-eitc
@@ -193,8 +153,14 @@ incomeTax:
       - id: il-child-credit
         program: state-eitc-match-with-young-child
         stage: state-credit
-        effective: *a1
-        filingStatuses: *a2
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
         evidence:
           sources:
             - p4-mw-il-eitc
@@ -235,9 +201,15 @@ incomeTax:
       - id: il-federal-subtraction
         program: verified-zero
         stage: state-federal-subtraction
-        effective: *a1
-        filingStatuses: *a2
-        evidence:
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
           sources:
             - p4-mw-il-base
           vintage: "2026"
@@ -248,21 +220,22 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence:
-              sources:
-                - p4-mw-il-base
-              vintage: "2026"
-              basis: published
-              estimated: false
+            evidence: *a3
 employeePayroll:
   status: available
   programs:
     - id: il-other-worker-payroll
       program: verified-zero
       stage: employee-payroll
-      effective: *a1
-      filingStatuses: *a2
-      evidence:
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a4
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -278,27 +251,22 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence:
-            sources:
-              - p4-mw-ui-financing
-              - p4-mw-ui-2026
-              - p4-mw-leave-inventory
-            vintage: 2025; 2026
-            basis: carry-forward
-            estimated: true
-            derivation: DOL financing chapter employee-UI inventory, January 2026 employer tables and CRS mandatory
-              PFML/TDI inventory identify no Midwest worker-paid program except Minnesota PFML. Carry forward
-              the 2025 leave inventory for 2026; excludes employer UI, voluntary insurance and paid-time-off
-              benefits.
+          evidence: *a4
 housingCredits:
   status: available
   programs:
     - id: il-property-credit
       program: property-tax-fraction-nonrefundable
       stage: housing-credit
-      effective: *a1
-      filingStatuses: *a2
-      evidence:
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a5
         sources:
           - p4-mw-il-property
         vintage: "2026"
@@ -309,12 +277,7 @@ housingCredits:
           status: available
           value: 0.05
           unit: fraction
-          evidence:
-            sources:
-              - p4-mw-il-property
-            vintage: "2026"
-            basis: published
-            estimated: false
+          evidence: *a5
         refundable: false
         tenure: owner
         qualifying-tax: Prior-year Illinois principal-residence property tax paid during claim year; annual bill used
@@ -325,42 +288,22 @@ housingCredits:
               status: available
               value: 250000
               unit: USD/year
-              evidence:
-                sources:
-                  - p4-mw-il-property
-                vintage: "2026"
-                basis: published
-                estimated: false
+              evidence: *a5
             head-of-household:
               status: available
               value: 250000
               unit: USD/year
-              evidence:
-                sources:
-                  - p4-mw-il-property
-                vintage: "2026"
-                basis: published
-                estimated: false
+              evidence: *a5
             married-filing-jointly:
               status: available
               value: 500000
               unit: USD/year
-              evidence:
-                sources:
-                  - p4-mw-il-property
-                vintage: "2026"
-                basis: published
-                estimated: false
+              evidence: *a5
             married-filing-separately:
               status: available
               value: 250000
               unit: USD/year
-              evidence:
-                sources:
-                  - p4-mw-il-property
-                vintage: "2026"
-                basis: published
-                estimated: false
+              evidence: *a5
         common-case: Full-year eligible Illinois principal residence; estimated bill is an annual paid-tax proxy when
           actual qualifying tax unavailable.
 localIncome:
@@ -369,7 +312,7 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: &a3
+    evidence: &a6
       sources:
         - p4-mw-il-local
       vintage: "2026"
@@ -379,12 +322,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a3
+    evidence: *a6
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a3
+    evidence: *a6
 sales:
   stateRate:
     status: available
@@ -420,7 +363,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence:
+    evidence: &a7
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.0625. No current combined-rate substitution.
@@ -430,14 +373,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence:
-        basis: carry-forward
-        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
-          = cell / 0.0625. No current combined-rate substitution.
-        estimated: true
-        sources:
-          - p4-mw-irs-2025
-        vintage: "2025"
+      evidence: *a7
       status: available
       unit: fraction
       value: 0.0625
@@ -1017,7 +953,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence:
+    evidence: &a8
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -1028,35 +964,17 @@ housing:
     unit: USD/year
     value: 22114331100
   aggregateOwnerValue:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a8
     status: available
     unit: USD
     value: 1249437345600
   medianOwnerValue:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a8
     status: available
     unit: USD
     value: 294400
   monthlyGrossRent:
-    evidence:
-      basis: survey-proxy
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
-      estimated: true
-      sources:
-        - p4-mw-acs-housing-2025
-      vintage: "2025"
+    evidence: *a8
     status: available
     unit: USD/month
     value: 1419
@@ -1117,7 +1035,9 @@ driving:
     status: available
     salesTaxExcluded: true
     periods:
-      - effective: *a1
+      - effective:
+          from: 2026-01-01
+          through: 2026-12-31
         rate:
           status: available
           value: 0.494
