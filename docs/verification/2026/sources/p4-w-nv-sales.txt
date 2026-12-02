@@ -1,0 +1,81 @@
+Title: Nevada Department of Taxation
+URL: https://tax.nv.gov/taxes/sales-and-use-tax/
+Fetched: 2026-12-02
+SHA-256 of the original: 1dbf483c4f83e098f4b9ca1a66d6826b7b5ae8ef5e4e26d35eb58d7b2b6504e3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Effective December 7, 2026, electronic submission for all tax-related documents and payments will be required.
+
+If you have questions and need to speak with us on the phone, please call us at (866) 962-3707, Monday through Friday, 7:30 AM-5:00 PM.
+
+Phase 3 of My Nevada Tax launches December 7, 2026!
+The following tax types will move to online filing: Tire Fee | Exhibition Facility Fee | Transportation Connection Tax | Wholesale Cannabis | Retail Cannabis Bank Excise | Lodging Room Tax | Centrally Assessed Property – Mining Valuations | Local Government Finance
+
+Start your search …
+
+Explore popular tax topics …
+
+Online Services(opens in a new tab)
+
+My Nevada Tax Updates
+
+Sports and Entertainment Improvement District
+
+Local Government Finance & Forms
+
+Boards & Meetings
+
+Local Government Services
+Public Records Request
+
+My Nevada Tax – Verify License or Permit
+
+X-twitter Youtube
+
+Start your search …
+
+Explore popular topics …
+
+Online Services »(opens in a new tab)
+
+Download Tax Forms »
+Local Government Services »
+News & Publications »
+Boards & Meetings »
+Public Records Request »
+Local Government Finance & Forms »
+
+X-twitter Youtube
+
+# Nevada Department of Taxation
+
+[image: Sunset picture in a Nevada desert canyon]
+
+## About the Department
+
+Meet the Team »
+
+Contact Us »
+
+Our Mission »
+
+[image: Sunset overview panoramic image of downtown Las Vegas, Nevada city lights]
+
+## Local Gov't Services
+
+Property Tax »
+
+LGS Publications »
+
+Assessor Forms »
+
+[image: Picture of spring flowers at Red Rock Canyon National Conservation Area, Nevada]
+
+## News & Publications
+
+Demographics »
+
+Statistics »
+
+Statutes »

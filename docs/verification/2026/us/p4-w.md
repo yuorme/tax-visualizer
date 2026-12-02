@@ -155,3 +155,14 @@ serves2027, so a retained official indexed2026 extract pins the actual2026 bands
 No general sales tax; IRS spending fallback uses all46 positive-heading table jurisdictions and Census2025 weights.
 No city income tax is carried from explicit official2022 statement. Fuel is33¢ +0.75¢ cleanup. Publication1
 worked case is only an installment illustration ($675+$175=$850), not independent schedule liability.
+
+## Nevada
+
+Constitution Article10 section1(9) and Department verify zero natural-person wage income tax, including
+local income tax. Employer UI/CEP and Modified Business Tax are excluded from worker contributions; absence of
+other ordinary employee programs is a documented continuity estimate. Ordinary special housing relief is absent;
+historical owner abatements remain embedded in the ACS proxy. Statewide sales minimum6.85% comprises2% state,
+2.6% school,0.5% basic and1.75% supplemental county relief. Carry officialFY2025 components into2026, corroborated
+by January2026 TaxFoundation; retain discretionary weightedlocal1.39% and publishedcombined8.24% separately.
+Gasoline is23¢ +0.75¢ cleanup +0.055¢ inspection=23.805¢ throughout2026, state-only consistent with EIA;
+county fuel options/index charges are outside that state component. No nonzero wage-liability example applies.

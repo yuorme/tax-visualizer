@@ -95,5 +95,15 @@
       "PTAP uses 2024AGI proxy current wages and first418000 value share; retained2026 publisher edition pending original archive.",
       "2025 IRS all46 donor fallback; local statutory continuation; usual common defaults."
     ]
+  },
+  "NV": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-nv-income", "p4-w-nv-constitution"],
+    "workedCases": [],
+    "estimates": [
+      "Employee other-program absence; ordinary special housing relief absent; statewide sales minimum continuation.",
+      "Common ACS/IRS/FHWA/population/TaxFoundation defaults; aggregate state fuel components."
+    ],
+    "unsourced": ["No annual wage-income worked case applicable: verified zero and no personal return."]
   }
 }

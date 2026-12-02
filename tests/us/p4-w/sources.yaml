@@ -679,3 +679,52 @@ p4-w-mt-ptap-cap:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-nv-income:
+  label: Income Tax in Nevada
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/about-nevada-department-of-taxation/income-tax-in-nevada/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-sales:
+  label: Nevada Department of Taxation
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/taxes/sales-and-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-fuel:
+  label: Fuel Dealers & Licensees
+  publisher: Nevada Department of Motor Vehicles
+  url: https://dmv.nv.gov/fuel.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-ui:
+  label: Nevada DETR employer UI financing 2026
+  publisher: Nevada DETR
+  url: https://detr.nv.gov/Page/UI_Information_for_Employers
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-constitution:
+  label: THE CONSTITUTION OF THE STATE OF NEVADA
+  publisher: Nevada Legislature
+  url: https://www.leg.state.nv.us/division/legal/lawlibrary/Const/NvConst.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-sales-components:
+  label: ANNUAL REPORT
+  publisher: Nevada Department of Taxation
+  url: https://tax.nv.gov/wp-content/uploads/2026/01/FY25_AnnualReport_FINAL.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-nv:
+  label: ACS 2025 one-year Nevada housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

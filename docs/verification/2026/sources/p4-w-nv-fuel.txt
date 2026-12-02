@@ -1,0 +1,332 @@
+Title: Fuel Dealers & Licensees
+URL: https://dmv.nv.gov/fuel.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 4fc8b471006d28b45e2b19d1208f1696b29d7bca7b4d770b4fa5fcc28bb31307
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Fuel Dealers & Licensees
+
+This portal provides comprehensive information about fuel tax rates, county taxes, due dates, and resources for fuel dealers and suppliers in Nevada.
+
+File Your Fuel Tax Return Online in Nevada!
+
+File Fuel Tax Return Online
+
+Online Services County Taxes Index Taxes State Tax Rate Dyed Special Fuel & Clear Kerosene Forms Law
+
+Report Potential Fuel Tax Evasion
+
+Do your part to make sure everyone pays their fair share. Report potential fuel tax evasion online.
+
+File a Report
+
+## Online Services
+
+Motor Vehicle Industry Portal
+Business License Renewal
+Motor Carrier Comment Forms
+SilverFlume - State Business Licensing
+Nevada Motor Fuels Handbook (MC 036)
+Portal & License Renewal Tutorial
+
+## Current Gross State Tax Rate Information
+
+Tax Type | State Tax* | Cleanup Fee | Inspection Fee
+Gasoline | 0.23 | 0.0075 | 0.00055
+Gasohol | 0.23 | 0.0075 | 0.00055
+Ethanol | — | 0.0075 | 0.00055
+Methanol | — | 0.0075 | —
+Clear Diesel & Kerosene | 0.27 | 0.0075 | —
+Dyed Diesel & Kerosene | — | 0.0075 | —
+LNG | 0.27 | — | —
+CNG | 0.21 | — | —
+LPG | 0.064 | — | —
+A-55 | 0.19 | — | —
+Jet Fuel | 0.01 | — | —
+Aviation Fuel | 0.02 | 0.0075 | 0.00055
+Lube Oil | — | — | 0.00055
+*Note: 2% Collection allowance given if tax return is filed and paid timely.
+
+## County Option and Index Taxes
+
+July 1, 2026 through June 30, 2027
+
+County | Gasoline/Gasohol County Option* | Gasoline/Gasohol County Other* | Gasoline/Gasohol County Index* | Diesel/Biodiesel County Option* | Diesel/Biodiesel/LNG County Index* | CNG* County Index | LPG* County Index | A-55* County Index
+Carson City | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Churchill | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Clark | 0.09 | 0.01 | PPI $0.2975170 | — | PPI $0.2972035 | PPI $0.2239712 | PPI $0.2296702 | PPI $0.1082812
+Douglas | 0.09 | 0.01 | — | — | — | — | — | —
+Elko | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Esmeralda | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Eureka | 0.04 | 0.01 | — | — | — | — | — | —
+Humboldt | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Lander | 0.09 | 0.01 | — | — | — | — | — | —
+Lincoln | 0.04 | 0.01 | — | Begins 4-1-25 0.05 | — | — | — | —
+Lyon | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Mineral | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Nye | 0.09 | 0.01 | — | — | — | — | — | —
+Pershing | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Storey | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Washoe | 0.09 | 0.01 | CPI $0.0266429 PPI $0.5508574 | — | PPI $0.5235572 | PPI $0.3945498 | PPI $0.4045898 | PPI $0.1907497
+White Pine | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+*2% Collection allowance given if tax return is filed and paid timely.
+
+July 1, 2025 through June 30, 2026
+
+County | Gasoline/Gasohol County Option* | Gasoline/Gasohol County Other* | Gasoline/Gasohol County Index* | Diesel/Biodiesel County Option* | Diesel/Biodiesel/LNG County Index* | CNG* County Index | LPG* County Index | A-55* County Index
+Carson City | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Churchill | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Clark | 0.09 | 0.01 | PPI $0.2606517 | — | PPI $0.2603771 | PPI $0.1962190 | PPI $0.20121184 | PPI $0.0948641
+Douglas | 0.09 | 0.01 | — | — | — | — | — | —
+Elko | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Esmeralda | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Eureka | 0.04 | 0.01 | — | — | — | — | — | —
+Humboldt | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Lander | 0.09 | 0.01 | — | — | — | — | — | —
+Lincoln | 0.04 | 0.01 | — | Begins 4-1-25 0.05 | — | — | — | —
+Lyon | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Mineral | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Nye | 0.09 | 0.01 | — | — | — | — | — | —
+Pershing | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Storey | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Washoe | 0.09 | 0.01 | CPI $0.0266429 PPI $0.50135162 | — | PPI $0.4765052 | PPI $0.3590917 | PPI $0.36822940 | PPI $0.1736070
+White Pine | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+*2% Collection allowance given if tax return is filed and paid timely.
+
+July 1, 2024 through June 30, 2025
+
+County | Gasoline/Gasohol County Option* | Gasoline/Gasohol County Other* | Gasoline/Gasohol County Index* | Diesel/Biodiesel County Option* | Diesel/Biodiesel/LNG County Index* | CNG* County Index | LPG* County Index | A-55* County Index
+Carson City | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Churchill | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Clark | 0.09 | 0.01 | PPI $0.2308374 | — | PPI $0.2305942 | PPI $0.173774711 | PPI $0.178196459 | PPI $0.0840132
+Douglas | 0.09 | 0.01 | — | — | — | — | — | —
+Elko | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Esmeralda | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Eureka | 0.04 | 0.01 | — | — | — | — | — | —
+Humboldt | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Lander | 0.09 | 0.01 | — | — | — | — | — | —
+Lincoln | 0.04 | 0.01 | — | Begins 4-1-25 0.05 | — | — | — | —
+Lyon | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Mineral | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Nye | 0.09 | 0.01 | — | — | — | — | — | —
+Pershing | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+Storey | 0.04 | 0.01 | — | 0.05 | — | — | — | —
+Washoe | 0.09 | 0.01 | CPI $0.0266427 PPI $0.4613611 | — | PPI $0.4384965 | PPI $0.3304486 | PPI $0.3388575 | PPI $0.1597592
+White Pine | 0.09 | 0.01 | — | 0.05 | — | — | — | —
+*2% Collection allowance given if tax return is filed and paid timely.
+
+### Understanding the Rates
+
+- PPI: Producer Price Index - rates adjusted based on market conditions
+- CPI: Consumer Price Index - rates adjusted for inflation
+- County Option: Additional tax imposed by county
+- County Index: Variable tax rate based on economic indexes
+
+## County Option and Index Taxes
+
+Access Codes: To register for the first time, you will need the access code found on your DMV renewal notice.
+
+Return Period | Due Date | Status
+January 2026 | March 2, 2026 | Past
+February 2026 | March 31, 2026 | Past
+March 2026 | April 30, 2026 | Past
+April 2026 | June 1, 2026 | Past
+May 2026 | June 30, 2026 | Past
+June 2026 | July 31, 2026 | Past
+July 2026 | August 31, 2026 | Future
+August 2026 | September 30, 2026 | Future
+September 2026 | November 2, 2026 | Future
+October 2026 | November 30, 2026 | Future
+November 2026 | December 31, 2026 | Future
+December 2026 | February 1, 2027 | Future
+
+### Timely Filing Benefits
+
+File and pay your tax return on time to receive:
+
+- 2% Collection Allowance
+- Avoid penalties and interest
+- Maintain good standing
+
+### How to File
+
+Use our online portal to file your returns quickly and securely:
+
+Online Fuel Tax Return
+
+Need help? Contact the Motor Carrier Team at (775) 684-4711 ext. 2
+
+## Dyed Special Fuel & Clear Kerosene
+
+Nevada law requires strict oversight for non-taxed fuels. If you sell or purchase dyed diesel or clear kerosene, you must comply with specific documentation and storage requirements.
+
+Warning: Dyed diesel is not authorized for use in vehicles traveling on the highway.
+
+### Purchaser Requirements
+
+All purchasers of dyed special fuel or clear kerosene must complete the appropriate form below. In addition, access to dyed special fuel pumps or bulk tanks must be controlled and restricted.
+
+Phone
+(775) 684-4711 ext. 2
+
+Email to
+[email protected]
+
+### Required Forms and Legal References
+
+Use our online portal to file your returns quickly and securely:
+
+- MC 025 Statement of Acknowledgment and Intended Use of Dyed Special Fuel
+- MC 371 Statement of Acknowledgment and Intended Use of Clear Kerosene
+
+Legal References for Special Mobile Equipment
+
+NRS 366.085 NRS 366.203(4) NAC 366
+
+## Forms & Resources
+
+Number
+
+Title
+
+Preview & Download
+
+Refunds
+
+MC 058
+
+Farmer/Rancher Gasoline/Diesel Tax Refund Permit Application
+
+(To apply for a refund permit)
+
+English
+MC 059
+
+Farmer/Rancher Gasoline Tax Refund Request
+
+(To file for a refund after a permit has been obtained. Includes the MC 059a rate matrix)
+
+English
+MC 059a
+
+Farmer/Rancher Gasoline Tax Refund Request Tax Rate Matrix
+
+English
+MC 060
+
+Motor Vehicle Fuel (Diesel) Tax Refund Request
+
+English
+MC 045g
+
+Gasoline Tax Refund Request Form
+
+English
+MC 045g
+
+Gasoline Tax Refund Request Instructions
+
+English
+
+Fuel Suppliers/Dealers
+
+MC 034
+
+Taxpayer’s Bill of Rights for Taxes on Fuels
+
+English
+MC 036
+
+Nevada Motor Fuels Handbook
+
+English
+
+Existing Businesses
+
+MC 042a
+
+Renewal Application for Motor and Special Fuel Supplier Licensing
+
+English
+MC 048
+
+Fuel Industry Change of Business Information
+
+English
+
+New Businesses
+
+MC 042
+
+Application for Motor Fuel and Special Fuel Licensing
+
+English
+MC 074
+
+Online Trading Partner Agreement
+
+English
+MC 035
+
+Surety Bond to Secure Performance under NRS Chapters 360A, 365, 366 & 590
+
+English
+
+Special Fuel Dealers
+
+MC 070
+
+Special Fuel Dealer Handbook
+
+English
+MC 035
+
+Surety Bond to Secure Performance under NRS Chapters 360A, 365, 366 & 590
+
+English
+MC 078
+
+Power of Attorney
+
+(Authorizes others to act on the registrant’s behalf)
+
+English
+
+Fuel Exporters and Transporters
+
+MC 038e
+
+Fuel Exporter Report
+
+Schedules - Legal Size
+
+Instruction
+
+English English English
+MC 038t
+
+Fuel Transporter Report
+
+Schedules - Legal Size
+
+Instruction
+
+English English English
+
+Biodiesel/Alternative Fuels
+
+MC 368
+
+Biodiesel Producer/User Self Reporting Form.
+
+English
+
+## Fuel Tax Laws
+
+Chapter Number and Title | Statutes | Code
+Chapter 360a - Administration of Certain Taxes and Fees on Fuels | NRS | —
+Chapter 365 - Taxes on Certain Fuels for Motor Vehicles and Aircraft | NRS | NAC
+Chapter 366 - Tax on Special Fuels | NRS | NAC
+Chapter 373 - County Taxes on Fuels | NRS | —
+Chapter 590 - Petroleum Products and Antifreeze | NRS | NAC
