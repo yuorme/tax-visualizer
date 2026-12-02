@@ -35,8 +35,8 @@ Review rounds:
 ## Required check times
 
 Across 9 successful PR runs, the median `check` time was 5m35s and the slowest 7m14s (#395, before #396 split the
-Node job). Milestone 7's median (#348, before sharding) was 20m02s. After #396, `e2e-desktop` had the longest median job
-time, at about 5 minutes.
+Node job). The median fell by 14m27s from Milestone 7's 20m02s (#348, before sharding). After #396, `e2e-desktop`
+had the longest median job time, at about 5 minutes.
 
 ## Defects
 
