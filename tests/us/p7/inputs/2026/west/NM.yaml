@@ -1,0 +1,144 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-NM
+name: New Mexico
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: nm-workers-compensation-assessment
+      program: nm-workers-compensation-assessment
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-nm-payroll
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Employee workers-compensation administration fee2.25/quarter
+          effectiveJuly2025 throughJune2028. One ordinary covered job, assume
+          active on last working day of all4quarters if positive wages; annual
+          maximum4×2.25=9. No taxable-wage percentage/base cap.
+          Employer2.55/quarter excluded.
+      params:
+        quarterly-employee-fee:
+          status: available
+          value: 2.25
+          unit: USD
+          evidence:
+            sources:
+              - p4-w-nm-payroll
+            vintage: "2026"
+            basis: published
+            estimated: false
+        qualifying-quarters-assumed:
+          status: available
+          value: 4
+          unit: count
+          evidence:
+            sources:
+              - p4-w-nm-payroll
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Employee workers-compensation administration fee2.25/quarter
+              effectiveJuly2025 throughJune2028. One ordinary covered job,
+              assume active on last working day of all4quarters if positive
+              wages; annual maximum4×2.25=9. No taxable-wage percentage/base
+              cap. Employer2.55/quarter excluded.
+        annual-employee-maximum:
+          status: available
+          value: 9
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-nm-payroll
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Employee workers-compensation administration fee2.25/quarter
+              effectiveJuly2025 throughJune2028. One ordinary covered job,
+              assume active on last working day of all4quarters if positive
+              wages; annual maximum4×2.25=9. No taxable-wage percentage/base
+              cap. Employer2.55/quarter excluded.
+        condition: Per earner with positive annual covered wages, assume employed last
+          working day of each quarter. Fixed fee; pretax payroll deductions do
+          not reduce amount.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

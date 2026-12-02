@@ -1,0 +1,121 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-FL
+name: Florida
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: fl-employee-program-default
+      program: fl-employee-program-default-v1
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-sa-fl-no-income
+          - p4-sa-fl-ui
+          - p4-sa-collection-assumptions
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Official resident tax/UI inventories reviewed; ordinary covered
+          private-sector worker assumed to have no other mandatory worker-paid
+          SDI/PFML/UI/transit program. Absence beyond cited employer-only UI is
+          an explicit estimated common-case default.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        annual-amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-sa-fl-no-income
+              - p4-sa-fl-ui
+              - p4-sa-collection-assumptions
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Official resident tax/UI inventories reviewed; ordinary covered
+              private-sector worker assumed to have no other mandatory
+              worker-paid SDI/PFML/UI/transit program. Absence beyond cited
+              employer-only UI is an explicit estimated common-case default.
+        explanation: Employee state-program default zero; federal FICA collected once by
+          P4-fed. Employer UI and voluntary payroll insurance excluded.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

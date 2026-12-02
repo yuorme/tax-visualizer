@@ -31,8 +31,9 @@ Dispatching:
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
-- Send review findings back to the author's session where the tool allows. Mechanical fixes (wrapping, citations,
-  wording, index rows) go to a fresh session of the same agent and model at `medium`, since a resume reloads it all.
+- Send review findings back to the author's session where the tool allows, until its running total passes 400k
+  tokens; then use a fresh session of the same agent and model, which reads the verdict and the branch. Mechanical
+  fixes (wrapping, citations, wording, index rows) always go to a fresh session at `medium` (Milestone 10 retro).
 - Keep fix rounds on the pull request's validation path. For Markdown-only pull requests, file nits in other file
   types as follow-up issues or drop them.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
@@ -65,10 +66,11 @@ The orchestrator locks and cleans up worktrees (`docs/agents/orchestrator.md`).
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
 (GitHub retargets it to `main` when the parent merges), and say so in "Blocked by".
 
-A data year can be split across parallel data-collectors by region (federal; BC, AB, SK, MB; ON, QC; Atlantic;
-territories), each owning its own `data/years/<year>/` files on its own branch. One of them, usually federal, is
-told to merge the others' branches when they finish, then writes the reference tests, captures the golden
-results and opens the one pull request that gets reviewed. Collectors cache what they read with
+Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
+collector), each owning its own files, branch and draft pull request, reviewed on its own; group a large set's
+jurisdictions into one milestone per region (Milestone 10 retro). The federal collector merges the reviewed branches
+when they finish, then writes the reference tests, captures the golden results and opens the one pull request
+that gets the full review. Collectors cache what they read with
 `npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.
 
 See [Milestone retros](retros.md#milestone-retros) when writing a milestone retro.

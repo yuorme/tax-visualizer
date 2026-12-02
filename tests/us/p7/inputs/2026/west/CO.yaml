@@ -1,0 +1,174 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-CO
+name: Colorado
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: co-famli
+      program: co-famli
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-co-famli-rate
+          - p4-w-co-famli-share
+          - p4-w-co-famli-wages
+          - p4-w-ssa-wage-base
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: State 2026 total premium 0.88%; statutory employee maximum 50% =
+          0.44%; cap at SSA published 2026 184500. Use ordinary state-covered
+          job, full employee share; no private-plan variation. Gross wages
+          before Section 125 health or 401(k) deductions. Maximum annual 184500
+          × .0044 = 811.80.
+      params:
+        employee-rate:
+          status: available
+          value: 0.0044
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-co-famli-rate
+              - p4-w-co-famli-share
+              - p4-w-co-famli-wages
+              - p4-w-ssa-wage-base
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State 2026 total premium 0.88%; statutory employee maximum 50% =
+              0.44%; cap at SSA published 2026 184500. Use ordinary
+              state-covered job, full employee share; no private-plan variation.
+              Gross wages before Section 125 health or 401(k) deductions.
+              Maximum annual 184500 × .0044 = 811.80.
+        total-rate:
+          status: available
+          value: 0.0088
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-co-famli-rate
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 0.5
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-co-famli-share
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-cap:
+          status: available
+          value: 184500
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-ssa-wage-base
+            vintage: "2026"
+            basis: published
+            estimated: false
+        maximum-annual-contribution:
+          status: available
+          value: 811.8
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-co-famli-rate
+              - p4-w-co-famli-share
+              - p4-w-co-famli-wages
+              - p4-w-ssa-wage-base
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: State 2026 total premium 0.88%; statutory employee maximum 50% =
+              0.44%; cap at SSA published 2026 184500. Use ordinary
+              state-covered job, full employee share; no private-plan variation.
+              Gross wages before Section 125 health or 401(k) deductions.
+              Maximum annual 184500 × .0044 = 811.80.
+        wage-base: Gross cash wages before pretax health and retirement deductions;
+          employer contributions and noncash excluded.
+        health-premiums-reduce-base: false
+        traditional-401k-reduces-base: false
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

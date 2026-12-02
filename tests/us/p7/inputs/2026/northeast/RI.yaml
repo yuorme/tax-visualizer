@@ -1,0 +1,164 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-RI
+name: Rhode Island
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: ri-tdi-tci
+      program: ri-tdi-tci
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-payroll-2026
+          - p4-ne-fix-ri-wages
+        vintage: 2026; Current guidance, updated 2025-07-15
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 1.1
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-wage-cap:
+          status: available
+          value: 100000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-premium-cap:
+          status: available
+          value: 1100
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: 1.1% times100000 =1100 per worker.
+        wage-base: Exclude employee Section125 medical premiums and traditional401k
+          contributions BEFORE applying100000 annual taxable wage cap, per DLT
+          employer FAQ. Per covered employee.
+        exclude-section-125: true
+        exclude-traditional-401k: true
+    - id: ri-ui-worker-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ri-payroll-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ri-payroll-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        reason: Quick reference explicitly says no employee wage deduction for
+          unemployment; employer payroll tax excluded.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

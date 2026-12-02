@@ -1,0 +1,264 @@
+# Payroll projection from the pinned regional collector. See imports.json.
+jurisdiction: US-HI
+name: Hawaii
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: hi-temporary-disability
+      program: hi-temporary-disability
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-hi-tdi
+          - p4-w-hi-tdi-wages
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: "Statutory upper-bound employee TDI cost used conservatively because
+          actual employer plan premium not carried:
+          min(.5%grossweeklywage,7.50,halfplanpremium if known). Assume52uniform
+          paid weeks and ordinary eligible employment; gross cash wage base
+          before optional retirement/health deductions. This estimates
+          withholding, not a universally required flat tax."
+      params:
+        rate:
+          status: available
+          value: 0.005
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        weekly-wage-base:
+          status: available
+          value: 1500.21
+          unit: USD/week
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        weekly-cap:
+          status: available
+          value: 7.5
+          unit: USD/week
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        assumed-paid-weeks:
+          status: available
+          value: 52
+          unit: weeks/year
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+              - p4-w-hi-tdi-wages
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Statutory upper-bound employee TDI cost used conservatively because
+              actual employer plan premium not carried:
+              min(.5%grossweeklywage,7.50,halfplanpremium if known).
+              Assume52uniform paid weeks and ordinary eligible employment; gross
+              cash wage base before optional retirement/health deductions. This
+              estimates withholding, not a universally required flat tax."
+        annual-cap:
+          status: available
+          value: 390
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+              - p4-w-hi-tdi-wages
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: "Statutory upper-bound employee TDI cost used conservatively because
+              actual employer plan premium not carried:
+              min(.5%grossweeklywage,7.50,halfplanpremium if known).
+              Assume52uniform paid weeks and ordinary eligible employment; gross
+              cash wage base before optional retirement/health deductions. This
+              estimates withholding, not a universally required flat tax."
+        premium-share-cap:
+          status: available
+          value: 0.5
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base: Gross cash wages; uniform52weekly periods, no125/401k exclusion
+          assumed. Actual half-premium can lower assessment; default is
+          statutory maximum.
+    - id: hi-prepaid-health-premium-limit
+      program: hi-prepaid-health-premium-limit
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-hi-phc-dependent
+          - p4-w-hi-phc-plan-types
+          - p4-w-hi-tdi-wages
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: DLIR caps employee-only coverage at1.5%gross wages and
+          halfsingle-planpremium; dependent coverage separate.
+          Fulltime/uniformmonthlywages and unsplit-family allocation use
+          common-case estimates. Federal KFF single worker default identifies
+          employee-only component; total-plan premium absent so halfpremium
+          constraint assumed already reflected in worker default. For7(b) plans
+          assume dependent worker contribution is already net of at least50%
+          employer payment; dependent total-plan cost and plan designation are
+          absent, so that compliance cannot be verified. No duplicate payroll
+          charge.
+      params:
+        tax-line-item: false
+        health-premium-rate-cap:
+          status: available
+          value: 0.015
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        health-premium-share-cap:
+          status: available
+          value: 0.5
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        monthly-minimum-wage:
+          status: available
+          value: 1387
+          unit: USD/month
+          evidence:
+            sources:
+              - p4-w-hi-tdi
+            vintage: "2026"
+            basis: published
+            estimated: false
+        rule: "PHC modifies the resolved employee health premium; never an additional
+          payroll tax. Covered regular employee20+hours/week: employee-only
+          contribution=min(uncapped employee-only worker contribution,.015×gross
+          annual wages,.5×actual annual single-plan premium when known).
+          Dependent incremental contribution is separate and is not subject to
+          the1.5% wage cap. Add dependent contribution after employee-only cap.
+          Use federal resolved single and family worker contributions; for a
+          single unsplit family override estimate employee-only=min(total
+          override,federal single worker default), remainder dependent. No
+          total-plan cost entered: assume existing worker-contribution default
+          already satisfies half-single-plan-premium cap. Hours absent: assume
+          fulltime when wages>=12×1387; otherwise no mandated coverage. Disclose
+          estimated split when only a family total is supplied."
+        dependent-premium-assumption: Resolved dependent worker contribution is net of
+          employer payment. For7(b) plans assume employer pays at least half of
+          total dependent premium, so worker contribution is at most half; do
+          not treat worker contribution as total-plan cost or halve it again.
+          Plan type and total dependent premium are absent; assumed compliance
+          is estimated.
+        cap-scope: employee-only-coverage
+        dependent-coverage-cap-applies: false
+        unsplit-family-premium-allocation: employee-only=min(resolved family worker
+          contribution,resolved federal KFF single worker contribution);
+          dependent=max(0,family worker contribution-employee-only)
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture
