@@ -1,0 +1,366 @@
+Title: 2020 Instruction 1040
+URL: https://www.irs.gov/pub/irs-prior/i1040gi--2020.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 985cb0c1a16ae7fd19cb5e0b40a9730a4fe939f68428e92139ce19d3844b7538
+Publication date modified: 2021-04-14
+PDF pages: 39-42 of 115
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 39 of 115 ---
+
+2020 Child Tax Credit and Credit for Other Dependents
+Worksheet—Continued
+Yes. STOP
+12.
+Are the amounts on lines 9 and 10 the same?
+You can’t take this credit because there is no tax to reduce.
+However, you may be able to take the additional child tax
+credit if line 1 is more than zero. See the TIP below.
+No. Subtract line 10 from line 9.
+Is the amount on line 8 more than the amount on line 11?
+Yes. Enter the amount from line 11.
+Also, you may be able to take the
+additional child tax credit if line 1
+is more than zero. See the TIP below.
+No. Enter the amount from line 8.
+This is your child tax
+credit and credit for
+other dependents. Enter this amount on
+Form 1040 or 1040-SR,
+line 19.
+You may be able to take the additional child tax credit
+on Form 1040 or 1040-SR, line 28, if you answered “Yes” on
+line 11 or line 12 above.
+First, complete your Form 1040 or 1040-SR through line
+27 (also complete Schedule 3, line 10).
+Then, use Schedule 8812 to figure any additional child tax
+credit.
+11
+12
+9Enter the amount from Form 1040 or 1040-SR, line 18.
+Add any amounts from:
+10
+Keep for Your Records
+TIP
+Schedule 3, line 1
++Schedule 3, line 2
+Enter the total.
+Part 2
++Schedule R, line 22
+Before you begin Part 2:
++Schedule 3, line 4
++Form 5695, line 30*
++Schedule 3, line 3
++Form 8910, line 15*
++Form 8936, line 23
+●
+●
+Figure the amount of any credits you are claiming on Schedule 3; Form 5695, Part II*;
+Form 8910; Form 8936; or Schedule R.
+11.
+10.
+9.
+If your child tax credit or additional child tax credit for a year after
+2015 was reduced or disallowed, see Form 8862, who must file to
+find out if you must file Form 8862 to take the credit for 2020.CAUTION
+* If applicable. 1040
+1040-SR
+or-39- Need more information or forms? Visit IRS.gov.
+
+--- PDF page 40 of 115 ---
+
+Payments
+Line 25
+Federal Income Tax
+Withheld
+Line 25a—Form(s) W-2
+Add the amounts shown as federal in-
+come tax withheld on your Form(s)
+W-2. Enter the total on line 25a. The
+amount withheld should be shown in
+box 2 of Form W-2. Attach your
+Form(s) W-2 to your return.
+Line 25b—Form(s) 1099
+Include on line 25b any federal income
+tax withheld on your Form(s) 1099-R.
+The amount withheld should be shown
+in box 4. Attach your Form(s) 1099-R to
+the front of your return if federal income
+tax was withheld.
+If you received a 2020 Form 1099
+showing federal income tax withheld on
+dividends, taxable or tax-exempt interest
+income, unemployment compensation,
+social security benefits, railroad retire-
+ment benefits, or other income you re-
+ceived, include the amount withheld in
+the total on line 25b. This should be
+shown in box 4 of Form 1099, box 6 of
+Form SSA-1099, or box 10 of Form
+RRB-1099.
+Line 25c—Other Forms
+Include on line 25c any federal income
+tax withheld on your Form(s) W-2G.
+The amount withheld should be shown
+in box 4. Attach Form(s) W-2G to the
+front of your return if federal income tax
+was withheld.
+If you had Additional Medicare Tax
+withheld, include the amount shown on
+Form 8959, line 24, in the total on
+line 25c. Attach Form 8959.
+Include on line 25c any federal in-
+come tax withheld that is shown on a
+Schedule K-1.
+Also include on line 25c any tax
+withheld that is shown on Form 1042-S,
+Form 8805, or Form 8288-A. You
+should attach the form to your return to
+claim a credit for the withholding.
+Line 26
+2020 Estimated Tax Payments
+Enter any estimated federal income tax
+payments you made for 2020. Include
+any overpayment that you applied to
+your 2020 estimated tax from:
+• Your 2019 return, or
+• An amended return (Form
+1040-X).
+If you and your spouse paid joint esti-
+mated tax but are now filing separate in-
+come tax returns, you can divide the
+amount paid in any way you choose as
+long as you both agree. If you can't
+agree, you must divide the payments in
+proportion to each spouse's individual
+tax as shown on your separate returns
+for 2020. For more information, see
+Pub. 505. Be sure to show both social
+security numbers (SSNs) in the space
+provided on the separate returns. If you
+or your spouse paid separate estimated
+tax but you are now filing a joint return,
+add the amounts you each paid. Follow
+these instructions even if your spouse
+died in 2020 or in 2021 before filing a
+2020 return.
+Divorced taxpayers. If you got di-
+vorced in 2020 and you made joint esti-
+mated tax payments with your former
+spouse, enter your former spouse's SSN
+in the space provided on the front of
+Form 1040 or 1040-SR. If you were di-
+vorced and remarried in 2020, enter
+your present spouse's SSN in the space
+provided on the front of Form 1040 or
+1040-SR. Also, on the dotted line next
+to line 26, enter your former spouse's
+SSN, followed by “DIV.”
+Name change. If you changed your
+name and you made estimated tax pay-
+ments using your former name, attach a
+statement to the front of Form 1040 or
+1040-SR that explains all the payments
+you and your spouse made in 2020 and
+the name(s) and SSN(s) under which
+you made them.
+Need more information or forms? Visit IRS.gov. -40-
+
+--- PDF page 41 of 115 ---
+
+Line 27—
+Earned Income Credit (EIC)
+What Is the EIC?
+The EIC is a credit for certain people who work. The credit may
+give you a refund even if you don’t owe any tax or didn’t have
+any tax withheld.
+You may elect to use your 2019 earned income to fig-
+ure your EIC if your 2019 earned income is more than
+your 2020 earned income. For details, see Pub. 596.
+If you make the election to use your 2019 earned income to
+figure your EIC, enter “PYEI” and the amount of your earned
+income on the dotted line next to line 27.
+To Take the EIC:
+• Follow the steps below.
+• Complete the worksheet that applies to you or let the IRS
+figure the credit for you.
+• If you have a qualifying child, complete and attach Sched-
+ule EIC.
+For help in determining if you are eligible for the EIC, go to
+IRS.gov/EITC and click on “EITC Assistant.” This service is
+available in English and Spanish.
+If you take the EIC even though you aren't eligible and
+it is determined that your error is due to reckless or in-
+tentional disregard of the EIC rules, you won't be al-
+lowed to take the credit for 2 years even if you are otherwise el-
+igible to do so. If you fraudulently take the EIC, you won't be
+allowed to take the credit for 10 years. See Form 8862, who
+must file, later. You may also have to pay penalties.
+Refunds for returns claiming the earned income credit
+can't be issued before mid-February 2021. This delay
+applies to the entire refund, not just the portion associ-
+ated with the earned income credit.
+All Filers
+1. If, in 2020:
+• 3 or more children lived with you, is the amount on Form
+1040 or 1040-SR, line 11, less than $50,954 ($56,844 if
+married filing jointly)?
+• 2 children lived with you, is the amount on Form 1040 or
+1040-SR, line 11, less than $47,440 ($53,330 if married
+filing jointly)?
+• 1 child lived with you, is the amount on Form 1040 or
+1040-SR, line 11, less than $41,756 ($47,646 if married
+filing jointly)?
+• No children lived with you, is the amount on Form 1040
+or 1040-SR, line 11, less than $15,820 ($21,710 if
+married filing jointly)?
+Yes. Continue No.STOP
+You can't take the credit.
+2. Do you, and your spouse if filing a joint return, have a
+social security number issued on or before the due date ofTIPCAUTION
+!TIP
+Step 1
+your 2020 return (including extensions) that allows you to
+work and is valid for EIC purposes (explained later under
+Definitions and Special Rules)?
+Yes. Continue No.STOP
+You can't take the credit.
+Enter “No” on the dotted
+line next to line 27.
+3. Is your filing status married filing separately?
+Yes.STOP
+You can't take the
+credit.
+No. Continue
+4. Are you filing Form 2555 (relating to foreign earned
+income)?
+Yes.STOP
+You can't take the
+credit.
+No. Continue
+5. Were you or your spouse a nonresident alien for any part of
+2020?
+Yes. See Nonresident
+aliens, later, under
+Definitions and Special
+Rules.
+No. Go to Step 2.
+Investment Income
+1. Add the amounts from
+Form 1040 or 1040-SR:
+Line 2a
+Line 2b +
+Line 3b +
+Line 7* +
+Investment Income =
+*If line 7 is a loss, enter -0-.
+2. Is your investment income more than $3,650?
+Yes. Continue No. Skip question 3; go
+to question 4.
+3. Are you filing Form 4797 (relating to sales of business
+property)?
+Yes. See Form 4797
+filers, later, under
+Definitions and Special
+Rules.
+No.STOP
+You can't take the credit.
+4. Do any of the following apply for 2020?
+• You are filing Schedule E.
+Step 2
+-41- Need more information or forms? Visit IRS.gov.
+
+--- PDF page 42 of 115 ---
+
+• You are reporting income from the rental of personal
+property not used in a trade or business.
+• You are filing Form 8814 (relating to election to report
+child's interest and dividends on your return).
+• You have income or loss from a passive activity.
+Yes. Use Worksheet 1
+in Pub. 596 to see if you
+can take the credit.
+No. Go to Step 3.
+Qualifying Child
+A qualifying child for the EIC is a child who is your...
+Son, daughter, stepchild, foster child, brother, sister, stepbrother, stepsister, half
+brother, half sister, or a descendant of any of them (for example, your grandchild,
+niece, or nephew)AND
+was ...
+Under age 19 at the end of 2020 and younger than you
+(or your spouse, if filing jointly)
+or
+Under age 24 at the end of 2020, a student (defined later), and younger than you
+(or your spouse, if filing jointly)
+or
+Any age and permanently and totally disabled (defined later)AND
+Who isn't filing a joint return for 2020
+or is filing a joint return for 2020 only to claim a refund of withheld income tax or
+estimated tax paid (see Pub. 596 for examples)AND
+Who lived with you in the United States for more than half of 2020.CAUTION
+!
+You can't take the credit for a child who didn't live with you for more
+than half the year, even if you paid most of the child's living expenses. The IRS
+may ask you for documents to show you lived with each qualifying child.
+Documents you might want to keep for this purpose include school and child care
+records and other records that show your child's address.TIP
+If the child didn't live with you for more than half of 2020 because of a
+temporary absence, birth, death, or kidnapping, see Exception to time lived with
+you, later.CAUTION
+!
+If the child meets the conditions to be a qualifying child of any other
+person (other than your spouse if filing a joint return) for 2020, see Qualifying
+child of more than one person, later. If the child was married, see Married child,
+later.
+Step 3
+1. Are you claiming at least one child who meets the
+conditions to be your qualifying child and, unless the child
+was born and died in 2020, has a valid SSN as defined later?
+Yes. Continue No. Skip questions 2 and
+3; go to Step 4.
+2. Are you filing a joint return for 2020?
+Yes. Skip question 3
+and Step 4; go to Step 5. No. Continue
+3. Could you be a qualifying child of another person for 2020?
+(Check “No” if the other person isn't required to file, and
+isn't filing, a 2020 tax return or is filing a 2020 return only
+to claim a refund of withheld income tax or estimated tax
+paid (see Pub. 596 for examples).)
+Yes.STOP
+You can't take the
+credit. Enter “No” on
+the dotted line next to
+line 27.
+No. Skip Step 4; go to
+Step 5.
+Filers Without a Qualifying
+Child
+1. Is the amount on Form 1040 or 1040-SR, line 11, less than
+$15,820 ($21,710 if married filing jointly)?
+Yes. Continue No.STOP
+You can't take the credit.
+2. Were you, or your spouse if filing a joint return, at least age
+25 but under age 65 at the end of 2020? (Check “Yes” if
+you, or your spouse if filing a joint return, were born after
+December 31, 1955, and before January 2, 1996.) If your
+spouse died in 2020 or if you are preparing a return for
+someone who died in 2020, see Pub. 596 before you answer.
+Yes. Continue No.STOP
+You can't take the credit.
+3. Was your main home, and your spouse's if filing a joint
+return, in the United States for more than half of 2020?
+Members of the military stationed outside the United States,
+see Members of the military, later, before you answer.
+Yes. Continue No.STOP
+You can't take the credit.
+Enter “No” on the dotted
+line next to line 27.
+4. Are you filing a joint return for 2020?
+Yes. Skip questions 5
+and 6; go to Step 5. No. Continue
+5. Could you be a qualifying child of another person for 2020?
+(Check “No” if the other person isn't required to file, and
+isn't filing, a 2020 tax return or is filing a 2020 return only
+Step 4
+Need more information or forms? Visit IRS.gov. -42-

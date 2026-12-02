@@ -56,5 +56,20 @@
     "aggregateOwnerValue": 210343587700,
     "combinedSalesPercent": 7.06,
     "gasolinePerGallon": 0.214
+  },
+  "OK": {
+    "topWageRatePercent": 4.5,
+    "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-annual"],
+    "irsFirstCell": 318,
+    "irsHeadingRate": 0.045,
+    "irs75000SingleCell": 642,
+    "impliedSpending75000Single": 14266.666666666668,
+    "licensedDrivers": 2564949,
+    "medianOwnerValue": 234000,
+    "monthlyGrossRent": 1107,
+    "aggregateOwnerTaxes": 2355520400,
+    "aggregateOwnerValue": 296939637700,
+    "combinedSalesPercent": 9.06,
+    "gasolinePerGallon": 0.2
   }
 }

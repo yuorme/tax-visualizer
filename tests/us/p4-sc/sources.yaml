@@ -174,3 +174,52 @@ p4-sc-ms-sales:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ok-return-2026:
+  label: 2026 Oklahoma resident return packet, software-developer edition
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/software-developers/Dev511-Pkt-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-sc-ok-rates-law:
+  label: "68 OS 2355(D): enacted 2026 income-tax brackets"
+  publisher: Oklahoma State Courts Network
+  url: https://www.oscn.net/applications/oscn/deliverdocument.asp?citeid=92565
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-annual:
+  label: "FY2026 report: published 2026 income rates, deductions and exemptions"
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/reports/annual-reports/otc/AR-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-sales-relief:
+  label: "2026 Form 538-S: refundable sales-tax credit and gross household income definition"
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-S.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-sales:
+  label: Sales and use tax general state rate
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/tax/businesses/sales-use-tax.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-other-taxes:
+  label: Motor fuel excise rate
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/tax/businesses/other-taxes.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-eitc-2020:
+  label: "Revenue Procedure 2019-44: federal 2020 EITC amounts frozen for Oklahoma"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-19-44.pdf
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

@@ -104,6 +104,26 @@ Gasoline has contiguous periods: January–June $0.214 and July–December $0.24
 $0.004 environmental fee. The coastal three-county seawall levy is outside this statewide component.
 The statutory general sales rate is 7%; January Tax Foundation combined default is 7.06%.
 
+### Oklahoma
+
+Enacted 68 OS 2355(D) has four marginal rates: 0%, 2.5%, 3.5%, 4.5%. Single/separate thresholds are
+$3,750, $4,900 and $7,200; joint/head-of-household thresholds double. The final FY2026 OTC report confirms
+the top rate, $6,350/$9,350/$12,700 standard deductions and $1,000 per exemption. Federal/state deduction
+elections must match. Itemization removes state/local income or sales taxes and caps the remaining amount at
+$17,000, except medical and charitable amounts. Developer-edition filing instructions are marked draft;
+their otherwise unconfirmed filing parameters are estimates pending the final resident packet.
+
+The nonrefundable child credit is 5% of federal CTC plus ACTC at federal AGI no more than $100,000.
+The competing 20% care credit is retained unused under #425. The refundable EITC is 5% of a federal EITC
+computed using frozen 2020 rules, not 5% of the 2026 federal result. IRS Revenue Procedure 2019-44 supplies
+the 2020 maxima, phaseout thresholds and investment-income ceiling. The formula approximation is flagged
+estimated because it does not reproduce the archived federal $50-band EITC table dollar for dollar.
+The $40-per-qualified-exemption refundable sales credit uses current Form 538-S, with $20,000 household
+income limit or $50,000 with a dependent. Assume no TANF, incarceration, disability or income outside the
+filing unit. Current federal/OK EITC is a conservative proxy for EITC received in the claim year, which the
+contract does not record. The wage-tax county/city zero is an estimated inventory inference.
+Gasoline is 19 cents excise plus a one-cent storage fee throughout 2026; general sales is 4.5%, combined 9.06%.
+
 Tennessee is the next jurisdiction checkpoint. Its wage schedule and county/city income components are
 verified zero under Article II, section 28 of the current constitution and DOR's Hall tax guidance.
 The constitutional source is the current consolidated text, not merely a proposal. Direct PDF downloads
