@@ -1,0 +1,7 @@
+Title: NH Paid Family and Medical Leave official indexed evidence
+URL: https://www.paidfamilymedicalleave.nh.gov/sites/g/files/ehbemt781/files/documents/nh-pfml-worker-toolkit-for-employer-sponsored-group-plan_4.pdf
+Fetched: 2026-12-02
+Retrieval: fetch-source attempted, direct HTTP403. Official search-index text inspected 2026-12-02.
+This is a paraphrased evidence note, not a successful original-document extract; no original hash is asserted.
+================================================================================
+Worker Guidebook, updated October 2023, printed page1: private employers and eligible workers choose whether to buy NH PFML. Neither employers nor workers must purchase or enroll.

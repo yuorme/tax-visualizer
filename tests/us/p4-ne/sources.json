@@ -406,5 +406,61 @@
     "url": "https://www.mass.gov/doc/2025-form-1-instructions/download",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-nh-zero": {
+    "label": "p4-ne-nh-zero",
+    "publisher": "NH Department of Revenue Administration",
+    "vintage": "2026",
+    "url": "https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nh-sales-zero": {
+    "label": "p4-ne-nh-sales-zero",
+    "publisher": "NH Department of Revenue Administration",
+    "vintage": "2026",
+    "url": "https://www.revenue.nh.gov/faq/does-new-hampshire-have-sales-tax",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nh-pfml": {
+    "label": "p4-ne-nh-pfml",
+    "publisher": "NH Paid Family and Medical Leave",
+    "vintage": "2023",
+    "url": "https://www.paidfamilymedicalleave.nh.gov/sites/g/files/ehbemt781/files/documents/nh-pfml-worker-toolkit-for-employer-sponsored-group-plan_4.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nh-ui": {
+    "label": "p4-ne-nh-ui",
+    "publisher": "NH Employment Security",
+    "vintage": "2026",
+    "url": "https://www.nhes.nh.gov/forms/documents/nhes-0165-ucb-quicktips.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nh-property-law": {
+    "label": "TITLE XV EDUCATION",
+    "publisher": "New Hampshire General Court",
+    "vintage": "current statute",
+    "url": "https://gc.nh.gov/rsa/html/XV/198/198-57.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nh-acs-2025": {
+    "label": "ACS1 2025 New Hampshire housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-populations-2025": {
+    "label": "p4-ne-populations-2025",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }

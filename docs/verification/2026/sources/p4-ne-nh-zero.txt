@@ -1,0 +1,7 @@
+Title: NH Department of Revenue Administration official indexed evidence
+URL: https://www.revenue.nh.gov/taxes-glance/interest-dividends-tax
+Fetched: 2026-12-02
+Retrieval: fetch-source attempted, direct HTTP403. Official search-index text inspected 2026-12-02.
+This is a paraphrased evidence note, not a successful original-document extract; no original hash is asserted.
+================================================================================
+The official DRA page explicitly states that individual reported W-2 wages are not subject to income tax. The interest/dividends tax is repealed for periods beginning after December 31, 2024.

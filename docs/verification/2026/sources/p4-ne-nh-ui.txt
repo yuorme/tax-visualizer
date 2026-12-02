@@ -1,0 +1,7 @@
+Title: NH Employment Security official indexed evidence
+URL: https://www.nhes.nh.gov/forms/documents/nhes-0165-ucb-quicktips.pdf
+Fetched: 2026-12-02
+Retrieval: fetch-source attempted, direct HTTP403. Official search-index text inspected 2026-12-02.
+This is a paraphrased evidence note, not a successful original-document extract; no original hash is asserted.
+================================================================================
+Quick Tips, printed page3: unemployment compensation is funded through employer taxes rather than deductions from employees.

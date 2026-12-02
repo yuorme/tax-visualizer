@@ -114,6 +114,21 @@ nonitemizer allowance and 0.5% floor. Its final 2026 percentage cap needs confir
 do not silently substitute the federal deduction for nonzero gifts. The ordinary under65 household cannot claim
 the age65 circuit breaker. Local-income zero still needs an official verification source.
 
+## New Hampshire
+
+DRA explicitly verifies zero tax on W-2 wages and zero general sales tax. Direct downloads returned HTTP403;
+clearly labelled paraphrased official search-index evidence is retained, with no fictitious original hash.
+NHES verifies employer-funded UI and the state PFML guide verifies voluntary private-sector purchase. The zero
+mandatory employee-premium inventory carries that classification forward and is estimated. No voluntary policy
+premium is included. A separate official statewide local-income inventory remains missing.
+
+RSA 198:57 supplies the homeowner education-tax relief formula, $37,000/$47,000 income limits, $220,000 equalized
+value cap and stepped award fractions. Town education rates and equalization ratios are unavailable in the
+household inputs. A conservative zero award is therefore estimated; the known positive-award rule is preserved
+for later support. This can overstate low-income owner burden. NH's spending fallback runs the unchanged IRS
+script over all 46 positive-rate donor jurisdictions, using each 2025 IRS cell divided by its own heading rate,
+weighted by Vintage 2025 Census population. It averages implied spending, not tax amounts, over 114 matching cells.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
