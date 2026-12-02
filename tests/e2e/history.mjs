@@ -2,14 +2,176 @@ import assert from "node:assert/strict";
 import { tsImport } from "tsx/esm/api";
 import { listYears, loadCpi, loadYear } from "../../src/data/load.ts";
 import { historyComparison } from "../../src/engine/history.ts";
-import { childcareOf, compute } from "../../src/engine/index.ts";
-import { money, rate } from "../../src/ui/notes.ts";
+import { blank, childcareOf, compute } from "../../src/engine/index.ts";
+import { money, rate, signedMoney } from "../../src/ui/notes.ts";
 import { toHousehold } from "../golden/adapter.ts";
 import { focusTooltip, settle } from "./page.mjs";
-import { openTopic, reveal } from "./topics.mjs";
+import { household, load } from "./senior-income.mjs";
+import { tap } from "./tooltip-touch.mjs";
+import { chartOption, openTopic, reveal } from "./topics.mjs";
 
 // The UI module includes constructor parameter properties, which Node's native type stripping cannot load.
 const { ChildcareModel } = await tsImport("../../src/ui/childcare.ts", import.meta.url);
+
+export const historyChartStep = [
+  "history: yearly stacks, after-tax income and accessible figures in both dollar bases",
+  async p => {
+    const source = loadCpi();
+    const years = listYears()
+      .map(loadYear)
+      .sort((a, b) => a.year - b.year);
+    const fields = ["fed", "prov", "payroll", "wh", "sales", "property", "fuel", "carbon"];
+    for (const retired of [false, true]) {
+      const person = retired ? { ...blank(0), oas: true, gis: true, cppQpp: 5000 } : { ...blank(55000), fd: 1200 };
+      await load(p, {
+        resultsView: "history",
+        people: [person],
+        retirement: retired ? [{ birthYear: 1955, birthMonth: 6 }] : [],
+        spend: 2000,
+        km: 10000,
+        eff: 9,
+        tenure: "own",
+        homeValue: 100000,
+      });
+      assert.equal(await p.getAttribute("#history-source", "href"), source.sources[0].url);
+      assert.equal(await p.getByRole("table", { name: /Ontario over time/ }).count(), 1);
+      if (retired) assert.ok(await p.locator("#history-public-pension-gate").isVisible());
+      for (const mode of ["real", "nominal"]) {
+        await p.click(`#history-${mode}`);
+        const rows = years.flatMap(
+          y =>
+            historyComparison(
+              [y],
+              source,
+              {
+                ...household([{ ...person, ...(retired ? { age: y.year - 1955, birthMonth: 6 } : {}) }]),
+                homeValue: 100000,
+                monthlySpending: 2000,
+                driving: { km: 10000, lPer100km: 9 },
+              },
+              ["ON"],
+              mode,
+            ).rows,
+        );
+        for (const metric of ["pct", "usd", "after-tax"]) {
+          await chartOption(p, `#m-${metric}`);
+          assert.equal(await p.getAttribute(`#m-${metric}`, "aria-pressed"), "true");
+          assert.equal(await p.locator("#chart-sort").isVisible(), false);
+          await p.click("#chart-key > summary");
+          const cols = p.locator("#history-chart .col");
+          const labels = cols.locator(".code");
+          assert.deepEqual(
+            await labels.allTextContents(),
+            rows.map(row => String(row.year)),
+          );
+          const after = metric === "after-tax";
+          assert.equal(await p.locator("#history-chart .legend").isVisible(), !after);
+          assert.equal(await cols.locator(".stack:visible").count(), after ? 0 : rows.length);
+          assert.equal(await cols.locator(".net-bar:visible").count(), after ? rows.length : 0);
+          // The benefits band transitions between the old and new scales.
+          await p
+            .locator("#history-chart")
+            .evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(animation => animation.finished)));
+          const bars = await cols.evaluateAll(els =>
+            els.map(el => {
+              const height = sel => el.querySelector(sel).getBoundingClientRect().height;
+              const ben = el.querySelector(".ben");
+              return {
+                summary: el.getAttribute("aria-label"),
+                height: height(".net-bar"),
+                stack: height(".stack"),
+                band: height(".ben"),
+                striped: getComputedStyle(ben).backgroundImage.includes("repeating-linear-gradient"),
+                parts: [...el.querySelectorAll(".stack i")].map(seg => Number.parseFloat(seg.style.height) / 100),
+              };
+            }),
+          );
+          const values = rows.map(({ provinces: [r] }) => {
+            const gross = fields.reduce((sum, key) => sum + r.breakdown[key], 0);
+            return after ? r.income - r.tax : metric === "usd" ? gross : gross / r.income;
+          });
+          const tallest = values.indexOf(Math.max(...values));
+          if (retired)
+            assert.ok(
+              rows.some(row => row.provinces[0].tax < 0),
+              "benefits take net tax below zero",
+            );
+          for (const [i, row] of rows.entries()) {
+            const r = row.provinces[0];
+            const bar = bars[i];
+            const label = await labels.nth(i).getAttribute("aria-label");
+            assert.ok(label.includes(`Ontario · ${rows[i].year}`) && label.includes(signedMoney(r.tax)));
+            assert.ok(bar.summary.includes(`Federal income tax ${signedMoney(r.breakdown.fed)}`));
+            const height = after ? "height" : "stack";
+            const expectedHeight = (bars[tallest][height] * values[i]) / values[tallest];
+            assert.ok(
+              Math.abs(bar[height] - expectedHeight) < 0.1,
+              `${row.year} ${mode} ${metric}: expected ${expectedHeight}px bar, saw ${bar[height]}px`,
+            );
+            if (after) assert.ok(label.includes(`After-tax income ${signedMoney(r.income - r.tax)}`));
+            else {
+              const gross = r.tax - r.breakdown.benefits;
+              for (const [j, key] of fields.entries())
+                assert.ok(Math.abs(bar.parts[j] - r.breakdown[key] / gross) < 0.00001, `${key} share of stack`);
+              if (-r.breakdown.benefits >= 0.5) {
+                assert.ok(bar.striped && bar.band > 0);
+                // The two borders give very small benefit amounts a minimum painted height.
+                const bandHeight = Math.max(4, (bar.stack * -r.breakdown.benefits) / gross);
+                assert.ok(
+                  Math.abs(bar.band - bandHeight) < 0.15,
+                  `${rows[i].year} ${mode} ${metric}: expected ${bandHeight}px benefits band, saw ${bar.band}px`,
+                );
+              }
+            }
+          }
+          assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), p.viewportSize().width);
+          const ticksFit = await p.locator("#cc-y span").evaluateAll(ticks =>
+            ticks.every(tick => {
+              const text = document.createRange();
+              text.selectNodeContents(tick);
+              return (
+                text.getClientRects().length === 1 &&
+                text.getBoundingClientRect().left >= tick.parentElement.getBoundingClientRect().left - 0.5
+              );
+            }),
+          );
+          assert.ok(ticksFit, "signed ticks fit on one line inside the axis");
+          const {
+            year,
+            provinces: [last],
+          } = rows.at(-1);
+          const target = cols.last().locator(after ? ".net-bar" : retired ? ".ben" : ".stack .f");
+          await target.scrollIntoViewIfNeeded();
+          if (p.viewportSize().width < 860) {
+            const session = await p.context().newCDPSession(p);
+            try {
+              await session.send("Emulation.setTouchEmulationEnabled", { enabled: true });
+              await tap(session, target);
+            } finally {
+              await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+              await session.detach();
+            }
+          } else await target.hover();
+          const tip = p.locator("#tip");
+          assert.ok(await tip.isVisible());
+          const detail = after
+            ? `After-tax income ${signedMoney(last.income - last.tax)}`
+            : retired
+              ? "Benefits and credits"
+              : "Federal income tax";
+          assert.ok((await tip.textContent()).includes(detail));
+          assert.ok((await tip.textContent()).includes(`Ontario · ${year}`));
+          if (!after)
+            assert.ok((await tip.textContent()).includes(signedMoney(last.breakdown[retired ? "benefits" : "fed"])));
+          await labels.first().focus();
+          await p.keyboard.press("End");
+          assert.equal(await labels.last().evaluate(el => el === document.activeElement), true);
+          await p.keyboard.press("Escape");
+        }
+      }
+    }
+  },
+];
 
 export async function checkHistoryCoverageNotes(p) {
   const provincialNotes = [

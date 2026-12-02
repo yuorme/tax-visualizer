@@ -1116,7 +1116,8 @@ table.cmp .worse {
   padding: 0;
   position: relative;
   display: grid;
-  grid-template-columns: repeat(13, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 4px;
 }
 .col {
@@ -1955,27 +1956,9 @@ footer a {
   align-items: center;
   justify-content: space-between;
 }
-.history-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-family: var(--font-num);
-  font-size: clamp(11px, 2.8vw, 14px);
-  font-variant-numeric: tabular-nums;
-  margin-top: 20px;
-}
-.history-table caption {
-  text-align: left;
+#history-basis {
   color: var(--muted);
-  padding-bottom: 12px;
-}
-#history-view th,
-#history-view td {
-  padding: 12px 4px;
-  text-align: right;
-  border-bottom: 1px solid var(--rule);
-}
-#history-view th:first-child {
-  text-align: left;
+  font-size: 13px;
 }
 .history-source {
   font-size: 12px;
@@ -2050,7 +2033,9 @@ body[data-calculating="true"]
     #cmp-eyebrow,
     #detail-body,
     #history-title,
-    .history-table,
+    #history-basis,
+    #history-empty,
+    #history-view table,
     .panel-sum,
     .tabbar small,
     #ded-total,
@@ -2527,15 +2512,15 @@ body[data-calculating="true"] #calculation-status {
   overflow: visible;
 }
 /* Share one grid cell so the widest signed tick sizes the axis. Each tick keeps its own vertical offset. */
-.after-tax-view .cc {
+:is(.after-tax-view, #history-chart) .cc {
   grid-template-columns: max-content minmax(0, 1fr);
 }
-.after-tax-view .cc-y {
+:is(.after-tax-view, #history-chart) .cc-y {
   display: grid;
   align-items: start;
   justify-items: end;
 }
-.after-tax-view .cc-y span {
+:is(.after-tax-view, #history-chart) .cc-y span {
   position: relative;
   grid-area: 1 / 1;
   white-space: nowrap;
@@ -2770,6 +2755,15 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   .net-view:not(.after-tax-view) .col:not(.is-home, .is-dest) .cv {
     display: none;
   }
+}
+/* Over Time scrolls with the page on phones, so it can use the taller plot at every width. */
+#history-chart .cc {
+  --plot-h: clamp(155px, 23vh, 245px);
+}
+#history-chart .net-bar {
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(68%, 38px);
 }
 /* Short screens (a phone on its side, or with the keyboard up) need the room more than a pinned chart. */
 @media (max-height: 460px) {

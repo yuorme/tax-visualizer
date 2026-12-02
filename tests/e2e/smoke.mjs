@@ -21,7 +21,7 @@ import { CHILDCARE_STEPS } from "./childcare.mjs";
 import { COMPARE_STEPS } from "./compare-steps.mjs";
 import { DEDUCTION_STEPS } from "./deductions.mjs";
 import { GIS_ALLOWANCE_RESPONSIVE_STEPS, GIS_ALLOWANCE_STEPS } from "./gis-allowance.mjs";
-import { HISTORY_STEPS } from "./history.mjs";
+import { HISTORY_STEPS, historyChartStep } from "./history.mjs";
 import { LAYOUT_STEPS, SHOW_NOTICE_AXE_STEP } from "./layout.mjs";
 import { checkLedgerOrder } from "./ledger-order.mjs";
 import { checkManitobaFamilyLedger } from "./mb-family-benefit.mjs";
@@ -1158,10 +1158,15 @@ function check(label, width, result) {
     const where = `${label}, "${name}"`;
     for (const msg of problems) fail(msg, where);
     if (width < PHONE && s.scrollWidth > width) fail(`page scrolls sideways (${s.scrollWidth}px wide)`, where);
-    if (s.labels.length !== COLUMN_COUNT) fail(`chart has ${s.labels.length} columns, expected ${COLUMN_COUNT}`, where);
-    for (const l of s.labels)
-      if (l === null || l.length === 0 || l.length > MAX_LABEL_LENGTH)
-        fail(`chart column label ${JSON.stringify(l)} isn't a code of 1-${MAX_LABEL_LENGTH} characters`, where);
+    if (s.historyYears) {
+      if (s.labels.join() !== s.historyYears.join()) fail("chart years differ from the accessible results", where);
+    } else {
+      if (s.labels.length !== COLUMN_COUNT)
+        fail(`chart has ${s.labels.length} columns, expected ${COLUMN_COUNT}`, where);
+      for (const l of s.labels)
+        if (l === null || l.length === 0 || l.length > MAX_LABEL_LENGTH)
+          fail(`chart column label ${JSON.stringify(l)} isn't a code of 1-${MAX_LABEL_LENGTH} characters`, where);
+    }
     for (const h of s.hints)
       if (h.known && !STRICT) knownSeen.set(h.known, knownSeen.get(h.known) + 1);
       else fail(`visible hint text outside an info tooltip, in ${h.where}: "${h.text}"`, where);
@@ -1512,7 +1517,7 @@ async function responsiveChecks() {
       ],
     ],
   ]) {
-    const responsive = [...steps, detailedComparisonStep, afterTaxStep, ...negativeAfterTaxSteps];
+    const responsive = [...steps, detailedComparisonStep, afterTaxStep, ...negativeAfterTaxSteps, historyChartStep];
     const result = await run({ width, colorScheme, steps: responsive });
     check(`${width}px ${colorScheme}, responsive`, width, result);
     report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
