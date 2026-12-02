@@ -62,6 +62,17 @@
       "expected": { "US-MO": 348 }
     },
     {
+      "id": "mo-joint-household-premium-cap-before-spouse-allocation",
+      "wages": [20000, 20000],
+      "premiums": [7500, 7500],
+      "premiumTreatment": "after-tax",
+      "federalAdjustedGrossIncome": 40000,
+      "federalTaxableIncomeRounded": 7800,
+      "federalTaxBeforeCredits": 783,
+      "federalNonrefundableCredits": 0,
+      "expected": { "US-MO": 196 }
+    },
+    {
       "id": "mo-joint-standard-both-premium-payers-cross-band",
       "wages": [50750, 50750],
       "premiums": [1000, 1000],

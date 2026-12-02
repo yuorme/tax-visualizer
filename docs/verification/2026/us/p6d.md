@@ -265,6 +265,29 @@ contract carries no evidence list; integration must retain the state program/par
 Unsupported/missing inventories or parameters remain incomplete; an explicitly inapplicable set returns zero.
 No older US year, UI integration, special-population rule or full state return is implied.
 
+## Review round 4: household cap before spouse allocation
+
+The [round-3 review](https://github.com/yuorme/tax-visualizer/pull/468#issuecomment-7361877977) requested a
+joint P5 integration alongside the single-filer cap case in `review-round3.json`. Wages of $20,000 per spouse
+give federal AGI $40,000. The $32,200 joint standard deduction leaves $7,800 taxable income; the IRS tax-table
+midpoint $7,825 gives round($7,825 × 10%) = **$783** federal tax, with no nonrefundable credits.
+
+Under the [Form 5695](https://dor.mo.gov/forms/5695.pdf) sequence documented above, after-tax premiums of
+$7,500 per spouse give line 8 $15,000 and line 9 shares of one-half each. The standard election leaves all
+premiums eligible before line 16 caps the household amount at $7,800. Lines 17Y/17S allocate $3,900 each;
+the combined Missouri AGI is $40,000 − $7,800 = $32,200. That selects 25%, so the subtraction is
+round($783 × 25%) = **$196**. Allocating before capping each spouse at the full $7,800 would instead allow
+$7,500 each, leave Missouri AGI $25,000, and incorrectly give round($783 × 35%) = **$274**.
+
+The per-spouse-cap mutation was applied only in a temporary copy, keeping this worktree's `src/` untouched.
+The targeted suite failed only the new case with **274 !== 196** (141 passed, one failed). Restoring the
+temporary source byte-for-byte made all **142 tests pass**. No existing inputs or expectations changed.
+
+Round 4 `fnm exec --using=26 npm run check` passed lint, typecheck, **13,326 tests**, build and browser
+inventory. Its smoke launch was blocked by macOS sandbox IPC; rerunning `npm run e2e` with approved access
+passed in **316.2 seconds**: **40 pages, 323 states, 28 contrast scans and four full axe scans**, including
+375/430 px and light/dark. Final lint/Markdown validation and whitespace checks passed after recording results.
+
 ## Validation
 
 - `fnm exec --using=26 npm ci` installed exact pins successfully.
