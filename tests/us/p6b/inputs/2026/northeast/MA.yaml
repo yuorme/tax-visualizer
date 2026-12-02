@@ -1,0 +1,117 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-MA
+name: Massachusetts
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ma-wage-schedule
+        program: ma-wage-schedule
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence: &a1
+          sources:
+            - p4-ne-ma-rates-2026
+          vintage: "2026"
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          wage-rate:
+            status: available
+            value: 5
+            unit: percent
+            evidence: *a1
+          surtax-over-taxable:
+            status: available
+            value: 1107750
+            unit: USD/year
+            evidence: *a1
+          surtax-rate:
+            status: available
+            value: 4
+            unit: percent
+            evidence: *a1
+          top-wage-rate:
+            status: available
+            value: 9
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-ma-rates-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Published 5 percent wage rate plus enacted 4 percent surtax = 9 percent.
+          surtax-filing-unit: Follow federal joint-return election when federal joint; cannot avoid surtax by separate
+            MA returns.
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

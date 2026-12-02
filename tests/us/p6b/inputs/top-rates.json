@@ -1,0 +1,469 @@
+[
+  {
+    "jurisdiction": "US-CA",
+    "percent": 13.3,
+    "sources": [
+      "p4-w-ca-top-rate",
+      "p4-w-ca-schedules"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-AZ",
+    "percent": 2.5,
+    "sources": [
+      "p4-w-az-rate"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-CO",
+    "percent": 4.4,
+    "sources": [
+      "p4-w-co-bluebook"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-ID",
+    "percent": 5.3,
+    "sources": [
+      "p4-w-id-tax-law",
+      "p4-w-id-rate"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-MT",
+    "percent": 5.65,
+    "sources": [
+      "p4-w-mt-rate",
+      "p4-w-mt-guide"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-NV",
+    "percent": 0,
+    "sources": [
+      "p4-w-nv-income",
+      "p4-w-nv-constitution"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-NM",
+    "percent": 5.9,
+    "sources": [
+      "p4-w-nm-rate-law"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-UT",
+    "percent": 4.45,
+    "sources": [
+      "p4-w-ut-rate-law"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-WY",
+    "percent": 0,
+    "sources": [
+      "p4-w-wy-income"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-HI",
+    "percent": 11,
+    "sources": [
+      "p4-w-hi-act46",
+      "p4-w-hi-rates"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-OR",
+    "percent": 9.9,
+    "sources": [
+      "p4-w-or-basic-facts"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-WA",
+    "percent": 0,
+    "sources": [
+      "p4-w-wa-income"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-AK",
+    "percent": 0,
+    "sources": [
+      "p4-w-ak-income"
+    ],
+    "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+    "sourcePath": "tests/us/p4-w/reference-values.json"
+  },
+  {
+    "jurisdiction": "US-TX",
+    "percent": 0,
+    "sources": [
+      "p4-sc-tx-taxes",
+      "p4-sc-tx-guide"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-TN",
+    "percent": 0,
+    "sources": [
+      "p4-sc-tn-hall",
+      "p4-sc-tn-constitution"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-MS",
+    "percent": 4,
+    "sources": [
+      "p4-sc-ms-general"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-OK",
+    "percent": 4.5,
+    "sources": [
+      "p4-sc-ok-rates-law",
+      "p4-sc-ok-annual"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-LA",
+    "percent": 3,
+    "sources": [
+      "p4-sc-la-reform"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-AR",
+    "percent": 3.7,
+    "sources": [
+      "p4-sc-ar-act2"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-AL",
+    "percent": 5,
+    "sources": [
+      "p4-sc-al-estimated"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-KY",
+    "percent": 3.5,
+    "sources": [
+      "p4-sc-ky-efile"
+    ],
+    "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+    "sourcePath": "tests/us/p4-sc/reference.json"
+  },
+  {
+    "jurisdiction": "US-CT",
+    "percent": 6.99,
+    "sources": [
+      "p4-ne-ct-estimated-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-ME",
+    "percent": 9.15,
+    "sources": [
+      "p4-ne-me-rates-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-MA",
+    "percent": 9,
+    "sources": [
+      "p4-ne-ma-rates-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-NH",
+    "percent": 0,
+    "sources": [
+      "p4-ne-fix-nh-acfr"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-RI",
+    "percent": 5.99,
+    "sources": [
+      "p4-ne-ri-rates-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-VT",
+    "percent": 8.75,
+    "sources": [
+      "p4-ne-vt-income-law"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-NJ",
+    "percent": 10.75,
+    "sources": [
+      "p4-ne-nj-estimated-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-NY",
+    "percent": 10.9,
+    "sources": [
+      "p4-ne-ny-estimated-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-PA",
+    "percent": 3.07,
+    "sources": [
+      "p4-ne-pa-estimated-2026"
+    ],
+    "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+    "sourcePath": "tests/us/p4-ne/references.json"
+  },
+  {
+    "jurisdiction": "US-DE",
+    "percent": 6.6,
+    "sources": [
+      "p4-sa-de-law-rates"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-FL",
+    "percent": 0,
+    "sources": [
+      "p4-sa-fl-no-income"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-GA",
+    "percent": 4.99,
+    "sources": [
+      "p4-sa-ga-2026"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-MD",
+    "percent": 6.5,
+    "sources": [
+      "p4-sa-md-withholding"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-NC",
+    "percent": 3.99,
+    "sources": [
+      "p4-sa-nc-rate"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-SC",
+    "percent": 5.21,
+    "sources": [
+      "p4-sa-sc-changes"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-VA",
+    "percent": 5.75,
+    "sources": [
+      "p4-sa-va-rates"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-WV",
+    "percent": 4.58,
+    "sources": [
+      "p4-sa-wv-law"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-DC",
+    "percent": 10.75,
+    "sources": [
+      "p4-sa-dc-income-law"
+    ],
+    "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+    "sourcePath": "tests/us/p4-sa/references.json"
+  },
+  {
+    "jurisdiction": "US-IA",
+    "percent": 3.8,
+    "sources": [
+      "p4-mw-ia-rate"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-IL",
+    "percent": 4.95,
+    "sources": [
+      "p4-mw-il-withholding"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-IN",
+    "percent": 2.95,
+    "sources": [
+      "p4-mw-in-withholding"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-KS",
+    "percent": 5.58,
+    "sources": [
+      "p4-mw-ks-estimated"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-MI",
+    "percent": 4.25,
+    "sources": [
+      "p4-mw-mi-withholding"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-MN",
+    "percent": 9.85,
+    "sources": [
+      "p4-mw-mn-schedule"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-MO",
+    "percent": 4.7,
+    "sources": [
+      "p4-mw-mo-estimated"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-ND",
+    "percent": 2.5,
+    "sources": [
+      "p4-mw-nd-estimated"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-NE",
+    "percent": 4.55,
+    "sources": [
+      "p4-mw-ne-schedule"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-OH",
+    "percent": 2.75,
+    "sources": [
+      "p4-mw-oh-law"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-SD",
+    "percent": 0,
+    "sources": [
+      "p4-mw-sd-guide"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  },
+  {
+    "jurisdiction": "US-WI",
+    "percent": 7.65,
+    "sources": [
+      "p4-mw-wi-instructions"
+    ],
+    "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+    "sourcePath": "tests/us/p4-mw/references.json"
+  }
+]

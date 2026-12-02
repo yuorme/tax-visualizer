@@ -1,0 +1,711 @@
+{
+  "method": "Unchanged parsed incomeTax.schedule subtrees; all unrelated contract fields explicitly missing. Pilot projections are loaded separately to avoid duplicate jurisdictions.",
+  "projections": [
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/west/CA.yaml",
+      "sourceSha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "82816ea0119692c3abffa00b373fa87be38813fd75448ed10e67786808c68205",
+      "target": "pilot/2026/west/CA.yaml",
+      "sourceIndexPath": "data/us/2026/sources.yaml",
+      "sourceIds": [
+        "p4-w-ca-amt",
+        "p4-w-ca-eitc",
+        "p4-w-ca-indexing",
+        "p4-w-ca-itemized",
+        "p4-w-ca-return",
+        "p4-w-ca-schedules",
+        "p4-w-ca-taxtable",
+        "p4-w-ca-top-rate"
+      ]
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/northeast/NY.yaml",
+      "sourceSha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "c252df23912e3d54e90983239abec65945df24ed450ff6eafb69f11e47315243",
+      "target": "pilot/2026/northeast/NY.yaml",
+      "sourceIndexPath": "data/us/2026/sources.yaml",
+      "sourceIds": [
+        "p4-ne-ny-estimated-2026"
+      ]
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/south-central/TX.yaml",
+      "sourceSha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "dd36f710c04d6ccd3bf8cbc9917463e3274be1df0362ff1ab22df611d13e6522",
+      "target": "pilot/2026/south-central/TX.yaml",
+      "sourceIndexPath": "data/us/2026/sources.yaml",
+      "sourceIds": [
+        "p4-sc-tx-guide",
+        "p4-sc-tx-taxes"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AK.yaml",
+      "sourceSha256": "e20f741c4d76e58a12ba029a1ebfda869673fa24e69b8d1a7650e44c23526204",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "48122fb8fc13cb3333a2ea45ada7d939ab9ffaa4eb21b1b11feba44c1c2ae8cf",
+      "target": "2026/west/AK.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-ak-income"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/AZ.yaml",
+      "sourceSha256": "9923f637ce0951c37ad55d2c2a21cfe9d7adbcc27c9ecb330c344c9e3402d1c2",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "58a55e57e27505b782dea5d6e788120a7c8c4b4dae7120ff105d6301169a808b",
+      "target": "2026/west/AZ.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-az-rate"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/CA.yaml",
+      "sourceSha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "82816ea0119692c3abffa00b373fa87be38813fd75448ed10e67786808c68205",
+      "target": "2026/west/CA.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-ca-amt",
+        "p4-w-ca-eitc",
+        "p4-w-ca-indexing",
+        "p4-w-ca-itemized",
+        "p4-w-ca-return",
+        "p4-w-ca-schedules",
+        "p4-w-ca-taxtable",
+        "p4-w-ca-top-rate"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/CO.yaml",
+      "sourceSha256": "6063effed53b36ea3478f3a0544d81855c5c7c42dc681b42698700800621ad36",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "cfc7a4f32b52d24f55b60e60c24b74e9891fef3416c62dc80519582f8abd279f",
+      "target": "2026/west/CO.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-co-bluebook",
+        "p4-w-co-guide"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/HI.yaml",
+      "sourceSha256": "573572605153481fe344bbc605e13807b4eb95d9444cd1edcf0dd260a74cd27e",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "73db03012a4d4375e89f610e52ae76ec667e897f32be6852935632ba9c44a786",
+      "target": "2026/west/HI.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-hi-act46",
+        "p4-w-hi-rates"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/ID.yaml",
+      "sourceSha256": "1d036ae1927dec1cf854a4a02f512453521e0500ba4eabe6101a6787b80b8657",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "cfc3a412bc855dca40dcfe30c9076ba74f23b402a2c5f6508d25dd41964d8d59",
+      "target": "2026/west/ID.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-bls-cpi",
+        "p4-w-id-building-law",
+        "p4-w-id-return",
+        "p4-w-id-tax-law"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/MT.yaml",
+      "sourceSha256": "363c871a382a710e51fd238c5ddf9fd44da84dc05a2214be24d806a7b9affc86",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "df3bd28a619fe73c65c207772cd8232af960c3bc716702fa3eff10e859c2cfc5",
+      "target": "2026/west/MT.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-mt-rate"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NM.yaml",
+      "sourceSha256": "5f867632983143c4312663a3d635f7fa25491ba033fd4c0e5ceb28e1ade9cc08",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "3bceb0c0f6a8c82f52c9321991d05d1393ae1cd1dca56296ea500d80829926dc",
+      "target": "2026/west/NM.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-nm-rate-law"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/NV.yaml",
+      "sourceSha256": "a42daf279be1291ae1f378a1d54e7bab762ed34b4f3a5abf0c5ff129745ab664",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "f8a2be7d678debe7fd1d74522494963a30c36f692f22a866612f8d8b1e35de97",
+      "target": "2026/west/NV.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-nv-constitution",
+        "p4-w-nv-income"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/OR.yaml",
+      "sourceSha256": "6c638a90e9020f5f221b97e4954e2956b6d3be7eaa5eab2f89c744dcc134f890",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "983e1b7a18e31f1f2df66cf27d5cac16b1d27a4e95c8a24b9eab3d90f402ef52",
+      "target": "2026/west/OR.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-or-basic-facts"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/UT.yaml",
+      "sourceSha256": "9752219676f9659f4f91797601ffd6bb7b5306a69fe09a3c04437ccf3a474fb0",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "ebb075cbd3c385520694122e71504e613728302928809d742b9e10fe35b58f76",
+      "target": "2026/west/UT.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-ut-rate-law"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WA.yaml",
+      "sourceSha256": "eb3d6f81f425459b3e9d61be712543cba0cac66061c45f3f4e4b4449026d66eb",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "59edfc3314842d22f14ed52372bb86bf57fd9f81f515af15ced0a6d3843ea47d",
+      "target": "2026/west/WA.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-wa-income"
+      ]
+    },
+    {
+      "commit": "bcc261f78f2a4c9ac14ec4e4df7a9e34c5e0d4b4",
+      "sourcePath": "data/us/2026/west/WY.yaml",
+      "sourceSha256": "150ec8e22013ede16b5fb3b0be6b49fc8d26e134a7500dd2acf146008b7b1883",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "2c04187379a948c7412598c521db81b82047580587f7484ad4f037d3fd8d095e",
+      "target": "2026/west/WY.yaml",
+      "sourceIndexPath": "tests/us/p4-w/sources.yaml",
+      "sourceIds": [
+        "p4-w-wy-income"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/AL.yaml",
+      "sourceSha256": "ce0896b16e0f56c1508d3dd354ca91f34b4a4dd485c5d28b2b13f8032a1edcbe",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "b02b4bd90d3443ac5f76b8747d99da9d11072eb458cd4418d57caa72839a15b5",
+      "target": "2026/south-central/AL.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-al-estimated",
+        "p4-sc-al-full-return",
+        "p4-sc-al-rates",
+        "p4-sc-al-withholding"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/AR.yaml",
+      "sourceSha256": "e4dcd6fb3c6f87b88d2537b2749e24028677d67280158f579cc4a2b461c8cd60",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "22300b33e9eaea208ede6fdafc3628a5205f04e363b1ca86ec4d9b9b4da53e69",
+      "target": "2026/south-central/AR.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-ar-act2",
+        "p4-sc-ar-low-withholding",
+        "p4-sc-ar-return",
+        "p4-sc-ar-withholding"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/KY.yaml",
+      "sourceSha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "0ffb3deb502fa67f75203be538847008cf30655d8c4194ccccb66dadea91bf63",
+      "target": "2026/south-central/KY.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-ky-efile"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/LA.yaml",
+      "sourceSha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "5b37998bbf64fd4e7811a206818baf8db85ade95d3f8c2630de7b128fa64ce0c",
+      "target": "2026/south-central/LA.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-irs-filing-chart-a",
+        "p4-sc-irs-inflation-2026",
+        "p4-sc-la-filing-law",
+        "p4-sc-la-reform"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/MS.yaml",
+      "sourceSha256": "db00c5340a9650aec258b4fe06bf10eab55bfee6a03849e08c7bd2d6b9c08a7f",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "eb5fa99995f593ebb64debcaf656c52bc44904bab89241a03c013569f80d9f20",
+      "target": "2026/south-central/MS.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-ms-general"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/OK.yaml",
+      "sourceSha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "91d4e1e98384929da5613dd861038fa4d7b41345f216681454c8edbbe51c640f",
+      "target": "2026/south-central/OK.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-ok-annual",
+        "p4-sc-ok-rates-law",
+        "p4-sc-ok-return-2026"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/TN.yaml",
+      "sourceSha256": "309ab557313f97dd2f3873ac166604fe26e4558f90c868951f2ffd43780419ae",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "24274e0c2e96a3dc0e002f49fd8d3001ebfc701f6e7676f61668c6764dfc418f",
+      "target": "2026/south-central/TN.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-tn-constitution",
+        "p4-sc-tn-hall"
+      ]
+    },
+    {
+      "commit": "89bcccffca9837c80d18a55f3b03a8ae8230ddb5",
+      "sourcePath": "data/us/2026/south-central/TX.yaml",
+      "sourceSha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "dd36f710c04d6ccd3bf8cbc9917463e3274be1df0362ff1ab22df611d13e6522",
+      "target": "2026/south-central/TX.yaml",
+      "sourceIndexPath": "tests/us/p4-sc/sources.yaml",
+      "sourceIds": [
+        "p4-sc-tx-guide",
+        "p4-sc-tx-taxes"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/CT.yaml",
+      "sourceSha256": "0e754cdc976137978f098ab8c711296f4c3c697b407df7a12174d648a25f77a3",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "e7e0e24bef2a247bca7cd1725a2bb0b223643e7a2e0fa3cda87a93394b7069b9",
+      "target": "2026/northeast/CT.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-ct-amt-2025",
+        "p4-ne-ct-estimated-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/MA.yaml",
+      "sourceSha256": "a03f40ea91ee3074ce40bf2d9d662b594f7bf499d68b491019be04dc313d83b3",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "918c769919e93ccc16d06ab145d79e4e99787c8d6e727ea8f14f1a285283a3d5",
+      "target": "2026/northeast/MA.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-ma-rates-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/ME.yaml",
+      "sourceSha256": "dd936c116e4f2168a4952b895523d13fe8d170409353ed5947cf89bdf56f2789",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "e7a858e95ec88dc52fbb087c57774f58f327fd624864c603a4682d9334608bf7",
+      "target": "2026/northeast/ME.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-me-rates-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NH.yaml",
+      "sourceSha256": "9ab60e19d66680b9e9fbf7f9032b861a236d4ad32d071445f369a184d4b757d6",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "200ef02b01ce9da1433b917cc13947686da85f758ac140262f45a71bfe61193d",
+      "target": "2026/northeast/NH.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-fix-nh-acfr"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NJ.yaml",
+      "sourceSha256": "9ada489e305a4b1cc9bd9c2b6ea4bb45910e5d9e4587c876dc5a2b50f295b687",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "b9625cc9ad35d95181b2365f7526e6d4b02aad5ec3c24a3db7972fe7fbf192e2",
+      "target": "2026/northeast/NJ.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-nj-estimated-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/NY.yaml",
+      "sourceSha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "c252df23912e3d54e90983239abec65945df24ed450ff6eafb69f11e47315243",
+      "target": "2026/northeast/NY.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-ny-estimated-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/PA.yaml",
+      "sourceSha256": "532616bb9cccec4ca6fc7235ae09528a20c416dbac0bf44c4f7f03c38f02f6e3",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "2683fdd4e65838381d183c8c2df7be0c9c5077cf27850d4e3f2f7255c5636fb9",
+      "target": "2026/northeast/PA.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-pa-estimated-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/RI.yaml",
+      "sourceSha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "f3ef564cb1dddc3cf02fe75adc51bc5d9408244a5faa7fb0d1ef0526f14a279f",
+      "target": "2026/northeast/RI.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-ri-rates-2026"
+      ]
+    },
+    {
+      "commit": "b1733b40d325f2fa014f07a9046c434ed817e248",
+      "sourcePath": "data/us/2026/northeast/VT.yaml",
+      "sourceSha256": "e592b8ec953097e124152b1d521a21c9a66d68e37f4a587c026d2bdcbdd70c47",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "614f7957ce1a1c520eeb285907780a000e52b000c57cfad061c5a0e5069ff923",
+      "target": "2026/northeast/VT.yaml",
+      "sourceIndexPath": "tests/us/p4-ne/sources.json",
+      "sourceIds": [
+        "p4-ne-vt-estimated-2026",
+        "p4-ne-vt-income-2025",
+        "p4-ne-vt-income-law"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/DC.yaml",
+      "sourceSha256": "e45179d1ec0bbc4bebd4834cad35209118d93b04102e571ae474bd61df5bca49",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "6125804497dd2a7a88a8f4c15791d958b640744cc9d7b3682f9acd7fad4115e2",
+      "target": "2026/south-atlantic/DC.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-dc-income-law",
+        "p4-sa-dc-return",
+        "p4-sa-dc-tax-table"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/DE.yaml",
+      "sourceSha256": "9dcd81abfaeedb20c2fb499b81c61ed03b0404557a2350534fa467700331cafb",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "46a68d74f4b1eec98e234614e7e1d21efebb76ff743b60044c402e803ce4107c",
+      "target": "2026/south-atlantic/DE.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-de-law-rates",
+        "p4-sa-de-tax-rates",
+        "p4-sa-fix-de-table"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/FL.yaml",
+      "sourceSha256": "b1bf9155097851e4aab6e09b8f5119e04681ae2eb308c98b92bdb1412701d73e",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "bf9eedd70a40e53a8fbce406b66160f00dcfb3fa93ac5ace1954f1db1a22a8cd",
+      "target": "2026/south-atlantic/FL.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-fl-no-income"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/GA.yaml",
+      "sourceSha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "456d7fd604e850c777dc3bf615a0cb2b95cd2b8ba51d4d3272b06c602652995e",
+      "target": "2026/south-atlantic/GA.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-ga-2026",
+        "p4-sa-ga-deductions"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/MD.yaml",
+      "sourceSha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "a7c97a012e746dfd7b4e5e2d14df2baef5b2498e2862659eb5fe1b33418770a9",
+      "target": "2026/south-atlantic/MD.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-fix-md-complete-tables",
+        "p4-sa-md-withholding"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/NC.yaml",
+      "sourceSha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "0419ebaa61808ac4f05642d77f2e1d17fef873c0ae993434556c0d4269cfa292",
+      "target": "2026/south-atlantic/NC.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-nc-rate"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/SC.yaml",
+      "sourceSha256": "637ed951532fafab9540139b2a68f94718a5ad35068eb41eae9de0055428bfc8",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "64c546a78d3f8b929be798fe9b71eec3c4147d5abc188e3b9e9e6d87a0797407",
+      "target": "2026/south-atlantic/SC.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-fix-sc-table",
+        "p4-sa-sc-changes"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/VA.yaml",
+      "sourceSha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "04a2e59a3a1c2b2b9dd0efb9fc4980fa789d05e3781d4a8499171aa84dce2cc7",
+      "target": "2026/south-atlantic/VA.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-va-rates"
+      ]
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/WV.yaml",
+      "sourceSha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "02d365f6dd580fddedfa81b3ec13808b281def23e12ebe2698aa3cc39570d978",
+      "target": "2026/south-atlantic/WV.yaml",
+      "sourceIndexPath": "tests/us/p4-sa/sources.json",
+      "sourceIds": [
+        "p4-sa-fix-wv-tables",
+        "p4-sa-wv-law"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IA.yaml",
+      "sourceSha256": "55765e37f31dabbf84253e3b4e7e7f6c2b85423e5bece9a9aacc69d3f8fed91b",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "5d393444dac9844a5b58149018f03e44eba5fb4435728229b34972b0cac975ca",
+      "target": "2026/midwest/IA.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-ia-alternate",
+        "p4-mw-ia-book",
+        "p4-mw-ia-rate",
+        "p4-mw-ia-reduction"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IL.yaml",
+      "sourceSha256": "2d3e4c12b43618142a2ed03aa5988c4ab377c4b549f78a93d5da14826f4f4a41",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "52067786d62c3cfe5922074367dcd98c3794394778cd99e4739f4c7b92a48c8c",
+      "target": "2026/midwest/IL.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-il-withholding"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/IN.yaml",
+      "sourceSha256": "1a3522a1bdf3968bfd91b3d5b57d377875a30c94fca75eccd7bb792544f9fada",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "5a23a87f5fd32098032dd843df12c5b04c313417c94f633b9831551baceb2305",
+      "target": "2026/midwest/IN.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-in-withholding"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/KS.yaml",
+      "sourceSha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "5db6ab37d2beca77107b2c6f67cfe72ad14bd289fb8311fea2a1d2e89b7c0d03",
+      "target": "2026/midwest/KS.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-ks-estimated",
+        "p4-mw-ks-instructions",
+        "p4-mw-r1-ks-faq"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MI.yaml",
+      "sourceSha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "a472d393c9538649d472e64e77a825b947afc77835e1dd39b19be00b57be5a3c",
+      "target": "2026/midwest/MI.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-mi-usda",
+        "p4-mw-mi-withholding"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MN.yaml",
+      "sourceSha256": "99258e807f93f205c0ce0c4aa1748c49b7533dab45f408901e9ccf543e90742c",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "c998acb8c75f78b7d6783637811a0744a7ff8be60531bda4bc8b64fabd2e78cb",
+      "target": "2026/midwest/MN.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-mn-inflation",
+        "p4-mw-mn-schedule"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/MO.yaml",
+      "sourceSha256": "14fd2784043f673769b663c3a659ed9a2a39a36ec81f0d64c8985ed1e6ad9f34",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "c166b8366b67e213b819a48aeb2d0398e0cd3a9f30e682ec0664af435fbfed5d",
+      "target": "2026/midwest/MO.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-mo-estimated"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/ND.yaml",
+      "sourceSha256": "30837a2b67479cd79682bf7bffce6a624b21732f0cb2283cfbe90358870cac5d",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "244a7add30384a48aca230ef50a2939c8594a251f5b5e3456be8aba68de664fd",
+      "target": "2026/midwest/ND.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-nd-estimated"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/NE.yaml",
+      "sourceSha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "fb86426bda8f123479a92cbe9a47f8db585bbab9c4711cc89527c72db6dee72f",
+      "target": "2026/midwest/NE.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-ne-schedule"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/OH.yaml",
+      "sourceSha256": "ce6d6d3f478e1f2353755d3129d59a414b9b46233c2758e17c7bd63003494e07",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "7d114d9a184055aa713aedda41ec60e452eb8a349dec39efd85dbd6410046959",
+      "target": "2026/midwest/OH.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-oh-law"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/SD.yaml",
+      "sourceSha256": "d33504827137ee8bc6527eba4f72c93db07adc814dd91fdc413a36b9c3fc4f96",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "353521cf87ec7e2cc536fde0ddc17cf191e4f335baf9f7bf32b62a5aa8ac55cd",
+      "target": "2026/midwest/SD.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-sd-guide"
+      ]
+    },
+    {
+      "commit": "7e6fc99f451811a43a971f822c390856815755e0",
+      "sourcePath": "data/us/2026/midwest/WI.yaml",
+      "sourceSha256": "9e07f5b82fe611bd19e8680c8d4605bcefec2935781c865c58185e8ad65f57ef",
+      "selection": "incomeTax.schedule",
+      "selectionSha256": "0fa53afbdc3eda88ade239f58a01ab7215d3800681447ce809ed7ff0560480ca",
+      "target": "2026/midwest/WI.yaml",
+      "sourceIndexPath": "tests/us/p4-mw/sources.yaml",
+      "sourceIds": [
+        "p4-mw-wi-estimated",
+        "p4-mw-wi-instructions"
+      ]
+    }
+  ],
+  "scaffolding": {
+    "commit": "0d7511a",
+    "source": "tests/us/p7/inputs/2026/",
+    "method": "Reuse only unavailable contract scaffolding, removing employeePayroll and all non-schedule payloads; DC local lines stay inapplicable as required by the production schema."
+  }
+}

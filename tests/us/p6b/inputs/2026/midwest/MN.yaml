@@ -1,0 +1,309 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-MN
+name: Minnesota
+year: 2026
+incomeTax:
+  base: &a2
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: mn-schedule-single
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+        evidence: &a1
+          sources:
+            - p4-mw-mn-inflation
+            - p4-mw-mn-schedule
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 33310
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 109430
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 203150
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Published 100-dollar income lookup below $100,000; rate schedule above. Draft MFS
+            third-bracket excess label 96,470 is a typo inconsistent with final inflation threshold 96,740;
+            use final inflation bulletin.
+      - id: mn-schedule-head-of-household
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 41010
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 164800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 270060
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Published 100-dollar income lookup below $100,000; rate schedule above. Draft MFS
+            third-bracket excess label 96,470 is a typo inconsistent with final inflation threshold 96,740;
+            use final inflation bulletin.
+      - id: mn-schedule-married-filing-jointly
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 48700
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 193480
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 337930
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Published 100-dollar income lookup below $100,000; rate schedule above. Draft MFS
+            third-bracket excess label 96,470 is a typo inconsistent with final inflation threshold 96,740;
+            use final inflation bulletin.
+      - id: mn-schedule-married-filing-separately
+        program: marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *a1
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0535
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 24350
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.068
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 96740
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0785
+                  unit: fraction
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 168965
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0.0985
+                  unit: fraction
+                  evidence: *a1
+          tax-table-rule: Published 100-dollar income lookup below $100,000; rate schedule above. Draft MFS
+            third-bracket excess label 96,470 is a typo inconsistent with final inflation threshold 96,740;
+            use final inflation bulletin.
+  credits: *a2
+  federalSubtraction: *a2
+employeePayroll: *a2
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a2
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

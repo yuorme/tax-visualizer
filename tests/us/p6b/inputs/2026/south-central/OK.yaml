@@ -1,0 +1,250 @@
+# P6b schedule projection; unused contract fields unavailable. See imports.json.
+jurisdiction: US-OK
+name: Oklahoma
+year: 2026
+incomeTax:
+  base: &a3
+    status: missing
+    reason: Outside this P6b schedule fixture
+  schedule:
+    status: available
+    programs:
+      - id: ok-schedule-single
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained. Below $95,000, final annual table not located: use the $50-band
+            midpoint statutory calculation as an estimated approximation."
+        params:
+          top-rate-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence: &a1
+              sources:
+                - p4-sc-ok-rates-law
+                - p4-sc-ok-annual
+              vintage: "2026"
+              basis: published
+              estimated: false
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 3750
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 4900
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 7200
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a1
+          tax-table-ceiling:
+            status: available
+            value: 95000
+            unit: USD/year
+            evidence: &a2
+              sources:
+                - p4-sc-ok-return-2026
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Official 2026 software-developer packet retained as a draft filing edition; amounts are flagged
+                estimated pending the final resident packet.
+          table-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at/above ceiling use exact statutory brackets
+          rounding: nearest-whole-dollar
+      - id: ok-schedule-joint
+        program: us-marginal-brackets
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - head-of-household
+          - married-filing-jointly
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained; conservative nearest-dollar statutory result overrides the draft
+            high-income worksheet base by $1 at $95,000 joint taxable income. Below $95,000, final annual
+            table not located: use midpoint of $50 band as estimated statutory-formula approximation."
+        params:
+          top-rate-percent:
+            status: available
+            value: 4.5
+            unit: percent
+            evidence: *a1
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 0
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 7500
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 2.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 9800
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 3.5
+                  unit: percent
+                  evidence: *a1
+            - fields:
+                from:
+                  status: available
+                  value: 14400
+                  unit: USD/year
+                  evidence: *a1
+                rate:
+                  status: available
+                  value: 4.5
+                  unit: percent
+                  evidence: *a1
+          tax-table-ceiling:
+            status: available
+            value: 95000
+            unit: USD/year
+            evidence: *a2
+          table-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a2
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at/above ceiling use exact statutory brackets
+          rounding: nearest-whole-dollar; at $95,000 use enacted brackets $3845.50 rounded to $3846, a conservative
+            estimate rather than the draft worksheet $3845; discrepancy awaits final packet
+  credits: *a3
+  federalSubtraction: *a3
+employeePayroll: *a3
+housingCredits:
+  status: missing
+  reason: Outside this P6b schedule fixture
+localIncome: *a3
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P6b schedule fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P6b schedule fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P6b schedule fixture

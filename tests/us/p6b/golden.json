@@ -1,0 +1,1572 @@
+{
+  "year": 2026,
+  "method": "Independent publisher cases and hand calculations documented in docs/verification/2026/us/p6b.md. No engine imported or captured.",
+  "cases": [
+    {
+      "id": "ak-reference",
+      "jurisdiction": "US-AK",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "az-reference",
+      "jurisdiction": "US-AZ",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 3125
+      },
+      "calculation": "125000 × .025"
+    },
+    {
+      "id": "co-reference",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 5500
+      },
+      "calculation": "125000 × .044; regular tax only",
+      "omitPrograms": ["co-alternative-minimum-tax"]
+    },
+    {
+      "id": "id-reference",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 6363
+      },
+      "calculation": "(125000 − 4938) × .053, nearest dollar; regular tax only",
+      "omitPrograms": ["id-permanent-building-fund"]
+    },
+    {
+      "id": "mt-reference",
+      "jurisdiction": "US-MT",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5198.75
+      },
+      "calculation": "47500 × .047 + 52500 × .0565"
+    },
+    {
+      "id": "nm-reference",
+      "jurisdiction": "US-NM",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4358
+      },
+      "calculation": "5500 × .015 + 11000 × .032 + 17000 × .043 + 33000 × .047 + 33500 × .049"
+    },
+    {
+      "id": "nv-reference",
+      "jurisdiction": "US-NV",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "or-reference",
+      "jurisdiction": "US-OR",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 10619
+      },
+      "calculation": "Published rounded base tax at upper boundary"
+    },
+    {
+      "id": "ut-reference",
+      "jurisdiction": "US-UT",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4450
+      },
+      "calculation": "100000 × .0445"
+    },
+    {
+      "id": "wa-reference",
+      "jurisdiction": "US-WA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "wy-reference",
+      "jurisdiction": "US-WY",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "al-reference",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 4958
+      },
+      "calculation": "4958 + .05 × 1, whole dollar; published high-income base retained"
+    },
+    {
+      "id": "ky-reference",
+      "jurisdiction": "US-KY",
+      "taxableIncome": 35880,
+      "expected": {
+        "taxBeforeCredits": 1256
+      },
+      "calculation": "35880 × .035 = 1255.8, rounded annual line; withholding example has unrounded 1255.8"
+    },
+    {
+      "id": "la-reference",
+      "jurisdiction": "US-LA",
+      "taxableIncome": 62162,
+      "expected": {
+        "taxBeforeCredits": 1865
+      },
+      "calculation": "62162 × .03 = 1864.86, nearest dollar",
+      "agi": 75000
+    },
+    {
+      "id": "ms-reference",
+      "jurisdiction": "US-MS",
+      "taxableIncome": 23000,
+      "expected": {
+        "taxBeforeCredits": 520
+      },
+      "calculation": "(23000 − 10000) × .04"
+    },
+    {
+      "id": "ok-reference",
+      "jurisdiction": "US-OK",
+      "taxableIncome": 95000,
+      "expected": {
+        "taxBeforeCredits": 4060
+      },
+      "calculation": "1150 × .025 + 2300 × .035 + 87800 × .045 = 4060.25, nearest dollar"
+    },
+    {
+      "id": "tn-reference",
+      "jurisdiction": "US-TN",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "tx-reference",
+      "jurisdiction": "US-TX",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "ct-reference",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 13000,
+      "expected": {
+        "taxBeforeCredits": 335
+      },
+      "calculation": "200 + 3000 × .045, AGI below addback; CT1040ES Table B",
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ma-reference",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 1207750,
+      "expected": {
+        "taxBeforeCredits": 64387.5
+      },
+      "calculation": "1207750 × .05 + (1207750 − 1107750) × .04"
+    },
+    {
+      "id": "me-reference",
+      "jurisdiction": "US-ME",
+      "taxableIncome": 1100000,
+      "expected": {
+        "taxBeforeCredits": 80130
+      },
+      "calculation": "4117 + 1035150 × .0715, whole dollar, plus 100000 × .02"
+    },
+    {
+      "id": "nh-reference",
+      "jurisdiction": "US-NH",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "nj-reference",
+      "jurisdiction": "US-NJ",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4243.75
+      },
+      "calculation": "2651.25 + 25000 × .0637"
+    },
+    {
+      "id": "pa-reference",
+      "jurisdiction": "US-PA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 3070
+      },
+      "calculation": "100000 × .0307"
+    },
+    {
+      "id": "ri-reference",
+      "jurisdiction": "US-RI",
+      "taxableIncome": 200000,
+      "expected": {
+        "taxBeforeCredits": 8847.525
+      },
+      "calculation": "8035.88 + (200000 − 186450) × .0599"
+    },
+    {
+      "id": "dc-reference",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 9025
+      },
+      "calculation": "3500 + (125000 − 60000) × .085, D-40 Calculation I"
+    },
+    {
+      "id": "de-reference",
+      "jurisdiction": "US-DE",
+      "taxableIncome": 75000,
+      "expected": {
+        "taxBeforeCredits": 3934
+      },
+      "calculation": "DOR worked case: 2943.50 + 15000 × .066 = 3933.50, half up"
+    },
+    {
+      "id": "fl-reference",
+      "jurisdiction": "US-FL",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published zero bracket"
+    },
+    {
+      "id": "ga-reference",
+      "jurisdiction": "US-GA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4990
+      },
+      "calculation": "100000 × .0499"
+    },
+    {
+      "id": "md-reference",
+      "jurisdiction": "US-MD",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 5948
+      },
+      "calculation": "20 + 30 + 40 + 97000 × .0475 + 25000 × .05 = 5947.50, half up"
+    },
+    {
+      "id": "nc-reference",
+      "jurisdiction": "US-NC",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 3990
+      },
+      "calculation": "100000 × .0399"
+    },
+    {
+      "id": "sc-reference",
+      "jurisdiction": "US-SC",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4244
+      },
+      "calculation": "30000 × .0199 + 70000 × .0521"
+    },
+    {
+      "id": "va-reference",
+      "jurisdiction": "US-VA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5493
+      },
+      "calculation": "60 + 60 + 600 + 83000 × .0575 = 5492.50, half up"
+    },
+    {
+      "id": "wv-reference",
+      "jurisdiction": "US-WV",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 3783
+      },
+      "calculation": "211 +421.50 +474 +844 +1832 =3782.50, half up"
+    },
+    {
+      "id": "ia-reference",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 3800
+      },
+      "calculation": "100000 × .038"
+    },
+    {
+      "id": "il-reference",
+      "jurisdiction": "US-IL",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4950
+      },
+      "calculation": "100000 × .0495"
+    },
+    {
+      "id": "in-reference",
+      "jurisdiction": "US-IN",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 2950
+      },
+      "calculation": "100000 × .0295"
+    },
+    {
+      "id": "ks-reference",
+      "jurisdiction": "US-KS",
+      "taxableIncome": 100050,
+      "expected": {
+        "taxBeforeCredits": 5495.39
+      },
+      "calculation": "23000 × .052 + 77050 × .0558"
+    },
+    {
+      "id": "mi-reference",
+      "jurisdiction": "US-MI",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4250
+      },
+      "calculation": "100000 × .0425"
+    },
+    {
+      "id": "mn-reference",
+      "jurisdiction": "US-MN",
+      "taxableIncome": 300000,
+      "expected": {
+        "taxBeforeCredits": 23854.99
+      },
+      "calculation": "33310 × .0535 + 76120 × .068 + 93720 × .0785 + 96850 × .0985"
+    },
+    {
+      "id": "mo-reference",
+      "jurisdiction": "US-MO",
+      "taxableIncome": 12300,
+      "expected": {
+        "taxBeforeCredits": 398
+      },
+      "calculation": "2026 MO1040ES publisher worked case: 263 + (12300 − 9436) × .047, whole dollar"
+    },
+    {
+      "id": "nd-reference",
+      "jurisdiction": "US-ND",
+      "taxableIncome": 300000,
+      "expected": {
+        "taxBeforeCredits": 5156.0875
+      },
+      "calculation": "200825 × .0195 + 49600 × .025"
+    },
+    {
+      "id": "ne-reference",
+      "jurisdiction": "US-NE",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4249.13
+      },
+      "calculation": "1514.58 + (100000 − 39900) × .0455"
+    },
+    {
+      "id": "oh-reference",
+      "jurisdiction": "US-OH",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 2365.625
+      },
+      "calculation": "332 + (100000 − 26050) × .0275"
+    },
+    {
+      "id": "sd-reference",
+      "jurisdiction": "US-SD",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero"
+    },
+    {
+      "id": "wi-reference",
+      "jurisdiction": "US-WI",
+      "taxableIncome": 500000,
+      "expected": {
+        "taxBeforeCredits": 29827.54
+      },
+      "calculation": "15110 × .035 + 36840 × .044 + 280770 × .053 + 167280 × .0765"
+    },
+    {
+      "id": "ca-smith",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 4590
+      },
+      "calculation": "FTB Smith worked example: 4109.92 + 6004 × .08 = 4590.24 → 4590",
+      "agi": 136800,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ca-single-schedule",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 200000,
+      "expected": {
+        "taxBeforeCredits": 14918
+      },
+      "calculation": "3310.88 + 124803 × .093 = 14917.559 → 14918"
+    },
+    {
+      "id": "ca-head-schedule",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 5845
+      },
+      "calculation": "3739.45 + 22644 × .093 = 5845.342 → 5845",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "hi-single",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 6491
+      },
+      "calculation": "Published rounded bracket base + .076 × excess; whole dollar",
+      "filingStatus": "single"
+    },
+    {
+      "id": "hi-head-of-household",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5937
+      },
+      "calculation": "Published rounded bracket base + .076 × excess; whole dollar",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "hi-married-filing-jointly",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5382
+      },
+      "calculation": "Published rounded bracket base + .076 × excess; whole dollar",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mt-head-of-household",
+      "jurisdiction": "US-MT",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4973.125
+      },
+      "calculation": "Lower band × .047 + upper-band excess × .0565",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "mt-married-filing-jointly",
+      "jurisdiction": "US-MT",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4747.5
+      },
+      "calculation": "Lower band × .047 + upper-band excess × .0565",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "nm-head-of-household",
+      "jurisdiction": "US-NM",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4089
+      },
+      "calculation": "8000 × .015 + 17000 × .032 + 25000 × .043 + 50000 × .047",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-head-of-household",
+      "jurisdiction": "US-OR",
+      "taxableIncome": 250000,
+      "expected": {
+        "taxBeforeCredits": 21237
+      },
+      "calculation": "Published rounded upper bracket base at boundary",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "nm-married-filing-jointly",
+      "jurisdiction": "US-NM",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4089
+      },
+      "calculation": "8000 × .015 + 17000 × .032 + 25000 × .043 + 50000 × .047",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-married-filing-jointly",
+      "jurisdiction": "US-OR",
+      "taxableIncome": 250000,
+      "expected": {
+        "taxBeforeCredits": 21237
+      },
+      "calculation": "Published rounded upper bracket base at boundary",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "nj-schedule-b",
+      "jurisdiction": "US-NJ",
+      "taxableIncome": 200000,
+      "expected": {
+        "taxBeforeCredits": 8697.5
+      },
+      "calculation": "5512.50 + 50000 × .0637",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "vt-single",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 51750,
+      "expected": {
+        "taxBeforeCredits": 1766
+      },
+      "calculation": "Published next-bracket base + 1000 × .066; AGI below minimum-tax gate",
+      "filingStatus": "single"
+    },
+    {
+      "id": "vt-head-of-household",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 69000,
+      "expected": {
+        "taxBeforeCredits": 2344
+      },
+      "calculation": "Published next-bracket base + 1000 × .066; AGI below minimum-tax gate",
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "vt-married-filing-jointly",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 85700,
+      "expected": {
+        "taxBeforeCredits": 2903
+      },
+      "calculation": "Published next-bracket base + 1000 × .066; AGI below minimum-tax gate",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "vt-married-filing-separately",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 43350,
+      "expected": {
+        "taxBeforeCredits": 1485
+      },
+      "calculation": "Published next-bracket base + 1000 × .066; AGI below minimum-tax gate",
+      "filingStatus": "married-filing-separately"
+    },
+    {
+      "id": "ny-four-decimal-fraction",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 120811,
+      "expected": {
+        "taxBeforeCredits": 6385
+      },
+      "calculation": "Joint worksheet 1: 6191.194 + 332.60 × .5842 = 6385.49892 → 6385",
+      "agi": 136861,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ny-joint-first",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 120750,
+      "expected": {
+        "taxBeforeCredits": 6382
+      },
+      "calculation": "Joint worksheet 1: 6187.90 + 332.60 × .5830 = 6381.8058 → 6382",
+      "agi": 136800,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ny-single-first",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5473
+      },
+      "calculation": "Single worksheet 8: schedule 5332.65 + 567.35 × .2468",
+      "agi": 119990
+    },
+    {
+      "id": "ny-head-first",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 120000,
+      "expected": {
+        "taxBeforeCredits": 6645
+      },
+      "calculation": "HOH worksheet12: 5564 +12350 ×.059 =6292.65; interpolate to7080 with fraction.4470",
+      "agi": 130000,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "ca-table-0",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 0,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published 2026 FTB single table row"
+    },
+    {
+      "id": "ca-table-50",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 50,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published 2026 FTB single table row"
+    },
+    {
+      "id": "ca-table-51",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 51,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Published 2026 FTB single table row"
+    },
+    {
+      "id": "ca-table-100000",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 5615
+      },
+      "calculation": "Published 2026 FTB single table row"
+    },
+    {
+      "id": "ca-table-100001",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 5618
+      },
+      "calculation": "3310.88 + 24804 × .093 → 5618"
+    },
+    {
+      "id": "hi-table-0",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 0,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published N-11 single tax-table cell"
+    },
+    {
+      "id": "hi-table-49",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 49,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published N-11 single tax-table cell"
+    },
+    {
+      "id": "hi-table-50",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 50,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Published N-11 single tax-table cell"
+    },
+    {
+      "id": "hi-table-99999",
+      "jurisdiction": "US-HI",
+      "taxableIncome": 99999,
+      "expected": {
+        "taxBeforeCredits": 6489
+      },
+      "calculation": "Published N-11 single tax-table cell"
+    },
+    {
+      "id": "dc-boundary-0",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 0,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-10000",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 402
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-10001",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 10001,
+      "expected": {
+        "taxBeforeCredits": 402
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-99999",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 99999,
+      "expected": {
+        "taxBeforeCredits": 6897
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-100000",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 6901
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-100001",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 6900
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-1000000",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 1000000,
+      "expected": {
+        "taxBeforeCredits": 91525
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "dc-boundary-1000001",
+      "jurisdiction": "US-DC",
+      "taxableIncome": 1000001,
+      "expected": {
+        "taxBeforeCredits": 91525
+      },
+      "calculation": "D-40 table through 100000 inclusive; Calculation I above, dollar rounding"
+    },
+    {
+      "id": "de-worked-12345",
+      "jurisdiction": "US-DE",
+      "taxableIncome": 12345,
+      "expected": {
+        "taxBeforeCredits": 373
+      },
+      "calculation": "DOR published worked case / exact 60000 boundary"
+    },
+    {
+      "id": "de-worked-27555",
+      "jurisdiction": "US-DE",
+      "taxableIncome": 27555,
+      "expected": {
+        "taxBeforeCredits": 1144
+      },
+      "calculation": "DOR published worked case / exact 60000 boundary"
+    },
+    {
+      "id": "de-worked-80106",
+      "jurisdiction": "US-DE",
+      "taxableIncome": 80106,
+      "expected": {
+        "taxBeforeCredits": 4271
+      },
+      "calculation": "DOR published worked case / exact 60000 boundary"
+    },
+    {
+      "id": "de-worked-60000",
+      "jurisdiction": "US-DE",
+      "taxableIncome": 60000,
+      "expected": {
+        "taxBeforeCredits": 2944
+      },
+      "calculation": "DOR published worked case / exact 60000 boundary"
+    },
+    {
+      "id": "oh-zero-cliff-26050",
+      "jurisdiction": "US-OH",
+      "taxableIncome": 26050,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Statute: zero through 26050, otherwise 332 + .0275 × excess"
+    },
+    {
+      "id": "oh-zero-cliff-26051",
+      "jurisdiction": "US-OH",
+      "taxableIncome": 26051,
+      "expected": {
+        "taxBeforeCredits": 332.0275
+      },
+      "calculation": "Statute: zero through 26050, otherwise 332 + .0275 × excess"
+    },
+    {
+      "id": "ms-zero-band-9999",
+      "jurisdiction": "US-MS",
+      "taxableIncome": 9999,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "max(0,taxable − 10000) × .04; whole-dollar return"
+    },
+    {
+      "id": "ms-zero-band-10000",
+      "jurisdiction": "US-MS",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "max(0,taxable − 10000) × .04; whole-dollar return"
+    },
+    {
+      "id": "ms-zero-band-10001",
+      "jurisdiction": "US-MS",
+      "taxableIncome": 10001,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "max(0,taxable − 10000) × .04; whole-dollar return"
+    },
+    {
+      "id": "ms-zero-band-10025",
+      "jurisdiction": "US-MS",
+      "taxableIncome": 10025,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "max(0,taxable − 10000) × .04; whole-dollar return"
+    },
+    {
+      "id": "ct-addback-recapture-56500",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 200
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 56500,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-56501",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 225
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 56501,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-61500",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 225
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 61500,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-61501",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 250
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 61501,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-106500",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 475
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 106500,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-540000",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 3800
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 540000,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-addback-recapture-540001",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 3850
+      },
+      "calculation": "Initial 200 + ceil-capped addback + Table D recapture",
+      "agi": 540001,
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ct-joint-published",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 22500,
+      "expected": {
+        "taxBeforeCredits": 513
+      },
+      "calculation": "CT1040ES Table B joint: 400 + 2500 × .045 = 512.50 → 513",
+      "filingStatus": "married-filing-jointly",
+      "omitPrograms": ["ct-alternative-minimum"]
+    },
+    {
+      "id": "ny-later-start",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 220000,
+      "expected": {
+        "taxBeforeCredits": 13211
+      },
+      "calculation": "Single worksheet9: schedule12456.10 +567 +2047 × .0920",
+      "agi": 220000
+    },
+    {
+      "id": "ny-later-cap",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 220000,
+      "expected": {
+        "taxBeforeCredits": 15070
+      },
+      "calculation": "Single worksheet9 fully phased: schedule12456.10 +567 +2047",
+      "agi": 265400
+    },
+    {
+      "id": "ny-flat-agi",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 1000000,
+      "expected": {
+        "taxBeforeCredits": 109000
+      },
+      "calculation": "AGI strictly above 25000000 taxes all taxable income at10.9%",
+      "agi": 25000001
+    },
+    {
+      "id": "ma-surtax-1107750",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 1107750,
+      "expected": {
+        "taxBeforeCredits": 55387.5
+      },
+      "calculation": "5% base +4% strictly above1107750"
+    },
+    {
+      "id": "ma-surtax-1107751",
+      "jurisdiction": "US-MA",
+      "taxableIncome": 1107751,
+      "expected": {
+        "taxBeforeCredits": 55387.59
+      },
+      "calculation": "5% base +4% strictly above1107750"
+    },
+    {
+      "id": "vt-minimum-150000",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 50750,
+      "expected": {
+        "taxBeforeCredits": 1700.125
+      },
+      "calculation": "AGI strictly above150000: greater of3%AGI and schedule; otherwise no minimum",
+      "agi": 150000
+    },
+    {
+      "id": "vt-minimum-150001",
+      "jurisdiction": "US-VT",
+      "taxableIncome": 50750,
+      "expected": {
+        "taxBeforeCredits": 4500.03
+      },
+      "calculation": "AGI strictly above150000: greater of3%AGI and schedule; otherwise no minimum",
+      "agi": 150001
+    },
+    {
+      "id": "id-band-4938",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 4938,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "5.3% excess over4938, whole-dollar regular tax",
+      "omitPrograms": ["id-permanent-building-fund"]
+    },
+    {
+      "id": "id-band-4939",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 4939,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "5.3% excess over4938, whole-dollar regular tax",
+      "omitPrograms": ["id-permanent-building-fund"]
+    },
+    {
+      "id": "id-band-4950",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 4950,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "5.3% excess over4938, whole-dollar regular tax",
+      "omitPrograms": ["id-permanent-building-fund"]
+    },
+    {
+      "id": "al-table-49",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 49,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-table-50",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 50,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-table-99",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 99,
+      "expected": {
+        "taxBeforeCredits": 1
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-table-100",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 100,
+      "expected": {
+        "taxBeforeCredits": 3
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-table-100000",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4958
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-table-100001",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 4958
+      },
+      "calculation": "Published first bands, midpoint $100 bands, then4958 worksheet base"
+    },
+    {
+      "id": "al-joint-high",
+      "jurisdiction": "US-AL",
+      "taxableIncome": 100001,
+      "expected": {
+        "taxBeforeCredits": 4918
+      },
+      "calculation": "Published joint high-income base4918 +.05 excess, rounded",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ok-joint-95000",
+      "jurisdiction": "US-OK",
+      "taxableIncome": 95000,
+      "expected": {
+        "taxBeforeCredits": 3846
+      },
+      "calculation": "Enacted bands:57.50+161+3627=3845.50, half up; draft worksheet is one dollar lower",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ok-below-cutoff",
+      "jurisdiction": "US-OK",
+      "taxableIncome": 94999,
+      "expected": {
+        "taxBeforeCredits": 4059
+      },
+      "calculation": "Evaluate single $94950–94999 bin midpoint94975:28.75+80.50+87775 ×.045=4059.125 →4059"
+    },
+    {
+      "id": "la-filing-gate-16099",
+      "jurisdiction": "US-LA",
+      "taxableIncome": 3262,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Wage-only under65 mandatory federal filing at16100;3% of3262=97.86 →98",
+      "agi": 16099
+    },
+    {
+      "id": "la-filing-gate-16100",
+      "jurisdiction": "US-LA",
+      "taxableIncome": 3262,
+      "expected": {
+        "taxBeforeCredits": 98
+      },
+      "calculation": "Wage-only under65 mandatory federal filing at16100;3% of3262=97.86 →98",
+      "agi": 16100
+    },
+    {
+      "id": "ar-adjustment-94700",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94700,
+      "expected": {
+        "scheduleTax": 3139,
+        "recapture": 0,
+        "taxBeforeCredits": 3139
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-94701",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94701,
+      "expected": {
+        "scheduleTax": 3426,
+        "recapture": -290,
+        "taxBeforeCredits": 3136
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-94800",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94800,
+      "expected": {
+        "scheduleTax": 3430,
+        "recapture": -290,
+        "taxBeforeCredits": 3140
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-94801",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 94801,
+      "expected": {
+        "scheduleTax": 3430,
+        "recapture": -280,
+        "taxBeforeCredits": 3150
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-97600",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 97600,
+      "expected": {
+        "scheduleTax": 3533,
+        "recapture": -10,
+        "taxBeforeCredits": 3523
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-97601",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 97601,
+      "expected": {
+        "scheduleTax": 3533,
+        "recapture": 0,
+        "taxBeforeCredits": 3533
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-adjustment-100001",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 100001,
+      "expected": {
+        "scheduleTax": 3620,
+        "recapture": 0,
+        "taxBeforeCredits": 3620
+      },
+      "calculation": "Annual $100 midpoint where applicable; high schedule2%×4700 +3.7%excess, nearest dollar, less published adjustment",
+      "election": "itemized"
+    },
+    {
+      "id": "ar-low-single-0-14643",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 12143,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 14643,
+      "filingStatus": "single",
+      "dependents": 0
+    },
+    {
+      "id": "ar-low-single-0-14644",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 12144,
+      "expected": {
+        "taxBeforeCredits": 29
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 14644,
+      "filingStatus": "single",
+      "dependents": 0
+    },
+    {
+      "id": "ar-low-head-of-household-0-20000",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 17500,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 20000,
+      "filingStatus": "head-of-household",
+      "dependents": 0
+    },
+    {
+      "id": "ar-low-head-of-household-2-24818",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 22318,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 24818,
+      "filingStatus": "head-of-household",
+      "dependents": 2
+    },
+    {
+      "id": "ar-low-married-filing-jointly-0-24696",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 22196,
+      "expected": {
+        "taxBeforeCredits": 77
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 24696,
+      "filingStatus": "married-filing-jointly",
+      "dependents": 0
+    },
+    {
+      "id": "ar-low-married-filing-jointly-2-29723",
+      "jurisdiction": "US-AR",
+      "taxableIncome": 27223,
+      "expected": {
+        "taxBeforeCredits": 111
+      },
+      "calculation": "Published low-income table on AGI before standard deduction",
+      "agi": 29723,
+      "filingStatus": "married-filing-jointly",
+      "dependents": 2
+    },
+    {
+      "id": "ia-alternate",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 64.5
+      },
+      "calculation": "Lesser of10000×.038=380 and(15000−13500)×.043=64.50",
+      "agi": 15000,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "ia-alternate-zero",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 10000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Net income at13500 exclusion gives zero alternate tax",
+      "agi": 13500,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "ia-alternate-lower-at-100000",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 3719.5
+      },
+      "calculation": "Lesser of ordinary3800 and alternate(100000−13500)×.043=3719.50",
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "co-coverage-limit",
+      "jurisdiction": "US-CO",
+      "taxableIncome": 100000,
+      "gap": "Federal AMTI",
+      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for co-alternative-minimum-tax"
+    },
+    {
+      "id": "ct-coverage-limit",
+      "jurisdiction": "US-CT",
+      "taxableIncome": 100000,
+      "gap": "Federal AMTI",
+      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for ct-alternative-minimum"
+    },
+    {
+      "id": "id-coverage-limit",
+      "jurisdiction": "US-ID",
+      "taxableIncome": 100000,
+      "gap": "Mandatory",
+      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for id-permanent-building-fund"
+    },
+    {
+      "id": "ia-coverage-limit",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 100000,
+      "filingStatus": "married-filing-separately",
+      "gap": "both state spouses",
+      "calculation": "Unmodified full schedule explicitly reports unavailable contract inputs for alternate-net-income-tax"
+    },
+    {
+      "id": "ca-itemized-coverage-limit",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 100000,
+      "election": "itemized",
+      "gap": "Schedule P itemized",
+      "calculation": "Schedule P addback amounts cannot be reconstructed from aggregate P6a deduction"
+    },
+    {
+      "id": "pilot-ca-smith",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 4590
+      },
+      "calculation": "FTB Smith worked example: 4109.92 + 6004 × .08 = 4590.24 → 4590",
+      "agi": 136800,
+      "filingStatus": "married-filing-jointly",
+      "pilot": true
+    },
+    {
+      "id": "pilot-ny-four-decimal-fraction",
+      "jurisdiction": "US-NY",
+      "taxableIncome": 120811,
+      "expected": {
+        "taxBeforeCredits": 6385
+      },
+      "calculation": "Joint worksheet 1: 6191.194 + 332.60 × .5842 = 6385.49892 → 6385",
+      "agi": 136861,
+      "filingStatus": "married-filing-jointly",
+      "pilot": true
+    },
+    {
+      "id": "pilot-tx-reference",
+      "jurisdiction": "US-TX",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Published verified zero",
+      "pilot": true
+    },
+    {
+      "id": "md-joint-schedule",
+      "jurisdiction": "US-MD",
+      "filingStatus": "married-filing-jointly",
+      "taxableIncome": 125000,
+      "expected": {
+        "taxBeforeCredits": 5885
+      },
+      "calculation": "20 +30 +40 +122000×.0475 =5885"
+    },
+    {
+      "id": "wv-separate-schedule",
+      "jurisdiction": "US-WV",
+      "filingStatus": "married-filing-separately",
+      "taxableIncome": 100000,
+      "expected": {
+        "taxBeforeCredits": 4181
+      },
+      "calculation": "105.50 +210.75 +237 +422 +3206 =4181.25, nearest dollar"
+    },
+    {
+      "id": "ca-surcharge-1000000",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 1000000,
+      "expected": {
+        "scheduleTax": 103185,
+        "surcharges": 0,
+        "taxBeforeCredits": 103185
+      },
+      "calculation": "Published single base74675.27 +.123×excess over768213, rounded; surcharge1%over1000000 separately rounded",
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "ca-surcharge-1000001",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 1000001,
+      "expected": {
+        "scheduleTax": 103185,
+        "surcharges": 0,
+        "taxBeforeCredits": 103185
+      },
+      "calculation": "Published single base74675.27 +.123×excess over768213, rounded; surcharge1%over1000000 separately rounded",
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 0
+      }
+    },
+    {
+      "id": "ca-surcharge-1000100",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 1000100,
+      "expected": {
+        "scheduleTax": 103197,
+        "surcharges": 1,
+        "taxBeforeCredits": 103198
+      },
+      "calculation": "Published single base74675.27 +.123×excess over768213, rounded; surcharge1%over1000000 separately rounded",
+      "expectedLines": {
+        "creditsCannotOffsetSurcharges": 1
+      }
+    },
+    {
+      "id": "ca-amt-exemption-359633",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 353733,
+      "expected": {
+        "taxBeforeCredits": 29215
+      },
+      "calculation": "AMTI =taxable +5900; exemption=max(0,95902−max(0,AMTI−359633)×.25);7%tentative compared before credits",
+      "agi": 359633,
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 359633,
+        "ca-alternative-minimum-tax-exemption": 95902,
+        "ca-alternative-minimum-tax-tentative": 18461
+      }
+    },
+    {
+      "id": "ca-amt-exemption-359634",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 353734,
+      "expected": {
+        "taxBeforeCredits": 29215
+      },
+      "calculation": "AMTI =taxable +5900; exemption=max(0,95902−max(0,AMTI−359633)×.25);7%tentative compared before credits",
+      "agi": 359634,
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 359634,
+        "ca-alternative-minimum-tax-exemption": 95901.75,
+        "ca-alternative-minimum-tax-tentative": 18461
+      }
+    },
+    {
+      "id": "ca-amt-exemption-743241",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 737341,
+      "expected": {
+        "taxBeforeCredits": 71187
+      },
+      "calculation": "AMTI =taxable +5900; exemption=max(0,95902−max(0,AMTI−359633)×.25);7%tentative compared before credits",
+      "agi": 743241,
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 743241,
+        "ca-alternative-minimum-tax-exemption": 0,
+        "ca-alternative-minimum-tax-tentative": 52027
+      }
+    },
+    {
+      "id": "ca-amt-exemption-743242",
+      "jurisdiction": "US-CA",
+      "taxableIncome": 737342,
+      "expected": {
+        "taxBeforeCredits": 71187
+      },
+      "calculation": "AMTI =taxable +5900; exemption=max(0,95902−max(0,AMTI−359633)×.25);7%tentative compared before credits",
+      "agi": 743242,
+      "expectedLines": {
+        "ca-alternative-minimum-tax-income": 743242,
+        "ca-alternative-minimum-tax-exemption": 0,
+        "ca-alternative-minimum-tax-tentative": 52027
+      }
+    },
+    {
+      "id": "la-split-federal-filing-gate",
+      "jurisdiction": "US-LA",
+      "taxableIncome": 1000,
+      "expected": {
+        "taxBeforeCredits": 0
+      },
+      "calculation": "Federal unit remains joint: combined wages32000 <32200; state separate status does not substitute federalMFS5 trigger",
+      "agi": 16000,
+      "filingStatus": "married-filing-separately",
+      "wages": [16000, 16000]
+    },
+    {
+      "id": "ia-ordinary-less",
+      "jurisdiction": "US-IA",
+      "taxableIncome": 200000,
+      "expected": {
+        "taxBeforeCredits": 7600
+      },
+      "calculation": "Ordinary200000×.038=7600 <(200000−13500)×.043=8019.50",
+      "filingStatus": "married-filing-jointly"
+    }
+  ]
+}
