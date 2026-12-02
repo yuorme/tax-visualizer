@@ -1,0 +1,272 @@
+import assert from "node:assert/strict";
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { test } from "node:test";
+import { parse } from "yaml";
+import {
+  calculateStateBase,
+  createStateBaseCalculator,
+  stateBaseCandidates,
+} from "../../../src/us/engine/state/base/index.ts";
+import { rules } from "../../../src/us/engine/state/base/regions/sc/index.ts";
+import golden from "./golden.json" with { type: "json" };
+import { assertExpected, complete, data, entry, type GoldenCase, inputFor } from "./helpers.ts";
+
+const calculate = createStateBaseCalculator(rules);
+const options = { federalData: data.federal };
+const cases = golden as GoldenCase[];
+
+test("South Central imports load through production and retain their hashes and inventory", () => {
+  assert.deepEqual(
+    data.jurisdictions.map(j => j.jurisdiction),
+    ["US-AL", "US-AR", "US-KY", "US-LA", "US-MS", "US-OK", "US-TN"],
+  );
+  const manifest = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "inputs/imports.json"), "utf8"));
+  for (const file of manifest.files) {
+    const bytes = fs.readFileSync(path.join(import.meta.dirname, "inputs", file.fixturePath));
+    assert.equal(crypto.createHash("sha256").update(bytes).digest("hex"), file.fixtureSha256, file.fixturePath);
+    assert.match(file.commit, /^[a-f0-9]{40}$/);
+    assert.match(file.sourceSha256, /^[a-f0-9]{64}$/);
+    if (file.selectedBaseSha256) {
+      const selected = JSON.stringify(parse(bytes.toString()).incomeTax.base);
+      assert.equal(crypto.createHash("sha256").update(selected).digest("hex"), file.selectedBaseSha256);
+    }
+  }
+  const sources = fs.readFileSync(path.join(import.meta.dirname, "inputs/2026/sources.yaml"));
+  assert.equal(crypto.createHash("sha256").update(sources).digest("hex"), manifest.sourceIndexSha256);
+  assert.deepEqual(
+    data.jurisdictions
+      .flatMap(j => (j.incomeTax.base.status === "available" ? j.incomeTax.base.programs.map(p => p.program) : []))
+      .sort(),
+    Object.keys(rules).sort(),
+  );
+});
+
+for (const c of cases) {
+  test(`independent golden: ${c.id}`, () => {
+    for (const preliminary of [false, true]) {
+      if (preliminary && c.federalSubtraction) continue;
+      const input = inputFor({ ...c, preliminary });
+      const selected = { ...options, ...c.options };
+      if (c.candidateOffset !== undefined) {
+        const regional = [...complete(calculate.candidates(input, selected))][c.candidateOffset + 1];
+        const production = [...complete(stateBaseCandidates(input, selected))][c.candidateOffset + 1];
+        assertExpected(regional.bases, c.expected);
+        assert.deepEqual(regional, production);
+        continue;
+      }
+      const result = complete(calculate(input, selected));
+      assertExpected(result, c.expected);
+      assert.deepEqual(complete(calculateStateBase(input, selected)), result, "production registration");
+      const candidates = complete(
+        calculate.candidates(input, { ...options, itemizedIncomeOrSalesTax: c.options?.itemizedIncomeOrSalesTax }),
+      );
+      if (!c.options?.filing) assert.deepEqual([...candidates][0].bases, result);
+      else assert.ok([...candidates].some(candidate => candidate.filing === c.options?.filing));
+    }
+  });
+}
+
+test("AR/KY candidate sets contain both complete groups, with actual accepted wages owned by each spouse", () => {
+  for (const jurisdiction of ["US-AR", "US-KY"] as const) {
+    for (const stateElection of ["standard", "itemized"] as const) {
+      const input = inputFor({
+        jurisdiction,
+        wages: [80000, 60000],
+        premiums: [0, 10000],
+        traditional: [0, 20000],
+        stateElection,
+        mortgage: 10000,
+        ownerTax: 20000,
+      });
+      const groups = [...complete(stateBaseCandidates(input, options))];
+      assert.deepEqual(
+        groups.map(c => c.filing),
+        ["federal-unit", "separate-on-one-return"],
+      );
+      const split = complete(calculate(input, { ...options, filing: "separate-on-one-return" }));
+      assert.deepEqual(groups[1].bases, split);
+      assert.deepEqual(
+        split.map(b => b.adjustedGrossIncome),
+        [80000, 30000],
+      );
+      assert.deepEqual(
+        split.map(b => b.adultIds),
+        [["adult-0"], ["adult-1"]],
+      );
+      assert.deepEqual(
+        split.map(b => b.returnLines.creditOwner),
+        [1, 0],
+      );
+      assert.equal(new Set(split.map(b => b.unitId)).size, 2);
+    }
+  }
+});
+
+test("MS candidates cover every combined offset, conserve amounts, and remain reusable", () => {
+  for (const wages of [
+    [90000, 30000],
+    [100, 1000],
+  ]) {
+    const input = inputFor({ jurisdiction: "US-MS", wages, dependents: 1 });
+    const candidates = complete(calculate.candidates(input, options));
+    let index = 0;
+    for (const candidate of candidates) {
+      if (index++ === 0) continue;
+      const [a, b] = candidate.bases;
+      const first = index - 2;
+      assert.equal(a.deduction + b.deduction, 4600);
+      assert.equal(a.exemptions + b.exemptions, 13500);
+      assert.equal(a.deduction + a.exemptions, first);
+      assert.equal(a.taxableIncome, Math.max(0, wages[0] - first));
+      assert.equal(b.taxableIncome, Math.max(0, wages[1] - (18100 - first)));
+      assert.deepEqual(
+        candidate.bases.map(base => base.returnLines.creditOwner),
+        [1, 0],
+      );
+    }
+    assert.equal(index, 18102);
+    assert.equal([...candidates].length, 18102);
+    const firstSplit = [...candidates][1].bases;
+    assertExpected(firstSplit, [
+      { deduction: 0, exemptions: 0 },
+      { deduction: 4600, exemptions: 13500 },
+    ]);
+  }
+});
+
+test("MS/KY one-earner units have only joint filing and reject an explicit combined split", () => {
+  for (const jurisdiction of ["US-MS", "US-KY"] as const) {
+    const input = inputFor({ jurisdiction, wages: [100000, 0] });
+    assert.equal([...complete(calculate.candidates(input))].length, 1);
+    assert.equal(calculate(input, { filing: "separate-on-one-return" }).status, "incomplete");
+  }
+});
+
+test("state deduction elections follow each program's legal pairing", () => {
+  for (const jurisdiction of ["US-AL", "US-AR", "US-KY", "US-MS"] as const) {
+    const independent = inputFor({ jurisdiction, wages: [100000], federalElection: "itemized-income-tax" });
+    assert.equal(calculate(independent, options).status, "complete");
+  }
+  for (const [federalElection, stateElection] of [
+    ["standard", "itemized"],
+    ["itemized-income-tax", "standard"],
+    ["itemized-sales-tax", "standard"],
+  ] as const) {
+    assert.equal(
+      calculate(inputFor({ jurisdiction: "US-OK", wages: [100000], federalElection, stateElection }), options).status,
+      "incomplete",
+    );
+  }
+  for (const stateElection of ["itemized", "no-deduction"] as const)
+    assert.equal(
+      calculate(inputFor({ jurisdiction: "US-LA", wages: [100000], stateElection }), options).status,
+      "incomplete",
+    );
+  for (const jurisdiction of ["US-AL", "US-AR", "US-KY", "US-MS", "US-OK"] as const)
+    assert.equal(
+      calculate(inputFor({ jurisdiction, wages: [100000], stateElection: "no-deduction" }), options).status,
+      "incomplete",
+    );
+});
+
+test("fixed spouse shares reject illegal allocations eagerly", () => {
+  for (const jurisdiction of ["US-AR", "US-KY"] as const) {
+    const input = inputFor({ jurisdiction, wages: [80000, 30000], stateElection: "itemized", mortgage: 30000 });
+    for (const deductionAllocation of [[15000, 15000], [0], [-1, 30001], [1.5, 29998.5], [Number.NaN, 0]]) {
+      assert.equal(
+        calculate(input, { ...options, filing: "separate-on-one-return", deductionAllocation }).status,
+        "incomplete",
+      );
+    }
+  }
+  for (const jurisdiction of ["US-AL", "US-LA", "US-OK", "US-TN", "US-AR", "US-KY", "US-MS"] as const) {
+    assert.equal(
+      calculate(inputFor({ jurisdiction, wages: [100000] }), { ...options, filing: "separate-on-one-return" }).status,
+      "incomplete",
+    );
+  }
+});
+
+test("required federal parameters and component lines fail explicitly", () => {
+  for (const c of [
+    { jurisdiction: "US-AL" as const, wages: [100000], stateElection: "itemized" as const },
+    { jurisdiction: "US-MS" as const, wages: [100000], stateElection: "itemized" as const },
+    { jurisdiction: "US-LA" as const, wages: [100000], federalElection: "itemized-income-tax" as const },
+  ]) {
+    const input = inputFor(c);
+    assert.equal(calculate(input).status, "incomplete");
+    assert.equal(calculate.candidates(input).status, "incomplete");
+  }
+  const input = inputFor({
+    jurisdiction: "US-OK",
+    wages: [100000],
+    stateElection: "itemized",
+    federalElection: "itemized-income-tax",
+  });
+  assert.equal(input.federal.pass, "final");
+  if (input.federal.pass === "final") {
+    input.federal.lines.additionalLines = {};
+    assert.equal(calculate(input, options).status, "incomplete");
+  }
+});
+
+test("after-tax premiums enter medical once; pretax premiums reduce AGI instead", () => {
+  const after = inputFor({
+    jurisdiction: "US-AR",
+    wages: [100000],
+    premiums: [10000],
+    afterTax: true,
+    medical: 10000,
+    stateElection: "itemized",
+  });
+  const before = inputFor({
+    jurisdiction: "US-AR",
+    wages: [100000],
+    premiums: [10000],
+    medical: 10000,
+    stateElection: "itemized",
+  });
+  assertExpected(complete(calculate(after, options)), [
+    { adjustedGrossIncome: 100000, deduction: 10000, taxableIncome: 90000 },
+  ]);
+  assertExpected(complete(calculate(before, options)), [
+    { adjustedGrossIncome: 90000, deduction: 1000, taxableIncome: 89000 },
+  ]);
+  before.quantities.annualUnreimbursedMedical = {
+    status: "missing",
+    unit: "USD/year",
+    reason: "test missing quantity",
+  };
+  assert.equal(calculate(before, options).status, "incomplete");
+});
+
+test("Alabama preliminary subtraction stays zero and EITC flags do not invent an exemption", () => {
+  const input = inputFor({ jurisdiction: "US-AL", wages: [100000], dependents: 1, preliminary: true });
+  input.filingUnit.dependents[0].childTaxCreditQualifyingChild = false;
+  assertExpected(complete(calculate(input, options)), [
+    { exemptions: 1500, federalTaxSubtraction: 0, taxableIncome: 96000 },
+  ]);
+  input.jurisdictionInputs.annualOwnerTax = entry(0);
+});
+
+test("Tennessee's sourced inapplicable base has exactly one zero candidate", () => {
+  const input = inputFor({ jurisdiction: "US-TN", wages: [100000] });
+  const candidates = [...complete(calculate.candidates(input))];
+  assert.equal(candidates.length, 1);
+  assertExpected(candidates[0].bases, [{ taxableIncome: 0, adjustedGrossIncome: 0 }]);
+  assert.equal(calculate({ ...input, elections: { ...input.elections, state: "standard" } }).status, "incomplete");
+  assert.equal(
+    calculate({
+      ...input,
+      pass: "final",
+      federal: {
+        pass: "final",
+        lines: input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt,
+      },
+      federalTaxSubtraction: 1,
+    }).status,
+    "incomplete",
+  );
+});

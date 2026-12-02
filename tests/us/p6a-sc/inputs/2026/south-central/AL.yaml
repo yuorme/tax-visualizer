@@ -1,0 +1,408 @@
+# P6a-sc selection from collector; see imports.json.
+jurisdiction: US-AL
+name: Alabama
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: al-base
+        program: al-sliding-standard-or-itemized
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-sc-al-full-return
+            - p4-sc-al-withholding
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+            corroborated by the January 2026 employer booklet. These tiers are statutory, not
+            inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+            transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425."
+        params:
+          wage-starting-point: wages-less-section125-health-and-traditional401k; state-AGI-before-state-deductions
+          state-election-independent-of-federal: true
+          separate-spouses-must-match-itemization: true
+          standard-deduction:
+            fields:
+              single:
+                fields:
+                  maximum:
+                    status: available
+                    value: 3000
+                    unit: USD/year
+                    evidence: &a1
+                      sources:
+                        - p4-sc-al-withholding
+                      vintage: "2026"
+                      basis: published
+                      estimated: false
+                  minimum:
+                    status: available
+                    value: 2500
+                    unit: USD/year
+                    evidence: *a1
+                  first-reduction-at-agi:
+                    status: available
+                    value: 26000
+                    unit: USD/year
+                    evidence: *a1
+                  agi-band-width:
+                    status: available
+                    value: 500
+                    unit: USD/year
+                    evidence: *a1
+                  reduction-per-band:
+                    status: available
+                    value: 25
+                    unit: USD/year
+                    evidence: *a1
+              head-of-household:
+                fields:
+                  maximum:
+                    status: available
+                    value: 5200
+                    unit: USD/year
+                    evidence: *a1
+                  minimum:
+                    status: available
+                    value: 2500
+                    unit: USD/year
+                    evidence: *a1
+                  first-reduction-at-agi:
+                    status: available
+                    value: 26000
+                    unit: USD/year
+                    evidence: *a1
+                  agi-band-width:
+                    status: available
+                    value: 500
+                    unit: USD/year
+                    evidence: *a1
+                  reduction-per-band:
+                    status: available
+                    value: 135
+                    unit: USD/year
+                    evidence: *a1
+              married-filing-jointly:
+                fields:
+                  maximum:
+                    status: available
+                    value: 8500
+                    unit: USD/year
+                    evidence: *a1
+                  minimum:
+                    status: available
+                    value: 5000
+                    unit: USD/year
+                    evidence: *a1
+                  first-reduction-at-agi:
+                    status: available
+                    value: 26000
+                    unit: USD/year
+                    evidence: *a1
+                  agi-band-width:
+                    status: available
+                    value: 500
+                    unit: USD/year
+                    evidence: *a1
+                  reduction-per-band:
+                    status: available
+                    value: 175
+                    unit: USD/year
+                    evidence: *a1
+              married-filing-separately:
+                fields:
+                  maximum:
+                    status: available
+                    value: 4250
+                    unit: USD/year
+                    evidence: *a1
+                  minimum:
+                    status: available
+                    value: 2500
+                    unit: USD/year
+                    evidence: *a1
+                  first-reduction-at-agi:
+                    status: available
+                    value: 13000
+                    unit: USD/year
+                    evidence: *a1
+                  agi-band-width:
+                    status: available
+                    value: 250
+                    unit: USD/year
+                    evidence: *a1
+                  reduction-per-band:
+                    status: available
+                    value: 88
+                    unit: USD/year
+                    evidence: *a1
+          personal-exemption:
+            fields:
+              single:
+                status: available
+                value: 1500
+                unit: USD/year
+                evidence: *a2
+              head-of-household:
+                status: available
+                value: 3000
+                unit: USD/year
+                evidence: *a2
+              married-filing-jointly:
+                status: available
+                value: 3000
+                unit: USD/year
+                evidence: *a2
+              married-filing-separately:
+                status: available
+                value: 1500
+                unit: USD/year
+                evidence: *a2
+          dependent-exemption-tiers:
+            - fields:
+                agi-from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 50000
+                  unit: USD/year
+                  evidence: *a2
+                per-dependent:
+                  status: available
+                  value: 1000
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-from:
+                  status: available
+                  value: 50001
+                  unit: USD/year
+                  evidence: *a2
+                agi-through:
+                  status: available
+                  value: 100000
+                  unit: USD/year
+                  evidence: *a2
+                per-dependent:
+                  status: available
+                  value: 500
+                  unit: USD/year
+                  evidence: *a2
+            - fields:
+                agi-from:
+                  status: available
+                  value: 100001
+                  unit: USD/year
+                  evidence: *a2
+                open-ended: true
+                per-dependent:
+                  status: available
+                  value: 300
+                  unit: USD/year
+                  evidence: *a2
+          medical-agi-floor:
+            status: available
+            value: 4
+            unit: percent
+            evidence: *a2
+          itemized: AL Schedule A; mortgage interest, real estate tax, charity, unreimbursed medical above 4% state AGI;
+            employee FICA (Social Security plus Medicare withheld, excluding refunded excess), W-2
+            city/county/occupational taxes; state income tax and sales tax excluded; real/personal-property
+            taxes subject to IRC164 limitations using Alabama AGI
+          employee-fica-deductible: true
+          w2-occupational-taxes-deductible: true
+          property-tax-limit:
+            fields:
+              maximum:
+                fields:
+                  single:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: &a3
+                      sources:
+                        - p4-sc-irs-salt-2026
+                        - p4-sc-irs-salt-worksheet
+                        - p4-sc-irs-salt-law
+                      vintage: "2026"
+                      basis: published
+                      estimated: false
+                  head-of-household:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: *a3
+              phaseout-starts:
+                fields:
+                  single:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 252500
+                    unit: USD/year
+                    evidence: *a3
+              minimum:
+                fields:
+                  single:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+              post-phaseout-multiplier:
+                fields:
+                  single:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 1
+                    unit: multiplier
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 0.5
+                    unit: multiplier
+                    evidence: *a3
+              phaseout-rate:
+                status: available
+                value: 30
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-sc-irs-salt-law
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              agi: Alabama-AGI; limitation applies to property taxes, not separately allowed FICA/W2 occupational tax
+              calculation: Reduce full maximum by phaseout-rate times positive AGI excess over status threshold; floor at
+                full minimum; apply post-phaseout-multiplier; limit deduction to property tax paid.
+          overtime-deduction-maximum-per-taxpayer:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-sc-al-overtime-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          assume-no-qualified-overtime: true
+          assume-no-vehicle-loan-interest: true
+  schedule: &a4
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a4
+  federalSubtraction: *a4
+employeePayroll: *a4
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  gasoline: *a4

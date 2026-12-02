@@ -1,0 +1,119 @@
+import type { StateBaseInput } from "../../../../../contracts/stages.ts";
+import { program as federalProgram } from "../../../../federal/parameters.ts";
+import {
+  amount,
+  byStatus,
+  CoverageError,
+  conformWages,
+  excess,
+  group,
+  makeBase,
+  medicalExpenses,
+  number,
+} from "../../shared.ts";
+import type { BaseRuleContext, StateBaseOptions } from "../../types.ts";
+
+export const wageIncome = (input: StateBaseInput) =>
+  conformWages(input, { section125: true, traditional401k: true, roth401k: false });
+
+export const bothHaveIncome = (input: StateBaseInput) => input.workers.every(worker => worker.federalIncomeWages > 0);
+
+export function federalParameters({ input, options }: BaseRuleContext, id: string) {
+  if (!options.federalData) throw new CoverageError("federalData", "Shared federal parameters required");
+  return federalProgram(options.federalData, "incomeTax", id, input.filingUnit.filingStatus).params;
+}
+
+export function federalStandard(context: BaseRuleContext) {
+  const schedules = group(federalParameters(context, "us-federal-ordinary-income-v1").schedules, "schedules");
+  return number(group(schedules[context.input.filingUnit.filingStatus], "status"), "standard-deduction", "USD/year");
+}
+
+/** Rebuild the component worksheet under either federal election; federal nonitemizer gifts are different. */
+export function federalComponents(context: BaseRuleContext) {
+  const { input } = context;
+  const p = federalParameters(context, "us-federal-itemized-deductions-v1");
+  const agi = wageIncome(input).adjustedGrossIncome;
+  const charity = group(p.charity, "charity");
+  const salt = group(p.salt, "salt");
+  const cap = Math.max(
+    number(salt, "minimum-cap", "USD/year"),
+    number(salt, "maximum-deduction", "USD/year") -
+      excess(agi, number(salt, "magi-phase-down-start", "USD/year")) * number(salt, "phase-down-rate", "fraction"),
+  );
+  return {
+    medical: Math.round(
+      excess(medicalExpenses(input), agi * number(group(p.medical, "medical"), "agi-floor-rate", "fraction")),
+    ),
+    charity: Math.round(
+      excess(
+        Math.min(
+          amount(input.quantities.annualCharitableGifts, "gifts"),
+          agi * number(charity, "cash-agi-ceiling-rate", "fraction"),
+        ),
+        agi * number(charity, "itemized-agi-floor-rate", "fraction"),
+      ),
+    ),
+    property: Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap)),
+    mortgage: Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")),
+  };
+}
+
+export function spouseIncomes(input: StateBaseInput) {
+  if (input.filingUnit.filingStatus !== "married-filing-jointly")
+    throw new CoverageError("filing", "Separate on one return requires a federal joint unit");
+  const incomes = input.filingUnit.adults.map(a =>
+    Math.round(input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0),
+  );
+  incomes[0] += wageIncome(input).adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
+  return incomes;
+}
+
+export function requireAllocation(options: StateBaseOptions, prescribed: readonly number[], fixed: boolean) {
+  const supplied = options.deductionAllocation;
+  if (
+    supplied &&
+    (supplied.length !== prescribed.length ||
+      supplied.some((value, i) => !Number.isInteger(value) || value < 0 || (fixed && value !== prescribed[i])) ||
+      supplied.reduce((sum, value) => sum + value, 0) !== prescribed.reduce((sum, value) => sum + value, 0))
+  ) {
+    throw new CoverageError("deductionAllocation", "Expected legal whole-dollar spouse deduction shares");
+  }
+  return supplied ?? prescribed;
+}
+
+export function splitBases(
+  context: BaseRuleContext,
+  incomes: readonly number[],
+  deductions: readonly number[],
+  exemptions: readonly number[] = incomes.map(() => 0),
+) {
+  const { input } = context;
+  if (input.federalTaxSubtraction !== 0)
+    throw new CoverageError("federalTaxSubtraction", "These combined filings have no federal tax subtraction");
+  return input.filingUnit.adults.map((adult, i) => ({
+    ...makeBase(
+      input,
+      {
+        adjustedGrossIncome: incomes[i],
+        additions: 0,
+        subtractions: 0,
+        deduction: deductions[i],
+        exemptions: exemptions[i],
+      },
+      {
+        separateOnOneReturn: 1,
+        combinedAdjustedGrossIncome: incomes.reduce((sum, value) => sum + value, 0),
+        combinedDeduction: deductions.reduce((sum, value) => sum + value, 0),
+        combinedExemptions: exemptions.reduce((sum, value) => sum + value, 0),
+        creditOwner: i === 0 ? 1 : 0,
+      },
+    ),
+    unitId: `state-unit:${adult.id}`,
+    adultIds: [adult.id],
+    filingStatus: "married-filing-separately" as const,
+  }));
+}
+
+export function standard(context: BaseRuleContext) {
+  return byStatus(context.program.params, "standard-deduction", context.input.filingUnit.filingStatus);
+}

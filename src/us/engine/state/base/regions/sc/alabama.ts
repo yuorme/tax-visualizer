@@ -1,0 +1,88 @@
+import { rows } from "../../../../federal/parameters.ts";
+import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import {
+  amount,
+  byStatus,
+  CoverageError,
+  dependentExemptions,
+  excess,
+  group,
+  makeBase,
+  medicalExpenses,
+  number,
+  positive,
+  requireElection,
+} from "../../shared.ts";
+import type { StateBaseFormula } from "../../types.ts";
+import { wageIncome } from "./common.ts";
+
+export const alabama: StateBaseFormula = ({ input, program, options }) => {
+  requireElection(input.elections.state, ["standard", "itemized"]);
+  const income = wageIncome(input);
+  const agi = income.adjustedGrossIncome;
+  const p = program.params;
+  const status = input.filingUnit.filingStatus;
+  const tier = rows(p["dependent-exemption-tiers"], "dependent-exemption-tiers").find(
+    row =>
+      agi >= number(row, "agi-from", "USD/year") &&
+      (row["open-ended"] === true || agi <= number(row, "agi-through", "USD/year")),
+  );
+  if (!tier) throw new CoverageError("dependent-exemption-tiers", "No applicable exemption tier");
+  const exemptions =
+    byStatus(p, "personal-exemption", status) + dependentExemptions(input, number(tier, "per-dependent", "USD/year"));
+  let deduction: number;
+  let lines = {};
+  if (input.elections.state === "standard") {
+    const q = group(group(p["standard-deduction"], "standard-deduction")[status], status);
+    const start = number(q, "first-reduction-at-agi", "USD/year");
+    const bands = agi < start ? 0 : Math.floor((agi - start) / positive(q, "agi-band-width", "USD/year")) + 1;
+    deduction = Math.max(
+      number(q, "minimum", "USD/year"),
+      number(q, "maximum", "USD/year") - bands * number(q, "reduction-per-band", "USD/year"),
+    );
+  } else {
+    if (!options.federalData)
+      throw new CoverageError("federalData", "Federal payroll parameters required for Alabama FICA");
+    const payroll = calculateFederalPayroll({
+      filingUnit: input.filingUnit,
+      workers: input.workers,
+      data: options.federalData,
+    });
+    const fica = Math.round(
+      payroll.reduce((sum, line) => {
+        if (line.status === "missing") throw new CoverageError(line.id, line.reason);
+        return sum + (line.amount ?? 0);
+      }, 0),
+    );
+    const gross = input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages, 0);
+    const occupational = Math.round(
+      (gross *
+        (amount(input.jurisdictionInputs.countyEffectivePercentOfGross, "countyOccupationalRate") +
+          amount(input.jurisdictionInputs.cityEffectivePercentOfGross, "cityOccupationalRate"))) /
+        100,
+    );
+    const limit = group(p["property-tax-limit"], "property-tax-limit");
+    const cap =
+      Math.max(
+        byStatus(limit, "minimum", status),
+        byStatus(limit, "maximum", status) -
+          (excess(agi, byStatus(limit, "phaseout-starts", status)) * number(limit, "phaseout-rate", "percent")) / 100,
+      ) * number(group(limit["post-phaseout-multiplier"], "post-phaseout-multiplier"), status, "multiplier");
+    const property = Math.round(Math.min(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"), cap));
+    const medical = Math.round(excess(medicalExpenses(input), (agi * number(p, "medical-agi-floor", "percent")) / 100));
+    deduction =
+      fica +
+      occupational +
+      property +
+      medical +
+      Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
+      Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
+    lines = {
+      ficaDeduction: fica,
+      occupationalDeduction: occupational,
+      propertyDeduction: property,
+      medicalDeduction: medical,
+    };
+  }
+  return [makeBase(input, { ...income, deduction, exemptions }, lines)];
+};
