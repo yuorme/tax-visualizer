@@ -390,5 +390,21 @@
     "url": "https://legislature.maine.gov/statutes/36/title36sec5219-SS.html",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-ma-conformity-2026": {
+    "label": "Technical Information Release TIR 26-4: Massachusetts Conformity to Certain Provisions in Public Law No. 119-21",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2026",
+    "url": "https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ma-form-instructions-2025": {
+    "label": "2025 Massachusetts Form 1 instruction booklet",
+    "publisher": "Massachusetts Department of Revenue",
+    "vintage": "2025",
+    "url": "https://www.mass.gov/doc/2025-form-1-instructions/download",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }

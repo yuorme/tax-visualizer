@@ -88,8 +88,6 @@ current legal verification. EIA's 25¢ gasoline excise omits the petroleum gross
 a wholesale-price base. The available cents-per-gallon default preserves EIA's narrower coverage and explicitly
 discloses this omission. All other common default estimates follow the New York methods.
 
-## Collection status
-
 ## Maine
 
 Revised 2026 schedules and both official phaseout worksheets provide all filing-status brackets, deductions,
@@ -102,6 +100,19 @@ with ITIN and age-18 modifications. Final 2025 fairness tables are estimated car
 utility exclusions and separate-filer ineligibility are retained. PFML worker share assumes full permitted 0.5%
 withholding on eligible wages up to the shared Social Security base. Official examples give $250 annual at
 $50,000 wages and $922.50 at $200,000 wages. No official local-income zero has yet been verified.
+
+## Massachusetts
+
+Enacted 2026 wages are taxed at 5%, plus 4% over $1,107,750 taxable income. Ordinary exemptions, the per-worker
+$2,000 FICA deduction, rent deduction, federal-itemization condition for medical relief, no-tax status, low-income
+credit, refundable 40% EITC and $440 child/family credit are retained. TIR 24-4 supplies the child credit; the
+under13 child age test differs from the federal CTC. Employee PFML assumes full permitted 0.18% family plus 0.28%
+medical withholding up to the shared Social Security base. Employer contributions are excluded.
+
+The final 2025 charitable deduction shape is carried forward, with TIR 26-4's enacted nonconformity to the federal
+nonitemizer allowance and 0.5% floor. Its final 2026 percentage cap needs confirmation and is explicitly missing;
+do not silently substitute the federal deduction for nonzero gifts. The ordinary under65 household cannot claim
+the age65 circuit breaker. Local-income zero still needs an official verification source.
 
 ## Collection status
 
