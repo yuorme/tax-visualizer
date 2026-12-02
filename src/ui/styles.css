@@ -541,7 +541,8 @@ td.r,
 th.r {
   text-align: right;
 }
-.cred-list td.r {
+.cred-list td.r,
+.bracket-ledger td.r {
   white-space: nowrap;
 }
 .inc-slider {
@@ -733,43 +734,8 @@ tfoot tr:last-child td {
 .prov-control .prov-select {
   padding-left: 44px;
 }
-.cmp-province {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
 .prov-select:hover {
   border-color: var(--muted);
-}
-.cmp-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px 16px;
-}
-.cmp-sel {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-.cmp-home {
-  font-family: var(--font-display);
-  font-stretch: 85%;
-  font-weight: 700;
-  font-size: 20px;
-  box-shadow: inset 0 -3px 0 var(--prov);
-}
-.cmp-vs {
-  color: var(--muted);
-  font-size: 13px;
-}
-#dest {
-  font-family: var(--font-display);
-  font-stretch: 85%;
-  font-weight: 700;
-  font-size: 18px;
 }
 .headline {
   margin: 0;
@@ -791,9 +757,6 @@ tfoot tr:last-child td {
   gap: 16px;
   min-width: 0;
 }
-.detail > * {
-  min-width: 0;
-}
 .cmp-wrap {
   overflow-x: auto;
   min-width: 0;
@@ -801,6 +764,9 @@ tfoot tr:last-child td {
 table.cmp {
   min-width: 420px;
   font-size: 13px;
+}
+table.cmp .province-code {
+  display: none;
 }
 .hh td:first-child,
 .hh th:first-child {
@@ -856,7 +822,7 @@ table.cmp .worse {
   border-top: 1px solid var(--rule);
   padding-top: 14px;
 }
-.views h4 {
+.views h3 {
   margin: 0;
   font-size: 13px;
 }
@@ -1602,23 +1568,9 @@ table.cmp .worse {
 }
 
 /* Detail ledger */
-.detail {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  padding: 18px;
-  display: grid;
-  gap: 16px;
-}
-.detail h3 {
-  margin: 0;
-  font-family: var(--font-display);
-  font-stretch: 85%;
-  font-size: 22px;
-}
 .ledgers {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
   gap: 18px;
 }
 .ledger {
@@ -1631,10 +1583,9 @@ table.cmp .worse {
   display: flex;
   align-items: center;
 }
-@media (max-width: 400px) {
+@container comparison (max-width: 350px) {
   .ledgers {
-    grid-template-columns: minmax(0, 1fr);
-    margin-inline: -12px;
+    margin-inline: -8px;
   }
   .bracket-ledger :is(th, td) {
     padding-inline: 2px;
@@ -1744,9 +1695,6 @@ footer a {
   table.cmp th {
     font-size: 10px;
     letter-spacing: 0.03em;
-  }
-  #dest {
-    max-width: 100%;
   }
   .invest-grid,
   .invest-grid.one {
@@ -1997,7 +1945,6 @@ footer a {
   font-size: 13.5px;
 }
 
-#detail[hidden],
 #notes[hidden] {
   display: none;
 }
@@ -2054,7 +2001,7 @@ footer a {
   padding: 8px;
 }
 
-#detail-body h4 .info {
+#detail-body :is(h3, h4) .info {
   margin-left: 8px;
 }
 .relief-grid {
@@ -2225,7 +2172,7 @@ body[data-calculating="true"] #calculation-status {
   background: var(--surface);
 }
 @media (min-width: 860px) and (min-height: 461px) {
-  .results:has(#history-view:not([hidden])) {
+  .results:has(#province-view[hidden]) {
     /* A taller table scrolls with the page until its last row is in view. */
     top: min(12px, calc(100dvh - var(--results-height, 0px) - 12px));
   }
@@ -2477,7 +2424,7 @@ body[data-calculating="true"] #calculation-status {
   color: var(--muted);
 }
 #home,
-#compare-dest {
+#dest {
   width: min(100%, 200px);
   min-width: 0;
   font: 600 13px / 1.3 var(--font-body);
@@ -2485,10 +2432,7 @@ body[data-calculating="true"] #calculation-status {
   color: var(--ink);
   border: 1px solid var(--rule);
   border-radius: 4px;
-  padding: 3px 0;
-}
-#home {
-  padding-left: 24px;
+  padding: 3px 0 3px 24px;
 }
 .benchmarks strong {
   width: 100%;
@@ -2496,12 +2440,14 @@ body[data-calculating="true"] #calculation-status {
   color: var(--accent);
   letter-spacing: -0.04em;
 }
-#home-picker {
+#home-picker,
+#dest-picker {
   display: grid;
   align-content: start;
   gap: 3px;
 }
-#home-picker .province-flag {
+#home-picker .province-flag,
+#dest-picker .province-flag {
   width: 16px;
   left: 5px;
 }
@@ -2624,13 +2570,37 @@ button.code {
 body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notice) {
   visibility: hidden;
 }
-.detail {
-  margin-top: 22px;
+/* Let either picker move to its own line when the selected province names need the room. */
+#results:has(#detail:not([hidden])) .benchmarks {
+  display: flex;
+  flex-wrap: wrap;
 }
-.cmp-sel,
-.cmp-sel .prov-control {
-  min-width: 0;
-  max-width: 100%;
+#results:has(#detail:not([hidden])) .benchmarks > div {
+  flex: 1 1 auto;
+  border: 0;
+}
+#results:has(#detail:not([hidden])) .prov-select {
+  field-sizing: content;
+  width: 100%;
+}
+@container comparison (max-width: 460px) {
+  table.cmp {
+    min-width: 0;
+  }
+  table.cmp .province-name {
+    display: none;
+  }
+  table.cmp .province-code {
+    display: inline;
+  }
+  table.cmp td:first-child {
+    overflow-wrap: break-word;
+  }
+}
+@container comparison (max-width: 350px) {
+  table.cmp :is(th, td) {
+    padding-inline: 2px;
+  }
 }
 
 /* One column: the comparison first, its heading scrolling away while the plot and its axis stay pinned above the
@@ -2645,7 +2615,7 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
     margin-bottom: 12px;
     box-shadow: 0 3px 8px #0001;
   }
-  .results:has(#history-view:not([hidden])) {
+  .results:has(#province-view[hidden]) {
     position: static;
   }
   html {
@@ -2753,11 +2723,12 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
     grid-template-rows: auto auto auto;
     padding: 6px 8px;
   }
-  #home-picker {
+  #home-picker,
+  #dest-picker {
     grid-row: span 2;
   }
   #home,
-  #compare-dest {
+  #dest {
     font-size: 12px;
   }
   #results:has(#m-usd[aria-pressed="true"]) .benchmarks strong {

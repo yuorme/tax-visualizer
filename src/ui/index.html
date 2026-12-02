@@ -28,6 +28,7 @@
           <fieldset class="seg comparison-view" aria-label="Comparison view">
             <button type="button" id="view-provinces" aria-pressed="true">Nationwide</button>
             <button type="button" id="view-history" aria-pressed="false">Over time</button>
+            <button type="button" id="view-detail" aria-pressed="false">Detailed Comparison</button>
           </fieldset>
         </div>
         <section id="history-view" aria-label="Tax over time" hidden>
@@ -52,11 +53,12 @@
           <div id="calculation-status" role="status" aria-live="polite">
           </div>
         </div>
-        <section id="province-view" aria-label="Blended rate by province">
+        <div id="single-year-header">
           <div class="chart-heading"><h2>Tax across Canada</h2>
             <div class="lbl-row"><span id="chart-title">Blended rate at $100,000</span><button type="button" class="info" data-tip="Tax breakdown shows each province's taxes stacked by kind, with marginal rates; it is the first view on a wide screen. Without it, the bars show net tax after benefits and credits, which is how a phone first shows the chart above the inputs. Each breakdown column stacks income tax, payroll contributions (CPP/QPP, EI/QPIP and health premiums), sales tax, property tax, fuel tax and carbon charges. Child benefits and refundable credits are netted off: the striped top of a column is the part they pay back, and the figure above it is the net rate, net tax divided by total income. The smaller figure below is the marginal rate: what the household keeps losing on the next dollar the selected person earns, including payroll contributions and benefit clawbacks. Switch to $ tax to compare dollar amounts instead. Hover over or tap any part of a column for details. Your home province and the destination you're comparing are highlighted." aria-label="About blended and marginal rates">i</button>
             </div>
           </div>
+          <div class="eyebrow" id="cmp-eyebrow" hidden>Compare</div>
           <p class="ret-gate" id="retirement-gate" role="status" hidden></p>
           <p class="ret-gate" id="self-employment-gate" role="status" hidden></p>
           <p class="ret-gate" id="senior-gate" role="status" hidden></p>
@@ -67,9 +69,13 @@
                 <div class="prov-control"><img id="home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="home" class="prov-select"></select></div>
               </div><strong id="home-score"></strong>
             </div>
-            <div><label class="benchmark-label" for="compare-dest">Destination province</label><select id="compare-dest"></select><strong id="dest-score"></strong>
+            <div><div id="dest-picker"><label class="benchmark-label" for="dest">Destination province</label>
+                <div class="prov-control"><img id="dest-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="dest" class="prov-select"></select></div>
+              </div><strong id="dest-score"></strong>
             </div>
           </div>
+        </div>
+        <section id="province-view" aria-label="Blended rate by province">
           <div class="cc-scroll">
             <div class="plot-tools"><span id="plot-caption"></span>
               <div class="plot-menu">
@@ -112,6 +118,9 @@
               </div>
             </div>
           </div>
+        </section>
+        <section id="detail" aria-label="Home and destination comparison" hidden>
+          <div id="detail-body"></div>
         </section>
       </section>
       <section class="control" id="scenario-inputs" aria-label="Scenario inputs">
@@ -688,20 +697,6 @@
         </section>
       </section>
     </div>
-    <section class="detail" id="detail" aria-label="Home and destination comparison">
-      <div class="cmp-head">
-        <div class="eyebrow" id="cmp-eyebrow">Compare</div>
-        <div class="cmp-sel">
-          <span class="cmp-province"><img id="cmp-home-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><span class="cmp-home" id="cmp-home">Ontario</span></span>
-          <span class="cmp-vs">vs</span>
-          <label class="sr-only" for="dest">Destination province</label>
-          <div class="prov-control"><img id="dest-flag" class="province-flag" alt="" aria-hidden="true" width="72" height="52"><select id="dest" class="prov-select"></select>
-          </div>
-        </div>
-      </div>
-      <div id="detail-body">
-      </div>
-    </section>
     <div id="tip" class="tip" role="tooltip" hidden>
     </div>
   </main>

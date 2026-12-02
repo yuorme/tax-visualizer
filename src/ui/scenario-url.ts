@@ -16,6 +16,12 @@ export interface ScenarioContext {
   portfolioDefaults: PortfolioAssumptions;
 }
 type State = Record<string, unknown>;
+export type ResultsView = "nationwide" | "history" | "detail";
+export function resultsViewOf(input: State): ResultsView {
+  const view = input.resultsView;
+  if (view === "nationwide" || view === "history" || view === "detail") return view;
+  return input.historyOpen === true ? "history" : "nationwide";
+}
 const record = (value: unknown): value is State => value !== null && typeof value === "object" && !Array.isArray(value);
 const finite = (value: unknown, min = 0, max = Number.MAX_SAFE_INTEGER): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= min && value <= max;
@@ -48,7 +54,7 @@ export function scenarioDefaults(context: ScenarioContext, year = latest(context
   return {
     v: 3,
     year,
-    historyOpen: false,
+    resultsView: "nationwide",
     historyMode: "real",
     people: [blank(DEFAULT_INCOME)],
     // Per person, by index; absent means the manual view, so every scenario from before this field keeps its results.
@@ -150,7 +156,8 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     dest: context.provinces,
   };
   for (const [key, values] of Object.entries(enums)) if (values.includes(input[key])) result[key] = input[key];
-  for (const key of ["historyOpen", "spouse", "useBpa", "useCredits", "bcNorthernRural"])
+  result.resultsView = resultsViewOf(input);
+  for (const key of ["spouse", "useBpa", "useCredits", "bcNorthernRural"])
     if (typeof input[key] === "boolean") result[key] = input[key];
   result.survivorAllowance = normalizeSurvivorAllowance(input);
   result.territorialRelief = normalizeTerritorialRelief(input.territorialRelief);
@@ -218,7 +225,11 @@ export function readScenario(hash: string, context: ScenarioContext): State | nu
   if (params.get("s") !== "1" || params.getAll("s").length !== 1 || hash.length > 50000)
     return scenarioDefaults(context);
   const input: State = {};
-  const keys = [...Object.keys(scenarioDefaults(context)).filter(key => key !== "v"), "stjohnsSurvivorAllowance"];
+  const keys = [
+    ...Object.keys(scenarioDefaults(context)).filter(key => key !== "v"),
+    "historyOpen",
+    "stjohnsSurvivorAllowance",
+  ];
   for (const key of keys) {
     const values = params.getAll(key);
     if (values.length !== 1) continue;

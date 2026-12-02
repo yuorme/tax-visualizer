@@ -20,6 +20,7 @@ export const TOOLTIP_TOUCH_STEPS = [
     "tooltips: a pinned chart code's tapped tip survives a late scroll event and closes on a page scroll",
     async p => {
       if (p.viewportSize().width >= DESKTOP) return;
+      await p.click("#view-provinces");
       await openTopic(p, "driving", "advanced");
       await p.evaluate(() => scrollTo(0, 360));
       await settle(p);

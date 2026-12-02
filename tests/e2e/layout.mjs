@@ -64,6 +64,7 @@ export const LAYOUT_STEPS = [
       await load(p, {
         year: 2026,
         useCredits: false,
+        resultsView: "detail",
         people: [{ ord: 0, ed: 500 }],
         portfolios: [{ view: "portfolio", value: 10000, yieldPct: 5, canadian: 0, foreign: 0, bonds: 100 }],
       });
@@ -174,7 +175,7 @@ export const LAYOUT_STEPS = [
       const label = "Receives Allowance for the Survivor";
       assert.deepEqual((await advancedNotice(p))?.values, [{ label, saved: false, show: true }]);
       assert.match(await p.getAttribute("#col-NL", "aria-label"), /total \$1,349\b/);
-      await p.selectOption("#compare-dest", "NL");
+      await p.selectOption("#dest", "NL");
       await showSaved(p, label, "survivor-allowance");
       await p.uncheck("#survivor-allowance");
       await settle(p);
@@ -293,7 +294,7 @@ export const LAYOUT_STEPS = [
       );
       for (const [i, level] of headings.entries())
         if (i > 0) assert.ok(level <= headings[i - 1] + 1, `heading levels skip: ${headings.join(" ")}`);
-      const names = await p.$$eval("#home option, #compare-dest option", options => options.map(o => o.textContent));
+      const names = await p.$$eval("#home option, #dest option", options => options.map(o => o.textContent));
       assert.ok(names.includes("Ontario") && names.includes("Newfoundland and Labrador"), "full province names");
       await scan("fresh Basic page");
     },
@@ -352,6 +353,7 @@ export const LAYOUT_STEPS = [
   [
     "layout: on phones the chart stays in view above the field being edited, and is released on short screens",
     async p => {
+      await p.click("#view-provinces");
       const { width, height } = p.viewportSize();
       if (width >= DESKTOP) {
         // Desktop: the results pane stays beside the editor while it scrolls.

@@ -71,7 +71,9 @@ import { retirementEditor } from "./retirement-editor.ts";
 import {
   normalizeSurvivorAllowance,
   normalizeTerritorialRelief,
+  type ResultsView,
   readScenario,
+  resultsViewOf,
   scenarioHash,
   TERRITORIAL_RELIEF_OPTIONS,
   territorialReliefDefaults,
@@ -189,7 +191,7 @@ let metric: Metric = "pct",
   adults = 1,
   kids = 0,
   under6 = 0; // under6: children under 6, out of kids
-let historyOpen = false;
+let resultsView: ResultsView = "nationwide";
 let historyMode: HistoryMode = "real";
 // homeValue and rent keep what was typed in each; tenure picks which one the engine sees (ownedValue, rentPaid).
 let homeValue = 0,
@@ -603,7 +605,7 @@ function cleanPerson(o: unknown): Person {
 try {
   const s = initialState;
   if (s.v === 3) {
-    if (typeof s.historyOpen === "boolean") historyOpen = s.historyOpen;
+    resultsView = resultsViewOf(s);
     if (s.historyMode === "nominal") historyMode = "nominal";
     if (Array.isArray(s.people) && s.people.length) people = s.people.slice(0, 2).map(cleanPerson);
     portfolios = normalizePortfolios(s.portfolios, people.length, PORTFOLIO); // absent in older saves: the manual view
@@ -675,7 +677,7 @@ function scenarioState() {
   return {
     v: 3,
     year: YEAR,
-    historyOpen,
+    resultsView,
     historyMode,
     people,
     portfolios: normalizePortfolios(portfolios, people.length, PORTFOLIO),
@@ -802,12 +804,11 @@ const provOptions = (skip: string) =>
     .join("");
 const homeSel = $<HTMLSelectElement>("home");
 const destSel = $<HTMLSelectElement>("dest");
-const compareDest = $<HTMLSelectElement>("compare-dest");
 function fillSelects() {
   homeSel.innerHTML = provOptions("");
   homeSel.value = home;
-  destSel.innerHTML = compareDest.innerHTML = provOptions(home);
-  destSel.value = compareDest.value = dest;
+  destSel.innerHTML = provOptions(home);
+  destSel.value = dest;
 }
 // Build columns once
 // Safari drops list semantics from a <ul> with list-style: none unless the role is explicit
@@ -1320,18 +1321,23 @@ async function renderPage(revision: number) {
   publicPensions.sync();
   paintCg();
   setProvinceFlag($<HTMLImageElement>("home-flag"), home);
-  setProvinceFlag($<HTMLImageElement>("cmp-home-flag"), home);
   setProvinceFlag($<HTMLImageElement>("dest-flag"), dest);
+  const historyOpen = resultsView === "history";
+  const nationwide = resultsView === "nationwide";
   const homeContainer = $(historyOpen ? "history-home" : "benchmark-home");
   if ($("home-picker").parentElement !== homeContainer) homeContainer.prepend($("home-picker"));
-  chartOptions.hidden = historyOpen;
+  $("single-year-header").hidden = historyOpen;
+  qs($("single-year-header"), ".chart-heading").hidden = !nationwide;
+  $("home-score").hidden = $("dest-score").hidden = !nationwide;
+  $("cmp-eyebrow").hidden = resultsView !== "detail";
   $("history-view").hidden = !historyOpen;
-  $("province-view").hidden = historyOpen;
-  $("detail").hidden = historyOpen;
+  $("province-view").hidden = !nationwide;
+  $("detail").hidden = resultsView !== "detail";
   $("notes").hidden = historyOpen;
   yearSelect.disabled = historyOpen;
-  $("view-provinces").setAttribute("aria-pressed", String(!historyOpen));
+  $("view-provinces").setAttribute("aria-pressed", String(nationwide));
   $("view-history").setAttribute("aria-pressed", String(historyOpen));
+  $("view-detail").setAttribute("aria-pressed", String(resultsView === "detail"));
   $("history-real").setAttribute("aria-pressed", String(historyMode === "real"));
   $("history-nominal").setAttribute("aria-pressed", String(historyMode === "nominal"));
   // Ask the engine for effective adults, including a spouse with no separate income entry, and for age counts.
@@ -1682,7 +1688,11 @@ async function renderPage(revision: number) {
   $("dest-score").textContent = benchmark(rowFor(res, dest).r);
   $("pin-scores").textContent = `${home} ${benchmark(H.r)} · ${dest} ${benchmark(rowFor(res, dest).r)}`;
   const exclusions = creditExceptions();
-  const noticeAnchor = historyOpen ? $("history-home") : qs($("results"), ".plot-tools");
+  const noticeAnchor = historyOpen
+    ? $("history-home")
+    : nationwide
+      ? qs($("results"), ".plot-tools")
+      : $("single-year-header");
   if (noticeAnchor.nextElementSibling !== $("credit-notice")) noticeAnchor.after($("credit-notice"));
   $("credit-notice").textContent = exclusions;
   $("credit-notice").hidden = !exclusions;
@@ -1778,7 +1788,7 @@ function renderRetirement(H: Row) {
   status.hidden = !status.textContent;
   const gate = $("retirement-gate");
   gate.textContent = retirementGate(retirements, Y, retirementYears(Object.values(years)), ["you", "your partner"]);
-  gate.hidden = historyOpen || !gate.textContent;
+  gate.hidden = resultsView === "history" || !gate.textContent;
 }
 
 function renderDrivingInputs() {
@@ -1885,7 +1895,6 @@ function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVi
   const lowest = [...order].sort((a, b) => a.r.total - b.r.total)[0];
   const who = hh ? "your household" : "you";
   $("cmp-eyebrow").textContent = `Compare · ${hh ? "household " : ""}${money(hr.cash)} total income`;
-  $("cmp-home").textContent = H.p.n;
 
   const headline =
     Math.abs(delta) < 0.5
@@ -2030,17 +2039,19 @@ function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVi
   }
 
   const V = view === "dest" ? D : H;
+  const provinceHeader = (p: ProvView) =>
+    `<th scope="col" class="r" aria-label="${p.n}"><span class="province-name">${p.n}</span><span class="province-code">${p.c}</span></th>`;
   $("detail-body").innerHTML = `
     <div style="display:grid;gap:6px">
-      <p class="headline">${headline}</p>
+      <h2 class="headline">${headline}</h2>
       <p class="result-summary">${sub}</p>
     </div>
     <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th scope="col">Tax or benefit</th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
+      <thead><tr><th scope="col">Tax or benefit</th>${provinceHeader(H.p)}${provinceHeader(D.p)}<th scope="col" class="r">Difference</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <div class="views">
-      <h4>Income tax detail${two ? ` for ${active ? "Partner" : "you"}` : ""}${spouseNote ? comparisonInfo("spouse and dependant amounts", spouseNote) : ""}</h4>
+      <h3>Income tax detail${two ? ` for ${active ? "Partner" : "you"}` : ""}${spouseNote ? comparisonInfo("spouse and dependant amounts", spouseNote) : ""}</h3>
       <fieldset class="seg" aria-label="Province for income tax detail">
         <button type="button" data-view="home" aria-pressed="${view !== "dest"}">${H.p.n}</button>
         <button type="button" data-view="dest" aria-pressed="${view === "dest"}">${D.p.n}</button>
@@ -2948,11 +2959,7 @@ homeSel.addEventListener("change", () => {
   render();
 });
 destSel.addEventListener("change", () => {
-  dest = compareDest.value = destSel.value;
-  render();
-});
-compareDest.addEventListener("change", () => {
-  dest = destSel.value = compareDest.value;
+  dest = destSel.value;
   render();
 });
 $("detail-body").addEventListener("click", e => {
@@ -2965,11 +2972,15 @@ syncAll();
 syncSpend();
 syncHome();
 $("view-provinces").addEventListener("click", () => {
-  historyOpen = false;
+  resultsView = "nationwide";
   render();
 });
 $("view-history").addEventListener("click", () => {
-  historyOpen = true;
+  resultsView = "history";
+  render();
+});
+$("view-detail").addEventListener("click", () => {
+  resultsView = "detail";
   render();
 });
 $("history-real").addEventListener("click", () => {

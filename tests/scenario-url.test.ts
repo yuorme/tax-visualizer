@@ -25,6 +25,24 @@ test("default links omit defaults but identify a scenario and pin the tax year",
   assert.equal(readScenario("#s=1&year=2026", future)?.year, 2026);
 });
 
+test("results views migrate legacy history links independently of the selected income tax ledger", () => {
+  for (const [hash, resultsView] of [
+    ["", "nationwide"],
+    ["&historyOpen=false", "nationwide"],
+    ["&historyOpen=true", "history"],
+    ["&historyOpen=%22true%22", "nationwide"],
+    ["&resultsView=%22detail%22&historyOpen=true", "detail"],
+    ["&resultsView=%22nationwide%22&historyOpen=true", "nationwide"],
+    ["&resultsView=%22unknown%22", "nationwide"],
+  ]) {
+    const state = readScenario(`#s=1&view=%22dest%22${hash}`, context);
+    assert.deepEqual(state, { ...scenarioDefaults(context), view: "dest", resultsView });
+    const migrated = scenarioHash(state, context);
+    assert.ok(!migrated.includes("historyOpen"));
+    assert.deepEqual(readScenario(migrated, context), state);
+  }
+});
+
 test("all scenario inputs round-trip including explicit zeros, retained fields and invalid childcare drafts", () => {
   const care = new ChildcareModel();
   care.setChildCount(2);
@@ -42,7 +60,7 @@ test("all scenario inputs round-trip including explicit zeros, retained fields a
   care.state.claims = [5000, 1000];
   const state = {
     ...scenarioDefaults(context, 2025),
-    historyOpen: true,
+    resultsView: "history",
     historyMode: "nominal",
     people: [
       { ...blank(40000), oth: 1234, cg: -3000, ed: 500, nd: 600, fd: 700, ded: 800, rrsp: 900, fhsa: 1000 },

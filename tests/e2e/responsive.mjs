@@ -38,6 +38,7 @@ async function comparisonScenario(p, overrides = {}) {
           homeValue: 750000,
           tenure: "own",
           view: "home",
+          resultsView: "detail",
           ...overrides,
         }),
       );
@@ -217,7 +218,7 @@ export const COMPARISON_STEPS = [
       await expectComparisonTip(p, "taxable income", /Quebec taxable income is .*deduction for workers/);
       await p.click('.person[data-i="1"]');
       assert.equal(await p.getByRole("button", { name: "About taxable income", exact: true }).count(), 0);
-      assert.match(await p.textContent("#detail-body .views h4"), /Partner/);
+      assert.match(await p.textContent("#detail-body .views h3"), /Partner/);
       await p.click('.person[data-i="0"]');
       await expectComparisonTip(p, "taxable income", /You: taxable income/);
     },
@@ -288,13 +289,107 @@ export const COMPARISON_STEPS = [
   ]),
 ];
 
+export const detailedComparisonStep = [
+  "comparison: three views share a destination and restore the detailed ledgers",
+  async p => {
+    await comparisonScenario(p, {
+      resultsView: "nationwide",
+      home: "NL",
+      people: [{ ord: 99_999_999 }],
+      useCredits: false,
+    });
+    const buttons = p.getByRole("group", { name: "Comparison view" }).getByRole("button");
+    assert.deepEqual(await buttons.allTextContents(), ["Nationwide", "Over time", "Detailed Comparison"]);
+    const surfaces = ["#province-view", "#history-view", "#detail"];
+    async function expectView(index) {
+      for (const [i, selector] of surfaces.entries()) {
+        assert.equal(await buttons.nth(i).getAttribute("aria-pressed"), String(i === index));
+        assert.equal(await p.locator(`#results ${selector}`).isVisible(), i === index);
+      }
+      assert.equal(await p.locator("footer#notes").isVisible(), index !== 1);
+      assert.equal(await p.locator("#tax-year").isDisabled(), index === 1);
+      assert.equal(await p.locator("#credit-notice").isVisible(), true);
+    }
+    await expectView(0);
+    await p.selectOption("#dest", "NT");
+    const destFlag = await p.getAttribute("#dest-flag", "src");
+    await buttons.nth(2).click();
+    await expectView(2);
+    assert.equal(await p.inputValue("#dest"), "NT");
+    assert.equal(await p.getAttribute("#dest-flag", "src"), destFlag);
+    const names = ["Newfoundland and Labrador", "Northwest Territories"];
+    const table = p.locator("table.cmp");
+    const head = table.locator("thead");
+    const compact = await table.evaluate(el => el.clientWidth <= 460);
+    for (const name of names) assert.ok(await head.getByRole("columnheader", { name, exact: true }).isVisible(), name);
+    assert.deepEqual(await head.getByRole("columnheader").allInnerTexts(), [
+      "TAX OR BENEFIT",
+      ...(compact ? ["NL", "NT"] : names.map(name => name.toUpperCase())),
+      "DIFFERENCE",
+    ]);
+    const householdLines = await table.getByRole("cell", { name: "Household net tax", exact: true }).evaluate(cell => {
+      const word = document.createRange();
+      word.setStart(cell.firstChild, 0);
+      word.setEnd(cell.firstChild, "Household".length);
+      return word.getClientRects().length;
+    });
+    assert.equal(householdLines, 1, "Household fits on one line at high incomes");
+    const toggle = await buttons.evaluateAll(items =>
+      items.map(b => {
+        const range = document.createRange();
+        range.selectNodeContents(b);
+        return { top: b.offsetTop, lines: range.getClientRects().length };
+      }),
+    );
+    assert.ok(
+      toggle.every(b => b.top === toggle[0].top && b.lines === 1),
+      "all three full labels fit on one line",
+    );
+    const overflow = await p
+      .locator("#detail .cmp-wrap, #detail .ledger, .comparison-view")
+      .evaluateAll(els => els.filter(el => el.scrollWidth > el.clientWidth + 1).map(el => el.className));
+    assert.deepEqual(overflow, [], "the switch and tables fit inside the panel");
+    assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
+
+    await p.selectOption("#dest", "BC");
+    await p.click('[data-view="dest"]');
+    const amounts = await p.locator("#detail table tr").allTextContents();
+    await p.evaluate(() => localStorage.clear());
+    await p.reload();
+    await settle(p);
+    await expectView(2);
+    assert.equal(await p.inputValue("#dest"), "BC");
+    assert.equal(await p.getAttribute('[data-view="dest"]', "aria-pressed"), "true");
+    assert.deepEqual(await p.locator("#detail table tr").allTextContents(), amounts);
+    await buttons.nth(0).click();
+    assert.equal(await p.inputValue("#dest"), "BC");
+    assert.equal(await p.locator("#col-BC.is-dest").count(), 1);
+    await buttons.nth(1).click();
+    await expectView(1);
+    await p.selectOption("#home", "BC");
+    await buttons.nth(0).click();
+    await expectView(0);
+    assert.equal(await p.inputValue("#dest"), "AB", "changing home in history keeps the pair distinct");
+    assert.equal(await p.locator("#col-AB.is-dest").count(), 1);
+    await buttons.nth(2).click();
+    assert.equal(await p.inputValue("#dest"), "AB");
+    assert.match(await p.textContent("#detail .headline"), /Alberta/);
+    await p.evaluate(() => history.replaceState(null, "", "#s=1&historyOpen=true&view=%22dest%22&useCredits=false"));
+    await p.reload();
+    await settle(p);
+    await expectView(1);
+    await buttons.nth(2).click();
+    assert.equal(await p.getAttribute('[data-view="dest"]', "aria-pressed"), "true");
+  },
+];
+
 export const RESPONSIVE_STEPS = [
   [
     "layout: flags fit selectors and heading, with chart flags only on wide screens",
     async p => {
       await p.selectOption("#home", "NL");
       await p.selectOption("#dest", "NT");
-      for (const selector of ["#home-flag", "#cmp-home-flag", "#dest-flag"]) {
+      for (const selector of ["#home-flag", "#dest-flag"]) {
         assert.equal(await p.locator(selector).isVisible(), true);
         assert.equal(await p.locator(selector).evaluate(el => el.complete && el.naturalWidth > 0), true);
       }
@@ -486,6 +581,8 @@ export const RESPONSIVE_STEPS = [
       if (!(await p.$eval("#chart-key", el => el.open))) await p.click("#chart-key > summary");
       await scan();
       await p.click("#chart-key > summary");
+      await p.click("#view-detail");
+      await scan();
       await p.click("#view-history");
       await scan();
       // Every bundled year has Driving, so set the attribute app.ts sets for a year without it. The last tab then
@@ -511,6 +608,17 @@ export const RESPONSIVE_STEPS = [
   [
     "layout: all income tax ledger columns fit without scrolling",
     async p => {
+      await comparisonScenario(p, { home: "NL", dest: "NT", people: [{ ord: 75_000 }, { ord: 45_000 }] });
+      const wrapped = await p.locator(".bracket-ledger td.r").evaluateAll(cells =>
+        cells
+          .filter(cell => {
+            const amount = document.createRange();
+            amount.selectNodeContents(cell);
+            return amount.getClientRects().length > 1;
+          })
+          .map(cell => cell.textContent),
+      );
+      assert.deepEqual(wrapped, [], "each bracket ledger amount fits on one line, including its sign");
       await comparisonScenario(p, { people: [{ ord: 99_999_999 }] });
       const ledgers = p.locator(".ledgers > .ledger");
       const problems = [];
