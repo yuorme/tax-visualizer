@@ -608,6 +608,17 @@ export const RESPONSIVE_STEPS = [
   [
     "layout: all income tax ledger columns fit without scrolling",
     async p => {
+      await comparisonScenario(p, { home: "NL", dest: "NT", people: [{ ord: 75_000 }, { ord: 45_000 }] });
+      const wrapped = await p.locator(".bracket-ledger td.r").evaluateAll(cells =>
+        cells
+          .filter(cell => {
+            const amount = document.createRange();
+            amount.selectNodeContents(cell);
+            return amount.getClientRects().length > 1;
+          })
+          .map(cell => cell.textContent),
+      );
+      assert.deepEqual(wrapped, [], "each bracket ledger amount fits on one line, including its sign");
       await comparisonScenario(p, { people: [{ ord: 99_999_999 }] });
       const ledgers = p.locator(".ledgers > .ledger");
       const problems = [];

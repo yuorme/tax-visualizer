@@ -541,7 +541,8 @@ td.r,
 th.r {
   text-align: right;
 }
-.cred-list td.r {
+.cred-list td.r,
+.bracket-ledger td.r {
   white-space: nowrap;
 }
 .inc-slider {
