@@ -270,3 +270,15 @@ The first final smoke run timed out while locating `table.cmp` after a 375 px to
 `tests/e2e/responsive.mjs:215`. The build uses only `loadCanadaBuild`; this branch does not change its UI,
 build or smoke code. The unchanged responsive shard then passed: six pages, 145 states, 28 contrast scans
 and four full axe scans. The complete check was rerun, without changing any assertion or tolerance.
+
+Final `fnm exec --using=26 npm run check` passed: lint, typecheck, 12,849 tests, build, inventory and smoke.
+Browser coverage was 38 pages, 321 states, 28 contrast scans and four full axe scans, including 375/430 px
+and desktop, light/dark; smoke completed in 288.4 seconds. All 26 derivation CLI invocations passed.
+The latest 17 regional tests, typecheck and Markdown checks passed again after assigning Warren's school
+levy consistently to county; its combined local default remained 1.7295051166332094%.
+Evidence compaction in AL/AR was checked to preserve identical parsed values while keeping YAML alias groups
+below the loader's safety limit. The required Canadian year-diff was rerun with the same unchanged output.
+
+Handoff: all eight jurisdiction checkpoints are pushed on `feat/418-us-data-south-central`, with Texas first.
+Draft PR [#443](https://github.com/yuorme/tax-visualizer/pull/443) uses `Refs #418`, remains for review only,
+and leaves national integration/source-registry consolidation to #414. Independent Astra `high` review is pending.
