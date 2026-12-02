@@ -22,13 +22,14 @@ new formula IDs, validate their specific parameter shapes, and test their behavi
   marginal lower bound, rate and published cumulative tax at that bound; the final row has no upper bound.
 - `us-federal-eitc-v1`, `us-federal-child-credits-v1`, `us-federal-savers-credit-v1`: federal credits with separate
   refundability, income definitions, eligibility, boundaries and caps. EITC categories are zero, one, two, three-plus.
+  Separate CTC/ACTC, ODC and EITC identification groups prevent one credit's SSN test from denying another credit.
 - `us-federal-amt-v1`: exemption, phaseout and taxable-excess rates. No standard deduction or SALT deduction;
   section 68 does not apply to AMT. The rate breakpoint applies after the exemption.
 - `us-federal-itemized-deductions-v1`: income/sales SALT election, property taxes, MAGI cap phase-down, medical and
   charitable floors, nonitemizer cash charity and the exact section 68 limitation. Entered mortgage interest is
   already eligible interest; acquisition-debt caps describe qualification, never a cap on interest dollars.
   Charity inputs mean eligible current-year cash gifts to qualifying public charities, without carryovers.
-- `us-federal-table-layout-v1`: explicitly provisional draft tax/EITC lookup layout, **not a full table copy**.
+- `us-federal-table-layout-v1`: provisional draft lookup layout and selected examples, **not a full table copy**.
   P5 must verify lookup generation or use actual cells, especially bracket crossings and final partial EITC rows.
 - `us-federal-retirement-deferrals-v1`, `us-federal-section125-v1`: combined traditional/Roth deferral limits,
   catch-up rules and separate wage-base treatment. The health FSA limit does not cap health-insurance premiums.
@@ -50,13 +51,16 @@ updates did not edit the shared, unowned index. This collection's index is `data
 | IRS Rev. Proc. 2025-32, section 4.01, .05, .06, .10, .14, .15 | Enacted 2026 brackets, CTC/EITC/AMT, deductions, FSA |
 | IRS Notice 2025-67, pages 1–2 | Deferral/catch-up limits, including the $150,000 prior-year Roth test |
 | Final 2026 Schedule 8812, parts I–II | Child/other-dependent credits, phaseout rounding, ACTC and payroll alternative |
+| Final 2025 Schedule 8812 instructions, page 1; 2026 draft, printed page 1 | Distinct CTC/ACTC and ODC TIN rules |
+| IRS EITC eligibility, Valid Social Security number | Both joint filers and each child counted need qualifying SSNs |
 | Final 2026 Form 8880 and instructions | Saver credit percentages, inclusive AGI bands, eligibility, distribution reduction |
 | IRS 2026 Publication 15, pages 1–2; Additional Medicare Q&A | $184,500 wage base, 6.2%, 1.45%, 0.9%, filing-unit thresholds |
 | IRS 2026 Publication 15-B, pages 1–9; Topic 424 | Qualifying health exclusions and traditional versus Roth wage treatment |
 | 26 USC 24, 32, 55, 56, 68, 163, 164, 170, 213 | Current statutory rule shapes and unindexed parameters |
 | IRS SALT correction to 2026 Form 1040-ES | Correct $40,400 cap, $505,000 MAGI start and $10,000 floor |
 | IRS 2026 Publication 505, pages 2, 35–37 | Charity routes and itemized worksheet comparison |
-| November 24, 2026 draft Form 1040 instructions | Provisional lookup layout only; source status is draft |
+| November 24, 2026 draft Form 1040 instructions | Provisional lookup layout and selected examples; status is draft |
+| Draft 2026 Schedule 3-A, parts I–II | Refunded-credit portion and citizenship/qualified-alien eligibility for P5 |
 | KFF 2026 survey, Summary of Findings, page 3 | Annual employee premiums: $1,672 single and $7,471 family |
 | EIA gasoline-tax FAQ, January 2026 table and footnote | 18.40 cents per US gallon, including 0.1-cent LUST fee |
 | NIST Handbook 44 (2023), Appendix C | Exact 1.609344 km/mile and 3.785411784 L/US gallon |
@@ -66,6 +70,18 @@ The current Code extracts are authoritative OLRC text through Public Law 119-134
 OBBBA amendments; no old expiring TCJA rule or pre-enactment 2026 projection is substituted. Fixed statutory
 rates remain published, not carried-forward guesses. Monetary unit conversions (cents to dollars) and percent
 to fraction normalization are exact and do not create estimates.
+
+The final Schedule 8812 instructions explain the identification rules enacted in 2025, still applicable in 2026
+under current 26 USC 24(e), (h)(7); the 2026 draft independently confirms them. The final instructions are indexed
+as vintage 2025, not represented as a final 2026 publication. These are confirmed statutory rules, not projected
+or guessed carry-forward amounts. Draft instructions corroborate the rules but do not supply their final evidence.
+
+For **ODC**, each filer may use a timely SSN or ITIN, including two ITINs on a joint return; the dependent may
+use a timely SSN, ITIN or ATIN. For **CTC/ACTC**, a single filer needs a qualifying SSN; at least one joint filer
+needs a qualifying SSN and the other needs a timely SSN or ITIN. The child counted needs a qualifying SSN.
+For **EITC**, both joint filers and every child counted need qualifying SSNs. A qualifying SSN is valid for
+employment and timely. A timely ITIN/ATIN application resulting in issuance counts as timely under the ODC
+instructions. These distinct rules are sourced in the child-credit and EITC program evidence and reference tests.
 
 SSA's wage-base table independently confirms $184,500 for 2026:
 [SSA contribution and benefit base](https://www.ssa.gov/oact/cola/cbb.html).
@@ -89,7 +105,8 @@ is explicitly a product assumption, not a government claim that households contr
   unreimbursed medical expenses initialize at zero by the approved plan, not by statistical inference.
 - **Draft lookup layout:** all numbers in the table-layout program are estimated with a derivation, and its
   source is marked draft. The $100,000 tax-table ceiling, low-income rows, $25/$50 tax bands and $50 EITC bands
-  are transcribed from the draft. Published enacted bracket/credit amounts retain independent final evidence.
+  are transcribed from the draft, alongside the joint $2,543 example and final three-child joint EITC partial row.
+  Published enacted bracket/credit amounts retain independent final evidence.
 
 The orchestrator resolved the missing retirement eligibility/history inputs without a contract change in
 [P5 issue #422](https://github.com/yuorme/tax-visualizer/issues/422#issuecomment-7350028979): assume adults are not
@@ -98,6 +115,16 @@ Roth catch-up test, use current-year wages from that employer as a proxy for pri
 The test is strictly **greater than $150,000**, not greater than or equal. The published threshold and rates
 are not estimates; the runtime wage-history substitution is. P5 owns implementation, verification and tooltip
 coverage for both assumptions. No other contract extension is requested in this collection.
+
+**Schedule 3-A refund eligibility:** the draft separates credits used against tax from the portion refunded as
+a federal public benefit. Its line 8 asks whether the taxpayer or spouse is a U.S. citizen, U.S. national or
+qualified alien; this status is distinct from having an SSN or ITIN and is absent from the household contract.
+The orchestrator's fix-round decision for #422 is to assume adults are **U.S. citizens or qualified aliens**
+(the common case). P5 must document this assumption and verify final Schedule 3-A and Form 1040 refund lines
+before treating the refunded portion as available. Keep liability offsets and cash refunds distinct and reconcile
+each credit once. The common-case assumption resolves this collection's status-input question without a contract
+change; it is not a claim that a qualifying SSN proves refund-status eligibility. Schedule 3-A remains draft,
+and no refund-status assumption or proxy is labelled published in the parameter data.
 
 ## Independent checks
 
@@ -122,6 +149,16 @@ fixtures do not claim engine coverage or publication eligibility, and no snapsho
   $100,000 otherwise allowed itemized deductions, section 68 reduces by $59,400 × 2/37 = $3,210.8108108.
   The statute's exact ratio is used, not Publication 505's estimated-tax worksheet approximation of 5.4%.
 - 10,000 miles at 9 L/100 km gives 382.6293366872448 US gallons and federal gasoline tax of $70.40 rounded.
+- Identification fixtures cover one/two ITIN filers, either joint filer supplying the qualifying SSN, two joint
+  qualifying SSNs, non-employment SSNs, dependent ITIN/ATIN and late/missing TINs. A single ITIN filer and eligible
+  older dependent retain ODC eligibility; two joint ITIN filers retain ODC but cannot satisfy CTC/ACTC or EITC.
+- Draft published tax lookup rows preserve $0/$1/$2 low rows, $25 bands below $3,000 and $50 bands thereafter,
+  with examples on both sides of their boundaries. Joint taxable income $25,300–$25,349 has $2,543 tax.
+  The printed page 64 EITC footnote pays $5 on joint three-child income $70,200–$70,243 and zero at $70,244.
+  These values are publisher transcriptions, not values inferred from a continuous EITC formula. Tests assert
+  stored boundaries and sample row amounts, retaining the lookup examples for P5.
+  A temporary $25-to-$250 band-width mutation fails the new boundary assertion; original bytes were restored
+  before the complete validation run. Existing worksheet expectations remain unchanged.
 
 The existing P3a suite was run unchanged: all five derivation CLIs rerun identically across timezones and
 validate merged fixture fragments, with all 29 tests passing. Those regional synthetic examples were not copied
@@ -130,7 +167,7 @@ into federal production data; no federal default requires the local, ACS, FHWA o
 ## Validation and remaining work
 
 Validation commands use `fnm exec --using=26`. Exact dependencies were installed with `npm ci`.
-The 18 new federal reference/data tests pass, and the production loader accepts the federal-only collection.
+The 23 federal reference/data tests pass, and the production loader accepts the federal-only collection.
 Full `npm run check` results are recorded in the draft pull request after the final edits.
 
 `npm run year-diff -- 2026 --data data/us` reports `no other year to compare 2026 with` (exit 1), as expected:
@@ -139,5 +176,6 @@ the Canadian year directory would audit unrelated data and would not validate th
 
 Final 2026 Form 1040 tax/EITC lookup tables are not yet final in the checked IRS publications. Refresh or
 verify the draft layout against the final edition in P5; full lookup cells are outside this parameter-only
-round. Regional source indexes and references, pilot assembly, integrated goldens and cold review remain
+round. P5 also verifies final Schedule 3-A refund eligibility under the documented common-case assumption.
+Regional source indexes and references, pilot assembly, integrated goldens and cold review remain
 with the orchestrator's later #414 rounds. No jurisdiction data, Canadian baselines or contract files changed.

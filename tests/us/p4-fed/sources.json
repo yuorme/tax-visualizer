@@ -110,5 +110,21 @@
   "p4-fed-nrcan": {
     "path": "docs/verification/2026/sources/nrcan-passenger-transportation-variables.txt",
     "sha256": "54c4ecac9f27d299b6c315a98fc83561c3e90dcd73ba4681ba793133ab255d1a"
+  },
+  "p4-fed-irs-8812-instructions": {
+    "path": "docs/verification/2026/sources/p4-fed-irs-8812-instructions.txt",
+    "sha256": "561607073497225452f135387807e08991b20c255f8a1ddee2fa4ba939a8104a"
+  },
+  "p4-fed-irs-8812-draft-instructions": {
+    "path": "docs/verification/2026/sources/p4-fed-irs-8812-draft-instructions.txt",
+    "sha256": "9ae2b5a11bcc0c4e112010ee18e66fe504352401eb3bd1523d9d216c0609ca23"
+  },
+  "p4-fed-irs-eitc-eligibility": {
+    "path": "docs/verification/2026/sources/p4-fed-irs-eitc-eligibility.txt",
+    "sha256": "69af6dbf652e5b7d9b2eb051887544f6d3048e23f06f6f36781fac5747687cea"
+  },
+  "p4-fed-irs-schedule3a-draft": {
+    "path": "docs/verification/2026/sources/p4-fed-irs-schedule3a-draft.txt",
+    "sha256": "6d2bf5af5caa455e7ca72281d4410aa7a830f72b28f25d1ae689e8cd52a482cd"
   }
 }

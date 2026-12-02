@@ -1,4 +1,32 @@
 # Federal source index only; regional source registries will be joined during later assembly.
+p4-fed-irs-8812-instructions:
+  label: Instructions for Schedule 8812 (Form 1040), taxpayer and dependent identification rules
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-prior/i1040s8--2025.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-8812-draft-instructions:
+  label: Draft 2026 Instructions for Schedule 8812 (Form 1040), identification rules
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040s8--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
+p4-fed-irs-eitc-eligibility:
+  label: Who qualifies for the Earned Income Tax Credit (EITC), valid Social Security number
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
+p4-fed-irs-schedule3a-draft:
+  label: Draft 2026 Schedule 3-A (Form 1040), Federal Public Benefit
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: draft
 p4-fed-eia-gasoline:
   label: U.S. Energy Information Administration - EIA - Independent Statistics and Analysis
   publisher: U.S. Energy Information Administration
@@ -84,8 +112,7 @@ p4-fed-irs-p505:
   retrievedOn: 2026-12-02
   publicationStatus: final
 p4-fed-irs-retirement:
-  label: WASHINGTON    The Internal Revenue Service today announced cost of living adjustments applicable to dollar
-    limitations for pen
+  label: "IRS Notice 2025-67: 2026 Amounts Relating to Retirement Plans and IRAs, as Adjusted for Changes in Cost-of-Living"
   publisher: Internal Revenue Service
   url: https://www.irs.gov/pub/irs-drop/n-25-67.pdf
   vintage: "2026"

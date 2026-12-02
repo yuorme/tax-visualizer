@@ -135,6 +135,7 @@ incomeTax:
         sources:
           - p4-fed-irs-inflation
           - p4-fed-usc-32
+          - p4-fed-irs-eitc-eligibility
         vintage: "2026"
         basis: published
         estimated: false
@@ -160,6 +161,12 @@ incomeTax:
         earned-income-base: Income-tax wages after qualifying Section 125 premiums and traditional 401(k) deferrals;
           designated Roth deferrals remain included.
         refundability: refundable
+        identification:
+          fields:
+            single-filer: qualifying-ssn
+            joint-filers: each-qualifying-ssn
+            qualifying-child: qualifying-ssn
+            qualifying-ssn-definition: Valid for employment and issued on or before the return due date, including extensions.
         categories:
           - fields:
               qualifying-children:
@@ -312,6 +319,7 @@ incomeTax:
           - p4-fed-irs-ctc
           - p4-fed-irs-inflation
           - p4-fed-usc-24
+          - p4-fed-irs-8812-instructions
         vintage: "2026"
         basis: published
         estimated: false
@@ -335,8 +343,20 @@ incomeTax:
         payroll-alternative: For three or more qualifying children, compare the earned-income route with eligible employee
           Social Security/Medicare contributions less EITC; cap ACTC by unused phased credit and the refundable
           per-child ceiling. Other-dependent credit is not refundable.
-        adult-ssn-rule: Taxpayer must have required SSN; for a joint return at least one spouse must have required SSN and
-          the other an SSN or ITIN.
+        ctc-actc-identification:
+          fields:
+            single-filer: qualifying-ssn
+            joint-filers: at-least-one-qualifying-ssn-and-each-ssn-or-itin
+            qualifying-child: qualifying-ssn
+            qualifying-ssn-definition: Valid for employment and issued by the return due date, including extensions.
+            other-joint-filer-timing: SSN or ITIN issued by the return due date, including extensions.
+        odc-identification:
+          fields:
+            single-filer: ssn-or-itin
+            joint-filers: each-ssn-or-itin
+            dependent: ssn-or-itin-or-atin
+            timing: TIN issued by the return due date, including extensions; a timely ITIN or ATIN application that results
+              in issuance counts as timely. Both joint filers may use ITINs; employment-valid SSNs are not required.
     - id: federal-savers-credit
       program: us-federal-savers-credit-v1
       stage: federal-income
@@ -561,8 +581,8 @@ incomeTax:
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Provisional layout transcribed from the November 24, 2026 draft Form 1040 instructions, printed pages
-          53 and 72-73; replace or verify against final 2026 instructions. This is layout metadata, not a full
+        derivation: Provisional layout and selected examples transcribed from the November 24, 2026 draft Form 1040
+          instructions, printed pages 53, 64 and 72-73; replace or verify against final 2026 instructions. This is not a full
           lookup-table transcription.
       filingStatuses: *a2
       params:
@@ -590,7 +610,21 @@ incomeTax:
               income-through-exclusive: { status: available, value: 100000, unit: USD/year, evidence: *a9 }
               band-width: { status: available, value: 50, unit: USD/year, evidence: *a9 }
         eitc-table-band-width: { status: available, value: 50, unit: USD/year, evidence: *a9 }
-        implementation-note: Layout only. Use the actual IRS table values or independently verify any table-generation
+        regular-tax-table-example:
+          fields:
+            filing-status: married-filing-jointly
+            income-from: { status: available, value: 25300, unit: USD/year, evidence: *a9 }
+            income-through-exclusive: { status: available, value: 25350, unit: USD/year, evidence: *a9 }
+            tax: { status: available, value: 2543, unit: USD/year, evidence: *a9 }
+        eitc-final-partial-row:
+          fields:
+            filing-status: married-filing-jointly
+            qualifying-children: { status: available, value: 3, unit: count, evidence: *a9 }
+            income-from: { status: available, value: 70200, unit: USD/year, evidence: *a9 }
+            income-through-exclusive: { status: available, value: 70244, unit: USD/year, evidence: *a9 }
+            credit: { status: available, value: 5, unit: USD/year, evidence: *a9 }
+            at-or-above-through: zero-credit
+        implementation-note: Layout and selected examples only. Use actual IRS table values or independently verify any table-generation
           formula, including the final partial EITC rows and bracket-crossing rows; continuous schedules alone do
           not equal filed-return lookup amounts.
     - id: federal-retirement-deferrals
@@ -616,8 +650,7 @@ incomeTax:
         higher-catch-up-maximum-age: { status: available, value: 63, unit: years, evidence: *a10 }
         higher-catch-up-limit: { status: available, value: 11250, unit: USD/year, evidence: *a10 }
         roth-catch-up-wage-threshold: { status: available, value: 150000, unit: USD/year, evidence: *a10 }
-        roth-catch-up-test: "Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold;
-          current-year wages proxy this fact in P5 by orchestrator decision on #422."
+        roth-catch-up-test: Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold.
         combined-limit: Traditional plus Roth elective deferrals share the limit; catch-up is additional and cannot exceed
           remaining compensation.
         traditional-income-wage-treatment: excluded

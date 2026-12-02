@@ -2,7 +2,7 @@
 // Expectations are transcribed from the publisher sources, never captured from a US engine.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { federal, value } from "../../us/p4-fed/parameters.ts";
+import { federal, parameter, value } from "../../us/p4-fed/parameters.ts";
 
 const statuses = ["single", "head-of-household", "married-filing-jointly"];
 
@@ -81,6 +81,23 @@ test("US 2026: final Schedule 8812 child, other-dependent, phaseout and ACTC par
   for (const [i, status] of statuses.entries()) {
     assert.equal(value("federal-child-credits", "phaseout-start", status), [200000, 200000, 400000][i]);
   }
+});
+
+test("US 2026: Schedule 8812 and IRS EITC rules distinguish each credit's filer/dependent identification", () => {
+  // Final Schedule 8812 instructions (2025), p. 1, and unchanged enacted 26 USC 24(h)(7), confirmed by 2026 draft.
+  // IRS Who qualifies for EITC, Valid Social Security number: both joint filers must have qualifying SSNs.
+  const ctc = (...keys: string[]) => parameter("federal-child-credits", "ctc-actc-identification", ...keys);
+  const odc = (...keys: string[]) => parameter("federal-child-credits", "odc-identification", ...keys);
+  const eitc = (...keys: string[]) => parameter("federal-eitc", "identification", ...keys);
+  assert.equal(ctc("single-filer"), "qualifying-ssn");
+  assert.equal(ctc("joint-filers"), "at-least-one-qualifying-ssn-and-each-ssn-or-itin");
+  assert.equal(ctc("qualifying-child"), "qualifying-ssn");
+  assert.equal(odc("single-filer"), "ssn-or-itin");
+  assert.equal(odc("joint-filers"), "each-ssn-or-itin");
+  assert.equal(odc("dependent"), "ssn-or-itin-or-atin");
+  assert.equal(eitc("single-filer"), "qualifying-ssn");
+  assert.equal(eitc("joint-filers"), "each-qualifying-ssn");
+  assert.equal(eitc("qualifying-child"), "qualifying-ssn");
 });
 
 test("US 2026: final Form 8880 saver credit bands and per-person contribution cap", () => {

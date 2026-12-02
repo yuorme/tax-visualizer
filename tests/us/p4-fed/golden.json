@@ -71,5 +71,70 @@
     "gasolineTaxRounded": 70.4,
     "nrcanWeightedLitresPer100Km": 9.014700692688884
   },
-  "retirement": { "ordinaryCatchupTotal": 32500, "higherCatchupTotal": 35750 }
+  "retirement": { "ordinaryCatchupTotal": 32500, "higherCatchupTotal": 35750 },
+  "identificationCases": [
+    { "credit": "odc", "adults": ["itin"], "dependent": "qualifying-ssn", "eligible": true },
+    { "credit": "ctc", "adults": ["itin"], "dependent": "qualifying-ssn", "eligible": false },
+    { "credit": "odc", "adults": ["itin", "itin"], "dependent": "itin", "eligible": true },
+    { "credit": "ctc", "adults": ["itin", "itin"], "dependent": "qualifying-ssn", "eligible": false },
+    { "credit": "actc", "adults": ["itin", "itin"], "dependent": "qualifying-ssn", "eligible": false },
+    { "credit": "ctc", "adults": ["qualifying-ssn", "itin"], "dependent": "qualifying-ssn", "eligible": true },
+    { "credit": "actc", "adults": ["itin", "qualifying-ssn"], "dependent": "qualifying-ssn", "eligible": true },
+    { "credit": "eitc", "adults": ["qualifying-ssn", "itin"], "dependent": "qualifying-ssn", "eligible": false },
+    { "credit": "eitc", "adults": ["itin", "qualifying-ssn"], "dependent": "qualifying-ssn", "eligible": false },
+    {
+      "credit": "eitc",
+      "adults": ["qualifying-ssn", "qualifying-ssn"],
+      "dependent": "qualifying-ssn",
+      "eligible": true
+    },
+    { "credit": "odc", "adults": ["non-employment-ssn", "itin"], "dependent": "atin", "eligible": true },
+    { "credit": "ctc", "adults": ["non-employment-ssn", "itin"], "dependent": "qualifying-ssn", "eligible": false },
+    {
+      "credit": "ctc",
+      "adults": ["qualifying-ssn", "non-employment-ssn"],
+      "dependent": "qualifying-ssn",
+      "eligible": true
+    },
+    {
+      "credit": "eitc",
+      "adults": ["qualifying-ssn", "non-employment-ssn"],
+      "dependent": "qualifying-ssn",
+      "eligible": false
+    },
+    { "credit": "odc", "adults": ["itin", "missing"], "dependent": "itin", "eligible": false },
+    { "credit": "odc", "adults": ["late-itin"], "dependent": "itin", "eligible": false },
+    { "credit": "ctc", "adults": ["qualifying-ssn"], "dependent": "itin", "eligible": false },
+    { "credit": "eitc", "adults": ["qualifying-ssn"], "dependent": "itin", "eligible": false },
+    { "credit": "odc", "adults": ["itin"], "dependent": "itin", "eligible": true },
+    { "credit": "ctc", "adults": ["qualifying-ssn"], "dependent": "qualifying-ssn", "eligible": true }
+  ],
+  "draftLookupCases": {
+    "source": "p4-fed-irs-draft-tables",
+    "estimated": true,
+    "jointTax": [
+      { "income": 0, "tax": 0 },
+      { "income": 4, "tax": 0 },
+      { "income": 5, "tax": 1 },
+      { "income": 14, "tax": 1 },
+      { "income": 15, "tax": 2 },
+      { "income": 24, "tax": 2 },
+      { "income": 25, "tax": 4 },
+      { "income": 49, "tax": 4 },
+      { "income": 50, "tax": 6 },
+      { "income": 74, "tax": 6 },
+      { "income": 75, "tax": 9 },
+      { "income": 2999, "tax": 299 },
+      { "income": 3000, "tax": 303 },
+      { "income": 3049, "tax": 303 },
+      { "income": 3050, "tax": 308 },
+      { "income": 25300, "tax": 2543 },
+      { "income": 25349, "tax": 2543 }
+    ],
+    "jointThreeChildEitc": [
+      { "income": 70200, "credit": 5 },
+      { "income": 70243, "credit": 5 },
+      { "income": 70244, "credit": 0 }
+    ]
+  }
 }

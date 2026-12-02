@@ -111,6 +111,131 @@ test("P4-fed CTC step rounding and Form 8880 inclusive AGI boundaries", () => {
   }
 });
 
+test("P4-fed identification cases distinguish ODC ITINs, one joint CTC/ACTC SSN and two joint EITC SSNs", () => {
+  const validTin = (id: string) => ["qualifying-ssn", "non-employment-ssn", "itin"].includes(id);
+  const qualifyingSsn = (id: string) => id === "qualifying-ssn";
+  for (const c of golden.identificationCases) {
+    const program = c.credit === "eitc" ? "federal-eitc" : "federal-child-credits";
+    const group =
+      c.credit === "eitc" ? "identification" : c.credit === "odc" ? "odc-identification" : "ctc-actc-identification";
+    const adultRule = parameter(program, group, c.adults.length === 1 ? "single-filer" : "joint-filers");
+    let adultsEligible: boolean;
+    switch (adultRule) {
+      case "qualifying-ssn":
+      case "each-qualifying-ssn":
+        adultsEligible = c.adults.every(qualifyingSsn);
+        break;
+      case "ssn-or-itin":
+      case "each-ssn-or-itin":
+        adultsEligible = c.adults.every(validTin);
+        break;
+      case "at-least-one-qualifying-ssn-and-each-ssn-or-itin":
+        adultsEligible = c.adults.some(qualifyingSsn) && c.adults.every(validTin);
+        break;
+      default:
+        throw new Error(`unrecognized identification rule ${adultRule}`);
+    }
+    const childRule = parameter(program, group, c.credit === "odc" ? "dependent" : "qualifying-child");
+    assert.ok(childRule === "qualifying-ssn" || childRule === "ssn-or-itin-or-atin");
+    const childEligible =
+      childRule === "qualifying-ssn" ? qualifyingSsn(c.dependent) : validTin(c.dependent) || c.dependent === "atin";
+    assert.equal(adultsEligible && childEligible, c.eligible, JSON.stringify(c));
+  }
+});
+
+test("P4-fed draft tax-table low rows and every band boundary retain the published $25/$50 layout", () => {
+  const at = (...keys: (string | number)[]) => value("federal-table-layout", ...keys);
+  assert.deepEqual(
+    [0, 1, 2].map(i => [
+      at("regular-tax-table-low-rows", i, "income-from"),
+      at("regular-tax-table-low-rows", i, "income-through-exclusive"),
+      at("regular-tax-table-low-rows", i, "tax"),
+    ]),
+    [
+      [0, 5, 0],
+      [5, 15, 1],
+      [15, 25, 2],
+    ],
+  );
+  assert.deepEqual(
+    [0, 1].map(i => [
+      at("regular-tax-table-bands", i, "income-from"),
+      at("regular-tax-table-bands", i, "income-through-exclusive"),
+      at("regular-tax-table-bands", i, "band-width"),
+    ]),
+    [
+      [25, 3000, 25],
+      [3000, 100000, 50],
+    ],
+  );
+  assert.equal(at("regular-tax-table-income-ceiling-exclusive"), 100000);
+  assert.equal(at("eitc-table-band-width"), 50);
+});
+
+test("P4-fed draft IRS lookup examples preserve joint $2,543 tax and the final three-child EITC $5/$0 boundary", () => {
+  const at = (...keys: (string | number)[]) => value("federal-table-layout", ...keys);
+  assert.equal(golden.draftLookupCases.estimated, true);
+  assert.equal(year.sources[golden.draftLookupCases.source].publicationStatus, "draft");
+  const example = "regular-tax-table-example";
+  assert.equal(parameter("federal-table-layout", example, "filing-status"), "married-filing-jointly");
+  assert.deepEqual(
+    [at(example, "income-from"), at(example, "income-through-exclusive"), at(example, "tax")],
+    [25300, 25350, 2543],
+  );
+  for (const c of golden.draftLookupCases.jointTax) {
+    const lowRow = [0, 1, 2].find(
+      i =>
+        c.income >= at("regular-tax-table-low-rows", i, "income-from") &&
+        c.income < at("regular-tax-table-low-rows", i, "income-through-exclusive"),
+    );
+    if (lowRow !== undefined) {
+      assert.equal(at("regular-tax-table-low-rows", lowRow, "tax"), c.tax);
+      continue;
+    }
+    const band = [0, 1].find(
+      i =>
+        c.income >= at("regular-tax-table-bands", i, "income-from") &&
+        c.income < at("regular-tax-table-bands", i, "income-through-exclusive"),
+    );
+    assert.notEqual(band, undefined);
+    const from = at("regular-tax-table-bands", band as number, "income-from");
+    const width = at("regular-tax-table-bands", band as number, "band-width");
+    const midpoint = from + Math.floor((c.income - from) / width) * width + width / 2;
+    const bracketValue = (i: number, key: string) =>
+      value("federal-ordinary-income", "schedules", "married-filing-jointly", "brackets", i, key);
+    const bracket = [6, 5, 4, 3, 2, 1, 0].find(i => midpoint >= bracketValue(i, "income-from"));
+    assert.notEqual(bracket, undefined);
+    const tax =
+      bracketValue(bracket as number, "tax-at-lower-bound") +
+      (midpoint - bracketValue(bracket as number, "income-from")) * bracketValue(bracket as number, "rate");
+    assert.equal(Math.round(tax), c.tax, `draft joint tax lookup ${c.income}`);
+  }
+  const row = "eitc-final-partial-row";
+  assert.equal(parameter("federal-table-layout", row, "filing-status"), "married-filing-jointly");
+  assert.equal(at(row, "qualifying-children"), 3);
+  assert.equal(at(row, "income-from"), 70200);
+  assert.equal(at(row, "income-through-exclusive"), 70244);
+  assert.equal(at(row, "credit"), 5);
+  assert.equal(parameter("federal-table-layout", row, "at-or-above-through"), "zero-credit");
+  assert.equal(
+    at(row, "income-through-exclusive"),
+    value("federal-eitc", "categories", 3, "phaseout-complete", "married-filing-jointly"),
+  );
+  for (const c of golden.draftLookupCases.jointThreeChildEitc) {
+    assert.ok(c.income >= at(row, "income-from"));
+    const credit = c.income < at(row, "income-through-exclusive") ? at(row, "credit") : 0;
+    assert.equal(credit, c.credit, `draft joint three-child EITC lookup ${c.income}`);
+  }
+});
+
+test("P4-fed published Roth catch-up rule retains the statutory prior-year employer wage test only", () => {
+  assert.equal(
+    parameter("federal-retirement-deferrals", "roth-catch-up-test"),
+    "Prior-calendar-year FICA wages from the plan sponsor strictly exceed the threshold.",
+  );
+  assert.doesNotMatch(JSON.stringify(parameter("federal-retirement-deferrals")), /proxy|current-year/);
+});
+
 test("P4-fed AMT taxable-excess worksheet uses the post-2025 50% exemption phaseout", () => {
   const c = golden.amt;
   const at = (key: string) => value("federal-amt", key);
