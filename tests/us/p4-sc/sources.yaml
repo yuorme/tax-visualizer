@@ -223,3 +223,59 @@ p4-sc-eitc-2020:
   vintage: "2020"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-la-reform:
+  label: "RIB 25-012: enacted flat tax, deduction and exemption reform"
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/RIB-25-012-Louisiana-Individual-Income-Tax-Reform-1.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-return:
+  label: 2025 resident instructions revised July 2026; excess medical deduction and credit inventory
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/taxforms/IT540i-WEB-2025-Revised-7-26.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-estimated:
+  label: 2026 estimated-tax worksheet and estimated standard deduction
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/taxforms/IT540ESi-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-withholding:
+  label: 2026 withholding formula, corroboration of estimated standard deduction only
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/taxforms/R-1210-1-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-constitution:
+  label: "Constitution Article VII Section 4(C): no political-subdivision income or motor-fuel tax"
+  publisher: Louisiana State Senate
+  url: https://senate.la.gov/Documents/Constitution/Article7.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-gas:
+  label: Motor fuel tax and inspection fee
+  publisher: Louisiana Department of Revenue
+  url: https://revenue.louisiana.gov/businesses/excise/motor-fuel-taxes/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-sales:
+  label: General state sales and use tax rate
+  publisher: Louisiana Department of Revenue
+  url: https://revenue.louisiana.gov/businesses/general-sales-and-use-taxes/general-sales-use-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-state-eitc:
+  label: 2026 refundable state EITC percentages
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/states-and-local-governments-with-earned-income-tax-credit
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

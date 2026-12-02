@@ -71,5 +71,20 @@
     "aggregateOwnerValue": 296939637700,
     "combinedSalesPercent": 9.06,
     "gasolinePerGallon": 0.2
+  },
+  "LA": {
+    "topWageRatePercent": 3.0,
+    "sources": ["p4-sc-la-reform"],
+    "irsFirstCell": 313,
+    "irsHeadingRate": 0.05,
+    "irs75000SingleCell": 661,
+    "impliedSpending75000Single": 13220.0,
+    "licensedDrivers": 3421652,
+    "medianOwnerValue": 231800,
+    "monthlyGrossRent": 1105,
+    "aggregateOwnerTaxes": 1921171700,
+    "aggregateOwnerValue": 347331374200,
+    "combinedSalesPercent": 10.11,
+    "gasolinePerGallon": 0.20925
   }
 }

@@ -124,6 +124,24 @@ filing unit. Current federal/OK EITC is a conservative proxy for EITC received i
 contract does not record. The wage-tax county/city zero is an estimated inventory inference.
 Gasoline is 19 cents excise plus a one-cent storage fee throughout 2026; general sales is 4.5%, combined 9.06%.
 
+### Louisiana
+
+The enacted flat tax is 3%, with no dependent exemption after the 2025 reform. DOR's 2026 estimated-tax
+worksheet supplies $12,875 single/separate and $25,750 joint/head-of-household standard deductions.
+Those equal the 2025 amounts multiplied by 1.03; they remain explicitly estimated pending the annual return.
+The 3.09% withholding multiplier is not used as an annual tax rate. The resident base starts with federal AGI
+and allows the state standard deduction plus excess federal medical deduction over the federal standard
+amount, only when federal itemization is elected. It does not deduct ordinary mortgage interest or charity.
+The medical shape is carried forward from the revised 2025 instructions and marked estimated.
+
+The refundable EITC is 5% of the current allowed federal EITC, confirmed by the IRS 2026 state-credit listing.
+Assume no dependent-care expenses, school-readiness employment, specialized tuition/homeschool expenses,
+certified fortified-roof spending or narrow investment/occupation credit facts. These are explicit coverage
+assumptions; no new contract input is invented. The constitutional political-subdivision prohibition verifies
+zero local income tax. Homestead relief remains in ACS paid taxes without a second deduction.
+Gasoline is 20 cents excise + 0.125 cent inspection + 0.8 cent storage fee = 20.925 cents per gallon all year.
+General sales is 5%; the January 1 combined estimate is 10.11%, rather than the later midyear 10.13%.
+
 Tennessee is the next jurisdiction checkpoint. Its wage schedule and county/city income components are
 verified zero under Article II, section 28 of the current constitution and DOR's Hall tax guidance.
 The constitutional source is the current consolidated text, not merely a proposal. Direct PDF downloads
