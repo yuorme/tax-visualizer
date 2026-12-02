@@ -190,3 +190,25 @@ Saginaw's own final 2025 instructions override it with 1.5% and $750, carried fo
 The benchmark lives/works in the same city, with one exemption and no elective adjustments or intercity credit.
 Current inventory rates are carried across the year, explicitly estimated. Gasoline is 52.4-cent excise plus
 1-cent environmental fee, with fuel sales tax removed effective January 1, 2026.
+
+## Missouri
+
+The official 2026 estimated return gives the 0% through $1,348 schedule and 4.7% top rate above $9,436.
+Retain published integer base taxes, rather than summing unrounded marginal slices. Its published examples
+give $60 at $4,000 taxable income and $398 at $12,300, after whole-dollar form rounding.
+2026 standard deductions are $16,100 single/separate, $24,150 head of household, and $32,200 combined.
+Final 2025 annual instructions provide the carried $1,400 head-of-household exemption and deduction elections.
+A combined return splits spouses' AGI, allocates total deductions by whole-percent AGI shares, taxes each spouse
+separately, then sums. It does not simply divide the joint standard deduction equally.
+Itemizers add employee Social Security and Medicare to federal itemized deductions and remove net state income
+tax while retaining eligible city earnings tax; the MO-A proportional SALT worksheet governs capped deductions.
+The federal-income-tax deduction uses combined Missouri AGI bands and 35%/25%/15%/5%/0%, capped at $5,000
+($10,000 combined). Eligible federal tax is after credits and subtracts EITC/ACTC, not withholding or FICA.
+The nonrefundable working-family credit is 20% of federal EITC, after other credits. The unpublished 2026 investment
+ceiling does not affect the supported wage-only, zero-investment assumption; no amount is invented.
+Age/disability/veteran property credits remain outside ordinary working-age coverage.
+
+Kansas City and St. Louis each publish a 1% resident earnings levy. County-specific Vintage 2025 city parts
+and all remaining county residents feed the unmodified local script. Live/work location is the same at the benchmark;
+no intercity credit applies. Current city rates are annual carry-forward estimates. Gasoline totals 29.99 cents,
+including 0.49-cent fees. Kansas City direct downloads were blocked; a short publisher web extract is retained.
