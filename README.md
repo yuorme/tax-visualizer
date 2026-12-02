@@ -163,7 +163,7 @@ adding year checks inside an existing one. Values that are estimates rather than
   The full responsive walk uses 375 px light. At 430 px light, checks cover selectors, the share field, the long
   ledger, the pinned chart and negative chart labels. At 430 px dark, the long ledger also checks overflow.
   Desktop light covers the workspace and a visible Advanced notice with a Show action. Both desktop themes scan the
-  stacked chart with flags. At 375 px, both themes get eleven contrast scans of active surfaces and two full axe scans
+  stacked chart with flags. At 375 px, both themes get twelve contrast scans of active surfaces and two full axe scans
   (fresh Basic page and Advanced notice with Show). The runner reports state and scan counts.
   Add a checkpoint when new controls or styling introduce a distinct responsive or contrast case. Browser helpers
   open a named topic at a level (`openTopic` in `tests/e2e/topics.mjs`) before using its fields.

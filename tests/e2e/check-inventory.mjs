@@ -25,12 +25,12 @@ for (const { page, width, colorScheme, states } of serial) {
 }
 assert.equal(serial.length, 37, "browser sequences");
 assert.deepEqual(Object.fromEntries(stateCounts), {
-  "built 1000 light": 172,
-  "built 1000 dark": 3,
-  "built 430 light": 13,
-  "built 430 dark": 3,
-  "built 375 light": 72,
-  "built 375 dark": 14,
+  "built 1000 light": 174,
+  "built 1000 dark": 5,
+  "built 430 light": 15,
+  "built 430 dark": 5,
+  "built 375 light": 74,
+  "built 375 dark": 16,
   "legacy 1000 light": 6,
   "legacy 430 light": 6,
   "legacy 375 light": 13,
@@ -62,14 +62,19 @@ function assertRequiredCheckpoints(plan) {
   const namesAt = (width, theme) => statesAt(plan, width, theme).map(state => state.name);
   const detail = "comparison: three views share a destination and restore the detailed ledgers";
   const afterTax = "Nationwide: after-tax income bars, scores, sorting and shared link";
+  const negativeAfterTax = [
+    "Nationwide: negative after-tax ticks and labels fit with $1,000 monthly spending",
+    "Nationwide: negative after-tax ticks and labels fit with $150,000 monthly spending",
+  ];
   for (const width of [375, 430, 1000]) {
     for (const theme of ["light", "dark"]) {
       expect(width, theme, detail);
       expect(width, theme, afterTax, width === 430 ? undefined : { kind: "contrast", name: "after-tax chart options" });
+      for (const name of negativeAfterTax) expect(width, theme, name);
     }
   }
-  assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail, afterTax]);
-  assert.deepEqual(namesAt(430, "dark"), [longLedger, detail, afterTax]);
+  assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail, afterTax, ...negativeAfterTax]);
+  assert.deepEqual(namesAt(430, "dark"), [longLedger, detail, afterTax, ...negativeAfterTax]);
   // The first six states are frozen-page comparisons. Keep the focused 430px light checks after them.
   assert.deepEqual(namesAt(430, "light").slice(6), [
     "layout: flags fit selectors and heading, with chart flags only on wide screens",
@@ -79,6 +84,7 @@ function assertRequiredCheckpoints(plan) {
     negativeChart,
     detail,
     afterTax,
+    ...negativeAfterTax,
   ]);
   expect(375, "dark", focusRing);
   expect(1000, "light", show);

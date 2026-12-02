@@ -13,7 +13,7 @@ import { chromium } from "playwright";
 import { listYears, loadYear } from "../../src/data/load.ts";
 import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
-import { afterTaxStep } from "./after-tax.mjs";
+import { afterTaxStep, negativeAfterTaxSteps } from "./after-tax.mjs";
 import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
 import { CHART_LABEL_STEPS } from "./chart-labels.mjs";
@@ -1512,7 +1512,7 @@ async function responsiveChecks() {
       ],
     ],
   ]) {
-    const responsive = [...steps, detailedComparisonStep, afterTaxStep];
+    const responsive = [...steps, detailedComparisonStep, afterTaxStep, ...negativeAfterTaxSteps];
     const result = await run({ width, colorScheme, steps: responsive });
     check(`${width}px ${colorScheme}, responsive`, width, result);
     report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);

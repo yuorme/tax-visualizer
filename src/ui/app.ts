@@ -1576,8 +1576,8 @@ async function renderPage(revision: number) {
             ? `−${kMoney(-r.total)}`
             : kMoney(r.total)
           : pct(r.avg);
-    // Tax labels go below the benefit band when benefits exceed tax.
-    const negative = !afterTax && net < 0;
+    // Negative labels follow the lower end of the bar or benefit band.
+    const negative = net < 0;
     cv.classList.toggle("is-negative", negative);
     const labelTop = showStack ? top(r) : net;
     cv.style.setProperty("--value-position", `${pos(negative ? net : Math.max(0, labelTop))}%`);

@@ -2526,6 +2526,20 @@ body[data-calculating="true"] #calculation-status {
   margin: 0;
   overflow: visible;
 }
+/* Share one grid cell so the widest signed tick sizes the axis. Each tick keeps its own vertical offset. */
+.after-tax-view .cc {
+  grid-template-columns: max-content minmax(0, 1fr);
+}
+.after-tax-view .cc-y {
+  display: grid;
+  align-items: start;
+  justify-items: end;
+}
+.after-tax-view .cc-y span {
+  position: relative;
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
 /* Single bars show net tax or after-tax income from zero, with distinct home and destination colours.
    Each province's code is a button that shows its figures, with one Tab stop for the chart. */
 .net-bar {

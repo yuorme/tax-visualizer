@@ -144,3 +144,55 @@ export const afterTaxStep = [
   },
   { contrast: ["after-tax chart options"] },
 ];
+
+export const negativeAfterTaxSteps = [1000, 150000].map(spend => [
+  `Nationwide: negative after-tax ticks and labels fit with $${spend.toLocaleString("en-CA")} monthly spending`,
+  async p => {
+    await load(p, { people: [{ ord: 0 }], spend, metric: "after-tax" });
+    const ticks = await p.locator("#cc-y span:not(.key)").evaluateAll(elements =>
+      elements.map(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const text = range.getBoundingClientRect();
+        const axis = el.parentElement.getBoundingClientRect();
+        return { value: el.textContent, lines: range.getClientRects().length, fits: text.left >= axis.left - 0.5 };
+      }),
+    );
+    if (spend === 1000) {
+      const values = ticks.map(tick => tick.value);
+      assert.ok(values.includes("−$500") && values.includes("−$1.5K"), "the scenario produces both signed ticks");
+    }
+    const problems = [];
+    for (const tick of ticks) {
+      if (tick.lines !== 1) problems.push(`${tick.value} wraps across ${tick.lines} lines`);
+      if (!tick.fits) problems.push(`${tick.value} extends outside the axis`);
+    }
+
+    const labels = await p.locator(`${COLUMNS} .cv`).evaluateAll(elements =>
+      elements.map(el => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const { left, right, top, bottom } = range.getBoundingClientRect();
+        const bar = el.nextElementSibling.getBoundingClientRect();
+        const code = el.closest(".col").querySelector(".code").getBoundingClientRect();
+        return { value: el.textContent, left, right, top, bottom, barEnd: bar.bottom, codeTop: code.top };
+      }),
+    );
+    assert.equal(labels.length, COLUMN_COUNT);
+    assert.ok(
+      labels.every(label => label.bottom > label.top),
+      "all value labels are visible",
+    );
+    const negative = labels.filter(label => label.value.startsWith("−"));
+    assert.ok(negative.length > 0, "the scenario produces negative after-tax income");
+    if (negative.some(label => label.top < label.barEnd || label.bottom > label.codeTop))
+      problems.push("negative value labels must fit between their bar ends and province codes");
+    const collisions = labels.slice(1).filter((label, i) => {
+      const prev = labels[i];
+      return label.left < prev.right && label.right > prev.left && label.top < prev.bottom && label.bottom > prev.top;
+    });
+    if (collisions.length) problems.push(`${collisions.length} adjacent pairs of negative value labels overlap`);
+    assert.equal(await p.evaluate(() => document.documentElement.scrollWidth), p.viewportSize().width);
+    return problems;
+  },
+]);
