@@ -1,0 +1,202 @@
+Title: Tax Rates
+URL: https://www.halifax.ca/home-property/property-taxes/tax-rates
+Fetched: 2026-12-01
+SHA-256 of the original: ebab66ce579dff7cc6c53f3176ccaaee150b54d81bf902d01c99a182379aadfa
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Tax Rates
+
+### On Tuesday, March 31, 2026 Regional Council approved the 2026/27 municipal budget. The 2026/27 budget includes municipal expenditures of $1,211.7 million and gross capital spending of $331.5 million.
+
+The average single-family household residential total tax bill including provincial and mandatory rates will increase 7.5 per cent.
+
+The rates for each tier and tax area can be found below.
+
+## Municipal Tax Rates 2026/27
+
+Tax rates are set in accordance with section 94 of the Halifax Regional Municipality Charter.
+
+94 (1) The Council shall set separate commercial and residential tax rates for the area of the Municipality determined by the Council to be
+
+(a) a rural area receiving a rural level of services;
+
+(b) a suburban area receiving a suburban level of services; and
+
+(c) an urban area receiving an urban level of services.
+
+All tax rates are per $100 of assessed value unless otherwise noted. Urban, Suburban and Rural Mapped Tax Areas.
+
+Residential and Resource rates:
+Urban general rate: $0.687
+Suburban general rate: $0.654
+Rural general rate: $0.654
+
+Services provided in this rate: policing, solid waste, recreation programs, planning, libraries, sports fields, playgrounds, administration, fire suppression, street lighting, recreational and community facilities (municipality’s share of capital and operating costs), sidewalks including plowing (for urban areas only), portion of Regional Express and other Halifax Transit express routes with park and ride facilities not covered within the Local Transit rate.
+
+Commercial Mapped Area
+
+Commercial rates Business Park Tax Area:
+Base rate: $2.650 for the base rate plus additional rates of
+Tier 1 ($0-$1M): $0.150 for a total rate of $2.800
+Tier 2 ($1-$2M): $0.000 for a total rate of $2.650
+Tier 3 ($2M+): $0.800 for a total rate of $3.450
+
+Commercial rates Industrial Park Tax Area:
+Base rate: $2.650 for the base rate plus additional rates of
+Tier 1 ($0-$1M): $0.150 for a total rate of $2.800
+Tier 2 ($1-$2M): $0.000 for a total rate of $2.650
+Tier 3 ($2M+): $0.448 for a total rate of $3.098
+
+Commercial rates Downtown/Community Tax Area:
+Base rate: $2.650 for the base rate plus additional rates of
+Tier 1 ($0-$1M): $0.150 for a total rate of $2.800
+Tier 2 ($1-$2M): $0.000 for a total rate of $2.650
+Tier 3 ($2M+): $0.300 for a total rate of $2.950
+
+Commercial rates Community Area (Outside Commercial Development District) Tax Area:
+Base rate: $2.650 for the base rate plus additional rates of
+Tier 1 ($0-$1M): $0.150 for a total rate of $2.800
+Tier 2 ($1-$2M): $0.000 for a total rate of $2.650
+Tier 3 ($2M+): $0.300 for a total rate of $2.950
+
+Commercial rates Rural Tax Area:
+Base rate: $2.605 for the base rate plus additional rates of
+Tier 1 ($0-$1M): $0.000 for a total rate of $2.605
+Tier 2 ($1-$2M): $0.000 for a total rate of $2.605
+Tier 3 ($2M+): $0.000 for a total rate of $2.605
+Services provided in these rates: policing, solid waste, recreation programs, planning, libraries, sports fields, playgrounds, administration, fire suppression, street lighting, recreational and community facilities (municipality’s share of capital and operating costs), sidewalks including plowing (for urban areas only).
+Supplementary education rate
+This rate applies to all tax areas and is in addition to the general rates above. The municipality provides supplementary funding to the Halifax Regional Centre for Education (HRCE) and the Conseil Scolaire Acadien Provincial (CSAP), the province-wide Acadian school board, for programs within the Halifax region.
+Residential and Resource rate: $0.015
+Commercial rate: $0.015
+
+More information about how HRCE will use the supplementary funds during this school year is available in the Halifax Regional Arts Community Report 2025.
+
+Climate Action rate
+The climate action tax funds projects and programs supporting HalifACT outcomes, including both climate mitigation efforts and adaptation – improving municipal resiliency – with major projects ranging from electrification of buses to retrofitting of existing municipal buildings. With this tax, the approved budget funds the 3-Year Resource Plan outlined in the HalifACT 2020/21 Annual Report provided to Halifax Regional Council December 15, 2021.
+Residential and Resource rate: $0.016
+Commercial rate: $0.067
+
+Rural Active Transportation rate
+HRM’s Rural Active Transportation Program was approved by Regional Council on February 8, 2022, following recommendations from the Integrated Mobility Plan and AT Priorities Plan. The priority under the program is the construction of sidewalks or multi-use pathways (wider paved pathways for both walking and bicycling) in rural communities to provide safer places for people to walk and support overall community development.
+Residential and Resource rate: $0.021
+Commercial rate: $0.021
+
+Right of Way rate
+
+The Right-of-Way (ROW) charge (formerly referred to as the Stormwater Right-of-Way charge) is a charge from Halifax Water to Halifax Regional Municipality (municipality) for the management of stormwater that comes from the public street right of way into Halifax Water’s stormwater system. To verify if you are in the Right of Way mapped area, you can check the Right of Way map
+Residential and Resource rate: $0.008
+Commercial rate: $0.008
+
+Fire protection: hydrants
+The Nova Scotia Energy and Regulatory Board Tribunal (NSERB) requires the municipality to make a contribution to fund the operations of the Halifax Water. This contribution is used to fund the hydrant costs incurred by Halifax Water and is set by a formula approved by the NSERB. The hydrant charges are recovered via a special fire protection area rate that the municipality levies on all properties within 1,200 feet of a hydrant available for public fire protection. Check the fire protection area map [PDF] to see if this will apply to your property.
+Residential and Resource rate: $0.014
+Commercial rate: $0.014
+
+Transit services
+You pay a “local transit rate” includes all properties within one kilometer walking distance of any HRM transit stop. This includes conventional transit, park and rides, regional express, ferry terminals, and any other HRM transit stop. Refer to the local transit maps below to see how your property is affected.
+
+Local transportation Mapped area [PDF]
+Residential and resource rate: $0.095
+Commercial rate: n/a
+
+## Provincial rates
+
+Property valuation tax: the municipality shares some of the cost of the province's assessment system.
+Residential, Resource and Commercial rate: $0.010
+Mandatory Provincial Education Tax Contribution:
+Residential, Resource and Commercial rate: $0.290
+Total Provincial rates
+Residential, Resource and Commercial rate: $0.300
+Area Rate Tables:
+The tables below show a breakdown of each tax charge and its corresponding fee.
+
+Community Facilities and Services: A community area rate is a uniform charge levied on a specific community boundary to support recreational activities or community capital projects such as the implementation of sidewalks. They are administered through a community not for profit association. Community Area Rates | Halifax
+
+Private Road Maintenance Fees: The municipality may make By-laws imposing, fixing and providing methods of enforcement of charges for maintaining private roads, curbs, sidewalks, gutters, bridges, culverts and retaining walls that are associated with private roads where the cost is incurred by the municipality or under an agreement between the municipality and a person. How to set up a Private Road Maintenance Area rate. By-law P-1100 Respecting Charges for Private Road Maintenance
+
+Business Improvement Districts: Administrative Order 47 oversees the creation on Business Improvement Districts in HRM
+
+## Community Facilities and Services
+
+Community Area Rate Associations Collecting an Area Rate
+Name | Map | Business Plan | Area Rate Collected | Council Approved Budget | Council Approve Date
+Name | Map | Business Plan | Area Rate Collected | Council Approved Budget | Council Approve Date
+FRAME Subdivision Homeowners’ Association | Map | | $45 | $4,200 | 31-Mar-26
+Glen Arbour Homeowners Association | Map | | $65 | $22,000 | 31-Mar-26
+Grand Lake Oakfield Community Centre | Map | 2025 Business Plan | 0.021/$100 | $40,200 | 31-Mar-26
+Haliburton Highbury Homeowners | Map | | 0.023/$100 | $72,100 | 31-Mar-26
+Highland Park Ratepayers Association | Map | | 0.005/$100 | $14,500 | 31-Mar-26
+Ketch Harbour Area Residents Association | Map | | $66.67 | $13,700 | 31-Mar-26
+Kingswood Ratepayers Association | Map | 2025 Business Plan | $50 | $67,550 | 31-Mar-26
+LWF Ratepayers Association | Map | 2025 Business Plan | 0.030/$100 | $301,100 | 31-Mar-26
+Mineville Community Association | Map | 2025 Business Plan | $20 | $11,280 | 31-Mar-26
+Musquodoboit Harbour & Area Chamber of Commerce & Civic Affairs | Map | | 0.005/$100 | $19,800 | 31-Mar-26
+Prospect Road and Area Recreation Association | Map | 2025 Business Plan | 0.012/$100 | $150,300 | 31-Mar-26
+Sackville Heights Community & Cultural Centre | Map | | 0.007/$100 | $300,600 | 31-Mar-26
+Sheet Harbour & Area Streetscape Program | Map | | $5/$15/$25 | $44,200 | 31-Mar-26
+Silversides Residents Association | Map | 2025 Business Plan | $100 | $16,200 | 31-Mar-26
+St Margaret’s Village at Fox Hollow Homeowners Association | Map | | $60 | $6,180 | 31-Mar-26
+Three Brooks Homeowners Association | Map | 2025 Business Plan | $60 | $9,900 | 31-Mar-26
+Waverley Community Association | Map | 2025 Business Plan | $35 | $33,300 | 31-Mar-26
+Westwood Hills Residents Association | Map | 2025 Business Plan | $50 | $35,800 | 31-Mar-26
+
+## Private Roads
+
+All fees listed in this section are a flat fee per property, per year. All links in the “Rate” column are to PDFs of the relevant decision by council to approve these fees.
+Name | Map | Area Rate Collected | Council Approved Budget | Council Approved Date
+Name | Map | Area Rate Collected | Council Approved Budget | Council Approved Date
+Black's Subdivision Ratepayer's Association | Map | $275 | $8,600 | 31-Mar-26
+BV Homeowners Society | Map | $600 | $7,800 | 31-Mar-26
+Cambrian's Cove Homeowners' Association | Map | $680 | $45,560 | 31-Mar-26
+Gill Cove Road Maintenance Homeowners Association | Map | $250 | $4,500 | 31-Mar-26
+Jenna Lane Private Road | Map | $750 | $6,000 | 31-Mar-26
+Kelly Point Private Road | Map | $1,200 | $82,800 | 31-Mar-26
+Mariner's Anchorage Resident's Association | Map | $300 | $12,900 | 31-Mar-26
+Petpeswick Drive Improvement Society | Map | $350 | $6,700 | 31-Mar-26
+Range Rd Private Road Maintenance | Map | $150 | $3,750 | 31-Mar-26
+Redoubt Head Homeowner's Association | Map | $750 | $7,500 | 31-Mar-26
+River Bend Rd and River Court Homeowner's Association | Map | $500 | $15,000 | 31-Mar-26
+Rutter Court Resident's Association | Map | $550 | $7,200 | 31-Mar-26
+Sambro Head Lot Owner's Association: Bald Rock Rd | Map | $445.33 | $6,680 | 31-Mar-26
+Shag End Lot Owner's Association | Map | $900 | $94,500 | 31-Mar-26
+Shiloh and Karla Drive Road Association | Map | $700 | $11,200 | 31-Mar-26
+South West Grand Lake Property Owner's Association | Map | $450/ $550/$800/$1,050 | $78,000 | 31-Mar-26
+St. Margaret's Bay Heights Subdivision Resident's Association | Map | $340 | $14,620 | 31-Mar-26
+St. Margaret's Village Community Association | Map | $450 | $105,300 | 31-Mar-26
+Three Brooks Homeowner's Association | Map | $590 | $59,000 | 31-Mar-26
+
+## Business Improvement Districts
+
+Commercial properties only
+Name | Map | Area Rate Collected | Council Approved Budget | Council Approved Date
+Name | Map | Area Rate Collected | Council Approved Budget | Council Approved Date
+Downtown Dartmouth Business Commission | Map | 0.36 | $456,297 | 31-Mar-26
+Downtown Halifax Business Commission | Map | 0.14 | $2,105,531 | 31-Mar-26
+Main Street Dartmouth & Area Business Improvement Assoc | Map | 0.2 | $167,133 | 31-Mar-26
+North End Business Association | Map | 0.18 | $380,928 | 31-Mar-26
+Quinpool Road Mainstreet District Association | Map | 0.22 | $251,150 | 31-Mar-26
+Sackville Business Association | Map | 0.18 | $362,489 | 31-Mar-26
+Spring Garden Area Business Association | Map | 0.34 | $533,609 | 31-Mar-26
+Spryfield & District Business Commission | Map | 0.35 | $180,783 | 31-Mar-26
+Porters Lake | Map | 0.1 | $13,312 | 31-Mar-26
+
+### Related files
+
+- Black's Subdivision PRM (PDF)
+
+## Contact Information
+
+Mailing Address
+PO Box 1749
+Halifax NS B3J 3A5
+
+Phone
+311 or 1-800-835-6428
+
+Fax
+902-490-4005
+
+Questions/Bill Copies/Tax Certificates/Collections
+Email: contactus@311.halifax.ca

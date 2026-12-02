@@ -1,0 +1,154 @@
+Title: Residential property tax rates
+URL: http://web.archive.org/web/20260427184024/https://vancouver.ca/home-property-development/residential.aspx
+Fetched: 2026-12-01
+SHA-256 of the original: b3e521c7a802a6cd0d55bf2b3ca10a1c4feae284f1ae3868d9be1da33f0c0330
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Skip to content
+- Skip to main navigation
+- Skip to section navigation
+- Skip to search
+
+[image: City Of Vancouver home page]
+
+- Contact
+- Translate
+- Careers
+- Guides
+- Online services
+
+Areas of the city
+
+Home, property, and development
+
+Waste and recycling
+
+Taxes
+
+Paying your taxes
+
+Property tax
+
+Balance and tax notice
+
+Claiming your home owner grant
+
+Find and change property information
+
+Understanding your property tax notice
+
+Sample property tax notice
+
+Property tax rates
+
+Land assessment averaging
+
+Development Potential Relief Program
+
+Local improvement charges
+
+Revised taxes
+
+Apportionment
+
+Tax sale property auction
+
+Empty Homes Tax
+
+Utility and landfill bills
+
+Building and renovating
+
+Urban planning, zoning, and development
+
+Animals, trees, gardens, and lawns
+
+Property use, noise, and graffiti
+
+Water, sewer, and energy
+
+Public and personal safety
+
+# [image: City of Vancouver logo] Residential property tax rates
+
+You pay the following dollar amounts in tax for every $1,000 of your property's taxable value.
+
+## Property tax rate over the past 3 years
+
+Levy (per $1000 taxable value) | 2025 | 2024 | 2023
+General Purpose Tax Levy | $1.81504 | $1.73578 | $1.63321
+Provincial School Tax | $0.89569 | $0.87187 | $0.84419
+TransLink | $0.31484 | $0.27069 | $0.21911
+BC Assessment Authority | $0.03578 | $0.03475 | $0.03365
+Metro Vancouver | $0.05672 | $0.05489 | $0.05034
+Municipal Finance Authority | $0.00020 | $0.00020 | $0.00020
+Total | $3.11827 | $2.96818 | $2.78070
+
+## Managing property tax increases
+
+### Land assessment averaging
+
+We provide land assessment averaging to give temporary relief to property owners by phasing in tax increases over time.
+
+## Property tax rates from previous years
+
+View historical tax rates for residential, utilities, supportive housing, major industry, light industry, business, recreational and non-profit, and farm properties (, 2 pages each):
+
+2022 - 2021 - 2020 - 2019 - 2018 - 2017 - 2016 - 2015 - 2014 - 2013 - 2012 - 2011 - 2010 - 2009 - 2008 - 2007 - 2006 - 2005 - 2004 - 2003 - 2002 - 2001 - 2000
+
+## Contact information, partner agencies, and website policies
+
+- Download Van311
+- More apps and online services
+
+9am to 4pm daily
+
+- Tell us online
+- Report accessibility barriers
+- Talk Vancouver
+- Shape Your City
+
+- More social media
+
+- 3-1-1 604-873-7000
+
+Monday to Friday: 7am to 7pm
+
+Weekends/holidays: 8am to 5pm
+
+- Request an interpreter
+- More ways to contact us
+- Translate this site
+
+City Hall
+453 West 12th Ave
+Vancouver, BC
+V5Y 1V4
+
+- Opening hours
+- Directions
+- Directions
+
+- Careers
+- Media centre
+- Investor relations
+- Suppliers
+
+- Vancouver Board of Parks and Recreation
+- Vancouver Civic Theatres
+- Vancouver Fire Rescue Services
+- Vancouver Police Department
+- Vancouver Public Library
+
+### Land acknowledgement
+
+The City of Vancouver acknowledges that it is situated on the unceded traditional territories of the xʷməθkʷəy̓əm (Musqueam Indian Band), Sḵwx̱w&uacute;7mesh &Uacute;xwumixw (Squamish Nation), and səlilwətaɬ (Tsleil-Waututh Nation).
+
+More about unceded traditional territories
+
+© 2026 City of Vancouver
+
+- Terms of Use
+- Privacy
+- Website accessibility

@@ -345,13 +345,14 @@ export async function checkOntarioQuebecRelief(p) {
   // Toronto: default-city bill only, first-time basis unless last year's tax and carryover are stated.
   await seed(p, { home: "ON", homeValue: 500000, ...senior(70, 30000) });
   assert.equal(await p.locator("#toronto-prior-levy").isVisible(), true, "Toronto inputs on the default bill");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$82", "3,800 x 0.022/1.022");
+  // The $500,000 assessment gives a $3,836.555 levy. The first-time increase is $82.587 before display rounding.
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$83", "3,836.555 × 0.022 / 1.022");
   await expectTip(p, "#relief-tip-toronto-prior", "first-time claimant", "2.2%", "$62,000");
   await expectTip(p, "#relief-tip-toronto-carryover", "first application");
   await type(p, "#toronto-prior-levy", "3700");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$100", "stated increase");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$137", "3,836.555 less 3,700");
   await type(p, "#toronto-carryover", "268");
-  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$368", "increase plus carryover");
+  assert.equal(await amountOf(p, "Toronto property tax increase cancellation"), "$405", "136.555 plus 268 carryover");
   await type(p, "#property-tax-bill", "3800");
   assert.equal(
     await amountOf(p, "Toronto property tax increase cancellation"),
@@ -472,14 +473,15 @@ export async function checkAtlanticRelief(p) {
   const halifax = "Halifax property tax exemption (2026/27)";
   const stjohns = "St. John's seniors' property tax reduction";
   await seed(p, { home: "NS", homeValue: 300000, people: [{ ord: 35000 }] });
-  assert.equal(await amountOf(p, halifax), "$1,200", "ordinary owners get Halifax's broader exemption");
+  // At $300,000 the levies are $3,405 in 2026 and $3,345 in 2025. Both select the $1,300 exemption band.
+  assert.equal(await amountOf(p, halifax), "$1,300", "ordinary owners get Halifax's broader exemption");
   assert.equal(await amountOf(p, ns), undefined, "no federal election invents no senior eligibility");
   await expectTip(p, "#relief-tip-ns", "2025", "2025/26", "never on the tax bill");
   await expectTip(p, "#relief-tip-halifax", "all adult residents", "$425,000", "$1,130", "$1,100", "Incomplete");
   await p.selectOption("#tax-year", "2025");
   await settle(p);
   assert.equal(await p.locator("#relief-tip-ns").isVisible(), true);
-  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$960");
+  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$1,040", "80% of $1,300 at $35,000");
   assert.equal(await amountOf(p, ns), undefined);
   await expectTip(p, "#relief-tip-halifax", "2025/26", "No assessment cap");
   await expectTip(p, "#relief-tip-ns", "2024", "2024/25", "65+ during 2024");
@@ -488,10 +490,10 @@ export async function checkAtlanticRelief(p) {
   await p.selectOption("#tax-year", "2026");
   await settle(p);
   assert.equal(await amountOf(p, halifax), undefined, "2026 still caps a non-GIS owner's assessment");
-  // A low bill hits the two conflicting floors. Qualified alternatives stay out of the credits.
-  await type(p, "#hv", "213115");
+  // $115,000 × 0.01135 = $1,305.25. The guide leaves $170 payable and the order leaves $200.
+  await type(p, "#hv", "115000");
   assert.equal(await amountOf(p, halifax), "Incomplete");
-  await expectTip(p, "#relief-tip-halifax", "Your qualified award: guide $1,130.00, AO10 $1,100.00");
+  await expectTip(p, "#relief-tip-halifax", "Your qualified award: guide $1,135.25, AO10 $1,105.25");
   await noSideScroll(p, "Halifax qualified low bill");
   await type(p, "#hv", "300000");
 
@@ -502,12 +504,22 @@ export async function checkAtlanticRelief(p) {
     ...senior(70, 0),
     people: [{ ord: 0, oas: true, gis: true }],
   });
-  assert.equal(await amountOf(p, halifax), "$1,200");
-  assert.equal(await amountOf(p, ns), "$315", "prior bill uses 2025/26 exemption before the provincial half");
+  assert.equal(await amountOf(p, halifax), "$1,300");
+  assert.equal(await amountOf(p, ns), "$800", "($3,405 − $1,300) / 2 exceeds the cap");
+  await type(p, "#hv", "160000");
+  assert.equal(await amountOf(p, ns), "$308", "($1,816 − $1,200 preceding exemption) / 2");
+  await type(p, "#hv", "300000");
   await p.selectOption("#tax-year", "2025");
   await settle(p);
-  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$1,200");
-  assert.equal(await amountOf(p, "Nova Scotia seniors' property tax rebate (2025)"), "$365");
+  assert.equal(await amountOf(p, "Halifax property tax exemption (2025/26)"), "$1,300");
+  assert.equal(
+    await amountOf(p, "Nova Scotia seniors' property tax rebate (2025)"),
+    "$800",
+    "($3,345 − $1,300) / 2 exceeds the cap",
+  );
+  await type(p, "#hv", "160000");
+  assert.equal(await amountOf(p, "Nova Scotia seniors' property tax rebate (2025)"), "$342", "($1,784 − $1,100) / 2");
+  await type(p, "#hv", "300000");
   await p.selectOption("#tax-year", "2026");
   await settle(p);
   await type(p, "#property-tax-bill", "1830");

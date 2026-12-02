@@ -1,0 +1,151 @@
+Title: Property Tax Rates & Fees
+URL: http://web.archive.org/web/20250905220100/https://www.toronto.ca/services-payments/property-taxes-utilities/property-tax/property-tax-rates-and-fees/
+Fetched: 2026-12-01
+SHA-256 of the original: bd9bfda75947ff26f8f6a6f0c06226951a3b5cfaf76c3b8c8e8f7c4dbf3b7009
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to content [image: City of Toronto]
+
+[image: City of Toronto]
+Contact 311
+
+# Property Tax Rates & Fees
+
+Find information on property tax rates and fees.
+
+Take the guesswork out of Toronto residential taxes. Get tax estimates instantly to help plan and budget.
+Property Tax Calculator
+Property Tax Rates
+
+### 2025 Property Tax Rates
+
+Description | City Tax Rate | Education Tax Rate | City Building Fund | Total Tax Rate
+Residential | 0.592653% | 0.153000% | 0.008434% | 0.754087%
+Multi-Residential | 1.036734% | 0.153000% | 0.007571% | 1.197305%
+New Multi-Residential | 0.592653% | 0.153000% | 0.008434% | 0.754087%
+Commercial* | 1.385397% | 0.880000% | 0.010081% | 2.275478%
+Industrial* | 1.483217% | 0.880000% | 0.021086% | 2.384303%
+Pipelines | 1.139923% | 0.880000% | 0.016223% | 2.036146%
+Farmlands | 0.148163% | 0.038250% | 0.002109% | 0.188522%
+Managed Forests | 0.148163% | 0.038250% | 0.002109% | 0.188522%
+
+*Note: Commercial and Industrial City Tax Rates include an additional rate to fund Charity Rebates within each class.
+
+2024 Property Tax Rates
+
+2023 Property Tax Rates
+
+### New Multi-Residential Property Subclass
+
+Effective for the 2025 taxation year, a new multi-residential property subclass has been introduced offering a reduced municipal property tax rate for qualifying new multi-residential rental properties.
+
+Eligible properties within this subclass will benefit from a 15 per cent reduction in municipal property taxes. The Municipal Property Assessment Corporation (MPAC) will advise property owners if they have been identified for this new property subclass.
+
+### Small Business Tax Subclass
+
+The introduction of the small business tax subclass offers property tax relief to small businesses who meet the eligibility criteria. The small business tax subclass will provide a 15 per cent reduction in the commercial tax rate for eligible properties.
+
+### How Your Property Tax Bill is Calculated
+
+Your property tax bill is calculated by multiplying the current year phased-in property assessment value, as determined by the Municipal Property Assessment Corporation (MPAC), by Council approved City Tax Rate(s) with the City Building Fund Levy and the Education Tax Rate, as set by the Government of Ontario.
+
+Estimated property tax = assessed value x total residential tax rate
+
+= 692,031 x 0.601087% =$4,159 (excludes education taxes) numbers rounded
+
+Education rates will be available after the April 23, 2025 City Council meeting.
+
+City Building Fund Levy
+
+On December 17, 2019, City Council adopted an increase to the City Building Levy by adding one per cent in 2020 and 2021 to existing 0.5 per cent increment and an additional 1.5 per cent annually from 2022-2025, inclusively (Item EX11.26).
+
+Special Charges
+
+Special Charges are included in the property tax instalment schedule.
+
+Examples of special charges are:
+
+- Areaway charges
+- Business Improvement Area (BIA) levies
+- Local improvement charges
+- Repayment of the Home Energy Loan Program (HELP)
+
+If you received a fee or charge (imposed under Toronto Municipal Code Chapter 441) relating to your property and the charge remains unpaid for more than 90 days, it may be added to your property tax account for collection.
+
+Notification of charges added to your tax account is issued through a separate Transfer to Tax Statement and assigned a distinct payment due date.
+
+A few examples of other charges added are:
+
+- Outstanding utilities (water and solid waste charges) transferred to tax
+- Municipal Licensing and Standards (MLS) charges
+
+- i.e. long grass and weeds, littering and dumping of refuse, or inspection charges, etc.
+
+- Street Allowance Rental Agreement (SARA)
+- Fire alarm charges
+- Building charges
+
+Charges added to tax accounts are subject to the arrears collection process.
+
+Property Tax Fees
+
+Description | Fee $
+Current Year Tax Receipt – Per request. | No charge
+Dishonoured/Failed Payment – Processing of a payment returned by a bank or financial institution or other for reasons such as insufficient funds being available in the bank account. | $46.12 per payment
+Final Notice – For overdue property tax accounts. | $30.30 per notice
+Municipal Charges added to the tax roll – Any unpaid fee or charge, charged by the City or Agency for a service or for any other purpose, which has been added to the tax roll for collection purposes pursuant to a request from a City division or Agency other than the Revenue Services. | $71.98
+Mortgage Company Administration Fee – Fee for mortgage company administration per property tax account to be invoiced bi-annually (interim and final bills). | $13.35
+New property tax account set up fee | $71.98
+Notice of Issuance to Bailiff | $80.67
+Overdue utility amounts added to the tax roll (Transfer to Tax Notice) – For each overdue utility bill amount added. | $50.35
+Ownership Change Fee – A request to change ownership on a property tax account. | $50.35
+Ownership Change Fee – A request to change ownership on both tax and utility accounts for the same property when requested at the same time. | $71.98 combined fee per property
+Payment Re-Distribution Fee – Any request to re-distribute payment when an electronic payment has been made to an incorrect account. | $56.47
+Prior Year Tax Receipt – A statement of all payments applied towards a property tax account for a specific year. From 2018 to one year prior to current year. | $23.13 per year, per account
+Pre-Authorized Tax Payment (PTP) Program Reinstatement Fee – Request for re-enrollment to the PTP program. | $32.74
+Refunds Fee – A user fee will be charged to process applications for tax refunds when an overpayment/credit balance has remained on the property tax account for more than 2 years and the overpayment/credit balance is not the result of a City of Toronto initiated action. | $50.35 per transaction/refund
+Refund/Transfer Credit Balance Status Fee – A fee for professional representatives acting on behalf of the taxpayer who is requesting a refund transfer credit balance status. | $50.35 per request
+Reprint tax bill – For a request for the reproduction/reprint of a bill | $23.99
+Statement of Accounts – (Overdue Tax Notices) A statement, excluding the statement sent in January of each year. Notification of outstanding taxes (greater than $100) provides the taxpayer with the opportunity to fulfill their tax obligations. | $23.13 per statement
+Tax Apportionment Application – An application under section 322 of the City of Toronto Act, 2006 for apportionment of unpaid taxes from parcel(s) of land to many newly created parcels of land, if each parcel can be legally conveyed under the Planning Act individually. | $71.98 per application
+Tax Calculation Statement – A statement outlining how annual property taxes, including any capping/claw-back or other adjustments, are calculated for individual commercial, industrial and multi-residential properties. | $71.98 per tax account, per tax year
+Tax Certificate – A statement of all amounts owing for taxes, issued by the City’s Treasurer pursuant to Section 317 of the City of Toronto Act, 2006. | $88.13 per certificate
+Tax History Statement – A record of all transactions occurring within a property tax account for a specific taxation year. From 2018 to the present. | $50.35 per tax account, per tax year
+Tax Status Verification – A statement issued to a financial institution for mortgage purposes providing notification of whether property tax payments on an identified tax account are up to date. | $36.00 per tax account
+
+Fees are reviewed annually as part of the budget process and are subject to change.
+
+Collection Fees
+
+### Sale of Lands for Tax Arrears
+
+In accordance with the City of Toronto Act, 2006, the City, may fix a scale of costs to be charged as the reasonable costs of proceedings under section 356 [image: Opens in new window] of the Act instead of charging the City’s actual costs in determining any cancellation price. Cancellation price is defined in the City of Toronto Act, 2006, section 343 (1).
+
+Description | Fee $
+Charges for Surveys, Advertising, Soil Testing, Preparation and Placement of Placards | Actual Costs
+Execution of Extension Agreement | $1,489.39 per Agreement
+Farm Debt Review Board | $46.58 per Review + Actual Costs
+Notice of Issuance to Bailiff | $80.67
+Payment into Court and Statement of Facts | $582.54 + Actual Costs
+Preliminary Observation Report | $458.40 per Report
+Preparation & Notice of Registration – (Actual costs refers to actual disbursements) | $46.58 per Notice + Actual Costs
+Preparation and Registration of Tax Arrears Cancellation Certificate | $314.52 + Actual Costs
+Preparation of Final Notice | $46.58 per Notice + Actual Costs
+Preparation of Land Transfer | $1,894.17+ Actual Costs
+Preparation of Statutory Declaration | $275.05
+Preparation of Tender forms for Public Sale | $46.58 per Notice
+Public Tender Application | $46.58 Due Upon Pick-up
+Registered Mail Costs | Actual Costs
+Registration File Folders | Actual Costs
+Registration of Tax Arrears Certificate – (i.e. including title search execution search & registration) | $1,383.66 + Actual Costs
+Sale by Public Tender | $1,304.69 + Actual Costs (i.e. advertising)
+Tax Sale Proceeding – Site Visit Fee | $275.05
+
+Fees are reviewed annually as part of the budget process and are subject to change.
+
+Utility Bill Fees
+
+Refer to utility bill fees for more information.
+
+Back to Top

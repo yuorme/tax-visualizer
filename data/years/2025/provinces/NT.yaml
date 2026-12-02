@@ -12,7 +12,9 @@ dividendTaxCredit: {eligible: 0.115, nonEligible: 0.06}
 spouseAmount: {max: 17842, threshold: 0}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.0100, city: "Yellowknife (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+# Estimated: the sum of the 2025 residential municipal (6.99 mills) and school (3.30 mills) levy by-laws;
+# the city publishes no combined rate.
+propertyTax: {rate: 0.01029, city: Yellowknife, estimated: true}
 childBenefit:
   name: NWT Child Benefit
   program: nwt-child-benefit-age-groups
@@ -37,6 +39,8 @@ propertyRelief:
     params: {seniorAge: 65, municipalRate: 0.5, municipalMaximum: 1000, territorialMatch: 1}
 
 sources:
+  - {label: "Yellowknife By-law 5108, 2025 Municipal Tax Levy (residential 6.99 mills; archived)", url: "http://web.archive.org/web/20260310101323id_/https://www.yellowknife.ca/Bylaws/Bylaw/Download/60b25a1a-e2c5-48b5-9d6b-83f2450d4995"}
+  - {label: "Yellowknife By-law 5109, 2025 School Tax Levy (residential 3.30 mills; archived)", url: "http://web.archive.org/web/20260310090633id_/https://www.yellowknife.ca/Bylaws/Bylaw/Download/a2b7e312-907d-4727-ad6d-f8c7e2d39ba3"}
   - {label: "CONSOLIDATION OF", url: "https://www.yellowknife.ca/sites/default/files/bylaws/6d2daf6e-ba0b-46ea-9077-ca152d7c1b47.pdf"}
   - {label: "Senior Citizens and Disabled Persons Property Tax Relief Act", url: "https://gnwt.ca/sites/default/files/legacy_justice/files/legislation/senior-citizens-and-disabled-persons-property-tax-relief/senior-citizens-and-disabled-persons-property-tax-relief.a.pdf"}
   - {label: "Yellowknife 2025 property-tax guide, section 4 (annual senior relief)", url: "https://www.yellowknife.ca/media/1103"}

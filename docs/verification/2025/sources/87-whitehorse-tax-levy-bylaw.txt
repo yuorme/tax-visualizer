@@ -1,0 +1,61 @@
+Title: Microsoft Word - 06 Bylaw 2025-02 Tax Levy 2025.docx
+URL: https://www.whitehorse.ca/whitehorse_bylaws/tax-levy
+Fetched: 2026-12-01
+SHA-256 of the original: 630317cc022658726b5c8fb9e1563968dcfb3612bd8bb1d60b3e883f7049f43a
+Publication date modified: 2025-02-28
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+CITY OF WHITEHORSE
+BYLAW 2025-02
+A bylaw to levy property taxes for the year 2025
+WHEREAS section 55(2) of the Assessment and Taxation Act requires that each
+municipality shall levy taxes upon all taxable real property within its jurisdiction; and
+WHEREAS section 55(3) of the Assessment and Taxation Act provides for the
+establishment of different classes of real property, and varied tax rates according to the
+class of real property to be taxed;
+NOW THEREFORE the council of the municipality of the City of Whitehorse, in open
+meeting assembled, hereby ENACTS AS FOLLOWS:
+1. In this bylaw,
+"Agricultural" means all property used primarily for agricultural purposes and
+designated on the Whitehorse Assessment Roll as AGR.
+"Non-Residential" means all property used primarily for commercial, industrial and
+public purposes and designated on the Whitehorse Assessment Roll as CH, CMC,
+CMH, CML, CR, CMS, INS, MHI, MSI, PI, PRC and QRY.
+"Residential" means all property used primarily for residential use and designated on
+the Whitehorse Assessment Roll as OSP, POS, RCM, REC, RMH, RR1, RSA, RSC,
+RSM, RS1, RS2 and TRA.
+2. A general tax for the year 2025 shall be levied upon all taxable real property in the
+City of Whitehorse classified "agricultural" at the rate of 1.193 percent.
+3. A general tax for the year 2025 shall be levied upon all taxable real property in the City
+of Whitehorse classified "non-residential" at the rate of 1.675 percent.
+4. A general tax for the year 2025 shall be levied upon all taxable real property in the City
+of Whitehorse classified "residential" at the rate of 1.123 percent.
+5. This bylaw shall be deemed to have been in full force and effect on January 1, 2025.
+FIRST and SECOND READING: January 27, 2025
+THIRD READING and ADOPTION: February 24, 2025
+__________________________________
+Kirk Cameron, Mayor
+__________________________________
+Corporate Services
+
+--- PDF page 2 of 2 ---
+
+CITY OF WHITEHORSE
+BYLAW 2025-02
+EXPLANATORY NOTES
+The attached bylaw sets out the 2024 property tax mill rates. The tables below show
+how the 2025 mill rates compare to the previous four years.
+2025 2024 2023 2022 2021
+Agricultural 1.193 1.146 1.146 1.124 1.140
+Non-Residential 1.675 1.628 1.628 1.606 1.622
+Residential 1.123 1.076 1.076 1.054 1.070
+Average Residential Property (RSC, RS1, RR1 and RS2)
+Assessment 2025 2024 2023 2022 2021
+Improvements $190,771 $190,221 $178,795 $174,014 $163,385
+Land $71,436 $71,480 $71,995 $73,680 $74,374
+Total Assessed Value $262,202 $261,702 $250,749 $247,684 $237,579
+Tax Levy $2,945 $2,815 $2,699 $2,611 $2,544

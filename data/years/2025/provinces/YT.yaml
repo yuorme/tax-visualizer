@@ -13,7 +13,7 @@ dividendTaxCredit: {eligible: 0.1202, nonEligible: 0.0067}
 spouseAmount: federal
 employmentAmountCredit: true      # Yukon has its own Canada employment amount credit
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.0100, city: "Whitehorse (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+propertyTax: {rate: 0.01123, city: Whitehorse}   # Bylaw 2025-02 residential general tax 1.123%; Yukon has no school levy
 childBenefit:
   name: Yukon Child Benefit
   program: per-child-reduced
@@ -37,6 +37,7 @@ propertyRelief:
       senior: {rate: 0.75, maximum: 500}
 
 sources:
+  - {label: "City of Whitehorse, Bylaw 2025-02, 2025 tax levy (residential 1.123 percent)", url: "https://www.whitehorse.ca/whitehorse_bylaws/tax-levy"}
   - {label: "Yukon Finance, Yukon-specific income tax measures (annual child benefit maximum)", url: "https://yukon.ca/yukon-income-tax"}
   - {label: "Yukon Child Benefit Regulation O.I.C. 2023/90, ss. 1–2 (indexation and fixed threshold)", url: "https://laws.yukon.ca/cms/images/LEGISLATION/SUBORDINATE/2023/2023-0090/2023-0090.pdf"}
   - {label: "Yukon Home Owners Grant Act, RSY 2002 c.110, sections 1–9", url: "https://laws.yukon.ca/cms/images/LEGISLATION/PRINCIPAL/2002/2002-0110/2002-0110.pdf"}

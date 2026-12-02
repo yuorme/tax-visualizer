@@ -1,0 +1,10 @@
+Title: City of Charlottetown, City Approves 2026-27 Budget
+URL: https://www.charlottetown.ca/news/current_news/city_approves_2026-27_budget
+Fetched: 2026-12-01
+SHA-256 of the original: unavailable (fetch-source found no text: the article body is rendered by script)
+Manual evidence extract from the official page as retrieved by the web browsing tool.
+================================================================================
+
+Posted 03/31/2026. The article states: "There is no change to the property tax rate."
+The article gives no cents-per-$100 figure. The 2024 municipal resident rate of $0.67 per $100 is in
+docs/verification/2024/sources/provincial-property-charlottetown.txt (Town of Stratford's 2024 comparison).

@@ -6,7 +6,14 @@ import test from "node:test";
 import { listYears, loadYear } from "../src/data/load.ts";
 import type { YearData } from "../src/data/schema.ts";
 import { DEFAULT_INCOME, spendEst } from "../src/ui/defaults.ts";
-import { footerNotes, type PageDefaults, portfolioTooltips, retirementTooltips, tooltips } from "../src/ui/notes.ts";
+import {
+  footerNotes,
+  type PageDefaults,
+  portfolioTooltips,
+  retirementTooltips,
+  roundPercent,
+  tooltips,
+} from "../src/ui/notes.ts";
 import { portfolioAssumptions } from "../src/ui/portfolio.ts";
 
 // The page's own starting values, so the notes are checked against what the page uses.
@@ -260,9 +267,9 @@ test("2026: notes quote the year's figures", () => {
     "They use the 2025 figures with 1.1% provincial indexation (CRA T4032NL)",
     "from $11,932 in Nova Scotia to $22,769 in Alberta",
     "from 5% GST in Alberta and the territories to 15% HST in New Brunswick, Newfoundland and Labrador and PEI",
-    "from 0.30% in Vancouver to 1.67% in Charlottetown",
+    "from 0.34% in Vancouver to 1.67% in Charlottetown",
     "the Northwest Territories and Nunavut withhold a 2% payroll tax",
-    "Whitehorse, Yellowknife and Iqaluit use a rough 1.0% estimate",
+    "Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%",
     "its April 2026 budget increase to $13,094, effective January 1, 2026",
     "$2,000 for one person, $2,800 for two, $3,500 for three, $4,000 for four, $4,500 for five and $4,900 for six",
     "(15% for the U.S. under the tax treaty)",
@@ -300,41 +307,96 @@ for (const [year, { has, not }] of Object.entries(PROGRAMS))
     for (const s of not) assert.ok(!text.includes(s), `should not include: ${s}`);
   });
 
-// Property tax: an estimated rate (2025's are 2026 rates carried over) stays in the list of city rates and is
-// called an estimate; only rough placeholders (the territories) are listed apart.
-test("2025: estimated provincial property tax rates are listed and called estimates", () => {
-  const text = render(loadYear(2025));
-  for (const s of [
-    "largest city for 2025: Vancouver 0.30%, Calgary 0.66%",
-    // Charlottetown's 2025 rate is published; the other nine are 2026 rates carried over.
-    "Halifax 0.61% and St. John's 0.91%. The Vancouver, Calgary, Saskatoon, Winnipeg, Toronto, Montreal, Moncton, Halifax and St. John's rates are estimates, not yet checked against 2025 municipal rates. Whitehorse, Yellowknife and Iqaluit use a rough 1.0% estimate.",
-    "from 0.30% in Vancouver to 1.67% in Charlottetown; the Vancouver, Calgary, Saskatoon, Winnipeg, Toronto, Montreal, Moncton, Halifax and St. John's rates are estimates, not yet checked against 2025 municipal rates, and territorial rates are rough estimates.",
-  ])
-    assert.ok(text.includes(s), `missing: ${s}`);
+// Real data: every listed city rate appears with its own value; derived rates are named once, in province order.
+const PROPERTY_NOTES = {
+  2025: {
+    list: "Home value × the typical residential rate in each province's largest city for 2025: Vancouver 0.31%, Whitehorse 1.12%, Calgary 0.62%, Yellowknife 1.03%, Saskatoon 1.00%, Winnipeg 1.24%, Iqaluit 1.57%, Toronto 0.75%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.12% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit and Moncton rates are estimates derived from published 2025 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.31% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit and Moncton rates are estimates derived from published 2025 municipal rates. Editing",
+  },
+  2026: {
+    list: "Home value × the typical residential rate in each province's largest city for 2026: Vancouver 0.34%, Whitehorse 1.10%, Calgary 0.66%, Yellowknife 0.96%, Saskatoon 1.05%, Winnipeg 1.32%, Iqaluit 1.57%, Toronto 0.77%, Montreal 0.66% (school tax is billed separately), Moncton 1.38%, Charlottetown 1.67%, Halifax 1.14% and St. John's 0.91%. The Yellowknife, Saskatoon, Winnipeg, Iqaluit, Moncton and Halifax rates are estimates derived from published 2026 municipal rates. Land transfer tax is a one-time cost and isn't included.",
+    tip: "from 0.34% in Vancouver to 1.67% in Charlottetown; the Yellowknife, Saskatoon, Winnipeg, Iqaluit, Moncton and Halifax rates are estimates derived from published 2026 municipal rates. Editing",
+  },
+};
+for (const [year, { list, tip }] of Object.entries(PROPERTY_NOTES))
+  test(`${year}: notes list every city rate and name the derived estimates`, () => {
+    const text = render(loadYear(Number(year)));
+    assert.ok(text.includes(list), `missing: ${list}`);
+    assert.ok(text.includes(tip), `missing: ${tip}`);
+    assert.doesNotMatch(text, /territorial rates are rough estimates|use a rough|not yet checked/);
+  });
+
+test("property-rate rounding is decimal-safe: halves round up despite binary floating point", () => {
+  assert.equal(roundPercent(0.012345, 3).toFixed(3), "1.235");
+  assert.equal(roundPercent(0.01004999999999, 2).toFixed(2), "1.00");
+  assert.equal(roundPercent(0.01005, 2).toFixed(2), "1.01");
+  for (const [rate, shown] of [
+    [0.00955, 0.96],
+    [0.01115, 1.12],
+    [0.013808, 1.38],
+    [0.00311827, 0.31],
+    [0.0167, 1.67],
+  ] as const)
+    assert.equal(roundPercent(rate, 2), shown, String(rate));
+  assert.equal(roundPercent(0.01, 1), 1);
 });
 
-test("2026: published property tax rates carry no estimate caveat", () => {
-  const text = render(loadYear(2026));
-  assert.ok(text.includes("from 0.30% in Vancouver to 1.67% in Charlottetown; territorial rates are rough estimates."));
-  assert.ok(text.includes("Halifax 0.61% and St. John's 0.91%. Whitehorse, Yellowknife and Iqaluit use a rough"));
-  assert.ok(!text.includes("not yet checked"));
+for (const year of listYears())
+  test(`${year}: the notes display every city rate at two decimal places`, () => {
+    const y = loadYear(year);
+    const text = render(y);
+    for (const p of y.provinces) {
+      if (p.propertyTax.rough) continue;
+      const city = p.propertyTax.city.replace(/ \(est\.\)$/, "");
+      assert.ok(text.includes(`${city} ${roundPercent(p.propertyTax.rate, 2).toFixed(2)}%`), `${year} ${city}`);
+    }
+  });
+
+test("rough property tax placeholders are listed apart and flagged in the tooltip", () => {
+  // Synthetic: no current year has a rough rate, so two territories are made placeholders to keep the wording covered.
+  const y = structuredClone(loadYear(2026));
+  for (const p of y.provinces) {
+    delete p.propertyTax.estimated;
+    if (p.code === "YT" || p.code === "NU") Object.assign(p.propertyTax, { rate: 0.01, rough: true, estimated: true });
+  }
+  const text = render(y);
+  assert.ok(text.includes("Halifax 1.14% and St. John's 0.91%. Whitehorse and Iqaluit use a rough 1.0% estimate."));
+  assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown; territorial rates are rough estimates."));
+  assert.ok(!text.includes("Whitehorse 1.00%") && !text.includes("Iqaluit 1.00%"));
+});
+
+test("published city rates carry no estimate caveat", () => {
+  const y = structuredClone(loadYear(2026));
+  for (const p of y.provinces) delete p.propertyTax.estimated;
+  const text = render(y);
+  assert.ok(text.includes("from 0.34% in Vancouver to 1.67% in Charlottetown. Editing"));
+  assert.ok(text.includes("Halifax 1.14% and St. John's 0.91%. Land transfer tax"));
+  assert.doesNotMatch(text, /derived from published 2026 municipal rates/);
 });
 
 test("a single estimated property tax rate is named, and stays in the list", () => {
   const y = structuredClone(loadYear(2026));
-  byCode(y, "ON").propertyTax.estimated = true;
+  for (const p of y.provinces) p.propertyTax.estimated = p.code === "ON";
   const text = render(y);
-  assert.ok(text.includes("Winnipeg 1.38%, Toronto 0.76%, Montreal"));
-  assert.ok(text.includes("St. John's 0.91%. The Toronto rate is an estimate, not yet checked against 2026 municipal"));
-  assert.ok(text.includes("1.67% in Charlottetown; the Toronto rate is an estimate, not yet checked against 2026"));
+  assert.ok(text.includes("Iqaluit 1.57%, Toronto 0.77%, Montreal"));
+  assert.ok(
+    text.includes("St. John's 0.91%. The Toronto rate is an estimate derived from published 2026 municipal rates."),
+  );
+  assert.ok(
+    text.includes("1.67% in Charlottetown; the Toronto rate is an estimate derived from published 2026 municipal"),
+  );
 });
 
 test("when every provincial property tax rate is estimated, the notes say so once", () => {
   const y = structuredClone(loadYear(2026));
   for (const p of y.provinces) p.propertyTax.estimated = true;
   const text = render(y);
-  assert.ok(text.includes("St. John's 0.91%. Provincial rates are estimates, not yet checked against 2026 municipal"));
-  assert.ok(text.includes("1.67% in Charlottetown; provincial rates are estimates, not yet checked against 2026"));
+  assert.ok(
+    text.includes("St. John's 0.91%. Provincial rates are estimates derived from published 2026 municipal rates."),
+  );
+  assert.ok(
+    text.includes("1.67% in Charlottetown; provincial rates are estimates derived from published 2026 municipal"),
+  );
 });
 
 for (const year of listYears())
@@ -403,7 +465,7 @@ const CASES: [string, (y: YearData) => void, string, string][] = [
       byCode(y, "BC").propertyTax.rate = 0.0025;
     },
     "Vancouver 0.25%",
-    "Vancouver 0.30%",
+    "Vancouver 0.34%",
   ],
   [
     "Nova Scotia basic personal amount",

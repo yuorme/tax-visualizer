@@ -32,8 +32,22 @@ function healthFundNote(y: YearData): string {
   const q = rule.params;
   return `Quebec's Health Services Fund contribution is calculated separately for each person: ${rate(q.rate)} of subject income above ${money(q.threshold)}, capped at ${money(q.firstCap)} through ${money(q.upperThreshold)}; above that, ${money(q.firstCap)} plus ${rate(q.rate)} of the excess, capped at ${money(q.max)}. ${rule.program === "qc-health-services-fund-line-248" ? "TP-1 line 248 also deducts employee enhanced QPP. " : ""}It includes other income, taxable capital gains and actual dividends${y.federal.payroll.selfEmployment ? ", plus business profit after its employer-base, enhanced pension and QPIP deductions" : ""}, and appears under Payroll. RRSP, FHSA and childcare deductions do not reduce it. Other deductions are not classified for Schedule F and are not subtracted; eligible carrying charges are not modelled.${y.federal.pensionSplitting ? " Quebec pension-income elections adjust this base separately from the federal election." : " Retirement-income transfers are not modelled for this year."} OAS and taxable support receipts are excluded by Schedule F but cannot be identified in this combined input. The contribution does not reduce income or benefit bases.${rule.estimated ? ` The ${y.year} rate and thresholds are published; caps and income rules provisionally continue the prior year's Schedule F.` : ""}`;
 }
-/** A rate with a fixed number of decimals: 5.30%, 1.0%. */
-const fixed = (r: number, d: number) => `${(r * 100).toFixed(d)}%`;
+const percentFormats = new Map<number, Intl.NumberFormat>();
+/**
+ * A rate as a percentage rounded to `d` decimals, decimal halves up (0.955 → 0.96, 1.005 → 1.01). Shared by every
+ * property-rate display so the notes and the comparison agree.
+ */
+export function roundPercent(r: number, d: number): number {
+  let format = percentFormats.get(d);
+  if (!format) {
+    format = new Intl.NumberFormat("en-CA", { style: "percent", maximumFractionDigits: d, useGrouping: false });
+    percentFormats.set(d, format);
+  }
+  // Percent formatting scales the decimal value before rounding it to the requested places.
+  return Number(format.format(r).slice(0, -1));
+}
+/** A rate with a fixed number of decimals, rounding decimal halves up (0.955% → 0.96%): 5.30%, 1.0%. */
+const fixed = (r: number, d: number) => `${roundPercent(r, d).toFixed(d)}%`;
 /** A per-litre tax in cents: 10¢, 8.47¢, 19.2¢. */
 export const cents = (r: number) => `${+(r * 100).toFixed(2)}¢`;
 const MONTHS = [
@@ -127,7 +141,7 @@ function estimatedRates(y: YearData, listed: Province[], estimated: Province[], 
     estimated.length === listed.length
       ? "provincial rates are estimates"
       : `the ${list(estimated.map(city))} ${estimated.length > 1 ? "rates are estimates" : "rate is an estimate"}`;
-  return `${which}, not yet checked against ${y.year} municipal rates`;
+  return `${which} derived from published ${y.year} municipal rates`;
 }
 
 /** The provincial basic personal amount before any phase-out. */

@@ -1,0 +1,251 @@
+Title: Guide to 2026 Property Tax Notice
+URL: https://www.saskatoon.ca/sites/default/files/media/documents/2026-Guide%20to%20tax-web%20FINAL.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: fa899f9fb7d0ebdda9c5b4fe640841eed471b0aa99704b901a7814c8cff07616
+Publication date modified: 2026-05-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+2026 PROPERTY TAX NOTICE GUIDE
+SAMPLE Property Tax Notice: Guide to Key Details PHASE-IN:
+Commercial and
+Multi‑Residential
+Properties
+MUNICIPAL TAX
+Tax Class x Tax Rate Tax Amount
+Residential
+Taxable Assessment
+XXX,XXX XX.XX% $X,XXX.XX
+Total Municipal Tax (XX.XX%) $X,XXX.XX
+LIBRARY TAX
+Tax Class x Tax Rate Tax Amount
+Residential
+Taxable Assessment
+XXX,XXX XX.XX% $XXX.XX
+Total Library Tax (X.XX%) $XXX.XX
+OTHER CHARGES
+Tax Phase-In (Details Below) $XX.XX
+Total Other Charges $XX.XX
+MUNICIPAL PROPERTY TAX INFORMATION - Page 2
+2025 Municipal Tax Distribution:
+Police 23.97%
+Fire 11.71%
+Road Maintenance 13.41%
+Transit 9.08%
+Recreation/Culture 5.34%
+Parks 4.90%
+Snow/Ice Management 3.22%
+Environmental Services 1.30%
+All Other Civic Services 27.07%
+Visit saskatoon.ca/taxtool to view
+details specific to your property.
+TAX PHASE-IN CALCULATION
+The tax phase-in plan for Residential properties distributes the change in property tax
+resulting from the 2025 reassessment over two years.
+Your previous 2024 Property Tax Base $XXX.XX
+Your new 2025 Property Tax Base* $XXX.XX
+Tax change due to 2025 Reassessment $XX.XX
+Phase-in Adjustment Year 1 $XX.XX
+*Your new 2025 Property Tax Base is your revenue neutral tax. Budget changes, tax
+policy, and appeal contingency decisions are not eligible to be phased in.
+Your Payment Options:
+Internet or Telephone Banking: Register your payment with the
+Roll Number located on the front of this notice.
+Mail: Mail your cheque or bank draft to: P.O. Box 1788, Saskatoon, SK
+S7K 8E1. Post-dated cheques are accepted. Please do not send cash.
+24 Hour Deposit Box: Located outside City Hall’s main entrance.
+Please include the tax payment stub with your cheque or bank draft.
+In-person: City Hall Payment Centre open from 8:00 am - 5:00 pm Monday
+to Friday. Payment methods accepted: Cash, Cheque or Debit.
+TIPPS: Make monthly payments for property taxes rather than one annual
+payment. You may join the TIPPS program anytime.
+Visit saskatoon.ca or call 306-975-2400.
+Questions? We're here to help.
+Telephone: 306-975-2400
+Toll Free: 1-800-667-9944
+Fax: 306-975-7975
+Email: revenue@saskatoon.ca
+Website: saskatoon.ca/propertytax
+In-Person: City Hall, 222 3rd Avenue N
+Please make cheques payable to:
+City of Saskatoon
+Roll Number
+999999999
+Notice Date
+Mar 7, 2025
+Property Address
+123 Sample Street
+Assessed Value
+XXX,XXX
+Legal Description
+Parcel(s) 456789
+Registered Owner(s)
+Sample Customer 1, Sample Customer 2
+Additional Information (if applicable)
+copy sent to... Sample Test Bank: 123456
+EDUCATION TAX
+(100% Public)
+uomAxaTetaRxaTxtnemssessAelbaxaTssalCxaT nt
+$X,XXX.XXXX.XX%XXX,XXXlaitnediseR
+EDUCATION PROPERTY TAX INFORMATION - Page 3
+For information only. Page 1 of this notice shows your total tax due for 2025.
+Education Property Tax Information:
+The City of Saskatoon is bound by provincial legislation to bill and collect education property tax from Saskatoon
+property owners.
+The Province of Saskatchewan sets the mill rates for education property tax for all public school divisions.
+The Saskatoon separate school division set their own mill rates and adopted the provincial mill rates.
+The City does not keep education property tax for use in providing City services.
+Information on the education property tax and mill rates can be found on the Province of Saskatchewan
+website: saskatchewan.ca
+To declare or change your school support, complete the form found at saskatoon.ca/propertytax.
+Please see page 1 of your 2025 Property Tax Notice to view your total tax due of $X,XXX.XX.
+Total Education Tax (XX.XX% of total tax) $X,XXX.XX City Council approved a
+tax phase‑in plan to help
+property owners adjust
+gradually to changes
+in assessed value
+resulting from the 2025
+Reassessment.
+For commercial and
+multi‑residential
+properties, the phase‑in
+process applies over four
+years, from 2025 to 2028.
+Each year, 25% of the
+assessed value change is
+applied.
+Residential properties
+were phased in at 50%
+per year and the phase‑in
+process is now complete.
+All properties will
+reach their full
+reassessment‑based tax
+amount before 2029, the
+next reassessment year.
+Your at-a-glance 2026 Total Tax Due
+or your New TIPPS Amount
+Your 2026 Property Tax Summary
+MyProperty is coming in fall 2026.
+Get online access to your property
+tax/assessment notices. Save your
+MyProperty online access code.
+Details on your portion of
+2026 Education Property Tax and how
+it was calculated are shown on Page 3
+Commercial/Multi‑Res property
+phase‑in adjustment is detailed
+under Other Charges on Page 2
+Check how your portion of municipal tax is allocated to civic services in 2026 on Page 2
+How to get ready
+If you prefer online access to your City notices, save
+your access code for when MyProperty launches.
+Your property’s unique access code is printed on the
+front of your 2026 Property Tax notice.
+You’ll need to use your access code to set up your
+MyProperty account when it launches this fall.
+Your access code is official and provided by the City
+of Saskatoon. More details will be shared over the
+summer.
+If online access is not for you, you do not need to
+create a MyProperty account. Paper notices will
+continue to be available.
+For more information, visit
+saskatoon.ca/mypropertyinfo
+Get ready. Secure online access is coming fall 2026.
+MyProperty is the City of Saskatoon’s new secure online service that allows you to view, download and manage
+your property tax and assessment notices, as well as utility billing, all in one trusted place.
+
+--- PDF page 2 of 2 ---
+
+2026 PROPERTY TAX NOTICE GUIDE
+The Province of
+Saskatchewan sets the
+Education property tax
+mill rates each year.
+The City of Saskatoon is
+then bound by legislation
+to bill, collect and forward Education
+property tax to the Province.
+For 2026, the Province kept the Education
+property tax mill rates the same.
+Property Class 2025 2026
+Residential 4.27 4.27
+Commercial 6.37 6.37
+Provincial legislation requires the City of
+Saskatoon to collect property tax on behalf
+of three taxing authorities:
+City of Saskatoon
+Education
+Library
+32% 62%
+6%
+Of the total tax collected for 2025, 62% is
+kept by the City to invest in civic services and
+programs, 32% is remitted to the Province
+for education, and 6% goes to the Saskatoon
+Public Library.
+The City of Saskatoon does not keep
+Education property tax for use in providing
+City services.
+We’re here to help.
+Email: revenue@saskatoon.ca
+Website: saskatoon.ca/propertytax
+Phone: 306‑975‑2400
+Will the City soon offer secure online access to
+property tax and assessment notices?
+Yes. The City is launching MyProperty in fall 2026.
+This new secure online service will let you view and
+manage your official City notices, including property
+tax, assessment notices and utility billing, in one
+convenient, trusted place.
+How can I get ready?
+If you plan to set up your MyProperty account when
+it launches, keep your personal access code. It is
+printed on the front of your 2026 Property Tax notice.
+Find more details on the back of this guide.
+What if I do not pay my property tax by June 30?
+If your full payment is not received by June 30, late
+payment penalties will apply.
+For current year property taxes, a penalty of
+1.75 % per month is added to any unpaid balance
+after June 30.
+If a balance remains unpaid after December 31 of
+the year the property tax was billed, it becomes tax
+arrears. Tax arrears are charged a higher penalty of
+2.25 % per month.
+Late payment penalties are added to your tax
+account monthly and will increase over time.
+Who do I contact for questions about
+Education property tax?
+Contact the Ministry of Government Relations at
+1‑306‑787‑2653 or visit saskatchewan.ca/residents/
+taxes‑and‑investments/property‑taxes
+Interested in additional
+detailed tax information
+about your property?
+Enter your property’s address at
+saskatoon.ca/taxtool to view:
+\ a detailed breakdown of your portion
+of municipal property tax showing how
+it is distributed to various civic services
+in 2026;
+\ your property’s current and historical
+assessed value and tax information; &
+\ market area information, nearby sales
+and more.
+Pay your property tax bill
+in 12 monthly instalments
+instead of one single annual
+payment.
+Join the Tax Instalment Payment Plan
+Service (TIPPS) any time.
+To set up your automatic withdrawal
+email revenue@saskatoon.ca or call
+306‑975‑2400 for more information.
+We’re here to help.
+Spread Your Payments Over The Year Answering Your Tax Questions
+Property Assessment & Tax Tool
