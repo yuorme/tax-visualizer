@@ -1,0 +1,38 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AL",
+  "sources": {
+    "irs-2025": {
+      "label": "2025 Schedule A Optional State Sales Tax Tables; Alabama first income/family cell only",
+      "publisher": "Internal Revenue Service",
+      "url": "https://www.irs.gov/instructions/i1040sca",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "irs-2025",
+      "path": "../../../../docs/verification/2026/sources/p3a-irs-2025.txt",
+      "sha256": "0d39e0f690dd309271165b95ec55f4de732105a83bd76e2d6e1aa9b11d3e3926"
+    }
+  ],
+  "mode": "state-cell",
+  "tables": [
+    {
+      "jurisdiction": "US-AL",
+      "source": "irs-2025",
+      "headingRateFraction": 0.04,
+      "rows": [
+        {
+          "incomeFrom": 0,
+          "incomeThrough": 19999,
+          "familySizeFrom": 1,
+          "familySizeThrough": 1,
+          "value": 306
+        }
+      ]
+    }
+  ]
+}

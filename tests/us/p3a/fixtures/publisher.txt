@@ -1,0 +1,16 @@
+Synthetic P3a publisher extract — repository test authors, not production tax data.
+Local: 100 residents; county block counts 1,1,1 allocated to areas a,b,c.
+Benchmark single worker gross 75000, no dependents, lives/works in same place.
+County tax: state-taxable base 60000, 1% first 30000 and 2% remainder = 900.
+City: gross 1% plus 50 fee less 50 credit = 750.
+District city component: state tax 2000 times 10% = 200.
+Above-benchmark levy: zero at 75000; threshold 100000 with 1% marginal rate.
+Area a has county, city, district and above-threshold levies. Area b county only. Area c untaxed.
+Alaska: interview weights 1,3, annualization 4, clothing 105,315 quarterly incl 5% tax.
+Diary weight 2, factor 52, food 21 weekly incl 5% tax; food taxable half.
+IRS: donor AL tax 600 at 5%, pop 1; donor AZ tax 900 at 10%, pop 3.
+Each cell: income 0 to open, family size 1 to open. Fallback home DE.
+ACS: median 200000, taxes 3000, aggregate value 300000, monthly rent 1200.
+FHWA: rural interstate 1 million miles, car 40%, light trucks 20%; urban other 2 million, 50%/30%.
+Other road classes zero miles and null shares. Licensed drivers 100.
+All synthetic sources use vintage 2025 except FHWA vintage 2024.

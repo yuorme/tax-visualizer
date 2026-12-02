@@ -1,0 +1,120 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-AK",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic review BLS bounds fixture",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "review-publisher.txt",
+      "sha256": "546e9006219ba151b79c17bd03684b19f3784a92d289651ac77cba1cc9364017"
+    }
+  ],
+  "ceSource": "fixture",
+  "normalization": "Synthetic Interview annual amounts, calendar weights and annualization factors all 1.",
+  "categories": [
+    {
+      "id": "clothing",
+      "survey": "interview",
+      "taxabilitySource": "fixture",
+      "taxableFraction": 1,
+      "includedSalesTaxRateFraction": 0.05
+    }
+  ],
+  "records": [
+    {
+      "id": "0",
+      "survey": "interview",
+      "incomeBeforeTaxes": -100,
+      "familySize": 1,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 105
+      }
+    },
+    {
+      "id": "1",
+      "survey": "interview",
+      "incomeBeforeTaxes": 10000,
+      "familySize": 1,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 315
+      }
+    },
+    {
+      "id": "2",
+      "survey": "interview",
+      "incomeBeforeTaxes": 10000,
+      "familySize": 2,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 630
+      }
+    },
+    {
+      "id": "3",
+      "survey": "interview",
+      "incomeBeforeTaxes": 19999,
+      "familySize": 2,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 840
+      }
+    },
+    {
+      "id": "4",
+      "survey": "interview",
+      "incomeBeforeTaxes": 10000,
+      "familySize": 3,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 945
+      }
+    },
+    {
+      "id": "5",
+      "survey": "interview",
+      "incomeBeforeTaxes": 20000,
+      "familySize": 1,
+      "calendarWeight": 1,
+      "annualizationFactor": 1,
+      "expenditures": {
+        "clothing": 1260
+      }
+    }
+  ],
+  "cells": [
+    {
+      "incomeFrom": 0,
+      "incomeThrough": 19999,
+      "familySizeFrom": 1,
+      "familySizeThrough": 1
+    },
+    {
+      "incomeFrom": 0,
+      "incomeThrough": 19999,
+      "familySizeFrom": 2,
+      "familySizeThrough": 2
+    },
+    {
+      "incomeFrom": 20000,
+      "incomeThrough": null,
+      "familySizeFrom": 1,
+      "familySizeThrough": null
+    }
+  ]
+}

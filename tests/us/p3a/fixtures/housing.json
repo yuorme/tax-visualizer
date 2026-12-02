@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-TX",
+  "sources": {
+    "fixture": {
+      "label": "Synthetic hand-worked P3a fixture; not production data",
+      "publisher": "Repository test authors",
+      "url": "https://example.invalid/p3a-fixture",
+      "vintage": "2025",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "fixture",
+      "path": "publisher.txt",
+      "sha256": "36baa694e20d6869cd10738fe96845d18d1d479e891b2c8292e79dc48027d9fd"
+    }
+  ],
+  "acs": {
+    "source": "fixture",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 200000,
+    "B25090_001E": 3000,
+    "B25082_001E": 300000,
+    "B25064_001E": 1200
+  }
+}
