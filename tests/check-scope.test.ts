@@ -222,16 +222,23 @@ interface Step {
   with?: Record<string, unknown>;
   env?: Record<string, string>;
 }
+interface Concurrency {
+  group: string;
+  "cancel-in-progress"?: boolean | string;
+  queue?: string;
+}
 interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
   outputs?: { docs_only: string };
   env?: Record<string, string>;
+  concurrency?: Concurrency;
   steps: Step[];
 }
 const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8")) as {
   on: { pull_request: unknown; push: { branches: string[] } };
+  concurrency: Concurrency;
   jobs: Record<string, Job>;
 };
 const shards = ["features", "desktop", "responsive"];
@@ -360,6 +367,70 @@ test("docs and application jobs are gated by scope, with Node tests and three pa
     assert.equal(active(condition, { docs: "false", ref: prRef }), false);
   }
   assert.equal(active(deploy.if, { docs: "false", check: "failure" }), false);
+});
+
+test("docs and full pushes validate independently while updates to the same PR supersede each other", () => {
+  const { group, "cancel-in-progress": cancel } = ci.concurrency;
+  const resolve = (event_name: string, ref: string, run_id: number) => {
+    const context = { github: { event_name, ref, run_id } };
+    const key = group.replace(/\$\{\{(.*?)\}\}/g, (_, expression) => String(vm.runInNewContext(expression, context)));
+    const shouldCancel = typeof cancel === "string" ? vm.runInNewContext(cancel.slice(3, -2), context) : cancel;
+    return { key, shouldCancel };
+  };
+  const full = resolve("push", mainRef, 41);
+  const docs = resolve("push", mainRef, 42);
+  assert.notEqual(full.key, docs.key);
+  assert.equal(full.shouldCancel, false);
+  assert.equal(docs.shouldCancel, false);
+  const pr = resolve("pull_request", prRef, 43);
+  assert.equal(pr.shouldCancel, true);
+  assert.equal(pr.key, resolve("pull_request", prRef, 44).key);
+  assert.notEqual(pr.key, resolve("pull_request", "refs/pull/2/merge", 45).key);
+  assert.notEqual(pr.key, full.key);
+  for (const [name, job] of Object.entries(ci.jobs)) {
+    if (name !== "deploy") assert.equal(job.concurrency, undefined, `${name} must not queue across runs`);
+  }
+});
+
+test("Pages deploys one at a time and only after checking the live main head", t => {
+  const { deploy } = ci.jobs;
+  assert.deepEqual(deploy.concurrency, { group: "pages-deploy", queue: "max" });
+  const [current, deployment] = deploy.steps;
+  assert.equal(current.id, "current");
+  assert.equal(current.if, undefined);
+  assert.ok(current.run);
+  assert.ok(deployment.uses?.startsWith("actions/deploy-pages@"));
+  assert.equal(deployment.if, "steps.current.outputs.deploy == 'true'");
+
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "tax-check-deploy-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const output = path.join(root, "output");
+  for (const [head, apiStatus, expectedOutput] of [
+    ["current-sha", 0, "deploy=true\n"],
+    ["newer-sha", 0, ""],
+    ["", 1, ""],
+  ] as const) {
+    fs.writeFileSync(output, "");
+    const mock = `gh() {
+      [[ "$*" == 'api repos/owner/repo/git/ref/heads/main --jq .object.sha' ]] || return 2
+      echo "$MOCK_HEAD"
+      return "$MOCK_STATUS"
+    }`;
+    const result = spawnSync("bash", ["-e", "-c", `${mock}\n${current.run}`], {
+      env: {
+        ...process.env,
+        GITHUB_REPOSITORY: "owner/repo",
+        GITHUB_SHA: "current-sha",
+        GITHUB_OUTPUT: output,
+        MOCK_HEAD: head,
+        MOCK_STATUS: String(apiStatus),
+      },
+      encoding: "utf8",
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, apiStatus, result.stderr);
+    assert.equal(fs.readFileSync(output, "utf8"), expectedOutput);
+  }
 });
 
 for (const [description, condition] of [

@@ -8,9 +8,9 @@ on:
 permissions:
   contents: read
 
-# A newer push to the same pull request cancels the older run; pushes to main queue, so deploys never overlap.
+# Supersede runs for the same PR. Give each main push its own group so validation can start independently.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -153,6 +153,9 @@ jobs:
       !cancelled() && github.ref == 'refs/heads/main' && needs.check.result == 'success'
       && needs.check.outputs.docs_only != 'true'
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      queue: max
     permissions:
       pages: write
       id-token: write
@@ -160,5 +163,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Check main after acquiring the deploy slot. Validation can finish out of commit order.
+      - id: current
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$head" == "$GITHUB_SHA" ]]; then
+            echo 'deploy=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping deployment of $GITHUB_SHA; main is at $head"
+          fi
       - id: deployment
+        if: steps.current.outputs.deploy == 'true'
         uses: actions/deploy-pages@v5
