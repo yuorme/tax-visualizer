@@ -279,3 +279,59 @@ p4-sc-irs-state-eitc:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ar-act2:
+  label: "Act 2: 2026 enacted 3.7% schedules and bracket adjustment"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026S1%2FPublic%2FACT2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-estimated:
+  label: 2026 estimated-tax worksheet revised May 6
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026_Final_AR1000ES_2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-return:
+  label: "2025 annual return: itemization, personal and low-income credits"
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-low-withholding:
+  label: 2026 low-income withholding tables
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/withholdTaxTablesLowIncome_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-withholding:
+  label: 2026 formula and published Gary example
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/Withholding-Tax-Formula.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-local-prohibition:
+  label: "Act 96: local income tax prohibition"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT96.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-homestead:
+  label: "Act 174: homestead credit for 2026 assessments"
+  publisher: Arkansas General Assembly
+  url: https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2026F%2FPublic%2FACT174.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-sales:
+  label: General sales tax
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

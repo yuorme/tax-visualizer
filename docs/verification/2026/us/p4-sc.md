@@ -166,4 +166,27 @@ Final `npm run check` passed with browser permission: lint, typecheck, 12,836 te
 and smoke checks. Smoke coverage: 38 pages, 321 states, 28 contrast scans and four full axe scans at desktop,
 430 px and 375 px, light and dark. The regional four-test suite passed again after the provenance correction
 and strengthened TX/TN verified-zero assertions. The three applicable derivation CLIs also ran for both states.
-Collection remains stopped at the contract decision above; validation does not imply all eight states are supplied.
+Collection resumed after the #425 scope decision. The final validation below supersedes this initial checkpoint.
+
+### Arkansas
+
+Act 2 enacts a 3.7% top rate retroactive to January 1, 2026. Preserve the ordinary five brackets through
+$94,700, the separate two-bracket high-income schedule, and all 29 $100 transition adjustment bands through
+$97,600. The 2026 estimated-tax worksheet supplies $2,470 standard deduction per taxpayer and $29 personal
+credits; head of household receives $58 before dependent credits. Compare joint and separately computed spouses.
+State itemization is independent of federal election; carry the 2025 resident filing shape as estimated.
+
+The five complete 2025 annual low-income tables and the $60 additional credit are carried forward as estimates.
+The 2026 withholding low-income tables retain the single $14,643 zero threshold and $17,500 ceiling: the
+implicit carry-forward indexing is zero. No final 2026 annual low-income table or separate official inflation
+factor was located. This is a publication gap, not a claim that the 2025 tables are enacted 2026 parameters.
+The ordinary annual tax-table approximation uses the published withholding $100 midpoint convention and is
+estimated. The official Gary withholding example is $496 gross annual tax, $438 after two $29 exemptions,
+and $36.50 monthly; it is retained as a withholding reference, not an annual-return example.
+
+Act 96 verifies zero local income tax. Homestead relief is already present in ACS paid taxes; retain the
+2026 assessment credit increase to $675 in the source inventory without subtracting the full credit again.
+Assume no care expenses, political contributions, adoption or certified disability entitlements.
+Gasoline is 24.7 cents plus 0.3 cent environmental fee; the statewide non-border rate is used, and the
+October continuation is estimated. General sales is 6.5%, January combined default 9.46%.
+The three derivation CLIs and production loader passed at this jurisdiction checkpoint.

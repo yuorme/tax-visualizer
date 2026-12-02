@@ -86,5 +86,20 @@
     "aggregateOwnerValue": 347331374200,
     "combinedSalesPercent": 10.11,
     "gasolinePerGallon": 0.20925
+  },
+  "AR": {
+    "topWageRatePercent": 3.7,
+    "sources": ["p4-sc-ar-act2"],
+    "irsFirstCell": 420,
+    "irsHeadingRate": 0.065,
+    "irs75000SingleCell": 894,
+    "impliedSpending75000Single": 13753.846153846154,
+    "licensedDrivers": 2969286,
+    "medianOwnerValue": 228400,
+    "monthlyGrossRent": 1055,
+    "aggregateOwnerTaxes": 1262968800,
+    "aggregateOwnerValue": 249240054000,
+    "combinedSalesPercent": 9.46,
+    "gasolinePerGallon": 0.25
   }
 }
