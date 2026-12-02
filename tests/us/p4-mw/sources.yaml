@@ -397,3 +397,45 @@ p4-mw-ne-tax-expenditures:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-wi-instructions:
+  label: 2026 I-111 Form 1 Instructions - Wisconsin Income Tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-estimated:
+  label: 2026 D-101a Form 1-ES Instructions - Estimated Income Tax for Individuals, Estates, and Trusts
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1-ES-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-local:
+  label: "Wisconsin Legislature: 66.0611"
+  publisher: Wisconsin Legislature
+  url: https://docs.legis.wisconsin.gov/statutes/statutes/66/vi/0611
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-form:
+  label: 2026 I-010 Form 1-Wisconsin income tax
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-Form1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead:
+  label: 2026 I-016 Schedule H, Wisconsin homestead credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-wi-homestead-instructions:
+  label: 2026 I-016a Schedule H & H-EZ Instructions - Wisconsin Homestead Credit
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleH-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

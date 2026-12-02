@@ -130,3 +130,18 @@ federal tax before credits. Local income zero is explicitly an estimated invento
 Form PTC refunds 100% of eligible community-college property taxes paid. The total-bill household input lacks
 that component; default its eligible share to zero, conservatively estimated, pending a parcel-specific amount.
 The positive statutory rule is retained. Gasoline is 31.8-cent excise plus 0.9-cent petroleum-release fee.
+
+## Wisconsin
+
+Final 2026 resident instructions and estimated-tax schedules provide brackets, $700 personal/dependent exemptions,
+and the sliding standard deduction. The complete published standard-deduction table is transcribed as numeric inputs;
+do not substitute the continuous estimated-payment formula for the final return's lookup amounts.
+The 5% itemized-deduction credit excludes state/local taxes and applies only to eligible expenses above the state
+standard deduction. The joint two-earner credit is 3% of the lesser qualified earnings, limited to $16,000/$480.
+Refundable EITC matches are 4%/11%/34% with one/two/three-or-more children; there is no childless match.
+School property credit uses the published owner/renter tables and a combined $300 cap ($150 for separate returns).
+Refundable homestead credit is available to working adults, with household income below $24,680 after the $500
+dependent deduction. Its complete income-reduction and credit tables are numeric inputs, including low-dollar bands.
+Traditional 401(k) contributions are added back to homestead household resources. Assume taxable private housing,
+no assistance or veterans credit, and heat included in rent (conservative 20% rent equivalent), all estimated.
+Local income is prohibited by Wisconsin statute. Gasoline is 30.9-cent excise plus 2-cent inspection fee.
