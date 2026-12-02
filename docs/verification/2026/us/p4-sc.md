@@ -1,0 +1,73 @@
+# P4-sc: South Central 2026 inputs
+
+Issue [#418](https://github.com/yuorme/tax-visualizer/issues/418). Data collection, 2026 only.
+Dispatch: Codex `gpt-6.1-sol`, effort `xhigh`; reviewer assigned Codex Astra, `high`.
+Texas is delivered first as a separately committed pilot input. The remaining states follow on this branch.
+
+The regional YAML files use the merged P3 contract without changing formulas or schema.
+Source records live in `tests/us/p4-sc/sources.yaml` for #414 to merge into its owned national registry.
+The regional test copies the production collection into a temporary year, supplies the existing synthetic
+national fixture strictly as loader scaffolding, merges the registries, and calls the production `loadYear`.
+It does not claim the synthetic national fixture is production data.
+
+## Texas pilot
+
+The [Texas government](https://www.texas.gov/business-taxes/taxes) verifies no personal state income tax.
+The [Comptroller field guide](https://comptroller.texas.gov/transparency/revenue/docs/96-1774.pdf)
+explicitly confirms both state and local income taxes are absent. The schedule therefore uses `verified-zero`;
+base, income credits and federal-tax subtraction are inapplicable. Single $75,000 and joint $200,000 wage
+cases each owe $0 state/local income tax. These are independent applications of a published zero, not official
+worked return examples: Texas has no individual income-tax return or positive official return example.
+
+TWC's handbook says employers pay unemployment contributions; workers do not. Its current leave guidance
+confirms no mandatory private-sector paid leave. Voluntary group family leave insurance is outside the mandatory
+employee contribution scope. The payroll zero retains the earlier UI handbook with an explicit estimate flag.
+No separate under-65 statewide income-tax owner/renter circuit-breaker is applied. Local property exemptions
+are reflected in ACS paid taxes and are not claimed again as a credit.
+
+The statutory sales component is 6.25%. The Tax Foundation January 1 publication gives local 1.95% and combined
+8.20%; both population-weighted components are estimates. The Comptroller gasoline levy is $0.20/US gallon for
+the full year. EIA January and July sheets agree on $0.20 and no additional per-gallon tax. The workbook lists
+a separate delivery charge varying by load; it supplies no per-gallon consumer amount, so none is invented.
+
+## Shared default derivations and estimates
+
+Each jurisdiction retains the complete 19 income bands by six IRS family groups (114 cells). The 2025 IRS cells
+and their own positive heading rate are carried forward together, marked estimated. For Texas, the first cell
+is $388 at 6.25%. At $75,000 single, $809 / 0.0625 = $12,944 annual pretax spending.
+No current combined rate is substituted for the IRS heading rate.
+
+ACS 2025 one-year totals use E001, not M001 or mortgage-only subsets. Texas's median value is $318,100,
+monthly gross rent $1,515, aggregate owner taxes $36,455,740,200 and aggregate value $2,927,719,252,700.
+The effective rate is 36,455,740,200 / 2,927,719,252,700 = 0.012451924878514155.
+All housing inputs are 2026 survey proxies marked estimated, with no inflation adjustment.
+The public API requires a key. Public table-based summary files supply identical published estimates.
+`fetch-source` was used where possible; the two aggregate files exceed its 250 KB limit, so the cached extracts
+select state rows and retain each original response's SHA-256. The combined housing extract pins all four tables.
+The EIA XLSX is decoded as ZIP/XML because `fetch-source` does not parse spreadsheets; original response hash,
+worksheet names, cells, dates and footnotes are retained.
+
+FHWA uses the existing 2024 VM-2, VM-4 and DL-201 cached publications. Group the displayed VM-2 cells into six
+rural/urban classes and multiply each by its own passenger-car plus light-truck share. Texas's six million-mile
+inputs are 20,267; 40,398; 22,032; 58,820; 120,779; 46,164. Shares are 64.40%, 79.45%, 85.19%, 87.89%,
+92.29%, 93.79%. The resulting light-duty numerator divided by 19,543,658 licensed drivers gives
+13,834.578588102595 miles per driver per year. The unrounded result is retained. This estimate includes visitor
+travel; it is a resident-driver proxy rather than observed resident household mileage.
+
+Run the supplied scripts on each retained packet, without editing the scripts:
+
+```sh
+fnm exec --using=26 node --import tsx scripts/us/derive/housing.ts tests/us/p4-sc/packets/TX-housing.json
+fnm exec --using=26 node --import tsx scripts/us/derive/driving.ts tests/us/p4-sc/packets/TX-driving.json
+fnm exec --using=26 node --import tsx scripts/us/derive/irs-spending.ts tests/us/p4-sc/packets/TX-spending.json
+```
+
+National premiums, Section 125 treatment, retirement defaults and limits, conversion factors, driving efficiency,
+federal gasoline and federal deduction rules remain owned by #414. Regional files do not duplicate them.
+
+## Validation and remaining work
+
+The reference packet records published top wage rates separately from independent worked applications.
+Default tests check pinned extracts, all 114 IRS cells through regeneration, selected external values and loader
+source resolution. No existing golden is recaptured or changed; no engine behavior is added in this data issue.
+Full check and US collection completion are recorded in subsequent commits and the draft review PR.
