@@ -22,7 +22,7 @@ lowIncomeReduction:
   params: {individual: 842, family: 563, rate: 0.16, thresholdIndividual: 24191, thresholdFamily: 40905}
   estimated: true   # thresholds are the 2025 NL428 amounts indexed by 1.1%, rounded to whole dollars
 salesTax: {rate: 0.15, label: "15% HST"}
-propertyTax: {rate: 0.0091, city: "St. John's"}
+propertyTax: {rate: 0.0091, city: "St. John's"}   # 9.1 mills, residential with water and sewer
 propertyRelief:
   - program: stjohns-senior-property-reduction
     name: St. John's seniors' property tax reduction
@@ -89,7 +89,7 @@ sources:
   - {label: "Government of Newfoundland and Labrador, child care amount and 2026 personal tax rates", url: "https://www.gov.nl.ca/fin/tax-programs-incentives/personal/personalincometax/"}
   - {label: "SNL 2026 c. 14, An Act to Amend the Income Tax Act, 2000 (basic personal amount $13,094 from January 1, 2026)", url: "https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/2614.chp.htm"}
   - {label: "Newfoundland and Labrador, Budget 2026 news release (April 29, 2026)", url: "https://www.gov.nl.ca/budget/2026/news-release/"}
-  - {label: "nesto, Canada Property Tax Guide 2026 (residential property tax rate)", url: "https://www.nesto.ca/mortgage-basics/property-taxes-canada-highest-to-lowest/"}
+  - {label: "City of St. John's, tax rates: 2026 residential 9.1 mills", url: "https://www.stjohns.ca/resident-services/property-taxes-assessments/tax-rates/"}
   - {label: "Government of Newfoundland and Labrador, Permanent Reduction of Gas Tax (March 10, 2026)", url: "https://www.gov.nl.ca/releases/2026/fin/0310n04/"}
   - {label: "Government of Newfoundland and Labrador, Gas Tax on Gasoline and Diesel to Zero Beginning December 1 (October 26, 2026)", url: "https://www.gov.nl.ca/releases/2026/fin/1026n03/"}
   - {label: "SNL 2026 c. 20, An Act to Amend the Revenue Administration Act No. 3 (gasoline tax 0¢ from December 1, 2026 to March 31, 2027; assented November 20, 2026)", url: "https://www.assembly.nl.ca/legislation/sr/annualstatutes/2026/2620.chp.htm"}

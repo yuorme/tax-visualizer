@@ -116,6 +116,85 @@ test("half-entered dates and stray restarts never reach the engine", () => {
   assert.equal(Object.hasOwn(result, "employeePayroll"), false);
 });
 
+test("a payable-from date joins the QPP stop only when both dates are whole, apart from the receipt date", () => {
+  const payable = { year: 2025, month: 6 };
+  const stop = { year: 2025, month: 5 };
+  const payroll = (change: Partial<Retirement>) => withRetirement(person, entry(change), data(2025)).employeePayroll;
+  assert.deepEqual(payroll({ qppStop: stop, qppPayableFrom: payable }), {
+    qppElection: { stop, pensionPayableFrom: payable },
+  });
+  assert.deepEqual(
+    payroll({
+      pensionSince: { year: 2025, month: 7 },
+      cppStop: stop,
+      qppStop: stop,
+      qppRestart: { year: 2027, month: 1 },
+      qppPayableFrom: payable,
+    }),
+    {
+      retirementPensionSince: { year: 2025, month: 7 },
+      cppElection: { stop },
+      qppElection: { stop, restart: { year: 2027, month: 1 }, pensionPayableFrom: payable },
+    },
+    "the receipt date stays separate, and the CPP stop never takes the payable date",
+  );
+  for (const partial of [
+    { qppStop: stop, qppPayableFrom: { year: 2025, month: null } },
+    { qppStop: stop, qppPayableFrom: { year: null, month: 6 } },
+  ])
+    assert.deepEqual(payroll(partial), { qppElection: { stop } });
+  for (const unstopped of [
+    { qppPayableFrom: payable },
+    { qppStop: { year: 2025, month: null }, qppPayableFrom: payable },
+    { cppStop: stop, qppPayableFrom: payable },
+  ])
+    assert.equal(payroll(unstopped)?.qppElection, undefined);
+});
+
+test("issue #270's example: a May 2025 QPP stop with June entitlement leaves $1,376 of QPP", () => {
+  const qc = data(2025).provinces.find(p => p.code === "QC");
+  assert.ok(qc);
+  // Age 66 at the end of 2025, $60,000 earned evenly. Through May: ($25,000 − $3,500) × 6.4% = $1,376.
+  const base = entry({ birthYear: 1959, birthMonth: 1, qppStop: { year: 2025, month: 5 } });
+  const qpp = (value: Retirement) => {
+    const r = compute(data(2025), qc, household([withRetirement(blank(60000), value, data(2025))]));
+    return { election: r.me.breakdown.retirementPayroll?.election, total: r.me.pay.base + r.me.pay.enh };
+  };
+  assert.deepEqual(qpp({ ...base, qppPayableFrom: { year: 2025, month: 6 } }), { election: "stopped", total: 1376 });
+  assert.deepEqual(qpp(base), { election: "ineligible-stop", total: 3616 }, "no pension date: no stop");
+  assert.deepEqual(
+    qpp({ ...base, pensionSince: { year: 2025, month: 6 } }),
+    { election: "ineligible-stop", total: 3616 },
+    "a June first payment alone doesn't qualify a May form",
+  );
+  assert.deepEqual(qpp({ ...base, qppPayableFrom: { year: 2025, month: 7 } }), {
+    election: "ineligible-stop",
+    total: 3616,
+  });
+});
+
+test("history rows keep the payable-from date on its calendar month", () => {
+  const value = entry({ birthYear: 1959, birthMonth: 1, qppStop: { year: 2025, month: 5 } });
+  const rows = (v: Retirement) => {
+    const input = (y: YearData) => household([withRetirement(blank(60000), v, y)]);
+    return retirementHistory(years, cpi, [v], input, "QC", "nominal").rows;
+  };
+  const without = rows(value);
+  const withPayable = rows({ ...value, qppPayableFrom: { year: 2025, month: 6 } });
+  const qc = data(2025).provinces.find(p => p.code === "QC");
+  assert.ok(qc);
+  const expected = compute(
+    data(2025),
+    qc,
+    household([withRetirement(blank(60000), { ...value, qppPayableFrom: { year: 2025, month: 6 } }, data(2025))]),
+  );
+  const tax = (list: typeof without, year: number) => list.find(row => row.year === year)?.provinces[0].tax;
+  assert.equal(tax(withPayable, 2025), expected.total);
+  for (const year of [2025, 2026])
+    assert.ok((tax(without, year) ?? 0) - (tax(withPayable, year) ?? 0) > 1000, `the stop lowers ${year}'s QPP`);
+  assert.equal(tax(withPayable, 2024), tax(without, 2024), "a 2025 stop leaves 2024 alone");
+});
+
 test("pay timing that totals zero is left out rather than sent to the engine, which rejects it", () => {
   const value = entry({ weights: Array(12).fill(0) });
   assert.equal(Object.hasOwn(withRetirement(person, value, data(2026)), "employeePayroll"), false);
@@ -313,6 +392,7 @@ test("saved entries keep only valid values", () => {
     pensionSince: { year: 2024, month: 0 },
     cppStop: "2025",
     qppStop: { year: Number.POSITIVE_INFINITY, month: 3 },
+    qppPayableFrom: { year: 2101, month: 12 },
     weights: [1, 2, 3],
     other: true,
   });
@@ -321,7 +401,12 @@ test("saved entries keep only valid values", () => {
     birthMonth: 6,
     pensionSince: { year: 2024, month: null },
     qppStop: { year: null, month: 3 },
+    qppPayableFrom: { year: null, month: 12 },
   });
+  const edges = { qppPayableFrom: { year: 1900, month: 1 }, pensionSince: { year: 2100, month: 12 } };
+  assert.deepEqual(normalizeRetirement(edges), { ...emptyRetirement(), ...edges }, "1900–2100, January–December");
+  for (const bad of [{ year: 1899, month: 0 }, { year: 2025.5, month: 13 }, "2025-06"])
+    assert.equal(normalizeRetirement({ qppPayableFrom: bad }), null, JSON.stringify(bad));
   for (const weights of [Array(11).fill(1), Array(13).fill(1), [...Array(11).fill(1), -1], [...Array(11).fill(1), 1e7]])
     assert.equal(normalizeRetirement({ ...entry(), weights })?.weights, null);
   assert.deepEqual(normalizeRetirement({ ...entry(), weights: Array(12).fill(0) })?.weights, Array(12).fill(0));

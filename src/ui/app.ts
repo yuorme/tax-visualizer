@@ -38,7 +38,7 @@ import {
   metricEfficiency,
 } from "./driving-units.ts";
 import { renderHistory } from "./history.ts";
-import { cents, footerNotes, portfolioTooltips, retirementTooltips, share, tooltips } from "./notes.ts";
+import { cents, footerNotes, portfolioTooltips, retirementTooltips, roundPercent, share, tooltips } from "./notes.ts";
 import {
   defaultPortfolio,
   enginePerson,
@@ -556,6 +556,16 @@ const rowFor = (res: Row[], c: string) =>
     `result for ${c}`,
   );
 const propRate = (c: string) => propertyRate(prov(c).d, inputs());
+function propertyPercent(rate: number, places: number, code?: string): number {
+  if (code === home && propOverride !== null) {
+    // Older overrides used percent / 100. Recover a decimal tie when that division exactly gives the stored rate.
+    const scale = 10 ** places;
+    const half = (Math.floor(rate * 100 * scale) + 0.5) / scale;
+    if (half / 100 === rate) rate = Number(`${half}e-2`);
+  }
+  return roundPercent(rate, places);
+}
+const propRateFmt = (r: number, code?: string) => `${propertyPercent(r, 2, code)}%`;
 const pct2 = (r: number) => `${(r * 100).toFixed(2)}%`; // payroll rates shown to two decimals, e.g. 4.95%
 const me = () => people[active];
 const portfolioOf = (i: number) => portfolios[i] ?? null;
@@ -895,7 +905,7 @@ function advancedValues(hh: Household, alternatives: AdvancedAlternatives): Adva
     if (person.nd) add("income", "nd", () => withPerson({ ...person, nd: 0 }), "Non-eligible dividends", i);
     if (person.fd) add("income", "fd", () => withPerson({ ...person, fd: 0 }), "Foreign dividends", i);
     if (!retirement) continue;
-    for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart"] as const) {
+    for (const key of ["cppStop", "cppRestart", "qppStop", "qppRestart", "qppPayableFrom"] as const) {
       const date = retirement[key];
       if (date.year !== null || date.month !== null)
         add(
@@ -946,6 +956,33 @@ function showPerson(person: number) {
   syncAll();
   render();
 }
+// A saved payable date needs a complete QPP stop. Route its Show action before the topic can inspect the hidden field.
+$("advanced-values").addEventListener(
+  "click",
+  event => {
+    const show = closest(event.target, "button[data-show]");
+    if (!show || topics.topic !== "retirement") return;
+    const label = show.getAttribute("aria-label");
+    const owner = configuredValues.retirement.find(
+      value => value.id.startsWith("ret-qppPayableFrom-") && label === `Show ${value.label}`,
+    )?.owner;
+    if (owner === undefined) return;
+    const stop = retirementOf(owner)?.qppStop;
+    if (!stop || (stop.month !== null && stop.year !== null)) return;
+
+    event.stopImmediatePropagation();
+    $("advanced-level").click();
+    if (owner !== active) showPerson(owner);
+    const field = $(`ret-qppStop-${stop.month === null ? "month" : "year"}`);
+    if (!field.checkVisibility()) {
+      const group = $("ret-qppStop-field");
+      group.classList.add("inspected-field");
+      field.addEventListener("blur", () => group.classList.remove("inspected-field"), { once: true });
+    }
+    field.focus();
+  },
+  { capture: true },
+);
 $("tabbar").addEventListener("click", e => {
   const t = closest(e.target, "[data-tab]")?.dataset.tab;
   if (!isTopic(t)) return;
@@ -1049,7 +1086,7 @@ function segTip(p: ProvView, r: Result, c: Seg) {
     sub =
       p.c === home && hasPropertyBill()
         ? `${money(r.property)} annual property tax (your bill)`
-        : `${rateFmt(r.propRate)} on a ${money(ownedValue())} home${p.c === home && propOverride != null ? " (your rate)" : ` (${p.d.propertyTax.city} rate)`}`;
+        : `${propRateFmt(r.propRate, p.c)} on a ${money(ownedValue())} home${p.c === home && propOverride != null ? " (your rate)" : ` (${p.d.propertyTax.city} rate)`}`;
   } else if (c === "g") {
     sub = `${fuelParts(p, r)}, averaged over ${YEAR}`;
   } else if (c === "c") {
@@ -1628,10 +1665,10 @@ async function renderPage(revision: number) {
   $<HTMLInputElement>("pr-rate").disabled = hasPropertyBill();
   $<HTMLButtonElement>("pr-reset").disabled = hasPropertyBill();
   if (document.activeElement !== $("pr-rate"))
-    $<HTMLInputElement>("pr-rate").value = (+(propRate(home) * 100).toFixed(3)).toString();
+    $<HTMLInputElement>("pr-rate").value = String(propertyPercent(propRate(home), 3, home));
   $("pr-note").textContent =
     propOverride != null
-      ? `Your rate (${prov(home).d.propertyTax.city} is ${rateFmt(prov(home).d.propertyTax.rate)})`
+      ? `Your rate (${prov(home).d.propertyTax.city} is ${propRateFmt(prov(home).d.propertyTax.rate)})`
       : `${prov(home).d.propertyTax.city} ${YEAR} rate`;
   $("pr-reset").hidden = propOverride == null;
   renderRelief(H.r.breakdown.propertyRelief);
@@ -1913,7 +1950,7 @@ function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVi
       : "") +
     (ownedValue() > 0 || hasPropertyBill()
       ? row(
-          `Property tax <small class="result-annotation">(${hasPropertyBill() ? "your bill" : rateFmt(hr.propRate)} vs ${rateFmt(dr.propRate)})</small>`,
+          `Property tax <small class="result-annotation">(${hasPropertyBill() ? "your bill" : propRateFmt(hr.propRate, home)} vs ${propRateFmt(dr.propRate, dest)})</small>`,
           hr.property,
           dr.property,
         )
@@ -2659,8 +2696,10 @@ hvRange.addEventListener("input", () => {
 });
 const prIn = $<HTMLInputElement>("pr-rate");
 prIn.addEventListener("input", () => {
-  const v = parseFloat(prIn.value.replace(/[^\d.]/g, ""));
-  propOverride = Number.isFinite(v) && v >= 0 && v <= 10 ? v / 100 : null;
+  const decimal = prIn.value.replace(/[^\d.]/g, "").match(/^(?:\d+\.?\d*|\.\d+)/)?.[0];
+  // Parse the fractional rate in one step so 1.005% becomes 0.01005 exactly at display precision.
+  const rate = Number(`${decimal}e-2`);
+  propOverride = rate <= 0.1 ? rate : null;
   render();
 });
 prIn.addEventListener("blur", () => render());

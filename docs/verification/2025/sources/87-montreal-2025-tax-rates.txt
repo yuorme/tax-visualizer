@@ -1,0 +1,123 @@
+Title: value not exceeding
+URL: http://web.archive.org/web/20250916021325id_/https://mtl.ged.montreal.ca/constellio/resource/6cff634d-2d3e-4e1a-932d-bf99c72ae516/annotation%3Dfalse%3BcacheRandomizer%3D-3596638246420940998%3BcontentId%3D00000098394%3BjpegConversion%3Dfalse%3BmetadataCode%3Dcontent%3Bpreview%3Dfalse%3BrecordId%3D00000098388%3Bthumbnail%3Dfalse%3Bversion%3D1.0%3Bz-filename%3D2025_tax_rates.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: f952fc489615f292cd14b072830409c1cb66b6d8e8798ad48a170ac2d26c3fba
+Publication date modified: 2024-11-18
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+value not exceeding
+$ 900,000
+value exceeding
+$ 900,000
+0.4638 2.0460 2.6201 1.8552
+0.0072 0.0316 0.0404 0.0288
+0.0024 0.0176 0.0176 0.0024
+0.0221 0.0738 0.0945 0.0884
+0.0058 0.0158 0.0203 0.0232
+0.0221 0.0738 0.0945 0.0884
+0.0011 0.0033 0.0042 0.0044
+0.0032 0.0102 0.0130 0.0128
+0.0221 0.0738 0.0945 0.0884
+0.0221 0.0738 0.0945 0.0884
+s. o. s. o. s. o. s. o.
+0.0221 0.0738 0.0945 0.0884
+0.0121 0.0363 0.0465 0.0484
+0.0055 0.0189 0.0242 0.0220
+s. o. s. o. s. o. s. o.
+0.0221 0.0738 0.0945 0.0884
+0.0221 0.0738 0.0945 0.0884
+0.0035 0.0103 0.0132 0.0140
+0.0066 0.0199 0.0254 0.0264
+0.0042 0.0142 0.0182 0.0168
+0.0221 0.0738 0.0945 0.0884
+0.0221 0.0738 0.0945 0.0884
+with meter without meter
+0.0813 0.3226 0.3387 0.0813
+Tax concerning
+services
+Tax concerning
+capital expenditures
+Tax concerning
+services
+Tax concerning
+capital expenditures
+0.0422 0.0306 0.0596 0.0384
+0.1200 0.0699 0.1274 0.0513
+0.0389 0.0216 0.0428 0.0305
+0.0437 0.0328 0.0693 0.0427
+$ 54.12 / unit s. o. 0.0715 0.0662
+0.0562 0.0319 0.0461 0.0276
+0.0486 0.0246 0.0623 0.0339
+0.0493 0.0249 0.0777 0.0473
+0.0786 0.0527 0.0333
+0.0812 0.0385 0.0075
+0.0811 0.0507 0.0301
+0 to
+1,000 m3
+1,000 to
+10,000 m3
+10,000 to
+100,000 m3
+more than
+100,000 m3 SECTOR A SECTOR B SECTOR C SECTOR D
+$ 13.80 / m2 $ 6.95 / m2 $ 6.95 / m2 n. a.
+$ 55.60 / m2 $ 41.80 / m2 $ 20.90 / m2 $ 2.50 / m2
+1 Unless otherwise noted.
+2025 Tax Rates (in $ per $ 100 of assessed valuation)1
+MUNICIPAL TAXES
+Taxes applicable to all immovables Residential
+immovables2
+Non residential immovables
+Vacant lots3
+General property tax
+Special tax concerning ARTM
+Special tax concerning roads
+Historic debt
+Ahuntsic–Cartierville
+Anjou
+Côte-des-Neiges–Notre-Dame-de-Grâce
+Lachine
+LaSalle
+L’Île-Bizard–Sainte-Geneviève
+Mercier–Hochelaga-Maisonneuve
+Montréal-Nord
+Outremont
+Le Plateau-Mont-Royal
+Le Sud-Ouest
+Pierrefonds–Roxboro
+Rivière-des-Prairies–Pointe-aux-Trembles
+Rosemont–La Petite-Patrie
+Saint-Laurent
+Saint-Léonard
+Verdun
+Ville-Marie
+Villeray–Saint-Michel–Parc-Extension
+Water tax
+BOROUGH TAXES
+Boroughs4 Boroughs4
+Ahuntsic–Cartierville Mercier–Hochelaga-Maisonneuve
+Anjou Montréal-Nord
+Côte-des-Neiges–Notre-Dame-de-Grâce Outremont
+Lachine Pierrefonds–Roxboro
+Lachine tax per unit Rivière-des-Prairies–Pointe-aux-Trembles
+LaSalle Rosemont–La Petite-Patrie
+Le Plateau-Mont-Royal Saint-Laurent
+Le Sud-Ouest Saint-Léonard
+L’Île-Bizard–Sainte-Geneviève Verdun
+L'Île-Bizard sector Ville-Marie
+Sainte-Geneviève sector Villeray–Saint-Michel–Parc-Extension
+VOLUMETRIC WATER USER FEE PARKING LOT TAX
+NON RESIDENTIAL IMMOVABLES5 NON RESIDENTIAL IMMOVABLES6
+$ 0 / m3 $ 0.105 / m3 $ 0.215 / m3 $ 0.655 / m3
+interior
+exterior
+2 Residential immovables: the tax rates are applicable to immovables of the 6 or more dwellings category or the residual category.
+3 The general property tax of unserviced vacant lots is the same as for immovables from the residual category. There is an additional tax on unserviced vacant lots, with a rate equivalent to 3 times the general property tax.
+4 The rates for the tax concerning capital expenditures are different for each sectors of L’Île-Bizard–Sainte-Geneviève. The Lachine borrough has a second tax concerning services ($ / unit) which adds to the one based on the property
+assessed valuation ($ / $ 100).
+5 A volume of 225 m3 per dwelling unit will be deducted from the total annual consumption for immovables that include a residential portion.
+6 Exonerations of 390 m2 may be granted in sectors A, B and C, and of 5,000 m2 in sector D, under certain conditions. For more information, please refer to the "Fiscalité locale" section of the 2025 budget.

@@ -433,6 +433,68 @@ const PROPERTY_STEPS = [
       return problems;
     },
   ],
+  [
+    "municipal rates round consistently after editing, restoring a local save and opening a share link",
+    async p => {
+      await p.selectOption("#tax-year", "2026");
+      await p.selectOption("#home", "NS");
+      await p.selectOption("#compare-dest", "NT");
+      await openTab(p, "home", "advanced");
+      await type(p, "#hv", "500000");
+      const comparison = p.getByRole("cell", { name: /^Property tax \(/ });
+      await settle(p);
+      assert.equal(await comparison.textContent(), "Property tax (1.14% vs 0.96%)");
+
+      async function checkRate(when, field, summary) {
+        await settle(p);
+        assert.equal(await p.inputValue("#pr-rate"), field, `${when}: municipal rate field`);
+        assert.equal(await comparison.textContent(), `Property tax (${summary} vs 0.96%)`, `${when}: comparison`);
+        await p.click("#col-NS .stack .h");
+        assert.equal(
+          await p.locator("#tip .t-sub").first().textContent(),
+          `${summary} on a $500,000 home (your rate).`,
+          `${when}: breakdown tooltip`,
+        );
+      }
+
+      for (const [entered, field, summary] of [
+        ["1.2345", "1.235", "1.23%"],
+        ["1.004999999999", "1.005", "1%"],
+      ]) {
+        await type(p, "#pr-rate", entered);
+        await checkRate(`entered ${entered}%`, field, summary);
+      }
+
+      for (const [entered, field, summary] of [
+        ["1.005", "1.005", "1.01%"],
+        ["0.5005", "0.501", "0.5%"],
+      ]) {
+        await type(p, "#pr-rate", entered);
+        await checkRate(`entered ${entered}%`, field, summary);
+        // Both older saves and older share links encoded the result of this binary division.
+        const legacyRate = Number(entered) / 100;
+        await p.evaluate(rate => {
+          const state = JSON.parse(localStorage.getItem("taxcmp"));
+          state.propOverride = rate;
+          localStorage.setItem("taxcmp", JSON.stringify(state));
+          history.replaceState(null, "", location.pathname);
+        }, legacyRate);
+        await p.reload();
+        await openTab(p, "home", "advanced");
+        await checkRate(`restored ${entered}% from local storage`, field, summary);
+
+        await p.evaluate(rate => {
+          const params = new URLSearchParams(location.hash.slice(1));
+          params.set("propOverride", JSON.stringify(rate));
+          localStorage.removeItem("taxcmp");
+          history.replaceState(null, "", `#${params}`);
+        }, legacyRate);
+        await p.reload();
+        await openTab(p, "home", "advanced");
+        await checkRate(`restored ${entered}% from a share link`, field, summary);
+      }
+    },
+  ],
 ];
 
 // Unit toggles never rewrite canonical driving amounts, even when the displayed conversion is rounded.
@@ -1230,36 +1292,47 @@ function checkLegacy(width, a, b) {
       }
     }
     if (name === "home value, taxable spending, sort") {
-      // #223: BC's ordinary Home Owner Grant (2026). A $750,000 home at 0.30% is $2,250 of tax, so the grant is
-      // min(570, 2,250 − 350) = 570. Net tax $30,191 − $570 = $29,621 on $143,000 income: 21.1% → 20.7%, and Quebec's
-      // $42,006 (29.4%) is $12,385 / 8.7 points higher. Guard every obsolete value; every other cell compares exactly.
+      // #87: $750,000 × (new rate − old rate) changes each levy. Divide the resulting net tax by $143,000
+      // to get the displayed rate. The BC grant (#223) and Yukon grant (#226) still reach their maxima.
       const suffix = width < PHONE ? "" : "%";
-      const bc = t.cols.find(col => col[0] === "col-BC");
-      assert.deepEqual(bc, ["col-BC", `21.1${suffix}`, `36.8${suffix}`]);
-      bc[1] = `20.7${suffix}`;
-      // #226: Yukon tax is 750,000 × 1% = 7,500, so min(450, 50% × 7,500) = 450 ordinary grant.
-      // On the unchanged $143,000 cash base, that reduces the net rate by 0.314685 points: 23.6% → 23.3%.
-      // The marginal rate and every unrelated legacy chart cell remain locked.
-      const yt = t.cols.find(col => col[0] === "col-YT");
-      assert.deepEqual(yt, ["col-YT", `23.6${suffix}`, `35.4${suffix}`]);
-      yt[1] = `23.3${suffix}`;
-      const grant = [
-        ["cost your household $11,815 more", "cost your household $12,385 more"],
+      assert.equal(t.cols.find(col => col[0] === "col-BC")?.[2], `36.8${suffix}`);
+      assert.equal(t.cols.find(col => col[0] === "col-YT")?.[2], `35.4${suffix}`);
+      for (const [code, before, after] of [
+        ["BC", "21.1", "20.9"], // $30,190.78 − $570 grant + $272.955 levy
+        ["YT", "23.6", "23.8"], // $33,775.35 − $450 grant + $727.50 levy
+        ["NT", "25.0", "24.7"], // $35,721.71 − $337.50
+        ["SK", "28.5", "27.0"], // $40,769.93 − $2,199.90
+        ["MB", "30.1", "29.7"], // $42,973.14 − $438.975
+        ["NU", "24.3", "27.3"], // $34,794.94 + $4,297.50
+        ["QC", "29.4", "28.1"], // $42,005.93 (after #91 above) − $1,825.50
+        ["NB", "31.1", "31.2"], // + $156 levy: $750,000 × (1.3614 + 0.0194 − 1.36)%
+        ["NS", "29.4", "32.2"], // $42,100.44 + $3,937.50
+      ]) {
+        const col = t.cols.find(col => col[0] === `col-${code}`);
+        assert.equal(col?.[1], before + suffix, `legacy ${code} net rate`);
+        col[1] = after + suffix;
+      }
+      const homeowner = [
+        ["cost your household $11,815 more", "cost your household $10,287 more"],
         [
           "Net tax is 29.4% of income in Quebec vs 21.1% in British Columbia (+8.3 points)",
-          "Net tax is 29.4% of income in Quebec vs 20.7% in British Columbia (+8.7 points)",
+          "Net tax is 28.1% of income in Quebec vs 20.9% in British Columbia (+7.2 points)",
+        ],
+        [
+          "Property tax (0.3% vs 0.9%)\t$2,250\t$6,750\t+$4,500",
+          "Property tax (0.34% vs 0.66%)\t$2,523\t$4,925\t+$2,402",
         ],
         [
           "Household net tax\t$30,191\t$42,006\t+$11,815\nNet rate\t21.1%\t29.4%\t+8.3 pts",
-          "Refundable credits\t−$570\t$0\t+$570\nHousehold net tax\t$29,621\t$42,006\t+$12,385\nNet rate\t20.7%\t29.4%\t+8.7 pts",
+          "Refundable credits\t−$570\t$0\t+$570\nHousehold net tax\t$29,894\t$40,180\t+$10,287\nNet rate\t20.9%\t28.1%\t+7.2 pts",
         ],
         [
           "Left after all of this\t$112,809\t$100,994\t−$11,815",
-          "Left after all of this\t$113,379\t$100,994\t−$12,385",
+          "Left after all of this\t$113,106\t$102,820\t−$10,287",
         ],
       ];
-      for (const [before, after] of grant) {
-        assert.equal(t.detail.split(before).length, 2, `legacy BC grant value: ${before}`);
+      for (const [before, after] of homeowner) {
+        assert.equal(t.detail.split(before).length, 2, `legacy homeowner comparison: ${before}`);
         t.detail = t.detail.replace(before, after);
       }
       assert.deepEqual(t.credits, [["No refundable credits in British Columbia at this income", "$0"]]);
@@ -1269,6 +1342,8 @@ function checkLegacy(width, a, b) {
       ];
       assert.equal(t.sums[1], "none at this income in British Columbia");
       t.sums[1] = "$570 a year in British Columbia";
+      assert.equal(t.sums[0], "$2,250 a year on a $750,000 home");
+      t.sums[0] = "$2,523 a year on a $750,000 home";
     }
     for (const key of Object.keys(s))
       if (JSON.stringify(s[key]) !== JSON.stringify(t[key]))

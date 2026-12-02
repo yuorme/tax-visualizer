@@ -16,7 +16,9 @@ claimants:
 childAmount: {perChild: 1200, ages: under6}
 payroll: {employeeTax: 0.02}
 salesTax: {rate: 0.05, label: "5% GST"}
-propertyTax: {rate: 0.0100, city: "Iqaluit (est.)", estimated: true, rough: true}   # no published rate used: a rough placeholder
+# Iqaluit By-law 1029, residential classification 7/8 at 15.73 mills; assumes the home value approximates
+# taxable assessment (as for 2024).
+propertyTax: {rate: 0.01573, city: Iqaluit, estimated: true}
 propertyRelief:
   - program: property-relief-not-modelled
     name: Nunavut senior property tax relief (Iqaluit and general area)
@@ -33,6 +35,7 @@ childBenefit:
   params: {perChild: 696, threshold: 22065, rateOneChild: 0.03, rateMoreChildren: 0.05}
   rateSource: its 2026 Bill 4   # T4114 gives the amounts and threshold, not the reduction rates
 sources:
+  - {label: "City of Iqaluit, By-law 1029, 2026 Mill Rate By-law, s. 2.1 (residential classification 7/8, 15.73 mills)", url: "https://iqaluit.ca/sites/default/files/by-law_no._1029_2026_mill_rate_by-law_eng.pdf"}
   - {label: "Nunavut Property Tax (general taxation area, excluding Iqaluit)", url: "https://www.gov.nu.ca/en/taxation-and-insurance/property-tax"}
   - {label: "Iqaluit senior citizen application, Schedule A to By-law 656 (award unresolved)", url: "https://iqaluit.ca/sites/default/files/seniorcitizenapplicationtaxes.pdf"}
   - {label: "Nunavut senior property tax relief policy (municipal authority, no award schedule)", url: "https://www.gov.nu.ca/sites/default/files/policies-legislations/2025-04/Senior_Citizens_and_People_with_Disabilities_Property_Tax_Relief_Policy.pdf"}
