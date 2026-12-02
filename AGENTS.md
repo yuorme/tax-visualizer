@@ -1,12 +1,14 @@
 # Provincial Tax Compare
 
-This static single-page app compares a household's full yearly tax burden across Canada's 13 provinces and territories.
-The build inlines the YAML tax data in `data/years/<year>/` and the pure TypeScript engine into `dist/index.html`.
-The app needs no server or database. See README.md for the layout and full command table.
+Static single-page app comparing a household's full yearly tax burden across Canada's 13 provinces and
+territories. No server, no database: tax parameters are YAML files in `data/years/<year>/`, the engine is pure
+TypeScript, and the build inlines everything into `dist/index.html`. See README.md for the layout and the full
+command table.
 
-All coding agents share these instructions. Claude Code reads them through `CLAUDE.md`. The Roles table assigns
-agents to `docs/agents/` roles. Tool notes are at the end. Work is tracked in GitHub Issues, scope decisions in
-`docs/SCOPE.md`, and past verification work in `docs/verification/`.
+These are the shared instructions for every coding agent; Claude Code reads them through `CLAUDE.md`. They name
+roles, not tools: the table under Roles says which agent fills each one. Role instructions are in `docs/agents/`;
+tool-specific notes are at the end. Work is tracked in GitHub Issues, scope decisions in `docs/SCOPE.md`, and past
+verification work in `docs/verification/`.
 
 ## Commands
 - `npm run check` — lint, typecheck, tests, build, browser smoke test. Required except for the Markdown-only path
@@ -44,14 +46,16 @@ and deployment for Markdown-only PRs and pushes. Independent review and human-me
 - **TypeScript (7) only typechecks.** `tsx` and esbuild strip types without checking them, so a compiler upgrade
   can't change the built page. Upgrades that touch output (esbuild, zod, yaml) should leave `dist/index.html`
   byte-identical, or explain why not.
-- **Biome formats and lints** `src/`, `tests/` and `scripts/` (2 spaces, 120 columns). It lints `index.html` and
-  leaves HTML and YAML formatting alone. Run `npm run format` before committing. To skip the reformat commit in
-  blame, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once.
+- **Biome formats and lints** `src/`, `tests/` and `scripts/` (2 spaces, 120 columns; it doesn't format HTML or
+  YAML, but does lint `index.html`). Run `npm run format` before committing. The whole codebase was reformatted in
+  one commit listed in `.git-blame-ignore-revs`; run `git config blame.ignoreRevsFile .git-blame-ignore-revs` once
+  so `git blame` skips it.
 - **New lint findings** (Biome minor releases add recommended rules, and warnings fail CI): fix the code if the rule
   makes sense here. If a few lines need the flagged pattern on purpose, suppress it for those lines with a comment
   saying why (`biome-ignore`, as in `tests/e2e/smoke.mjs`). Switch a rule off in `biome.json` only if it never
   fits this codebase.
-- **zod 4 rejects `Infinity` in `z.number()`.** Use `z.literal(Infinity)` for bracket limits written as `.inf` in YAML.
+- **zod 4 rejects `Infinity` in `z.number()`.** Bracket limits use `.inf` in YAML, so the schema allows
+  `z.literal(Infinity)` explicitly.
 - Python is fine for verification and analysis tooling; the engine stays TypeScript.
 - Upgrade on a dedicated branch, not mid-feature. Move to the next Node major when it reaches Active LTS (each
   October; from v27 every major becomes LTS).
@@ -148,20 +152,25 @@ results and opens the one pull request that gets reviewed. Collectors cache what
 `npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.
 
 ## Milestone retros
-When a milestone's last pull request merges, the orchestrator writes `docs/retros/<milestone>.md`. Report each
-issue's agent, model, effort, tokens, rounds to approval and what extra rounds fixed. Include post-merge defects
-and time lost to blockers or interruptions. For non-docs pull requests, report the median and slowest required
-`check` times, the change from the previous retro's median when available, and the slowest job and its duration.
-Propose at most three process changes in one pull request, each tied to a number in the retro. A rise beyond the
-[CI timing threshold](docs/agents/orchestrator.md#reading-results) qualifies. Remove or merge a rule where possible
-and drop rules a later retro finds ineffective. Keep this file under about 190 lines, `CLAUDE.md` under about 40,
-and each role file under about 45.
+When a milestone's last pull request merges, the orchestrator writes `docs/retros/<milestone>.md`: per issue, the
+agent, model, effort and tokens, review rounds to approval and what the extra rounds fixed; defects found
+after merge; and time lost to blocking or interruptions. For non-docs PRs, report the median and slowest required
+`check` times, the change from the previous retro's median when available, and the slowest job.
+
+It proposes at most three process changes, each tied to a number in the retro, in one pull request for the user.
+Each change should also remove or merge a rule where it can. Drop a rule that a later retro shows had no effect.
+
+Aim for 200 lines across the always-loaded `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
+If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
+Rules can cite their retro for reasoning. See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
 
 ## Merging
-`main` requires pull requests and a passing `check` job (admins can bypass in emergencies). The agent pushes its
-finished branch and opens the pull request (`gh pr create`, body says `Closes #N` for an issue). The orchestrator
-runs the reviewer, who posts a PR verdict, and sends findings back to the author. Use merge commits to preserve hashes
-such as those in `.git-blame-ignore-revs`. Each PR body, comment and review states the writer's model and effort.
+`main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
+emergency). The agent that finishes a branch pushes it and opens the pull request (`gh pr create`, body says
+`Closes #N`); the orchestrator then runs the reviewer, which posts its verdict on the pull request, and sends any
+findings to fix back to the same agent. Use merge commits, not squash or rebase, so commit hashes survive
+(`.git-blame-ignore-revs` lists formatting commits by hash).
+Every pull request body, comment and review states the writer's model and effort.
 
 Once the pull request is final (reviewer approved, no open should-fix findings, no more commits planned), the
 orchestrator says so and queues it with `gh pr merge N --auto --merge`; GitHub merges it once CI passes (at once if
@@ -184,7 +193,8 @@ The user may merge while an agent is still working. Before every push, check tha
 steps to any agent sent review fixes. Wrap every CI wait in `timeout` or a fixed number of polls.
 
 ## Tool notes
-**Claude Code** uses `CLAUDE.md` and `.claude/`. **Codex** uses `.codex/hooks.json` and the tier table for models.
-Create worktrees explicitly and follow the active sandbox and approvals. Put your model and effort in review headers.
-With network on, run your own `npm ci`, `gh` and push steps. Request escalation for writes to `.git`, including
-`git commit`.
+**Claude Code:** see `CLAUDE.md`. **Codex:** `.claude/` files don't configure Codex (tools, isolation,
+permissions); `.codex/hooks.json` does, and models come from the tier table. Create worktrees explicitly, follow
+the active sandbox and approvals, and put your actual model and effort in review headers. Dispatched with network
+on, do your own `npm ci`, `gh` and push steps; `.git` stays read-only, so request escalation for `git commit` and the
+like.

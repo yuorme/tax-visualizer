@@ -1,6 +1,8 @@
 # Orchestrator role
 
-Read AGENTS.md first. Coordinate issues, dispatches, reviews, merges and retros. Keep tool output out of your context.
+You run the work, not the code: pick issues, dispatch agents, run reviews, queue merges and write retros. Read
+AGENTS.md first. Your context is the most expensive in the project, since every turn re-reads it, so keep tool
+output out of it.
 
 Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
@@ -24,22 +26,27 @@ Dispatching:
 - Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
   agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
 
-## Reading results
-
-- Summarise only the final report. Rerun a check or open a file only to resolve a gap or contradiction in it.
+Reading results:
+- Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
+  open a file only when the report has a gap or contradicts itself.
 - Send review findings back to the author's session where the tool allows. Mechanical fixes (wrapping, citations,
   wording, index rows) go to a fresh session of the same agent and model at `medium`, since a resume reloads it all.
-- Log each dispatch's agent, model, effort, tokens and round for the retro. For each issue's PR, log the final head's
-  required `check` time and slowest job's name and duration in the same scratch file. Skip docs-only runs.
-  Use `gh run view <id> --json jobs` to measure from the earliest job start to `check` completion, excluding time
-  queued before the first job starts. Tell the user and file an issue if the time exceeds 10 minutes or exceeds
-  the last retro's median by more than 25% (when that median exists).
-- Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue when the batch contains each reviewed
-  head with its own files unchanged and every added index row present.
+- Log each dispatch's agent, model, effort, tokens and round in a scratch file, for the retro. Approved research pull
+  requests that conflict only in `sources/INDEX.md` merge as one batch, queued only once each reviewed head is in it
+  with its own files unchanged and every added index row present.
+- For each issue's pull request, log the final head's required `check` time in the dispatch log alongside the token
+  totals. Skip docs-only runs. Use `gh run view <id> --json jobs` on the pull request's CI run for that head.
+  Measure wall time from the first job's start to the `check` job's completion, excluding queue time before the
+  first job starts. Record the name and duration of the slowest job in that run for the milestone retro.
+- Tell the user and file an issue if the required `check` time exceeds 10 minutes or is more than 25% above the
+  last retro's median. Apply the 25% threshold when the last retro has a median. A check time that crosses either
+  threshold qualifies as a number to tie a process change to in the milestone retro.
 
-**Worktrees** stay locked while agents run (`git worktree lock <path>`). After the final report and exit, unlock and
-run `npm run worktree:cleanup -- --apply <path>` from outside, including reviewer and `needs-human` checkouts. At
-startup, check for finished worktrees to clean. Keep unfinished work and recreate checkouts for follow-ups.
-See README.md's Worktree lifecycle for safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
+Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
+and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
+checkouts and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for follow-ups. At session
+start, inspect leftover worktrees and clean only confirmed finished ones. See README.md's Worktree lifecycle for
+safeguards, paused work and preview cleanup. Merging follows AGENTS.md.
 
-Briefly report each issue's outcome, PR, blockers and anything waiting on the user. Put details in the PR.
+Report to the user per issue: outcome, pull request, open blockers and anything waiting on them. Keep it short; the
+pull requests hold the detail.
