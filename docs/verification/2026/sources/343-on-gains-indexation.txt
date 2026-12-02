@@ -1,0 +1,82 @@
+Title: Ontario Guaranteed Annual Income Act, ss. 1.1 and 2(4)–(4.1): GAINS indexation and income bands
+URL: https://www.ontario.ca/laws/api/v2/legislation/en/doc-search/statute/90o17
+Fetched: 2026-12-01
+SHA-256 of the original: 14647eea509a0e0a1a04af5c6bb51d47ba3b0a7c0bab51d1de277e0c879b28d3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Official public page: https://www.ontario.ca/laws/statute/90o17
+Consolidation begins: 2023-05-18T04:00:00.000Z
+API document updated: 2025-02-06T20:37:12.000Z
+The public e-Laws page uses a JavaScript shell. This extract uses the official API HTML and fetch-source helpers.
+The SHA-256 covers the original API JSON. Only ss. 1.1 and 2(4)–(4.1) appear below.
+
+1.1 (1) In this section,
+
+“base maximum increment” means the amount by which one-twelfth of the guaranteed income limit applicable to a beneficiary in respect of a quarter exceeds the sum of the maximum pension payable to an individual for a month in the quarter and the maximum supplement payable to a single or married individual, as the case may be, for a month in the quarter; (“supplément provincial maximal de base”)
+
+“change to the cost of living” means, for a given fiscal year, the amount calculated using the following formula and rounded to the nearest thousandth:
+
+(A ÷ B) - 1
+
+in which,
+
+“A” represents the cost of living index for the fiscal year in question, and
+
+“B” represents the cost of living index for the fiscal year immediately preceding the fiscal year in question; (“variation du coût de la vie”)
+
+“cost of living index” means, for a given fiscal year, the average Consumer Price Index for Ontario (All-Items), as published by Statistics Canada under the authority of the Statistics Act (Canada), for the months that make up the 12-month period ending on September 30 of the previous fiscal year. (“indice du coût de la vie”) 2023, c. 8, Sched. 8, s. 2.
+
+Amount
+
+(2) For the fiscal year commencing on July 1, 2024 and subsequent fiscal years, the maximum increment payable for a month under this Act is the amount as most recently adjusted under this section, except that, if no adjustment occurs on July 1, 2024, the maximum increment payable for a month is the base maximum increment until the first adjustment occurs under this section. 2023, c. 8, Sched. 8, s. 2.
+
+Adjustment
+
+(3) Subject to subsection (5), if the change to the cost of living for the fiscal year commencing on July 1, 2024 or a subsequent fiscal year is a positive number, on July 1 of that fiscal year the maximum increment payable for a month shall be adjusted using the formula,
+
+C + (C × D)
+
+in which,
+
+“C” represents,
+
+(a) in the case of the first adjustment under this section, the base maximum increment, or
+
+(b) in the case of subsequent adjustments under this section, the maximum increment payable for a month, and
+
+“D” represents the change to the cost of living for the fiscal year in which the adjustment occurs. 2023, c. 8, Sched. 8, s. 2.
+
+Whole dollar amount
+
+(4) If an adjusted amount is not a whole dollar amount, it shall be rounded up to the next whole dollar. 2023, c. 8, Sched. 8, s. 2.
+
+Exception
+
+(5) No adjustment shall occur during a fiscal year if the cost of living index for the year is equal to or less than the cost of living index for the last fiscal year during which an adjustment occurred. 2023, c. 8, Sched. 8, s. 2.
+
+Subsequent adjustment
+
+(6) If no adjustment occurs in a fiscal year by application of subsection (5), for the first subsequent fiscal year during which an adjustment is to occur, the value of “D” in subsection (3) shall represent the change to the cost of living for that fiscal year, calculated using the cost of living index for the last fiscal year during which an adjustment occurred as the value of “B” in the definition of “change to the cost of living” in subsection (1). 2023, c. 8, Sched. 8, s. 2.
+
+Section Amendments with date in force (d/m/y)
+
+2023, c. 8, Sched. 8, s. 2 - 18/05/2023
+
+Amount of monthly benefit
+
+(4) “monthly benefit” means the payment authorized by subsection (1) and is an amount equal to the maximum increment payable for the month under this Act to a person in receipt of a supplement, minus the applicable amount set out in subsection (4.1) for every full,
+
+(a) $24.00 of the income for the base calendar year of the person to whom the monthly benefit is paid, if the person is unmarried and is not in a common-law partnership;
+
+(b) $48 of the aggregate of the incomes for the base calendar year of the person and his or her spouse or common-law partner, if the person to whom the monthly benefit is paid is married to a spouse or is in a common-law partnership with a person who is entitled to receive in the month a monthly benefit or an increment under this Act; or
+
+(c) $48 of the amount by which the aggregate of the incomes for the base calendar year of the person and his or her spouse or common-law partner exceeds the product of 12 times the maximum amount of pension that is authorized to be paid in the month under the Old Age Security Act (Canada) to an unmarried person or a person who is not in a common-law partnership, if the person to whom the monthly benefit is paid is married to or in a common-law partnership with either a person who is not entitled to receive in the month an increment, a pension, a supplement or a monthly benefit, or a person who is entitled to receive in the month an allowance. R.S.O. 1990, c. O.17, s. 2 (4); 2000, c. 42, s. 82; 2001, c. 23, s. 172; 2023, c. 8, Sched. 8, s. 3 (1, 2).
+
+Same
+
+(4.1) The amount mentioned in subsection (4) is,
+
+(a) for a month before July 2024, $1.00; and
+
+(b) for July 2024 and subsequent months, $0.50. 2023, c. 8, Sched. 8, s. 3 (3).

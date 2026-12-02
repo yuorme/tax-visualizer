@@ -18,11 +18,15 @@ spouseAmount: transfer     # either spouse's unused credits, including BPA and d
 healthServicesFund:
   name: Quebec Health Services Fund
   program: qc-health-services-fund
-  # Finances Québec Table 3 verifies the 1% rate and both 2026 thresholds.
-  # Caps (150/1000), the second-column base (150) and Part A rules continue 2025 Schedule F;
-  # not independently verified against a published 2026 Schedule F.
+  # Finances Québec Bulletin 2025-8 confirms both thresholds, caps and the second-column base.
+  # The income base provisionally follows 2025 Schedule F, Part A, pending the 2026 return.
   estimated: true
-  params: {threshold: 18500, upperThreshold: 64355, rate: 0.01, firstCap: 150, max: 1000}
+  params:
+    threshold: 18500
+    upperThreshold: 64355
+    rate: 0.01
+    firstCap: 150   # not indexed (Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1)
+    max: 1000      # not indexed (Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1)
 quebec:
   workerDeduction: {rate: 0.06, max: 1450}
   # Published 2026 amounts; line 275 income base provisionally continues 2025 Schedule B.
@@ -51,10 +55,22 @@ credits:
     program: quebec-work-premium
     params:
       phaseOutRate: 0.10
-      single: [0.116, 2400, 12808]        # [rate, excluded income, reduction threshold]
-      couple: [0.116, 3600, 19828]
-      parent: [0.30, 2400, 12808]
-      coupleKids: [0.25, 3600, 19828]
+      single:                           # [rate, excluded income, reduction threshold]
+        - 0.116
+        - 2400   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 12808
+      couple:
+        - 0.116
+        - 3600   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 19828
+      parent:
+        - 0.30
+        - 2400   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 12808
+      coupleKids:
+        - 0.25
+        - 3600   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 19828
 # Property-tax relief (#22, #224), 2026 only. Derivations and limits: docs/verification/22-property-tax-relief.md.
 propertyRelief:
   - name: Grant for seniors to offset a municipal tax increase
@@ -65,7 +81,8 @@ propertyRelief:
       ageAtPriorYearEnd: 65      # 65 or over on December 31, 2025, so 66 on December 31, 2026
       ownershipYears: 15         # consecutive years of ownership at that date
       familyIncomeLimit: 64200   # both spouses' line 275 for 2025 (62,900 for the 2025 bill); "or less"
-      newRollMaximum: 500        # cap on the current roll's increment; the preceding roll's awards are added after the cap
+      # The preceding roll's awards are added after the cap.
+      newRollMaximum: 500        # not indexed (Act respecting municipal taxation, s. 210.7, second para., subpara. 7)
 childcareCredit:
   name: Quebec childcare expenses tax credit
   program: quebec-childcare
@@ -78,6 +95,10 @@ childcareCredit:
     annualSevere: 17145
     rates: [[25305, 0.78], [44620, 0.75], [46270, 0.74], [47935, 0.73], [49565, 0.72], [51225, 0.71], [122290, 0.7], [.inf, 0.67]]
 sources:
+  - {label: "Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1: Health Services Fund caps and indexation", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/R-5"}
+  - {label: "Finances Québec, Information Bulletin 2025-8, pp. 10–11: 2026 Health Services Fund parameters", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2025-8.pdf"}
+  - {label: "Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1: work premium exclusions and reduction thresholds", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/0630-A.pdf#page=167"}
+  - {label: "Finances Québec, Tax Expenditures 2025, Table C.5: senior assistance maximum", url: "https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/fiches/fiche-110108.asp"}
   - label: "Revenu Quebec Schedule Q 2025: continuing election rules pending 2026 form"
     url: https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.Q-V%282025-12%29.pdf
   - {label: "Revenu Quebec TP-1029.TM-V 2025-11: Grant for seniors to offset a municipal tax increase (2026 grant, 2025 return)", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2025-11).pdf"}
@@ -94,7 +115,7 @@ sources:
   - {"label": "Parameters of the Personal Income Tax System for 2026", "url": "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf"}
   - {label: "Revenu Québec, 2025 Schedule B (line 275 income base provisionally continued in 2026)", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.B-V(2025-12).pdf"}
   - {label: "Finances Québec, 2026 parameters, Table 3 (1% Health Services Fund contribution and thresholds)", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf"}
-  - {label: "Revenu Québec, 2025 Schedule F (caps and income rules provisionally continued in 2026)", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.F-V(2025-12).pdf"}
+  - {label: "Revenu Québec, 2025 Schedule F (Part A income rules provisionally continued in 2026)", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.F-V(2025-12).pdf"}
   - {label: "Revenu Quebec, new childcare age limit in 2026", url: "https://www.revenuquebec.ca/en/press-room/tax-news/details/2025-09-23/new-age-limit-for-the-refundable-tax-credit-for-childcare-expenses/"}
   - {label: "Revenu Quebec, Schedule C pooled expenses and family income", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/2025-12/TP-1.D.C-V%282025-12%29.pdf"}
   - {label: "Finances Quebec, 2025 and 2026 childcare expense limits and income rates, Tables 3 and 5", url: "https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/parametres/AUTEN_IncomeTax2026.pdf"}
@@ -119,7 +140,7 @@ seniorSupplements:
     name: Quebec Senior Assistance
     params:
       minimumAge: 70
-      maximum: 2000
+      maximum: 2000   # not indexed (Finances Québec, Tax Expenditures 2025, Table C.5; de-indexed since 2022)
       singleThreshold: 28405
       coupleThreshold: 46200
       rate: 0.0547
