@@ -38,6 +38,14 @@ async function load(p, state = {}) {
   await p.reload();
   await settle(p);
 }
+async function loadLink(p, hash) {
+  await p.evaluate(hash => {
+    localStorage.clear();
+    history.replaceState(null, "", location.pathname + hash);
+  }, hash);
+  await p.reload();
+  await settle(p);
+}
 /** Retirement at its Advanced level, where the pension, stop and restart dates and pay timing are. */
 const open = p => openTopic(p, "retirement", "advanced");
 const setBirth = async (p, year, month) => {
@@ -431,12 +439,7 @@ export const RETIREMENT_STEPS = [
       await settle(p);
       const entered = (await saved(p)).retirement;
       const hash = await p.evaluate(() => location.hash);
-      await p.evaluate(hash => {
-        localStorage.clear();
-        history.replaceState(null, "", location.pathname + hash);
-      }, hash);
-      await p.reload();
-      await settle(p);
+      await loadLink(p, hash);
       assert.deepEqual((await saved(p)).retirement, entered, "shared link keeps both dates");
       await open(p);
       for (const [id, value] of [
@@ -450,7 +453,16 @@ export const RETIREMENT_STEPS = [
       await p.selectOption("#ret-qppStop-month", "");
       await settle(p);
       assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), false, "it goes with the stop");
+      assert.equal(await p.textContent("#advanced-note-title"), "Also set:");
+      await p.getByRole("button", { name: "Show CPP or QPP retirement pension payable from", exact: true }).click();
+      assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), false, "Show keeps the date hidden");
+      assert.equal(await p.locator(":focus").getAttribute("id"), "ret-qppStop-month");
       assert.deepEqual((await saved(p)).retirement[0].qppPayableFrom, { year: 2025, month: 6 }, "but is kept");
+      await p.selectOption("#ret-qppStop-month", "5");
+      await settle(p);
+      assert.equal(await p.locator("#ret-qppPayableFrom-field").isVisible(), true);
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "6");
+      assert.equal(await shownQpp(p), EXAMPLE_QPP);
     },
   ],
   [
@@ -471,7 +483,7 @@ export const RETIREMENT_STEPS = [
     },
   ],
   [
-    "retirement: a saved page and a shared link restore every field; damaged ones fall back safely",
+    "retirement: storage and links restore every field, legacy links restore receipt, and damaged links fall back",
     async p => {
       await load(p);
       await open(p);
@@ -488,18 +500,17 @@ export const RETIREMENT_STEPS = [
       await settle(p);
       const entered = (await saved(p)).retirement;
       const result = await shownRate(p, "ON");
+      const hash = await p.evaluate(() => {
+        const hash = location.hash;
+        history.replaceState(null, "", location.pathname);
+        return hash;
+      });
+      assert.ok(new URLSearchParams(hash.slice(1)).has("retirement"));
       await p.reload();
       await settle(p);
       assert.deepEqual((await saved(p)).retirement, entered, "local storage");
       assert.equal(await shownRate(p, "ON"), result);
-      const hash = await p.evaluate(() => location.hash);
-      assert.ok(new URLSearchParams(hash.slice(1)).has("retirement"));
-      await p.evaluate(() => localStorage.clear());
-      await p.evaluate(hash => {
-        history.replaceState(null, "", location.pathname + hash);
-      }, hash);
-      await p.reload();
-      await settle(p);
+      await loadLink(p, hash);
       assert.deepEqual((await saved(p)).retirement, entered, "shared link");
       assert.equal(await shownRate(p, "ON"), result);
       await open(p);
@@ -509,6 +520,26 @@ export const RETIREMENT_STEPS = [
       assert.equal(await p.inputValue("#ret-qppPayableFrom-year"), String(NEWEST));
       assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "4");
       assert.equal(await p.inputValue("#ret-pensionSince-month"), "7", "the receipt date keeps its own month");
+
+      const legacy = new URLSearchParams({
+        s: "1",
+        year: String(EXAMPLE.year),
+        home: JSON.stringify(EXAMPLE.home),
+        dest: JSON.stringify(EXAMPLE.dest),
+        people: JSON.stringify(EXAMPLE.people),
+        retirement: JSON.stringify([
+          { birthYear: 1959, birthMonth: 1, pensionSince: { year: 2025, month: 4 }, qppStop: EXAMPLE_ENTRY.qppStop },
+        ]),
+      });
+      await loadLink(p, `#${legacy}`);
+      await open(p);
+      assert.equal(await p.inputValue("#ret-pensionSince-year"), "2025");
+      assert.equal(await p.inputValue("#ret-pensionSince-month"), "4");
+      assert.equal(await p.inputValue("#ret-qppStop-year"), "2025");
+      assert.equal(await p.inputValue("#ret-qppStop-month"), "5");
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-year"), "");
+      assert.equal(await p.inputValue("#ret-qppPayableFrom-month"), "");
+      assert.equal(await shownQpp(p), EXAMPLE_QPP, "the earlier receipt still qualifies the stop");
 
       await load(p);
       const ordinary = await shownRate(p, "ON");
@@ -596,6 +627,9 @@ export const RETIREMENT_RESPONSIVE_STEPS = [
       await open(p);
       const field = p.locator("#ret-qppPayableFrom-field");
       assert.equal(await field.isVisible(), false, "half a stop date: no payable date");
+      await p.getByRole("button", { name: "Show CPP or QPP retirement pension payable from", exact: true }).click();
+      assert.equal(await p.locator(":focus").getAttribute("id"), "ret-qppStop-year");
+      assert.equal(await field.isVisible(), false);
       assert.equal(await shownQpp(p), 3616);
       await setDate(p, "qppStop", 2025, 5);
       assert.equal(await field.isVisible(), true);

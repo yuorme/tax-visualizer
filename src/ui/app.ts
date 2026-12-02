@@ -946,6 +946,33 @@ function showPerson(person: number) {
   syncAll();
   render();
 }
+// A saved payable date needs a complete QPP stop. Route its Show action before the topic can inspect the hidden field.
+$("advanced-values").addEventListener(
+  "click",
+  event => {
+    const show = closest(event.target, "button[data-show]");
+    if (!show || topics.topic !== "retirement") return;
+    const label = show.getAttribute("aria-label");
+    const owner = configuredValues.retirement.find(
+      value => value.id.startsWith("ret-qppPayableFrom-") && label === `Show ${value.label}`,
+    )?.owner;
+    if (owner === undefined) return;
+    const stop = retirementOf(owner)?.qppStop;
+    if (!stop || (stop.month !== null && stop.year !== null)) return;
+
+    event.stopImmediatePropagation();
+    $("advanced-level").click();
+    if (owner !== active) showPerson(owner);
+    const field = $(`ret-qppStop-${stop.month === null ? "month" : "year"}`);
+    if (!field.checkVisibility()) {
+      const group = $("ret-qppStop-field");
+      group.classList.add("inspected-field");
+      field.addEventListener("blur", () => group.classList.remove("inspected-field"), { once: true });
+    }
+    field.focus();
+  },
+  { capture: true },
+);
 $("tabbar").addEventListener("click", e => {
   const t = closest(e.target, "[data-tab]")?.dataset.tab;
   if (!isTopic(t)) return;
