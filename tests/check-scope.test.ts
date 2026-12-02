@@ -404,7 +404,8 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
   jobs: Record<string, Job>;
 };
 const shards = ["features", "desktop", "responsive"];
-const appJobs = ["node-tests", ...shards.map(shard => `e2e-${shard}`)];
+const nodeShardJobs = ["node-tests-1", "node-tests-2", "node-tests-3"];
+const appJobs = ["node-static", ...nodeShardJobs, ...shards.map(shard => `e2e-${shard}`)];
 const dependencies = ["scope", "docs", ...appJobs];
 const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
@@ -412,14 +413,8 @@ const fullScopes = ["false", ""];
 const allScopes = ["true", ...fullScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
-const nodeCommands = [
-  "npm ci",
-  "npm run lint",
-  "npm run typecheck",
-  "npm test",
-  "npm run build",
-  "npm run e2e:inventory",
-];
+const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
+const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB"'];
 const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
 
@@ -472,7 +467,10 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   };
   requireStep("scope", scopeCommand, allScopes);
   requireStep("docs", docsCommand, ["true"]);
-  for (const command of nodeCommands) requireStep("node-tests", command, fullScopes);
+  for (const command of staticCommands) requireStep("node-static", command, fullScopes);
+  for (const job of nodeShardJobs) {
+    for (const command of nodeShardCommands) requireStep(job, command, fullScopes);
+  }
   for (const shard of shards) {
     const jobId = `e2e-${shard}`;
     for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", smokeCommand]) {
@@ -482,7 +480,7 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   }
 }
 
-test("docs and application jobs are gated by scope, with Node tests and three parallel shards", () => {
+test("docs and application jobs are gated by scope, with static checks and parallel Node and browser shards", () => {
   assert.equal(ci.on.pull_request, null, "required workflow must not exclude Markdown paths");
   assert.deepEqual(ci.on.push, { branches: ["main"] });
   const { scope, docs, check, deploy } = ci.jobs;
@@ -508,10 +506,16 @@ test("docs and application jobs are gated by scope, with Node tests and three pa
     assert.ok(checkout, job);
     assert.equal(checkout.with?.ref, undefined, `${job} must check out the workflow revision`);
   }
-  assert.deepEqual(
-    ci.jobs["node-tests"].steps.flatMap(step => step.run ?? []),
-    nodeCommands,
-  );
+  for (const [jobId, commands] of [
+    ["node-static", staticCommands] as const,
+    ...nodeShardJobs.map(job => [job, nodeShardCommands] as const),
+  ]) {
+    assert.deepEqual(
+      ci.jobs[jobId].steps.flatMap(step => step.run ?? []),
+      commands,
+      jobId,
+    );
+  }
   for (const shard of shards) {
     const job = ci.jobs[`e2e-${shard}`];
     assert.equal(job.env?.E2E_SHARD, shard);
