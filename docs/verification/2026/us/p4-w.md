@@ -183,3 +183,19 @@ carried2025. Published case:$800×45%=$360, capped$350 before statewide weightin
 Employee workers-comp fee is$2.25/quarter (not older$2/$2.30 employer figure); assume all4quarters=$9/earner.
 Local income zero is inferred, not an exhaustive official2026 certification. GRTstate4.875%, TaxFoundation
 combined default retained. Fuel17¢+1.875¢loading. Narrow care/adoption/foster/certification credits assumed absent.
+
+## Utah
+
+Enacted SB60 supplies4.45% for2026. Official September2026 legislative review publishes dependent
+exemption2167 and taxpayer-credit phaseouts18696/28045/37392 at6%, reduced1.3% of excess income. Its
+examples retain a stale31500 federal deduction: preserve those as explicit publisher scenarios and use final
+IRS2026 deductions16100/24150/32200 in model data. December1 TC40 instructions are drafts, registered as
+such and procedures estimated. Standard/itemized deduction reduces the credit, not the AGI tax base;
+AGI at/below federal standard deduction is exempt. HB290 child credit1000 age0–5,10% phaseout above
+49000single/HOH or61000joint. EITC20% nonrefundable. At-home-parent100/infant uses income caps3000/50000;
+assume full-time care for qualifying low-wage parent and conservatively include integer age0 only. Health-plan
+and narrow credits assumed absent. Pub36 under65 housing relief requires uncarried special status, assumed
+absent. UI explicitly employer-funded; other-program absence and local-income zero are estimates, the latter
+not independently certified. Sales minimum6.10% includes uniform1.25% local/county components; weighted
+discretionary1.32% gives TFcombined7.42%. Bulletin12-26 overrides stale EIAJuly: fuel38.55¢ JanJune,32.55¢
+JulyDecember including.65¢ environmental fee. Final instructions and local-zero certification remain open.

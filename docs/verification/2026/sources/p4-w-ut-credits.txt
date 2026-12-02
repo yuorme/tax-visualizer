@@ -1,0 +1,147 @@
+Title: March 2026 Webinar - Individual Income Tax Audits and Common Issues
+URL: https://files.tax.utah.gov/tax/train/webinars/2026-03-19-presentation.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5cfb61261c9657241ee9e936eec93751f73a80c46cee126570d30665f03b4303
+Publication date modified: 2026-03-26
+PDF pages: 28-36 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 28 of 40 ---
+
+Recordkeeping
+Utah Administrative Rule R865-9I-18:
+(1) Every taxpayer shall keep adequate records for income tax purposes of a type which
+clearly reflect income and expense, gain or loss, and all transactions necessary in the
+conduct of business activities.
+(2) Records of all transactions affecting income or expense, or gain or loss, and of all
+transactions for which deductions may be claimed, should be preserved by the
+taxpayer to enable preparation of returns correctly and to substantiate claims. All
+records shall be made available to an authorized agent of the commission when
+requested, for review or audit.
+
+--- PDF page 29 of 40 ---
+
+Common Errors On Individual
+Income Tax Returns
+
+--- PDF page 30 of 40 ---
+
+Health Benefit Plan Credit
+A nonrefundable tax credit is available if you purchased your own health insurance and were not eligible to
+participate in a health benefit plan maintained and funded through an employer or former employer.
+Note: You do not qualify for this credit if you or your spouse had the option to have health insurance through
+an employer or former employer, even if you chose not to use the employer’s plan.
+Credit of up to the current Utah tax rate (4.5% for 2025) of premiums paid for a qualified health benefit plan.
+Maximum Credit
+$300 for a single taxpayer with no dependents
+$600 for married filing jointly taxpayers with no dependents
+$900 for all taxpayers with dependents
+Common Errors:
+• Already have health insurance plan funded by employer.
+• Claiming credit for a supplemental plan.
+
+--- PDF page 31 of 40 ---
+
+Previously -Taxed Retirement Income
+WARNING: Most filers do not qualify for this subtraction. This subtraction is for very rare cases
+where Utah taxes retirement income derived from contributions to a retirement plan that were
+previously taxed by another state.
+Subtraction from income for a qualified IRC Section 401(a) retirement plan that is included in your
+federal adjusted gross income if, in the year it was paid into the plan, the amount was:
+1. not included in your federal adjusted gross income; and
+2. taxed by another state, the District of Columbia or a possession of the United States.
+Common Errors:
+• Claiming all retirement or social security income
+• Commonly claimed on Utah sources of income
+
+--- PDF page 32 of 40 ---
+
+Income Taxes Paid To Another State
+Common Errors:
+• Claiming the withholding amount on a W-2 as taxes paid to another state.
+• Claiming credit for taxes other than income tax.
+• Claiming the entire amount of tax paid to another state.
+• Part-year residents not prorating correctly on TC-40S.
+If you are a Utah resident or part-year resident with income that is taxed by Utah and another
+state(s), the District of Columbia, or a possession of the United States, you may be entitled to a
+credit for income tax paid to the other state(s). Nonresidents do not qualify for this credit.
+Part Year Residents complete Schedule B to see if your income was taxed by both states.
+
+--- PDF page 33 of 40 ---
+
+Clean Energy Tax Credits
+Common Errors:
+• Claiming the tax before receiving the TC-40E approval from OED
+• Claiming credit for the wrong year
+Commercial Eligible Technologies
+The Renewable Energy Systems Tax Credit applies to
+commercial installations utilizing solar PV, wind,
+geothermal, hydro, biomass or certain renewable
+thermal technologies.
+Commercial Tax Credit Amount for All Eligible
+Clean Technologies
+For installations of commercial buildings, the tax
+credit is refundable and is calculated as 10 percent
+of the eligible system cost or $50,000, whichever is
+less.
+The tax credit amount is calculated the same for all
+eligible renewable energy technologies.
+Residential Clean Energy System Tax Credit
+This credit is for reasonable costs, including
+installation, of a residential energy system that
+supplies energy to a Utah residential unit. Applies
+to residential installations utilizing: Solar photovoltaic
+(PV) (If installed in 2023 or prior), wind, geothermal,
+hydro, biomass or certain renewable thermal
+technologies.
+For installations on residential dwelling units using
+wind, geothermal, hydro biomass technologies, or
+certain renewable thermal technologies, the tax
+credit is non-refundable and calculated as 25
+percent of the eligible system cost or $2,000,
+whichever is less.
+
+--- PDF page 34 of 40 ---
+
+Social Security Tax Credit
+Common Errors:
+• Using total Social Security instead of taxable portion to calculate the credit.
+• Claiming Social Security Benefits and Retirement credit on same tax return.
+A taxpayer, spouse (if filing jointly), or a dependent that received taxable Social Security retirement,
+disability, or survivor benefits may qualify for this credit.
+• You may only claim this credit for Social Security benefits included in adjusted gross income on
+this return.
+This tax credit is phased out by $0.25 for each dollar over modified adjusted gross income.
+The 2025 phase out begins for modified adjusted gross income amounts over:
+• $45,000 for married filing separately
+• $54,000 for single, and
+• $90,000 for married filing jointly.
+
+--- PDF page 35 of 40 ---
+
+Utah Earned Income Tax Credit
+You may claim a nonrefundable Utah earned income tax credit equal to the
+lesser of 20 percent of your federal earned income tax credit or the total Utah
+wages shown on W-2s received.
+To qualify you must:
+• qualify for and claim the federal credit in the same tax year, and
+• earn Utah income that is reported on a W-2.
+Common Errors:
+• Claiming the full federal earned income tax credit.
+• No Utah wages on a W-2 – Self employment income does not qualify.
+
+--- PDF page 36 of 40 ---
+
+Utah Child Tax Credit
+Common Errors:
+• Claiming the full federal child tax credit.
+• Claiming dependents over 5 years of age
+Utah Child Tax Credit
+You may claim a $1,000 non-refundable credit for any child who:
+1. qualifies for the federal child tax credit under IRC 24, and
+2. was, on the last day of 2025, No more than five years old
+Tax Credit reduced by $.10 per dollar of Modified Adjusted Gross Income over phase out amounts:
+Married Filing Separate or filer of 1040-NR - $27,000
+Single, Head of Household or Qualified Surviving Spouse - $43,000
+Married Filing Joint - $54,000

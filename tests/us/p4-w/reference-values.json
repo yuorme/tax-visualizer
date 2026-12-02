@@ -125,5 +125,23 @@
       "Federal standard adoption; nonindexed2025 procedures and county rebate continuation; MGI and county eligibility proxy.",
       "Four quarters workers-comp assessment; zero local income inference."
     ]
+  },
+  "UT": {
+    "topWageRatePercent": 4.45,
+    "topRateSources": ["p4-w-ut-rate-law"],
+    "workedCases": [
+      {
+        "source": "p4-w-ut-taxpayer-review",
+        "description": "Legislative taxpayer-credit worked cases use2026 Utah amounts but a stale31500 federal deduction. Joint90000, no dependents: initial1890; phaseout683.904; credit1206; tax4005; liability2799. Retain as publisher scenario, not corrected2026 default.",
+        "income": 90000,
+        "deduction": 31500,
+        "credit": 1206,
+        "tax": 2799
+      }
+    ],
+    "estimates": [
+      "Draft2026 instruction procedures; at-home fulltime-care/age0 assumption; special-credit/housing eligibility; employee other-program absence; inferred local zero; minimum sales composition; dated fuel aggregates; shared survey/defaults."
+    ],
+    "unsourced": ["Final2026 TC40 instructions remain draft; exhaustive local income zero certificate unavailable."]
   }
 }

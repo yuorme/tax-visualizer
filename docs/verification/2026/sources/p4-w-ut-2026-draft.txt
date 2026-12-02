@@ -1,0 +1,4067 @@
+Title: 2026 TC-40 forms
+URL: https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7840eb691a5cc8a2aa17b91d027412fb1b4cb9fe140bf6b4b7244861c5d7d0a8
+Publication date modified: 2026-12-01
+PDF pages: all 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 12 ---
+
+See instructions
+2026
+TC-40
+tax.utah.gov
+40601
+9998
+Utah State Tax Commission
+Individual Income Tax Return
+All state income tax dollars support education, children and individuals with disabilities.
+If this is an amended return, enter the Reason for Amending code (see instructions): •
+Part 1 - Taxpayer Information
+Your Social Security No. Your first name Your last name Birth date (mm/dd/yy) Full-yr Resident?
+Spouse’s Soc. Sec. No. Spouse’s first name Spouse’s last name Birth date (mm/dd/yy) Full-yr Resident?
+Address Telephone number
+City State ZIP+4 Foreign country (if not U.S.)
+Filing Status
+ Mark one: • Single • Married filing jointly* • Married filing separately*
+• Head of household • Qualifying surviving spouse • (Special instructions)
+*If married-filing-jointly or married-filing-separately, enter spouse’s name and SSN above.
+Election Campaign Fund
+Does not increase your tax or reduce your refund.
+Enter the code for the party of your choice. If no contribution, enter N.
+See the instructions for code letters, or tax.utah.gov/line-by-line/#election-campaign. • •
+Deceased Taxpayer
+If the taxpayer or the spouse is deceased, enter the date of death: Taxpayer • Spouse •
+If you are claiming a refund for a deceased taxpayer and are not the surviving spouse, enter “X” . . . . . . . . . •
+ You must complete and attach form TC-131 to the return.
+Federal Form 8886
+If you filed federal form 8886, Reportable Transaction Disclosure Statement, enter “X”. . . . . . . . . . . . . . . . . . •
+ Get form and instructions at irs.gov.
+Fiscal Year Filer
+If filing a fiscal year return (a year other than January 1 through December 31), enter the fiscal year end . . . •
+ See instructions.
+Property Owner’s Residential Exemption Termination Declaration
+If you are a Utah residential property owner and declare you no longer qualify to receive a residential exemption authorized under
+UCA §59-2-103 for your primary residence, enter “X” and enter the county code where the residence is located (see instructions or
+incometax.utah.gov for county codes and additional information).
+• Enter “X”:
+• Enter code:
+
+Yes No
+Yes No
+Yourself Spouse
+mm/dd/yy mm/dd/yy
+mm/yy
+—Continued on page 2
+9
+9 9 9 - 9 9 - 9 9 9 9 F I R S T - N A M E X X X X X X X X L A S T - N A M E X X X X X X X X X X X 9 9 / 9 9 / 9 9 X X
+9 9 9 - 9 9 - 9 9 9 9 S P O U S E - N A M E X X X X X X X S P O U S E - L A S T - N A M E X X X X 9 9 / 9 9 / 9 9 X X
+A D R E S S X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X P H O N E 9 9 9 9 9
+C I T Y X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X S T Z I P 9 9 9 9 9 9 F O R E I G N - C O U N T R Y X X X X
+X X X
+X X X
+X X
+9 9 / 9 9 / 9 9 9 9 / 9 9 / 9 9
+X
+X
+9 9 / 9 9
+X
+9 9
+99994
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 2 of 12 ---
+
+TC-40
+2026
+Page 2TC-40
+Utah Individual Income Tax Return
+SSN:Last name:
+Part 2 - Tax Due or Refund
+1. Qualifying dependents (see instructions): a. Dependents age 16 and under . . . . . . . . . . • 1a
+b. Other dependents . . . . . . . . . . . . . . . . . . . . • 1b
+c. Dependents born in 2026 . . . . . . . . . . . . . . • 1c
+Total qualifying dependents (add lines 1a - 1c) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 1
+2. Federal adjusted gross income from federal return. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 2
+3. Additions to income from TC-40_A, Part 5 (attach TC-40_A) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 3
+4. Total income - add line 2 and line 3. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+5. State tax refund included on federal form 1040, Schedule 1, line 1 (if any) . . . . . . . . . . . . . . . . . . . . . . .• 5
+6. Subtractions from income from TC-40_A, Part 6 (attach TC-40_A) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 6
+7. Utah taxable income/loss - subtract the sum of lines 5 and 6 from line 4 . . . . . . . . . . . . . . . . . . . . . . .• 7
+8. Utah tax - multiply line 7 by 4.45% (.0445) (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 8
+9. Utah personal exemption (multiply line 1 by $2,167) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 9
+10. Federal standard or itemized deductions . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 10
+11. Add line 9 and line 10 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+12. State income tax from federal 1040, Schedule A, line 5e, less lines 5b and 5c (not less than zero) . . . .• 12
+13. Subtract line 12 from line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+14. Initial credit before phase-out - multiply line 13 by 6% (.06) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 14
+15. Enter: $18,696 (single or married filing separately)
+$28,045 (head of household)
+$37,392 (married filing jointly or qualifying surviving spouse) . . . . . . . . . . . . . . . . . . . . . . . . .• 15
+16. Income subject to phase-out - subtract line 15 from line 7 (not less than zero) . . . . . . . . . . . . . . . . . . . . 16
+17. Phase-out amount - multiply line 16 by 1.3% (.013) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 17
+18. Taxpayer tax credit - subtract line 17 from line 14 (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . .• 18
+19. If you are a qualified exempt taxpayer, enter “X” (complete worksheet in instructions) . . . . . . . . . . . . . .• 19
+20. Utah income tax - subtract line 18 from line 8 (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 20
+21. Apportionable nonrefundable credits from TC-40_A, Part 1 (attach TC-40_A). . . . . . . . . . . . . . . . . . . . .• 21
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+40602
+—Continued on page 3
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9
+9
+9
+9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+X
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 3 of 12 ---
+
+TC-40
+2026
+Page 3
+SSN:Last name:
+TC-40
+Utah Individual Income Tax Return
+22. Full-year resident, subtract line 21 from line 20 (not less than zero)
+Non or Part-year resident, complete form TC-40_B and enter the UTAH TAX from TC-40_B, line 41 .• 22
+23. Nonapportionable nonrefundable credits from TC-40_A, Part 3 (attach TC-40_A). . . . . . . . . . . . . . . . . .• 23
+24. Subtract line 23 from line 22 (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+25. Voluntary contributions
+ Enter the code for each contribution.
+ Only enter a school district code if making a
+School District and Nonprofit School District
+Foundation contribution.
+ See a list of voluntary contributions
+here:
+or incometax.utah.gov/
+contributions
+and/or the TC-40 instructions.
+Total voluntary contributions - add lines 25a through 25e . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+26. AMENDED RETURN ONLY - previous refund . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 26
+27. Recaptures (see instructions and attach TC-150)
+a. Low-income housing credit (code NN004UC) . . . . . . . . . . . . . . . . . . . . . . . . • 27a
+b. Employer-provided daycare construction credit (code AN012PC) . . . . . . . . . • 27b
+c. Employer-provided daycare expenses credit (code AN013PT) . . . . . . . . . . . • 27c
+Total recaptures - add lines 27a through 27c . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+28. Utah use tax . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 28
+29. Total tax, use tax and additions to tax - add lines 24 through 28 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29
+30. Withholding (attach TC-40_W)
+a. Utah income tax withheld shown on TC-40_W, Part 1. . . . . . . . . . . . . . . . . . 30a
+b. Pass-through entity withholding tax shown on TC-40_W, Part 2 . . . . . . . . . 30b
+Total withholding - add lines 30a and 30b . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 30
+31. Credit for Utah income taxes prepaid from TC-546 and 2025 refund applied to 2026 . . . . . . . . . . . . . . .• 31
+32. AMENDED RETURN ONLY - previous payments . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 32
+33. Nonapportionable refundable credits from TC-40_A, Part 4 (attach TC-40_A). . . . . . . . . . . . . . . . . . . . .• 33
+34. Apportionable refundable credits from TC-40_A, Part 2, line c (attach TC-40_A) . . . . . . . . . . . . . . . . . .• 34
+35. Total withholding and refundable credits - add lines 30 through 34 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+36. TAX DUE - subtract line 35 from line 29 (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 36
+00
+00
+00
+Contribution
+Code
+School
+District
+Code Amount
+• 25a 00
+• 25b 00
+• 25c 00
+• 25d 00
+• 25e 00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+40603
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 4 of 12 ---
+
+SSN:Last name:
+Page 4TC-40
+2026
+TC-40
+Utah Individual Income Tax Return
+37. Penalty and interest (see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+38. TOTAL DUE - PAY THIS AMOUNT - add line 36 and line 37 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 38
+39. REFUND - subtract line 29 from line 35 (not less than zero) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .• 39
+40. Voluntary subtractions from refund
+a. Enter the amount of refund you want deposited into your my529 account(s) • 40a
+See instructions. Also see my529.org, or call 1-800-418-2551
+b. Enter the amount of your refund you want applied to your 2027 taxes . . . . . • 40b
+Total voluntary subtractions - add lines 40a and 40b (not more than the amount on line 39) . . . . . . . 40
+41. REMAINING REFUND DIRECT DEPOSIT - enter your routing number, account number and account type.
+Type: • Checking • Savings • Foreign (see instructions)
+Part 3 - Signatures
+Under penalties of perjury, I declare that, to the best of my knowledge, this return and any schedules are true, correct and complete.
+Your signature Spouse’s signature (if filing jointly)
+Date • Your email address Date • Spouse’s email address
+Name of third-party designee (if any) you authorize to discuss this return Designee’s telephone number • Designee PIN
+Preparer’s signature Date • Preparer’s PTIN
+• Preparer’s email address Preparer’s telephone number
+Firm’s name and address • Firm’s EIN
+Mail RETURNS WITH PAYMENT to:
+Utah State Tax Commission
+210 N 1950 W
+Salt Lake City, UT 84134-0266
+Mail ALL OTHER RETURNS to:
+Utah State Tax Commission
+210 N 1950 W
+Salt Lake City, UT 84134-0260
+00
+00
+00
+00
+00
+00
+• Routing number • Account number
+SIGN
+HERE 
+Designee
+Paid
+Preparer
+Section
+
+
+40604
+To review the Privacy Notice
+regarding the collection and
+use of your personal data,
+scan this QR code, or visit
+tax.utah.gov/privacy
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X 9 9 9 - 9 9 9 - 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X 9 9 9 - 9 9 9 - 9 9 9 9
+F I R M - N A M E X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+A D D R E S S X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X 9 9 9 9 9 9 9 9 9
+C I T Y X X X X X X X X X X X X X X X X X X X X X X X X S T 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 5 of 12 ---
+
+Page 1TC-40_A
+2026
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+SSN:Last name:
+TC-40 Schedule A
+Income Tax Supplemental Schedule
+40605
+Part 1 - Apportionable Nonrefundable Credits
+Enter the code and amount of each credit.
+See instructions or incometax.utah.gov for codes.
+Enter carryforwards and carrybacks in Part 1cc, below.
+If you are using credit AN003PT (Retirement Credit), enter your birth date(s):
+You • Spouse •
+Part 1cc - Apportionable Nonrefundable Credit Carryovers
+Enter the code and amount of any apportionable nonrefundable credits you are
+carrying forward or back from another year.
+See instructions or incometax.utah.gov for codes.
+Total of ALL apportionable nonrefundable credits and carryovers (enter here and on TC-40, line 21)
+Part 2 - Apportionable Refundable Credits
+Enter the code and amount of each credit.
+See instructions or incometax.utah.gov for codes.
+a. Total apportionable refundable credits (add all Part 2 credits) a
+b. If you are a nonresident or a part-year resident, enter the apportionment fraction from
+TC-40B, line 39. If you are a full-year Utah resident, enter “1”. b
+c. Apportionable refundable credits (multiply line a by line b and enter the total here)
+Enter this amount on TC-40, line 34. c
+
+mm/dd/yy mm/dd/yy
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+00
+—Continued on next page
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 / 9 9 / 9 9 9 9 / 9 9 / 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 6 of 12 ---
+
+TC-40_A
+2026
+TC-40 Schedule A
+Income Tax Supplemental Schedule
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+Page 2
+SSN:Last name:
+Part 3 - Nonapportionable Nonrefundable Credits
+Enter the code and amount of each credit.
+See instructions or incometax.utah.gov for codes.
+Enter carryforwards and carrybacks in Part 3cc, below.
+If you are using credit NN002PT (Qualified Sheltered Workshop),
+enter the sheltered workshop’s name:
+Part 3cc - Nonapportionable Nonrefundable Credit Carryovers
+Enter the code and amount of any nonapportionable nonrefundable credits you are
+carrying forward or back from another year.
+See instructions or incometax.utah.gov for codes.
+Total of ALL nonapportionable nonrefundable credits and carryovers (enter here and on TC-40, line 23)
+Part 4 - Nonapportionable Refundable Credits
+Enter the code and amount of each credit.
+See instructions or incometax.utah.gov for codes.
+Total (enter the total here and on TC-40, line 33)
+
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+40606
+—Continued on next page
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X X X X X X X X X X X X X X X 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 7 of 12 ---
+
+Page 3TC-40_A
+2026
+TC-40 Schedule A
+Income Tax Supplemental Schedule
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+SSN:Last name:
+Part 5 - Additions to Income
+Enter the code and amount of each addition to income.
+See instructions or incometax.utah.gov for codes.
+Total (add all additions to income and enter the total here and on TC-40, line 3)
+Part 6 - Subtractions from Income
+Enter the code and amount of each subtraction from income.
+See instructions or incometax.utah.gov for codes.
+If using subtraction SU002PT (Native American Income), enter your
+enrollment number and tribe code.
+Total (add all subtractions from income and enter the total here and on TC-40, line 6)
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+•
+•
+Enrollment Number Tribe
+Code
+You
+Spouse
+Code Amount
+• 00
+• 00
+• 00
+• 00
+• 00
+00
+40607
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 8 of 12 ---
+
+Page 1
+SSN:Last name:
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+Page 1TC-40_B
+202640608 TC-40 Schedule B
+Non and Part-year Resident Schedule
+Filer’s residency:
+• Utah resident • Nonresident: Home state abbreviation:
+• Part-year resident, from to
+Spouse’s residency:
+• Utah resident • Nonresident: Home state abbreviation:
+• Part-year resident, from to
+Income
+Col. A - Utah Col. B - TOTAL
+1. Wages, salaries, tips, etc. (1040, line 1z) 00 00
+2. Taxable interest income (1040, line 2b) 00 00
+3. Ordinary dividends (1040, line 3b) 00 00
+4. IRAs, pensions and annuities - taxable amount (1040, lines 4b and 5b) 00 00
+5. Social Security benefits - taxable amount (1040, line 6b) 00 00
+6. Taxable refunds/credits/offsets of state/local income taxes (1040, Sch. 1, line 1) 00 00
+7. Alimony received (1040, Schedule 1, line 2a) 00 00
+8. Business income or loss (1040, Schedule 1, line 3) 00 00
+9. Capital gain or loss (1040, line 7a) 00 00
+10. Other gains or losses (1040, Schedule 1, line 4) 00 00
+11. Rental real estate, royalties, partnerships, S corps, trusts, etc. (1040, Sch. 1, line 5) 00 00
+12. Farm income or loss (1040, Schedule 1, line 6) 00 00
+13. Unemployment compensation (1040, Schedule 1, line 7) 00 00
+14. Other income (1040, Schedule 1, line 9) 00 00
+15. Additions to income from TC-40_A, Part 5 (Utah portion only in Utah column) 00 00
+16. Reserved 00 00
+17. Reserved 00 00
+18. Total income/loss - add lines 1 through 17 for both columns A and B 00 00
+
+mm/dd/yy mm/dd/yy
+
+mm/dd/yy mm/dd/yy
+—Continued on next page
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+X X X X
+X M M / D D / Y Y M M / D D / Y Y
+X X X X
+X M M / D D / Y Y M M / D D / Y Y
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 9 of 12 ---
+
+Page 2TC-40_B
+2026
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+TC-40 Schedule B
+Non and Part-year Resident Schedule
+SSN:Last name:
+40609
+Adjustments
+Col. A - Utah Col. B - TOTAL
+19. Educator expenses (1040, Schedule 1, line 11) 00 00
+20. Certain bus. expenses of reservists, performing artists, etc. (1040, Sch. 1, line 12) 00 00
+21. Health savings account deduction (1040, Schedule 1, line 13) 00 00
+22. Moving expenses (1040, Sch. 1, line 14) - col. A only expenses moving into Utah 00 00
+23. Deductible part of self-employment tax (1040, Schedule 1, line 15) 00 00
+24. Self-employed SEP, SIMPLE and qualified plans (1040, Schedule 1, line 16) 00 00
+25. Self-employed health insurance deduction (1040, Schedule 1, line 17) 00 00
+26. Penalty on early withdrawal of savings (1040, Schedule 1, line 18) 00 00
+27. Alimony paid (1040, Schedule 1, line 19a) 00 00
+28. IRA deduction (1040, Schedule 1, line 20) 00 00
+29. Student loan interest deduction (1040, Schedule 1, line 21) 00 00
+30. Reserved 00 00
+31. Reserved 00 00
+32. State tax refund included on federal form 1040, Schedule 1, line 1 00 00
+33. Subtractions from income from TC-40_A, Part 6 (Utah portion only in Utah column) 00 00
+34. Reserved 00 00
+35. Reserved 00 00
+36. (See instructions): 00 00
+37. Total adjustments - add lines 19 through 36 for both columns A and B 00 00
+38. Subtract line 37 from line 18 for both columns A and B.
+Line 38, column B must equal TC-40, line 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . • •
+Non or Part-year Resident Utah Tax
+39. Divide line 38 col. A by line 38 col. B (to 4 decimal places, not more than 1.0000 or less than 0.0000). . 39
+40. Subtract TC-40, line 21 from TC-40, line 20 and enter the result (not less than zero) here . . . . . . . . . . . 40
+41. UTAH TAX - Multiply line 40 by the decimal on line 39. Enter here and on TC-40, line 22. . . . . . . . . . . . • 41
+00 00
+00
+00
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X X X X X X X X X X X X X X X 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 . 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 10 of 12 ---
+
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+TC-40_S
+2026
+SSN:Last name:
+TC-40 Schedule S
+Credit for Income Tax Paid to Another State40610
+NOTE: Part-year residents rarely qualify for this credit. Nonresidents do not qualify for this credit. See instructions.
+FIRST STATE
+1. Enter federal adjusted gross income taxed by both Utah and state of: . . . . . . . . . . . . . . . . . . . 1
+2. Federal adjusted gross income from TC-40, line 2 (see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3. Divide line 1 by line 2; round to 4 decimal places. Do not enter a number greater than 1.0000. . . . . . . . 3
+4. Utah income tax from TC-40, line 20. Part-year residents, see instructions. . . . . . . . . . . . . . . . . . . . . . . 4
+5. Credit limitation - multiply line 4 by decimal on line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6. Actual income tax paid to state shown on line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Part-year residents must prorate tax paid to other state. Credit only applies
+to the portion of actual taxes paid to the other state on income shown on line 1.
+7. Credit for tax paid another state - lesser of line 5 or line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+SECOND STATE
+1. Enter federal adjusted gross income taxed by both Utah and state of: . . . . . . . . . . . . . . . . . . . 1
+2. Federal adjusted gross income from TC-40, line 2 (see instructions) . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+3. Divide line 1 by line 2; round to 4 decimal places. Do not enter a number greater than 1.0000. . . . . . . . 3
+4. Utah income tax from TC-40, line 20. Part-year residents, see instructions. . . . . . . . . . . . . . . . . . . . . . . 4
+5. Credit limitation - multiply line 4 by decimal on line 3 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+6. Actual income tax paid to state shown on line 1 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 6
+Part-year residents must prorate tax paid to other state. Credit only applies
+to the portion of actual taxes paid to the other state on income shown on line 1.
+7. Credit for tax paid another state - lesser of line 5 or line 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Use additional copies of TC-40_S if claiming credits for more than two states.
+Enter the total of all amounts shown on line 7 above on TC-40_A, Part 3, using code NN008PT.
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+
+
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+X X 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 . 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+X X 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 . 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 11 of 12 ---
+
+Page 1
+Submit page ONLY if data entered. Attach fi nished schedule to your Utah Income Tax Return (TC-40).
+Last name: SSN:
+Page 1TC-40_W
+2026
+TC-40 Schedule W
+Withholding40611
+Note: Enter mineral production withholding from federal forms 1099-MISC in Part 1, and from Utah Schedules K-1 in Part 2.
+Part 1 - Individual Income Tax Withholding - W-2 or 1099
+Do not send your W-2s or 1099s. Enter W-2 or 1099 information below only if there is Utah withholding on the form.
+Use additional forms TC-40_W if you have more than four W-2s and/or 1099s with Utah withholding tax.
+Line Explanations
+1 Employer/payer ID number from W-2 box “b” or 1099
+2 Utah withholding ID number from W-2 box “15” or 1099 (14 characters, ending in WTH or WMP, no hyphens)
+3 Employer/payer name and address from W-2 box “c” or 1099
+4 Enter “X” if reporting Utah withholding from form 1099
+5 Employee’s Social Security number from W-2 box “a” or 1099
+6 Utah wages or income from W-2 box “16” or 1099
+7 Utah withholding tax from W-2 box “17” or 1099
+
+
+First W-2 or 1099
+1
+2 (14 characters, no hyphens)
+3
+4
+5
+6 7
+Second W-2 or 1099
+1
+2 (14 characters, no hyphens)
+3
+4
+5
+6 700 00 00 00
+Third W-2 or 1099
+1
+2 (14 characters, no hyphens)
+3
+4
+5
+6 7
+Fourth W-2 or 1099
+1
+2 (14 characters, no hyphens)
+3
+4
+5
+6 700 00 00 00
+Total Utah withholding tax from all lines 7:
+Enter this total on TC-40, line 30a.
+ 00
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X W T H X X X X X X X X X X X W T H
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X W T H X X X X X X X X X X X W T H
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+X X
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26
+
+--- PDF page 12 of 12 ---
+
+TC-40_W
+2026
+TC-40 Schedule W
+Withholding
+Submit page ONLY if data entered.
+Attach fi nished schedule to your Utah Income Tax Return (TC-40)
+SSN:Last name:
+Page 2
+40612
+Part 2 - Utah Pass-through Entity Taxpayer Withholding - Utah Schedule K-1
+Do not send Utah Schedule(s) K-1 with return. Enter information below.
+Use additional TC-40_Ws if needed.
+Line Explanations
+1 Pass-through entity EIN from Utah Schedule K-1 box “A”
+2 Name of pass-through entity from Utah Schedule K-1 box “B”
+3 Utah withholding tax paid by pass-through entity
+
+
+First Utah Schedule K-1
+1
+2
+3
+Third Utah Schedule K-1
+1
+2
+3
+Second Utah Schedule K-1
+1
+2
+3
+Fourth Utah Schedule K-1
+1
+2
+3
+00
+00
+00
+00
+Total pass-through withholding tax from all lines 3:
+Enter this total on TC-40, line 30b.
+ 00
+X X X X X X X X X X X X X X X X 9 9 9 - 9 9 - 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X X
+9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9 9
+9 9 9 9 9 9 9 9 9 94
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80FINAL12/1/26FINAL12/1/26

@@ -857,3 +857,87 @@ p4-w-acs-nm:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-ut-2025:
+  label: 2025 TC-40 Instructions
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/current/tc-40inst.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-2026-draft:
+  label: 2026 TC-40 forms
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/drafts/tc-40.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-w-ut-2026-instructions:
+  label: 2026 Utah TC-40 Instructions draft
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/forms/drafts/tc-40inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: draft
+p4-w-ut-rate-law:
+  label: Enrolled Copy S.B. 60
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/sbillenr/SB0060.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-child-law:
+  label: Enrolled Copy H.B. 290
+  publisher: Utah Legislature
+  url: https://le.utah.gov/~2026/bills/hbillenr/HB0290.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-fuel:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/tax-bulletins/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-sales:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/sales/rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-credits:
+  label: March 2026 Webinar - Individual Income Tax Audits and Common Issues
+  publisher: Utah State Tax Commission
+  url: https://files.tax.utah.gov/tax/train/webinars/2026-03-19-presentation.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-review:
+  label: 2026 Tax Credit Review
+  publisher: Utah Legislature
+  url: https://le.utah.gov/interim/2026/pdf/00003360.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-property:
+  label: Tax Commission
+  publisher: Utah State Tax Commission
+  url: https://tax.utah.gov/forms-pubs/pub-36/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-ui:
+  label: UTAH DEPARTMENT OF WORKFORCE SERVICES
+  publisher: Utah Department of Workforce Services
+  url: https://jobs.utah.gov/ui/employer/public/UINoticePosterEnglish.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-ut:
+  label: ACS 2025 one-year Utah housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
