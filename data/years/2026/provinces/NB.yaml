@@ -15,7 +15,8 @@ claimants:
 lowIncomeReduction:
   program: nb-low-income-reduction
   params: {amount: 818, rate: 0.03, threshold: 22358}
-  estimated: true   # 2025 figures indexed by 2%
+  # Threshold: 2025 NB428's $21,920 × 1.02, rounded. Amount: round (22,358 − 13,664) × 9.4% up under s. 49.1(2)(a).
+  estimated: true
 salesTax: {rate: 0.15, label: "15% HST"}
 # Estimated (derived): owner-occupied Moncton pays the city's $1.3614 per $100 plus the provincial $0.0194
 # cost-of-assessment tax (Real Property Tax Act s. 5(2.01)-(2.02)); the $0.5617 provincial residential rate is fully
@@ -31,6 +32,7 @@ driving: {distance: 16100, estimated: true}
 childBenefit:
   name: NB Child Tax Benefit
   program: nb-child-tax-benefit
+  # not indexed: New Brunswick Income Tax Act s. 51(3)–(4) sets the benefit and working income supplement.
   params:
     perChild: 250
     threshold: 20000
@@ -40,12 +42,14 @@ childBenefit:
 credits:
   - name: New Brunswick HST credit
     program: nb-hst-credit
+    # not indexed: New Brunswick Income Tax Act s. 52.02(2) sets these amounts and the income threshold.
     params: {adult: 300, spouse: 300, child: 100, rate: 0.02, threshold: 35000}
 sources:
   - {label: "CRA memorandum 2023-0998801I7 (regular LISB excluded from income; reproduced by Tax Interpretations)", url: "https://taxinterpretations.com/cra/severed-letters/2023-0998801i7"}
   - {label: "2025 NB Low-Income Seniors' Benefit Application", url: "https://www2.snb.ca/content/dam/snb/lisb-pafr/lisb-application-2025.pdf"}
-  - label: CHAPTER N-6.001 CHAPITRE N-6.001
+  - label: New Brunswick Income Tax Act, ss. 16.1, 24, 49.1, 51 and 52.02 (indexation, pension and benefit rules)
     url: https://laws.gnb.ca/en/pdf/cs/N-6.001.pdf
+  - {label: "CRA T4032NB (2.0% provincial indexation in 2026)", url: "https://www.canada.ca/content/dam/cra-arc/migration/cra-arc/tx/bsnss/tpcs/pyrll/t4032/2026/t4032-nb-1-26e.pdf"}
   - label: New Brunswick Low Income Seniors Benefit
     url: https://www2.gnb.ca/content/gnb/en/corporate/promo/new-brunswick-low-income-seniors-benefit.html
   - {"label": "New Brunswick Tax and Credits", "url": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5004-c/5004-c-25e.pdf"}
@@ -67,7 +71,7 @@ seniorCredits:
   age:
     program: age-net-income
     params: {minimumAge: 65, maximum: 6158, threshold: 45844, reductionRate: 0.15}
-  pension: {program: federal-pension-capped, params: {maximum: 1000}}
+  pension: {program: federal-pension-capped, params: {maximum: 1000}}  # not indexed: NB Income Tax Act ss. 16.1 and 24(1).
   transfer: schedule2-unused-base
 
 # 2025/2026 senior supplements: current income proxies historical income; ordinary residence assumed.
