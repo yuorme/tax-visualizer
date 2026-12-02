@@ -1,0 +1,138 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/taxation/njit5.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: 6c2afef5613c0e729dc02ed424aa18bb6e8726687d7a50f4c60e8b69e018a9e3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Wages
+
+If you are a New Jersey resident, wages you receive from all employers are subject to New Jersey Income Tax. Wages include salaries, tips, fees, commissions, bonuses, and any other payments you receive for services you perform as an employee. You must report all payments, whether in cash, benefits, or property.
+
+The wages you report for federal tax purposes may be different than the wages you report for New Jersey purposes. For example:
+
+- New Jersey does not allow you to exclude from wages amounts you contribute to deferred compensation and retirement plans, other than 401(k) Plans. Specific plans that New Jersey does not allow taxpayers to exclude contributions to include, but are not limited to, plans under I.R.C. § 403(b), I.R.C. § 457, 409A, I.R.C. § 414(h), SEP, Federal Thrift Savings Funds, or Individual Retirement Accounts. Employer contributions to these plans receive tax-deferred treatment. In addition, both employee and employer contributions to SIMPLE IRAs, SEP, and SARSEP plans are included in taxable wages (neither receive tax-deferred treatment).
+- New Jersey does not allow you to deduct moving expenses or employee business expenses from wages, although you can exclude reimbursements for certain expenses if they are included in wages on your W-2.
+- If you are considered a "statutory employee" for federal tax purposes, you cannot deduct your business expenses unless you are self-employed or an independent contractor under New Jersey law. The federal label of "statutory employee" has no meaning for New Jersey tax purposes.
+
+Because of these and other differences, you must take the amount of wages from the “State wages” box on your W-2s (Box 16). Also check your W-2 to confirm that "New Jersey" or "NJ" appears in the "State" box. The "State Wages" figure on your W-2(s) from employment outside New Jersey may need to be adjusted to reflect New Jersey tax law.
+
+For more information, see the New Jersey Income Tax return instructions.
+
+Last Updated: Tuesday, 05/27/25
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

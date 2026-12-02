@@ -606,5 +606,109 @@
     "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-nj-estimated-2026": {
+    "label": "2026 NJ-1040-ES Instructions",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2026",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040esi.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-resident-2025": {
+    "label": "2025 NJ-1040 Instructions",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-wage-base": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025",
+    "url": "https://www.nj.gov/treasury/taxation/njit5.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-cafeteria": {
+    "label": "Cafeteria Plans",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2003 bulletin, current",
+    "url": "https://www.nj.gov/treasury/taxation/pdf/pubs/tb/tb39r.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-eitc-current": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Treasury",
+    "vintage": "2026",
+    "url": "https://www.nj.gov/treasury/media/njeitc/index.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-child": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025",
+    "url": "https://www.nj.gov/treasury/taxation/individuals/childtaxcredit.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-payroll-2026": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Department of Labor",
+    "vintage": "2026",
+    "url": "https://www.nj.gov/labor/myleavebenefits/employer/index.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-ui-2026": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Department of Labor",
+    "vintage": "2026",
+    "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-payroll-base": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Department of Labor",
+    "vintage": "current handbook",
+    "url": "https://www.nj.gov/labor/ea/help/employer_handbook/taxes_wages.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-property-overview": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025",
+    "url": "https://www.nj.gov/treasury/taxation/njit35.shtml",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-anchor-current": {
+    "label": "Official Site of The State of New Jersey",
+    "publisher": "New Jersey Division of Taxation",
+    "vintage": "2025 benefit paid2026",
+    "url": "https://www.nj.gov/treasury/taxation/anchor/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-anchor-appropriation-2026": {
+    "label": "FISCAL YEAR 2026",
+    "publisher": "New Jersey Treasury",
+    "vintage": "FY2026 benefit on2024 facts",
+    "url": "https://www.nj.gov/treasury/omb/publications/26approp/FY2026AppropriationsHandbook-Full.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-nj-acs-2025": {
+    "label": "ACS1 2025 New Jersey housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }

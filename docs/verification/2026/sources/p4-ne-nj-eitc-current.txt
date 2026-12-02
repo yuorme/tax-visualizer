@@ -1,0 +1,128 @@
+Title: Official Site of The State of New Jersey
+URL: https://www.nj.gov/treasury/media/njeitc/index.shtml
+Fetched: 2026-12-02
+SHA-256 of the original: dfef05905f58dac802ab86fb5da4d1df41811456852392322c0d20e674c6444b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+## [image: Dept. Logo] NJ EITC Marketing Toolkit
+
+### Everything you need for the New Jersey Earned Income Tax Credit (NJEITC), all in one place.
+
+It is estimated that roughly one-in-four New Jerseyans who qualify for the New Jersey Earned Income Tax Credit (NJEITC) don't apply for the refund. We created these marketing tools to make it easier for our valued partners - employers, government agencies, non-profits, and tax preparers – to join us in a concerted effort to raise awareness about the NJEITC.
+
+Thanks to ongoing changes enacted by the Governor and the Legislature in recent years, more money is available to more people than ever before! In addition to offering one of the most generous state credits in the nation - 40 percent of the federal EITC – the minimum age eligibility was expanded from 21 to 18 AND seniors over age 65 without dependents.
+
+The New Jersey Treasury Department and the Division of Taxation are committed to increasing awareness to ensure that this money makes it into the pockets of hard-working Garden State residents who earned it. We encourage you to use some or all of these outreach tools to help us meet this goal.
+
+Press Release
+[image: Press Release] View
+Logo
+[image: EITC Logo] Download
+Social Media - English
+
+[image: Social Media 1 - English] Download
+
+If you earn income in New Jersey you may qualify for the NJ Earned Income Tax Credit. Check today at njeitc.nj.gov #NJEITC #Youworkedforit
+
+[image: Social Media 2 - English] Download
+
+Did you know that 25% of eligible NJ tax filers don’t apply for the NJ Earned Income Tax Credit? Don’t miss out this tax season! Learn more: njeitc.nj.gov #NJEITC #youworkedforit
+
+[image: Social Media 3 - English] Download
+
+Over 578,000 New Jersey residents received the NJEITC last year. Find out if you qualify and learn more at njeitc.nj.gov. #NJEITC #Youworkedforit
+
+[image: Social Media 4 - English] Download
+
+Filing for your NJEITC credit is simple. Find out if you qualify and learn more at njeitc.nj.gov. #NJEITC #Youworkedforit
+
+Last Updated: Friday, 03/28/25
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Department of the Treasury
+
+##### Divisions/Agencies
+
+##### Legal Notices
+
+##### Press Releases
+
+##### Media
+
+- Media Toolkits
+- Videos
+- Treasury Explains
+- Celebrating Treasury’s Semiquincentennial
+
+##### Job Opportunities
+
+- Job Opportunities
+- Internship Opportunities
+
+##### Financial Wellness Education
+
+##### Workforce Engagement Unit
+
+##### Contact Treasury
+
+##### Rules & Authority
+
+- - Proposed Rules
+- - Reports
+- - Rule Comments
+- - Rule e-Notification
+- - Statutes & Rules
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996-
+Department of the Treasury
+Trenton, NJ 08625
+609-292-6748
+Site Maintained by Division of Revenue and Enterprise Services

@@ -158,6 +158,26 @@ circuit-breaker ceiling starts claims filed in 2028; retain $47,000. County FMR/
 adjustments and bill components remain unavailable. Conservative owner/renter default awards are zero, estimated;
 the statutory positive-award shapes and known limits are retained. This overstates some low-income housing burden.
 
+## New Jersey
+
+2026 NJ1040ES supplies the two schedules (top 10.75%), $10,000/$20,000 gross-income filing thresholds, $1,000 adult
+and $1,500 dependent exemptions, optional college-dependent exemption, and **2%**, not federal 7.5%, medical floor.
+The multiply-minus schedule offsets are preserved when converting to tax at bracket floor, including published
+half-dollar differences. Schedule use below $100,000 is an estimated tax-table fallback. No general standard or
+itemized deduction applies. TB39 confirms Section125 salary reductions are taxable NJ wages while qualifying
+traditional401k deferrals are excluded. Medical deductions can include qualifying premiums taxed in NJ.
+
+Current Treasury guidance supplies refundable 40% EITC with childless age18 eligibility. The final 2025 refundable
+child table ($1,000 through age five, falling in taxable-income steps to $200 through $80,000) is carried forward.
+Payroll is collected per worker: TDI 0.19% / $171,100 / $325.09, FLI 0.23% / $171,100 / $393.53, UI 0.3825% and
+workforce 0.0425%, both on $44,800. The employer handbook includes elected125 and401k reductions in remuneration.
+
+The $15,000 property deduction versus $50 credit and 18% rent equivalent are carried forward and counted once.
+ANCHOR's current payment relies on 2025 facts; an enacted FY2026 appropriation confirms the earlier $1,500/$1,000
+owner and $450 tenant schedule. Its amount schedule and same-year income/residence proxy are explicitly estimated,
+not labelled enacted tax-year2026 amounts. The sales approximation follows the orchestrator's direction above.
+Jersey City's employer-only payroll tax is excluded; a complete official statewide employee-local zero is missing.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
