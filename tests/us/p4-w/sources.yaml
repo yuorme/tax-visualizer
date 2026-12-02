@@ -468,3 +468,108 @@ p4-w-acs-co:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-id-building:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-ui:
+  label: Program overview
+  publisher: Idaho Department of Labor
+  url: https://www.labor.idaho.gov/unemployment-benefits/program-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-fuel:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/title63/t63ch24/sect63-2402/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-standard:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-rate:
+  label: A n n u a l P a y r o l l P e r i o d
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/pubs/EPB00744/EPB00744_07-23-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-child-sunset:
+  label: Withholding tables updated for 2026
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/pressrelease/withholding-tables-updated-for-2026/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-sales:
+  label: "Sales and Use Taxes: Basics Guide"
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/taxes/sales-use/online-guide/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-return:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-food:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-tax-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3024/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-local:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3002/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-bls-cpi:
+  label: BLS 2025 annual average CPI-U
+  publisher: Bureau of Labor Statistics
+  url: https://www.bls.gov/news.release/archives/cesan_10292026.htm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-building-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3082/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-local-powers:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title50/T50CH3/SECT50-301/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-id:
+  label: ACS 2025 one-year Idaho housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

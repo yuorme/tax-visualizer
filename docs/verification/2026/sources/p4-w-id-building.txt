@@ -1,0 +1,209 @@
+Title: Great people Helping you Serving Idaho
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 952263e92f7c096b10aba50555cc7c166c78efc3b6ce6e5029d4837404553005
+Publication date modified: 2026-03-05
+PDF pages: 4,13 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 68 ---
+
+EIN00046 03-02-2026 Page 2 of 52
+General Information 2025
+What’s New for 2025
+Conformity to Internal Revenue Code (IRC)
+Idaho conforms to the IRC as of January 1, 2026.
+Notable exceptions include bonus depreciation, Idaho
+net operating losses, and Idaho Research Credit.
+Tax Rate Reduction
+Effective January 1, 2025, the individual income tax
+rate is 5.3%.
+Food Tax Credit
+The Food Tax Credit, formerly referenced as the
+Grocery Credit.
+• The Food Tax Credit has been increased to
+$155 per person.
+• If you want to submit copies of receipts for
+sales tax paid for food (up to $250), please
+see the instructions for Form 40 or 43.
+Who Must File
+Your residency status and income determine if you
+need to file an Idaho return. See the Residency and
+Income sections below. However, in general, it’s:
+• Every Idaho resident who must file a federal
+income tax return
+• Every part-year resident with a total of more
+than $2,500 gross income from either or both of
+these:
+ All sources while a resident
+ Idaho sources while a nonresident
+• Every nonresident with more than $2,500 gross
+income from Idaho sources
+To file an Idaho return, first complete your federal
+return. You need the federal return information to
+complete your Idaho return.
+Your Idaho filing status must be the same as
+your federal filing status. For example, if you file a
+joint federal return you also must file a joint Idaho
+return. The tax year and accounting method used on
+your Idaho return must match those used on your
+federal return.
+If a taxpayer dies before filing a current year return,
+the taxpayer’s spouse or personal representative
+must file the return. A personal representative can
+be an executor, administrator, or anyone who’s in
+charge of the deceased taxpayer’s property.
+Residency
+Are you a resident, a part-year resident, or a
+nonresident?
+The following will help you decide:
+• You’re an Idaho resident, even though you live
+outside of Idaho if all of the following are true:
+ You think of Idaho as your permanent home.
+ Idaho is the center of your financial, social,
+and family life.
+ Idaho is the place you intend to return to
+when you’re away.
+• You’re also an Idaho resident if both of these are
+true:
+• You maintain a home in Idaho the entire year.
+ You spend more than 270 days in Idaho
+during the tax year.
+• You’re a part-year resident if you moved into or
+out of Idaho during the tax year. You’re still a
+resident if both of these are true:
+ You temporarily moved outside of Idaho.
+ You moved back to Idaho after a
+temporary absence.
+• You’re a nonresident if your permanent home is
+outside of Idaho all year.
+• You’re also a nonresident if all of these are true:
+ You’re an Idaho resident who lived
+outside of Idaho for at least 445 days in a
+15-month period.
+ After satisfying the 15-month period, you
+spent less than 60 days in Idaho during
+the year.
+ You didn’t have a personal residence in
+Idaho for yourself or your family during any
+part of 2025.
+ You didn’t claim Idaho as your federal
+tax home.
+ You weren’t employed on the staff of a U.S.
+senator or representative.
+ You didn’t hold an elective or appointive
+office of the U.S. government other than
+the armed forces or a career appointment
+in the U.S. Foreign Service.
+Note: The above exception to being an Idaho
+resident doesn’t apply to a qualified service
+member.
+Community property
+Idaho is a community property state. Idaho’s
+community property laws generally treat property
+and income acquired during marriage differently
+than other property. For more information visit
+tax.idaho.gov/commprop.
+
+--- PDF page 13 of 68 ---
+
+EIN00046 03-02-2026 Page 11 of 52
+Form 40 — Instructions 2025 (continued)
+awareness of and appreciation for species that
+aren’t hunted, fished, or trapped; and to increase
+opportunities to view and enjoy “watchable” wildlife.
+For more information visit the Department of Fish and
+Game website at idfg.idaho.gov/wildlife/funding or
+call (208) 334-2920.
+Line 34 Idaho Children’s Trust Fund/Prevent Child
+Abuse Idaho
+Contributions are used to protect our children,
+Idaho’s single greatest resource. The Children’s
+Trust supports work in communities throughout Idaho
+to prevent child abuse and neglect before it ever
+occurs. For more information visit the Idaho Children’s
+Trust Fund/Prevent Child Abuse Idaho website at
+idahochildrenstrustfund.org or call (986) 210-6159.
+Line 35 Special Olympics Idaho
+Contributions provide support for year-round sports
+training and competition for children and adults
+with developmental disabilities in Idaho. For more
+information visit the Special Olympics Idaho website at
+specialolympicsidaho.org or call (986) 210-6159.
+Line 36 Idaho Guard and Reserve Family Support
+Fund
+Contributions are used to assist military reservists
+and their families to promote the overall readiness for
+them to support our state and federal missions. For
+more information visit the Idaho Guard and Reserve
+Family Support Fund, Inc. website at imd.idaho.
+gov/igr-family-support or call (208) 801-4225.
+Line 37 American Red Cross of Idaho Fund
+Contributions prevent and alleviate human
+suffering in the face of emergencies. For more
+information visit the American Red Cross website at
+redcross.org/local/idaho or call (208) 258-1793.
+Line 38 Veterans Support Fund
+Contributions fund programs that support Idaho
+veterans. For more information visit the Idaho Division
+of Veterans Services website at veterans.idaho.gov/
+pressrelease/idaho-veterans-support-fund or call
+(208) 780-1300.
+Line 39 Idaho Food Bank Fund
+Contributions assist Idaho hunger relief organizations
+in meeting the demand for emergency food for hungry
+Idaho families, children, and senior citizens. For more
+information visit the Idaho Food Bank Fund website at
+idahofoodbankfund.org or call (208) 336-9643.
+Line 40 Opportunity Scholarship Program
+Contributions help provide need-based scholarship
+funds to Idaho high school graduates who attend
+approved higher education institutions within Idaho.
+For more information visit the Idaho Opportunity
+Scholarship Program website at boardofed.idaho.
+gov/scholarships/Idaho-opportunity-scholarship.
+Payments and Other Credits
+Line 42 Parental Choice Tax Credit
+If you applied and were approved for the Parental
+Choice Tax Credit, enter the amount of qualified
+expenses you incurred during 2025 on line 42. The
+amount can’t exceed the amount you were approved for
+on the application (http://tax.idaho.gov/TAP)
+Line 43 Food Tax Credit
+This credit applies only to Idaho residents. You can’t
+claim this credit if someone else, such as a parent, can
+claim you as a dependent.
+The credit is either $155 each for you, your spouse,
+and your qualifying dependents or the actual amount
+of sales tax paid during the year (up to $250 each). To
+claim actual costs, include scanned copies of receipts
+with qualifying food purchases that occurred in Idaho
+with your return.
+Examples of foods that don’t qualify for the credit
+include:
+• Candy.
+• Soda.
+• Restaurant sales of food.
+• Food sold in a heated state or heated by a retail
+seller.
+• Food ingredients mixed or combined by a retail
+seller for a single sale.
+• Food sold with an eating utensil provided by a
+retail seller, such as a plate, knife, fork, spoon,
+glass, cup, napkin, or straw.
+An individual can’t qualify for the credit for any month or
+part of a month for which that person:
+• Received assistance from the federal food stamp
+program,
+• Was incarcerated, or
+• Lived illegally in the United States
+Members of the Armed Forces
+You can take the Food Tax Credit if you’re a member of
+the U.S. Armed Forces and you’re domiciled in Idaho.
+You can’t take the credit if you live in Idaho but you’re a
+nonresident under the Servicemembers Civil Relief Act.
+A spouse or dependent of a nonresident military
+person stationed in Idaho can be an Idaho resident
+or part-year resident. The domicile of a dependent
+child is the same as that of the nonmilitary spouse.

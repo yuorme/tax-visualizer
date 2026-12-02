@@ -63,5 +63,18 @@
       "FAMLI full employee share and uniform months; local inventory continuation after Aurora repeal.",
       "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts."
     ]
+  },
+  "ID": {
+    "topWageRatePercent": 5.3,
+    "topRateSources": ["p4-w-id-tax-law", "p4-w-id-rate"],
+    "workedCases": [],
+    "estimates": [
+      "2026 zero-tax band 4938/9876 projected using statutory official annual CPI ratio; 2026 federal standard adopted.",
+      "Standard food-credit election; no SNAP/incarceration; special credits absent.",
+      "Zero local default inferred; no exhaustive official inventory located."
+    ],
+    "unsourced": [
+      "No official worked annual-liability example located; keep published formula and withholding schedule distinct."
+    ]
   }
 }

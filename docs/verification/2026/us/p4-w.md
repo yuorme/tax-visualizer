@@ -127,3 +127,16 @@ Local derivation uses 2025 Census county/place counts and four current monthly c
 Other localities continue the sourced Boulder inventory, flagged estimated. Fuel is 29.175¢ Jan–Jun,
 30.175¢ Jul–Sep and 29.8625¢ Oct–Dec. Worked references: $125,000 × 4.4% = $5,500 and charity $12,500
 minus $2,500 AGI floor minus $500 = $9,500. Narrow care, senior/disability and contribution credits assumed absent.
+
+## Idaho
+
+Published rate is 5.3%, with an additional annual-return zero-tax band. Estimate 2026 thresholds as
+round($4,811 × 321.943 / 313.689) = $4,938 single, doubled to $9,876 joint/HOH; official BLS CPI-U and
+section 63-3024 specify the indexing measure. Final 2026 Tax Commission thresholds remain to be checked.
+Standard deductions adopt IRS $16,100/$24,150/$32,200; the withholding HOH amount is not the annual return.
+Retain the $10 Permanent Building Fund charge only for required filers. Child credit expires in 2026.
+Refundable food credit uses $155/person; actual-receipt $250 alternative is unused, no SNAP/incarceration assumed.
+State/local income and general sales taxes are excluded from itemization, federal limits still apply.
+Local zero is estimated from delegated tax powers/state administration; no official exhaustive inventory found.
+Employee UI is explicitly zero; other ordinary employee-program absence is estimated from official inventory.
+Fuel is 32¢ excise plus 1¢ transfer fee. No official annual worked example located.

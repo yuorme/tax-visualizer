@@ -1,0 +1,19 @@
+Title: 2026 Session
+URL: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3002/
+Fetched: 2026-12-02
+SHA-256 of the original: 3687f4cd70c835d2f908d85c53bfebf02175982dece1351dadb73ee3b0a16dbf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">pecnv.out
+
+TITLE 63
+REVENUE AND TAXATION
+CHAPTER 30
+INCOME TAX
+63-3002. Declaration of intent. It is the intent of the legislature by the adoption of this act, insofar as possible to make the provisions of the Idaho act identical to the provisions of the Federal Internal Revenue Code relating to the measurement of taxable income, to the end that the taxable income reported each taxable year by a taxpayer to the internal revenue service shall be the identical sum reported to this state, subject only to modifications contained in the Idaho law; to achieve this result by the application of the various provisions of the Federal Internal Revenue Code relating to the definition of income, exceptions therefrom, deductions (personal and otherwise), accounting methods, taxation of trusts, estates, partnerships and corporations, basis and other pertinent provisions to gross income as defined therein, resulting in an amount called "taxable income" in the Internal Revenue Code, and then to impose the provisions of this act thereon to derive a sum called "Idaho taxable income"; to impose a tax on residents of this state measured by Idaho taxable income wherever derived and on the Idaho taxable income of nonresidents which is the result of activity within or derived from sources within this state. All of the foregoing is subject to modifications in Idaho law including, without limitation, modifications applicable to unitary groups of corporations, which include corporations incorporated outside the United States.
+
+History:
+[63-3002, added 1959, ch. 299, sec. 2, p. 613; am. 1969, ch. 319, sec. 1, p. 982; am. 1970, ch. 222, sec. 1, p. 621; am. 1993, ch. 284, sec. 1, p. 959; am. 1995, ch. 111, sec. 1, p. 349.]
+
+How current is this law?

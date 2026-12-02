@@ -140,7 +140,7 @@ test("Colorado published current-law case, 2026 credits, FAMLI cap and October f
   assert.equal(co.driving.gasoline.status, "available");
   if (co.driving.gasoline.status !== "available") throw new Error("Colorado gasoline unavailable");
   assert.deepEqual(
-    co.driving.gasoline.periods.map(p => [p.effective.from, p.rate.value]),
+    co.driving.gasoline.periods.map(p => [p.effective.from, amount(p.rate)]),
     [
       ["2026-01-01", 0.29175],
       ["2026-07-01", 0.30175],
