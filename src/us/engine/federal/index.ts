@@ -44,6 +44,7 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
   covered(() => {
     if (data.incomeTax.status !== "available") throw new CoverageError("incomeTax", data.incomeTax.reason);
     for (const rule of data.incomeTax.programs) {
+      if (!rule.filingStatuses.includes(filingUnit.filingStatus)) continue;
       if (
         !supportedIncomePrograms.has(rule.program) &&
         !(unmodelledCarePrograms.has(rule.program) && rule.params.modelled === false)

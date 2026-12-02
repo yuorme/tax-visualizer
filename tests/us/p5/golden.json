@@ -214,6 +214,47 @@
     { "status": "married-filing-jointly", "agi": 80500, "credit": 400 },
     { "status": "married-filing-jointly", "agi": 80501, "credit": 0 }
   ],
+  "reviewRound5": [
+    {
+      "name": "single return ignores joint-only unknown income program",
+      "wages": [100000],
+      "unknownIncomeStatuses": ["married-filing-jointly"],
+      "expected": {
+        "adjustedGrossIncome": 100000,
+        "deduction": 16100,
+        "taxableIncome": 83900,
+        "regularIncomeTax": 13176,
+        "netIncomeTax": 13176
+      }
+    },
+    {
+      "name": "ACTC accepts estimated FICA from the default family premium",
+      "wages": [38471],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "defaultHealth": true,
+      "children": 3,
+      "workerExpected": {
+        "section125Reduction": 7471,
+        "traditional401kReduction": 30000,
+        "federalIncomeWages": 1000,
+        "socialSecurityWages": 31000,
+        "medicareWages": 31000
+      },
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "regularIncomeTax": 0,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    }
+  ],
   "reviewRound4": [
     {
       "name": "ACTC ignores inapplicable joint-only payroll program",
