@@ -1,0 +1,97 @@
+Title: CAMPBELLSVILLE OCCUPATIONAL TAX OFFICE
+URL: https://web.sos.ky.gov/occupationaltaxes/32-1394.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 035251498a661587f3a7318de69385c6dfd69f1fb2cb15d3deb16bcc527cdea3
+Publication date modified: 2026-11-20
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CAMPBELLSVILLE OCCUPATIONAL TAX OFFICE
+EMPLOYER'S QUARTERLY RETURN
+OF LICENSE FEE WITHHELD
+To be filed by April 30th, July 31st, October 31st, and January 31st
+(If no wages were paid this period, mark "none" and return this form)
+BUSINESS / INDIVIDUAL NAME:
+DBA:
+FEDERAL ID #:
+MAILING ADDRESS:
+CITY STATE ZIP:
+TELEPHONE:
+EMAIL:
+PERIOD BEGINNING:
+PERIOD ENDING:
+RETURN DUE:
+MAKE CHECKS PAYABLE TO: Campbellsville Occupational Tax Office
+203 North Court Street, Suite 10
+Campbellsville, KY 42718
+Phone: (270) 465-9760 / Email: occtax@taylorcounty.us
+Salaries, wages, commissions & any compensation paid to employees working in city of Campbellsville
+Tax due at 1.5% on GROSS WAGES
+Adjustment for preceding quarters (past due balance / wages outside of limits / overpayment / amended)
+Penalty - 5% Monthly, MAX 25%, MINIMUM $25
+Interest - 1% Monthly, 12% Per Annum
+BALANCE DUE Check No. ( )
+1.
+2.
+3.
+4.
+5.
+6.
+ATTACH COPY OF W -2 WITH RETURN ON ANNUAL RETURN ONLY
+I certify that the information contained herein and any schedules or exhibits attached are correct.
+Signature: Title: Date:
+ACCOUNT NUMBER:
+# OF EMPLOYEES:
+FOR OFFICIAL USE ONLY
+THE FOLLOWING MUST BE ATTACHED:
+Form(s) W-2 (Submit with annual return only), due by January 31.
+Detailed schedule of Line 2 deductions, if any.
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CAMPBELLSVILLE OCCUPATIONAL TAX OFFICE
+EMPLOYER'S QUARTERLY RETURN
+OF LICENSE FEE WITHHELD
+To be filed by April 30th, July 31st, October 31st, and January 31st
+(If no wages were paid this period, mark "none" and return this form)
+BUSINESS / INDIVIDUAL NAME:
+DBA:
+FEDERAL ID #:
+MAILING ADDRESS:
+CITY STATE ZIP:
+TELEPHONE:
+EMAIL:
+PERIOD BEGINNING:
+PERIOD ENDING:
+RETURN DUE:
+MAKE CHECKS PAYABLE TO: Campbellsville Occupational Tax Office
+203 North Court Street, Suite 10
+Campbellsville, KY  42718
+Phone:  (270) 465-9760   /   Email:  occtax@taylorcounty.us
+Salaries, wages, commissions & any compensation paid to employees working in city of Campbellsville
+Tax due at 1.5% on GROSS WAGES
+Adjustment for preceding quarters (past due balance / wages outside of limits / overpayment / amended)
+Penalty - 5% Monthly, MAX 25%, MINIMUM $25
+Interest - 1% Monthly, 12% Per Annum
+BALANCE DUE
+Check No. (
+)
+1.
+2.
+3.
+4.
+5.
+6.
+ATTACH COPY OF W-2 WITH RETURN ON ANNUAL RETURN ONLY
+I certify that the information contained herein and any schedules or exhibits attached are correct.
+Signature:
+Title:
+Date:
+ACCOUNT NUMBER:
+# OF EMPLOYEES:
+FOR OFFICIAL USE ONLY
+THE FOLLOWING MUST BE ATTACHED:
+Form(s) W-2 (Submit with annual return only), due by January 31.
+Detailed schedule of Line 2 deductions, if any.

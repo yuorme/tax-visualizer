@@ -1,0 +1,135 @@
+Title: p4-sc-ky-city-morgantown
+URL: https://web.sos.ky.gov/occupationaltaxes/122-344.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: cb53ba279c4955096eb5aa63e861ec43637fe3473ae55a18215b096262e52562
+Publication date modified: 2012-12-10
+PDF pages: 1-5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+
+
+--- PDF page 2 of 16 ---
+
+
+
+--- PDF page 3 of 16 ---
+
+
+
+--- PDF page 4 of 16 ---
+
+
+
+--- PDF page 5 of 16 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Occupational License Tax
+CITY OF MORGANTOWN, KENTUCKY
+ORDINANCE NO.2008- 05
+Replaces Ordinance 2005-03
+OCCUPATIONS AND PROFESSIONS WITHIN MORGANTOWN, KENTUCKY.
+License Taxes can be administered more efficiently.
+Ordinance No. 2008- 05
+_ is hereby enacted and shall read in full as follows:
+Sections
+9
+10
+11
+12
+13
+14
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returs Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+J
+§ 1 - Definitions
+unless the context clearly indicates that a different meaning is intended:
+development corporation, partnership, limited partnership, registered limited liability
+partnership, sole proprietorship, association, joint stock company, receivership, trust,
+regardless of whether said entity is in "good" standing or not;
+(2)
+(3)
+(4)
+"City"shall mean the City of Morgantown, Kentucky.
+Include any amounts contributed by an employee to any retirement, profit sharing, or
+414(h), or 457 of the Internal Revenue Code; and
+(5)
+become final and unappealable;
+(6)
+(7)
+(8)
+(9)
+(10)
+(1)
+reflecting the final and unappealable adjustments made by the Internal Revenue Service;
+"Fiscal year" means year as defined by Section 7701(a)(24) of the Internal Revenue Code;
+official of the United States, a state, or any political subdivision of a state, or any agency of
+whatever nature, as the employee of such person, except that:
+(a)
+(b)
+have control of the payment of the wages for such services, the term "employer" means
+the person having control of the payment of such wages, and
+in the case of a person paying wages on behalf of a nonresident alien individual, foreign
+State, the term "employer" means such person;
+is due, that would otherwise terminate;
+adjusted as follows:
+(a)
+(b)
+(c)
+(a)
+(e)
+any foreign country or political subdivision thereof,
+income which is either exempt from taxation or otherwise not taxed;
+under Section 172 of the Internal Revenue Code;
+Include any amount of income and expenses passed through separately as required by
+for federal tax purposes; and
+Exclude any amount of income that is exempt from state taxation by the Kentucky
+(12)
+(13)
+(14)
+(15)
+(16)
+(17)
+(18)
+Constitution, or the Constitution and statutory laws of the United States;
+to corporations, shall mean the officers and directors thereof,
+with the City of Morgantown;
+license taxes;
+and as apportioned under Section (4) of this Ordinance; and
+"Taxable year" means the calendar year or fiscal year ending during the calendar year, upon the
+basis of which net income is computed.
+§ 2 - Occupational License Application Required
+§ 3- Occupational License Tax Payment Required
+occupational license tax shall be measured by two (2.00) percent of:
+(ii) The net profits from business conducted in the City by a resident or nonresident
+business entity.
+business entities:
+(=)
+(iti)
+(iv)
+and title business organized and doing business in this state, any savings and loan
+association whether state or federally chartered;
+Any compensation received by members of the Kentucky national guard for active duty
+training, unit training assemblies and annual field training;
+Any compensation received by precinct workers for election training or work at
+election booths in state, county and local primary, regular, or special elections;
+Public Service Corporations that pay an ad valorem tax on property valued and
+also engaged in public service activity are required to pay a license fee on their net
+(v)
+business of manufacturing or trafficking of alcoholic beverages are required to file a

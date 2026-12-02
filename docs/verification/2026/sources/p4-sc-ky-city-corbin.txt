@@ -1,0 +1,143 @@
+Title: p4-sc-ky-city-corbin
+URL: https://web.sos.ky.gov/occupationaltaxes/203-616.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 506831432139c23910a9810dc990877db645d874a6737c644db2e304c3eae83e
+Publication date modified: 2016-06-23
+PDF pages: all 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+
+
+--- PDF page 2 of 3 ---
+
+
+
+--- PDF page 3 of 3 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+QUESTIONNAIRE
+NAME OF APPLICANT
+BUSINESS NAME
+EMPLOYEE NAME
+Or other Agency).
+BUSINESS ADDRESS (LOCAL)
+If an Employee of the federal Goverment, U.S. Post Office, (I.E. Internal Revenue service, Social Security Adm.
+CITY, STATE, AND ZIP _
+TELEPHONE NUMBER
+FAX NUMBER,
+TYPE OF BUSINESS: _
+Governmental (ETC.)
+CONTRACTORS: ATTACH A LIST OF ALL SUBCONTRACTORS AFFILIATED WITH YOUR WORK IN
+KNOX COUNTY (CORBIN CITY LIMITS ONLY).
+PARTNERSHIPS: ATTACH A LIST OF PARTNERS. PLEASE INCLUDE THEIR NAME, ADDRESS, AND
+SOCIAL SECURITY NUMBER.
+*WITHHOLDING INFORMATION*
+IF DIFFERENT FROM ABOVE
+CONTACT PERSON
+MAILING ADDRESS
+CITY, STATE, AND ZIP
+TELEPHONE NUMBER
+FAX NUMBER
+Under penalties of perjury, I declare that I have examined this application and to the best of my knowledge and
+belief it is true, correct, and complete.
+SIGNATURE
+Title
+Date J
+OFFICE USE ONLY: ACCOUNT #
+herewith are true and correct.
+Signed
+Title
+Datc
+activity in the future.)
+_Address change (Picase note below)
+Account No.
+Fed ID or SS No.
+I. Salaries, wages, commissions & other
+Compensation.
+2. Less wages cared outside Corbin City limits
+(Knox County)
+3. Taxable earnings (Line 1 minus Line 2)
+4. Total Tax (Line 3 x .01)
+5, Add (+) debt or subtract (-) credit
+6. Penalty - 5% monthly / 25% maximum/
+$25.00 minimum
+7. Interest - 1% per month
+8. Total Due
+FOR QUARTER ENDING
+MONTH/DAY/YEAR
+DUE ON OR BEFORE
+MONTH/DAY/YEAR
+Make checks payable
+and mail to:
+City of Corbin
+PO Box 1343
+Corbin KY 40702
+2016 CITY OF CORBIN (KNOX COUNTY PORTION)
+RECONCILIATION OF OCCUPATIONAL LICENSE FEE WITHHELD
+CITY OF CORBIN TAX#
+FED ID# OR SS#
+YEAR ENDED
+COLUMN A
+TOTAL GROSS PAYROLL PAID
+FOR THE CALENDAR
+YEAR 2016
+YOU MUST FILE THIS
+FORM IF YOU PAID
+CITY OF CORBIN (KNOX COUNTY)
+DURING THE YEAR ENDED 12-31-16
+DUE FEBRUARY 28, 2017
+MAIL FORM TO:
+CITY OF CORBIN
+PO BOX 1343
+CORBIN KY 40702
+COLUMN B
+TOTAL PAYROLL PAID TO
+EMPLOYEES WORKING IN
+CITY OF CORBIN(KNOX
+COUNTY) FOR THE
+CALENDAR YEAR 2016
+COLUMN C
+PAYMENT DUE EACH
+QUARTER BASED ON
+THE AMOUNT OF
+PAYROLL LISTED IN
+COLUMN B
+(1% OF COLUMN B)
+Quarter Ended 03-31-16
+Quarter Ended 06-30-16
+Quarter Ended 09-30-16
+Quarter Ended 12-31-16
+TOTAL CITY OF CORBIN
+(KNOX COUNTY) PAYROLL
+TOTAL
+PAYROLL
+TOTAL.
+LINE 1. Total Tax Withheld
+per W2's
+LINE 2. Tax Not Withheld
+but Paid by employer.
+Number of Employees And/or
+W2's Attached
+LINE 3. Total Lines 1 and 2
+LINE 4. Over (under)payment
+YOU MUST INCLUDE AN EMPLOYEE LISTING OR COPIES OF W2'S AND W-3. LISTING MUST INCLUDE EMPLOYEE NAME, ADDRESS, SSH,
+GROSS WAGES. CITY OF CORBIN WAGES (KNOX COUNTY PORTION) AND LICENSE FEE WITHHELD.
+HOW TO RECONCILE YOUR PAYROLL AND WITHHOLDINGS
+Enter total gross payroll before any deductions in Column A. Enter in Column B City Of Corbin (Knox County) Payroll. Gross
+payroll includes wages, salaries, commissions, or any other form of remuscration paid or payable by an employer for services performed
+by an employee, which are required to be reported for federal income tax purposes and adjusted by including any amounts contributed by
+an employee to any retirement, profit sharing, or deferred compensation plan, which are deferred for federal income tax purposes under a
+salary reduction agreement or similar arrangement, including but not limited to salary reduction arrangements under Section 401 (a),
+401(k), 402 (e),403(a), 403(b), 408, 414(h), or 457 of the Internal Revenue Code; and include any amounts contributed by an employee
+to any welfare benefit, fringe benefit, or other benefit plan made by salary reduction or other payment method which permits employces
+to elect to reduce federal taxable compensation under the Internal Revenue Code, including but not limited to Sections 125 and 132 of the
+Internal Revenue Code. Column C-Enter the tax paid each quarter to City of Corbin. DO NOT INCLUDE PENALTY AND
+INTEREST, Total Columns A, B, and C. Enter the total tax withheld per the listing or the City of Corbin (Knox County)
+Withheld per the W2's on line 1. If for some reason an employer paid the tax but did not withhold the tax, add that amount and
+enter on line 2. Add Lines 1 and 2 and enter total on Line 3. Subtract Line 3 from the total of Column C and enter over or
+underpayment on Line 4.

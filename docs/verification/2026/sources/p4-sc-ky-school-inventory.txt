@@ -1,0 +1,84 @@
+Title: Taxes
+URL: https://www.education.ky.gov/districts/SEEK/Pages/Taxes.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 0e08f700fa684bf5a94a0085fc7e616fa38f91165ef22adf0bfd03dd8f918b50
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- District/School Support
+- SEEK
+- Taxes
+
+- Historical Local District Tax Levies
+- Historical Vocational Reimbursement Payments
+- SEEK At Risk
+- SEEK Budgeting Tool and Webform Application
+- SEEK Transportation Funding
+- Taxes
+- Transportation SEEK Submission Forms
+- Vocational Education Transportation
+
+SEEK
+
+# Taxes
+
+Published: 10/9/2026 11:35 AM
+Page Description Content
+
+​​​​​​The local equivalent tax effort required for participation in the Support Education Excellence in Kentucky state education funding formula can be raised by local school districts with any combination of ad valorum property and motor vehicle taxes, occupational license tax, utility gross receipts tax and excise tax.
+
+Main Content
+
+The Kentucky Department of Education certifies the rates that may be levied to local school districts. Some levels of property tax rates can be levied without public input, some require that hearings be held for public comment, and some are subject to recall elections. The levied tax rates shown in the tables below have met statutory requirements and have been approved by the Kentucky Board of Education. The "Levied Equivalent Rate" shown in the tables represents the local tax effort and is comparable among districts.
+
+Tax Collectors Report form​​
+​​Electronic Submission - Link to Submit​​​​
+Historical Tax Rates by Levied Type - October 8 2026​​​
+
+​2026-2027 Local District Tax Levies​
+2025-2026 Local District Tax Levies​​​​
+2024-2025 Local District Tax Levies​​​​​
+2023-2024 Local District Tax Levies​​​
+2022-2023 Local District Tax Levies​​​
+2021-2022 Local District Tax Levies​ ​​
+2020-2021 Local District Tax Levies
+2019-2020 Local District Tax Levies
+2018-2019 Local District Tax Levies
+2017-2018 Local District Tax Levies
+2016-2017 Local District Tax Levies
+2015-2016 Local District Tax Levies
+2014-2015 Local District Tax Levies
+2013-2014 Local District Tax Levies
+2012-2013 Local District Tax Levies
+
+Historical Local District Tax Levies
+
+##### SEEK Studies
+
+Financial Equity and Adequacy Studies of the Support Education Excellence in Kentucky (SEEK) funding program, performed by Dr. Lawrence O. Picus of USC and Dr. Allan Odden and Mark Fermanich of the University of Wisconsin at Madison.
+
+Ten Year SEEK Equity Analysis
+Assessing SEEK From An Adequacy Prospective
+Prof. Judge Report
+Appendices to Prof. Judgment Report
+State of the Art Approach to School Finance Adequacy in Kentucky Report
+Adequacy Table (supportive information)
+
+Sheila Miller
+Office of Finance and Operations
+Division of District Support
+300 Sower Blvd., 4th Floor
+Frankfort, KY 40601
+(502) 564-3846
+Fax (502) 564-6771
+Sheila.miller@education.ky.gov​
+
+​
+
+Page Contact
+​
+
+​​
+
+Relative Image

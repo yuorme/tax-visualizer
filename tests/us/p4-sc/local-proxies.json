@@ -1,0 +1,7 @@
+{
+  "benchmark": 75000,
+  "ratePercent": 2,
+  "source": "p4-sc-ky-city-register",
+  "derivation": "Conservative proxy only for registered cities whose employee wage rate could not be verified after reviewing registered forms/ordinances and public payroll inventory; not a published city rate.",
+  "cities": []
+}

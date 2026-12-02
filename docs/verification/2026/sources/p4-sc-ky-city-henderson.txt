@@ -1,0 +1,123 @@
+Title: FORM IPR
+URL: https://web.sos.ky.gov/occupationaltaxes/76-1410.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 0d650de6371399899259e62d2649216b183f92c7dc6374ad3fc76ac7c0d56a4d
+Publication date modified: 2025-11-18
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+FORM IPR
+City of Henderson
+Employee Application for Payroll Tax Withholding
+Every employee receiving compensation in the City of Henderson subject to the payroll tax shall be personally
+liable for any amount due. In all cases where the employer does not withhold the tax levied under the City of
+Henderson Ordinance from the employee, such employee or employees shall be responsible for filing with the City
+of Henderson each quarter in the same manner as if they were the employer.
+Returns are to be filed quarterly and are due on or before the last day of the month following each quarterly
+period. The payroll tax rate for the City of Henderson is 1.65% on gross wages.
+Employee Name ___________________________________________________________
+Employee Mailing Address ___________________________________________________________
+Employee Telephone ___________________________________________________________
+Social Security Number ___________________________________________________________
+Name of Employer ___________________________________________________________
+Nature of Business ___________________________________________________________
+Check One: ___ Work is performed inside the city limits of the City of Henderson.
+___ Work is performed both in the City of Henderson and outside the city
+limits of the City of Henderson.
+Signature ___________________________________________________________
+Date ___________________________________________________________
+Complete and Mail to: Telephone:
+CITY OF HENDERSON (270) 831-1290
+PO BOX 671 or (270) 831-1200
+Henderson KY 42419-0671 Fax: (270) 827-6054
+REVISED 12/31/2024
+Office Use Only:
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+FORM IPR
+City of Henderson
+Employee Application for Payroll Tax Withholding
+Every employee receiving compensation in the City of Henderson subject to the payroll tax shall be personally
+liable for any amount due.  In all cases where the employer does not withhold the tax levied under the City of
+Henderson Ordinance from the employee, such employee or employees shall be responsible for filing with the City
+of Henderson each quarter in the same manner as if they were the employer.
+Returns are to be filed quarterly and are due on or before the last day of the month following each quarterly
+period.  The payroll tax rate for the City of Henderson is 1.65% on gross wages.
+
+Employee Name
+
+___________________________________________________________
+Employee Mailing Address
+___________________________________________________________
+Employee Telephone
+
+___________________________________________________________
+Social Security Number
+
+___________________________________________________________
+Name of Employer
+
+___________________________________________________________
+Nature of Business
+
+___________________________________________________________
+Check One:
+
+
+___
+Work is performed inside the city limits of the City of Henderson.
+___
+Work is performed both in the City of Henderson and outside the city
+limits of the City of Henderson.
+
+
+Signature
+
+
+___________________________________________________________
+Date
+
+
+
+___________________________________________________________
+Complete and Mail to:
+
+
+
+
+
+
+Telephone:
+CITY OF HENDERSON
+
+
+
+
+
+
+(270) 831-1290
+PO BOX 671
+
+
+
+
+
+
+
+or (270) 831-1200
+Henderson KY  42419-0671
+
+
+
+
+
+Fax: (270) 827-6054
+
+
+
+
+REVISED 12/31/2024
+Office Use Only:

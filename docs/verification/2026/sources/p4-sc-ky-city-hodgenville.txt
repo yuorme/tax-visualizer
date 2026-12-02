@@ -1,0 +1,108 @@
+Title: p4-sc-ky-city-hodgenville
+URL: https://web.sos.ky.gov/occupationaltaxes/80-765.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: cf4983952b4f5cea014d6093043a3753e22d7628a791fb44cb1c3c2321443d46
+Publication date modified: 2018-03-02
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Hodgenville
+PO Box 189
+200 South Lincoln Blvd
+Hodgenville, KY 42748
+BUSINESS LICENSE APPLICATION
+Name of Business:
+Owner (s):
+Business Address:
+City
+State
+Zip
+Mailing address (if different from above)
+City
+State
+Zip
+Telephone Number
+Cell Number
+Nature of Business
+Number of Employees
+FEIN
+Email Address
+Business License Fee is $50.00. Amount Enclosed $
+In reference to ordinance 2016-04 a business license runs from July 1 through June 30ª. A business license packet will be
+mailed or e-mailed to you 30 days prior to renewal. Your business will need to file an annual net profits return with the
+city. If you have employees, there is a .75% withholding requirement on gross wages earned within the City of
+Hodgenville. Quarterly payroll returns are mailed with the business license packet and are to be filled out, turned in each
+quarter.
+The City of Hodgenville should be notified in writing of any changes in the nature of the business, ownership/
+management, address or termination of business.
+By my signature below, I certify that the information provided herein is true and accurate to the best of my knowledge. I
+hereby affirm that I will determine and comply with all applicable requirements of the zoning regulations for the City of
+Hodgenville.
+Signature .
+Date
+You can also priut off forms at the Kentucky Secretary of State website: http://app.sos.ky.gov/occupationaltax/.
+City of Hodgenville
+PO Box 189
+200 South Lincoln Blvd
+Hodgenville, KY 42748
+In accordance to City of Hodgenville ordinance 2016-04 an employee quarterly tax returns should be paid
+no later than the month following the end of the quarter. A copy of the Employee Quarterly Form will be
+mailed or e-mailed with the Business License Packet 30 days prior to July 1*. You can also go on the
+Kentucky Secretary of State website: http://app.sos.ky.gov/occupationaltax/ to print forms
+Business Name:
+Address:
+Total Number of Employees
+Quarter
+FEIN
+2. Tax Due to city @ .75% _
+3. Penalty for late (1% per month)
+4. Total amount due (add lines 2 & 3)
+attached are correct.
+Signature/Title
+Date
+January - March
+April -June
+July -September
+October - December
+(pay by April 30™)
+(pay by July 31*)
+(Pay by October 31*)
+(pay by January 31*)
+City of Hodgenville
+200 S. Lincoln Boulevard
+Hodgenville, KY 42748
+Phone: 270-358-3832
+Fax: 270-358-9757
+NET PROFIT LICENSE FEE RETURN
+Name of business:
+Address:
+City
+State
+Zip.
+Fein or SSN
+Calendar year ending: December
+year
+1. Net Profit from business tax return $.
+• 2. Total income made in the City of Hodgenville S_
+3. Multiply line by .75%
+4. Fee paid in advance (business license fee): $.
+5. Amount due (subtract line 4 from line 3) $_
+Your net profit fee is due by May 15th of each year.

@@ -1,0 +1,34 @@
+Title: p4-sc-ky-city-benton
+URL: https://web.sos.ky.gov/occupationaltaxes/210-861.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 4eb2c7a9a99f255155103c88532a85f584ad2b2ee3861c8e24280a68b1a98c4d
+Publication date modified: 2019-04-04
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+5.
+EMPLOYEE/EMPLOYER QUARTERLY RETURN OF LICENSE FEE WITHHELD
+Total earings paid all employees (*)
+Less eamings for outside services rendered
+Taxable earnings (Line 1 minus Line 2)
+Actual tax withheld in quarter at 0.5%
+Penalty (12% of Line 4)
+Total (include penalty if due)
+* If no wages were paid this quarter, mark "NONE", sign and return with explanation.
+City Of Benton
+FOR QUARTER ENDING:
+Payment due within one month from the above
+date (If receipt desired, enclose self-addressed,
+stamped envelope.)
+I hereby certify that the information and statements
+contained herein or attached are correct.
+Signature
+Title-Owner, Partner, President, Etc.
+Date
+.....

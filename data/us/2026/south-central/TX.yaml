@@ -21,7 +21,7 @@ incomeTax:
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: &a2
+        filingStatuses:
           - single
           - head-of-household
           - married-filing-jointly
@@ -35,9 +35,26 @@ incomeTax:
             evidence: *a1
           reason: No tax on personal wage income.
   credits:
-    status: inapplicable
-    reason: No individual income tax credits without an individual income tax.
-    evidence: *a1
+    status: available
+    programs:
+      - id: tx-unused-dependent-care-absence
+        program: unmodelled-dependent-care-absence
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a1
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          credit-available: false
+          reason: No individual state income tax or individual dependent-care income-tax credit.
   federalSubtraction:
     status: inapplicable
     reason: No individual income tax against which to deduct federal income tax.
@@ -51,8 +68,12 @@ employeePayroll:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      filingStatuses: *a2
-      evidence: &a3
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a2
         sources:
           - p4-sc-tx-ui
           - p4-sc-tx-leave
@@ -66,20 +87,51 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a3
+          evidence: *a2
         reason: No mandatory state employee SDI, PFML, unemployment, transit or long-term-care premium for the
           ordinary private-sector worker. Voluntary insurance excluded.
 housingCredits:
-  status: inapplicable
-  reason: No statewide refundable owner/renter income-tax circuit-breaker for the under-65 wage-household model.
-    Local homestead exemptions are already reflected in the ACS property-tax proxy and are not deducted a
-    second time.
-  evidence:
-    sources:
-      - p4-sc-tx-guide
-    vintage: "2025"
-    basis: published
-    estimated: false
+  status: available
+  programs:
+    - id: tx-unused-special-homestead-relief
+      program: unmodelled-special-homestead-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a3
+        sources:
+          - p4-sc-tx-homestead-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        age65-or-disabled-school-exemption:
+          status: available
+          value: 60000
+          unit: USD/year
+          evidence: *a3
+        local-option-minimum:
+          status: available
+          value: 3000
+          unit: USD/year
+          evidence: *a3
+        disabled-veteran-full-exemption-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a3
+        eligibility: School exemption in addition to general homestead; full exemption for qualifying 100%-disabled
+          veteran, eligible surviving military/first-responder spouse; do not deduct again from ACS paid-tax
+          default.
 localIncome:
   status: available
   countyEffectivePercentOfGross:
@@ -134,7 +186,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence:
+    evidence: &a4
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -720,20 +772,13 @@ sales:
       status: available
       value: 0.0625
       unit: fraction
-      evidence:
-        sources:
-          - p4-sc-irs-2025
-        vintage: "2025"
-        basis: carry-forward
-        estimated: true
-        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
-          = cell / 0.0625. No current combined-rate substitution.
+      evidence: *a4
 housing:
   medianOwnerValue:
     status: available
     value: 318100
     unit: USD
-    evidence:
+    evidence: &a5
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -756,35 +801,17 @@ housing:
     status: available
     value: 36455740200
     unit: USD/year
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a5
   aggregateOwnerValue:
     status: available
     value: 2927719252700
     unit: USD
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a5
   monthlyGrossRent:
     status: available
     value: 1515
     unit: USD/month
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a5
 driving:
   milesPerDriver:
     status: available

@@ -74,17 +74,49 @@ test("MS: prior-year published examples adapt to $520/$1,720 under enacted 2026 
   );
 });
 
-test("LA: independent $75,000 single case uses estimated deduction and enacted 3%", () => {
+test("LA: independent $75,000 single case uses final published deduction and enacted 3%", () => {
   const la = column("LA");
   const e = cases.LA;
   const deduction = la.incomeTax.base.programs[0].params["standard-deduction"].fields.single;
-  assert.equal(deduction.evidence.estimated, true);
+  assert.equal(deduction.evidence.estimated, false);
   assert.equal(deduction.value, e.standardDeduction);
   assert.equal(e.singleAgi - deduction.value, e.taxableIncome);
   assert.equal(
     Math.round(marginal(e.taxableIncome, la.incomeTax.schedule.programs[0].params.brackets)),
     e.roundedStateTaxBeforeCredits,
   );
+});
+
+const schedules = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "schedule-references.json"), "utf8"));
+for (const [code, reference] of Object.entries(schedules) as [
+  string,
+  { sources: string[]; schedules: { id: string; parameter: string; rows: number[][] }[] },
+][]) {
+  test(`${code}: operative brackets match independently transcribed official schedules`, () => {
+    const programs = column(code).incomeTax.schedule.programs;
+    for (const expected of reference.schedules) {
+      const program = programs.find((p: { id: string }) => p.id === expected.id);
+      assert.ok(program, expected.id);
+      const brackets = program.params[expected.parameter];
+      assert.ok(brackets, expected.parameter);
+      assert.deepEqual(
+        brackets.map((r: Bracket) => [r.fields.from.value, r.fields.rate.value]),
+        expected.rows,
+      );
+      assert.ok(
+        brackets.every((r: { fields: { rate: { evidence: { sources: string[] } } } }) =>
+          r.fields.rate.evidence.sources.some(source => reference.sources.includes(source)),
+        ),
+      );
+    }
+  });
+}
+
+test("AR: operative upper schedule gives $3,620.10 on $100k and 3.7% on next $1k", () => {
+  const p = column("AR").incomeTax.schedule.programs[0].params;
+  const rows = p["high-income-brackets"];
+  assert.equal(cents(marginal(100_000, rows)), 3_620.1);
+  assert.equal(cents(marginal(101_000, rows) - marginal(100_000, rows)), 37);
 });
 
 test("OK: statutory high-income calculations retain the draft joint worksheet discrepancy", () => {

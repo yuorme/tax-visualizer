@@ -1,0 +1,89 @@
+Title: p4-sc-ky-city-catlettsburg
+URL: https://web.sos.ky.gov/occupationaltaxes/34-1063.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 7174119c6a314de27c65205d73e882ca6dfeaae733f2fe194799bf2fdcc9e90a
+Publication date modified: 2021-08-11
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+2021-07-20 14:24
+Faith Day, Mayor
+Kay Cole, City Clerk
+Michele Hughes, City Treasurer
+BUSINESS NAME & ACCT. #
+City of Catlettsburg 606 739 5754 » Comm of KY
+City of Catlettsburg
+2611 Louisa Stroct
+Catictusburg, KY 41129
+Phonc: 606-739-4533
+Fax: 606-739-5754
+E-mail: inferatietshung u
+Websile: www.catlettsburg.us
+P 3/6
+Cameron Logan, Chief of Police
+Greg Payne, Fire Chief
+Martin Wheeler & Vincent, PSC
+CITY OF CATLETTSBURG
+EMPLOYEE QUARTERLY RETURN OF LICENSE FEE WITHELD
+Under Ordinance 06-2009 SERIES (SEE INSTRUCTIONS AT BOTTOM OF FORM)
+I hereby certify that the information
+statements contained herein and any
+any schedules or exhibits attached are
+true and correct.
+1. NUMBER OF TAXABLE EMPLOYEES
+2. TOTAL SALARIES, WAGES, COMMISION & OTHER
+COMPENSATION PAID TO ALL EMPLOYESS
+3. LESS: NON-TAXABLE ITEMS (COMPENSATION PAID
+FOR SERVICES OUTSIDE OF CATLETTSBURG)
+4. TAXABLE EARNINGS (ITEMS 2 MINUS ITEM 3)
+3. ACTUAL TAX WITHHELD IN QUARTER AT 1.5%
+(MULTIPLY LINE 4 BY THE 1.5%)
+6. IF FILED AFTER DUE DATE: ADD 5% PENALTY PER
+MONTH (S25 MINIMUM) AND 12% INTERENT PER
+ANNISI
+S
+S
+7. TOTAL (INCLUDES INTEREST AND PENALTY IF DUE)
+"If no wages were paid in this quarter, mark "NONE" and S
+Return this form explanation*
+SIGNED
+OFFICIAL TITLE
+DATE
+Owner, Parian, Member, Presideni, Tressurer, Agent.
+MAKE CHECK OR MONEY ORDER
+PAYABLE TO THE: TBEASUBER.CITY
+OF CATLETTSBURG *If Receipt is Desired,
+Return Employer's Copy of This Form and
+Enclose a Self-Addressed, Stamped Envelope
+Mail To: City of Catlettsburg
+P.O. Box 533
+Catlettsburg, Ky, 41129-0533
+FOR
+QUARTER
+ENDING
+DUE ON
+OR
+BEFORE
+MONTH
+RAY
+YEAR
+INSTUCTIONS FOR PREPARING AND FILING FORM
+Each employce (except those specifleally exempt by ordinancs) of one or more persons must withhold the license foe of 1.5% from gruss salaries, wages, and
+commissions paid. All employces are subject to the licerse foe excopt domestics, including omployees of organizations in a business that is not subject to the license
+fee.
+Quarterly Return
+A quarterly retum for all license fee withheld must be files and the licensc fee paid by the last day of the month following the closing of the calendar quanter. An
+employee shall he liabic to a fine and imprisonment as provided by the ordinance for failure to file a return and or to pay the lionse fee or for fling a fraudulent
+retum. Interest and penalties are also provided for late filing.
+Item It Enter total number of employces after climinating those who are non-tacable.
+Item 2: Enter total salaries, wages, commissions, incentive payments, bonuses and other compensation paid to all employces during quarter for which relur is
+prepared. If no salaries, wages or other compensation was paid during this quarier, so Indicalc and file form with explanation why.
+Item 3: Enter that portion of the compensation paid employees for services rendored outside the City of Calletsburg.
+Item 4: This represents the difference berween subtracting items 2 from 3
+Item 5: This is the actual license fee withheld by multiplying it by the ruse of 1.5%

@@ -1,0 +1,197 @@
+Title: FAQs for Child Care Providers.docx
+URL: https://doe.louisiana.gov/docs/default-source/early-childhood/faqs-for-child-care-providers.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c7fe0d8b14ed5609de987a67d7b8ee7a7dd3bb80134e7b51a992d12316eca135
+PDF pages: all 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+Workforce Child Care Tax Credits FAQs for
+Child Care Providers
+Formerly School Readiness Tax Credits (SRTC)
+1. What is the Workforce Child Care Tax Credit (WCCTC)?
+Since 2008, Louisiana has provided a refundable tax credit to child care centers participating in
+Louisiana's early care and education quality rating and improvement system. The size of the credit is
+based on the center’s star level and the number of children being served who are in the Child Care
+Assistance Program or are foster children in the custody of the Department of Children and Family
+Services (DCFS). The credit is NOT dependent on whether the center owes income taxes, and is available
+for both for-profit and non-profit centers.
+Star Rating of Center Tax Credit per Eligible Child
+5 Stars $1,500
+4 Stars $1,250
+3 Stars $1,000
+2 Stars $750
+1 Star $0
+Example: If ABC child care has earned 3 stars and serves 10 eligible children, then that provider is eligible
+for refundable Provider WCCTC of up to 10 children x $1,000 per child = $10,000.
+2. I filed for the Provider WCCTC. Where is my refund for the
+Workforce Child Care Tax Credit for Providers?
+Please contact the Louisiana Department of Revenue for refund status at 225-219-0102 (individual) or
+225-219-7462 (business) or visit http://revenue.louisiana.gov/sections/individual/school_readiness.aspx
+3. How will I find out about my Teacher/Director tax form for the
+Workforce Child Care Tax Credit?
+All child care directors and teachers employed at Type III early learning centers and Family Child Care
+(FCC) providers participating in Academic Approval who are registered with Louisiana Pathways, will
+receive a Child Care Director and Staff Member form by mail no later than January 31. Forms will be
+mailed to the address on file with Louisiana Pathways. For questions regarding your level please contact
+Louisiana Pathways at 1-800-245-8925.
+Updated June 2026
+Louisiana Department of Education
+doe.louisiana.gov | P.O. Box 94064 • Baton Rouge, LA • 70804-9064 Page 1
+
+--- PDF page 2 of 5 ---
+
+4. How will I know my star rating to file for the Provider Workforce
+Child Care Tax Credit?
+The certificate to file taxes will be mailed by March 1st, identifying the star rating and average number of
+children.
+5. How do I file for the Workforce Child Care Tax Credit?
+You must contact your tax preparer or the Louisiana Department of Revenue for information on filing
+taxes.
+6. What is my star rating based on?
+Star ratings for Type III child care sites and FCCs in Academic Approval are based on the overall
+Performance Profile score a center had on July 1st. This rating is calculated using CLASS® observations
+from the previous academic school year. That rating will be used to file your taxes.
+Tax Year Academic Performance Profile Star Rating Effective Dates
+2026 2024-2025 January 1 - December 31, 2026
+2025 2023-2024 January 1 - December 31, 2025
+2024 2022-2023 January 1 - December 31, 2024
+2023 2021-2022 January 1 - December 31, 2023
+2022 2020-2021 January 1 - December 31, 2022
+More information on Performance Profiles can be found here:
+http://www.louisianabelieves.com/early-childhood/performance-profiles
+7. Does our center have to file a return in order to receive the credit?
+Yes, you will need to file a state return even if you are a non-profit center.
+8. How can a non-profit child care center file a tax form?
+Non-profits will need to register as a business with the Department of Revenue and receive a Louisiana
+tax ID number. Many non-profits will already be registered and have a state tax ID number because it is
+needed for withholding purposes for their employees. If for some reason a non-profit does not have a
+state tax ID number, please go to the Louisiana Department of Revenue website for more information. To
+claim the tax credits, the non-profit will file a corporate income tax return claiming zeros for income
+(unless they have unrelated business taxable income) and claiming the refundable tax credits which will
+generate a refund.
+Updated June 2026
+Louisiana Department of Education
+doe.louisiana.gov | P.O. Box 94064 • Baton Rouge, LA • 70804-9064 Page 2
+
+--- PDF page 3 of 5 ---
+
+9. What is a tax credit, and how is it different from a tax deduction?
+A tax credit reduces the taxes paid, dollar-for-dollar. A tax deduction lowers taxable income. A tax credit
+is generally more valuable to a taxpayer than a tax deduction of the same amount. For example, for a
+taxpayer in the 20-percent tax bracket, the value of a $100 tax deduction is 20 percent ($20). But the
+value of the same amount as a tax credit is 100 percent ($100).
+10. What is a refundable tax credit?
+A refundable tax credit is one that is available to a taxpayer even if they do not owe any taxes. Refundable
+tax credits first reduce the amount of taxes you owe by the amount of the credits. If the credits exceed
+your tax burden, then you will receive a check for the difference. For example, if you are a 3 star center
+and serve 10 children in the Child Care Assistance Program and 10 children in the foster care program, you
+will earn $20,000 in WCCTC. If you owe $25,000 in taxes, your tax bill will be reduced to $5,000. However,
+if you owed $15,000 in taxes, you will no longer owe those taxes and you will receive a check for $5,000. If
+you are a non-profit child care center and do not owe any taxes, you will receive a check for $20,000.
+11. Which centers are eligible to receive the tax credit?
+All licensed Type III child care sites and FCCs in Academic Approval are eligible to receive the WCCTC
+each year if they: a) file a tax form, b) document that they serve children who are in the Child Care
+Assistance Program or are foster children in the custody of the DCFS, c) document that they are
+participating in Louisiana’s unified quality rating system, and d) have a star rating by July 1.
+12. How will I document the number of children I serve in the Child Care
+Assistance Program or foster care?
+The Louisiana Department of Education will provide documentation to each qualifying provider of the
+average monthly number of children participating in the Child Care Assistance Program or in the Foster
+Care Program. If the provider has multiple sites, the Louisiana Department of Education will provide this
+information for each site. The certificate will be delivered or mailed to all qualifying child care providers
+by March 1 of the year following the year the credit is earned. The certificate will include the following
+information: the child care facility name, the child care facility star rating, the child care facility license
+number, the issue date and effective year and the number of children served for purposes of the WCCTC.
+You must submit or maintain the certificate as required by the Secretary of the Department of Revenue in
+subsequent forms and instructions.
+13. How is the total number of children served determined? Do children
+attending my child care program only half-time count?
+The WCCTC will be calculated based on the average monthly number of children participating full-time in
+the Child Care Assistance or Foster Care Program, from January to December of a calendar year, as
+follows:
+a. Full-time participation is considered when the Child Care Assistance or Foster Care Program
+pays for at least 12 days of service per child during the month; or
+b. Two part-time participants may be combined to equal one full-time participant for purposes of
+this calculation. A child is considered to be attending part-time when: the Child Care Assistance
+or Foster Care Program pays for at least 40 hours of service per child during the month; or the
+Child Care Assistance or Foster Care Program pays for at least 5 days but no more than 11 days
+of service per child during the month.
+Updated June 2026
+Louisiana Department of Education
+doe.louisiana.gov | P.O. Box 94064 • Baton Rouge, LA • 70804-9064 Page 3
+
+--- PDF page 4 of 5 ---
+
+14. What do I have to do if my center is an LLC or an S corporation?
+For child care providers that operate as flow through entities such as partnerships, LLCs electing
+partnership treatment, or S corporations passing credits through to shareholders, every partner, member
+or shareholder claiming the credit must submit or maintain copies of the information issued by the
+Department of Education for each site. Every partner, member, or shareholder claiming the credit must
+submit or maintain a schedule showing how the total credit is allocated to each partner, member or
+shareholder.
+15. Are there increased payments for children in CCAP or foster care
+based on the number of stars of the center? How do I benefit from
+my star rating?
+Type III child care centers and FCCs in Academic Approval will benefit from the system as it will help
+providers demonstrate their quality to parents. In addition, state reimbursement rates for children in the
+Child Care Assistance Program are increased based on the rating level of a center. In other words, a four
+star center will receive a higher state reimbursement than a two star center. These higher
+reimbursements are paid through quarterly Unified Bonus Payments.
+Updated June 2026
+Louisiana Department of Education
+doe.louisiana.gov | P.O. Box 94064 • Baton Rouge, LA • 70804-9064 Page 4
+
+--- PDF page 5 of 5 ---
+
+16. What are the Unified Bonus Payments for centers that accept
+children served through CCAP or in foster care?
+The state provides tiered bonus payments at the end of each calendar quarter to eligible licensed Type III
+centers. These bonus payments are based on the number of children attending the center through the
+Child Care Assistance Program or are in foster care, and the star rating for that center. The payment is
+equal to a percentage of all payments from the Department for services provided during the quarter.
+These payments are made automatically in May, August, November, and February. The last payment based
+on the Tax Year Star Rating will be paid the following year in February. The first payment based on the
+new stars earned for the 2019 Tax Year will be paid in May. See the table below:
+Quarter Payment Month
+January, February, March May
+April, May, June August
+July, August, September November
+October, November, December February
+The percentages for each year, January through December, are shown below, with the bonus for 2 Star
+centers being phased out over time to encourage improvement to quality:
+Star Rating
+Quarterly
+Unified Bonus
+Received for
+Each Eligible
+Child in 2018
+Quarterly
+Unified Bonus
+Received for
+Each Eligible
+Child in 2019
+Quarterly
+Unified Bonus
+Received for
+Each Eligible
+Child in 2020
+Quarterly Unified
+Bonus Received for
+Each Eligible Child in
+2021 and beyond
+5 Stars 23% 23% 23% 23%
+4 Stars 16.5% 16.5% 16.5% 16.5%
+3 Stars 11% 11% 11% 11%
+2 Stars 6% 4% 2% 0%
+1 Star 0% 0% 0% 0%
+First payment will be in May. The last payment will be in February.
+17. Can a Type I or Type II center qualify for the unified bonus
+payments?
+No, only Type III licensed centers who receive child care assistance payments will qualify for the tiered
+bonus payments.
+Updated June 2026
+Louisiana Department of Education
+doe.louisiana.gov | P.O. Box 94064 • Baton Rouge, LA • 70804-9064 Page 5

@@ -1,0 +1,127 @@
+Title: p4-sc-ky-city-paintsville
+URL: https://web.sos.ky.gov/occupationaltaxes/131-546.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 9e6bcaad6224507c0671964b1f672eb173daa5fff5ab6536647abe846df7f6da
+Publication date modified: 2013-09-12
+PDF pages: all 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 5 ---
+
+
+
+--- PDF page 2 of 5 ---
+
+
+
+--- PDF page 3 of 5 ---
+
+
+
+--- PDF page 4 of 5 ---
+
+
+
+--- PDF page 5 of 5 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+City of Paintsville
+P.O. Box 1588
+Paintsville. KY 41240
+CATSUEN
+Employer's Quarterly Return of Occupational Tax
+For Quarter Ending
+(circie one)
+1. March 31
+2. June 30
+3. Sept 30
+4. Dec 31
+April 30
+July 31
+Oct. 31
+Jan. 31
+INSTRUCTIONS FOR PREPARING AND FILING
+Each employer (except those specifically exempt by ordinance) of one or more persons must withhold the license fee of 1% from gross
+salarics, wages, and commisions paid. All employees are subject to the license fee except domestics, including cmployees of
+organizations in a business that is subject to a license fec.
+QUARTERLY RETURN
+All quarterly returns for all license fees withheld must be filed and the license fee paid by the last day of the month following the close
+of the calendar quarter. An employer shall be liable to a finc and inprisonment as provided by ordinance for failure to filc and return
+and/ or to pay the license fee for filing a fraudulent retum. Interest and penalties are also provided for late filing.
+Item I Enter total number of taxable employees.
+Item 2 Enter total salaries wages, commisions, incentive payments, honuses and other compensations paid all employees during
+quarter for which return is prepared. If no salaries, wages or other compensation was paid during this quarter, so indicate and file
+form with cxplanation.
+Item 3 Shall be the actual license fee withheld at the rate of 1%
+Item 4 Interest (13% per annum, if applicable)
+Item 5 Penalty (10% of tax duc. if applicable)
+1. Number of Taxable Employees
+2. Total Salaries. Wages, Commisions, and other
+Compensations Paid All Employees*
+3. Actual Tax Withheld (a)1%
+(IF APPLICABLE)
+4. Interest (12% per annum)
+5. Penalty (10% of tax duc)
+TOTAL AMOUNT TAX. INTEREST & PENALTY
+• If no wages were paid this quarter, mark "NONE"
+and return this for with explanation.
+I hereby certify that the information and statements contained herein are true and correct.
+(SIGNED)
+(OFFICIAL TITLE)
+(DATE)
+Make Checks Pavable Fo
+OCCUPATIONAL TAX
+CITY OF PAINTSVILLE
+P.O. Box 1588
+Paintsville. KY 41240
+City of Paintsville
+P.O. Box 1588
+Paintsville, Kentucky 41240-0071
+Phone (606) 789-2600
+QUESTIONNAIRE FOR OCCUPATIONAL TAX ACCOUNT:
+Please complete the following items, type or print clearly please:
+(1.) Feckeral I.D. or S.S.#
+(2) Name of Business:
+(4.) Street Location:
+(5.) Forms to be mailed to:.
+(7.) Address:
+(8.) City:_
+- (9.) State._
+(11.) Ownership: Sole Proprietor ( )
+Non-Profit ( )
+Partnership ( )
+Other ( )
+(12.) List Partners or Officers &
+Titles or Positions
+(3) Opening Date/
+(6) Phone ( ) -
+- (10.) Zip Code.
+Corporation ( )
+(13.) Number of Employees:
+(14.) Nature of Business:
+(15.) Is business location properly zoned? Yes ( ) or No ( )
+(16.) Has a Certificate of Occupancy been obtained? Yes ( ) or No ( )
+(17.) If "No" for either (15) or (16); contact the City Building Inspector.
+SIGNATURE
+TITLE
+DATE
+Reconciliation of Paintsville Occupational Tax Withheld
+During Year Ended 20.
+TYPE OR PRINT IN THIS SPACE EMPLOYER'S NAME
+AND ADDRESS OF PRINCIPAL PLACE OF BUSINESS
+1. Total number employees as listed hereon
+2. Total Paintsville License Fee Withbeld
+Quarter ended Maz. 31.
+Quarter ended June 30,
+Quarter ended Sept. 30,
+Quarter ended Dec. 31.
+Total remitted for year
+Social Security No.
+NAME OF EMPLOYEE
+Gross Wages Paid
+Occupational License
+Withhall
+If report is completed on this page total here _

@@ -1,0 +1,39 @@
+{
+  "AL": {
+    "sources": ["p4-sc-al-rates", "p4-sc-al-estimated"],
+    "schedules": [
+      { "id": "al-single-schedule", "parameter": "brackets", "rows": [[0, 2], [500, 4], [3000, 5]] },
+      { "id": "al-joint-schedule", "parameter": "brackets", "rows": [[0, 2], [1000, 4], [6000, 5]] }
+    ]
+  },
+  "AR": {
+    "sources": ["p4-sc-ar-withholding", "p4-sc-ar-act2", "p4-sc-ar-return"],
+    "schedules": [
+      {
+        "id": "ar-schedule",
+        "parameter": "regular-brackets",
+        "rows": [[0, 0], [5600, 2], [11200, 3], [16000, 3.4], [26400, 3.7]]
+      },
+      { "id": "ar-schedule", "parameter": "high-income-brackets", "rows": [[0, 2], [4700, 3.7]] }
+    ]
+  },
+  "KY": {
+    "sources": ["p4-sc-ky-efile", "p4-sc-ky-formula"],
+    "schedules": [{ "id": "ky-schedule", "parameter": "brackets", "rows": [[0, 3.5]] }]
+  },
+  "MS": {
+    "sources": ["p4-sc-ms-general"],
+    "schedules": [{ "id": "ms-schedule", "parameter": "brackets", "rows": [[0, 0], [10000, 4]] }]
+  },
+  "LA": {
+    "sources": ["p4-sc-la-reform"],
+    "schedules": [{ "id": "la-schedule", "parameter": "brackets", "rows": [[0, 3]] }]
+  },
+  "OK": {
+    "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-return-2026"],
+    "schedules": [
+      { "id": "ok-schedule-single", "parameter": "brackets", "rows": [[0, 0], [3750, 2.5], [4900, 3.5], [7200, 4.5]] },
+      { "id": "ok-schedule-joint", "parameter": "brackets", "rows": [[0, 0], [7500, 2.5], [9800, 3.5], [14400, 4.5]] }
+    ]
+  }
+}

@@ -1,0 +1,231 @@
+Title: p4-sc-ky-city-simpsonville
+URL: https://web.sos.ky.gov/occupationaltaxes/204-620.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: b76633dc0c095093cc91ab1016692759819ca19e0e00f8aa8ab4e4a73f4468de
+Publication date modified: 2016-06-23
+PDF pages: all 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 24 ---
+
+
+
+--- PDF page 2 of 24 ---
+
+
+
+--- PDF page 3 of 24 ---
+
+
+
+--- PDF page 4 of 24 ---
+
+
+
+--- PDF page 5 of 24 ---
+
+
+
+--- PDF page 6 of 24 ---
+
+
+
+--- PDF page 7 of 24 ---
+
+
+
+--- PDF page 8 of 24 ---
+
+
+
+--- PDF page 9 of 24 ---
+
+
+
+--- PDF page 10 of 24 ---
+
+
+
+--- PDF page 11 of 24 ---
+
+
+
+--- PDF page 12 of 24 ---
+
+
+
+--- PDF page 13 of 24 ---
+
+
+
+--- PDF page 14 of 24 ---
+
+
+
+--- PDF page 15 of 24 ---
+
+
+
+--- PDF page 16 of 24 ---
+
+
+
+--- PDF page 17 of 24 ---
+
+
+
+--- PDF page 18 of 24 ---
+
+
+
+--- PDF page 19 of 24 ---
+
+
+
+--- PDF page 20 of 24 ---
+
+
+
+--- PDF page 21 of 24 ---
+
+
+
+--- PDF page 22 of 24 ---
+
+
+
+--- PDF page 23 of 24 ---
+
+
+
+--- PDF page 24 of 24 ---
+
+
+
+Supplementary Vision OCR of official registered pages; original binary hash retained:
+Summary Of
+Occupational License Tax Ordinance
+City OF SIMPSONVILLE, KENTUCKY
+ORDINANCE NO. 2016-002
+OCCUPATIONAL LICENSE REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL
+PRIOR INCONSISTENT ORDINANCES.
+which provides as follows:
+1.
+2.
+Section 1 DEFINITIONS provides definitions applicable to the ordinance.
+Section 2 LICENSE APPLICATION REQUIRED provides that occupational
+license applications are required under certain circumstances.
+Section 3 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED provides for
+Except as provided in subsection (2) and subsection (5) of this section, every
+tax shall be measured by one half of a percent (.5%) of:
+(a)
+all wages and compensation paid or payable in the city for work done or services
+performed or rendered in the city by every resident and nonresident who is an
+employee;
+the net profit from business conducted in the city by a resident or nonresident
+business entity. The minimum tax for any business shall be $100.00 per year
+flat fee paid pursuant to this Ordinance may be pro-rated on a quarterly basis if
+purchased after March 31.
+the maximum annual net profits tax shall be $3000.00.
+(2)
+All partnerships, S corporations, and all other entities where income is "passed
+imposed in this ordinance is assessed against income before it is "passed through"
+these entities to the owners.
+4.
+Section 4 APPORTIONMENT provides for apportionment between taxing districts.
+5.
+Section 5 EMPLOYERS TO WITHHOLD provides for withholding of taxes by
+employers.
+Section 5 RETURNS REQUIRED provides for returns to be filed.
+Section 7 EXTENSIONS provides for extensions.
+Section 8 REFUNDS sets forth the procedure for providing refunds.
+Section 9 FEDERAL AUDIT PROVISIONS provides for audit provision.
+Section 10 ADMINISTRATIVE PROVISIONS sets forth administrative
+provisions.
+Section 11 INFORMATION TO REMAIN CONFIDENTIAL provides for
+confidentiality of information.
+Section 12 PENALTIES provides for penalties and particularly states as follows:
+iKRS 67.790
+Every employer who fails to file a return or pay the tax on or before the
+dollars (S25).
+KRS 67.790
+In addition to the penalties prescribed in this section, any business entity
+annum simple interest on the tax shown due, but not previously paid, from the time the
+KRS 67.790
+(3)
+Every tax imposed by this ordinance, and all increases, interest, and
+of the taxpayer to the city.
+(4)
+section (3) of this ordinance and any fees, penalties, and interest as provided in
+ordinance.
+KRS 67.790
+(5)
+In addition to the penalties prescribed in this section, any person, business
+2
+the tax or amount coliected, or any part thercof, shall be guilty of a Class A
+misdemeanor.
+KRS 67.790
+(6)
+Any person who willfully aids or assists in, or procures, Commissions, or
+claim, or document, shall be guilty of a Class A misdemeanor.
+KRS 67.790
+(7)
+A return for the purpose of this section shall mean and include any return,
+declaration, or form prescribed by the city and required to be filed with the city by the
+information to the business entity by the city.
+KRS 67.790
+Any person violating the provisions of section (11) of this ordinance by
+intentionally inspecting confidential taxpayer information without authorization, shall be
+months, or both.
+KRS 67.790
+Any person violating the provisions of section (11) of this ordinance by
+($1000) or imprisoned for not more than one (1) year, or both."
+Section 13 USE OF OCCUPATIONAL LICENSE TAX provides that the tax
+received shall be utilized for the City's genetal fund.
+Section 14 SEVERABILITY provides for the severability of items of the
+ordinance.
+THIS ORDINANCE SHALL BE EFFECTIVE JULY 1, 2016
+DONE THIS 174 DAY OF MauL
+_, 2016.
+STEVE EDEN, MAYOR
+ATTEST:
+Value Detra
+DEBBIE BATLINER, CITY CLERI
+1" reading:_ 3 3//C
+2nd reading: 3/17//6
+Published:_
+Occupational License Tax
+City OF SIMPSONVILLE, KENTUCKY
+ORDINANCE NO. 2016-002
+AN ORDINANCE RELATING TO THE IMPOSITION AND ADMINISTRATION OF A
+OCCUPATIONAL LICENSE REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL
+PRIOR INCONSISTENT ORDINANCES.
+Now, therefore, be it ordained by the City Commission of Simpsonville, Kentucky
+REQUIREMENT, AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX
+BY PERSONS AND BUSINESS ENTITIES CONDUCTING BUSINESSES,
+OCCUPATIONS AND PROFESSIONS WITHIN SIMPSONVILLE, KENTUCKY
+AND REPEALING PRIOR INCONSISTENT ORDINANCES." Is hereby repealed
+a new ordinance called Ordinance Imposing Occupational License Fees and
+Regulatory License Fees in the City of Simpsonville, Kentucky is hereby adopted to
+read as follows:
+Sections:
+1
+2
+9
+10
+14
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability

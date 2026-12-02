@@ -1,0 +1,48 @@
+Title: p4-sc-ky-city-owenton
+URL: https://web.sos.ky.gov/occupationaltaxes/189-522.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: e7b55083551d5823775c4dbe649197a1de4d299a0b53145fa7b090ddf50e716c
+Publication date modified: 2013-02-06
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+220 South Main Street
+Owenton, KY 40359
+City of Owent 9 91 311
+Phan 18(502) 184-2313
+гал:
+(002) 484-5156
+Occupational License (Net Profits) Tax Return
+Account Number:
+Beginning Date:
+Ending Date:
+Due Date:
+Worksheet
+2. TOTAL WAGES PAID THIS PERIOD
+3. AVAILABLE CREDIT
+5. ADJUSTMENTS TO TAX DUE (explain below)
+6. TOTAL CITY TAX WITHHELD
+7. 10% PENALTY FOR LATE PAYMENT
+8. TOTAL DUE
+Please Return with Payment-
+Account Number: -
+_Name:
+# OF TAXABLE EMPLOYEES
+TOTAL WAGES PAID THIS PERIOD
+AVAILABLE CREDIT
+TAX DUE - 1% OF LINE 2 (minus any available credit)
+ADJUSTMENTS TO TAX DUE (explain below)
+TOTAL CITY TAX WITHHELD
+10% PENALTY FOR LATE PAYMENT
+TOTAL DUE
+QTR
+Statement of adjustments or credits
+entered on Line 4:
+Signature & Tite
+Date

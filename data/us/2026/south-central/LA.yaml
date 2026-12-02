@@ -16,18 +16,18 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a4
+        evidence: &a10
           sources:
             - p4-sc-la-return
             - p4-sc-la-reform
-            - p4-sc-la-estimated
+            - p4-sc-la-2026-final
           vintage: 2025; 2026
           basis: derived
           estimated: true
-          derivation: "Carry resident wage-base and excess-medical shape into 2026 with the DOR published estimated
-            standard deduction. Assume no private-school/homeschool expenses, qualifying school-readiness
-            employment, certified roof improvements, specialized investment credits or other narrow
-            entitlements absent from the household contract; no care expenses under #425."
+          derivation: "Carry resident wage-base and excess-medical shape into 2026 with final RIB26-019 standard
+            deductions. Assume no private-school/homeschool expenses, qualifying school-readiness employment,
+            certified roof improvements, specialized investment credits or other narrow entitlements absent
+            from the household contract; no care expenses under #425."
         params:
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
@@ -36,32 +36,27 @@ incomeTax:
             fields:
               single:
                 status: available
-                value: 12875
+                value: 12838
                 unit: USD/year
                 evidence: &a1
                   sources:
-                    - p4-sc-la-estimated
-                    - p4-sc-la-withholding
+                    - p4-sc-la-2026-final
                   vintage: "2026"
-                  basis: derived
-                  estimated: true
-                  derivation: DOR 2026 estimated-tax worksheet publishes $12,875 single/separate and $25,750
-                    joint/head-of-household, corroborated by its 2026 withholding formula. These equal 2025
-                    $12,500/$25,000 multiplied by 1.03; retain as published 2026 estimates pending final
-                    annual return, not as enacted final indexed amounts.
+                  basis: published
+                  estimated: false
               head-of-household:
                 status: available
-                value: 25750
+                value: 25676
                 unit: USD/year
                 evidence: *a1
               married-filing-jointly:
                 status: available
-                value: 25750
+                value: 25676
                 unit: USD/year
                 evidence: *a1
               married-filing-separately:
                 status: available
-                value: 12875
+                value: 12838
                 unit: USD/year
                 evidence: *a1
           personal-exemption:
@@ -118,6 +113,44 @@ incomeTax:
                   unit: percent
                   evidence: *a2
           rounding: nearest-whole-dollar
+          federal-return-required-for-tax: true
+          independent-under65-wages-only-filing-threshold:
+            fields:
+              single:
+                status: available
+                value: 16100
+                unit: USD/year
+                evidence: &a3
+                  sources:
+                    - p4-sc-irs-inflation-2026
+                    - p4-sc-la-filing-law
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: "Under65 independent wage-only mandatory federal filing approximation: basic federal standard
+                    deduction for single/HOH/joint; MFS $5 filing trigger. Other federal filing triggers must
+                    be evaluated by federal filing requirement rule, not this common-case approximation."
+              head-of-household:
+                status: available
+                value: 24150
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 32200
+                unit: USD/year
+                evidence: *a3
+              married-filing-separately:
+                status: available
+                value: 5
+                unit: USD/year
+                evidence: *a3
+          filing-requirement-evidence: RS47:101(A)(1); use federal mandatory filing test, not voluntary filing or
+            federal tax liability; if not required set state tax zero BEFORE refundable credits
+          filing-gate-evidence:
+            fields:
+              sources: p4-sc-la-filing-law
+              apply-before-refundable-credits: true
   credits:
     status: available
     programs:
@@ -132,7 +165,7 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a3
+        evidence: &a4
           sources:
             - p4-sc-irs-state-eitc
           vintage: "2026"
@@ -143,16 +176,531 @@ incomeTax:
             status: available
             value: 5
             unit: percent
-            evidence: *a3
+            evidence: *a4
           refundable: true
           base: allowed-federal-earned-income-credit
           dependent-care-unused: true
           school-readiness-expense-credits-unused: true
           assume-no-narrow-population-credits: true
+      - id: la-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-sc-la-care-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          agi-thresholds:
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 35000
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 60000
+              unit: USD/year
+              evidence: *a5
+          federal-credit-percents:
+            - status: available
+              value: 50
+              unit: percent
+              evidence: *a5
+            - status: available
+              value: 30
+              unit: percent
+              evidence: *a5
+            - status: available
+              value: 10
+              unit: percent
+              evidence: *a5
+            - status: available
+              value: 10
+              unit: percent
+              evidence: *a5
+          highest-income-maximum:
+            status: available
+            value: 25
+            unit: USD/year
+            evidence: *a5
+          refundable-agi-maximum:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a5
+          nonrefundable-carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a5
+          low-income-base: unreduced IRC21 credit, whether or not federal credit claimed; same tax year rules
+      - id: la-unused-school-readiness-parent
+        program: unmodelled-school-readiness-parent
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-sc-la-workforce-guide
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          child-age-maximum-exclusive:
+            status: available
+            value: 6
+            unit: count
+            evidence: *a6
+          quality-stars:
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a6
+          credit-multiple-of-louisiana-care:
+            - status: available
+              value: 0.5
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 1.5
+              unit: multiplier
+              evidence: *a6
+            - status: available
+              value: 2
+              unit: multiplier
+              evidence: *a6
+          refundable-agi-maximum:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a6
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a6
+          eligibility: QualityStart qualified provider; R-10614 certificate
+      - id: la-unused-school-readiness-directors-staff
+        program: unmodelled-school-readiness-directors-staff
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-la-workforce-guide
+            - p4-sc-la-2026-final
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Guide publishes 2025 director/teacher levels $2192/$2921/$3653/$4381. Conservative 2026
+            projection uses official 2.7% CPI-U increase in RIB26-019, round each to nearest dollar:
+            $2251/$3000/$3752/$4499. Professional-credit indexing uses its own determination date; this
+            standard-deduction factor is a proxy. Final 2026 professional-credit schedule not published in
+            guide; not yet modelled."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          eligibility: R-10615 professional level certificate; at least six months qualifying employment and
+            LouisianaPathways enrolment per guide
+          amount-by-level:
+            - status: available
+              value: 2251
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 3752
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 4499
+              unit: USD/year
+              evidence: *a7
+          refundable: true
+      - id: la-unused-workforce-business-supported-care
+        program: unmodelled-workforce-business-supported-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-la-workforce-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          equipment-expense-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a8
+          per-child-service-expense-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a8
+          slot-expense-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a8
+          quality-stars:
+            - status: available
+              value: 1
+              unit: count
+              evidence: *a8
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a8
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a8
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a8
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a8
+          expense-percent-by-stars:
+            - status: available
+              value: 0
+              unit: percent
+              evidence: *a8
+            - status: available
+              value: 0
+              unit: percent
+              evidence: *a8
+            - status: available
+              value: 30
+              unit: percent
+              evidence: *a8
+            - status: available
+              value: 40
+              unit: percent
+              evidence: *a8
+            - status: available
+              value: 50
+              unit: percent
+              evidence: *a8
+          state-annual-cap:
+            status: available
+            value: 1000000
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          approval-required: true
+      - id: la-unused-workforce-provider
+        program: unmodelled-workforce-provider
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          quality-stars:
+            - status: available
+              value: 2
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 3
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 4
+              unit: count
+              evidence: *a6
+            - status: available
+              value: 5
+              unit: count
+              evidence: *a6
+          per-eligible-child-amounts:
+            - status: available
+              value: 750
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 1250
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 1500
+              unit: USD/year
+              evidence:
+                sources:
+                  - p4-sc-la-workforce-guide
+                vintage: "2026"
+                basis: published
+                estimated: false
+          refundable: true
+          eligibility: CCAP or foster children; certified average monthly full-time equivalents
+      - id: la-unused-stillborn-child
+        program: unmodelled-stillborn-child
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-sc-la-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          refundable: true
+          certificate-required: true
+      - id: la-unused-pregnancy-related-funeral
+        program: unmodelled-pregnancy-related-funeral
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          refundable: true
+          qualified-expenses-required: true
+      - id: la-unused-unrelated-infant-adoption
+        program: unmodelled-unrelated-infant-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          age-maximum-exclusive:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a9
+          refundable: true
+          not-from-foster-care: true
+          exclusive-with-adoption-deduction: true
+      - id: la-unused-maternal-wellness
+        program: unmodelled-maternal-wellness
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          donation-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          tax-liability-maximum-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          refundable: false
+          qualified-donation-required: true
+      - id: la-unused-firearm-safety
+        program: unmodelled-firearm-safety
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a9
+          eligibility: DPS-approved qualified firearm-safety device; application and proof required
+          refundable: false
+      - id: la-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: ScheduleC qualifying tax on income also taxed by Louisiana
+      - id: la-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - school-readiness-provider
+            - school-readiness-business-supported-care
+            - school-readiness-resource-referral
+            - historic-rehabilitation
+            - inventory/ad-valorem
+            - citizens-insurance
+            - digital-media
+            - retention-modernization
+            - youth-employment
+            - apprenticeship
+            - organ-donation
+            - oyster-recycling
+            - other-certified-business-and-pass-through-credits
+          resource-referral-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          amount: Certificate/qualified expenditure-specific; no qualifying certificate or project assumed.
   federalSubtraction:
     status: inapplicable
     reason: Federal-income-tax deduction removed before the 2025 reform; resident return has no such deduction.
-    evidence: *a4
+    evidence: *a10
 employeePayroll:
   status: available
   programs:
@@ -167,7 +715,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a5
+      evidence: &a11
         sources:
           - p4-sc-ui-inventory
           - p4-sc-leave-inventory
@@ -183,21 +731,46 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a11
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: Assume no certified fortified-roof or other capital-improvement expenditure and no disabled/veteran
-    entitlement. Ordinary homestead relief is already reflected in ACS owner taxes; no separate general renter
-    credit.
-  evidence: *a4
+  status: available
+  programs:
+    - id: la-unused-fortified-roof
+      program: unmodelled-fortified-roof
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a9
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        expense-percent:
+          status: available
+          value: 100
+          unit: percent
+          evidence: *a9
+        maximum:
+          status: available
+          value: 10000
+          unit: USD/year
+          evidence: *a9
+        refundable: true
+        certification-required: true
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a6
+    evidence: &a12
       sources:
         - p4-sc-la-constitution
       vintage: "2026"
@@ -207,12 +780,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a12
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a12
 sales:
   stateRate:
     status: available
@@ -250,7 +823,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence: &a7
+    evidence: &a13
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -836,13 +1409,13 @@ sales:
       status: available
       value: 0.05
       unit: fraction
-      evidence: *a7
+      evidence: *a13
 housing:
   medianOwnerValue:
     status: available
     value: 231800
     unit: USD
-    evidence: &a8
+    evidence: &a14
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -865,17 +1438,17 @@ housing:
     status: available
     value: 1921171700
     unit: USD/year
-    evidence: *a8
+    evidence: *a14
   aggregateOwnerValue:
     status: available
     value: 347331374200
     unit: USD
-    evidence: *a8
+    evidence: *a14
   monthlyGrossRent:
     status: available
     value: 1105
     unit: USD/month
-    evidence: *a8
+    evidence: *a14
 driving:
   milesPerDriver:
     status: available

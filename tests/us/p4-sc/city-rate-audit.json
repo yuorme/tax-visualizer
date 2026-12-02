@@ -1,0 +1,1433 @@
+[
+  {
+    "name": "Adairville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-adairville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/8-16.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Alexandria",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Ashland",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Auburn",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-auburn",
+    "url": "https://auburn.ky.gov/forms/",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Augusta",
+    "rate": 1.25,
+    "source": "p4-sc-ky-city-augusta",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/220-724.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Barbourville",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Bardstown",
+    "rate": 1,
+    "source": "p4-sc-ky-city-bardstown",
+    "url": "https://www.cityofbardstown.org/document_center/Licensing%20and%20Permits/Occupational%20License%20Fee%20Form.pdf",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Bardwell",
+    "rate": 0.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Beattyville",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-beattyville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/214-860.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Bellevue",
+    "rate": 2.5,
+    "source": "p4-sc-ky-city-bellevue",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/12-27.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Benton",
+    "rate": 0.6,
+    "source": "p4-sc-ky-city-benton-current",
+    "url": "https://benton.ky.gov/Forms1/Earnings%20Tax%20Application.pdf",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Berea",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Bowling Green",
+    "rate": 1.85,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Brandenburg",
+    "rate": 0.333,
+    "source": "p4-sc-ky-city-brandenburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/244-1328.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Brodhead",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Bromley",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Brooksville",
+    "rate": 1.75,
+    "source": "p4-sc-ky-city-brooksville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/23-59.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Brownsville",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-brownsville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/22-56.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Burkesville",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-burkesville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/176-565.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Cadiz",
+    "rate": 1.9,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Calvert City",
+    "rate": 0.5,
+    "source": "p4-sc-ky-city-calvert-city",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/27-72.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Camargo",
+    "rate": 2,
+    "source": "p4-sc-ky-city-camargo",
+    "url": "https://camargo.ky.gov/Documents/camargo-quarterly-tax-return.pdf",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Campbellsville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-campbellsville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/32-1394.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Carlisle",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-carlisle",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/187-519.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Catlettsburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-catlettsburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/34-1063.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Cave City",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Clarkson",
+    "rate": 1.2,
+    "source": "p4-sc-ky-city-clarkson",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/216-690.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Clay City",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Clinton",
+    "rate": 0.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Coal Run Village",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Cold Spring",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Columbia",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Corbin",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-corbin",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/203-616.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Covington",
+    "rate": 2.45,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Crab Orchard",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Crescent Springs",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Crestview Hills",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Cynthiana",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-cynthiana",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/188-520.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Danville",
+    "rate": 1.9,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Dawson Springs",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Dayton",
+    "rate": 2.5,
+    "source": "p4-sc-ky-city-dayton",
+    "url": "https://daytonky.com/licenses/",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Dry Ridge",
+    "rate": 1.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Earlington",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Eddyville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-eddyville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/48-129.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Edgewood",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Edmonton",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-edmonton",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/51-601.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Elizabethtown",
+    "rate": 1.35,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Elkhorn City",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Elkton",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-elkton",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/53-1148.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Elsmere",
+    "rate": 1.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Eminence",
+    "rate": 0.75,
+    "source": "p4-sc-ky-city-eminence",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/58-163.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Erlanger",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Falmouth",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-falmouth",
+    "url": "https://cityoffalmouth.com/occupational-and-payroll-tax/",
+    "status": "2026-municipal-ordinance",
+    "periods": [
+      {
+        "from": "2026-01-01",
+        "through": "2026-06-30",
+        "rate": 0
+      },
+      {
+        "from": "2026-07-01",
+        "through": "2026-12-31",
+        "rate": 1.5
+      }
+    ],
+    "vintage": "2026"
+  },
+  {
+    "name": "Flemingsburg",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-flemingsburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/61-174.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Florence",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Fordsville",
+    "rate": 1.25,
+    "source": "p4-sc-ky-city-fordsville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/233-1101.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Fort Mitchell",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Fort Thomas",
+    "rate": 1.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Fort Wright",
+    "rate": 0.99,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Fountain Run",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Frankfort",
+    "rate": 1.95,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Franklin",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-franklin",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/64-1352.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Fulton",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Gamaliel",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Georgetown",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Glasgow",
+    "rate": 1.75,
+    "source": "p4-sc-ky-city-glasgow",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/71-1228.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Grayson",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Greensburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-greensburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/184-669.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Greenup",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Guthrie",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Harrodsburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-harrodsburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/73-1217.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Hartford",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-hartford",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/193-548.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Hazard",
+    "rate": 1.25,
+    "source": "p4-sc-ky-city-hazard",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/75-1205.pdf",
+    "status": "registered-municipal-ordinance; fixed-rate-carried-where-older",
+    "vintage": "2021"
+  },
+  {
+    "name": "Hebron Estates",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Henderson",
+    "rate": 1.65,
+    "source": "p4-sc-ky-city-henderson",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/76-1410.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Hickman",
+    "rate": 1.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Highland Heights",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Hillview",
+    "rate": 1.8,
+    "source": "p4-sc-ky-city-hillview",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/79-642.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Hodgenville",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Hopkinsville",
+    "rate": 1.95,
+    "source": "p4-sc-ky-city-hopkinsville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/81-1335.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "2026"
+  },
+  {
+    "name": "Horse Cave",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Independence",
+    "rate": 1.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Irvington",
+    "rate": 0.25,
+    "source": "p4-sc-ky-city-irvington",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/242-1334.pdf",
+    "status": "registered-municipal-ordinance; fixed-rate-carried-where-older",
+    "vintage": "2026"
+  },
+  {
+    "name": "Jackson",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-jackson",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/182-506.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Jamestown",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Jeffersontown",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Jeffersonville",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Jenkins",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Junction City",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "La Grange",
+    "rate": 1,
+    "source": "p4-sc-ky-city-la-grange",
+    "url": "https://www.lagrangeky.gov/codeenforcement",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "note": "Current city FAQ/code say1%; unsigned agenda proposal0.75% is not adopted law. Carry1% conservatively, estimated.",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Lakeside Park",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Lancaster",
+    "rate": 0.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Lebanon",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-lebanon",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/96-279.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Lebanon Junction",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Leitchfield",
+    "rate": 1.2,
+    "source": "p4-sc-ky-city-leitchfield",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/92-268.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Lewisburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Ludlow",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Lyndon",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-lyndon",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/238-1161.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "2023"
+  },
+  {
+    "name": "Lynnview",
+    "rate": 0,
+    "source": "p4-sc-ky-city-lynnview",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/192-849.pdf",
+    "status": "ordinary-employee-zero-inference-from-business-only-license-schedule; estimated",
+    "note": "Published ordinance licenses businesses on gross receipts, with no employee withholding rate. Assume no separate wage levy; do not apply a 2% proxy to business licensing.",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Madisonville",
+    "rate": 2.5,
+    "source": "p4-sc-ky-city-madisonville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/103-1125.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Marion",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-marion",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/104-1288.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "2025"
+  },
+  {
+    "name": "Martin",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Mayfield",
+    "rate": 1.9,
+    "source": "p4-sc-ky-city-mayfield",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/108-791.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Maysville",
+    "rate": 1.99,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "McKee",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-mckee",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/112-320.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Middlesboro",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-middlesboro",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/117-332.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Middletown",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-middletown",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/237-1157.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Midway",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-midway",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/116-330.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Millersburg",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-millersburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/118-335.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Morehead",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-morehead",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/121-677.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Morgantown",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-morgantown",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/122-344.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Mount Olivet",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Mount Sterling",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Mount Vernon",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-mount-vernon",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/123-346.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Mount Washington",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Muldraugh",
+    "rate": 1.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Munfordville",
+    "rate": 0.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Murray",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Newport",
+    "rate": 2.5,
+    "source": "p4-sc-ky-city-newport",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/126-707.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Nicholasville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-nicholasville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/128-362.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Nortonville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Oak Grove",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-oak-grove",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/129-1145.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Olive Hill",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Owensboro",
+    "rate": 1.78,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Owenton",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Paducah",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Paintsville",
+    "rate": 1.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Paris",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Park City",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Park Hills",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Perryville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Pikeville",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Pineville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-pineville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/137-991.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Pioneer Village",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Prestonsburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-prestonsburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/139-395.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Princeton",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-princeton",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/140-396.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Raceland",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-raceland",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/226-839.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Radcliff",
+    "rate": 2.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Richmond",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Russell",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-russell",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/147-1267.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Russell Springs",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Russellville",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-russellville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/150-423.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Ryland Heights",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Salem",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-salem",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/245-1362.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Salyersville",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Scottsville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-scottsville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/152-424.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Shelbyville",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Shepherdsville",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Shively",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-shively",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/156-1059.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Silver Grove",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Simpsonville",
+    "rate": 0.5,
+    "source": "p4-sc-ky-city-simpsonville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/204-620.pdf",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Smiths Grove",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Somerset",
+    "rate": 1.2,
+    "source": "p4-sc-ky-city-somerset",
+    "url": "https://www.cityofsomerset.com/wp-content/uploads/2025/09/OCC_Tax_RateChange_Packet.pdf",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "2025; operative2026"
+  },
+  {
+    "name": "Southgate",
+    "rate": 2.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Springfield",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-springfield",
+    "url": "https://www.springfieldky.org/business/occupational-business-license/",
+    "status": "current-municipal-payroll-publication; carry-fixed-rate-to-2026-where-undated",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "St. Matthews",
+    "rate": 0.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Stanford",
+    "rate": 1.15,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Stanton",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Taylor Mill",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Taylorsville",
+    "rate": 0.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Tompkinsville",
+    "rate": 1.75,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Union",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Vanceburg",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-vanceburg",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/164-453.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Versailles",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-versailles",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/165-455.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Villa Hills",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Vine Grove",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-vine-grove",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/229-981.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Walton",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-walton",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/243-1390.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Warsaw",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-warsaw",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/208-684.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "West Buechel",
+    "rate": 1.5,
+    "source": "p4-sc-ky-city-west-buechel",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/170-1348.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "note": "Ordinance323 maximum is $50,000 TAX LIABILITY, not a $50,000 wage cap; $75,000 benchmark tax is $1,125.",
+    "vintage": "2026"
+  },
+  {
+    "name": "West Liberty",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-west-liberty",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/171-917.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "West Point",
+    "rate": 1.0,
+    "source": "p4-sc-ky-city-west-point",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/185-986.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Whitesburg",
+    "rate": 1.5,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Whitesville",
+    "rate": 1.15,
+    "source": "p4-sc-ky-city-whitesville",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/246-1380.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Wilder",
+    "rate": 2.25,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Wilmore",
+    "rate": 2.0,
+    "source": "p4-sc-ky-city-wilmore",
+    "url": "https://web.sos.ky.gov/occupationaltaxes/174-919.pdf",
+    "status": "published-fixed-rate-carried-to-2026",
+    "vintage": "undated; retrieved2026"
+  },
+  {
+    "name": "Winchester",
+    "rate": 2.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  },
+  {
+    "name": "Wurtland",
+    "rate": 1.0,
+    "source": "p4-sc-ky-university-payroll",
+    "url": "https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf",
+    "status": "2023-public-employer-payroll-rate-carried-to-2026-estimated",
+    "vintage": "2023"
+  }
+]

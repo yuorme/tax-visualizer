@@ -219,7 +219,95 @@ incomeTax:
             unit: percent
             evidence: *a2
           itemized: AL Schedule A; mortgage interest, real estate tax, charity, unreimbursed medical above 4% state AGI;
-            state/local income tax and sales tax excluded; no federal SALT dollar cap
+            employee FICA (Social Security plus Medicare withheld, excluding refunded excess), W-2
+            city/county/occupational taxes; state income tax and sales tax excluded; real/personal-property
+            taxes subject to IRC164 limitations using Alabama AGI
+          employee-fica-deductible: true
+          w2-occupational-taxes-deductible: true
+          property-tax-limit:
+            fields:
+              maximum:
+                fields:
+                  single:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: &a3
+                      sources:
+                        - p4-sc-irs-salt-2026
+                      vintage: "2026"
+                      basis: published
+                      estimated: false
+                  head-of-household:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 40400
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 20200
+                    unit: USD/year
+                    evidence: *a3
+              phaseout-starts:
+                fields:
+                  single:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 505000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 252500
+                    unit: USD/year
+                    evidence: *a3
+              minimum:
+                fields:
+                  single:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  head-of-household:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-jointly:
+                    status: available
+                    value: 10000
+                    unit: USD/year
+                    evidence: *a3
+                  married-filing-separately:
+                    status: available
+                    value: 5000
+                    unit: USD/year
+                    evidence: *a3
+              phaseout-rate:
+                status: available
+                value: 30
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-sc-irs-salt-law
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              agi: Alabama-AGI; limitation applies to property taxes, not separately allowed FICA/W2 occupational tax
           overtime-deduction-maximum-per-taxpayer:
             status: available
             value: 1000
@@ -245,7 +333,7 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-separately
-        evidence: &a3
+        evidence: &a4
           sources:
             - p4-sc-al-rates
             - p4-sc-al-estimated
@@ -257,48 +345,89 @@ incomeTax:
             status: available
             value: 5
             unit: percent
-            evidence: *a3
+            evidence: *a4
           brackets:
             - fields:
                 from:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 2
                   unit: percent
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 500
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 4
                   unit: percent
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 3000
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 5
                   unit: percent
-                  evidence: *a3
-          annual-table: 2025 annual $50 bands carried forward; use midpoint below $100,000, exact formula at/above $100,000
+                  evidence: *a4
+          annual-table: "2025 Form40 annual table carried forward: $50 bands below $100; $100 bands thereafter through
+            $100,000; use published rounded tax. Above $100,000 add 5% excess to worksheet base."
           annual-table-band-width:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a2
+          first-band-width:
             status: available
             value: 50
             unit: USD/year
             evidence: *a2
-          rounding: whole-dollar tax; annual table convention estimated pending final 2026 booklet
+          first-two-band-taxes:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a2
+            - status: available
+              value: 1
+              unit: USD/year
+              evidence: *a2
+          small-band-ceiling:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a2
+          high-income-threshold:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a2
+          high-income-base-tax:
+            status: available
+            value: 4958
+            unit: USD/year
+            evidence: &a5
+              sources:
+                - p4-sc-al-full-return
+                - p4-sc-al-withholding
+              vintage: 2025; 2026
+              basis: derived
+              estimated: true
+              derivation: "Carry 2025 annual filing and deduction shapes into 2026, with fixed standard deduction tiers
+                corroborated by the January 2026 employer booklet. These tiers are statutory, not
+                inflation-indexed. Assume ordinary wages with no tips, qualified overtime, adoption, school
+                transfer, special scholarship gifts or other narrow entitlements; care expenses zero under
+                #425."
+          rounding: whole-dollar annual table; high-income worksheet preserves published $4,958 base
       - id: al-joint-schedule
         program: us-marginal-brackets
         stage: state-schedule
@@ -307,7 +436,7 @@ incomeTax:
           through: 2026-12-31
         filingStatuses:
           - married-filing-jointly
-        evidence: *a3
+        evidence: *a4
         params:
           brackets:
             - fields:
@@ -315,35 +444,69 @@ incomeTax:
                   status: available
                   value: 0
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 2
                   unit: percent
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 1000
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 4
                   unit: percent
-                  evidence: *a3
+                  evidence: *a4
             - fields:
                 from:
                   status: available
                   value: 6000
                   unit: USD/year
-                  evidence: *a3
+                  evidence: *a4
                 rate:
                   status: available
                   value: 5
                   unit: percent
-                  evidence: *a3
-          rounding: whole-dollar tax; annual table convention estimated pending final 2026 booklet
+                  evidence: *a4
+          annual-table-band-width:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a5
+          first-band-width:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a5
+          first-two-band-taxes:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a5
+            - status: available
+              value: 1
+              unit: USD/year
+              evidence: *a5
+          small-band-ceiling:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a5
+          high-income-threshold:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a5
+          high-income-base-tax:
+            status: available
+            value: 4918
+            unit: USD/year
+            evidence: *a5
+          rounding: whole-dollar annual table; above $100,000 add 5% excess to published $4,918 worksheet base
   credits:
     status: available
     programs:
@@ -358,15 +521,469 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a2
+        evidence: *a5
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a2
+            evidence: *a5
           reason: Assume no adoption, school transfer, scholarship donation, other-state tax or special investment
             entitlement; no general wage/EITC/child credit identified.
+      - id: al-unused-rural-physician
+        program: unmodelled-rural-physician
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-sc-al-credit-schedule
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-physician:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a6
+          joint-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: qualifying rural physician, ScheduleOC partD
+      - id: al-unused-adoption
+        program: unmodelled-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-al-adoption-form
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          resident-child-and-parents-amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a7
+          other-qualifying-adoption-amount:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligibility: qualifying adoption; neither parent biological parent; final adoption year
+      - id: al-unused-storm-shelter
+        program: unmodelled-storm-shelter
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-al-storm-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a8
+          maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a8
+          state-annual-cap:
+            status: available
+            value: 2000000
+            unit: USD/year
+            evidence: *a8
+          refundable: false
+          carryforward: false
+          expires: 2028-12-31
+          certification-required: true
+      - id: al-unused-preceptor
+        program: unmodelled-preceptor
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-sc-al-preceptor
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          physician-dentist-optometrist-per-rotation:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a9
+          physician-maximum:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a9
+          pa-and-nurse-per-rotation:
+            status: available
+            value: 425
+            unit: USD/year
+            evidence: *a9
+          pa-and-nurse-maximum:
+            status: available
+            value: 5100
+            unit: USD/year
+            evidence: *a9
+          maximum-rotations:
+            status: available
+            value: 12
+            unit: count
+            evidence: *a9
+          refundable: false
+          carryforward: false
+          certification-required: true
+      - id: al-unused-volunteer-responder
+        program: unmodelled-volunteer-responder
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a10
+          sources:
+            - p4-sc-al-responder
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          basic-amount:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a10
+          advanced-amount:
+            status: available
+            value: 600
+            unit: USD/year
+            evidence: *a10
+          annual-training-hours:
+            status: available
+            value: 30
+            unit: count
+            evidence: *a10
+          refundable: false
+          expires: 2027-12-31
+      - id: al-unused-sgo-donation
+        program: unmodelled-sgo-donation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a11
+          sources:
+            - p4-sc-al-credits-current
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          contribution-percent:
+            status: available
+            value: 100
+            unit: percent
+            evidence: *a11
+          tax-liability-limit-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a11
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a11
+          preallocation-required: true
+          refundable: false
+      - id: al-unused-school-transfer
+        program: unmodelled-school-transfer
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a12
+          sources:
+            - p4-sc-al-credit-instructions
+            - p4-sc-al-credit-schedule
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          average-public-school-cost-percent:
+            status: available
+            value: 80
+            unit: percent
+            evidence: *a12
+          actual-expense-limit: true
+          refundable: true
+          eligibility: "ScheduleAATC: transfer qualifying child from failing school to qualifying nonfailing
+            public/nonpublic school"
+          maximum: lesser of actual qualifying attendance expenses and80% annual state average public K12 cost;
+            final2026 cost figure not located, no credit awarded at launch
+      - id: al-unused-veteran-business-startup
+        program: unmodelled-veteran-business-startup
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a12
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a12
+          ownership-minimum-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a12
+          business-net-profit-minimum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a12
+          one-time: true
+          refundable: false
+          exclusive-with-veteran-hire-credit: true
+      - id: al-unused-veteran-employer
+        program: unmodelled-veteran-employer
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a12
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-hire:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a12
+          minimum-hourly-wage: USD14/hour
+          consecutive-employment-months:
+            status: available
+            value: 12
+            unit: count
+            evidence: *a12
+          refundable: false
+      - id: al-unused-agricultural-irrigation
+        program: unmodelled-agricultural-irrigation
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a12
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a12
+          maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a12
+          carryforward-years:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a12
+          one-time: true
+          refundable: false
+          approved-system-or-reservoir-not-both: true
+      - id: al-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-al-full-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          calculation: lesser of qualifying other-state tax or Alabama tax attributable to that income; ScheduleCR
+          refundable: false
+      - id: al-unused-dependent-care-absence
+        program: unmodelled-dependent-care-absence
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence:
+          sources:
+            - p4-sc-al-rates
+            - p4-sc-al-full-return
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          credit-available: false
+          reason: No individual dependent-care credit listed; employer/facility incentives are separate certified
+            business programs.
+      - id: al-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a12
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - school-transfer (ScheduleSG)
+            - historic-rehabilitation
+            - capital-credit
+            - Alabama-Jobs-investment
+            - port-credit
+            - growing-Alabama
+            - innovating-Alabama
+            - workforce-housing
+            - employer-childcare
+            - childcare-facility
+            - rural-hospital
+            - dual-enrollment
+            - basic-skills-training
+            - enterprise-zone
+            - qualified-irrigation
+          amount: Certificate/project-specific; no qualifying business investment, school transfer or contribution in
+            wage household. Official inventory retained for integration; do not award automatically.
   federalSubtraction:
     status: available
     programs:
@@ -381,7 +998,7 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: *a2
+        evidence: *a5
         params:
           base: federal-1040-line22-after-nonrefundable-credits-plus-NIIT;
             subtract-refundable-EITC-ACTC-AOC-adoption-and-2439; floor-at-zero
@@ -405,7 +1022,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a13
         sources:
           - p4-sc-ui-inventory
           - p4-sc-leave-inventory
@@ -421,26 +1038,28 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a4
+          evidence: *a13
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
   status: inapplicable
   reason: Ordinary homestead relief is already in ACS paid taxes; no separate renter/owner income-tax credit
     identified for an ordinary working household.
-  evidence: *a2
+  evidence: *a5
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0.001599818836114466
     unit: percent
-    evidence: &a5
+    evidence: &a14
       sources:
         - p4-sc-al-irondale
         - p4-sc-al-local-league
         - p4-sc-al-macon
+        - p4-sc-al-notasulga
         - p4-sc-al-opelika
         - p4-sc-al-population
+        - p4-sc-al-town-rates
         - p4-sc-local-method
       vintage: 2019; 2024; 2025; 2026
       basis: derived
@@ -454,14 +1073,14 @@ localIncome:
         once; Basic is their sum.
   cityEffectivePercentOfGross:
     status: available
-    value: 0.10517778631904563
+    value: 0.10572071954105149
     unit: percent
-    evidence: *a5
+    evidence: *a14
   basicEffectivePercentOfGross:
     status: available
-    value: 0.1067776051551601
+    value: 0.10732053837716596
     unit: percent
-    evidence: *a5
+    evidence: *a14
   benchmark:
     filingStatus: single
     grossAnnualWages:
@@ -495,108 +1114,110 @@ localIncome:
           status: available
           value: 61920
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         levies: []
       - id: al-county-003-remainder
         residents:
           status: available
           value: 267761
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         levies: []
       - id: al-county-005-remainder
         residents:
           status: available
           value: 24607
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         levies: []
       - id: al-county-007-remainder
         residents:
           status: available
           value: 22262
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         levies: []
       - id: al-county-009-remainder
         residents:
           status: available
           value: 60156
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         levies: []
       - id: al-county-011-remainder
         residents:
           status: available
           value: 9780
           unit: count
-          evidence: *a5
+          evidence: *a14
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a14
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a6
+          evidence: &a15
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -614,34 +1235,34 @@ localIncome:
           status: available
           value: 18100
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies: []
       - id: al-county-015-place-29992
         residents:
           status: available
           value: 18
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies:
           - id: al-city-29992
             component: city
@@ -652,7 +1273,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a7
+            evidence: &a16
               sources:
                 - p4-sc-al-local-league
                 - p4-sc-local-method
@@ -660,24 +1281,25 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: &a8
+              evidence: &a17
                 sources:
                   - p4-sc-al-local-league
                   - p4-sc-local-method
@@ -685,31 +1307,31 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.02}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  1500 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 1500 / gross 75000 × 100.'
       - id: al-county-015-place-71832
         residents:
           status: available
           value: 196
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies:
           - id: al-city-71832
             component: city
@@ -720,85 +1342,87 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-015-remainder
         residents:
           status: available
           value: 115620
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies: []
       - id: al-county-017-remainder
         residents:
           status: available
           value: 34253
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies: []
       - id: al-county-019-remainder
         residents:
           status: available
           value: 26413
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a15
         levies: []
       - id: al-county-021-remainder
         residents:
           status: available
           value: 47708
           unit: count
-          evidence: *a6
+          evidence: *a15
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a9
+          evidence: &a18
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -814,122 +1438,124 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-023-remainder
         residents:
           status: available
           value: 11904
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-025-remainder
         residents:
           status: available
           value: 22014
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-027-remainder
         residents:
           status: available
           value: 14207
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-029-remainder
         residents:
           status: available
           value: 15970
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-031-remainder
         residents:
           status: available
           value: 56953
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-033-remainder
         residents:
           status: available
           value: 59474
           unit: count
-          evidence: *a9
+          evidence: *a18
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a9
+          evidence: *a18
         levies: []
       - id: al-county-035-remainder
         residents:
           status: available
           value: 10899
           unit: count
-          evidence: &a10
+          evidence: &a19
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -945,29 +1571,29 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies: []
       - id: al-county-037-place-30640
         residents:
           status: available
           value: 1256
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 562.5
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies:
           - id: al-city-30640
             component: city
@@ -978,7 +1604,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a11
+            evidence: &a20
               sources:
                 - p4-sc-al-local-league
                 - p4-sc-local-method
@@ -986,19 +1612,20 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.0075}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.0075}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 562.5
               unit: USD/year
-              evidence: *a11
+              evidence: *a20
             effectivePercentOfGross:
               status: available
               value: 0.75
@@ -1011,105 +1638,107 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.0075}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  562.5 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.0075}]; add annual fixed 0, subtract nonrefundable credit 0,
+                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
+                  timing or statutory rounding. Period liability 562.5 / gross 75000 × 100.'
       - id: al-county-037-remainder
         residents:
           status: available
           value: 8905
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies: []
       - id: al-county-039-remainder
         residents:
           status: available
           value: 37947
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies: []
       - id: al-county-041-remainder
         residents:
           status: available
           value: 13175
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies: []
       - id: al-county-043-remainder
         residents:
           status: available
           value: 94009
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         levies: []
       - id: al-county-045-remainder
         residents:
           status: available
           value: 49912
           unit: count
-          evidence: *a10
+          evidence: *a19
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a10
+          evidence: *a19
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a12
+          evidence: &a21
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -1127,85 +1756,85 @@ localIncome:
           status: available
           value: 35140
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies: []
       - id: al-county-049-remainder
         residents:
           status: available
           value: 74085
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies: []
       - id: al-county-051-remainder
         residents:
           status: available
           value: 91577
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies: []
       - id: al-county-053-remainder
         residents:
           status: available
           value: 36665
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies: []
       - id: al-county-055-place-03028
         residents:
           status: available
           value: 5807
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies:
           - id: al-city-03028
             component: city
@@ -1216,33 +1845,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-055-place-28696
         residents:
           status: available
           value: 33367
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a12
+          evidence: *a21
         levies:
           - id: al-city-28696
             component: city
@@ -1253,34 +1882,36 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-055-place-29992
         residents:
           status: available
           value: 5408
           unit: count
-          evidence: *a12
+          evidence: *a21
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a13
+          evidence: &a22
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -1296,7 +1927,7 @@ localIncome:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies:
           - id: al-city-29992
             component: city
@@ -1307,33 +1938,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-055-place-63288
         residents:
           status: available
           value: 10406
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies:
           - id: al-city-63288
             component: city
@@ -1344,33 +1975,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-055-place-71832
         residents:
           status: available
           value: 9522
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies:
           - id: al-city-71832
             component: city
@@ -1381,67 +2012,67 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-055-remainder
         residents:
           status: available
           value: 39376
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies: []
       - id: al-county-057-remainder
         residents:
           status: available
           value: 15872
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies: []
       - id: al-county-059-place-63576
         residents:
           status: available
           value: 3196
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 375
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies:
           - id: al-city-63576
             component: city
@@ -1452,7 +2083,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a14
+            evidence: &a23
               sources:
                 - p4-sc-al-local-league
                 - p4-sc-local-method
@@ -1460,19 +2091,20 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 375
               unit: USD/year
-              evidence: *a14
+              evidence: *a23
             effectivePercentOfGross:
               status: available
               value: 0.5
@@ -1485,44 +2117,46 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.005}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  375 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0,
+                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
+                  timing or statutory rounding. Period liability 375 / gross 75000 × 100.'
       - id: al-county-059-remainder
         residents:
           status: available
           value: 29253
           unit: count
-          evidence: *a13
+          evidence: *a22
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a13
+          evidence: *a22
         levies: []
       - id: al-county-061-remainder
         residents:
           status: available
           value: 27554
           unit: count
-          evidence: &a15
+          evidence: &a24
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -1538,120 +2172,122 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-063-remainder
         residents:
           status: available
           value: 7067
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-065-remainder
         residents:
           status: available
           value: 15194
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-067-remainder
         residents:
           status: available
           value: 18394
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-069-remainder
         residents:
           status: available
           value: 110318
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-071-remainder
         residents:
           status: available
           value: 54281
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         levies: []
       - id: al-county-073-place-05980
         residents:
           status: available
           value: 24984
           unit: count
-          evidence: *a15
+          evidence: *a24
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a15
+          evidence: *a24
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: &a17
+          evidence: &a26
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -1673,7 +2309,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a16
+            evidence: &a25
               sources:
                 - p4-sc-al-local-league
                 - p4-sc-local-method
@@ -1681,24 +2317,25 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: &a18
+              evidence: &a27
                 sources:
                   - p4-sc-al-local-league
                   - p4-sc-local-method
@@ -1706,31 +2343,31 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  750 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 750 / gross 75000 × 100.'
       - id: al-county-073-place-07000
         residents:
           status: available
           value: 193944
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         levies:
           - id: al-city-07000
             component: city
@@ -1741,33 +2378,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-073-place-25120
         residents:
           status: available
           value: 9483
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         levies:
           - id: al-city-25120
             component: city
@@ -1778,33 +2415,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-073-place-37864
         residents:
           status: available
           value: 13545
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         cityAnnualTaxAtBenchmark:
           status: available
           value: 375
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         levies:
           - id: al-city-37864
             component: city
@@ -1815,7 +2452,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a19
+            evidence: &a28
               sources:
                 - p4-sc-al-irondale
                 - p4-sc-local-method
@@ -1823,19 +2460,20 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 375
               unit: USD/year
-              evidence: *a19
+              evidence: *a28
             effectivePercentOfGross:
               status: available
               value: 0.5
@@ -1848,31 +2486,31 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.005}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  375 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0,
+                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
+                  timing or statutory rounding. Period liability 375 / gross 75000 × 100.'
       - id: al-county-073-place-41968
         residents:
           status: available
           value: 10537
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         levies:
           - id: al-city-41968
             component: city
@@ -1883,33 +2521,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-073-place-48376
         residents:
           status: available
           value: 4906
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a17
+          evidence: *a26
         levies:
           - id: al-city-48376
             component: city
@@ -1920,51 +2558,105 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
+      - id: al-county-073-place-74976
+        residents:
+          status: available
+          value: 5639
+          unit: count
+          evidence: *a26
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a26
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 375
+          unit: USD/year
+          evidence: *a26
+        levies:
+          - id: al-city-74976
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: &a29
+              sources:
+                - p4-sc-al-town-rates
+                - p4-sc-local-method
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a29
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence:
+                sources:
+                  - p4-sc-al-town-rates
+                  - p4-sc-local-method
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0,
+                  floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
+                  timing or statutory rounding. Period liability 375 / gross 75000 × 100.'
       - id: al-county-073-remainder
         residents:
           status: available
-          value: 408343
+          value: 402704
           unit: count
-          evidence: *a17
+          evidence: *a26
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a17
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a17
-        levies: []
-      - id: al-county-075-place-04948
-        residents:
-          status: available
-          value: 181
-          unit: count
-          evidence: *a17
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: &a20
+          evidence: &a30
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -1978,9 +2670,26 @@ localIncome:
               include their assigned district levies once; Basic is their sum.
         cityAnnualTaxAtBenchmark:
           status: available
+          value: 0
+          unit: USD/year
+          evidence: *a30
+        levies: []
+      - id: al-county-075-place-04948
+        residents:
+          status: available
+          value: 181
+          unit: count
+          evidence: *a30
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a30
+        cityAnnualTaxAtBenchmark:
+          status: available
           value: 750
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies:
           - id: al-city-04948
             component: city
@@ -1991,33 +2700,65 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: &a31
+              sources:
+                - p4-sc-al-town-rates
+                - p4-sc-local-method
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a31
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence:
+                sources:
+                  - p4-sc-al-town-rates
+                  - p4-sc-local-method
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 750 / gross 75000 × 100.'
       - id: al-county-075-place-73728
         residents:
           status: available
           value: 1812
           unit: count
-          evidence: *a20
+          evidence: *a30
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies:
           - id: al-city-73728
             component: city
@@ -2028,84 +2769,84 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-075-remainder
         residents:
           status: available
           value: 11594
           unit: count
-          evidence: *a20
+          evidence: *a30
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies: []
       - id: al-county-077-remainder
         residents:
           status: available
           value: 97135
           unit: count
-          evidence: *a20
+          evidence: *a30
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies: []
       - id: al-county-079-remainder
         residents:
           status: available
           value: 33843
           unit: count
-          evidence: *a20
+          evidence: *a30
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies: []
       - id: al-county-081-place-03076
         residents:
           status: available
           value: 85113
           unit: count
-          evidence: *a20
+          evidence: *a30
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a20
+          evidence: *a30
         levies:
           - id: al-city-03076
             component: city
@@ -2116,66 +2857,31 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-081-place-55440
         residents:
           status: available
           value: 52
           unit: count
-          evidence: *a20
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a20
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 750
-          unit: USD/year
-          evidence: *a20
-        levies:
-          - id: al-city-55440
-            component: city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              kind: gross-wages
-              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            evidence: *a16
-            annualTaxAtBenchmark:
-              status: available
-              value: 750
-              unit: USD/year
-              evidence: *a16
-            effectivePercentOfGross:
-              status: available
-              value: 1
-              unit: percent
-              evidence: *a18
-      - id: al-county-081-place-57048
-        residents:
-          status: available
-          value: 35765
-          unit: count
-          evidence: &a21
+          evidence: &a32
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -2191,12 +2897,81 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
+        levies:
+          - id: al-city-55440
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: &a33
+              sources:
+                - p4-sc-al-notasulga
+                - p4-sc-local-method
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
+            annualTaxAtBenchmark:
+              status: available
+              value: 750
+              unit: USD/year
+              evidence: *a33
+            effectivePercentOfGross:
+              status: available
+              value: 1
+              unit: percent
+              evidence: &a35
+                sources:
+                  - p4-sc-al-notasulga
+                  - p4-sc-local-method
+                vintage: "2026"
+                basis: derived
+                estimated: true
+                derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 750 / gross 75000 × 100.'
+      - id: al-county-081-place-57048
+        residents:
+          status: available
+          value: 35765
+          unit: count
+          evidence: *a32
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a32
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 750
+          unit: USD/year
+          evidence: *a32
         levies:
           - id: al-city-57048
             component: city
@@ -2207,7 +2982,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a22
+            evidence: &a34
               sources:
                 - p4-sc-al-opelika
                 - p4-sc-local-method
@@ -2215,19 +2990,20 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a22
+              evidence: *a34
             effectivePercentOfGross:
               status: available
               value: 1
@@ -2240,65 +3016,65 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  750 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 750 / gross 75000 × 100.'
       - id: al-county-081-remainder
         residents:
           status: available
           value: 68951
           unit: count
-          evidence: *a21
+          evidence: *a32
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         levies: []
       - id: al-county-083-remainder
         residents:
           status: available
           value: 122928
           unit: count
-          evidence: *a21
+          evidence: *a32
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         levies: []
       - id: al-county-085-place-51520
         residents:
           status: available
           value: 748
           unit: count
-          evidence: *a21
+          evidence: *a32
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         levies:
           - id: al-city-51520
             component: city
@@ -2309,108 +3085,58 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a16
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-085-remainder
         residents:
           status: available
           value: 8611
           unit: count
-          evidence: *a21
+          evidence: *a32
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         levies: []
       - id: al-county-087-place-55440
         residents:
           status: available
           value: 824
           unit: count
-          evidence: *a21
+          evidence: *a32
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a21
+          evidence: *a32
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a21
-        levies:
-          - id: al-city-55440
-            component: city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              kind: gross-wages
-              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            evidence: &a23
-              sources:
-                - p4-sc-al-local-league
-                - p4-sc-local-method
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
-            annualTaxAtBenchmark:
-              status: available
-              value: 750
-              unit: USD/year
-              evidence: *a23
-            effectivePercentOfGross:
-              status: available
-              value: 1
-              unit: percent
-              evidence: *a18
-      - id: al-county-087-place-70128
-        residents:
-          status: available
-          value: 356
-          unit: count
-          evidence: *a21
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a21
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 750
-          unit: USD/year
-          evidence: &a24
+          evidence: &a36
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -2423,6 +3149,43 @@ localIncome:
               area's period local dollars / gross × 100 by residents / state total. County and city each
               include their assigned district levies once; Basic is their sum.
         levies:
+          - id: al-city-55440
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a33
+            annualTaxAtBenchmark:
+              status: available
+              value: 750
+              unit: USD/year
+              evidence: *a33
+            effectivePercentOfGross:
+              status: available
+              value: 1
+              unit: percent
+              evidence: *a35
+      - id: al-county-087-place-70128
+        residents:
+          status: available
+          value: 356
+          unit: count
+          evidence: *a36
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a36
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 750
+          unit: USD/year
+          evidence: *a36
+        levies:
           - id: al-city-70128
             component: city
             onlyAboveBenchmark: false
@@ -2432,33 +3195,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-087-place-77304
         residents:
           status: available
           value: 8644
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         levies:
           - id: al-city-77304
             component: city
@@ -2469,33 +3232,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a7
+            evidence: *a16
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a7
+              evidence: *a16
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a8
+              evidence: *a17
       - id: al-county-087-remainder
         residents:
           status: available
           value: 8308
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         levies:
           - id: al-county-087
             component: county
@@ -2506,7 +3269,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a25
+            evidence: &a37
               sources:
                 - p4-sc-al-macon
                 - p4-sc-local-method
@@ -2514,19 +3277,20 @@ localIncome:
               basis: derived
               estimated: true
               derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a25
+              evidence: *a37
             effectivePercentOfGross:
               status: available
               value: 1
@@ -2539,65 +3303,65 @@ localIncome:
                 basis: derived
                 estimated: true
                 derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  750 / gross 75000 × 100.'
+                  League survey is uncertified; updated official Opelika/Irondale forms override it.
+                  Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1%
+                  confirmed by town withholding form (scan transcribed). County Macon applies outside
+                  Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                  annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                  these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                  [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                  at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                  statutory rounding. Period liability 750 / gross 75000 × 100.'
       - id: al-county-089-remainder
         residents:
           status: available
           value: 433516
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         levies: []
       - id: al-county-091-remainder
         residents:
           status: available
           value: 18311
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         levies: []
       - id: al-county-093-place-04852
         residents:
           status: available
           value: 1054
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a24
+          evidence: *a36
         levies:
           - id: al-city-04852
             component: city
@@ -2608,33 +3372,52 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a25
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a25
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-place-09424
         residents:
           status: available
           value: 838
           unit: count
-          evidence: *a24
+          evidence: *a36
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a24
+          evidence: &a38
+            sources:
+              - p4-sc-al-irondale
+              - p4-sc-al-local-league
+              - p4-sc-al-macon
+              - p4-sc-al-notasulga
+              - p4-sc-al-opelika
+              - p4-sc-al-population
+              - p4-sc-al-town-rates
+              - p4-sc-local-method
+            vintage: 2019; 2024; 2025; 2026
+            basis: derived
+            estimated: true
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a24
+          evidence: *a38
         levies:
           - id: al-city-09424
             component: city
@@ -2645,50 +3428,49 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: &a39
+              sources:
+                - p4-sc-al-local-league
+                - p4-sc-local-method
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1%
+                and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by
+                town withholding form (scan transcribed). County Macon applies outside
+                Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because
+                annexation blocks are unavailable. Assume remaining areas have no levy based on inventory;
+                these are inferred zeros, not a statewide prohibition. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-place-32224
         residents:
           status: available
           value: 2136
           unit: count
-          evidence: *a24
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a26
-            sources:
-              - p4-sc-al-irondale
-              - p4-sc-al-local-league
-              - p4-sc-al-macon
-              - p4-sc-al-opelika
-              - p4-sc-al-population
-              - p4-sc-local-method
-            vintage: 2019; 2024; 2025; 2026
-            basis: derived
-            estimated: true
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies:
           - id: al-city-32224
             component: city
@@ -2699,33 +3481,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-place-32560
         residents:
           status: available
           value: 1465
           unit: count
-          evidence: *a26
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies:
           - id: al-city-32560
             component: city
@@ -2736,33 +3518,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-place-32704
         residents:
           status: available
           value: 54
           unit: count
-          evidence: *a26
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies:
           - id: al-city-32704
             component: city
@@ -2773,33 +3555,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-place-32848
         residents:
           status: available
           value: 6769
           unit: count
-          evidence: *a26
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies:
           - id: al-city-32848
             component: city
@@ -2810,209 +3592,196 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-093-remainder
         residents:
           status: available
           value: 16781
           unit: count
-          evidence: *a26
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies: []
       - id: al-county-095-remainder
         residents:
           status: available
           value: 103537
           unit: count
-          evidence: *a26
+          evidence: *a38
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a38
         levies: []
       - id: al-county-097-remainder
         residents:
           status: available
           value: 411658
           unit: count
-          evidence: *a26
+          evidence: &a40
+            sources:
+              - p4-sc-al-irondale
+              - p4-sc-al-local-league
+              - p4-sc-al-macon
+              - p4-sc-al-notasulga
+              - p4-sc-al-opelika
+              - p4-sc-al-population
+              - p4-sc-al-town-rates
+              - p4-sc-local-method
+            vintage: 2019; 2024; 2025; 2026
+            basis: derived
+            estimated: true
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a26
+          evidence: *a40
         levies: []
       - id: al-county-099-remainder
         residents:
           status: available
           value: 18965
           unit: count
-          evidence: &a27
-            sources:
-              - p4-sc-al-irondale
-              - p4-sc-al-local-league
-              - p4-sc-al-macon
-              - p4-sc-al-opelika
-              - p4-sc-al-population
-              - p4-sc-local-method
-            vintage: 2019; 2024; 2025; 2026
-            basis: derived
-            estimated: true
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         levies: []
       - id: al-county-101-remainder
         residents:
           status: available
           value: 225891
           unit: count
-          evidence: *a27
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         levies: []
       - id: al-county-103-remainder
         residents:
           status: available
           value: 126483
           unit: count
-          evidence: *a27
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         levies: []
       - id: al-county-105-remainder
         residents:
           status: available
           value: 7425
           unit: count
-          evidence: *a27
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         levies: []
       - id: al-county-107-remainder
         residents:
           status: available
           value: 18221
           unit: count
-          evidence: *a27
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         levies: []
       - id: al-county-109-remainder
         residents:
           status: available
           value: 33688
           unit: count
-          evidence: *a27
+          evidence: *a40
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
+          evidence: *a40
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a27
-        levies: []
-      - id: al-county-111-remainder
-        residents:
-          status: available
-          value: 23163
-          unit: count
-          evidence: *a27
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a27
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: &a28
+          evidence: &a41
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -3025,39 +3794,56 @@ localIncome:
               area's period local dollars / gross × 100 by residents / state total. County and city each
               include their assigned district levies once; Basic is their sum.
         levies: []
+      - id: al-county-111-remainder
+        residents:
+          status: available
+          value: 23163
+          unit: count
+          evidence: *a41
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a41
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a41
+        levies: []
       - id: al-county-113-remainder
         residents:
           status: available
           value: 58898
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         levies: []
       - id: al-county-115-place-41968
         residents:
           status: available
           value: 2185
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         levies:
           - id: al-city-41968
             component: city
@@ -3068,50 +3854,50 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-115-remainder
         residents:
           status: available
           value: 96021
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         levies: []
       - id: al-county-117-place-07000
         residents:
           status: available
           value: 1949
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         levies:
           - id: al-city-07000
             component: city
@@ -3122,33 +3908,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a23
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a23
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a18
+              evidence: *a27
       - id: al-county-117-place-41968
         residents:
           status: available
           value: 109
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a28
+          evidence: *a41
         levies:
           - id: al-city-41968
             component: city
@@ -3159,213 +3945,169 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a29
-              sources:
-                - p4-sc-al-local-league
-                - p4-sc-local-method
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.
-                Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                worksheet for other timing or statutory rounding.'
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a29
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: &a32
-                sources:
-                  - p4-sc-al-local-league
-                  - p4-sc-local-method
-                vintage: "2026"
-                basis: derived
-                estimated: true
-                derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton
-                  and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified
-                  zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019
-                  boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining
-                  areas have no levy based on inventory; these are inferred zeros, not a statewide
-                  prohibition. Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual
-                  fixed 0, subtract nonrefundable credit 0, floor at zero; multiply 365/365 for uniform
-                  benchmark wages. Use a worksheet for other timing or statutory rounding. Period liability
-                  750 / gross 75000 × 100.'
+              evidence: *a27
       - id: al-county-117-remainder
         residents:
           status: available
           value: 236494
           unit: count
-          evidence: *a28
+          evidence: *a41
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: &a42
+            sources:
+              - p4-sc-al-irondale
+              - p4-sc-al-local-league
+              - p4-sc-al-macon
+              - p4-sc-al-notasulga
+              - p4-sc-al-opelika
+              - p4-sc-al-population
+              - p4-sc-al-town-rates
+              - p4-sc-local-method
+            vintage: 2019; 2024; 2025; 2026
+            basis: derived
+            estimated: true
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a28
+          evidence: *a42
         levies: []
       - id: al-county-119-remainder
         residents:
           status: available
           value: 11588
           unit: count
-          evidence: *a28
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: &a30
-            sources:
-              - p4-sc-al-irondale
-              - p4-sc-al-local-league
-              - p4-sc-al-macon
-              - p4-sc-al-opelika
-              - p4-sc-al-population
-              - p4-sc-local-method
-            vintage: 2019; 2024; 2025; 2026
-            basis: derived
-            estimated: true
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              5193088. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-121-remainder
         residents:
           status: available
           value: 81603
           unit: count
-          evidence: *a30
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-123-remainder
         residents:
           status: available
           value: 40953
           unit: count
-          evidence: *a30
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-125-remainder
         residents:
           status: available
           value: 241368
           unit: count
-          evidence: *a30
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-127-remainder
         residents:
           status: available
           value: 65140
           unit: count
-          evidence: *a30
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-129-remainder
         residents:
           status: available
           value: 14822
           unit: count
-          evidence: *a30
+          evidence: *a42
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a30
+          evidence: *a42
         levies: []
       - id: al-county-131-remainder
         residents:
           status: available
           value: 9666
           unit: count
-          evidence: *a30
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a30
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 0
-          unit: USD/year
-          evidence: *a30
-        levies: []
-      - id: al-county-133-place-32704
-        residents:
-          status: available
-          value: 4249
-          unit: count
-          evidence: &a31
+          evidence: &a43
             sources:
               - p4-sc-al-irondale
               - p4-sc-al-local-league
               - p4-sc-al-macon
+              - p4-sc-al-notasulga
               - p4-sc-al-opelika
               - p4-sc-al-population
+              - p4-sc-al-town-rates
               - p4-sc-local-method
             vintage: 2019; 2024; 2025; 2026
             basis: derived
@@ -3381,12 +4123,29 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a43
+        levies: []
+      - id: al-county-133-place-32704
+        residents:
+          status: available
+          value: 4249
+          unit: count
+          evidence: *a43
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a43
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
         levies:
           - id: al-city-32704
             component: city
@@ -3397,33 +4156,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a29
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a29
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a32
+              evidence: *a27
       - id: al-county-133-place-44800
         residents:
           status: available
           value: 636
           unit: count
-          evidence: *a31
+          evidence: *a43
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
         cityAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
         levies:
           - id: al-city-44800
             component: city
@@ -3434,33 +4193,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a29
+            evidence: *a39
             annualTaxAtBenchmark:
               status: available
               value: 750
               unit: USD/year
-              evidence: *a29
+              evidence: *a39
             effectivePercentOfGross:
               status: available
               value: 1
               unit: percent
-              evidence: *a32
+              evidence: *a27
       - id: al-county-133-remainder
         residents:
           status: available
           value: 18944
           unit: count
-          evidence: *a31
+          evidence: *a43
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a31
+          evidence: *a43
         levies: []
 sales:
   stateRate:
@@ -3499,7 +4258,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence: &a33
+    evidence: &a44
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -4085,13 +4844,13 @@ sales:
       status: available
       value: 0.04
       unit: fraction
-      evidence: *a33
+      evidence: *a44
 housing:
   medianOwnerValue:
     status: available
     value: 246500
     unit: USD
-    evidence: &a34
+    evidence: &a45
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -4114,17 +4873,17 @@ housing:
     status: available
     value: 1614295100
     unit: USD/year
-    evidence: *a34
+    evidence: *a45
   aggregateOwnerValue:
     status: available
     value: 440335190100
     unit: USD
-    evidence: *a34
+    evidence: *a45
   monthlyGrossRent:
     status: available
     value: 1121
     unit: USD/month
-    evidence: *a34
+    evidence: *a45
 driving:
   milesPerDriver:
     status: available

@@ -1,0 +1,389 @@
+Title: CITY OF FORDSVTLLE, KENTUCKY
+URL: https://web.sos.ky.gov/occupationaltaxes/233-1101.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 1a5419cbf85b616bf071cd7cb59a76c86512aa52bc85b115a45bd2e17298ff5d
+Publication date modified: 2022-02-18
+PDF pages: 1-5 of 11
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 11 ---
+
+CITY OF FORDSVTLLE, KENTUCKY
+ORDINANCE N0.21.2
+Arv onotruarucE RELATTNG To THE tMposrroN AND ADMrNrsrRATroN oF AN occupATroNAL LrcENsE
+REQUIREMENT AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS WITH OCCUPATIONS AND
+pRoFEsstoNs wtrHlN rxe Ctry or Fonosvtt_tr, Krrutucxv.
+WHEREAS, the Fordsville city commission deems
+occupational license taxes on persons witlr occupations and
+and
+it necessary and desirable to impose
+professions within the City of Fordsville,
+NOW THEREFORE, be it ordained by the city commission of the City of Fordsville, Kentucky as
+follows:
+Section:
+1.
+2
+3
+4
+5
+6
+7
+8
+9
+10
+1.1,
+L2
+13
+Section 1-Definitions
+Defin itions
+Occupational License Tax payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Ad m i n istrative Provisions
+lnformation to Remain Confidential
+Penalties
+Severability
+Effective Date
+As used in this ordirtance, the following terms and their derivatives shall have the following
+meanings unless the context clearly indicates that a different meaning is intended:
+(1) "Business entity" means each separate corporation, limited liability company, business
+development corporation, partnership, limited partnership, registered limited liability partnership,
+sole proprietorship, associatiott, joint stock company, receivership, trust, professional service
+organization, or other legal entity through which business is conducted;
+(21 "Business" means any enterprise, activity, trade, occupation, profession, or undertaking of
+any nature conducted for gain or profit. "Business" shall not include the usual activities of board
+trade, chambers of commerce, tracle associations, or unions, or other associations performing
+services usually performed by trade associations or unions. "Business" shall not include funds,
+foundations, corporations, or associations organized and operated for the exclusive and sole purpose
+of religious, charitable, scientific, literary, educational, civic or fraternal purposes, where no part of
+I
+
+--- PDF page 2 of 11 ---
+
+the earnings, incomes, or receipts of such unit, group, or association, inures to the benefit of any
+private shareholder or other person.
+(3) "City" means the city of Fordsville, Kentucky.
+(4) "Compensation" means wages, salaries, commissions, or any other form of remuneration paid
+or payable by an employer for services performed by an employee, which are required to be reported
+for federal income tax purposes and adjusted as follows:
+(a) lnclude any amounts contributed by an employee to any retirement, profit sharing, or
+deferred compensation plan, which are deferred for federal income tax purposes under a salary
+reduction agreement or similar arrangement, including but not limited to salary reduction
+arrangements under Section 401(a), 401(k), 402(e),403(a), 403(b), 408,41.4(h), or 457 of the tnternal
+Revenue Code; and
+(b) lnclude any amounts contributed by an employee to any welfare benefit, fringe
+benefit, or other benefit plan made by salary reduction or other payment method which permits
+employees to elect to reduce federal taxable compensation under the lnternal Revenue Code,
+including but not limited to Sections 125 and t32of the lnternal Revenue Code.
+(5) "Conclusion of the federal audit" means the date that the adjustments made by the lnternal
+Revenue Service to net income as reported on the business entity's federal income tax return become
+final and unappealable;
+(6) "Final determination of the federal audit" means the revenue agent's report or other
+documents reflectingthe final and unappealable adjustments made bythe lnternal Revenue Service.
+(7) "Fiscal year" means an accounting period of LZ months ending on the last day of any month
+other than December;
+(8) "Employee" means any person who renders services to another person or any business entity
+for compensation, including an officer of a corporation and any officer, employee, or elected official
+of the United States, a state, or any political subdivision of a state, or any agency of instrumentality of
+arly one (1) or more of the above. A person classified as an independent contractor under the lnternal
+Revenue Code shall not be considered an employee.
+(9) "Employer" means the person or entity for whom an individual performs or performed any
+service, of whatever nature, as the employee of such person, except that:
+(a) if the person or entity for whom the individual performs or performed the services
+does not have control of the payment of the wages for such services, the term "employer" means the
+person or entity having control of the payment of such wages, and
+(b) in the case of a person or entity paying wages on behalf of a nonresident alien
+individual, foreign partnership, or foreign corporation, not engaged in trade or business within the
+2
+
+--- PDF page 3 of 11 ---
+
+United States, the term "employer" means such person or entity;
+(10) "lnternal Revenue Code" means the lnternal Revenue Code in effect on
+and any amendments made subsequent to that date;
+(11) "Net profit" means gross income as defined in Section 61 of the lnternal
+all the deductions from gross income allowed by Chapter l- of the lnternal
+adjusted as follows:
+December 3L,2020,
+Revenue Code minus
+Revenue Code, and
+any amount of income and expenses passed through separately as required by
+Code to an owner of a business entity that is a pass-through entity for federal
+(a) lnclude any amount claimed as a deduction for state tax or local tax which is
+computed, in whole or in part, by reference to gross or net income and which is paid or accrued to
+any state of the United States, local taxing authority in a state, the District of Columbia, the
+Commonwealth of Puerto Rico, any territory or possession of the United States, or any foreign
+country or political subdivision thereof;
+(b) lnclude any amount claimed as a deduction that directly or indirectly is allocable to
+income which is either exempt from taxation or otherwise not taxed;
+(c) lnclude any amount claimed as a net operating loss carryback or carryforward allowed
+under Section 172 of the lnternal Revenue Code;
+(d) lnclude
+the lnternal Revenue
+tax purposes; and
+(e) Exclude any amount of income that is exempt from state taxation by the Kentucky
+constitution, or the Constitution and statutory laws of the United states;
+(12) "Person" shall mean every natural person, whether a resident or non-resident of the city.
+Whenever the word "person" is used in a clause prescribing and imposing a penalty in the nature of a
+fine or imprisonment, the word, as applied to a partnership or other form of unincorporated
+enterprise, shall mean the partners or members thereof, and as applied to corporations, shall mean
+the officers and directors thereof;
+(13) "Return" or "Report" means any properly completed and, if required, signed form, statement,
+certification, declaration, or any other document permitted or required to be submitted or filed with
+the city;
+(14) "Sales Revenue" means receipts from the sale, lease, or rental of goods, services, or property;
+(15) "Tax district" means any city of the first to fifth class, county, urban county, charter county,
+consolidated local government, school district, special taxing district, or any other statutorily created
+entity with the authority to levy net profits, gross receipts, or occupational license taxes;
+(16) "Taxable net profit" in case of a business entity having payroll or sales revenue only within the
+3
+
+--- PDF page 4 of 11 ---
+
+city means net profit as defined in subsection (11)of this section;
+(17) "Taxable net profit" in case of a business entity having payroll or sales revenue both within
+and without a the city means net profit as defined in subsection (11) of this section, and as
+apportioned under Section (a) of this Ordinance; and
+(18) "Taxable year" means the calendar year or fiscal year ending during the calendar year, upon
+the basis of which net income is computed.
+Section 2 - Occupational License Tax Payment Required
+(1) Except as provided in subsection (2) of this section, any person or business entity engaged in
+an occupation or profession that is required to make a filing with the lnternal Revenue Service or the
+Kentucky Revenue Cabinet shall be required to file and pay to the city an occupational license tax for
+the privilege of engaging in such activities within the city. The occupational license tax shall be
+measured by 1.25% of all wages and compensation paid or payable in the city for work done or
+services performed or rendered in the city by every resident and nonresident who is an employee.
+(2) The occupational license tax imposed in this section shall not apply to the following persons:
+(a) Any compensation received by members of the Kentucky National Guard for active
+duty training, unit training assemblies, and annual field training;
+(b) Any compensation received by precinct workers for election training or work at
+election booths in state, county, and local primary, regular, or special elections;
+(c) Any profits, earnings, or distributions of an investment fund which would qualify under
+h8l--13"$.20*/5il to ll$l_t:"Cf,{ to the extent any profits, earnings, or distributions would not be
+taxable to an individual investor.
+(d) Any company providing multichannel video programming services or communications
+services as defined in !{Ji$*}j-b,F_0.?- lf only a portion of an entity's business is providing multichannel
+video programming services or communications services including products or services that are
+related to and provided in support of the multichannel video programming services or
+communications services, this exclusion applies only to that portion of the business that provides
+multichannel video programming services or communications services including products or services
+that are related to and provided in support of the multichannel video programming services or
+communications services.
+Section 3-Apportionment
+(1) When compensation is paid or payable for work done or services performed or rendered by
+an employee, both within and without the city, the license tax shall be measured by that part of the
+compensation paid or payable as a result of work done or service performed or rendered within the
+city. The license tax shall be computed by obtaining the percentage which the compensation for work
+
+--- PDF page 5 of 11 ---
+
+performed or services rendered within the city bears to the total wages and compensation paid or
+pa\lable. ln order for the city to verify the accuracr/ of a taxpayer's reported percentages under this
+subsection, the taxpayer shall maintain adequate records.
+(2) All partnerships, S corporations, and all other entities wlrere income is "passed through" to
+the owners are subject to this ordinance. The occupational license tax imposed in this ordinance is
+assessed against income before it is "passed through" these entities to the owners.
+(3) lf any business entity dissolves, ceases to operate, or withdraws from the city during any
+taxable year, or if any business entity in any manner surrenders or loses its charter during any taxable
+year, the dissolution, cessation of business, withdrawal, or loss or surrender of charter shall not
+defeat the filing of returns and the assessment and collection of any occupational license tax for the
+period of that taxable year during which the business entity had business activity in the city
+(4) lf a business entity makes, or is required to make, a federal income tax return, the
+occupational license tax shall be computed for the purposes of this ordinance on the basis of the
+same calendar or fiscal year required by the federal government, and shall employ the same methods
+of accounting required for federal income tax purposes.
+Section 4-Employers to Withhold
+(1) Every employer making payment of compensation to an employee shall deduct and withhold
+from the compensation an occupational license tax calculated under Section (3) of this ordinance.
+Amounts withheld shall be paid to the city in accordance with this section.
+(2) Every employer required to deduct and withhold tax under this section shall, for the quarter
+ending after January 1 and for each quarter ending thereafter, on or before the end of the month
+following the close of each quarter, make a return and report to the city, and pay to the city, the tax
+required to be withheld under this section, unless the employer is permitted or required to report
+within a reasonable time after some other period as determined by the city.
+(3) Every employer who fails to withhold or pay to the city any sums required by this ordinance to
+be withheld and paid shall be personally and individually liable to the city for any sum or sums
+withheld or required to be withheld in accordance with the provisions of this section.
+(4) The city shall have a lien upon all the property of any employer who fails to withhold or pay
+over to the city sums required to be withheld under this section. lf the employer withholds, but fails
+to pay the amounts withheld to the city, the lien shall commence as of the date the amounts
+withheld were required to be paid to the city. lf the employer fails to withhold, the lien shall
+commence at the time the liability of the employer is assessed by the city.
+(5) Every employer required to deduct and withhold tax under this section shall annually on or
+before February 28 of each year complete and file on a form furnished or approved by the city a
+reconciliation of the occupational license tax withheld where compensation is paid or payable to
+employees. Either copies of federal forms W-2 and W-3, transmittal of wage and tax statements, or a
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF FORDSVILLE, KENTUCKY
+ORDINANCE NO. 21-2
+AN ORDINANCE RELATING TO THE IMPOSITION AND ADMINISTRATION OF AN OCCUPATIONAL LICENSE
+REQUIREMENT AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS WITH OCCUPATIONS AND
+PROFESSIONS WITHIN THE CITY OF FORDSVILLE, KENTUCKY.
+occupational license taxes on persons with occupations and professions within the City of Fordsville,
+and
+follows:
+Section:
+1
+Definitions
+Occupational License Tax Payment Required
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Severability
+Effective Date
+13
+Section 1-Definitions
+As used in this ordinance, the following terms and their derivatives shall have the following
+(1)
+sole proprietorship, association, joint stock company, receivership, trust, professional service
+organization, or other legal entity through which business is conducted;
+any nature conducted for gain or profit. "Business" shall not include the usual activities of board
+services usually performed by trade associations or unions. "Business" shall not include funds,
+foundations, corporations, or associations organized and operated for the exclusive and sole purpose
+the earnings, incomes, or receipts of such unit, group, or association, inures to the benefit of any
+private shareholder or other person.
+"City" means the city of Fordsville, Kentucky.
+(3)
+(4)
+or payable by an employer for services performed by an employee, which are required to be reported
+for federal income tax purposes and adjusted as follows:
+(a)
+Include any amounts contributed by an employee to any retirement, profit sharing, or
+deferred compensation plan, which are deferred for federal income tax purposes under a salary
+reduction agreement or similar arrangement, including but not limited to salary reduction
+arrangements under Section 401(a), 401(k), 402(e), 403(a), 403(b), 408, 414(h), or 457 of the Internal
+Revenue Code; and
+(b)
+benefit, or other benefit plan made by salary reduction or other payment method which permits
+employees to elect to reduce federal taxable compensation under the Internal Revenue Code,
+including but not limited to Sections 125 and 132 of the Internal Revenue Code;
+(5)
+"Conclusion of the federal audit" means the date that the adjustments made by the Internal
+Revenue Service to net income as reported on the business entity's federal income tax return become
+final and unappealable;
+(6)
+"Final determination of the federal audit" means the revenue agent's report or other
+documents reflecting the final and unappealable adjustments made by the Internal Revenue Service.
+(7)
+"Fiscal year" means an accounting period of 12 months ending on the last day of any month
+other than December;
+for compensation, including an officer of a corporation and any officer, employee, or elected official
+of the United States, a state, or any political subdivision of a state, or any agency of instrumentality of
+any one (1) or more of the above. A person classified as an independent contractor under the Internal
+Revenue Code shall not be considered an employee.
+(9)
+"Employer" means the person or entity for whom an individual performs or performed any
+service, of whatever nature, as the employee of such person, except that:
+{a]
+does not have control of the payment of the wages for such services, the term "employer" means the
+person or entity having control of the payment of such wages, and
+(b)
+in the case of a person or entity paying wages on behalf of a nonresident alien
+individual, foreign partnership, or foreign corporation, not engaged in trade or business within the
+United States, the term "employer" means such person or entity;
+and any amendments made subsequent to that date;
+(11)
+all the deductions from gross income allowed by Chapter 1 of the Internal Revenue Code, and
+adjusted as follows:
+(a)
+computed, in whole or in part, by reference to gross or net income and which is paid or accrued to
+any state of the United States, local taxing authority in a state, the District of Columbia, the
+Commonwealth of Puerto Rico, any territory or possession of the United States, or any foreign
+country or political subdivision thereof;
+(c)
+under Section 172 of the Internal Revenue Code;
+(d)
+the Internal Revenue Code to an owner of a business entity that is a pass-through entity for federal
+tax purposes; and
+(e)
+Exclude any amount of income that is exempt from state taxation by the Kentucky
+Constitution, or the Constitution and statutory laws of the United States;
+(12)
+Whenever the word "person" is used in a clause prescribing and imposing a penalty in the nature of a
+fine or imprisonment, the word, as applied to a partnership or other form of unincorporated
+enterprise, shall mean the partners or members thereof, and as applied to corporations, shall mean
+the officers and directors thereof;
+certification, declaration, or any other document permitted or required to be submitted or filed with
+the city;
+consolidated local government, school district, special taxing district, or any other statutorily created
+(16)
+"Taxable net profit" in case of a business entity having payroll or sales revenue only within the
+(17)
+and without a the city means net profit as defined in subsection (11) of this section, and as
+apportioned under Section (4) of this Ordinance; and
+(18)
+the basis of which net income is computed.
+(1)
+Except as provided in subsection (2) of this section, any person or business entity engaged in
+an occupation or profession that is required to make a filing with the Internal Revenue Service or the
+Kentucky Revenue Cabinet shall be required to file and pay to the city an occupational license tax for
+the privilege of engaging in such activities within the city. The occupational license tax shall be
+measured by 1.25% of all wages and compensation paid or payable in the city for work done or
+services performed or rendered in the city by every resident and nonresident who is an employee.
+(2)
+The occupational license tax imposed in this section shall not apply to the following persons:
+duty training, unit training assemblies, and annual field training;
+(b)
+Any compensation received by precinct workers for election training or work at
+(c)
+KRS 154.20-250 to 154.20-284 to the extent any profits, earnings, or distributions would not be
+taxable to an individual investor.
+(d)
+services as defined in KRS 136.602. If only a portion of an entity's business is providing multichannel
+video programming services or communications services including products or services that are
+related to and provided in support of the multichannel video programming services or
+communications services, this exclusion applies only to that portion of the business that provides
+multichannel video programming services or communications services including products or services
+that are related to and provided in support of the multichannel video programming services or
+communications services.
+Section 3-Apportionment
+(1)
+When compensation is paid or payable for work done or services performed or rendered by
+an employee, both within and without the city, the license tax shall be measured by that part of the
+compensation paid or payable as a result of work done or service performed or rendered within the
+city. The license tax shall be computed by obtaining the percentage which the compensation for work
+performed or services rendered within the city bears to the total wages and compensation paid or
+(2)
+All partnerships, S corporations, and all other entities where income is "passed through" to
+the owners are subject to this ordinance. The occupational license tax imposed in this ordinance is
+(3)
+If any business entity dissolves, ceases to operate, or withdraws from the city during any
+taxable year, or if any business entity in any manner surrenders or loses its charter during any taxable
+year, the dissolution, cessation of business, withdrawal, or loss or surrender of charter shall not
+defeat the filing of returns and the assessment and collection of any occupational license tax for the
+period of that taxable year during which the business entity had business activity in the city
+(4)
+If a business entity makes, or is required to make, a federal income tax return, the
+occupational license tax shall be computed for the purposes of this ordinance on the basis of the
+same calendar or fiscal year required by the federal government, and shall employ the same methods
+(1)
+Every employer making payment of compensation to an employee shall deduct and withhold
+from the compensation an occupational license tax calculated under Section (3) of this ordinance.
+(2)
+Every employer required to deduct and withhold tax under this section shall, for the quarter
+ending after January 1 and for each quarter ending thereafter, on or before the end of the month
+following the close of each quarter, make a return and report to the city, and pay to the city, the tax
+required to be withheld under this section, unless the employer is permitted or required to report
+Every employer who fails to withhold or pay to the city any sums required by this ordinance to
+be withheld and paid shall be personally and individually liable to the city for any sum or sums
+withheld or required to be withheld in accordance with the provisions of this section.
+The city shall have a lien upon all the property of any employer who fails to withhold or pay
+over to the city sums required to be withheld under this section. If the employer withholds, but fails
+to pay the amounts withheld to the city, the lien shall commence as of the date the amounts
+withheld were required to be paid to the city. If the employer fails to withhold, the lien shall
+Every employer required to deduct and withhold tax under this section shall annually on or
+before February 28 of each year complete and file on a form furnished or approved by the city a
+reconciliation of the occupational license tax withheld where compensation is paid or payable to
+employees. Either copies of federal forms W-2 and W-3, transmittal of wage and tax statements, or a

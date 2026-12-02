@@ -18,6 +18,22 @@
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
     },
+    "p4-sc-al-town-rates": {
+      "label": "October2026 appointed collector withholding return: Beaverton1%, Tarrant0.5%",
+      "publisher": "Neumo municipal tax collector",
+      "url": "https://revds.com/taxpayerpdfs/Alabama/taxpayerforms/Occupational%20Withholding%20Tax/Neumo%20Occupational%20Form.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-sc-al-notasulga": {
+      "label": "Town quarterly withholding return, 1% of wages",
+      "publisher": "Town of Notasulga",
+      "url": "https://storage.googleapis.com/wzukusers/user-24161431/documents/5aa2991d557daNgtDpQD/OCCUPATION%20LICENSE%20FEE%20FORM.pdf",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
     "p4-sc-al-local-league": {
       "label": "Uncertified municipal occupational-tax survey; secondary fallback",
       "publisher": "Alabama League of Municipalities",
@@ -69,6 +85,16 @@
       "source": "p4-sc-local-method",
       "path": "../../../../docs/verification/2026/sources/p4-sc-local-method.txt",
       "sha256": "041cf60fb821472c312bc0d4e3f4617124b4d36b01ef98f44bdee593b68ced32"
+    },
+    {
+      "source": "p4-sc-al-town-rates",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-town-rates.txt",
+      "sha256": "a80e829628b8bef4282407b0063bb1fa62d24bc574c33670d65998433f0a06e4"
+    },
+    {
+      "source": "p4-sc-al-notasulga",
+      "path": "../../../../docs/verification/2026/sources/p4-sc-al-notasulga.txt",
+      "sha256": "40bdf7ea7fd03b94d7975bc500716e054bc6f84e860bab6684fa81b3d78ac141"
     },
     {
       "source": "p4-sc-al-local-league",
@@ -668,6 +694,12 @@
           "source": "p4-sc-al-population",
           "residents": 4906,
           "areaIds": ["al-county-073-place-48376"]
+        },
+        {
+          "id": "al-place-74976",
+          "source": "p4-sc-al-population",
+          "residents": 5639,
+          "areaIds": ["al-county-073-place-74976"]
         }
       ],
       "areas": [
@@ -694,6 +726,10 @@
         {
           "id": "al-county-073-place-48376",
           "levyKeys": ["al-city-48376"]
+        },
+        {
+          "id": "al-county-073-place-74976",
+          "levyKeys": ["al-city-74976"]
         },
         {
           "id": "al-county-073-remainder",
@@ -1289,7 +1325,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1318,7 +1354,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1347,7 +1383,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1376,7 +1412,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1405,7 +1441,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1434,7 +1470,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1463,7 +1499,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1492,7 +1528,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1521,7 +1557,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1550,7 +1586,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1579,7 +1615,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1608,7 +1644,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1637,7 +1673,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1649,10 +1685,10 @@
       }
     },
     {
-      "key": "al-city-04948",
-      "id": "al-city-04948",
+      "key": "al-city-74976",
+      "id": "al-city-74976",
       "component": "city",
-      "source": "p4-sc-al-local-league",
+      "source": "p4-sc-al-town-rates",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "gross-wages",
@@ -1666,7 +1702,36 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.005
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "al-city-04948",
+      "id": "al-city-04948",
+      "component": "city",
+      "source": "p4-sc-al-town-rates",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1695,7 +1760,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1724,7 +1789,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1739,7 +1804,7 @@
       "key": "al-city-55440",
       "id": "al-city-55440",
       "component": "city",
-      "source": "p4-sc-al-local-league",
+      "source": "p4-sc-al-notasulga",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "gross-wages",
@@ -1753,7 +1818,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1782,7 +1847,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1811,7 +1876,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1840,7 +1905,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1869,7 +1934,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1898,7 +1963,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1927,7 +1992,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1956,7 +2021,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -1985,7 +2050,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -2014,7 +2079,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -2043,7 +2108,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -2072,7 +2137,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,
@@ -2101,7 +2166,7 @@
         "kind": "schedule",
         "baseAtBenchmark": 75000,
         "baseSource": "p4-sc-local-method",
-        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton and Notasulga have no sourced rate: impute the common survey 1% rather than claim a verified zero. County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: League survey is uncertified; updated official Opelika/Irondale forms override it. Beaverton1% and Tarrant0.5% confirmed by appointed collector October2026 return; Notasulga1% confirmed by town withholding form (scan transcribed). County Macon applies outside Tuskegee/Shorter/Notasulga; approximate June 2019 boundaries with 2025 place parts because annexation blocks are unavailable. Assume remaining areas have no levy based on inventory; these are inferred zeros, not a statewide prohibition.",
         "brackets": [
           {
             "from": 0,

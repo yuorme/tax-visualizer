@@ -1,0 +1,130 @@
+Title: p4-sc-ky-city-flemingsburg
+URL: https://web.sos.ky.gov/occupationaltaxes/61-174.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 5f6c27e799c509a3bc2bc225b63dda4da27657c0009362707046b39b4466777b
+Publication date modified: 2012-12-05
+PDF pages: 1-5 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 18 ---
+
+
+
+--- PDF page 2 of 18 ---
+
+
+
+--- PDF page 3 of 18 ---
+
+
+
+--- PDF page 4 of 18 ---
+
+
+
+--- PDF page 5 of 18 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+CITY OF FLEMINGSBURG, KENTUCKY
+ORDINANCE NO. 12-07-1
+AN ORDINANCE
+RELATING TO THE IMPOSITION
+AND
+AND PAYMENT OF AN OCCUPATIONAL LICENSE TAX BY PERSONS
+AND PROFESSIONS WITHIN THE CITY OF FLEMINGSBURG,
+KENTUCKY.
+67.750 to 67.790, and deems it necessary and desirable that certain changes be made to existing
+ordinances imposing occupational license taxes on persons and business entities conducting
+businesses, occupations and professions within the City of Flemingsburg, so that the assessment and
+payment of Occupational License Taxes can be administered more efficiently.
+KENTUCKY AS FOLLOWS:
+Ordinance No. 12-07-1 is hereby enacted and shall read in full as follows:
+INDEX
+Sections:
+2
+3
+9
+10
+11
+17
+Title
+Definitions
+License Application Required
+Occupational License Tax Payment Required
+Regulatory License Fees for Temporaries
+Payment of Estimated Tax Quarterly
+Apportionment
+Employers to Withhold
+Returns Required
+Extensions
+Refunds
+Federal Audit Provisions
+Administrative Provisions
+Information to Remain Confidential
+Penalties
+Use of Occupational License Tax
+Severability
+Effective Date and Repeal of Previous Ordinances
+SECTION 1: DEFINITIONS
+(3) "City" means the City of Flemingsburg, Kentucky.
+reported for federal income tax purposes and adjusted as follows:
+408, 414(h), or 457 of the Internal Revenue Code; and
+Revenue Code;
+become final and unappealable;
+C
+other than December;
+employee.
+whatever nature, as the employee of such person, except that:
+(a)
+"employer" means the person having control of the payment of such wages, and
+(b)
+business within the United States, the term "employer" means such person;
+terminate;
+Code, and adjusted as follows:
+(a)
+thereof;
+(b)
+to income which is either exempt from taxation or otherwise not taxed;
+(c)
+under Section 172 of the Internal Revenue Code;
+C
+(d)
+entity for federal tax purposes; and
+(e)
+Constitution, or the Constitution and statutory laws of the United States.
+corporations, shall mean the officers and directors thereof,
+with the city;
+(14)
+(15)
+or occupational license taxes;
+the city means net profit as defined in subsection (11) of this section;
+and without the city means net profit as defined in subsection (11) of this section, and as
+apportioned under Section (4) of this Ordinance; and
+(18)
+the basis of which net profit is computed.
+Every person and business entity engaged in any business in the city shall be required to apply for
+and obtain an occupational license from the city before the commencement of business, or in the event
+the license application inaccurate.
+(1)
+Except as provided in subsection (2) of this section, every person or business entity engaged in
+The occupational license tax shall be measured by one percent (1%) of:
+(a)
+employee;
+business entity, or a minimum of seventy-five dollars ($75), whichever is greater.
+or business entities:
+(a)
+loan association whether state or federally chartered;
+(b)
+duty training, unit training assemblies and annual field training;
+(с)
+election booths in state, county, and local primary, regular, or special elections;
+(d)
+profit derived from the non-public service activities apportioned to the city;
+(є)
+manufacturing or trafficking in alcoholic beverages;
+(Đ)
+Commonwealth of Kentucky.
+(1)

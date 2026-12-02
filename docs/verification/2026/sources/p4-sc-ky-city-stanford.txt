@@ -1,0 +1,176 @@
+Title: p4-sc-ky-city-stanford
+URL: https://web.sos.ky.gov/occupationaltaxes/159-516.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 42daa8489b38f4b0c7900a2c2ba19bc514d908fd0f9d762400a4d68a949b442a
+Publication date modified: 2012-12-18
+PDF pages: 1-5 of 27
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 27 ---
+
+
+
+--- PDF page 2 of 27 ---
+
+
+
+--- PDF page 3 of 27 ---
+
+
+
+--- PDF page 4 of 27 ---
+
+
+
+--- PDF page 5 of 27 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+OCCUPATIONAL
+LICENSES
+Section 1-l. Definitions.
+the meaniny
+Joint venture, or any other form of unincorporated enterprise, owned,
+or engaged by two (2) or more persons.
+individual, co-partnership, association or any other entity, but shall
+commerce, trade associations, or unions, or other associations
+performing the services usually performed by trade associations or
+unions; funds or foundations; corporations or associations organized
+and operated exclusively for religious, charitable, scientific,
+literary, education or civic purposes, or for the preventions or
+cruelty to chiidren or animals, for clubs or fraternal organizations
+perated exclusively for social, literary, educational or fraternal
+units, groups, or associations inures to the benefit of any private
+shareholder or individual.
+from sales plus gross credit or charges for work done and performed or
+services rendered.
+association organized under the laws of the United States, this state,
+the city, or the city clerk when the city does not have a director of
+finance.
+collowing any trade, occupations, profession or activity witnin the
+partnership, association, corporation, governmental body or unit or
+administration or agency, or any other entity, who or that employs one
+Page 1 of 27 Pages
+2 8 6291
+monies, or properties, to which another has a beneficial title or
+Net profits shall mean the net income for the operation of a
+business or enterprise after provision for all costs and expenses
+incurred in the conduct of a business,
+shall be the same as reported
+for federal income tax purposes excluding items exempted under
+chapter, without deduction for federal, state, or local taxes based on
+net income.
+one cent for is do the lotang or any kind 5 positione or panan
+or other employee, including any nonresident of the city, who is
+employed by an employer as defined in this section, where the
+relationship between the individual performing the services and the
+person for whom such services are rendered is, as to those services
+partner of the firm or an officer of the firm or a corporation if such
+partner of afcorporation or officer thereof receives a salary for his
+personal services rendered in the business of such firm or
+corporation, and shall also include and mean the holding of any kind
+federal, state, county, or city officer or employee where the services
+personal service compensation.
+fiduciary, association or corporation.
+Whenever the word "person" is
+used in any clause prescribing and imposing a penalty in the nature of
+a fine or imprisonment, the word, as applied to a partnership or other
+form of unincorporated enterprise, shall mean the partners or members
+directors thereof.
+any other payment or other consideration which a person receives from
+or is entitled to, for any work done, or personal services rendered in
+any trade, occupation, or profession or any other activity, including
+Page 2 of 27 Pages
+E d
+raveling salesmen or other workers as allowance or reimbursement for
+cravel or other expenses, incurred in the business of the employer
+except to the extent of the excess of such amounts over such expenses
+(a) There is hereby levied and imposed an annual license fee
+- upgaging in such or other activities in the city for the privilege of
+occupations, trades, professions, or other
+activities, which license fee shall be measured by and be equal to one
+(1) percent of the gross salaries, wages, commissions, and other
+compensations earned by such persons
+for work done or services
+the city.
+compensations and net profits are earned for work done or services
+commissions and other compensations and net profits as is earned as a
+result of work done or services rendered or performed in the city.
+euch license fees shall be computed by obtaining the percentage which
+rendered within the city bears to the total compensation earned.
+operation, prosecution of any business, profession, or other
+enterprise, there is imposed an annual license fee of one (1) percent
+of the net profits of such business, profession, or other enterprise,
+which the entity's business is transacted, located in the city, shall
+a trade, business, profession, enterprise, undertaking, or other
+Stro, Warehouse, ot other place of breset in ve agranch, Ottica,
+(1) Billings made on such transactions;
+Services rendered;
+(3) Shipments made;
+Page 3 of 27 Pages
+(4) Goods, chattels, merchandise, etc. sold or
+(5)
+Commissions,
+fees or other remuneration or payments
+earned as determined by sub-section (d).
+The absence of a branch office, store, warehouse, or other permanent
+unincorporated business owned by one (1)
+or more persons, the license
+business enterprise as an entity and not ordinarily upon the partners
+or members thereof.
+(d) In determining the proportion or amount of the subject
+net profits of a business entity doing business within the city, the
+business entity shall use and apply the business allocation percentage
+formula set forth in section 16-21. For explanation of formula, see
+subsection (e) below.
+follows:
+1-6
+city, which is subject under the provision and to determine
+the license fee payable to the city.
+factors:
+a. Business receipts within and without the city;
+b. Payrolls within and without the city.
+The business allocation percentage is computed by determining the
+percentages a. which city business receipts (see subsection (e) (6)
+derived, including those derived from the city; and b. which payrolls
+paid by
+the licensee with the city bears to licensee's entire payroll
+wheresoever paid,
+two (2)
+ercentages so arrived at, and dividing the total by two (2).
+payrolls is missing, the remaining percentage is the
+Page 4 of 27 Pages
+business allocation percentage.
+A factor is not to be
+licensee for payrolls for the gross receipts of the
+licensee, are
+found to be situated, incurred or
+received
+entirely within or entirely without the city.
+After determining the business allocation, the license
+fee shall be determined by applying that percentage to
+derived, (thus arriving at the subject net profit), and
+he activity, business, income, or capital of the
+license payer is improperly or
+inaccurately retlected,
+deductions, and capital, in computing any allocation
+as equitable to determine the license fee.
+The percentage of the license payer's business receipts
+within the city is determined by ascertaining the
+period covered by the license payer's total business
+receipts within and without the city during such
+period.
+of the city;
+how
+defned?
+b.
+Work done and performed in the city;
+• c.
+Rentals from property situated in the city where
+NOUNd. All other business receipts earned in the city.
+Agdalw All receipts of the period covered by the report
+of the license payer's entire net income) must be taken
+into account.
+Page 5 of 27 Pages

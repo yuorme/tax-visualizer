@@ -43,12 +43,12 @@
     "independent2026CombinedTax": 1720
   },
   "LA": {
-    "sources": ["p4-sc-la-reform", "p4-sc-la-estimated"],
+    "sources": ["p4-sc-la-2026-final", "p4-sc-la-reform", "p4-sc-la-filing-law"],
     "kind": "independent-application-of-published-parameters-not-publisher-example",
     "singleAgi": 75000,
-    "standardDeduction": 12875,
-    "taxableIncome": 62125,
-    "roundedStateTaxBeforeCredits": 1864
+    "standardDeduction": 12838,
+    "taxableIncome": 62162,
+    "roundedStateTaxBeforeCredits": 1865
   },
   "OK": {
     "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-return-2026"],

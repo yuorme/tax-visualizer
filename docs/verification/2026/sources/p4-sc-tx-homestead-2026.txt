@@ -1,0 +1,98 @@
+Title: Residence Homestead Exemptions Data
+URL: https://comptroller.texas.gov/taxes/property-tax/docs/residence-homestead-exemptions.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: d0cc0222a2b18ba04d9560f31220ab0d450b4b4cc6d058a78eb172d3978917a0
+Publication date modified: 2025-11-19
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Residence Homestead Exemptions
+Exemption
+Tax Code
+Section Taxing Unit
+Total or
+Partial
+Mandatory or
+Local Option Amount
+General Residence
+Homestead 11.13 (b) School Districts Partial Mandatory $140,000
+General Residence
+Homestead 11.13(n)
+Cities, Counties, School
+Districts or Special
+Districts Partial Local Option
+An amount up to 20
+percent of the
+property’s value, but
+not less than $5,000
+Farm-to-Market
+Roads or Flood
+Control (if collected) 11.13(a) Counties Partial
+Mandatory (if
+collected) $3,000
+Age 65 or Older or
+Disabled 11.13(c) School Districts Partial Mandatory $60,000
+Age 65 or Older or
+Disabled 11.13(d)
+Cities, Counties, School
+Districts or Special
+Districts Partial Local Option
+An amount adopted
+by the taxing unit, but
+not less than $3,000
+Disabled Veteran 11.22
+Cities, Counties, School
+Districts and Special
+Districts Partial Mandatory
+An amount
+determined by the
+percentage of service-
+connected disability
+100 Percent
+Disabled Veteran 11.131
+Cities, Counties, School
+Districts and Special
+Districts Total Mandatory
+100 percent of the
+property’s value
+Disabled Veteran
+with Home Donated
+by Charitable
+Organization 11.132
+Cities, Counties, School
+Districts and Special
+Districts Partial Mandatory
+An amount
+determined by the
+percentage of service-
+connected disability
+Surviving Spouse of
+U.S. Armed Services
+Member Killed in
+Action 11.133
+Cities, Counties, School
+Districts and Special
+Districts Total Mandatory
+100 percent of the
+property’s value
+Surviving Spouse of
+First Responder
+Killed in Line of Duty 11.134
+Cities, Counties, School
+Districts and Special
+Districts Total Mandatory
+100 percent of the
+property’s value
+Surviving Spouse of
+Qualifying Veteran 11.136(b)
+Cities, Counties, School
+Districts and Special
+Districts Total Mandatory
+100 percent of the
+property’s value
+January 2026
+Property Tax Assistance Division
+Texas Comptroller of Public Accounts

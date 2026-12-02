@@ -500,9 +500,10 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: Assume no TANF, incarceration, non-filing-unit household income or disability. Household income
-            includes gross wages before salary reductions plus current federal and Oklahoma EITC as a
-            conservative proxy for EITC received during the claim year; prior-year receipt information is
-            absent. Apply the $20,000/$50,000 limits to that proxy.
+            excludes federally deferred traditional 401(k)/IRA contributions (Form538-S page3); uses received
+            wages after those deferrals plus current federal and Oklahoma EITC as a conservative proxy for
+            EITC received during the claim year; prior-year receipt information is absent. Apply the
+            $20,000/$50,000 limits to that proxy.
         params:
           amount-per-exemption:
             status: available
@@ -520,9 +521,263 @@ incomeTax:
             unit: USD/year
             evidence: *a2
           refundable: true
-          income-definition: gross-wages-plus-current-federal-and-oklahoma-eitc-proxy
+          income-definition: gross-wages-minus-federally-deferred-traditional401k-and-IRA-plus-current-federal-and-oklahoma-eitc-proxy
+          traditional401k-excluded: true
+          traditional-ira-excluded: true
           assume-no-tanf: true
           assume-no-incarceration: true
+      - id: ok-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official developer-edition 2026 resident packet is draft; carry its fixed statutory credit
+            parameters pending final filing instructions. Not yet modelled at launch; assume no qualifying
+            entitlement.
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a7
+          federal-agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          interaction: Use GREATER OF care branch or active 5% federal child-tax-credit branch, never add both.
+      - id: ok-unused-homeschool
+        program: unmodelled-homeschool
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum-per-student:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          qualified-expense-required: true
+          form: 591-D
+      - id: ok-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: Form511-TX qualifying same-income tax; cannot claim in both states
+      - id: ok-unused-private-school-parental-choice
+        program: unmodelled-private-school-parental-choice
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-sc-ok-parental-choice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          income-thresholds:
+            - status: available
+              value: 75000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 150000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 225000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 250000
+              unit: USD/year
+              evidence: *a8
+          maximum-amounts:
+            - status: available
+              value: 7500
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 7000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 6500
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 6000
+              unit: USD/year
+              evidence: *a8
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a8
+          income-year-lag:
+            status: available
+            value: 2
+            unit: count
+            evidence: *a8
+          actual-tuition-limit: true
+          refundable: true
+          approved-school-and-application-required: true
+          benefit-period: school-year; do not conflate with calendar-year wage-tax credit
+      - id: ok-unused-adoption-expenses
+        program: unmodelled-adoption-expenses
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-sc-ok-adoption-law
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 10
+            unit: percent
+            evidence: *a9
+          single-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          joint-maximum:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a9
+          qualifying-unreimbursed-expenses-required: true
+          eligibility: resident taxpayer; minor adopted or proposed adoption not resulting in decree; rule710:50-15-118
+      - id: ok-unused-family-caregiver
+        program: unmodelled-family-caregiver
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          expense-percent:
+            status: available
+            value: 50
+            unit: percent
+            evidence: *a9
+          ordinary-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          veteran-or-dementia-maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a9
+          state-annual-cap:
+            status: available
+            value: 1500000
+            unit: USD/year
+            evidence: *a9
+          refundable: false
+          multiple-caregivers-share-maximum-equally: true
+          form: "592"
+          allocation: Published OTC annual percentage reduction applies; no credit awarded without certified eligible
+            family member/expense and annual allocation.
+      - id: ok-unused-certified-credit-inventory
+        program: unmodelled-certified-credit-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          entitlements:
+            - private-school-parental-choice
+            - adoption-expense-credit
+            - scholarship/equal-opportunity-education
+            - zero-emission-electricity
+            - 511-CR certified business/investment/pass-through credits
+          amount: Individual approval/certificate and qualifying expenditure required; not inferred from general
+            household facts.
   federalSubtraction:
     status: inapplicable
     reason: 68 OS 2355 forbids a federal-income-tax deduction.
@@ -541,7 +796,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a7
+      evidence: &a10
         sources:
           - p4-sc-ui-inventory
           - p4-sc-leave-inventory
@@ -557,20 +812,76 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a7
+          evidence: *a10
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: Form 538-H requires age 65 or total disability; ordinary under-65 non-disabled launch household has no
-    separate property-tax relief credit. Homestead exemptions remain in ACS paid-tax proxy.
-  evidence: *a4
+  status: available
+  programs:
+    - id: ok-unused-property-tax-relief
+      program: unmodelled-property-tax-relief
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a7
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        maximum:
+          status: available
+          value: 200
+          unit: USD/year
+          evidence: *a7
+        household-income-maximum:
+          status: available
+          value: 12000
+          unit: USD/year
+          evidence: *a7
+        minimum-age:
+          status: available
+          value: 65
+          unit: count
+          evidence: *a7
+        disabled-alternative: true
+        refundable: true
+        calculation: taxes above 1% household income, capped; Form538-H
+    - id: ok-unused-natural-disaster
+      program: unmodelled-natural-disaster
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a7
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        refundable: true
+        calculation: property tax paid minus prior-year property tax; qualifying primary residence damaged/destroyed
+          in presidential disaster; Form576
+        rebuild-months:
+          status: available
+          value: 36
+          unit: count
+          evidence: *a7
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a8
+    evidence: &a11
       sources:
         - p4-sc-ok-return-2026
         - p4-sc-ok-annual
@@ -583,12 +894,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a8
+    evidence: *a11
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a8
+    evidence: *a11
 sales:
   stateRate:
     status: available
@@ -626,7 +937,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence: &a9
+    evidence: &a12
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -1212,13 +1523,13 @@ sales:
       status: available
       value: 0.045
       unit: fraction
-      evidence: *a9
+      evidence: *a12
 housing:
   medianOwnerValue:
     status: available
     value: 234000
     unit: USD
-    evidence: &a10
+    evidence: &a13
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -1241,17 +1552,17 @@ housing:
     status: available
     value: 2355520400
     unit: USD/year
-    evidence: *a10
+    evidence: *a13
   aggregateOwnerValue:
     status: available
     value: 296939637700
     unit: USD
-    evidence: *a10
+    evidence: *a13
   monthlyGrossRent:
     status: available
     value: 1107
     unit: USD/month
-    evidence: *a10
+    evidence: *a13
 driving:
   milesPerDriver:
     status: available

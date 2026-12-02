@@ -1,0 +1,52 @@
+Title: p4-sc-ky-city-vine-grove
+URL: https://web.sos.ky.gov/occupationaltaxes/229-981.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 459eed23adab9ee3d80ce6da48e55e113fda0c4493a7e7b78f9c4cd70a818776
+Publication date modified: 2019-05-28
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+GRO
+Mail To:
+Revenue Clerk
+300 West Main Street
+Vine Grove, KY 40175
+1. Total number of employees listed hereon:
+2. Total number of employces subject to
+license fee withholding:
+3. Total gross wages paid:
+4. Less wages not taxable to City of Vine
+Grove:
+5. Taxable wages paid:
+6. Vine Grove license fee: (2%)
+RECONCILATION OF VINE GROVE LICENSE FEES WITHHELD
+For Year Ending December 31, _
+NAME OF BUSINESS:
+ACCOUNT #:
+ADDRESS:
+TELEPHONE #:
+7. Total license fees due to the City of Vine
+Grove
+8. License fees paid for Quarter Ending:
+March 31 $__
+June 30 $
+Sept. 30 S.
+Dec. 31 S
+9. Total paid for year:
+10. Balance due - Line 7 minus line 9:
+11. Overpayment - line 9 minus line 7:
+SOCIAL
+SECURITY #
+EMPLOYEE NAME
+TAXABLE EARNINGS
+Total for This page
+TOTAL FOR ALL PAGES
+Visit www.vinegrove.org/downloods/local business forms
+Page 1 of 1
+TAX WITHELD

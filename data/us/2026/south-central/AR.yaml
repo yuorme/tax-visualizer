@@ -70,11 +70,11 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a1
-          itemized: Arkansas AR3; mortgage interest, real estate tax, charity, medical above 7.5% AGI; exclude
+          itemized: Arkansas AR3; mortgage interest, real estate tax, charity, medical above 10% AGI; exclude
             state/local income tax and federal income tax
           medical-agi-floor:
             status: available
-            value: 7.5
+            value: 10
             unit: percent
             evidence: *a2
           separate-spouse-itemization-must-match: true
@@ -4897,6 +4897,262 @@ incomeTax:
           refundable: false
           dependent-care-unused: true
           assume-no-special-gift-disability-adoption-credits: true
+      - id: ar-unused-dependent-care
+        program: unmodelled-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a45
+          sources:
+            - p4-sc-ar-return
+            - p4-sc-ar-care-instructions
+            - p4-sc-ar-care-form
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a45
+          federal-conformity-date: 2013-01-02
+          one-person-expense-maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a45
+          multiple-person-expense-maximum:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *a45
+          frozen-federal-rates: 35% through AGI15000; reduce1point per2000 or fraction, floor20%; frozen IRC21, not
+            federal2026 enhancement
+          refundable: false
+          early-childhood-refundable-alternative: true
+          early-childhood-requires-certified-facility: true
+          combined-limit: nonrefundable ordinary care plus refundable approved early-childhood credit cannot exceed
+            total AR2441 credit
+      - id: ar-unused-political-contribution
+        program: unmodelled-political-contribution
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a46
+          sources:
+            - p4-sc-ar-credit-instructions
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          single-maximum:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a46
+          joint-maximum:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a46
+          refundable: false
+          eligibility: qualifying Arkansas state/local political contributions; not federal campaign gifts
+      - id: ar-unused-adoption
+        program: unmodelled-adoption
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          federal-credit-percent:
+            status: available
+            value: 20
+            unit: percent
+            evidence: *a46
+          refundable: false
+          base: federal adoption credit allowed; AR1000TC line3
+      - id: ar-unused-stillborn-child
+        program: unmodelled-stillborn-child
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          maximum-per-child:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a46
+          refundable: false
+          certificate-required: true
+      - id: ar-unused-developmental-disability
+        program: unmodelled-developmental-disability
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          amount-per-qualifying-dependent:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a46
+          refundable: false
+          certificate-required: true
+      - id: ar-unused-phenylketonuria
+        program: unmodelled-phenylketonuria
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          calculation: AR1113 qualified treatment/medical-food expenses less reimbursements; requires qualifying
+            diagnosis and form
+          refundable: false
+      - id: ar-unused-special-personal
+        program: unmodelled-special-personal
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a47
+          sources:
+            - p4-sc-ar-return
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Carry fixed statutory credit parameters in the official 2025 resident instructions into 2026; no
+            indexing applies. Not yet modelled at launch: assume no qualifying expenses, donations,
+            certificate, disability, special occupation or cross-state income."
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          age65-additional:
+            status: available
+            value: 29
+            unit: USD/year
+            evidence: *a47
+          blind-additional:
+            status: available
+            value: 29
+            unit: USD/year
+            evidence: *a47
+          deaf-additional:
+            status: available
+            value: 29
+            unit: USD/year
+            evidence: *a47
+          age65-special-additional:
+            status: available
+            value: 29
+            unit: USD/year
+            evidence: *a47
+          refundable: false
+          age65-special: additional AR1000F checkbox subject to exclusions in instructions
+      - id: ar-unused-other-state-tax
+        program: unmodelled-other-state-tax
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          refundable: false
+          calculation: lesser of tax paid to other state or Arkansas tax on same income; AR1000TC step1 minus step2
+      - id: ar-unused-certified-business-inventory
+        program: unmodelled-certified-business-inventory
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a46
+        params:
+          not-yet-modelled: true
+          unused: true
+          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          form: AR1000TC business incentive codes0002–0065
+          amount: Certificate-specific; no business investment, approved project or pass-through certificate in wage
+            household.
   federalSubtraction:
     status: inapplicable
     reason: Federal income tax is not deductible from Arkansas income.
@@ -4915,7 +5171,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a45
+      evidence: &a48
         sources:
           - p4-sc-ui-inventory
           - p4-sc-leave-inventory
@@ -4931,29 +5187,55 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a45
+          evidence: *a48
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: Homestead relief already affects ACS owner taxes; do not subtract full credit again. Act 174 increases
-    2026 assessment credit from $600 to $675, first paid in 2027; retain law as unused metadata. No ordinary
-    renter circuit-breaker identified.
-  evidence:
-    sources:
-      - p4-sc-ar-homestead
-      - p4-sc-ar-return
-    vintage: 2025; 2026
-    basis: derived
-    estimated: true
-    derivation: Use ACS 2025 net owner tax proxy without a separate adjustment for the $75 homestead increase or
-      narrow disabled/veteran eligibility.
+  status: available
+  programs:
+    - id: ar-unused-homestead-increase
+      program: unmodelled-homestead-increase
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a49
+        sources:
+          - p4-sc-ar-homestead
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        unused: true
+        launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+        maximum:
+          status: available
+          value: 675
+          unit: USD/year
+          evidence: *a49
+        assessment-year:
+          status: available
+          value: 2026
+          unit: count
+          evidence: *a49
+        payment-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence: *a49
+        do-not-subtract-again-from-acs: true
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a46
+    evidence: &a50
       sources:
         - p4-sc-ar-local-prohibition
       vintage: "2023"
@@ -4963,12 +5245,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a46
+    evidence: *a50
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a46
+    evidence: *a50
 sales:
   stateRate:
     status: available
@@ -5006,7 +5288,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence: &a47
+    evidence: &a51
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -5592,13 +5874,13 @@ sales:
       status: available
       value: 0.065
       unit: fraction
-      evidence: *a47
+      evidence: *a51
 housing:
   medianOwnerValue:
     status: available
     value: 228400
     unit: USD
-    evidence: &a48
+    evidence: &a52
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -5621,17 +5903,17 @@ housing:
     status: available
     value: 1262968800
     unit: USD/year
-    evidence: *a48
+    evidence: *a52
   aggregateOwnerValue:
     status: available
     value: 249240054000
     unit: USD
-    evidence: *a48
+    evidence: *a52
   monthlyGrossRent:
     status: available
     value: 1055
     unit: USD/month
-    evidence: *a48
+    evidence: *a52
 driving:
   milesPerDriver:
     status: available
@@ -5687,9 +5969,11 @@ driving:
           evidence:
             sources:
               - p4-sc-eia-fuel-2026
+              - p4-sc-ar-gas-october
             vintage: "2026"
             basis: derived
             estimated: true
             derivation: "EIA January and July: 24.7 cents motor-fuel/wholesale tax plus 0.3 cent environmental assurance
-              fee. Use statewide non-border rate; assume no border-zone purchases. October rate carried
-              unchanged pending rate notice."
+              fee. Use statewide non-border rate; assume no border-zone purchases. July 31 official notice
+              fixes October 1, 2026–September 30, 2027 gasoline at 24.7 cents plus 0.3-cent assurance fee; no
+              carry-forward assumption for October–December."

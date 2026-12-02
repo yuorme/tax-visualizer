@@ -1,0 +1,225 @@
+Title: p4-sc-ky-city-muldraugh
+URL: https://web.sos.ky.gov/occupationaltaxes/124-348.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: c99023b2d90b87033a3385727cf513095541b44c5f6e1d25a5dbd2a206b12f52
+Publication date modified: 2012-12-10
+PDF pages: 1-5 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 24 ---
+
+
+
+--- PDF page 2 of 24 ---
+
+
+
+--- PDF page 3 of 24 ---
+
+
+
+--- PDF page 4 of 24 ---
+
+
+
+--- PDF page 5 of 24 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+Section
+Occupational and Business License Fees
+110.01
+110.02
+110.03
+110.04
+110.05
+110.06
+110.07
+110.08
+110.09
+110.10
+110.11
+110.12
+110.13
+110.14
+110.15
+110.16
+110.17
+110.18
+110.19
+110.35
+110.99
+Definitions
+General provisions
+Use of fees
+Imposition of fees on employees
+Specific groups of employees
+Subject business entities
+Business activities subject to fee
+Other subject activities
+Computation of business license fee
+Collection of fees
+Filing a return; payment of tax
+Payment of fee; withholding; return
+Returns of fee withheld; payment
+Duties of Director of Finance
+Collection of deficiencies; credit for overpayment
+Confidential information
+Unpaid fees; interest
+Failure to pay minimum fee or file return
+Unloading License Fees
+Unloading license fees
+Penalty
+$ 110.01
+DEFINITIONS.
+(A) For the purpose of this subchapter, the following definitions shall apply unless the context
+indicates or clearly requires a different meaning.
+ASSOCIATION. A partnership, limited partnership, joint venture or any other form of
+BUSINESS. An enterprise, activity, or undertaking of any nature conducted for gain or profit, or
+conducted by an individual, co-partnership, association or any other entity, but shall not
+2006 S-5
+З
+4
+Muldraugh - Business Regulations
+include the usual activities of boards of trade, chambers of commerce, trade associations, or unions,
+(or other associations performing the services usually performed by trade associations or unions);
+community chest funds or foundation; corporations or associations organized and operated
+exclusively for religious, charitable, scientific, literary, education or civic purposes, or for the
+prevention of cruelty to children or animals, for clubs or fraternal organizations operated exclusively
+for social, literary, educational, or fraternal purposes, where no part of the earnings or income or
+receipts for such units, groups, or associations inures to the benefit of any private shareholder or
+individual.
+BUSINESS RECEIPTS. The sum total of gross receipts from sales plus gross credit or charges
+CITY. The City of Muldraugh, Kentucky.
+CORPORATION. A corporation or joint stock association organized under the laws of the United
+States, the State of Kentucky, or any other state, territory, or foreign country or dependency.
+DIRECTOR OF FINANCE. The Director of Finance of the city, or the City Clerk when the city
+does not have a Director of Finance.
+EMPLOYEE. Includes any person engaging in or following any trade, occupation, profession,
+or activity.
+EMPLOYER.
+Includes any individual, person, partnership, association, corporation,
+governmental body, or unit of administration or agency, or any other entity, who or that employs one
+FIDUCLARY. A person who holds in trust, monies or properties, to which another has a beneficial
+title or interest, or who receives and controls income for another person or persons.
+GROSS PROFITS. The gross receipts from any business, trade, occupation, profession, vocation
+calling, commerce, personal service, or business activity of any kind, in the form of cash, credits, or
+other value proceeding from or accruing from the sale of tangible property (real or personal) or the
+rendering of any services, or both, including and without any deductions therefrom for interest,
+rentals, royalties, the cost of material used, the cost of goods sold, labor costs, taxes or any other
+costs, or any other expenses whatsoever. The amount earned before taxes, expenses, and the like.
+LICENSEE. Includes any person required to file a return or to pay a license fee under this
+subchapter.
+of work, the rendering of any kind of personal service or the holding of any kind of position or job
+within the city, by any clerk, laborer, tradesman, manager, official, or other employee, including any
+non-resident of the city who is employed by an employer as defined in this subchapter where the
+relationship between the individual performing the services and the person for whom such services
+are rendered is, as to those services the legal relationship of employer and employee, including also
+a partner of a firm or an officer of a firm or a corporation if such partner or officer receives a salary
+for his personal services rendered in the business of such firm or corporation, and shall also include
+and mean the holding of any kind of office or position, either by election or appointment, by the
+federal, state, county, or city government, or any officer or employee thereof where the services of
+2006 S-5
+General Licensing Provisions
+word PERSON is used in any clause prescribing and imposing a penalty in the nature of a fine or
+imprisonment, the word, as applied to a partnership or other form of unincorporated enterprise shall
+mean the partners or members thereof, and as applied to a corporation, shall mean the officers and
+directors thereof.
+SALARIES, WAGES, COMMISSIONS, AND OTHER COMPENSATIONS. Includes the total gross
+amount of all salaries, wages, commissions, bonuses, share of net partnership receipts or
+or other consideration which a persons receives from, or is entitled to for any work done or personal
+services rendered in any trade, occupation, or profession, or any other activity, including all
+deductions whether for tax, insurance, or other. Amounts paid to traveling salesmen or other
+workers as allowance or reimbursement for travel or other expenses incurred in the business of the
+employer are excluded; but to the extent of the excess of such amounts over such expenses actually
+incurred and accounted for by the employee to his employer are included in the foregoing definition.
+(B) The singular shall mean the plural and vice versa, and the masculine shall include the
+feminine and the neuter.
+(Ord. 175, passed 5-11-98; Am. Ord. 234, passed 8-22-03)
+§ 110.02 GENERAL PROVISIONS.
+(A) There is hereby levied and imposed an annual license fee upon all persons, firms,
+associations, corporations, or other activity in the city for the privilege of engaging in such
+occupation, trade, profession, or other activity, which license fee shall be measured by and be equal
+to one percent (1%) of the gross salaries, wages, commissions, and other compensations earned for
+work done or services performed or rendered in the city and the net profits of all businesses,
+(B) Where such salaries, wages, commissions, and other compensations and net profits are
+earned for work done or services performed or rendered both within and without the city, the license
+fees shall be measured by such part of the salaries, wages, commissions, and other compensation
+and net profits as is eared as a result of work done or services performed or rendered in the city.
+Such license fees shall be computed by obtaining the percentage which the compensation or net
+profits for work performed or services rendered within the city bears to the total compensation
+earned.
+§ 110.03 USE OF FEES.
+All monies derived from license fees under the provisions of this subchapter shall be paid to the
+Director of Finance and placed to the credit of the General Revenue Fund of the city and shall be used
+and expended in defraying current, general, and incidental expenses of the city. It is the purpose
+of this subchapter to provide revenue for the General Fund of the city and it is not the intention of the
+city or of this subchapter to impose and require an occupational license fee prohibited by law.
+(Ord. 175, passed 5-11-98)
+2006 S-5
+Muldraugh - Business Regulations
+(A) The license fee is imposed on both residents and non-residents of the city at the rate of
+one percent (1%) of all salaries, wages, commissions, and other compensations earned for work done
+or services performed or rendered in the city.
+Salaries, bonuses, or incentive payments received by an individual for services
+rendered are subject to the license fee, whether directly or through an agent, and whether payments
+are in cash or in property as:
+(1) An officer, agent, or employee, or both, of a corporation (including a corporation
+partnership, limited partnership, or any other form of unincorporated enterprise owned by one (1)
+or more persons, where such person or persons receive a salary in addition to other disbursements.
+then said salary shall be added back to the partnership, limited partnership, or other unincorporated
+enterprise to determine the net profits of such partnership, limited partnership, or unincorporated
+enterprise;
+(3)
+or profession, conducted by an individual owner;
+commissioned) of a governmental administration, agency, arm, authority board, body, branch,
+bureau, department, division section or unit of the Commonwealth of Kentucky, or any of the political
+administration, agency, arm, authority, board, body, branch, bureau, department, division, section,
+or unit of the United States government, or of a corporation created and owned or controlled by the
+United States government or any of its agencies, or those of any foreign country or dependency
+(G)
+An officer, agent, or employee of any other entity.
+(C)
+Wages, bonuses, or incentive payments received by an individual whether directly or
+indirectly through an agent and whether in cash or in property for services rendered, whether:
+()
+production of piece-work rates; or
+corporation of the first or non-profit class), a governmental administration, agency, arm, authority,
+(3)
+and whether in cash or in property, for services rendered regardless of how computed or by whom paid.
+(If amounts received as a drawing account exceed the commissions earned, the tax is payable on the
+amounts received.) If such commissions are included in the net eamings of a trade, business, or
+1998 S-3
+General Licensing Provisions
+7
+profession regularly carried on by such individuals and therefore subject to license fees under § 110.08
+Fees, unless those which are properly included as part of the net profits of a trade,
+business, profession, or enterprise regularly carried on by an individual and such net profits are subject
+to tax under § 110.08 of this subchapter. Fees paid to a director or officer of a corporation are subject to
+withholding under $ 110.05 of this subchapter as in the case of any other employee.
+(E)
+(1)
+eamings from an independent contractor.
+(2)
+Vacation and/or holiday benefits.
+(3)
+Separation payments made to employees by an employer at the time of a voluntary
+The following money receipts are not deemed to be salaries, wages, commissions, and
+old age or retirement pensions, made to persons retired from service after reaching a specific age or after
+(2)
+made to employees by an employer under a disability, sickness, and accident plan are not subject to the
+license fee. Unemployment compensation payments by the Commonwealth of Kentucky, or any other
+agency are not subject.
+employee or to his estate, whether payable in a single sum or otherwise, are not subject to the license
+employees under the Workmen's Compensation Act as compensation for a disability sustained during the
+course of employment, together with any amount of damages received by suit or agreement on account
+of such disability, are not subject to the license fee.
+performed both within and without the city and who receive payments as set forth in the foregoing rules
+and regulations are subject to the license fee in the same proportion that services performed within the
+city bear to their total employment time.
+(Ord. 175, passed 5-11-98)
+(A)
+1998 S-3
+Musicians and entertainers. In the field of professional musicians there has arisen a

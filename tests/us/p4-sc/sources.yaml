@@ -580,3 +580,843 @@ p4-sc-ky-formula:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-irs-salt-2026:
+  label: Corrected 2026 IRC164 SALT limits
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-town-rates:
+  label: "October2026 appointed collector withholding return: Beaverton1%, Tarrant0.5%"
+  publisher: Neumo municipal tax collector
+  url: https://revds.com/taxpayerpdfs/Alabama/taxpayerforms/Occupational%20Withholding%20Tax/Neumo%20Occupational%20Form.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-notasulga:
+  label: Town quarterly withholding return, 1% of wages
+  publisher: Town of Notasulga
+  url: https://storage.googleapis.com/wzukusers/user-24161431/documents/5aa2991d557daNgtDpQD/OCCUPATION%20LICENSE%20FEE%20FORM.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-adoption-form:
+  label: ScheduleAAC adoption credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schaacblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-schedule:
+  label: ScheduleOC statutory credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40schocblk.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-storm-credit:
+  label: 2026 storm shelter credit law
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/storm-shelter-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-preceptor:
+  label: 2026 preceptor credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/preceptor-tax-incentive-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-responder:
+  label: 2026 volunteer emergency responder credit
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/volunteer-emergency-responders-tax-credit/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credits-current:
+  label: Current credit inventory
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/tax-incentives/income-tax-incentives/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-gas-october:
+  label: October 2026 motor-fuel rate notice
+  publisher: Arkansas Department of Finance and Administration
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2026MotorFuelsTaxRateAnnouncement.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-credit-instructions:
+  label: AR1000TC instructions and narrow credits
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000TC_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-care-instructions:
+  label: AR2441 care expense instructions
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Instructions.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ar-care-form:
+  label: AR2441 credit calculation
+  publisher: Arkansas DFA
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR2441_Child_andDependentCareExpenses.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-2026-final:
+  label: RIB26-019 final 2026 indexed standard deduction
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/RIB%2026-019.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-filing-law:
+  label: RS47:101 federal filing-requirement gate
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=101069
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-inflation-2026:
+  label: IRS final2026 basic standard deductions used by ordinary wage filing test
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-workforce-guide:
+  label: June2026 Workforce Child Care guide
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/Workforce%20Child%20Care%20Tax%20Credit%20Guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-workforce-law:
+  label: RIB25-029 Act454 effective2026
+  publisher: Louisiana Department of Revenue
+  url: https://dam.ldr.la.gov/lawspolicies/RIB%2025-029%20Workforce%20Child%20Care%20Tax%20Credits_1.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-la-care-law:
+  label: RS47:297.4 care credit applicable in2026
+  publisher: Louisiana Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=101769
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tn-relief-2026:
+  label: 2026 property-tax relief brochure
+  publisher: Tennessee Comptroller
+  url: https://comptroller.tn.gov/content/dam/cot/pa/documents/tax-relief/TaxReliefBrochure.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-homestead-2026:
+  label: January2026 residence homestead exemptions
+  publisher: Texas Comptroller
+  url: https://comptroller.texas.gov/taxes/property-tax/docs/residence-homestead-exemptions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-irs-salt-law:
+  label: IRC164 statutory30percent phasedown
+  publisher: US House Office of Law Revision Counsel
+  url: https://uscode.house.gov/us/usc/t26/s164/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-elsmere:
+  label: "Official local levy source: elsmere"
+  publisher: Local taxing authority
+  url: https://www.kentoncountyky.gov/232/Rates
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-georgetown:
+  label: "Official local levy source: georgetown"
+  publisher: Local taxing authority
+  url: https://web.sos.ky.gov/occupationaltaxes/68-194.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-fayette-school:
+  label: "Official local levy source: fayette-school"
+  publisher: Local taxing authority
+  url: https://resources.finalsite.net/images/v1766175508/fcpsnet/zhvuj9odiwv8w4itl0t3/26quarterlies_instructions.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-jeffersontown:
+  label: "Official local levy source: jeffersontown"
+  publisher: Local taxing authority
+  url: https://www.jeffersontownky.com/383/Occupational-Tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-school-2025:
+  label: "Official local levy source: school-2025"
+  publisher: Kentucky Department of Education
+  url: https://www.education.ky.gov/districts/SEEK/Documents/Tax%20Rate%20Levied%20as%20of%20April%2030%202026.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-school-2026:
+  label: "Official local levy source: school-2026"
+  publisher: Kentucky Department of Education
+  url: https://www.education.ky.gov/districts/SEEK/Documents/2026-2027%20Local%20District%20Tax%20Levies.xlsx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-school-blocks:
+  label: "Official local levy source: school-blocks"
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Kentucky/ky2020.pl.zip
+  vintage: "2020"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-register:
+  label: "Official local levy source: city-register"
+  publisher: Kentucky Secretary of State
+  url: https://web.sos.ky.gov/occupationaltax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-winchester:
+  label: "Official local levy source: winchester"
+  publisher: Local taxing authority
+  url: https://www.winchesterky.com/DepartmentsSubPage/30/occupational-license-fees-payroll-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-murray:
+  label: "Official local levy source: murray"
+  publisher: Local taxing authority
+  url: https://www.murrayky.gov/assets/files/uploads/20250707135954_b8e118b5.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-gas-order:
+  label: Executive Order2026-235 operative paragraph, manually transcribed from scan
+  publisher: Kentucky Governor
+  url: https://governor.ky.gov/attachments/20260505_Executive-Order_2026-235_State-of-Emergency-Relating-to-Gas-Prices_Gas-Taxes.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-individual-credits:
+  label: Current individual credit parameters
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Individual/Individual-Income-Tax/Pages/default.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-credit-inventory:
+  label: Individual and certified credit inventory
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Business/Pages/Tax-Credits.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-georgetown-current:
+  label: "Official local levy source: georgetown-current"
+  publisher: Local taxing authority
+  url: https://www.gscrevenue.com/assets/files/uploads/_20250411112507295_d949b06ce3e1431798fa4bbc35bed3f5.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-adairville:
+  label: "Published payroll rate: Adairville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/8-16.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-university-payroll:
+  label: "Published payroll rate: Alexandria"
+  publisher: University of Kentucky Financial Services
+  url: https://ufs.uky.edu/sites/default/files/Local%20County%20City%20Tax%20Authorities%20as%20of%2006-23-2023.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-auburn:
+  label: "Published payroll rate: Auburn"
+  publisher: Municipal taxing authority via official publication
+  url: https://auburn.ky.gov/forms/
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-augusta:
+  label: "Published payroll rate: Augusta"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/220-724.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-bardstown:
+  label: "Published payroll rate: Bardstown"
+  publisher: Municipal taxing authority via official publication
+  url: https://www.cityofbardstown.org/document_center/Licensing%20and%20Permits/Occupational%20License%20Fee%20Form.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-beattyville:
+  label: "Published payroll rate: Beattyville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/214-860.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-bellevue:
+  label: "Published payroll rate: Bellevue"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/12-27.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-benton-current:
+  label: "Published payroll rate: Benton"
+  publisher: Municipal taxing authority via official publication
+  url: https://benton.ky.gov/Forms1/Earnings%20Tax%20Application.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-brandenburg:
+  label: "Published payroll rate: Brandenburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/244-1328.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-brooksville:
+  label: "Published payroll rate: Brooksville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/23-59.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-brownsville:
+  label: "Published payroll rate: Brownsville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/22-56.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-burkesville:
+  label: "Published payroll rate: Burkesville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/176-565.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-calvert-city:
+  label: "Published payroll rate: Calvert City"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/27-72.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-camargo:
+  label: "Published payroll rate: Camargo"
+  publisher: Municipal taxing authority via official publication
+  url: https://camargo.ky.gov/Documents/camargo-quarterly-tax-return.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-campbellsville:
+  label: "Published payroll rate: Campbellsville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/32-1394.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-carlisle:
+  label: "Published payroll rate: Carlisle"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/187-519.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-catlettsburg:
+  label: "Published payroll rate: Catlettsburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/34-1063.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-clarkson:
+  label: "Published payroll rate: Clarkson"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/216-690.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-corbin:
+  label: "Published payroll rate: Corbin"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/203-616.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-cynthiana:
+  label: "Published payroll rate: Cynthiana"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/188-520.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-dayton:
+  label: "Published payroll rate: Dayton"
+  publisher: Municipal taxing authority via official publication
+  url: https://daytonky.com/licenses/
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-eddyville:
+  label: "Published payroll rate: Eddyville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/48-129.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-edmonton:
+  label: "Published payroll rate: Edmonton"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/51-601.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-elkton:
+  label: "Published payroll rate: Elkton"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/53-1148.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-eminence:
+  label: "Published payroll rate: Eminence"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/58-163.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-flemingsburg:
+  label: "Published payroll rate: Flemingsburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/61-174.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-fordsville:
+  label: "Published payroll rate: Fordsville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/233-1101.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-franklin:
+  label: "Published payroll rate: Franklin"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/64-1352.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-glasgow:
+  label: "Published payroll rate: Glasgow"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/71-1228.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-greensburg:
+  label: "Published payroll rate: Greensburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/184-669.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-harrodsburg:
+  label: "Published payroll rate: Harrodsburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/73-1217.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-hartford:
+  label: "Published payroll rate: Hartford"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/193-548.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-hazard:
+  label: "Published payroll rate: Hazard"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/75-1205.pdf
+  vintage: "2021"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-henderson:
+  label: "Published payroll rate: Henderson"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/76-1410.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-hillview:
+  label: "Published payroll rate: Hillview"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/79-642.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-hopkinsville:
+  label: "Published payroll rate: Hopkinsville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/81-1335.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-irvington:
+  label: "Published payroll rate: Irvington"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/242-1334.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-jackson:
+  label: "Published payroll rate: Jackson"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/182-506.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-la-grange:
+  label: "Published payroll rate: La Grange"
+  publisher: Municipal taxing authority via official publication
+  url: https://www.lagrangeky.gov/codeenforcement
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-lebanon:
+  label: "Published payroll rate: Lebanon"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/96-279.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-leitchfield:
+  label: "Published payroll rate: Leitchfield"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/92-268.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-lyndon:
+  label: "Published payroll rate: Lyndon"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/238-1161.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-madisonville:
+  label: "Published payroll rate: Madisonville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/103-1125.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-marion:
+  label: "Published payroll rate: Marion"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/104-1288.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-mayfield:
+  label: "Published payroll rate: Mayfield"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/108-791.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-mckee:
+  label: "Published payroll rate: McKee"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/112-320.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-middlesboro:
+  label: "Published payroll rate: Middlesboro"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/117-332.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-middletown:
+  label: "Published payroll rate: Middletown"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/237-1157.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-midway:
+  label: "Published payroll rate: Midway"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/116-330.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-millersburg:
+  label: "Published payroll rate: Millersburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/118-335.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-morehead:
+  label: "Published payroll rate: Morehead"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/121-677.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-morgantown:
+  label: "Published payroll rate: Morgantown"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/122-344.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-mount-vernon:
+  label: "Published payroll rate: Mount Vernon"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/123-346.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-newport:
+  label: "Published payroll rate: Newport"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/126-707.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-nicholasville:
+  label: "Published payroll rate: Nicholasville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/128-362.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-oak-grove:
+  label: "Published payroll rate: Oak Grove"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/129-1145.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-pineville:
+  label: "Published payroll rate: Pineville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/137-991.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-prestonsburg:
+  label: "Published payroll rate: Prestonsburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/139-395.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-princeton:
+  label: "Published payroll rate: Princeton"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/140-396.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-raceland:
+  label: "Published payroll rate: Raceland"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/226-839.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-russell:
+  label: "Published payroll rate: Russell"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/147-1267.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-russellville:
+  label: "Published payroll rate: Russellville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/150-423.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-salem:
+  label: "Published payroll rate: Salem"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/245-1362.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-scottsville:
+  label: "Published payroll rate: Scottsville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/152-424.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-shively:
+  label: "Published payroll rate: Shively"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/156-1059.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-simpsonville:
+  label: "Published payroll rate: Simpsonville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/204-620.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-somerset:
+  label: "Published payroll rate: Somerset"
+  publisher: Municipal taxing authority via official publication
+  url: https://www.cityofsomerset.com/wp-content/uploads/2025/09/OCC_Tax_RateChange_Packet.pdf
+  vintage: 2025; operative2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-springfield:
+  label: "Published payroll rate: Springfield"
+  publisher: Municipal taxing authority via official publication
+  url: https://www.springfieldky.org/business/occupational-business-license/
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-vanceburg:
+  label: "Published payroll rate: Vanceburg"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/164-453.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-versailles:
+  label: "Published payroll rate: Versailles"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/165-455.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-vine-grove:
+  label: "Published payroll rate: Vine Grove"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/229-981.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-walton:
+  label: "Published payroll rate: Walton"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/243-1390.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-warsaw:
+  label: "Published payroll rate: Warsaw"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/208-684.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-west-buechel:
+  label: "Published payroll rate: West Buechel"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/170-1348.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-west-liberty:
+  label: "Published payroll rate: West Liberty"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/171-917.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-west-point:
+  label: "Published payroll rate: West Point"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/185-986.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-whitesville:
+  label: "Published payroll rate: Whitesville"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/246-1380.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-wilmore:
+  label: "Published payroll rate: Wilmore"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/174-919.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-falmouth:
+  label: "Published payroll rate: Falmouth"
+  publisher: Municipal taxing authority via official publication
+  url: https://cityoffalmouth.com/occupational-and-payroll-tax/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ky-city-lynnview:
+  label: "Published payroll rate: Lynnview"
+  publisher: Municipal taxing authority via official publication
+  url: https://web.sos.ky.gov/occupationaltaxes/192-849.pdf
+  vintage: undated; retrieved2026
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-al-credit-instructions:
+  label: 2025 ScheduleOC detailed credit parameters
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25schocinstr.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ms-incentives-2026:
+  label: January2026 incentives guide, pages68–82
+  publisher: Mississippi Department of Revenue
+  url: https://www.dor.ms.gov/sites/default/files/resources/Incentives%20and%20Credits/2026%20Incentive%20Booklet%20v1.2.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-parental-choice:
+  label: Published private-school and homeschool credit parameters
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/tax/individuals/parental-choice-tax-credit/pctc-taxpayers.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ok-adoption-law:
+  label: AdministrativeCode710:50-15-118/120 adoption and caregiver credits
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2025/Chapter_50-Income_Tax-2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

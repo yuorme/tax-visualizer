@@ -1,0 +1,225 @@
+Title: p4-sc-ky-city-carlisle
+URL: https://web.sos.ky.gov/occupationaltaxes/187-519.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 27e021a24f4b32069dba5450207e7d9df7c2143bc3b039c1b75a70ffe49b152f
+Publication date modified: 2012-12-27
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+
+
+--- PDF page 2 of 4 ---
+
+
+
+--- PDF page 3 of 4 ---
+
+
+
+--- PDF page 4 of 4 ---
+
+
+
+Supplementary local Vision OCR of official registered pages1–5; original binary hash retained. Selected rate checked as payroll, not net profit:
+107 East Chestnut St.
+Carlisle, KY 40311
+Occupational License Dept.
+FISCAL YEAR ENDED
+Mo.
+Day
+Year
+CITY OF CARLISLE
+NET PROFITS LICENSE FEE RETURN
+Ph: (859) 289-3700
+Fax: (859) 289-7704
+Important •
+Employer Id. or Soc. Sec. No
+Acct. No.
+PLEASE NOTIFY THIS OFFICE OF ANY CHANGE IN OWNERSHIP
+OR NAME AND ADDRESS SHOWN BELOW
+Name and Address of Business
+QUESTIONS (ANSWER FULLY)
+A Nature of Business
+B. Date Business Started in Carlisle.
+C. Was activity in Carlislie discontinued?
+Yes •
+No •
+D. If Organization was discontinued, state when
+Dissolution • or Sale • If by Sale, Give Name and Address
+of Successor
+E. Did you have employees in Carlisle in
+.? Yes D No D
+F. Basis on which this Return is prepared. Cash • Accrual •
+G. Check Which: • Corporation
+• Sub-Chapter S
+• Peter tate Individual Owner O Fiduciary
+H. Have Federal Authorities Changed the Net Income as
+Originally Reported for Any Prior Year? Yes •
+No •
+If Answer is "YES", Attach Schedule of Changes for Each Year.
+SCHEDULE A
+DO NOT WRITE IN THIS SPACE
+1. Total Gross Receipts per Federal Return, Form
+2. Total Business Deductions per Federal Return
+3. Net Business Income per Federal Return
+4. ADD items not deductible (Line F, Schedule B)
+5. Total (Line 3 plus Line 4) ...
+6. DEDUCT items not subject (Line L, Schedule B)
+7. ADJUSTED NET BUSINESS INCOME (Line 5 less Line 6)
+8. If Sch. C (Line 4) is used enter here AVERAGE PERCENTAGE
+9. NET PROFITS subject to License Fee (Line 7 x Line 8) .
+10. License Fee at 1% of Line 9..
+11. Less Credits - MINIMUM PAID
+• *ESTIMATE
+Make Check Payable To: City of Carlisle
+Mail To: City of Carlisle
+107 E. Chestnut St.
+Carlisle, KY 40311
+12. Sub-total. (Line 10 minus Line 11)..
+13. Interest-FOR LATE FILING 8% PER ANNUM
+½% PER MO of Line 12
+14. Penalty-FOR LATE FILING - ½% of Line 12.
+15. BALANCE DUE (Lines 12 + 13 + 14)..
+16. If ESTIMATE overpaid indicate Refund • Credit •
+*IF MINIMUM PAID IS MORE THAN LINE 15 NO REFUND OR CREDIT MAY BE TAKEN FOR THAT DIFFERENCE.
+SCHEDULE B
+NOTE ADD ANDOR DEDIT ONLY THOSE ITEMS WHICH ARE INCLUDED IN CAI
+ITEMS NOT DEDUCTIBLE ... ADD
+LATING NET INCOME PER FEDERA: RETURN
+ITEMS NOT SUBJECT ... DEDUCT
+State or Local taxes based on income.
+B Capital Gain
+Net Operating Loss Deduction
+Partners' Salaries (attach schedule)
+Other items Gist!
+F. TOTAL ADDITIONS (enter on Line 4)
+G Interest*
+H Royalties on Patents. Copyrights
+Dividends
+1. Capital Loss
+K Other -- e.g.. Alcoholic Bev Net, etc
+(attach schedule)
+L TOTAL DEDUCTIONS (enter on Line 6).
+EXCLUDABLE if the principal business activity is NOT investments.
+SCHEDULE C
+Divide (Cel Ai by "Col Bi n
+column i
+Carlisle Facio
+Column B
+TOTAL FACTOR
+ALLOCATION FACTORS
+Column. C
+PERCENTAGE
+Total Gross Business Receipts
+2. Total Wages. Salaries and Other Personal Service
+Compensation Paid to Employees
+3 TOTAL PERCENTS
+AVERAGE PERCENTAGE (Line 3 divided by number of percents)
+Enter on Line 8
+I hereby certify that the statements made herein and in any supporting schedule are true, correct, and complete to the best of my knowledge.
+Return Must
+_ Be Signed
+Signature of individual Preparing Return
+Signature of Taxpaye:
+Date
+If receipt is desired, return copy of this form and enclose sell-addressed. stamped envelope.
+OFFICE HOURS 8:00-5.00 MON.-FRI.
+This return must be filed and paid in full on or before APRIL 15.
+, or within 10B days after close of fiscal year, sale, liquidation or transfer.
+ORIGINAL
+CITY OF CARLISLE
+Form OLF-2A
+City of Carlisle
+Occupational License Dept.
+Phone (859) 289-3700
+Fax (859) 289-7704
+Reconciliation of License Fee Withheld
+During Year Ended
+To Be Filed With The 4th Quarter's Return By January 31,.
+. Or With The FINAL
+Prepare in Duplicate
+Mail Original To:
+Remit To:
+City of Carlisle
+107 E. Chestnut St.
+Carlisle, KY 40311
+EMPLOYER'S NAME, ADDRESS AND ACCOUNT NUMBER
+HOW TO RECONCILE YOUR PAYROLL AND WITHHOLDINGS
+Holiday pay, tips and gratuities.
+Enter below for each subject employee, the Social Sec. No., name and
+address, zip code; total compensation paid and amount of Carlisle
+requirements are inadequate. Employers desiring to submit copies of
+TOTAL PAYROLL
+forms, complete this reconciliation (Form OLF-2A) and submit it with
+withheld as indicated by individual employee's statements, should be
+attached.
+SUBJECT PAYROLL
+LICENSE FEE WITHHELD
+1. Ist Quarter ended Mar. 31.
+2. 2nd Quarter ended June 30.
+3. 3rd Quarter ended Sept. 30.
+4. 4th Quarter ended Dec. 31.
+5. TOTAL ALL QUARTERS.
+6. Actual withholdings remitted for the year on Form OLF-2.
+X 1% =
+X 1 % =
+X 1 % =
+• Minor differeace attributable to fractional variations only (no adjustment due).
+claim for refund is attached.
+8. Number of employees.
+Signature
+NAME AND ADDRESS OF EMPLOYEE
+Title
+Total Earnings
+For The Year
+Date
+License Fee
+Withheld
+City of Carlisle
+APPLICATION
+TO THE CITY OF CARLISLE, KENTUCKY
+FOR AN OCCUPATIONAL LICENSE
+Make Check Payable to: City of Carlisle
+Mail To: City of Carlisle
+107 E. Chestnut Street
+Carlisle, KY 40311
+complete this application and return it with the total amount due to the City Clerk's Of-
+fice. The minimum Occupational License Fee will be credited to the annual Occupational
+1. BUSINESS NAME
+2. OWNER NAME
+(IF DIFFERENT FROM ABOVE)
+3. ADDRESSES (Please complete all addresses applicable - indicate Zip Code and telephone number)
+• Principal Business Location
+Indicate
+which address
+is to be used
+for mailing
+purposes by
+Check mark
+Tel. No.
+• Mailing Address (If different from above)
+Tel. No.
+4. ACCOUNTING PERIOD
+• Calendar Year
+• Fiscal Year
+MONTH
+DAY
+5. STATE TAX IDENTIFICATION NUMBER
+6. NATURE OF BUSINESS (Please describe your business and its operation, including where and how sales, services, or other activities
+take place. Include any other pertinent information)
+7. DATE OPERATION IN CARLISLE
+MONTH
+DAY
+• Yes ONo
+YEAR
+Date employment to begin
+MONTH
+9. MINIMUM LICENSE FEE $ 25.00
+10. OTHER INFORMATION
+DAY
+YEAR
+DATE:
+(SIGNATURE)
