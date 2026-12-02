@@ -174,5 +174,61 @@
     "url": "https://www.tax.ny.gov/pit/property/star/types.htm",
     "retrievedOn": "2026-12-02",
     "publicationStatus": "final"
+  },
+  "p4-ne-eia-fuel-2026": {
+    "label": "p4-ne-eia-fuel-2026",
+    "publisher": "US Energy Information Administration",
+    "vintage": "2026 January and July",
+    "url": "https://www.eia.gov/petroleum/marketing/monthly/xls/fueltaxes.xlsx",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-estimated-2026": {
+    "label": "DCompleting the Payment Coupon",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2026",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2025/income/ct1040es-flat0126.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-resident-2025": {
+    "label": "Form CT-1040 Connecticut Resident Income Tax Return Instructions",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2025",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2025/income/2025-ct-1040-instructions_1225.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-amt-2025": {
+    "label": "Page 1 of 8",
+    "publisher": "Connecticut Department of Revenue Services",
+    "vintage": "2025",
+    "url": "https://portal.ct.gov/-/media/drs/forms/2025/income/ct-6251_1225.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-pfml-2026": {
+    "label": "Remit Contributions",
+    "publisher": "Connecticut Paid Leave Authority",
+    "vintage": "2026",
+    "url": "https://www.ctpaidleave.org/remit-contributions",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-acs-2025": {
+    "label": "ACS1 2025 Connecticut housing E001",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ct-local-zero": {
+    "label": "Municipal Income Tax, OLR 2004-R-0827",
+    "publisher": "Connecticut General Assembly Office of Legislative Research",
+    "vintage": "2004 report, law in force",
+    "url": "https://www.cga.ct.gov/2004/rpt/2004-R-0827.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
   }
 }

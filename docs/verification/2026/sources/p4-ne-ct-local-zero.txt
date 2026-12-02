@@ -1,0 +1,10 @@
+Title: Municipal Income Tax, OLR 2004-R-0827
+Publisher: Connecticut General Assembly, Office of Legislative Research
+URL: https://www.cga.ct.gov/2004/rpt/2004-R-0827.htm
+Published: 2004-10-22
+Retrieved: 2026-12-02
+Extraction: paraphrased official search-index evidence. Direct fetch-source attempts failed; no original hash available.
+
+The report answers whether Connecticut municipalities may impose income tax: Connecticut grants municipal powers,
+and the granted powers do not authorize an income tax. This historical legal finding is carried to 2026 as an
+explicit estimate, pending current statutory re-verification. It is not presented as a newly published 2026 rule.

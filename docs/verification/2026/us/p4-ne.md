@@ -72,6 +72,22 @@ The orchestrator directs a zero local component and 6.625% combined default, bot
 January publication has −0.02% local and 6.60% combined, reflecting reduced-rate Urban Enterprise Zones. The model
 does not apply those zones; its combined default is 0.025 percentage points higher. The shared contract is unchanged.
 
+## Connecticut
+
+2026 CT-1040ES supplies the AGI exemption step-down, seven brackets, 2% add-back, all recapture rows and the
+personal tax-credit fractions for four filing statuses. Official initial-tax examples are $335 at $13,000 single
+taxable income and $513 at $22,500 joint taxable income. The published top rate is 6.99%. Final 2025 resident
+credit rules are carried forward: refundable 40% federal EITC plus $250 once for a return with a qualifying child,
+and the nonrefundable $300 owner property credit with its AGI phaseout. CT-6251's 19% of adjusted federal tentative
+minimum tax / 5.5% of adjusted federal AMTI cap is retained, using current federal context rather than old federal
+exemption amounts. CT Paid Leave is 0.5% of FICA wages up to the shared federal Social Security base per employee.
+
+Local zero carries the General Assembly's historical finding that municipalities lack income-tax authority.
+The original report could only be retrieved through the official search index; this is marked estimated pending
+current legal verification. EIA's 25¢ gasoline excise omits the petroleum gross earnings tax because that tax needs
+a wholesale-price base. The available cents-per-gallon default preserves EIA's narrower coverage and explicitly
+discloses this omission. All other common default estimates follow the New York methods.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
