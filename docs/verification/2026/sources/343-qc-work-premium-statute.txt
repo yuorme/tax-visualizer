@@ -1,0 +1,91 @@
+Title: Québec Taxation Act, 2006 amendment, ss. 193–194: work premium exclusions
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/0630-A.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: a45f95791eb6feac384ba23238a8af9be6e2e3f2d720882289b3b7e921840292
+Publication date modified: 2010-08-24
+PDF pages: 167-168 of 276
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 167 of 276 ---
+
+Part 2 GAZETTE OFFICIELLE DU QUÉBEC, July 26, 2006, Vol. 138, No. 30 2365
+“1029.8.61.35. If, for a particular month, the Board has paid to an
+individual, as or on account of a child assistance payment, an amount to which
+the individual was not entitled and that individual is the cohabiting spouse of
+an eligible individual, in respect of the eligible dependent child in respect of
+whom the amount has been paid, who was entitled to receive that amount, the
+eligible individual and the eligible individual’s cohabiting spouse are solidarily
+liable in respect of the payment to the Board of that amount, to the extent that
+it may reasonably be considered that that amount relates to the application of
+section 1029.8.61.18 and that the individual was the eligible individual’s
+cohabiting spouse at the time the payment was made.”
+(2) Subsection 1 applies from the taxation year 2007.
+191. (1) Section 1029.8.61.51 of the Act, enacted by section 257 of
+chapter 1 of the statutes of 2005, is amended by replacing the second paragraph
+by the following paragraph:
+“The Board may suspend the payment of an amount in respect of a child
+assistance payment until it has been provided with the required documents or
+information if the individual receiving the amount fails to provide the required
+documents or information before the expiry of 45 days after the date of the
+request.”
+(2) Subsection 1 applies from the taxation year 2007.
+192. Section 1029.8.70 of the Act is amended by replacing the portion of
+the second paragraph before subparagraph a in the French text by the following:
+“Les montants auxquels le premier alinéa fait référence sont les suivants:”.
+193. (1) Section 1029.8.116.5 of the Act, enacted by section 267 of
+chapter 1 of the statutes of 2005, is amended, in the second paragraph,
+(1) by replacing subparagraphs i and ii of subparagraph b by the following
+subparagraphs:
+“i. in the case where the eligible individual does not have an eligible
+spouse for the year, the amount by which the lesser of the work premium
+reduction threshold that is applicable for the year in respect of the eligible
+individual and the eligible individual’s work income for the year exceeds
+$2,400, and
+“ii. in the case where the eligible individual has an eligible spouse for the
+year, the amount by which the lesser of the work premium reduction threshold
+that is applicable for the year in respect of the eligible individual and the
+aggregate of the eligible individual’s work income for the year and the work
+income of the eligible individual’s eligible spouse for the year exceeds $3,600;
+and”;
+
+--- PDF page 168 of 276 ---
+
+2366 GAZETTE OFFICIELLE DU QUÉBEC, July 26, 2006, Vol. 138, No. 30 Part 2
+(2) by replacing subparagraphs i and ii of subparagraph c by the following
+subparagraphs:
+“i. in the case where the eligible individual does not have an eligible
+spouse for the year, the work premium reduction threshold that is applicable
+for the year in respect of the eligible individual, and
+“ii. in the case where the eligible individual has an eligible spouse for the
+year, the work premium reduction threshold that is applicable for the year in
+respect of the eligible individual.”
+(2) Subsection 1 applies from the taxation year 2006. However,
+(1) when subparagraphs i and ii of subparagraph b of the second paragraph
+of section 1029.8.116.5 of the Act apply to the taxation year 2006, they read as
+follows:
+“i. in the case where the eligible individual does not have an eligible
+spouse for the year, the amount by which the lesser of $9,720 and the eligible
+individual’s work income for the year exceeds $2,400, and
+“ii. in the case where the eligible individual has an eligible spouse for the
+year, the amount by which the lesser of $14,884 and the aggregate of the
+eligible individual’s work income for the year and the work income of the
+eligible individual’s eligible spouse for the year exceeds $3,600; and”; and
+(2) when subparagraphs i and ii of subparagraph c of the second paragraph
+of section 1029.8.116.5 of the Act apply to the taxation year 2006, they read as
+follows:
+“i. in the case where the eligible individual does not have an eligible
+spouse for the year, $9,720, and
+“ii. in the case where the eligible individual has an eligible spouse for the
+year, $14,884.”
+194. (1) The Act is amended by inserting the following section after
+section 1029.8.116.5, enacted by section 267 of chapter 1 of the statutes of
+2005:
+“1029.8.116.5.1. The Minister of Finance publishes annually in the
+Gazette officielle du Québec a notice setting out the amounts of the work
+premium reduction thresholds, referred to in subparagraphs i and ii of
+subparagraphs b and c of the second paragraph of section 1029.8.116.5 that
+are applicable for a taxation year and are determined according to the terms
+and conditions prescribed by regulation, that are to be used in determining the
+amount that an eligible individual is deemed to have paid to the Minister on
+account of the individual’s tax payable for the year under section 1029.8.116.5.

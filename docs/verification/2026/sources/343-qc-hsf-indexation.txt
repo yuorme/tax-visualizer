@@ -1,0 +1,46 @@
+Title: Québec Health Services Fund, 2005 amendment, ss. 328–329: indexed income thresholds
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/0516-A.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: dc974aaf0f94140f6f89ba222e96564570d8cdba36adae4d4822cdfd4579bca8
+Publication date modified: 2010-08-24
+PDF pages: 150 of 188
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 150 of 188 ---
+
+956 GAZETTE OFFICIELLE DU QUÉBEC, April 20, 2005, Vol. 137, No. 16 Part 2
+(2) Subsection 1 is declaratory.
+328. (1) Section 34.1.6 of the Act, amended by section 520 of chapter 21
+of the statutes of 2004, is again amended by replacing “$11,500” and “$40,000”
+wherever they appear in subparagraphs a and b of the first paragraph by
+“$11,905” and “$41,400”, respectively.
+(2) Subsection 1 applies from the year 2005.
+329. (1) Section 34.1.6.1 of the Act, enacted by section 521 of chapter 21
+of the statutes of 2004, is amended
+(1) by replacing “2002” and “percentage” in the portion before the formula
+provided for in the first paragraph by “2004” and “factor”, respectively;
+(2) by replacing subparagraphs a and b of the second paragraph by the
+following subparagraphs:
+“(a) A is the overall average Québec consumer price index without alcoholic
+beverages and tobacco products for the 12-month period that ended on
+30 September of the year preceding that for which an amount is to be adjusted;
+and
+“(b) B is the overall average Québec consumer price index without alcoholic
+beverages and tobacco products for the 12-month period that ended on
+30 September of the year next before the year preceding that for which the
+amount is to be adjusted.”;
+(3) by replacing the third paragraph by the following paragraph:
+“The amounts to which the first and sixth paragraphs refer are
+(a) the amount of $11,905 mentioned in subparagraph a of the first paragraph
+of section 34.1.6; and
+(b) the amount of $41,400, wherever it is mentioned in the first paragraph
+of section 34.1.6.”;
+(4) by inserting the following paragraph after the third paragraph:
+“For the purposes of the first paragraph, where the factor determined by the
+formula provided for in that paragraph is less than zero, it is deemed to be
+equal to zero.”;
+(5) by adding the following paragraph after the fourth paragraph:
+“For the purposes of the first paragraph in respect of an amount to be used
+for the year 2005, each of the amounts referred to in the third paragraph is
+deemed to be the amount used for the year 2004.”

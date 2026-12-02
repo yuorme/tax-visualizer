@@ -17,7 +17,12 @@ healthServicesFund:
   name: Quebec Health Services Fund
   program: qc-health-services-fund
   # Schedule F Part B, separate columns at 63060; lines 77–82, including both maxima.
-  params: {threshold: 18130, upperThreshold: 63060, rate: 0.01, firstCap: 150, max: 1000}
+  params:
+    threshold: 18130
+    upperThreshold: 63060
+    rate: 0.01
+    firstCap: 150   # not indexed (Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1)
+    max: 1000      # not indexed (Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1)
 quebec:
   workerDeduction: {rate: 0.06, max: 1420}
   livingAlone: {max: 2128, rate: 0.1875, threshold: 42090}
@@ -36,13 +41,25 @@ credits:
     params: {qstAdult: 356, qstSpouse: 356, qstAlone: 169, housingCouple: 888, housingSingle: 731, child: 155, rate: 0.06, threshold: 42325}
   - name: Work premium
     program: quebec-work-premium
-    # Tax year 2025 general work premium (Finances Québec, Table 3; rates and excluded income from the CFFP guide)
+    # General work premium (Finances Québec, Table 3 and s. 3; rate cross-check from the CFFP guide).
     params:
       phaseOutRate: 0.10
-      single: [0.116, 2400, 12620]        # [rate, excluded income, reduction threshold]
-      couple: [0.116, 3600, 19534]
-      parent: [0.30, 2400, 12620]
-      coupleKids: [0.25, 3600, 19534]
+      single:                           # [rate, excluded income, reduction threshold]
+        - 0.116
+        - 2400   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 12620
+      couple:
+        - 0.116
+        - 3600   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 19534
+      parent:
+        - 0.30
+        - 2400   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 12620
+      coupleKids:
+        - 0.25
+        - 3600   # not indexed (Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1)
+        - 19534
 childcareCredit:
   name: Quebec childcare expenses tax credit
   program: quebec-childcare
@@ -68,9 +85,13 @@ propertyRelief:
       ageAtPriorYearEnd: 65      # 65 or over on December 31, 2024, so 66 on December 31, 2025
       ownershipYears: 15         # consecutive years of ownership at that date
       familyIncomeLimit: 62900   # both spouses' line 275 for 2024; "or less"
-      newRollMaximum: 500        # cap on the current roll's increment; the preceding roll's awards are added after the cap
+      # The preceding roll's awards are added after the cap.
+      newRollMaximum: 500        # not indexed (Act respecting municipal taxation, s. 210.7, second para., subpara. 7)
 
 sources:
+  - {label: "Act respecting the Régie de l’assurance maladie du Québec, ss. 34.1.6–34.1.6.1: Health Services Fund caps and indexation", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/R-5"}
+  - {label: "Québec Taxation Act, ss. 1029.8.116.5 and 1029.8.116.5.1: work premium exclusions and reduction thresholds", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/0630-A.pdf#page=167"}
+  - {label: "Finances Québec, Tax Expenditures 2025, Table C.5: senior assistance maximum", url: "https://www.budget.finances.gouv.qc.ca/Budget/outils/depenses-fiscales/fiches/fiche-110108.asp"}
   - {label: "TP-1029.TM-V (2024-11), 2025 municipal grant on 2024 return", url: "https://www.revenuquebec.ca/documents/en/formulaires/tp/TP-1029.TM-V(2024-11).pdf"}
   - {label: "Grant for seniors to pay municipal taxes", url: "https://montreal.ca/en/programs/grant-seniors-to-pay-municipal-taxes"}
   - {label: "2017 Act introducing Municipal Taxation Act sections 210.1–210.20 (apply later 2021 cap amendment)", url: "https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2017A/102873.pdf"}
@@ -121,7 +142,7 @@ seniorSupplements:
     name: Quebec Senior Assistance
     params:
       minimumAge: 70
-      maximum: 2000
+      maximum: 2000   # not indexed (Finances Québec, Tax Expenditures 2025, Table C.5; de-indexed since 2022)
       singleThreshold: 27835
       coupleThreshold: 45270
       rate: 0.054

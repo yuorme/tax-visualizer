@@ -1,0 +1,84 @@
+Title: Finances Québec, Information Bulletin 2025-8, pp. 10–11: Health Services Fund
+URL: https://cdn-contenu.quebec.ca/cdn-contenu/adm/min/finances/publications-adm/Bulletins/EN/BULEN_2025-8.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: b91194df871683825f74ccdf98bc4080de2cb9319d9cbd89d693ceaaf3d40c9e
+Publication date modified: 2025-11-24
+PDF pages: 10-11 of 22
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 22 ---
+
+10
+June 3, 2019 2019-xNovember 25, 2025 2025-8
+❑ Rule applicable to “eligible specified employers” and “exempt specified
+employers”
+Since 2015, small- and medium-sized businesses (SMBs) in the primary and manufacturing
+sectors have benefited from a reduced rate scale for the purposes of calculating HSF
+contributions. This scale applies to any employer who, for a given year, is an “eligible specified
+employer.”16
+In addition, just like an “eligible specified employer,” an “exempt specified employer” will have to
+meet the condition that its total payroll for the year must be attributable, in a proportion of 50%, to
+activities represented by specific NAICS codes.
+Since the introduction of the “eligible specified employer” concept in 2015, Revenu Québec has
+applied it taking into account certain principles to ensure that employers’ main activities are
+attributable to the primary and manufacturing sectors, and that the remuneration paid to their
+employees can therefore be considered attributable to activities in these sectors. The application
+of the new concept of “exempt specified employer” should therefore take into account the same
+principles, by making the necessary adjustments.
+Thus, the Act respecting the Régie de l’assurance maladie du Québec will be amended to specify,
+in the definitions of “eligible specified employer” and “exempt specified employer,” that the
+employers’ main activities must be respectively those included in the sectors identified in the
+NAICS codes, or represented by one of these codes, related to each of these definitions.
+The amendments to the definition of “eligible specified employer” will apply on a declaratory basis,
+that is, as of the introduction of this definition in the Act respecting the Régie de l’assurance
+maladie du Québec. However, it will not apply to cases pending on the day of publication of this
+information bulletin, nor to notices of objection served on the Minister no later than 10 a.m. on the
+day of publication of this information bulletin, where the dispute concerns the determination of the
+employer’s principal activities.
+❑ HSF contribution rules for individuals
+In summary, the Act respecting the Régie de l’assurance maladie du Québec stipulates that every
+individual resident in Québec at the end of a given year shall pay a contribution to the HSF on
+their total income for the year if it exceeds a certain threshold.17 This contribution, which is
+adjusted based on total income, can be as high as $1 000.18
+16 See previous note.
+17 For 2026, the applicable threshold is $18 500.
+18 If the individual’s total income for 2026 does not exceed $64 355, the contribution payable for the year will be
+equal to the lesser of $150 and 1% of the amount by which their total income for the year exceeds $18 500.
+Otherwise, the individual’s contribution for the year will be equal to the lesser of $1 000 and the aggregate
+of $150 and 1% of the amount by which their total income for the year exceeds $64 355.
+
+--- PDF page 11 of 22 ---
+
+11
+June 3, 2019 2019-xNovember 25, 2025 2025-8
+However, certain types of income are excluded from the contribution base. This is the case for
+most employment income and certain government payments, such as Old Age Security pensions
+and amounts paid as a Guaranteed Income Supplement or Spouse’s Allowance under federal
+legislation.
+To take into account the fact that many individuals have income from farming, forestry or fishing,
+the Act respecting the Régie de l’assurance maladie du Québec will be amended to allow an
+individual with income from these sectors to deduct, in calculating their total income for a given
+year, namely 2026 or 2027, for the purposes of their HSF contribution, an amount equal to their
+net business income from these sectors.
+For greater clarity, the same NAICS codes listed above for “exempt specified employers” will be
+used to calculate the HSF contribution for individuals19.
+4. Harmonization with various tax measures announced
+in the federal budget of November 4, 2025
+On November 4, 2025, the Minister of Finance of Canada presented the federal
+government’s 2025 budget. On that occasion, he tabled, in the House of Commons,
+supplementary information describing each of the tax measures proposed in the budget, as well
+as Notices of Ways and Means Motions proposing amendments to the related federal tax
+legislation and regulations.20
+On November 14, 2025, the Ministère des Finances du Québec announced its position on two
+measures in the 2025 federal budget. The first measure relates to income tax, and more
+specifically concerns trusts and the 21-year rule.21 The second measure relates to the goods and
+services tax and the harmonized sales tax (GST/HST), and concerns the repeal of an outdated
+reference that applied to osteopathic doctors in the exemption provisions for health care services.
+The Ministère des Finances du Québec wishes to now make public its position on the
+harmonization of Québec tax legislation and regulations with federal tax legislation and
+regulations with regard to other income tax measures proposed in the 2025 federal budget.
+19 These are the codes described in the above Table 3.
+20 DEPARTMENT OF FINANCE CANADA, Budget 2025 – Tax Measures: Supplementary Information, [Online],
+November 4, 2025, [https://budget.canada.ca/2025/report-rapport/tm-mf-en.html].
+21 MINISTÈRE DES FINANCES DU QUÉBEC, Information Bulletin 2025-7, November 14, 2025.
