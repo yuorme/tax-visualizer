@@ -1,0 +1,1111 @@
+{
+  "year": 2026,
+  "method": "Independent form arithmetic documented in docs/verification/2026/us/p6d.md. These are not engine captures. Isolated return-line witnesses need not be complete federal returns.",
+  "cases": [
+    {
+      "id": "al-zero",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 0,
+        "taxBeforeCredits": 0,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "al-after-credits-not-double-ctc",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 80000,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 2200,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7800,
+      "childTaxCredit": 2200
+    },
+    {
+      "id": "al-eitc-positive-liability",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 1500,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 800,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 700
+    },
+    {
+      "id": "al-eitc-exact-zero",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 800,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 800,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "al-refundable-floor",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 800,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 801,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "al-actc-floor",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 1000,
+        "nonrefundableCredits": 1000,
+        "earnedIncomeCredit": 700,
+        "additionalChildTaxCredit": 1700
+      },
+      "expected": 0
+    },
+    {
+      "id": "al-no-cap-or-high-income-phaseout",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 600000,
+        "taxBeforeCredits": 150000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 150000
+    },
+    {
+      "id": "al-amt-once",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 400000,
+        "taxBeforeCredits": 80000,
+        "nonrefundableCredits": 500,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 79500,
+      "alternativeMinimumTax": 12000
+    },
+    {
+      "id": "al-final-round-down",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 80000,
+        "taxBeforeCredits": 1234.49,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1234
+    },
+    {
+      "id": "al-final-round-up",
+      "jurisdiction": "US-AL",
+      "federal": {
+        "adjustedGrossIncome": 80000,
+        "taxBeforeCredits": 1234.5,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1235
+    },
+    {
+      "id": "mo-band-24999",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24999,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500
+    },
+    {
+      "id": "mo-band-25000",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 25000,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500
+    },
+    {
+      "id": "mo-band-25001",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 25001,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 2500
+    },
+    {
+      "id": "mo-band-49999",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 49999,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 2500
+    },
+    {
+      "id": "mo-band-50000",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 50000,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 2500
+    },
+    {
+      "id": "mo-band-50001",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 50001,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1500
+    },
+    {
+      "id": "mo-band-99999",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 99999,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1500
+    },
+    {
+      "id": "mo-band-100000",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 100000,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1500
+    },
+    {
+      "id": "mo-band-100001",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 100001,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 500
+    },
+    {
+      "id": "mo-band-124999",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 124999,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 500
+    },
+    {
+      "id": "mo-band-125000",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 125000,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 500
+    },
+    {
+      "id": "mo-band-125001",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 125001,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "mo-published-agi-example-one",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 22450,
+        "taxBeforeCredits": 2000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 700
+    },
+    {
+      "id": "mo-published-agi-example-two",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 58750,
+        "taxBeforeCredits": 8000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1200
+    },
+    {
+      "id": "mo-single-below-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 14284,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 4999
+    },
+    {
+      "id": "mo-single-rounded-to-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 14285,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5000
+    },
+    {
+      "id": "mo-single-above-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5000
+    },
+    {
+      "id": "mo-hoh-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5000,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "mo-joint-below-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 28568,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 9999,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mo-joint-at-rounded-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 28570,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 10000,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mo-joint-above-cap",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 40000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 10000,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mo-joint-combined-agi",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 100002,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 500,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "mo-credit-order",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 2000,
+        "nonrefundableCredits": 400,
+        "earnedIncomeCredit": 500,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 275
+    },
+    {
+      "id": "mo-refundable-exact-zero",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 500,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 500,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "mo-refundable-floor",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 499,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 500,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0
+    },
+    {
+      "id": "mo-actc-zero-line22",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 1000,
+        "nonrefundableCredits": 1000,
+        "earnedIncomeCredit": 500,
+        "additionalChildTaxCredit": 1700
+      },
+      "expected": 0
+    },
+    {
+      "id": "mo-amt-once",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 80000,
+        "taxBeforeCredits": 12000,
+        "nonrefundableCredits": 2000,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1500,
+      "alternativeMinimumTax": 3000
+    },
+    {
+      "id": "mo-agi-round-down",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 25000.49,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500
+    },
+    {
+      "id": "mo-agi-round-up",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 25000.5,
+        "taxBeforeCredits": 10000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 2500
+    },
+    {
+      "id": "mo-line11-round-down-before-percentage",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 15.49,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5
+    },
+    {
+      "id": "mo-line11-round-up-before-percentage",
+      "jurisdiction": "US-MO",
+      "federal": {
+        "adjustedGrossIncome": 24000,
+        "taxBeforeCredits": 15.5,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 6
+    },
+    {
+      "id": "or-single-at-0",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 0,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-before-125000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 124999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-at-125000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 125000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-before-130000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 129999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-at-130000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 130000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-before-135000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 134999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-at-135000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 135000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-before-140000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 139999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-at-140000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 140000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-before-145000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 144999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-single-at-145000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 145000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0,
+      "filingStatus": "single"
+    },
+    {
+      "id": "or-hoh-at-0",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 0,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-before-250000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 249999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-at-250000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 250000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-before-260000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 259999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-at-260000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 260000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-before-270000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 269999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-at-270000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 270000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-before-280000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 279999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-at-280000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 280000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-before-290000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 289999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-hoh-at-290000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 290000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0,
+      "filingStatus": "head-of-household"
+    },
+    {
+      "id": "or-joint-at-0",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 0,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-before-250000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 249999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-at-250000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 250000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-before-260000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 259999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-at-260000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 260000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-before-270000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 269999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 5250,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-at-270000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 270000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-before-280000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 279999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 3500,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-at-280000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 280000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-before-290000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 289999,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1750,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-joint-at-290000",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 290000,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 0,
+      "filingStatus": "married-filing-jointly"
+    },
+    {
+      "id": "or-tax-below-cap",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 5000,
+        "nonrefundableCredits": 2200,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 2800
+    },
+    {
+      "id": "or-preserves-eitc",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 1500,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 800,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1500
+    },
+    {
+      "id": "or-actc-zero-line22",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 30000,
+        "taxBeforeCredits": 1000,
+        "nonrefundableCredits": 1000,
+        "earnedIncomeCredit": 500,
+        "additionalChildTaxCredit": 1700
+      },
+      "expected": 0
+    },
+    {
+      "id": "or-amt-once",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 5000,
+        "nonrefundableCredits": 1000,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 4000,
+      "alternativeMinimumTax": 1500
+    },
+    {
+      "id": "or-tax-exact-cap",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 8750,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750
+    },
+    {
+      "id": "or-tax-above-cap",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 8751,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750
+    },
+    {
+      "id": "or-final-round-down",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 1234.49,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1234
+    },
+    {
+      "id": "or-final-round-up",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 60000,
+        "taxBeforeCredits": 1234.5,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 1235
+    },
+    {
+      "id": "or-agi-round-down",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 124999.49,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 8750
+    },
+    {
+      "id": "or-agi-round-up",
+      "jurisdiction": "US-OR",
+      "federal": {
+        "adjustedGrossIncome": 124999.5,
+        "taxBeforeCredits": 20000,
+        "nonrefundableCredits": 0,
+        "earnedIncomeCredit": 0,
+        "additionalChildTaxCredit": 0
+      },
+      "expected": 7000
+    }
+  ],
+  "integrations": [
+    {
+      "id": "single-standard",
+      "wages": [100000],
+      "federalTaxBeforeCredits": 13176,
+      "federalNonrefundableCredits": 0,
+      "expected": {
+        "US-AL": 13176,
+        "US-MO": 1976,
+        "US-OR": 8750
+      }
+    },
+    {
+      "id": "joint-two-children",
+      "wages": [60000, 40000],
+      "children": 2,
+      "federalTaxBeforeCredits": 7643,
+      "federalNonrefundableCredits": 4400,
+      "expected": {
+        "US-AL": 3243,
+        "US-MO": 486,
+        "US-OR": 3243
+      }
+    },
+    {
+      "id": "single-itemized",
+      "wages": [100000],
+      "election": "itemized-income-tax",
+      "incomeTax": 4000,
+      "property": 8000,
+      "mortgage": 12000,
+      "federalTaxBeforeCredits": 11438,
+      "federalNonrefundableCredits": 0,
+      "expected": {
+        "US-AL": 11438,
+        "US-MO": 1716,
+        "US-OR": 8750
+      }
+    },
+    {
+      "id": "hoh-amt",
+      "wages": [240000],
+      "filingStatus": "head-of-household",
+      "election": "itemized-income-tax",
+      "incomeTax": 50000,
+      "federalTaxBeforeCredits": 38974,
+      "federalNonrefundableCredits": 0,
+      "alternativeMinimumTax": 283,
+      "expected": {
+        "US-AL": 38974,
+        "US-MO": 0,
+        "US-OR": 8750
+      }
+    }
+  ]
+}
