@@ -6,8 +6,8 @@ two unmilestoned issues, reported here: #393 (rename "Across provinces" to "Nati
 
 ## How the work ran
 
-- **Ordered on shared files.** #393, #392, #397 and Milestone 8's UI issues all edit `src/ui/index.html` and
-  `app.ts`. They ran one at a time: #393, #392, #397, then #390 and #391. None of them conflicted with another.
+- **Ordered on shared files.** #393, #392, #397 and Milestone 8's UI issues all edit `src/ui/index.html`.
+  They ran one at a time: #393, #392, #397, then #390 and #391. None of them conflicted with another.
 - **#392 was a human merge** (a layout change). The user merged it at 07:21 UTC and had to tell the orchestrator,
   which had only been waking on agent and CI events. #402 and #403 then added the background merge watcher.
 
@@ -20,8 +20,8 @@ two unmilestoned issues, reported here: #393 (rename "Across provinces" to "Nati
 | #397, #404 | Normal | Codex Sol `xhigh` | 0.20M | Codex Astra `high` | 0.15M | 2 |
 
 Review rounds:
-- **#398, round 2** fixed the ledger at narrow widths. Its headers now use two-letter codes, and amounts no longer
-  wrap.
+- **#398, round 2** approved the ledger's two-letter headers at narrow widths. A nit fix after approval stopped
+  signed amounts wrapping.
 - **#404, round 2** fixed negative values in "$ after tax": the axis ticks and the column labels.
 - #394 was reviewed by Sonnet, the Simple-tier reviewer at the time. #406 has since moved Simple reviews to Codex
   Astra `medium`.
@@ -29,7 +29,8 @@ Review rounds:
 ## Required check times
 
 #398's 4 successful runs had a median `check` time of 5m35s, the same as Milestone 8, and a slowest of 7m23s (a run
-before #396's Node split). Milestone 7's median was 19m38s. `e2e-desktop` had the longest median job time.
+before #396's Node split). Milestone 7's median was 20m02s. `node-tests` had the longest median job time (4m46s),
+since three of the four runs predate the split; on the run after it, `e2e-desktop` was slowest.
 
 ## Defects
 

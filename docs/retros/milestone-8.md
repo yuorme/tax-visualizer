@@ -30,12 +30,12 @@ Review rounds:
   13 years. The fix (about 52K tokens) sized the 8 year pairs to fit at 375 px, with no inner scroll.
 - **#409, merge re-review.** Another session's #440 moved Canadian chart code from `src/ui/` into `src/canada/`
   while #409 waited for the user's merge. #409 then conflicted in four files. Astra's resolution used about 478K
-  tokens, three-quarters of #391's total, and Opus re-reviewed it (101K) and approved.
+  tokens, 71% of #391's coder tokens, and Opus re-reviewed it (101K) and approved.
 
 ## Required check times
 
 Across 9 successful PR runs, the median `check` time was 5m35s and the slowest 7m14s (#395, before #396 split the
-Node job). Milestone 7's median before sharding was 19m38s. After #396, `e2e-desktop` had the longest median job
+Node job). Milestone 7's median (#348, before sharding) was 20m02s. After #396, `e2e-desktop` had the longest median job
 time, at about 5 minutes.
 
 ## Defects
