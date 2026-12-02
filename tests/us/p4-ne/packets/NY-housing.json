@@ -1,0 +1,30 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NY",
+  "sources": {
+    "p4-ne-ny-acs-2025": {
+      "label": "ACS1 2025 NY housing, E001 in B25077 B25090 B25082 B25064",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-ny-acs-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ny-acs-2025.txt",
+      "sha256": "f8cf2e5a241a3b338ed7c7ef3df583203b3bc1d162a2d60f4c2cb95f00b3f06c"
+    }
+  ],
+  "acs": {
+    "source": "p4-ne-ny-acs-2025",
+    "series": "acs1",
+    "ownerUniverse": "Owner-occupied housing units",
+    "B25077_001E": 470900,
+    "B25090_001E": 33388878200,
+    "B25082_001E": 2737130199700,
+    "B25064_001E": 1704
+  }
+}

@@ -1,0 +1,874 @@
+{
+  "year": 2026,
+  "jurisdiction": "US-NY",
+  "sources": {
+    "p4-ne-ny-population-2025": {
+      "label": "p4-ne-ny-population-2025",
+      "publisher": "US Census Bureau",
+      "vintage": "2025",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-ny-resident-2025": {
+      "label": "p4-ne-ny-resident-2025",
+      "publisher": "New York Department of Taxation and Finance",
+      "vintage": "2025",
+      "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-ny-estimated-2026": {
+      "label": "p4-ne-ny-estimated-2026",
+      "publisher": "New York Department of Taxation and Finance",
+      "vintage": "2026",
+      "url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-ne-kff-2026": {
+      "label": "Shared national premium source; only local benchmark worksheet uses its single premium here",
+      "publisher": "KFF",
+      "vintage": "2026",
+      "url": "https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    }
+  },
+  "pins": [
+    {
+      "source": "p4-ne-ny-population-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ny-population-2025.txt",
+      "sha256": "dc33a0d75128368ac602623a91fc0c977e2baaa020308b3a9a21ca5e3bf30fe0"
+    },
+    {
+      "source": "p4-ne-ny-resident-2025",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ny-resident-2025.txt",
+      "sha256": "657a43e98658e29f902d98e9aaece7e77eb29a5acc9cfaaf3d237ca11f3526f1"
+    },
+    {
+      "source": "p4-ne-ny-estimated-2026",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-ny-estimated-2026.txt",
+      "sha256": "06ea7d5e52dd41563a25428253e8b244c851c6997e9415b704919f8568fe9cda"
+    },
+    {
+      "source": "p4-ne-kff-2026",
+      "path": "../../../../docs/verification/2026/sources/p4-ne-kff-2026.txt",
+      "sha256": "8855b6b0151d9c35c20e9e4d7cc07c45522dfb03aef7d01ecf8aba0d624f0ae5"
+    }
+  ],
+  "benchmark": {
+    "grossAnnualWages": 75000,
+    "source": "p4-ne-kff-2026"
+  },
+  "populationSource": "p4-ne-ny-population-2025",
+  "statePopulation": 20002427,
+  "counties": [
+    {
+      "id": "ny-county-001",
+      "residents": 321225,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-001",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-003",
+      "residents": 46800,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-003",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-005",
+      "residents": 1406332,
+      "places": [],
+      "areas": [
+        {
+          "id": "nyc-005",
+          "levyKeys": [
+            "nyc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ny-county-007",
+      "residents": 195736,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-007",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-009",
+      "residents": 75390,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-009",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-011",
+      "residents": 74365,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-011",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-013",
+      "residents": 124126,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-013",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-015",
+      "residents": 80415,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-015",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-017",
+      "residents": 45715,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-017",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-019",
+      "residents": 78138,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-019",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-021",
+      "residents": 60168,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-021",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-023",
+      "residents": 45850,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-023",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-025",
+      "residents": 44305,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-025",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-027",
+      "residents": 300708,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-027",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-029",
+      "residents": 946741,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-029",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-031",
+      "residents": 36438,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-031",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-033",
+      "residents": 46500,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-033",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-035",
+      "residents": 52216,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-035",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-037",
+      "residents": 58416,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-037",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-039",
+      "residents": 47238,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-039",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-041",
+      "residents": 5006,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-041",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-043",
+      "residents": 59219,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-043",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-045",
+      "residents": 111540,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-045",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-047",
+      "residents": 2653963,
+      "places": [],
+      "areas": [
+        {
+          "id": "nyc-047",
+          "levyKeys": [
+            "nyc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ny-county-049",
+      "residents": 26479,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-049",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-051",
+      "residents": 61438,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-051",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-053",
+      "residents": 67120,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-053",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-055",
+      "residents": 750506,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-055",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-057",
+      "residents": 50046,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-057",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-059",
+      "residents": 1398939,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-059",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-061",
+      "residents": 1664862,
+      "places": [],
+      "areas": [
+        {
+          "id": "nyc-061",
+          "levyKeys": [
+            "nyc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ny-county-063",
+      "residents": 208912,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-063",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-065",
+      "residents": 226392,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-065",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-067",
+      "residents": 466584,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-067",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-069",
+      "residents": 113130,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-069",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-071",
+      "residents": 417669,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-071",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-073",
+      "residents": 39825,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-073",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-075",
+      "residents": 118569,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-075",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-077",
+      "residents": 60589,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-077",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-079",
+      "residents": 99028,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-079",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-081",
+      "residents": 2358182,
+      "places": [],
+      "areas": [
+        {
+          "id": "nyc-081",
+          "levyKeys": [
+            "nyc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ny-county-083",
+      "residents": 160510,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-083",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-085",
+      "residents": 501290,
+      "places": [],
+      "areas": [
+        {
+          "id": "nyc-085",
+          "levyKeys": [
+            "nyc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ny-county-087",
+      "residents": 357397,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-087",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-089",
+      "residents": 105488,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-089",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-091",
+      "residents": 241343,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-091",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-093",
+      "residents": 162581,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-093",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-095",
+      "residents": 30176,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-095",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-097",
+      "residents": 16924,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-097",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-099",
+      "residents": 32883,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-099",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-101",
+      "residents": 91855,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-101",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-103",
+      "residents": 1546090,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-103",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-105",
+      "residents": 80586,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-105",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-107",
+      "residents": 47453,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-107",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-109",
+      "residents": 104047,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-109",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-111",
+      "residents": 183330,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-111",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-113",
+      "residents": 65020,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-113",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-115",
+      "residents": 59353,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-115",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-117",
+      "residents": 91250,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-117",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-119",
+      "residents": 1015743,
+      "places": [
+        {
+          "id": "yonkers",
+          "source": "p4-ne-ny-population-2025",
+          "residents": 212603,
+          "areaIds": [
+            "yonkers"
+          ]
+        }
+      ],
+      "areas": [
+        {
+          "id": "yonkers",
+          "levyKeys": [
+            "yonkers"
+          ]
+        },
+        {
+          "id": "westchester-remainder",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-121",
+      "residents": 39741,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-121",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    },
+    {
+      "id": "ny-county-123",
+      "residents": 24547,
+      "places": [],
+      "areas": [
+        {
+          "id": "ny-untaxed-123",
+          "levyKeys": [],
+          "noLevySource": "p4-ne-ny-resident-2025"
+        }
+      ]
+    }
+  ],
+  "levies": [
+    {
+      "key": "nyc",
+      "id": "nyc-resident",
+      "component": "city",
+      "source": "p4-ne-ny-resident-2025",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "local-taxable-income",
+        "definition": "NY taxable income after benchmark 1672 Section 125 premium and 8000 standard deduction; no dependents. NYC rate schedule less school credits."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 2201,
+        "derivation": "Single 75000 gross less 1672 shared 2026 KFF single premium less 8000 NY standard = 65328 taxable. NYC round(1813 + 0.03876*(65328-50000)) = 2407; subtract 63 fixed school credit and round(21 + 0.00228*(65328-12000)) = 143; net 2201. 2026 rate schedule enacted; 2025 school credits carried forward. No EITC or household credit at benchmark."
+      }
+    },
+    {
+      "key": "yonkers",
+      "id": "yonkers-resident",
+      "component": "city",
+      "source": "p4-ne-ny-estimated-2026",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "state-income-tax",
+        "definition": "NYS tax after nonrefundable/refundable offsets identified on IT-201 Yonkers worksheet. No credits at single 75000 benchmark."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "worksheet",
+        "taxForEffectivePeriod": 563,
+        "derivation": "Benchmark NY taxable 65328. Official 2026 schedule: round(586 + 0.054*(65328-13900)) = 3363; Yonkers round(3363*0.1675) = 563. Full-year resident and workplace both Yonkers; no nonresident tax added."
+      }
+    }
+  ]
+}

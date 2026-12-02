@@ -1,0 +1,79 @@
+# P4 Northeast: 2026 collection
+
+Issue [#415](https://github.com/yuorme/tax-visualizer/issues/415). Tax year **2026 only**.
+Data class; dispatched Codex `gpt-6.1-sol`, effort `xhigh`. Review: Codex Astra, `high`.
+Base `b5f5c67`; data-only review branch, for integration by #414. No Canadian baselines change.
+
+## Layout and reproduction
+
+Production jurisdiction YAML is under `data/us/2026/northeast/`. The region-owned source registry is
+`tests/us/p4-ne/sources.json`; #414 merges its IDs into the shared `sources.yaml`. National defaults remain
+the federal collector's responsibility. KFF appears here only as evidence for the local benchmark worksheet.
+
+Packets under `tests/us/p4-ne/packets/` pin SHA-256 of retained source extracts. Run the unchanged P3a scripts:
+
+```sh
+fnm exec --using=26 node --import tsx scripts/us/derive/housing.ts tests/us/p4-ne/packets/NY-housing.json
+fnm exec --using=26 node --import tsx scripts/us/derive/driving.ts tests/us/p4-ne/packets/NY-driving.json
+fnm exec --using=26 node --import tsx scripts/us/derive/irs-spending.ts tests/us/p4-ne/packets/NY-irs-spending.json
+fnm exec --using=26 node --import tsx scripts/us/derive/local-income.ts tests/us/p4-ne/packets/NY-local-income.json
+fnm exec --using=26 node --import tsx --test tests/us/p4-ne/*.test.ts
+```
+
+Tests stage the production regional YAML and registry with P3's explicitly synthetic federal fixture in a temporary
+directory and call the production loader. No synthetic federal value is proposed for production. P3a's cached IRS
+and FHWA publications are reused. New publications use `fetch-source`; its generated shared index rows are excluded
+to preserve ownership. Census API returned a Missing Key HTML page. Instead, selected state E001 rows from the
+2025 ACS1 downloadable summary files and state/county/NYC/Yonkers rows from Vintage 2025 population CSV are retained
+with original-file hashes. Full source files exceed the CLI's extract limit. Failed downloads are not evidence.
+
+## New York pilot
+
+Official [IT-2105-I 2026](https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf) supplies enacted standard deductions,
+dependent exemptions, all filing-status brackets and recapture worksheet parameters, including four-decimal fraction
+rounding and the flat 10.9% tax above $25 million AGI. Its schedule is an estimated fallback below $65,000 until
+the final resident tax table is available. Final 2025 IT-196 itemized rules and IT-201 household credits are carried
+forward, explicitly estimated. State EITC is 30% of federal EITC less household credit, refundable for full-year
+residents. The enacted 2026 Empire State child credit is $1,000 under four and $500 at ages four through sixteen;
+the earlier $330 amount is not used. Private-sector wage exclusions follow the retained official cafeteria-plan memo.
+
+The [official PFL examples](https://paidfamilyleave.ny.gov/2026) give $2.24 weekly at $519 wages and $4.32 at $1,000.
+The rate is 0.432% of gross pay per worker, annual cap $411.91. Disability is estimated employer incidence: assume
+the permitted 0.5% employee charge, capped at $0.60 weekly, for 52 equal weeks. Employers may fund it instead.
+
+The revised final 2025 IT-214 property-credit shape is carried forward. It requires taxes or rent equivalent to
+exceed the FAGI share, then awards a **fixed credit table**; the older half-excess formula is not used. Retained
+eligibility includes the $18,000 FAGI limit, $85,000 property limit, six months in the same residence, $450 adjusted
+monthly rent limit, utility adjustments, excluded subsidies and net-of-STAR owner tax. Basic STAR itself needs a
+school district and prior-year income; no extra statewide amount is asserted. Unknown facts remain coverage gaps.
+
+NYC/Yonkers use the required single $75,000 gross benchmark. Subtract the shared $1,672 Section 125 premium and
+$8,000 NY standard deduction: taxable income is $65,328. NY tax is
+`round(586 + .054 × (65328 − 13900)) = 3363`. NYC tax is
+`round(1813 + .03876 × (65328 − 50000)) − 63 − round(21 + .00228 × (65328 − 12000)) = 2201`.
+Yonkers is `round(3363 × .1675) = 563`. School credits are a marked 2025 carry-forward. The 62 county populations
+reconcile to 20,002,427. The five NYC counties total 8,584,629; Yonkers has 212,603; all other residents contribute
+zero. Thus Basic is `100 × (8584629 × 2201 + 212603 × 563) / (20002427 × 75000)` percent, entirely city.
+There are no overlapping taxing districts requiring older block allocation.
+
+All 114 IRS state cells retain their **2025** 4% heading rate as an estimated pair. ACS1 2025 defaults are uninflated
+survey proxies: median $470,900, annual owner taxes $33,388,878,200, owner value $2,737,130,199,700 and monthly gross
+rent $1,704. The owner rate is the aggregate ratio. FHWA 2024 matches six rural/urban road classes and divides
+derived light-duty miles by 12,439,380 licensed drivers; the unrounded result is retained.
+
+Gasoline excludes general sales tax: 2026 PT-101 has 8¢ excise, 15.8¢ PBT and 0.05¢ testing, plus the carried spill
+charge of 13.75¢ per barrel divided by 42. The resulting 24.17738095…¢ per gallon is estimated for the fee carry
+and conversion, effective all year; federal fuel tax belongs only in `federal.yaml`. Tax Foundation's January
+default is 4% state plus 4.54% weighted local = 8.54% combined; weighted values are estimated.
+
+## Authorized New Jersey approximation
+
+The orchestrator directs a zero local component and 6.625% combined default, both estimated. Tax Foundation's
+January publication has −0.02% local and 6.60% combined, reflecting reduced-rate Urban Enterprise Zones. The model
+does not apply those zones; its combined default is 0.025 percentage points higher. The shared contract is unchanged.
+
+## Collection status
+
+New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations
+will be recorded after collection. The production US engine and publication reference integration belong to later
+issues; these tests validate sourced inputs and derivations, not unimplemented engine formulas.

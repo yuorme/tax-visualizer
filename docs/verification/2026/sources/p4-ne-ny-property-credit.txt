@@ -1,0 +1,61 @@
+Title: Real property tax credit
+URL: https://www.tax.ny.gov/pit/credits/real_property_tax_credit.htm
+Fetched: 2026-12-02
+SHA-256 of the original: 18835c0a14c8a09d6975e2acb3cb7505e44d7de49e3e8416fa6c417b327b0153
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Real property tax credit
+
+Note: For tax years beginning on or before December 31, 2024, please refer to the IT-214 instructions for the applicable tax year.
+
+## Who is eligible?
+
+You are entitled to this refundable credit if:
+
+- your federal adjusted gross income is $18,000 or less;
+- you occupied the same New York residence for six months or more;
+- you were a New York State resident for the entire tax year;
+- you could not be claimed as a dependent on another taxpayer's federal income tax return;
+- your residence was not completely exempted from real property taxes;
+- the current market value of all real property you owned, such as houses, garages, and land, was $85,000 or less; and
+- you meet all the conditions listed under either Homeowners or Renters below.
+
+### Homeowners:
+
+- You or your spouse (if married filing jointly) paid real property taxes.
+- Any rent you received for nonresidential use of your residence was 20% or less of the total rent you received.
+
+### Renters:
+
+- You or your spouse (if married filing jointly) paid rent for your residence.
+- The average monthly rent you and other members of your household paid was $450 or less, not counting charges for heat, gas, electricity, furnishings, or board.
+
+## How much is the credit?
+
+- If you, your spouse (if married filing jointly), and all dependents claimed are under 65, the credit can be as much as $75.
+- If you, your spouse (if married filing jointly), or a dependent claimed is 65 or older, the credit can be as much as $375.
+- If your credit is more than the taxes you owe, you can claim a refund.
+
+For additional information, see instructions, Instructions for Form IT-214.
+
+## How to claim the credit
+
+- If you file a New York State personal income tax return, complete Form IT-214, Claim for Real Property Tax Credit, and submit it with your return.
+- If you are not required to file a New York State income tax return, but you qualify for this credit, just complete and file Form IT-214 to claim a refund of the credit.
+
+## How do I claim the credit for past years?
+
+You can receive a refund for past years if you claim the credit by the dates below. Complete and file Form IT-214 (for the year or years that you were eligible) as soon as you can, but before these dates.
+
+past years
+Year | Last date to file
+2022 | April 15, 2026
+2023 | April 15, 2027
+2024 | April 17, 2028
+
+## Additional information
+
+- Form IT-214, Claim for Real Property Tax Credit, and its instructions.
+
+Updated: November 18, 2025

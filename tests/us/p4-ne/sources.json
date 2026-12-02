@@ -1,0 +1,178 @@
+{
+  "p4-ne-irs-2025": {
+    "label": "2025 Schedule A optional state sales tax tables",
+    "publisher": "Internal Revenue Service",
+    "vintage": "2025",
+    "url": "https://www.irs.gov/instructions/i1040sca",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fhwa-vm2-2024": {
+    "label": "2024 VM-2 functional-system travel",
+    "publisher": "Federal Highway Administration",
+    "vintage": "2024",
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm2.cfm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fhwa-vm4-2024": {
+    "label": "2024 VM-4 vehicle shares",
+    "publisher": "Federal Highway Administration",
+    "vintage": "2024",
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/vm4.cfm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-fhwa-drivers-2024": {
+    "label": "2024 DL-201 licensed drivers",
+    "publisher": "Federal Highway Administration",
+    "vintage": "2024",
+    "url": "https://www.fhwa.dot.gov/policyinformation/statistics/2024/dl201.cfm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-sales-2026": {
+    "label": "January 1, 2026 population-weighted sales rates",
+    "publisher": "Tax Foundation",
+    "vintage": "2026-01-01",
+    "url": "https://taxfoundation.org/data/all/state/sales-tax-rates/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-estimated-2026": {
+    "label": "p4-ne-ny-estimated-2026",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026",
+    "url": "https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-resident-2025": {
+    "label": "p4-ne-ny-resident-2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/forms/current-forms/it/it201i.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-itemized-2025": {
+    "label": "p4-ne-ny-itemized-2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/forms/current-forms/it/it196i.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-child-2026": {
+    "label": "p4-ne-ny-child-2026",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026",
+    "url": "https://www.tax.ny.gov/pit/credits/empire_state_child_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-eitc": {
+    "label": "p4-ne-ny-eitc",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026",
+    "url": "https://www.tax.ny.gov/pit/credits/earned_income_credit.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-pfl-2026": {
+    "label": "p4-ne-ny-pfl-2026",
+    "publisher": "New York Workers Compensation Board",
+    "vintage": "2026",
+    "url": "https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-disability": {
+    "label": "p4-ne-ny-disability",
+    "publisher": "New York Workers Compensation Board",
+    "vintage": "2026",
+    "url": "https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-it214-2025": {
+    "label": "p4-ne-ny-it214-2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/pdf/2025/inc/it214i_2025.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-it214-form-2025": {
+    "label": "p4-ne-ny-it214-form-2025",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2025",
+    "url": "https://www.tax.ny.gov/pdf/current_forms/it/it214_fill_in.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-fuel-2026": {
+    "label": "p4-ne-ny-fuel-2026",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026",
+    "url": "https://www.tax.ny.gov/pdf/2026/petrol/pt101_126.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-spill": {
+    "label": "p4-ne-ny-spill",
+    "publisher": "New York Office of the State Comptroller",
+    "vintage": "2025",
+    "url": "https://www.osc.ny.gov/files/about/pdf/oil-spill-annual-report-2025.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-population-2025": {
+    "label": "p4-ne-ny-population-2025",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_36.csv",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-wage-exclusions": {
+    "label": "p4-ne-ny-wage-exclusions",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "1984 statute in force",
+    "url": "https://www.tax.ny.gov/pdf/memos/income/m84_7i.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-acs-2025": {
+    "label": "ACS1 2025 NY housing, E001 in B25077 B25090 B25082 B25064",
+    "publisher": "US Census Bureau",
+    "vintage": "2025",
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-kff-2026": {
+    "label": "Shared national premium source; only local benchmark worksheet uses its single premium here",
+    "publisher": "KFF",
+    "vintage": "2026",
+    "url": "https://files.kff.org/attachment/Employer-Health-Benefits-Survey-2026-Annual-Survey-Summary-of-Findings.pdf",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-pfl-examples-2026": {
+    "label": "2026 PFL official contribution examples",
+    "publisher": "New York Workers Compensation Board",
+    "vintage": "2026",
+    "url": "https://paidfamilyleave.ny.gov/2026",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  },
+  "p4-ne-ny-star": {
+    "label": "p4-ne-ny-star",
+    "publisher": "New York Department of Taxation and Finance",
+    "vintage": "2026",
+    "url": "https://www.tax.ny.gov/pit/property/star/types.htm",
+    "retrievedOn": "2026-12-02",
+    "publicationStatus": "final"
+  }
+}

@@ -1,0 +1,7 @@
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25077.dat
+Retrieved: 2026-12-02
+SHA-256 of original: 7ab895b182348af2e79cb31e45717be5fdcc38ab1e1ad959cb4e0e7e9393b772
+Extraction: selected publisher rows; original exceeds fetch-source limit or API requires a key. NY state, first estimate E001, not margin of error; ACS1 2025.
+
+GEO_ID|B25077_E001|B25077_M001
+0400000US36|470900|5866

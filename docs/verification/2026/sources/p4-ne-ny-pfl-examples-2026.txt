@@ -1,0 +1,106 @@
+Title: Paid Family Leave
+URL: https://paidfamilyleave.ny.gov/2026
+Fetched: 2026-12-02
+SHA-256 of the original: c2c8e4c648f9f4b132eb175ecb9ebd4d96ed20dc14da96eabe427fcfec5fe987
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# New York Paid Family Leave Updates for 2026
+
+## Overview
+
+### What's new for 2026
+
+Since first launching in 2018, New York State Paid Family Leave has provided critical benefits to improve the lives of tens of thousands of working New Yorkers and their families. In addition to ongoing enhancements, the wage replacement benefits continue to increase in line with the New York State Average Weekly Wage.
+
+Read on to learn how Paid Family Leave may be able to help you and your family in 2026.
+
+### Up to 12 weeks of leave
+
+New York State Paid Family Leave provides eligible employees with up to 12 weeks of job protected, paid time off to bond with a new child, care for a family member with a serious health condition, or to assist loved ones when a family member is deployed abroad on active military service. This time can be taken all at once, or in increments of full days.
+
+### At 67% of pay (up to a cap)
+
+Employees taking Paid Family Leave receive 67% of their average weekly wage, up to a cap of 67% of the current New York State Average Weekly Wage (NYSAWW). For 2026, the NYSAWW is $1,833.63, which means the maximum weekly benefit is $1,228.53. This is $51.21 more than the maximum weekly benefit for 2025.
+
+Employees can get an estimate of their benefits using the PFL 2026 Benefits Calculator.
+
+Paid Family Leave Benefits Examples
+Worker's Average Weekly Wage | Weekly PFL Benefit*
+$600 | $402
+$1,000 | $670
+$2,000 | $1,228.53
+
+*The weekly PFL benefit is capped at $1,228.53 (67% of the NYSAWW).
+
+### Same strong protections
+
+Employees can take leave to care for their family members knowing New York has their backs. With some of the nation’s strongest worker protections, New York State Paid Family Leave guarantees that:
+
+- Employees have job protection, ensuring they can return to the same job (or a comparable one) when they return from Paid Family Leave.
+- Employees can keep their health insurance while on leave on the same terms they had while working.
+- Employers are prohibited from discriminating or retaliating against employees for requesting or taking Paid Family Leave.
+
+And as New York continues to look out for some of our most vulnerable workers, citizenship is never a factor in eligibility for New York Paid Family Leave.
+
+### Fully funded by employees
+
+New York State Paid Family Leave is insurance that may be funded by employees through payroll deductions. For 2026, employees will contribute 0.432 % of their gross wages per pay period, with a maximum annual contribution of $411.91.
+
+Employees earning less than the current NYSAWW of $1,833.63 will contribute less than the annual cap of $411.91, consistent with their actual wages.
+
+Here are some contribution and benefit examples at different income levels:
+
+- Employees earning $519 a week (about $27,000 a year) will contribute about $2.24 from their gross wages each week ($519 x 0.432%). When taking the benefit, these employees will receive $347.73 per week, up to a maximum total benefit of $4,172.76.
+- Employees earning $1,000 a week ($52,000 a year) will contribute about $4.32 from their gross wages each week ($1,000 x 0.432%). When taking the benefit, these employees will receive $670 per week, up to a maximum total benefit of $8,040.
+- Employees earning the NYSAWW of $1,833.63 (about $95,300 a year) or more will contribute 0.432% from their gross wages each pay period until they reach the maximum of $411.91. When taking the benefit, these employees will receive $1,228.53, up to a maximum total benefit of $14,742.36.
+
+Employees can get an estimate of their deductions using the PFL 2026 Payroll Deduction Calculator.
+
+For more information or assistance on Paid Family Leave, see the frequently asked questions and employer resources, below. You can also call the Paid Family Leave Helpline at (844) 337-6303 from 8:30 a.m. to 4:30 p.m., Monday through Friday.
+
+## Frequently Asked Questions
+
+How many weeks of Paid Family Leave are available to employees?
+Eligible employees can take up to 12 weeks of Paid Family Leave.
+
+How much will employees get paid when taking Paid Family Leave?
+Employees taking Paid Family Leave in 2026 will get 67% of their average weekly wage, up to a cap of 67% of the NYSAWW of $1,833.63.
+
+What is the maximum weekly benefit?
+The maximum weekly benefit for 2026 is $1,228.53.
+
+If I start my continuous leave in one year and it extends into the next, what will my benefit rate be?
+You get the benefit rate in effect on the first day of your leave.
+
+If I start my intermittent leave in 2025, and it extends into 2026, am I eligible for the benefits at the 2026 rate?
+You get the benefit rate in effect on the first day of a period of leave. When more than three months pass between days of Paid Family Leave, your next day or period of Paid Family Leave is considered a new claim under the law. This means you will need to file a new request for Paid Family Leave and that you may be eligible for the increased benefits available should that day or period of Paid Family Leave begin in 2026.
+
+I am having a baby in 2025; can I wait until 2026 to take Paid Family Leave?
+Yes, you can take (and must complete) Paid Family Leave for bonding with a new child at any time within the first 12 months of the child’s birth, adoption, or foster care placement, provided that you remain an eligible, covered employee.
+
+I used all 12 weeks of Paid Family Leave in the last year; can I take more Paid Family Leave this year if I experience another qualifying event?
+You may take up to 12 weeks of Paid Family Leave in every 52-week period based on a rolling calendar. This means that if you used the full 12 weeks of leave, the next time you would be eligible to take Paid Family Leave again is one year from your first day of leave.
+
+What is the weekly employee contribution rate?
+If you are paid weekly, the payroll contribution is 0.432% of your gross weekly wages and is capped at an annual maximum of $411.91. If your gross weekly wages are less than the NYSAWW (1,833.63 per week), you will have an annual contribution amount less than the annual cap of $411.91, consistent with your actual wages.
+For example, if you earn about $27,000 a year ($519 a week), you will contribute about $2.24 per week.
+If you are not paid weekly, the payroll contribution will be 0.432 of your gross wages for the pay period.
+
+What is the maximum amount employees will pay for Paid Family Leave?
+The maximum employee contribution for each covered employer in 2026 is $411.91.
+
+On March 31, 2025, New York updated the NYSAWW. When does this NYSAWW take effect for Paid Family Leave deduction and benefit caps?
+The new NYSAWW only applies to the 2026 benefit and will not affect Paid Family Leave deductions or benefits until January 1, 2026, if leave was begun on or after that date. The new NYSAWW does not have any impact on Paid Family Leave benefits in 2025.
+
+What is the NYSAWW that will be used for Paid Family Leave benefits in 2026?
+$1,833.63.
+
+## Employer Resources
+
+There are several resources to help employers understand and communicate New York Paid Family Leave benefit updates to their employees.
+
+- PFL At-A-Glance [PDF]
+- Model Language for Employee Materials
+- Employee Notice of Paid Family Leave Payroll Deduction for 2026 (template)
+- Statement of Rights for Paid Family Leave (PFL-271S)
