@@ -59,7 +59,9 @@ drops the dash in `5,050 5,099 203`; its three published numbers are preserved a
 Thirty pinned packets in `tests/us/p4-sa/inputs/derive/` feed unchanged P3a scripts: housing, driving and
 IRS spending for nine states, plus local income for DE/MD/WV. Biome formats the checked-in `derived/` JSON.
 Tests compare complete parsed outputs and require fresh CLI outputs to be byte-identical under UTC and
-Pacific/Honolulu. Source pins validate cached bytes by SHA-256.
+Pacific/Honolulu. Source pins validate cached bytes by SHA-256. The 19 distinct pinned sources were also
+checked against their committed Git blobs. Census line endings/EOF and EIA extract trailing whitespace were
+normalized without changing values; the Census pins were refreshed after normalization.
 
 ACS 2025 one-year state cells use B25077 median value, B25090 aggregate owner taxes, B25082 aggregate owner
 value and B25064 gross rent. Effective owner rate is aggregate taxes divided by aggregate owner value,
@@ -168,7 +170,21 @@ with EIA's 12.2-cent January/July figure. Use EIA Jan.–Sep. and the new 12.4 t
 The production loader accepts all nine columns. Nine regional tests cover top rates/verified zero,
 Delaware rounding, DC table/D-40 cases, SC boundaries, MD indexing, the approved payroll assumption,
 dated fuel floors and all thirty deterministic derivations. Existing goldens are untouched.
-Full check, year-diff and final handoff results will be recorded here when complete.
+`npm ci` installed the exact pins with zero vulnerabilities. Full `npm run check` passed: lint, typecheck,
+12,841 tests, build, inventory and browser smoke. The first sandboxed run reached Chromium and was denied
+by macOS; the complete rerun with browser access exited zero. Smoke took 325.8 seconds and covered 38 pages,
+321 states, 28 contrast scans and four full axe scans. After source-whitespace normalization, the regional
+tests and lint/docs checks passed again. `git diff --check` is clean.
+
+`npm run year-diff -- 2026` completed. Its Canadian baseline reports 387 changed values (29 over 15%),
+21 suspiciously unchanged, 27 added, 17 removed, four replaced and 788 unchanged opted out. Every flag is
+pre-existing: the tool reads `data/years/`, and that directory has no diff against the base. There is no
+US year-diff route or 2025 US collection. Its warning/changed-value output is folded into the PR body;
+the unrelated 788 opted-out unchanged values are omitted. No baseline was altered to clear these flags.
+
+Jurisdiction checkpoints were committed and pushed individually: DE `775bf41` (plus source-pin correction
+`5647903`), FL `5058387`, GA `6ab4c67`, MD `f6a21b4`, NC `4336a43`, SC `ca6a6ef`, VA `7426ba2`,
+WV `ad06d9f`, DC `5a262fc`. The PR was confirmed OPEN before each push.
 
 No whole core rule needs a contract change. P6/P7 must implement these open program IDs, including SC's
 AGI/SCIAD base, DC's separate deduction/table shape and the approved DE employer assumption. Loader acceptance
