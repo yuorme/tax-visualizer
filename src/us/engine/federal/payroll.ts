@@ -57,7 +57,7 @@ export function calculateFederalPayroll({ filingUnit, workers, data }: FederalPa
   });
   if (data.payroll.status === "available") {
     for (const rule of data.payroll.programs) {
-      if (!definitions.some(d => d.formula === rule.program)) {
+      if (rule.filingStatuses.includes(filingUnit.filingStatus) && !definitions.some(d => d.formula === rule.program)) {
         lines.push({
           kind: "tax",
           category: "employee-payroll",

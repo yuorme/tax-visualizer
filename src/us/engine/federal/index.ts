@@ -15,6 +15,7 @@ export const federalCoverage = {
     "Adults are not full-time students or another taxpayer's dependents and took no qualifying saver-credit distributions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
     "Adults are US citizens or qualified aliens and elect to receive eligible refunded credits.",
+    "Dependent qualification flags attest to relationship, support, residency, citizenship, student, disability and other unrepresented facts; CTC-qualified children and ODC-eligible dependents meet ODC's non-identification conditions.",
     "No dependent-care expenses or dependent-care FSA election; the medical entry covers other eligible expenses, with accepted after-tax worker premiums added once and pre-tax premiums excluded.",
     "Entered mortgage interest is already eligible acquisition-debt interest for regular tax and AMT; gifts are eligible current-year cash gifts without carryovers.",
   ],
@@ -71,13 +72,17 @@ export const calculateFederal: FederalCalculator = ({ filingUnit, workers, data,
     const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
     const taxBeforeCredits = regular + alternativeMinimumTax;
     const earned = earnedIncomeCredit(filingUnit, agi, agi, data);
-    const employeeFica = () =>
-      calculateFederalPayroll({ filingUnit, workers, data }).reduce((sum, line) => {
-        if (line.status !== "calculated" && line.status !== "estimated") {
-          throw new CoverageError(line.id, "reason" in line ? line.reason : "Payroll amount unavailable");
+    const employeeFica = () => {
+      const payroll = calculateFederalPayroll({ filingUnit, workers, data });
+      // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
+      return ["federal-social-security", "federal-medicare", "federal-additional-medicare"].reduce((sum, id) => {
+        const line = payroll.find(line => line.id === id);
+        if (!line || (line.status !== "calculated" && line.status !== "estimated")) {
+          throw new CoverageError(id, line && "reason" in line ? line.reason : "Payroll amount unavailable");
         }
         return sum + line.amount;
       }, 0);
+    };
     const credits = federalCredits(filingUnit, workers, agi, taxBeforeCredits, earned, employeeFica, data);
     const nonrefundableCredits = credits.saversCredit + credits.childTaxCredit;
     const refundableCredits = earned + credits.additionalChildTaxCredit;

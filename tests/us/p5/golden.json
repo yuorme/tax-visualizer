@@ -214,6 +214,85 @@
     { "status": "married-filing-jointly", "agi": 80500, "credit": 400 },
     { "status": "married-filing-jointly", "agi": 80501, "credit": 0 }
   ],
+  "reviewRound4": [
+    {
+      "name": "ACTC ignores inapplicable joint-only payroll program",
+      "wages": [31000],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "children": 3,
+      "unrelatedPayrollStatuses": ["married-filing-jointly"],
+      "unrelatedPayrollGap": false,
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    },
+    {
+      "name": "ACTC ignores applicable unrelated payroll gap",
+      "wages": [31000],
+      "workers": [{ "age": 60, "traditional401kAnnual": 30000 }],
+      "children": 3,
+      "unrelatedPayrollStatuses": ["single"],
+      "unrelatedPayrollGap": true,
+      "payrollExpected": {
+        "federal-social-security": 1922,
+        "federal-medicare": 449.5,
+        "federal-additional-medicare": 0
+      },
+      "expected": {
+        "adjustedGrossIncome": 1000,
+        "earnedIncomeCredit": 461,
+        "additionalLines.actcPayrollRoute": 1910.5,
+        "additionalChildTaxCredit": 1910.5,
+        "netIncomeTax": -2371.5
+      }
+    },
+    {
+      "name": "medical premiums split between spouses",
+      "wages": [30000, 30000],
+      "workers": [
+        { "annualHealthPremium": 10000, "healthPremiumTreatment": "after-tax" },
+        { "annualHealthPremium": 15000, "healthPremiumTreatment": "after-tax" }
+      ],
+      "election": "itemized-income-tax",
+      "propertyTax": 16000,
+      "expected": {
+        "additionalLines.medicalDeduction": 20500,
+        "deduction": 36500,
+        "taxableIncome": 23500,
+        "regularIncomeTax": 2353,
+        "netIncomeTax": 2353
+      }
+    },
+    {
+      "name": "young filer with nonqualifying ITIN dependent fails EITC age gate",
+      "wages": [10000],
+      "workers": [{ "age": 24 }],
+      "children": 1,
+      "dependentSsns": [false],
+      "dependentQualifiesForEitc": false,
+      "expected": { "earnedIncomeCredit": 0 }
+    },
+    {
+      "name": "ACTC earned-income route equals refundable limit without payroll",
+      "wages": [36500, 0],
+      "children": 3,
+      "missingPayroll": true,
+      "expected": {
+        "additionalLines.actcEarnedIncomeRoute": 5100,
+        "additionalLines.actcPayrollRoute": 0,
+        "additionalChildTaxCredit": 5100
+      }
+    }
+  ],
   "reviewRound3": [
     {
       "name": "P1 after-tax premium standard election",
