@@ -264,3 +264,31 @@ p4-mw-sd-guide:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-mw-ks-estimated:
+  label: Kansas 2026 Individual Estimated Tax - K-40ES - Revised 8-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40es26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-instructions:
+  label: 2025 Individual Income Tax Booklet Rev. 9-26-25
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/ip25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-faq:
+  label: Frequently Asked Questions About Individual Income
+  publisher: Kansas Department of Revenue
+  url: https://ksrevenue.gov/faqs-taxii.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ks-exemption:
+  label: Notice 25-07 Changes to Individual Income Tax Personal Exemptions
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/taxnotices/notice25-07.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

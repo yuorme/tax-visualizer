@@ -91,3 +91,16 @@ The official July 2026 sales/use guide verifies no personal income tax and inven
 State wage income and local income are available zero. Individualized elderly/disability property relief is
 outside the under-65 nondisabled wage-household scope. State sales rate is 4.2%; gasoline is 28-cent excise
 plus 2-cent tank inspection fee, or 30 cents per gallon. Both EIA snapshots agree.
+
+## Kansas
+
+Official 2026 estimated-tax schedules retain 5.2%/5.58% brackets at $23,000 nonjoint/$46,000 joint and
+standard deductions of $3,605 single, $6,180 head of household, $8,240 joint, and $4,120 separate.
+Exemptions: $9,160 nonjoint/$18,320 joint plus $2,320 per dependent; head of household also gets the
+additional $2,320 in Notice 25-07. State itemization can be chosen independently of federal and includes
+supported mortgage interest, charity, property tax without the federal SALT dollar cap, and medical above 7.5% AGI.
+The final 2025 nonindexed deduction rules and 17% refundable EITC match are estimated carry-forwards.
+The resident form requires its 50-dollar tax table through $100,000; the published table is retained in the source.
+Kansas DOR explicitly says local jurisdictions cannot impose income tax. Gasoline: 25.03 cents per gallon,
+including environmental assurance and inspection fees, excluding local tax. Individualized K-40H property-refund
+programs remain outside the first-release property-relief scope, rather than being presented as generic renter credits.
