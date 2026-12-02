@@ -2,7 +2,8 @@
 
 Issue [#418](https://github.com/yuorme/tax-visualizer/issues/418). Data collection, 2026 only.
 Dispatch: Codex `gpt-6.1-sol`, effort `xhigh`; reviewer assigned Codex Astra, `high`.
-Texas is delivered first as a separately committed pilot input. The remaining states follow on this branch.
+Texas is delivered first as a separately committed pilot input. Tennessee is the second checkpoint.
+Collection of the remaining six states is stopped at the contract question below, as directed in the brief.
 
 The regional YAML files use the merged P3 contract without changing formulas or schema.
 Source records live in `tests/us/p4-sc/sources.yaml` for #414 to merge into its owned national registry.
@@ -18,6 +19,9 @@ explicitly confirms both state and local income taxes are absent. The schedule t
 base, income credits and federal-tax subtraction are inapplicable. Single $75,000 and joint $200,000 wage
 cases each owe $0 state/local income tax. These are independent applications of a published zero, not official
 worked return examples: Texas has no individual income-tax return or positive official return example.
+The guide's publication vintage is December 2025, corrected in the registry and evidence after checking its
+cover and PDF metadata. Its legal descriptions are read together with the current Texas government tax page;
+the source's publication year is not relabelled as 2026.
 
 TWC's handbook says employers pay unemployment contributions; workers do not. Its current leave guidance
 confirms no mandatory private-sector paid leave. Voluntary group family leave insurance is outside the mandatory
@@ -66,6 +70,35 @@ National premiums, Section 125 treatment, retirement defaults and limits, conver
 federal gasoline and federal deduction rules remain owned by #414. Regional files do not duplicate them.
 
 ## Validation and remaining work
+
+### Contract gap: dependent-care credit inputs
+
+The [Mississippi DOR FAQ](https://www.dor.ms.gov/individual/individual-income-tax-frequently-asked-questions)
+publishes individual Dependent Care Credit code 44. Federal AGI must be no more than $50,000; the credit is
+25% of the federal dependent-care credit actually claimed, limited to Mississippi income-tax liability.
+The source is cached as `p4-sc-ms-faq.txt`, paragraphs around lines 340–344.
+
+The data schema's open program parameters can store those amounts, but the calculation contract cannot obtain
+the required household fact. `src/us/contracts/household.ts`'s strict `householdEntriesSchema` has no qualifying
+care expenses or care-credit election/eligibility entry. `SharedHouseholdQuantities` has no corresponding value.
+`FederalReturnLines.additionalLines` can carry a numeric credit once computed, but cannot supply the missing
+household expense and eligibility facts to P5. Treating omitted care expenses as a verified zero would invent an
+unstated assumption. This can be material: an otherwise eligible $600 federal care credit yields $150 of state
+relief before the liability limit, a 0.3 percentage-point difference on $50,000 wages.
+
+The brief requires stopping when the contract cannot express a rule, and forbids this collector from editing
+`src/` or the contract. No Mississippi credit or state file is represented as complete. Resume after the
+orchestrator either supplies the required household/quantity contract or explicitly excludes dependent-care
+relief from launch scope. There is no such exclusion in the supplied brief; this note does not create one.
+
+Texas (`d7cd1a5`) and Tennessee (`eef3c95`) are already pushed. Alabama, Kentucky, Mississippi, Arkansas,
+Louisiana and Oklahoma remain uncollected beyond the cached research sources. Their absence is not a zero.
+AL/KY positive occupational-tax population joins and the remaining state schedules/reference cases are still
+outstanding. Published Mississippi 2025 cases are preserved in `p4-sc-ms-general.txt`, including the $572 single
+and $1,892 combined examples; they must not be relabelled as 2026 results. The 2026 rate is 4% above $10,000.
+Louisiana's 2026 withholding multiplier is 3.09%, while its statutory liability rate is 3%; the withholding
+multiplier must not become a tax schedule. Arkansas's legislative handbook reports a retroactive 2026 3.7%
+top rate; the earlier 3.9% withholding formula must not be used as enacted annual liability.
 
 Tennessee is the next jurisdiction checkpoint. Its wage schedule and county/city income components are
 verified zero under Article II, section 28 of the current constitution and DOR's Hall tax guidance.

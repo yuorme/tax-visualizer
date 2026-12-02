@@ -1,0 +1,38 @@
+Title: 2026 KENTUCKY WITHHOLDING TAX FORMULA
+URL: https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 3b15072154cecaa8e65d00783d17171a93f099146f95250ae7b0b2ba0f71bf92
+Publication date modified: 2026-11-16
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+42A003 (TCF)(10-2025)
+2026 KENTUCKY WITHHOLDING TAX FORMULA
+2026 Kentucky Standard Deduction: $3,360
+2026 Kentucky Tax Rate: 3.5% of taxable income Formula:
+Wages for the pay period multiplied by the number of annual pay periods equals annual wages. Annual wages
+minus the Kentucky standard deduction equals annual Kentucky wages. Compute tax on wages using the
+3.5% Kentucky flat tax rate to determine gross annual Kentucky tax. Divide the gross annual Kentucky tax
+by the number of annual pay periods to determine the Kentucky withholding tax for the pay period.
+2026 Examples:
+Payroll Frequency: monthly
+Wages: $3,270
+1. Compute annual wages: $3,270x 12 = $39,240
+2. Compute Kentucky taxable wages: $39,240 - $3,360 = $35,880
+3. Compute gross annual Kentucky tax: $35,880 x 3.5% flat tax rate = $1,255.80
+4. Compute Kentucky withholding tax for tax period: $1,255.80 ÷ 12 = 104.65 (monthly withholding)
+Payroll Frequency: bi-weekly
+Wages: $1,500
+1. Compute annual wages: $1,500 x 26 = $39,000
+2. Compute Kentucky taxable wages: $39,000 - $3,360 = $35,640
+3. Compute gross annual Kentucky tax: $35,640 x 3.5% flat tax rate = $1,247.40
+4. Compute Kentucky withholding tax for tax period: $1,247.40 ÷ 26 = $47 (bi-weekly withholding)
+NOTE: The Department of Revenue annually adjusts the standard deduction in accordance with KRS
+141.081(2)(a). Employers that use the formula to compute the amount of withholding may use the standard
+deduction for the current year.
+NOTE: If you receive more than one W-2 annually, you may need to withhold an extra
+$11 7 . 6 0 . The standard deduction is factored into the calculation of Kentucky withholding but you will
+only receive this deduction once.

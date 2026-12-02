@@ -1,0 +1,18 @@
+Title: Kentucky DOR Announces 2026 Standard Deduction
+URL: https://revenue.ky.gov/News/Pages/Kentucky-DOR-Announces-2026-Standard-Deduction.aspx
+Fetched: 2026-12-02
+SHA-256 of the original: 1656ae1dfaf6502fee1cdccc8f60d3de739f88e5fde06d5e75bfd36d6720ec3d
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Kentucky DOR Announces 2026 Standard Deduction
+
+- Click here to visit the Home page
+- News
+- Kentucky DOR Announces 2026 Standard Deduction
+
+Main Content
+
+FRANKFORT, Ky. (September 4, 2025) — Each year, the Kentucky Department of Revenue calculates the individual standard deduction in accordance with KRS 141.081. After adjusting for inflation, the standard deduction for 2026 is $3,360, an increase of $90. This amount will be incorporated into 2026 tax forms and should be used for tax planning in the new year.​​​​
+
+Relative Content

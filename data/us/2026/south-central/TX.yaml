@@ -9,7 +9,7 @@ incomeTax:
       sources:
         - p4-sc-tx-taxes
         - p4-sc-tx-guide
-      vintage: "2026"
+      vintage: 2025; 2026
       basis: published
       estimated: false
   schedule:
@@ -77,7 +77,7 @@ housingCredits:
   evidence:
     sources:
       - p4-sc-tx-guide
-    vintage: "2026"
+    vintage: "2025"
     basis: published
     estimated: false
 localIncome:
