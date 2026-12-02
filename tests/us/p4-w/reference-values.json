@@ -143,5 +143,16 @@
       "Draft2026 instruction procedures; at-home fulltime-care/age0 assumption; special-credit/housing eligibility; employee other-program absence; inferred local zero; minimum sales composition; dated fuel aggregates; shared survey/defaults."
     ],
     "unsourced": ["Final2026 TC40 instructions remain draft; exhaustive local income zero certificate unavailable."]
+  },
+  "WY": {
+    "topWageRatePercent": 0,
+    "topRateSources": ["p4-w-wy-income"],
+    "workedCases": [],
+    "estimates": [
+      "County-weighted property refund with prior-year bills/income/caps, gross-wage income proxy, ordinary residency/assets/filing assumptions; local zero continuation; employee other-program absence; common IRS/ACS/FHWA/TF defaults and fuel aggregation."
+    ],
+    "unsourced": [
+      "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
+    ]
   }
 }

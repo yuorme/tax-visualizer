@@ -941,3 +941,80 @@ p4-w-acs-ut:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-wy-income:
+  label: 0-2025 ACFR State of Wyoming
+  publisher: Wyoming State Auditor
+  url: https://sao.wyo.gov/wp-content/uploads/2026/01/2025-ACFR-12.22.25.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund:
+  label: Wyo DOR - Admin FAQs
+  publisher: Wyoming Department of Revenue
+  url: https://revenue.wyo.gov/admin-faqs
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-relief:
+  label: General Information
+  publisher: Wyoming Department of Revenue
+  url: https://wyo-prop-div.wyo.gov/tax-relief
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-refund-form:
+  label: WYOMING PROPERTY TAX REFUND PROGRAM
+  publisher: Wyoming Department of Revenue
+  url: https://drive.google.com/uc?export=download&id=1IxtADyKNUYWOPmFh7rh_dtQBkeMScgYm
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-sales-law:
+  label: SESSION
+  publisher: Wyoming Legislature
+  url: https://wyoleg.gov/2026/SessionLaws.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-fuel:
+  label: Tax Rates
+  publisher: Wyoming Department of Transportation
+  url: https://dot.state.wy.us/home/business_with_wydot/fuel_tax/tax_rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-ui:
+  label: Unemployment Insurance
+  publisher: Wyoming Department of Workforce Services
+  url: https://dws.wyo.gov/dws-division/unemployment-insurance/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-income:
+  label: p4-w-wy-median-income
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1FCL_b_L-b1GpCWam-MYbv9UivzfH_SG6/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-median-tax:
+  label: p4-w-wy-median-tax
+  publisher: Wyoming Department of Revenue
+  url: https://docs.google.com/spreadsheets/d/1KAC6v387jYnAzeAqCEH70zxL8vpo0DUw/export?format=csv
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-ui-rates:
+  label: Unemployment Insurance
+  publisher: Wyoming Department of Workforce Services
+  url: https://dws.wyo.gov/dws-division/unemployment-insurance/employers/unemployment-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-acs-wy:
+  label: ACS 2025 one-year Wyoming housing; four-table pinned packet
+  publisher: US Census Bureau
+  url: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

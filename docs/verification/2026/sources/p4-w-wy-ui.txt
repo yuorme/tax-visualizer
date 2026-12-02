@@ -1,0 +1,58 @@
+Title: Unemployment Insurance
+URL: https://dws.wyo.gov/dws-division/unemployment-insurance/
+Fetched: 2026-12-02
+SHA-256 of the original: d77e0a049f65bb5ea8cf3312347f9aebcdcd53df2ee63faa614a944a23b9e0b2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Unemployment Insurance
+
+[image: hand of a person calculating tax returns]
+
+WYUI Employer Tip: Do you need help entering wages? Give Method B a try—it’s quick and easy! Follow our step-by-step guide to Method B or download the reporting spreadsheet to make the process a breeze!
+
+Unemployment Insurance (UI) is a state-managed program that offers temporary, partial financial assistance to eligible Wyoming workers who are unemployed through no fault of their own. These benefits help replace lost wages and are funded entirely by employer contributions to the unemployment insurance trust fund.
+
+We’re always working to enhance your WYUI online experience! To keep things running smoothly, we perform system updates on wyui.wyo.gov on weekday mornings from 7:00 am to 7:30 am. During this time, WYUI will be temporarily unavailable. Please plan to access the system either before or after the maintenance period. Thank you for your understanding!
+
+- Unemployment Insurance
+- Disclosure and Release of Information
+- Protect Against Fraud and Identity Theft
+- Wyoming Unemployment Insurance User Portal (WYUI)
+
+- North American Industry Classification System Grouping
+- Unemployment Taxable Wage Base
+
+- Certificate of Good Standing
+- Employers
+
+- Refund of Unemployment Credit
+- Reporting Due Dates
+- Employer Account Charging
+- Short Time Compensation (STC)
+- State Information Data Exchange System (SIDES) E-Response
+- Third Party And Payroll Provider FAQ
+- Unemployment Tax Rates
+- Wyoming New Hire Reporting
+
+- Claimants
+
+- Identity Verification
+
+- Verify Your Identity with ID.me
+- Verify Your Identity with Login.gov
+
+- Filing for UI
+
+- Reporting Earnings, Tips, and Self-Employment
+
+- RESEA Program
+- FAQ
+
+- Appeals
+
+- Benefit Accuracy Measurement Program
+- What to Expect if You Have an Overpayment
+
+- Contact
+- Report Fraud

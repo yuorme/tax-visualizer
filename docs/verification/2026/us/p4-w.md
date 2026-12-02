@@ -199,3 +199,17 @@ absent. UI explicitly employer-funded; other-program absence and local-income ze
 not independently certified. Sales minimum6.10% includes uniform1.25% local/county components; weighted
 discretionary1.32% gives TFcombined7.42%. Bulletin12-26 overrides stale EIAJuly: fuel38.55¢ JanJune,32.55¢
 JulyDecember including.65¢ environmental fee. Final instructions and local-zero certification remain open.
+
+## Wyoming
+
+Auditor verifies no income or earnings tax; local absence is an inferred continuation, not exhaustive
+2026 municipal certification. UI published employer rate inventory and federal TDI list support estimated
+other-employee-program zero. Gasoline23¢license+1¢additional=24¢ throughout2026. State sales4%,
+TF weightedlocal/combined retained. Property refund uses official2026 application covering2025 tax bills:
+asset169866/adult overrides stale156900 overview. Official county income and median-tax tables plus Census
+county populations produce separate per-county rules weighted after calculation: min(75%bill,half median
+county tax) through greater of county/state125%median income, then65% of that refund through145%, else0.
+Use published rounded thresholds/caps, current gross cash wages for total household income, and assume
+ordinary established residency5years, ownership9months, assets below limit, timely payment/application.
+No unentered county supplement; no renter credit. This housing proxy is estimated and uses2025 bills/tables
+until2026 bill tables are available. No nonzero annual wage-liability worked example applies.
