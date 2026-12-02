@@ -142,6 +142,50 @@ incomeTax:
             Itemized Pease reduction=min(.03×max(0,HIAGI-166800),.80×nonprotected itemized); medical excluded
             from nonprotected pool. Use allowed cash gifts with inferred60%cap/.5%floor. No ordinary federal
             tax paid deduction."
+      - id: hi-disability-exemption-unmodelled
+        program: hi-disability-exemption-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-hi-2025
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-qualified-person:
+            status: available
+            value: 7000
+            unit: USD/year
+            evidence: *r1
+          non-disabled-spouse-under65:
+            status: available
+            value: 1144
+            unit: USD/year
+            evidence: *r1
+          joint-both-disabled:
+            status: available
+            value: 14000
+            unit: USD/year
+            evidence: *r1
+          rule: Certifiedblind,deaf,ortotallydisabledperson; substitute7000disabilityexemptionforregular1144.
+            Noadditionalchild/dependentorage65exemptionswhenclaimed.
+            Jointonequalifyingdisabledandnondisabledspouseunder65total8144; bothdisabled14000.
+            N172certificationrequired.
   schedule:
     status: available
     programs:
@@ -55840,18 +55884,20 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a510
+        evidence: &r2
           sources:
             - p4-w-hi-eitc
           vintage: "2025"
-          basis: published
-          estimated: false
+          basis: derived
+          estimated: true
+          derivation: "Official2025 publication parameter carried into2026 pendingfinal2026 evidence;
+            unchangednonindexedrule assumed. "
         params:
           fraction-of-federal-eitc:
             status: available
             value: 0.4
             unit: fraction
-            evidence: *a510
+            evidence: *r2
           refundable: true
           prior-year-carryover: 2022 unused nonrefundable EITC expires for tax years after2025; no carry into2026.
       - id: hi-refundable-food-excise
@@ -55864,124 +55910,123 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence:
+        evidence: &r3
           sources:
             - p4-w-hi-food
-          vintage: "2026"
+          vintage: "2025"
           basis: derived
           estimated: true
-          derivation: Nonindexed2025 published food-credit bands carried into2026; ordinary full-year household
-            eligibility.
+          derivation: Carry final2025 nonindexed food/excise credit bands and amounts into2026 pending final2026 credit
+            instructions; no change identified. Explicit prior-year continuity estimate, not published2026
+            parameters.
         params:
           income-band-from:
             - status: available
               value: 0
               unit: USD/year
-              evidence: &a511
-                sources:
-                  - p4-w-hi-food
-                vintage: "2025"
-                basis: published
-                estimated: false
+              evidence: *r3
             - status: available
               value: 15000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 20000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 25000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 30000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 40000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 50000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 60000
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
           single-per-qualified-person:
             - status: available
               value: 220
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 200
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 170
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 140
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 110
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
           joint-hoh-per-qualified-person:
             - status: available
               value: 220
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 200
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 170
               unit: USD/year
-              evidence: *a511
+              evidence: *r3
             - status: available
               value: 140
               unit: USD/year
-              evidence: *a511
-            - status: available
-              value: 110
-              unit: USD/year
-              evidence: &a512
+              evidence: &r4
                 sources:
                   - p4-w-hi-food
                 vintage: "2025"
-                basis: published
-                estimated: false
+                basis: derived
+                estimated: true
+                derivation: Carry final2025 nonindexed food/excise credit bands and amounts into2026 pending final2026 credit
+                  instructions; no change identified. Explicit prior-year continuity estimate, not
+                  published2026 parameters.
+            - status: available
+              value: 110
+              unit: USD/year
+              evidence: *r4
             - status: available
               value: 90
               unit: USD/year
-              evidence: *a512
+              evidence: *r4
             - status: available
               value: 70
               unit: USD/year
-              evidence: *a512
+              evidence: *r4
             - status: available
               value: 0
               unit: USD/year
-              evidence: *a512
+              evidence: *r4
           refundable: true
           rule: FederalAGI bands, multiply amount by taxpayer/spouse/dependents qualifying >9monthHIpresence. Assume
             ordinary full-year household, no prison/public-agency support, no dependent claimed elsewhere.
@@ -56009,6 +56054,103 @@ incomeTax:
           assumptions: No special adoption, business, investment, renewable-energy installation, disability or carryover
             credits. Paid dependent-care expenses absent from contract, assumed0; parameterized ordinary
             food/EITC/renter credits retained.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: hi-dependent-care-credit-unmodelled
+        program: hi-dependent-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r5
+          sources:
+            - p4-w-hi-schedule-x
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-cap-one:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *r5
+          expense-cap-two-or-more:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *r5
+          agi-band-upper:
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *r5
+            - status: available
+              value: 30000
+              unit: USD/year
+              evidence: *r5
+            - status: available
+              value: 35000
+              unit: USD/year
+              evidence: *r5
+            - status: available
+              value: 40000
+              unit: USD/year
+              evidence: *r5
+            - status: available
+              value: 45000
+              unit: USD/year
+              evidence: *r5
+            - status: available
+              value: 50000
+              unit: USD/year
+              evidence: *r5
+          expense-rates:
+            - status: available
+              value: 0.25
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.24
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.23
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.22
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.21
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.2
+              unit: fraction
+              evidence: *r5
+            - status: available
+              value: 0.15
+              unit: fraction
+              evidence: *r5
+          refundable: true
+          rule: "ScheduleX:
+            min(qualifiedexpenses,expensecapnetexcludedbenefits,taxpayerearnedincome,spouseearnedincomeifjoin\
+            t)×AGIbandrate; qualifyingunder13orincapableperson,requiredprovideridentity andemploymentpurpose.
+            Whole-dollarreturnrounding. Carry2025nonindexedcarecreditlawpending2026instructions."
   federalSubtraction:
     status: available
     programs:
@@ -56104,12 +56246,15 @@ employeePayroll:
         - married-filing-jointly
       evidence:
         sources:
-          - p4-w-hi-tdi
+          - p4-w-hi-phc-dependent
+          - p4-w-hi-tdi-wages
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: PHC statutory caps; hours/fulltime and uniformmonthlywages inferred. National KFF health-premium
-          integration belongs to federal collector.
+        derivation: DLIR caps employee-only coverage at1.5%gross wages and halfsingle-planpremium; dependent coverage
+          separate. Fulltime/uniformmonthlywages and unsplit-family allocation use common-case estimates.
+          Federal KFF single worker default identifies employee-only component; total-plan premium absent so
+          halfpremium constraint assumed already reflected in worker default. No duplicate payroll charge.
       params:
         tax-line-item: false
         health-premium-rate-cap:
@@ -56127,11 +56272,20 @@ employeePayroll:
           value: 1387
           unit: USD/month
           evidence: *a513
-        rule: "PHC limit is a cap on the already-modeled employee health premium, not an additional payroll tax.
-          Covered regular employee20+hours/week: employee contribution<=min(half actual single
-          premium,1.5%monthlygrosswage); employer pays remainder. Resolve KFF premium through federal
-          collector; do not add PHC again to payroll. Hours absent: assume regular fulltime for
-          wages>=12×1387; otherwise no mandated coverage assumed."
+        rule: "PHC modifies the resolved employee health premium; never an additional payroll tax. Covered regular
+          employee20+hours/week: employee-only contribution=min(uncapped employee-only worker
+          contribution,.015×gross annual wages,.5×actual annual single-plan premium when known). Dependent
+          incremental contribution is separate and is not subject to the1.5% wage cap. Add dependent
+          contribution after employee-only cap. Use federal resolved single and family worker contributions;
+          for a single unsplit family override estimate employee-only=min(total override,federal single worker
+          default), remainder dependent. No total-plan cost entered: assume existing worker-contribution
+          default already satisfies half-single-plan-premium cap. Hours absent: assume fulltime when
+          wages>=12×1387; otherwise no mandated coverage. Disclose estimated split when only a family total is
+          supplied."
+        cap-scope: employee-only-coverage
+        dependent-coverage-cap-applies: false
+        unsplit-family-premium-allocation: employee-only=min(resolved family worker contribution,resolved federal KFF
+          single worker contribution); dependent=max(0,family worker contribution-employee-only)
 housingCredits:
   status: available
   programs:

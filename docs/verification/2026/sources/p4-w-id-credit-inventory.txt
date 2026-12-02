@@ -1,0 +1,66 @@
+Title: Popular Credits and Deductions
+URL: https://tax.idaho.gov/taxes/income-tax/individual-income/popular-credits-and-deductions/
+Fetched: 2026-12-02
+SHA-256 of the original: 8720e6f1e76286d0f1a2462c0e3db90bfef12916c729cb75573e66a1b26b1a56
+Publication date modified: 2026-01-27T16:01:28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Basics
+- Credits and Deductions
+- Filing and Paying
+- Refunds
+- Update W-4s
+- Idaho Source Income
+- Other Guides
+- Forms
+
+- Basics
+- Credits and Deductions
+- Filing and Paying
+- Refunds
+- Update W-4s
+- Idaho Source Income
+- Other Guides
+- Forms
+
+# Popular Credits and Deductions
+
+Idaho credits and deductions reduce your Idaho tax bill.
+
+- Idaho credits reduce the actual amount of Idaho tax you owe.
+- Idaho deductions reduce the amount of income you have to pay Idaho tax on.
+
+See each credit or deduction to find out if you qualify and get more information.
+
+##### Food Tax
+Credit
+
+Formerly known as the
+grocery tax credit.
+
+##### Educational Charities
+Credit
+
+##### Youth and
+Rehabilitation Credit
+
+##### Parental Choice
+Tax Credit
+
+##### IDeal College Savings
+Deduction
+
+##### First-Time Homebuyers Deduction
+
+##### Medical Savings
+Account Deduction
+
+##### Pension
+Deduction
+
+##### Capital
+Gains
+
+##### Claim of Right Income
+Repayments

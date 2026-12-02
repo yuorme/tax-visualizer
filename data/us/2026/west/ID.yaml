@@ -61,6 +61,107 @@ incomeTax:
               estimated: false
           federal-schedule-1a: Follow 2026 Idaho conformity for ordinary wages; assume no separately identified
             overtime, tips, auto-loan interest or age-65 income.
+      - id: id-aftertax-health-deduction
+        program: id-aftertax-health-deduction
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-id-health-deduction
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final 2025 Form39R line18 and medical worksheet to 2026 pending final 2026 instructions;
+            nonindexed health-premium deduction. Idaho standard election ignores any federal ScheduleA
+            allocation; Idaho itemization cannot duplicate premiums already deducted.
+        params:
+          aftertax-health-premiums-deductible: true
+          medical-agi-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *r1
+          medical-allocation: health-premiums-first-then-long-term-care
+          standard-election-reduces-for-federal-itemization: false
+          rule: "Deduct employee-paid after-tax health premiums for taxpayer/spouse/dependents not excluded or deducted
+            elsewhere. Section125 premiums never qualify. With Idaho standard deduction deduct the full
+            eligible premium, even if federal ScheduleA claimed it. With Idaho itemization allocate the
+            allowed medical deduction first to health premiums, then long-term care: additional health
+            subtraction=max(0,health premiums-min(health premiums,allowed itemized medical deduction)).
+            Include premiums in the medical pool once; do not deduct any premium twice. Floor final taxable
+            income at0."
+      - id: id-dependent-care-deduction-unmodelled
+        program: id-dependent-care-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-id-care-law
+            - p4-w-id-care-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Idaho63-3022D cap12000 and2025Form39Rline6 procedures carried into2026 pending finalreturn;
+            federalcredit eligibility required; not assumed3000/6000.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-cap:
+            status: available
+            value: 12000
+            unit: USD/year
+            evidence: *r2
+          subtract-excluded-dependent-care-benefits: true
+          rule: "Form39Rline6: federal carecreditclaimed; min(qualified
+            unreimbursedexpenses,12000-excludedbenefits,taxpayer earnedincome,spouse earnedincome ifjoint).
+            Same12000cap foroneormorequalifyingpersons."
+      - id: id-adoption-deduction-unmodelled
+        program: id-adoption-deduction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r3
+          sources:
+            - p4-w-id-care-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum-per-adoption:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *r3
+          rule: Qualified legal/medicaladoptionexpenses not reimbursed/otherwise deducted;
+            unsuccessfuladoptiondoesnotqualify; seeForm39Rline12 allocation/timing.
   schedule:
     status: available
     programs:
@@ -240,6 +341,231 @@ incomeTax:
           assumptions: No special educational/youth charitable-credit elections, live-organ donation, disability, care
             expenses, parental-choice approved tuition, aged property relief or other targeted credits. No
             state EITC in ordinary credit inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: id-aged-disabled-family-care-credit-unmodelled
+        program: id-aged-disabled-family-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-family-member:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *r3
+          monthly-proration:
+            status: available
+            value: 8.33
+            unit: USD/month
+            evidence: *r3
+          alternative-deduction-per-member:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *r3
+          alternative-monthly-deduction:
+            status: available
+            value: 83.33
+            unit: USD/month
+            evidence: *r3
+          minimum-aged-person-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r3
+          refundable: true
+          rule: Maintainhome andprovide>halfsupport for qualifyingfamilymember age65+orwithdevelopmentaldisability,
+            excludingtaxpayer/spouse; proratepartialmonths. Elect100creditOR1000deduction, neverboth.
+            Refundable resident credit may be claimed below filing threshold.
+      - id: id-live-organ-credit-unmodelled
+        program: id-live-organ-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *r3
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *r3
+          refundable: false
+          rule: Livingtaxpayer/dependentdonates qualifyingorgan toanotherindividual;
+            creditmin(qualifiedunreimbursedtravel,lodging,lostwages,5000) limitedliability; fiveyearcarry.
+      - id: id-parental-choice-credit-unmodelled
+        program: id-parental-choice-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r4
+          sources:
+            - p4-w-id-school-choice
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-eligible-child:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *r4
+          per-child-with-disability:
+            status: available
+            value: 7500
+            unit: USD/year
+            evidence: *r4
+          refundable: true
+          priority-poverty-level:
+            status: available
+            value: 3
+            unit: multiplier
+            evidence: *r4
+          rule: Approved2026qualifyingnonpubliceducationexpenses;
+            award/applicationrequired.2026taxcreditclaimedon2026returnbyOct15,2027. PriorityAGI<=300%2025FPL,
+            not absoluteincomeeligibilitycutoff. Advanceawardreconciliationseparate; do not
+            treat2026application for2025expenses as2026credit.
+      - id: id-educational-charities-credit-unmodelled
+        program: id-educational-charities-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r5
+          sources:
+            - p4-w-id-education-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r5
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r5
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *r5
+              head-of-household:
+                status: available
+                value: 500
+                unit: USD/year
+                evidence: *r5
+              married-filing-jointly:
+                status: available
+                value: 1000
+                unit: USD/year
+                evidence: *r5
+          refundable: false
+          rule: Qualified educational-charities donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
+      - id: id-youth-rehabilitation-credit-unmodelled
+        program: id-youth-rehabilitation-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r6
+          sources:
+            - p4-w-id-youth-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          contribution-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r6
+          tax-liability-fraction-cap:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *r6
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *r6
+              head-of-household:
+                status: available
+                value: 100
+                unit: USD/year
+                evidence: *r6
+              married-filing-jointly:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r6
+          refundable: false
+          rule: Qualified youth-rehabilitation donations tostatutoryIdahorecipients;
+            smallerof50%gift,liabilityfraction,andfilingcap. Specificrecipientdataabsent.
   federalSubtraction:
     status: available
     programs:

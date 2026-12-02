@@ -16,10 +16,11 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a1
+        evidence:
           sources:
             - p4-w-az-standard
             - p4-w-irs-2026-deductions
+            - p4-w-az-itemized-law
           vintage: "2026"
           basis: derived
           estimated: true
@@ -35,7 +36,16 @@ incomeTax:
                 status: available
                 value: 16100
                 unit: USD/year
-                evidence: *a1
+                evidence: &a1
+                  sources:
+                    - p4-w-az-standard
+                    - p4-w-irs-2026-deductions
+                  vintage: "2026"
+                  basis: derived
+                  estimated: true
+                  derivation: Apply Arizona statutory same-manner federal standard-deduction indexing to the 2025 amounts under
+                    enacted Chapter 140; use IRS published 2026 16100/24150/32200. Derived Arizona amounts
+                    pending the final 2026 resident booklet, not a 2025 freeze.
               head-of-household:
                 status: available
                 value: 24150
@@ -51,8 +61,9 @@ incomeTax:
             status: available
             value: 10000
             unit: USD/year
-            evidence: &a2
+            evidence:
               sources:
+                - p4-w-az-itemized-law
                 - p4-w-az-law
               vintage: "2026"
               basis: published
@@ -61,8 +72,13 @@ incomeTax:
             status: available
             value: 0
             unit: fraction
-            evidence: *a2
-          itemized-state-income-tax-allowed: false
+            evidence: &a2
+              sources:
+                - p4-w-az-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          itemized-state-income-tax-allowed: true
           charitable-standard-percentage:
             status: available
             value: 1
@@ -101,6 +117,137 @@ incomeTax:
             evidence: *a2
           unsupported-subtractions: Assume no blindness, qualifying parent/grandparent support, adoption, care expenses,
             vehicle loan, overtime/tips or other outside-scope subtraction.
+          itemized-salt-rule: Allow ordinary state/local income tax OR general sales tax plus otherwise qualifying
+            real/personal property tax, together limited to10000. Do not add back ordinary Arizona income tax.
+            Disallow charitable contributions receiving an Arizona credit under43-1042(C).
+      - id: az-dependent-care-subtraction-unmodelled
+        program: az-dependent-care-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-az-subtractions-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r1
+          subtract-federal-credit: true
+          rule: "New2026 ARS43-1022(34): subtract qualifying IRC21 child/dependent-care expenses exceeding the federal
+            credit received, to extent not already excluded fromAZgrossincome. No separate state care credit.
+            No arbitrary3000/6000stateexpensecap added."
+      - id: az-adoption-subtraction-unmodelled
+        program: az-adoption-subtraction-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *r1
+              head-of-household:
+                status: available
+                value: 5000
+                unit: USD/year
+                evidence: *r1
+              married-filing-jointly:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence: *r1
+          rule: "New2026 ARS43-1022(12): unreimbursed qualified medical/legal/agency/counseling costs, including prior
+            years, deducted only when final adoption order granted. Joint10000/singleHOH5000."
+      - id: az-special-exemptions-unmodelled
+        program: az-special-exemptions-unmodelled
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-az-blind-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          blind-person:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *r2
+          aged-care-person:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *r2
+          stillbirth:
+            status: available
+            value: 2300
+            unit: USD/year
+            evidence: *r2
+          parent-grandparent-home-care:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *r2
+          senior-personal:
+            status: available
+            value: 2100
+            unit: USD/year
+            evidence: *r2
+          minimum-care-payments-exclusive:
+            status: available
+            value: 800
+            unit: USD/year
+            evidence: *r2
+          care-person-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r2
+          rule: "ARS43-1023: blind exemption; qualifying aged care with>quarterinstitutioncost orhomecarepayments;
+            stillbirthcertificate exemption inbirthyear; whole-yearcoresident parent/ancestor requiring
+            daily-living assistance and>half support gets10000inlieuof2300. Seniorpersonal2100outside launch
+            age range. No duplicate exemption/credit for same person."
   schedule:
     status: available
     programs:
@@ -354,6 +501,238 @@ incomeTax:
           assumptions: No blindness, disability, qualifying-parent exemption, adoption, paid care expenses or special
             contribution credit. Do not treat general charitable gifts as a specific Arizona credit election.
             No state EITC is provided by the ordinary resident-return credit inventory.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: az-qco-credit-unmodelled
+        program: az-qco-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r3
+          sources:
+            - p4-w-az-charitable-credits
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 506
+                unit: USD/year
+                evidence: *r3
+              head-of-household:
+                status: available
+                value: 506
+                unit: USD/year
+                evidence: *r3
+              married-filing-jointly:
+                status: available
+                value: 1009
+                unit: USD/year
+                evidence: *r3
+          refundable: false
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r3
+          rule: qco:2026 individual certified-recipient donation credit; require qualified contribution/provider code.
+            Switcher requires original credit donation maximum first. Do not also deduct same contribution; no
+            recipient-specific gift data in launch inputs.
+      - id: az-foster-charity-credit-unmodelled
+        program: az-foster-charity-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 632
+                unit: USD/year
+                evidence: *r3
+              head-of-household:
+                status: available
+                value: 632
+                unit: USD/year
+                evidence: *r3
+              married-filing-jointly:
+                status: available
+                value: 1262
+                unit: USD/year
+                evidence: *r3
+          refundable: false
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r3
+          rule: foster-charity:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-original-school-tuition-credit-unmodelled
+        program: az-original-school-tuition-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r4
+          sources:
+            - p4-w-az-school-credits
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 787
+                unit: USD/year
+                evidence: *r4
+              head-of-household:
+                status: available
+                value: 787
+                unit: USD/year
+                evidence: *r4
+              married-filing-jointly:
+                status: available
+                value: 1570
+                unit: USD/year
+                evidence: *r4
+          refundable: false
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r4
+          rule: original-school-tuition:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-switcher-school-tuition-credit-unmodelled
+        program: az-switcher-school-tuition-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r4
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 784
+                unit: USD/year
+                evidence: *r4
+              head-of-household:
+                status: available
+                value: 784
+                unit: USD/year
+                evidence: *r4
+              married-filing-jointly:
+                status: available
+                value: 1561
+                unit: USD/year
+                evidence: *r4
+          refundable: false
+          contribution-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *r4
+          rule: switcher-school-tuition:2026 individual certified-recipient donation credit; require qualified
+            contribution/provider code. Switcher requires original credit donation maximum first. Do not also
+            deduct same contribution; no recipient-specific gift data in launch inputs.
+      - id: az-public-school-credit-unmodelled
+        program: az-public-school-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r5
+          sources:
+            - p4-w-az-public-school-credit
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            fields:
+              single:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r5
+              head-of-household:
+                status: available
+                value: 200
+                unit: USD/year
+                evidence: *r5
+              married-filing-jointly:
+                status: available
+                value: 400
+                unit: USD/year
+                evidence: *r5
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *r5
+          rule: Qualified publicschool extracurricular/charactereducation or other statutorily permitted
+            contributions/fees; specific receipt required; same expense cannot also be deducted.
   federalSubtraction:
     status: available
     programs:

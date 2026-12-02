@@ -1,37 +1,12 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { parse } from "yaml";
-import { loadYear } from "../../../src/us/data/load.ts";
-import type { Parameter } from "../../../src/us/data/schema.ts";
+import { amount, assembledYear, filingStatuses, operativeTopPercent } from "./data-helpers.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
-const readYaml = (file: string) => parse(fs.readFileSync(file, "utf8"));
 const codes = fs.readdirSync(path.join(root, "data/us/2026/west")).map(f => f.replace(".yaml", ""));
-const fixture = path.join(root, "tests/us/p3/inputs/2026");
-
-function assembledYear() {
-  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "p4-w-loader-"));
-  const year = path.join(directory, "2026");
-  fs.mkdirSync(year);
-  fs.cpSync(path.join(root, "data/us/2026/west"), path.join(year, "west"), { recursive: true });
-  fs.copyFileSync(path.join(fixture, "federal.yaml"), path.join(year, "federal.yaml"));
-  fs.writeFileSync(
-    path.join(year, "sources.yaml"),
-    JSON.stringify({
-      ...readYaml(path.join(fixture, "sources.yaml")),
-      ...readYaml(path.join(import.meta.dirname, "sources.yaml")),
-    }),
-  );
-  try {
-    return loadYear(2026, directory);
-  } finally {
-    fs.rmSync(directory, { recursive: true, force: true });
-  }
-}
 
 test("P4-W production columns validate through the loader with an isolated federal fixture", () => {
   assert.deepEqual(codes.sort(), ["AK", "AZ", "CA", "CO", "HI", "ID", "MT", "NM", "NV", "OR", "UT", "WA", "WY"]);
@@ -89,13 +64,6 @@ test("P4-W pinned publisher packets reproduce default inputs through the unchang
   }
 });
 
-function amount(parameter: Parameter | undefined): number {
-  assert.ok(parameter && typeof parameter === "object" && "status" in parameter);
-  assert.equal(parameter.status, "available");
-  if (parameter.status !== "available") throw new Error("expected available numeric datum");
-  return parameter.value;
-}
-
 test("West state top wage rates agree with the independently collected publisher reference inventory", () => {
   const year = assembledYear();
   const references = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "reference-values.json"), "utf8"));
@@ -105,12 +73,12 @@ test("West state top wage rates agree with the independently collected publisher
     for (const source of reference.topRateSources) assert.ok(year.sources[source], source);
     assert.equal(column.incomeTax.schedule.status, "available");
     if (column.incomeTax.schedule.status !== "available") throw new Error(column.jurisdiction);
-    const published = column.incomeTax.schedule.programs.find(p => p.params["published-top-wage-rate"]);
-    if (published) {
-      assert.equal(amount(published.params["published-top-wage-rate"]), reference.topWageRatePercent);
-    } else {
-      assert.equal(reference.topWageRatePercent, 0);
-      assert.ok(column.incomeTax.schedule.programs.some(p => p.program === "verified-zero"));
+    for (const status of filingStatuses) {
+      assert.equal(
+        operativeTopPercent(column, status),
+        reference.topWageRatePercent,
+        `${column.jurisdiction}/${status}: operative top bracket or flat rate plus surcharge`,
+      );
     }
   }
 });

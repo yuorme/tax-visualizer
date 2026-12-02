@@ -1,0 +1,128 @@
+Title: Credits for Contributions to QCOs and QFCOs
+URL: https://azdor.gov/tax-credits/credits-contributions-qcos-and-qfcos
+Fetched: 2026-12-02
+SHA-256 of the original: 023592cceb0562d6831dfeba30954b7f4311ac7aecb741fbd5197a4c4b6a12c2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Credits for Contributions to QCOs and QFCOs
+
+## Overview
+
+Arizona provides two separate tax credits for individuals who make contributions to charitable organizations: one for donations to Qualifying Charitable Organizations (QCO) and the second for donations to Qualifying Foster Care Charitable Organizations (QFCO). Individuals making cash donations to these charities may claim these tax credits on their Arizona Personal Income Tax returns.
+
+### Contribution Cutoff Dates and Tax Year Rules
+
+Effective in 2016, credit-eligible contributions made on or before the 15th day of the fourth month following the close of the taxable year may be applied to either the current or the preceding taxable year and are considered to have been made on the last day of that taxable year.
+
+### QCO and QFCO Codes
+
+Effective in 2018, the Arizona Department of Revenue has assigned a five (5) digit code number to identify each Qualifying Charitable Organization and Qualifying Foster Care Charitable Organization for Arizona tax credit purposes on Form 321 and Form 352, which is included with the Arizona income tax return.
+
+Taxpayers must use the “QCO code” or “QFCO code” of certified organizations to claim the tax credits for contributions QCOs or QFCOs. The department’s lists of qualifying charities include the code assigned to each organization.
+
+## Credit for Contributions to Qualifying Charitable Organizations
+
+This individual income tax credit is available for contributions to Qualifying Charitable Organizations that provide basic needs to residents of Arizona who receive Temporary Assistance for Needy Families (TANF) benefits, are low income residents of Arizona, or are individuals who have a chronic illness or physical disability. The tax credit is claimed on Form 321.
+
+### Maximum Credit Limits
+
+- The maximum QCO credit donation amount for 2026:
+$506 single, married filing separate or head of household; $1,009 married filing joint.
+- The maximum QCO credit donation amount for 2027:
+$513 single, married filing separate or head of household; $1,022 married filing joint.
+
+### Choosing Which Tax Year to Claim Donations
+
+Arizona law allows QCO donations made from January 1, 2027 through April 15, 2027 to be claimed on either your 2026 or 2027 Arizona income tax return.
+
+- Claiming on the 2026 Return:
+Subject to the 2026 maximum limits ($506 single / $1,009 joint), you must claim the donation on your 2026 return filed in 2027.
+- Claiming on the 2027 Return:
+To use the higher 2027 maximum limits ($513 single / $1,022 joint), you must claim the donation on your 2027 return filed in 2028.
+
+## Credit for Contributions to Qualifying Foster Care Charitable Organizations
+
+This individual income tax credit is available for contributions to Qualifying Foster Care Charitable Organizations that provide basic needs to at least 200 qualifying individuals in the foster care system. The tax credit is claimed on Form 352.
+
+### Maximum Credit Limits
+
+- The maximum QFCO credit donation amount for 2026:
+$632 single, married filing separate or head of household; $1,262 married filing joint.
+- The maximum QFCO credit donation amount for 2027:
+$640 single, married filing separate or head of household; $1,278 married filing joint.
+
+### Choosing Which Tax Year to Claim Donations
+
+Arizona law allows QFCO donations made from January 1, 2027 through April 15, 2027 to be claimed on the 2026 Arizona income tax return.
+
+- Claiming on the 2026 Return:
+Subject to the 2026 maximum limits ($632 single / $1,262 joint), you must claim the donation on your 2026 return filed in 2027.
+- Claiming on the 2027 Return:
+To use the higher 2027 maximum limits ($640 single / $1,278 joint), you must claim the donation on your 2027 return filed in 2028.
+
+List of Qualifying Charities and Codes
+
+- QCO: Qualifying Charitable Organization
+- QFCO: Qualifying Foster Care Charitable Organization
+
+### Current Lists (2015 – Present)
+
+- 2026
+2026 QCO List (PDF)
+2026 QFCO List (PDF)
+- 2025
+2025 QCO List (PDF)
+2025 QFCO List (PDF)
+- 2024
+2024 QCO List (PDF)
+2024 QFCO List (PDF)
+- 2023
+2023 QCO List (PDF)
+2023 QFCO List (PDF)
+- 2022
+2022 QCO List (PDF)
+2022 QFCO List (PDF)
+- 2021
+2021 QCO List (PDF)
+2021 QFCO List (PDF)
+- 2020
+2020 QCO List (PDF)
+2020 QFCO List (PDF)
+- 2019
+2019 QCO List (PDF)
+2019 QFCO List (PDF)
+- 2018
+2018 QCO List (PDF)
+2018 QFCO List (PDF)
+- 2017
+2017 QCO List (PDF)
+2017 QFCO List (PDF)
+- 2016
+2016 QCO List (PDF)
+2016 QFCO List (PDF)
+- 2015
+2015 QCO List (PDF)
+2015 QFCO List (PDF)
+
+### Archived Lists with Umbrella Organizations (2012 – 2014)
+
+As of 2015, the Department no longer publishes a standalone list of umbrella-type organizations. Taxpayers may still donate to a QCO through an umbrella organization if the donation is designated to a certified QCO.
+
+- 2014
+2014 QCO List (PDF)
+2014 QFCO List (PDF)
+2014 Umbrella List (PDF)
+- 2013
+2013 QCO List (PDF)
+2013 QFCO List (PDF)
+2013 Umbrella List (PDF)
+- 2012
+2012 QCO List (PDF)
+2012 Umbrella List (PDF)
+
+## Resources
+
+- Form 321 - Credit for Contributions to Qualifying Charitable Organizations
+- Form 352 - Credit for Contributions to Qualifying Foster Care Charitable Organizations
+- Publication 710 - Credit for Contributions to QCOs and QFCOs

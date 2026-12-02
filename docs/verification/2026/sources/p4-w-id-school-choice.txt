@@ -1,0 +1,77 @@
+Title: About the Program
+URL: https://myschoolchoice.idaho.gov/about-the-program/
+Fetched: 2026-12-02
+SHA-256 of the original: fb43b319fd60d8b7786e082c0ad13bea1ad699e79755fbcfa1f90bb9dc39d0b9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# About the Program
+
+The Idaho Parental Choice Tax Credit program consists of a tax credit or an advance payment. Either provides up to $5,000 per eligible child or up to $7,500 per eligible child with a disability.
+
+You must apply for this program each year. You can only apply for either the parental choice tax credit or the advance payment (assuming you qualify) for each eligible child. No one is guaranteed to get either.
+
+The program runs on a tax (calendar) year, not a school year.
+
+In addition to the information below, see the Requirements pages.
+
+### 2026 Parental Choice Tax Credit
+
+• The parental choice tax credit is a refundable tax credit for qualifying expenses paid in 2026.
+
+• If you’re applying for a 2026 tax credit after getting an advance payment awarded in 2026, the expenses could be paid in 2026 or early 2027.
+
+• You can apply for the 2026 parental choice tax credit if your adjusted gross income (AGI) is above or below 300% of the 2025 federal poverty level. (Household size is the number of people on your 2025 return.) However, families making no more than 300% receive a higher priority.
+
+• If you apply for and receive notice that you’re allowed to claim the parental choice tax credit, you must claim it on your 2026 return no later than Oct. 15, 2027. (Interest and possibly penalty apply to late returns.)
+
+• You might have to claim any money you receive from the 2026 tax credit as income on your federal return.
+
+• The tax credit could affect other government payments you receive.
+
+[image: A classroom full of students wearing uniforms. One student is raising his hand to answer a question.]
+
+### Advance Payment Awarded in 2027
+
+• The advance payment is for qualifying expenses paid in 2027.
+
+• You can’t apply for an advance payment for a child who’s ever received a parental choice tax credit before.
+
+• You can apply for the advance payment awarded in 2027 only if your AGI is no more than 300% of the 2025 federal poverty level. (Household size is the number of people on your 2025 return.)
+
+• If you receive the advance payment awarded in 2027, you’ll have to reconcile any money you received with paid invoices or receipts for qualifying expenses. You’ll have to pay back any money not used for qualifying expenses, or for which you don’t have proper receipts.
+
+• The advance payment is a one-time award for the entirety of the child’s K-12 educational career.
+
+• You’ll have to claim any money you receive from the advance payment awarded in 2027 as income on your 2027 federal return.
+
+• The advance payment could affect other government payments you receive.
+
+### FAQs
+
+Is the Idaho Parental Choice Tax Credit program a voucher program?
+
+No. Once the Tax Commission awards the parental choice tax credit or advance payment through the application process, it goes directly to a parent, guardian, or foster parent of each eligible student.
+
+What is “household size” for the 2025 federal poverty level?
+
+Household size is the total of the parents and dependents listed on your 2025 income tax return.
+
+What’s the priority for applications?
+
+The priority is:
+
+- A child who received an award last year and their siblings, if the parent completed the satisfaction and engagement survey by March 15, 2027.
+- A child whose familiy didn’t receive an award last year and whose parent’s AGI on their 2025 individual income tax return was no more than 300% of the 2025 federal poverty level.
+- A child whose family didn’t receive an award last year and whose parent’s AGI on their 2025 individual income tax return is above 300% of the 2025 federal poverty level. This is also the priority level when we can’t determine the parent’s 2025 AGI because they didn’t submit a 2025 individual income tax return.
+
+### See also:
+
+- About the program
+- Basic requirements
+- Parent requirements
+- Student requirements
+- School requirements
+- Qualifying expenses
+- How to apply
+- After you apply

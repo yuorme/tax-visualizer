@@ -1,0 +1,64 @@
+Title: 2022 Tit
+URL: https://dor.wa.gov/sites/default/files/2025-10/PropTx2025_2.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: 409913682ef700a27a3e7a0914070b00d4f8cd11571a042f431c1e2e816d5b21
+Publication date modified: 2025-10-06
+PDF pages: 97 of 102
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 97 of 102 ---
+
+Lewis State 2.26 2.39 0.13 Snohomish State 2.25 2.35 0.10
+Local Regular 3.43 3.77 0.34 Local Regular 3.03 2.98 (0.05)
+Local Special 1.45 1.89 0.44 Local Special 2.97 2.99 0.01
+Total 7.14 8.05 0.91 Total 8.25 8.32 0.06
+Lincoln State 2.65 2.78 0.13 Spokane State 2.15 2.29 0.14
+Local Regular 4.18 4.12 (0.05) Local Regular 3.32 3.40 0.08
+Local Special 2.79 2.88 0.09 Local Special 3.79 4.16 0.37
+Total 9.61 9.79 0.17 Total 9.26 9.85 0.59
+Mason State 2.24 2.39 0.15 Stevens State 2.20 2.34 0.14
+Local Regular 3.62 3.72 0.11 Local Regular 3.57 3.51 (0.06)
+Local Special 1.93 1.99 0.07 Local Special 1.82 1.83 0.01
+Total 7.78 8.11 0.33 Total 7.59 7.68 0.09
+Okanogan State 2.59 2.72 0.13 Thurston State 2.24 2.26 0.02
+Local Regular 3.56 3.36 (0.21) Local Regular 3.83 3.28 (0.55)
+Local Special 2.32 2.43 0.11 Local Special 3.66 4.35 0.69
+Total 8.47 8.50 0.03 Total 9.72 9.89 0.17
+Pacific State 2.14 2.29 0.15 Wahkiakum State 2.16 2.42 0.26
+Local Regular 3.44 3.60 0.16 Local Regular 2.47 2.50 0.03
+Local Special 1.42 1.40 (0.02) Local Special 1.17 1.25 0.08
+Total 7.00 7.29 0.29 Total 5.81 6.17 0.36
+Pend Oreille State 2.57 2.51 (0.05) Walla Walla State 2.33 2.60 0.27
+Local Regular 4.05 3.79 (0.26) Local Regular 3.93 3.98 0.05
+Local Special 1.76 1.65 (0.11) Local Special 3.20 3.66 0.47
+Total 8.37 7.95 (0.43) Total 9.45 10.24 0.79
+Pierce State 2.31 2.39 0.08 Whatcom State 2.15 2.32 0.17
+Local Regular 3.98 3.99 0.01 Local Regular 2.90 3.08 0.18
+Local Special 3.84 3.75 (0.08) Local Special 2.52 2.65 0.13
+Total 10.13 10.14 0.01 Total 7.58 8.05 0.48
+San Juan State 2.22 2.32 0.10 Whitman State 2.95 2.92 (0.04)
+Local Regular 2.48 2.83 0.35 Local Regular 5.36 4.79 (0.56)
+Local Special 0.69 0.77 0.09 Local Special 5.09 4.63 (0.47)
+Total 5.39 5.92 0.54 Total 13.40 12.33 (1.07)
+Skagit State 2.30 2.26 (0.04) Yakima State 2.21 2.42 0.21
+Local Regular 3.32 3.46 0.13 Local Regular 3.56 3.54 (0.02)
+Local Special 2.98 2.99 0.01 Local Special 2.93 3.12 0.18
+Total 8.60 8.70 0.10 Total 8.70 9.07 0.37
+Skamania State 2.32 2.46 0.14 Statewide State 2.38 2.32 (0.05)
+Local Regular 4.16 3.93 (0.24) Local Regular 3.72 3.76 0.04
+Local Special 2.00 1.99 (0.01) Local Special 2.84 2.87 0.04
+Total 8.49 8.38 (0.11) Total 8.93 8.96 0.03
+Note: Rates are rounded to two digits. The sum of rates for each county may not add up to the total shown due to this rounding.
+Comparison of Regular and Special Levy Rates,
+by County, Due in 2024 and 2025
+County Levy Type
+Rate Due
+in 2024
+Rate Due
+in 2025 Difference County Levy Type
+Rate Due
+in 2024
+Rate Due
+in 2025 Difference
+94

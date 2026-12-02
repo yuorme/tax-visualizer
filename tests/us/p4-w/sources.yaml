@@ -1509,3 +1509,249 @@ p4-w-acs-ak:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-ca-3514-form:
+  label: 2025 Form 3514 California Earned Income Tax Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3514.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-load-fee:
+  label: Explanatory Notes
+  publisher: Oregon Department of Transportation
+  url: https://www.oregon.gov/odot/Data/Revenue%20Forecasts%20%20Economic%20Reports/WesternStatesTaxComp_Jan_2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-levies-2025:
+  label: 2022 Tit
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2025-10/PropTx2025_2.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wholesale-price:
+  label: 1 Contents 27 Transportation CPI
+  publisher: King County Economic and Revenue Forecast Council
+  url: https://cdn.kingcounty.gov/-/media/king-county/independent/governance-and-leadership/government-oversight/forecasting/documents/march2026_pdfadopted.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-petroleum-tax:
+  label: Petroleum products tax
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/taxes-rates/other-taxes/petroleum-products-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-itemized-law:
+  label: 43-1042 - Itemized deductions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01042.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-health-deduction:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-dependent:
+  label: Frequently asked questions about Prepaid Health Care
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-local-levies-all:
+  label: 2022 Tit
+  publisher: Washington Department of Revenue
+  url: https://dor.wa.gov/sites/default/files/2025-10/PropTx2025_2.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-dependent-care:
+  label: 2025 Form 3506 Child and Dependent Care Expenses Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3506.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-school-choice:
+  label: About the Program
+  publisher: Idaho State Tax Commission
+  url: https://myschoolchoice.idaho.gov/about-the-program/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-credit-inventory:
+  label: Popular Credits and Deductions
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/taxes/income-tax/individual-income/popular-credits-and-deductions/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-adoption:
+  label: Montana Code Annotated 2025
+  publisher: Montana Legislature
+  url: https://mca.legmt.gov/bills/mca/title_0150/chapter_0300/part_0230/section_0210/0150-0300-0230-0210.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-care-2025:
+  label: 2025 Schedule OR-WFHDC Instructions, Oregon Working Family Household and Dependent Care Credit,
+    150-101-195-1
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/schedule-or-wfhdc-inst_101-195-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-schedule-x:
+  label: Schedule X, Rev 2025, Tax Credits for Hawaii Residents
+  publisher: Hawaii Department of Taxation
+  url: https://files.hawaii.gov/tax/forms/current/schx_i.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-charitable-credits:
+  label: Credits for Contributions to QCOs and QFCOs
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-qcos-and-qfcos
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-credit-inventory:
+  label: Tax Credits
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-credits-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-care-instructions:
+  label: 2025 Instructions for Form FTB 3506 Child and Dependent Care Expenses Credit
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-3506-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-narrow-credits:
+  label: "2025 Instructions for Form 540 California Resident Income Tax Return Revised: 06/2023 -->"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-instructions.html
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-credits:
+  label: Great people Helping you Serving Idaho
+  publisher: Idaho State Tax Commission
+  url: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-care-tables:
+  label: 2025 Publication OR-WFHDC-TB, Working Family Household and Dependent Care (WFHDC) Tables, 150-101-458
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-wfhdc-tb_101-458_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-subtractions-law:
+  label: 43-1022 - Subtractions from Arizona gross income
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01022.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-public-school-credit:
+  label: 43-1089.01 - Tax credit; public school fees and contributions; definitions
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01089-01.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-school-credits:
+  label: Credits for Contributions to Certified School Tuition Organizations
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/tax-credits/credits-contributions-certified-school-tuition-organizations
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-taxpayer-law:
+  label: Utah Code
+  publisher: Utah Legislature
+  url: https://le.utah.gov/xcode/Title59/Chapter10/C59-10_1800010118000101.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-narrow-credits:
+  label: 2025 Publication OR-17, Oregon Individual Income Tax Guide, 150-101-431
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-care-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-fpl-2026:
+  label: Poverty Guidelines
+  publisher: US Department of Health and Human Services
+  url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-blind-law:
+  label: 43-1023 - Exemptions for blind persons and persons sixty-five years of age or older
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/43/01023.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-education-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029A/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-youth-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029C/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-care-law:
+  label: 2026 Session
+  publisher: Idaho Legislature
+  url: https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3022D/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-targeted-law:
+  label: Title 39 - Taxation - Colorado Revised Statutes 2026
+  publisher: Colorado General Assembly
+  url: https://olls.info/crs/crs2026-title-39.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-denver-inflation:
+  label: CPI History and Forecast September 2026
+  publisher: Colorado Legislative Council Staff (BLS historical series)
+  url: https://content.leg.colorado.gov/sites/default/files/2026-09/cpi-history-and-forecast-september-2026-accessible.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

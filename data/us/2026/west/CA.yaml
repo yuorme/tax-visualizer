@@ -51275,7 +51275,19 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a3
+        evidence: &r1
+          sources:
+            - p4-w-ca-indexing
+            - p4-w-ca-return
+            - p4-w-ca-amt
+            - p4-w-ca-eitc
+            - p4-w-ca-3514-form
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: "Projection pending final December 2026 indexed amounts: multiply each 2025 indexed dollar amount
+            by the official FTB June-to-June CCPI factor 1.034, round to nearest whole dollar. Rates,
+            statutory nonindexed amounts and step widths are retained. Not enacted final 2026 parameters."
         params:
           refundable: true
           maximum:
@@ -51292,6 +51304,31 @@ incomeTax:
             status: available
             value: 28357
             unit: USD/year
+            evidence: *a3
+          phaseout-step:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: &r2
+              sources:
+                - p4-w-ca-3514-form
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Carry Form 3514 lines 26–28 and 37–39 to 2026 pending final instructions. Truncate quotient and
+                reduction to two decimals separately; round the final positive credit as the form directs.
+                Indexed maximum/threshold remain separate 3.4% projections.
+          phaseout-reduction:
+            status: available
+            value: 21.71
+            unit: USD/year
+            evidence: *r2
+          eligibility: At least one CalEITC qualifying child younger than six; eligible CalEITC household or zero earned
+            income extension. Wage-only income has no net losses; enforce projected AGI limit and wage limit.
+          zero-income-wage-loss-limit:
+            status: available
+            value: 36852
+            unit: USD/year
             evidence: &a459
               sources:
                 - p4-w-ca-indexing
@@ -51304,25 +51341,27 @@ incomeTax:
               derivation: "Projection pending final December 2026 indexed amounts: multiply each 2025 indexed dollar amount
                 by the official FTB June-to-June CCPI factor 1.034, round to nearest whole dollar. Rates,
                 statutory nonindexed amounts and step widths are retained. Not enacted final 2026 parameters."
-          phaseout-step:
+          phaseout-rule: "Excess=max(0,earned income-phaseout start). Line26=truncate(excess/100,2 decimals);
+            line27=truncate(line26×21.71,2 decimals). Credit=max(0,maximum-line27); if strictly between0 and1
+            return1, otherwise round nearest whole dollar. No ceiling to whole $100 steps. For FYTC both
+            eligible adults: double maximum and use43.42 in line38 before truncation."
+          phaseout-quotient-decimals:
             status: available
-            value: 100
-            unit: USD/year
-            evidence: *a2
-          phaseout-reduction:
+            value: 2
+            unit: count
+            evidence: *r2
+          phaseout-reduction-decimals:
             status: available
-            value: 21.71
-            unit: USD/year
-            evidence: *a2
-          eligibility: At least one CalEITC qualifying child younger than six; eligible CalEITC household or zero earned
-            income extension. Wage-only income has no net losses; enforce projected AGI limit and wage limit.
-          zero-income-wage-loss-limit:
+            value: 2
+            unit: count
+            evidence: *r2
+          phaseout-intermediate-rounding: truncate
+          positive-credit-minimum:
             status: available
-            value: 36852
+            value: 1
             unit: USD/year
-            evidence: *a459
-          phaseout-rule: Ceiling earned income excess / $100; reduce maximum by $21.71 per step, floor zero. Step
-            reduction retained as closest estimate pending final 2026 form.
+            evidence: *r2
+          final-credit-rounding: nearest-whole-dollar
       - id: ca-foster-youth-credit-unused
         program: ca-foster-youth-credit-unused
         stage: state-credit
@@ -51333,7 +51372,7 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a459
+        evidence: *r1
         params:
           model-enabled: false
           refundable: true
@@ -51351,20 +51390,12 @@ incomeTax:
             status: available
             value: 25
             unit: years
-            evidence: &a460
-              sources:
-                - p4-w-ca-return
-                - p4-w-ca-itemized
-              vintage: "2025"
-              basis: derived
-              estimated: true
-              derivation: 2025 final supported wage-return rule carried to 2026; unchanged nonindexed rule assumed pending
-                final 2026 instructions.
+            evidence: *a2
           foster-history-minimum-age:
             status: available
             value: 13
             unit: years
-            evidence: *a460
+            evidence: *a2
           assumption: "Assumed not applicable per #425; household does not carry California foster-care history.
             Parameters retained for inventory, not included in calculated tax."
           phaseout-start:
@@ -51376,14 +51407,42 @@ incomeTax:
             status: available
             value: 100
             unit: USD/year
-            evidence: *a460
+            evidence: *r2
           phaseout-reduction:
             status: available
             value: 21.71
             unit: USD/year
-            evidence: *a460
-      - id: ca-other-narrow-credits-unused
-        program: ca-other-narrow-credits-unused
+            evidence: *r2
+          phaseout-quotient-decimals:
+            status: available
+            value: 2
+            unit: count
+            evidence: *r2
+          phaseout-reduction-decimals:
+            status: available
+            value: 2
+            unit: count
+            evidence: *r2
+          phaseout-intermediate-rounding: truncate
+          positive-credit-minimum:
+            status: available
+            value: 1
+            unit: USD/year
+            evidence: *r2
+          final-credit-rounding: nearest-whole-dollar
+          phaseout-rule: "Excess=max(0,earned income-phaseout start). Line26=truncate(excess/100,2 decimals);
+            line27=truncate(line26×21.71,2 decimals). Credit=max(0,maximum-line27); if strictly between0 and1
+            return1, otherwise round nearest whole dollar. No ceiling to whole $100 steps. For FYTC both
+            eligible adults: double maximum and use43.42 in line38 before truncation."
+          phaseout-reduction-two-adults:
+            status: available
+            value: 43.42
+            unit: USD/year
+            evidence: *r2
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+      - id: ca-dependent-care-credit-unmodelled
+        program: ca-dependent-care-credit-unmodelled
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -51392,19 +51451,385 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence:
+        evidence: &r3
           sources:
-            - p4-w-ca-return
+            - p4-w-ca-care-instructions
+            - p4-w-ca-dependent-care
           vintage: "2025"
           basis: derived
           estimated: true
-          derivation: "Common-case exclusions authorized by orchestrator #425; narrow-population or unentered-expense
-            credits assumed not applicable."
+          derivation: Carry official final2025 Form3506 expense caps, pre2026 federal-style percentage table and
+            California percentage bands into tax2026 pending final2026 instructions; no statutory change
+            identified. This is an explicit continuity estimate, not published2026 parameters.
         params:
           model-enabled: false
-          assumption: Assume no paid qualifying child/dependent care, adoption, joint-custody decree, dependent-parent
-            separate return or prior-year credit carryovers; no such facts/expenses are entered. Ordinary
-            single/joint/head-of-household wage model only.
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          refundable: false
+          expense-cap-one:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *r3
+          expense-cap-two-or-more:
+            status: available
+            value: 6000
+            unit: USD/year
+            evidence: *r3
+          agi-maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *r3
+          child-age-exclusive:
+            status: available
+            value: 13
+            unit: years
+            evidence: *r3
+          federal-style-agi-upper:
+            - status: available
+              value: 15000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 17000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 19000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 21000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 23000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 25000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 27000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 29000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 31000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 33000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 35000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 37000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 39000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 41000
+              unit: USD/year
+              evidence: *r3
+            - status: available
+              value: 43000
+              unit: USD/year
+              evidence: *r3
+          federal-style-rates:
+            - status: available
+              value: 0.35
+              unit: fraction
+              evidence: &r4
+                sources:
+                  - p4-w-ca-care-instructions
+                  - p4-w-ca-dependent-care
+                vintage: "2025"
+                basis: derived
+                estimated: true
+                derivation: Carry official final2025 Form3506 expense caps, pre2026 federal-style percentage table and
+                  California percentage bands into tax2026 pending final2026 instructions; no statutory change
+                  identified. This is an explicit continuity estimate, not published2026 parameters.
+            - status: available
+              value: 0.34
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.33
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.32
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.31
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.3
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.29
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.28
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.27
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.26
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.25
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.24
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.23
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.22
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.21
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.2
+              unit: fraction
+              evidence: *r4
+          california-agi-upper:
+            - status: available
+              value: 40000
+              unit: USD/year
+              evidence: *r4
+            - status: available
+              value: 70000
+              unit: USD/year
+              evidence: *r4
+            - status: available
+              value: 100000
+              unit: USD/year
+              evidence: *r4
+          fraction-of-notional-federal-credit:
+            - status: available
+              value: 0.5
+              unit: fraction
+              evidence: *r4
+            - status: available
+              value: 0.43
+              unit: fraction
+              evidence: &r5
+                sources:
+                  - p4-w-ca-care-instructions
+                  - p4-w-ca-dependent-care
+                vintage: "2025"
+                basis: derived
+                estimated: true
+                derivation: Carry official final2025 Form3506 expense caps, pre2026 federal-style percentage table and
+                  California percentage bands into tax2026 pending final2026 instructions; no statutory change
+                  identified. This is an explicit continuity estimate, not published2026 parameters.
+            - status: available
+              value: 0.34
+              unit: fraction
+              evidence: *r5
+          rule: Qualifying care inCalifornia so taxpayer/spouse can work or seek work; expense base limited to earned
+            income of each spouse, minus excluded employer dependent-care benefits. Use Form3506 line7 own
+            table, not automatically2026 federal enhanced rates; multiply by line9CAfactor; limit to remaining
+            liability. More-than-half-year residency, provider identity and incapable-spouse/dependent
+            alternatives retained in instructions.
+      - id: ca-joint-custody-credit-unmodelled
+        program: ca-joint-custody-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - married-filing-separately
+        evidence: &r6
+          sources:
+            - p4-w-ca-narrow-credits
+            - p4-w-ca-indexing
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Project final2025 indexed caps/AGI ceiling by FTB official2026 CCPI1.034, nearest whole
+            dollar:610→631,1860→1923,98652→102006. Final2026 indexed publication not yet available.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          fraction-of-net-tax:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence: &r7
+              sources:
+                - p4-w-ca-narrow-credits
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+                statutory change identified. This is an explicit continuity estimate, not published2026
+                parameters.
+          maximum:
+            status: available
+            value: 631
+            unit: USD/year
+            evidence: *r6
+          rule: 30%net tax capped631; single/separate only; custody agreement; pays>halfhome costs; qualifying child
+            main home146–219days. Mutually exclusive with dependent-parent credit.
+      - id: ca-dependent-parent-credit-unmodelled
+        program: ca-dependent-parent-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - married-filing-separately
+        evidence: *r6
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          fraction-of-net-tax:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence: *r7
+          maximum:
+            status: available
+            value: 631
+            unit: USD/year
+            evidence: *r6
+          rule: 30%net tax capped631; married filing separately only; spouse absent last6months; pays>halfdependent
+            mother/father household costs. Mutually exclusive with joint-custody credit.
+      - id: ca-senior-head-household-credit-unmodelled
+        program: ca-senior-head-household-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r6
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 1923
+            unit: USD/year
+            evidence: *r6
+          agi-maximum:
+            status: available
+            value: 102006
+            unit: USD/year
+            evidence: *r6
+          taxable-income-rate:
+            status: available
+            value: 0.02
+            unit: fraction
+            evidence: *r7
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r7
+          rule: Qualified HOH in2024or2025 for qualifying individual who died in those years; no requirement to use
+            currentHOH filing status. Senior age65; outside launch adult-age range.
+      - id: ca-adoption-credit-unmodelled
+        program: ca-adoption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r7
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          expense-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *r7
+          maximum-per-child:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *r7
+          refundable: false
+          carryforward: until-used
+          rule: Finalized adoption of UScitizen/legalresident minor inCalifornia publicagency custody; qualified
+            unreimbursed expenses; same expenses not credited twice. Retain prior unsuccessful related effort
+            per official worksheet.
+      - id: ca-blind-exemption-credit-unmodelled
+        program: ca-blind-exemption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *a1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          additional-per-blind-adult:
+            status: available
+            value: 158
+            unit: USD/year
+            evidence: *a1
+          refundable: false
+          rule: Additional blind personal-exemption credit; follows ordinary exemption-credit phaseout. Certification
+            facts unavailable.
   federalSubtraction:
     status: available
     programs:
@@ -51418,7 +51843,15 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a460
+        evidence: &a460
+          sources:
+            - p4-w-ca-return
+            - p4-w-ca-itemized
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: 2025 final supported wage-return rule carried to 2026; unchanged nonindexed rule assumed pending
+            final 2026 instructions.
         params:
           amount:
             status: available

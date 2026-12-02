@@ -97,9 +97,10 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a3
+        evidence:
           sources:
             - p4-w-ut-taxpayer-review
+            - p4-w-ut-taxpayer-law
           vintage: "2026"
           basis: published
           estimated: false
@@ -108,7 +109,12 @@ incomeTax:
             status: available
             value: 0.06
             unit: fraction
-            evidence: *a3
+            evidence: &a3
+              sources:
+                - p4-w-ut-taxpayer-review
+              vintage: "2026"
+              basis: published
+              estimated: false
           standard-deduction:
             fields:
               single:
@@ -159,10 +165,34 @@ incomeTax:
             unit: fraction
             evidence: *a3
           refundable: false
-          rule: Max(0,.06×(federal standard or itemized deduction +2167×dependents - allowed state/local income-tax
-            itemization) -.013×max(0,Utah taxable income-phaseout start)). Use federal deduction election.
-            State/local income-tax adjustment=max(0,allowed ScheduleA5e minus5b minus5c); sales-tax
-            itemization is not removed. Nonrefundable, no carry.
+          rule: Max(0,.06×(federal standard or itemized deduction +2167×(dependents + qualifying dependents born in2026)
+            - allowed state/local income-tax itemization) -.013×max(0,Utah taxable income-phaseout start)).
+            Use federal deduction election. State/local income-tax adjustment=max(0,allowed ScheduleA5e
+            minus5b minus5c); sales-tax itemization is not removed. Nonrefundable, no carry. Count each
+            qualifying newborn on both lines1a and1c; integer age0 denotes birth in2026. Other dependents
+            count once.
+          birth-year-dependent-multiplier:
+            status: available
+            value: 2
+            unit: multiplier
+            evidence:
+              sources:
+                - p4-w-ut-taxpayer-law
+              vintage: "2026"
+              basis: published
+              estimated: false
+          newborn-age-at-year-end:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-w-ut-taxpayer-law
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract supplies year-end integer dependent age. Age0 is used for birthduring2026 under the final
+                newborn-count statute; exact dateofbirth not entered.
       - id: ut-earned-income-credit
         program: ut-earned-income-credit
         stage: state-credit
@@ -302,6 +332,358 @@ incomeTax:
           assumptions: No special adoption, disability, military, investment, business or carryover credits.
             Employer-qualified health plan assumed; aftertax premiums do not alone establish eligibility for
             the health-benefit-plan credit.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: ut-dependent-care-income-credit-unmodelled
+        program: ut-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-ut-2026-instructions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: 2026TC40individualcreditinventory has no personal dependent-care expensecredit;
+            employer-provided/small-businesschildcarecredits are employerbusinessprograms,
+            excludedfromordinaryemployeehousehold. At-homeparentcredit is already separatelyparameterized.
+            Draftinventoryzeroestimated.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r1
+          rule: 2026TC40individualcreditinventory has no personal dependent-care expensecredit;
+            employer-provided/small-businesschildcarecredits are employerbusinessprograms,
+            excludedfromordinaryemployeehousehold. At-homeparentcredit is already separatelyparameterized.
+            Draftinventoryzeroestimated.
+      - id: ut-health-benefit-plan-credit-unmodelled
+        program: ut-health-benefit-plan-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-ut-credits-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          premium-rate:
+            status: available
+            value: 0.0445
+            unit: fraction
+            evidence: *r2
+          maximum-single-no-dependents:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *r2
+          maximum-joint-no-dependents:
+            status: available
+            value: 600
+            unit: USD/year
+            evidence: *r2
+          maximum-with-dependents:
+            status: available
+            value: 900
+            unit: USD/year
+            evidence: *r2
+          refundable: false
+          rule: "59-10-1023: ownqualifyinghealthplan,
+            neitherclaimantnorspouseeligibleforemployer/formeremployerfundedplan.
+            Excludepretax/subsidized/federallydeductedpremiums.
+            Currenttaxrate4.45%ofeligiblepremiumscapped300/600/900. No carry."
+      - id: ut-adoption-nonrefundable-credit-unmodelled
+        program: ut-adoption-nonrefundable-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r3
+          sources:
+            - p4-w-ut-credits-law
+            - p4-w-ut-2026-instructions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Final Utahadoptionstatutes retain3500cap/incomebands; draft2026TC40instructions
+            corroborateprocedures,so flagprogramestimated pendingfinalform.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 3500
+            unit: USD/year
+            evidence: *r3
+          joint-income-boundary:
+            status: available
+            value: 55000
+            unit: USD/year
+            evidence: *r3
+          single-hoh-income-boundary:
+            status: available
+            value: 27500
+            unit: USD/year
+            evidence: *r3
+          joint-nonrefundable-exclusive-ceiling:
+            status: available
+            value: 110000
+            unit: USD/year
+            evidence: *r3
+          single-hoh-nonrefundable-exclusive-ceiling:
+            status: available
+            value: 55000
+            unit: USD/year
+            evidence: *r3
+          carryforward-years:
+            status: available
+            value: 3
+            unit: years
+            evidence: *r3
+          refundable: false
+          rule: "Nonrefundableat/abovelowerboundaryandbelowupperceiling: qualifieddomesticadoptionfinalized;
+            noassistance, nostepchild, nosameexpensesasfederalIRC23; marriedmustjoint.
+            Application/certificationrequired."
+      - id: ut-adoption-refundable-credit-unmodelled
+        program: ut-adoption-refundable-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r3
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          maximum:
+            status: available
+            value: 3500
+            unit: USD/year
+            evidence: *r3
+          joint-income-boundary:
+            status: available
+            value: 55000
+            unit: USD/year
+            evidence: *r3
+          single-hoh-income-boundary:
+            status: available
+            value: 27500
+            unit: USD/year
+            evidence: *r3
+          joint-nonrefundable-exclusive-ceiling:
+            status: available
+            value: 110000
+            unit: USD/year
+            evidence: *r3
+          single-hoh-nonrefundable-exclusive-ceiling:
+            status: available
+            value: 55000
+            unit: USD/year
+            evidence: *r3
+          carryforward-years:
+            status: available
+            value: 0
+            unit: years
+            evidence: *r3
+          refundable: true
+          rule: "Refundablebelowlowerboundary: qualifieddomesticadoptionfinalized; noassistance, nostepchild,
+            nosameexpensesasfederalIRC23; marriedmustjoint. Application/certificationrequired."
+      - id: ut-social-security-credit-unmodelled
+        program: ut-social-security-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          benefit-rate:
+            status: available
+            value: 0.0445
+            unit: fraction
+            evidence: *r2
+          phaseout-rate:
+            status: available
+            value: 0.025
+            unit: fraction
+            evidence: *r2
+          phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 54000
+                unit: USD/year
+                evidence: *r2
+              head-of-household:
+                status: available
+                value: 90000
+                unit: USD/year
+                evidence: *r2
+              married-filing-jointly:
+                status: available
+                value: 90000
+                unit: USD/year
+                evidence: *r2
+          refundable: false
+          rule: 59-10-1042:4.45%taxableSocialSecuritybenefit,includingdisability/survivorbenefits,less2.5%ofmodifiedAGIexcessthreshold,floor0.
+            Nocarry. Cannotcombinewith59-10-1019retirementcredit. NoSocialSecurityamountinputatlaunch.
+      - id: ut-military-retirement-credit-unmodelled
+        program: ut-military-retirement-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          benefit-rate:
+            status: available
+            value: 0.0445
+            unit: fraction
+            evidence: *r2
+          refundable: false
+          rule: 59-10-1043:4.45%qualifyingmilitaryretirementpayincludedfederalAGI,includingqualifyingretiredpaysurvivorbenefits;
+            noSS/401k/IRA/otherincome. Cannotcombinewithordinaryretirementcredit; no carry. No
+            militaryretirementincomeinput.
+      - id: ut-retirement-credit-unmodelled
+        program: ut-retirement-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          maximum-per-eligible-claimant:
+            status: available
+            value: 450
+            unit: USD/year
+            evidence: *r2
+          latest-birth-year:
+            status: available
+            value: 1952
+            unit: count
+            evidence: *r2
+          phaseout-rate:
+            status: available
+            value: 0.025
+            unit: fraction
+            evidence: *r2
+          phaseout-start:
+            fields:
+              single:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence: *r2
+              head-of-household:
+                status: available
+                value: 32000
+                unit: USD/year
+                evidence: *r2
+              married-filing-jointly:
+                status: available
+                value: 32000
+                unit: USD/year
+                evidence: *r2
+          refundable: false
+          rule: 59-10-1019:bornon/beforeDec31,1952,regardlessofretirement;450pereligibleclaimant
+            reduced.025permodifiedAGIexcessthreshold. MutuallyexclusivewithSS/militaryretirementcredits, no
+            carry. Outside launchadultagerange.
+      - id: ut-military-survivor-credit-unmodelled
+        program: ut-military-survivor-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r4
+          sources:
+            - p4-w-ut-2026-instructions
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Draft2026TC40nonapportionablemilitarysurvivorcreditprocedurependingfinalinstructions.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: Special disability, retirement-income, certification or occupation facts are not entered;
+            inventory only.
+          benefit-rate:
+            status: available
+            value: 0.0445
+            unit: fraction
+            evidence: *r4
+          refundable: false
+          rule: 59-10-1036:survivingspouse/dependentchildbenefits
+            fromdeathduringactivedutyorservice-connecteddeathwhileinactivedutytraining.
+            Distinctfromretiredmilitarysurvivorannuity; no doublecredit for samebenefit, no carry.
   federalSubtraction:
     status: available
     programs:

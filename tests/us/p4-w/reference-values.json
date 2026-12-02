@@ -19,7 +19,8 @@
       "2025 unpublished indexed amounts projected at official CCPI 3.4%; full CalEITC table projected, not simply carried unchanged.",
       "Renter common-case eligibility assumptions per #425; narrow-population credits unused.",
       "Local income statutory continuation; statutory endpoint inaccessible, official IRS memorandum corroborates prohibition.",
-      "ACS 2025, IRS 2025 cells/rates, FHWA 2024, weighted sales, fuel fee conversion/pass-through."
+      "ACS 2025, IRS 2025 cells/rates, FHWA 2024, weighted sales, fuel fee conversion/pass-through.",
+      "YCTC/FYTC Form3514 two-decimal truncation and final-dollar rounding carried from2025; unused indexed credit caps610→631 and1860→1923 andAGI98652→102006 using official1.034CCPI."
     ]
   },
   "AZ": {
@@ -38,7 +39,8 @@
     "estimates": [
       "Arizona standard deduction derived from statutory federal indexing; HOH charity cap conservatively 1000.",
       "Narrow special-credit/SSI/parent exceptions assumed absent; nonindexed 2025 procedures carried.",
-      "Common ACS/IRS/FHWA/sales/fuel defaults."
+      "Common ACS/IRS/FHWA/sales/fuel defaults.",
+      "Ordinary income-tax itemization allowed inside10000SALTcap. Unmodelled2026 care/adoption subtractions and certified-gift credit parameters retained."
     ]
   },
   "CO": {
@@ -61,7 +63,8 @@
     ],
     "estimates": [
       "FAMLI full employee share and uniform months; local inventory continuation after Aurora repeal.",
-      "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts."
+      "HOH high-income cap uses single; narrow credits absent; TABOR zero pending final accounts.",
+      "Unmodelled enacted2026 dependentcare70%federaleligiblecredit/60000AGI and careworker1200 retained; HOHcareworker75000 threshold is conservative nonjoint estimate."
     ]
   },
   "ID": {
@@ -71,7 +74,8 @@
     "estimates": [
       "2026 zero-tax band 4938/9876 projected using statutory official annual CPI ratio; 2026 federal standard adopted.",
       "Standard food-credit election; no SNAP/incarceration; special credits absent.",
-      "Zero local default inferred; no exhaustive official inventory located."
+      "Zero local default inferred; no exhaustive official inventory located.",
+      "Form39R after-tax-health deduction and allocation carried from2025, estimated. Unmodelled12000care deduction, adoption/care/organ/parental-choice/donation parameters retained."
     ],
     "unsourced": [
       "No official worked annual-liability example located; keep published formula and withholding schedule distinct."
@@ -140,7 +144,8 @@
       }
     ],
     "estimates": [
-      "Draft2026 instruction procedures; at-home fulltime-care/age0 assumption; special-credit/housing eligibility; employee other-program absence; inferred local zero; minimum sales composition; dated fuel aggregates; shared survey/defaults."
+      "Draft2026 instruction procedures; at-home fulltime-care/age0 assumption; special-credit/housing eligibility; employee other-program absence; inferred local zero; minimum sales composition; dated fuel aggregates; shared survey/defaults.",
+      "Final newborn statute double-counts qualifying birth-year dependents; age0birth-year mapping estimated. Draft2026 adoption procedures flagged; other unmodelled credit parameters retained."
     ],
     "unsourced": ["Final2026 TC40 instructions remain draft; exhaustive local income zero certificate unavailable."]
   },
@@ -149,7 +154,8 @@
     "topRateSources": ["p4-w-wy-income"],
     "workedCases": [],
     "estimates": [
-      "County-weighted property refund with prior-year bills/income/caps, gross-wage income proxy, ordinary residency/assets/filing assumptions; local zero continuation; employee other-program absence; common IRS/ACS/FHWA/TF defaults and fuel aggregation."
+      "County-weighted property refund with prior-year bills/income/caps, gross-wage income proxy, ordinary residency/assets/filing assumptions; local zero continuation; employee other-program absence; common IRS/ACS/FHWA/TF defaults and fuel aggregation.",
+      "Resolved actualpropertybill takesprecedence overACS and cannotreceive duplicate relief. All2025statement/parameter carryforwards explicitly estimated."
     ],
     "unsourced": [
       "No annual wage-income worked case applicable; no final2026 bill refund tables; county supplemental housing refunds assumed absent."
@@ -174,7 +180,8 @@
       }
     ],
     "estimates": [
-      "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults."
+      "2025 nonindexed credit/itemization carryforward; Act35-derived2026 charity implementation; localzero inference; TDI statutorymaximum/52weeks; PHChours/monthlyassumption; taxable rental/commoncase; shared defaults.",
+      "PHC employee-only cap excludesincrementaldependentcoverage. Unsplitfamilyoverride usesfederalsingleworkerdefault forcomponentallocation, estimated.2025creditprocedures/amounts explicitlycarriedestimated; unmodelledcare/disabilityparametersretained."
     ],
     "unsourced": ["Final2026N11 not located; actual employer TDIpremium unknown; localzero not exhaustive."]
   },
@@ -191,7 +198,8 @@
       }
     ],
     "estimates": [
-      "Kids2026 projection1050/fullthrough27250 from officialCPIstatute; unavailable finaltax-table use rounded schedule; federal subtraction annualbands; 2025procedures; WBF2080hours; localMetrocountyextentproxy/inventorycontinuity; narrowcredit/housingassumptions; shareddefaults/fuel loadfeeomission."
+      "Kids2026 projection1050/fullthrough27250 from officialCPIstatute; unavailable finaltax-table use rounded schedule; federal subtraction annualbands; 2025procedures; WBF2080hours; localMetrocountyextentproxy/inventorycontinuity; narrowcredit/housingassumptions; shareddefaults/fuel loadfeeomission.",
+      "PaidLeave excludesSection125health, retains401k; ODOTloadfee equivalent .001/gallon and pass-through estimated. WFHDC2025matrix combinedwithpublished2026HHSFPL is estimated pending2026DORtables."
     ],
     "unsourced": [
       "Final2026return/table/Kids card; exactMetro population boundary; perload fuel conversion; currentEugenelowwage chart inaccessible (benchmarkabovefloor)."
@@ -218,7 +226,8 @@
       }
     ],
     "estimates": [
-      "WFTC indexed projection using last complete Seattle CPI-W window; full-year/common eligibility assumptions; clerical workerscomp2080hours; county-weighted age61+ housing with Mason state levy component proxy and local relief conservatively omitted; UIzero inference; all common IRS/ACS/FHWA/TF defaults; barrel aggregation and unobserved wholesale PPT omitted."
+      "WFTC indexed projection using last complete Seattle CPI-W window; full-year/common eligibility assumptions; clerical workerscomp2080hours; county-weighted age61+ housing with Mason state levy component proxy and local relief conservatively omitted; UIzero inference; all common IRS/ACS/FHWA/TF defaults; barrel aggregation and unobserved wholesale PPT omitted.",
+      "Age is precedingDec31 (year-end age minus1). All39county2025 localregular/excesslevies carried as2026estimates; .003×official3.13priceforecast adds.00939/gallon estimated throughout2026."
     ],
     "unsourced": [
       "Final taxyear2026 WFTC indexed card; occupation/actual hours/employer experience; exact homeowner county/local levy composition/historical frozen value; wholesale gasoline value for .3% PPT."

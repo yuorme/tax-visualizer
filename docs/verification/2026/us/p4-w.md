@@ -30,7 +30,9 @@ For California, renters occupy ordinary property subject to property tax, claim 
 no possessory-interest tax. FYTC is unused: ordinary workers are assumed not to have qualifying California
 foster-care history. Its indexed parameters are retained with `model-enabled: false`. Adoption, joint-custody,
 dependent-parent, prior-year carryovers and child/dependent care credits are unused; the required special facts
-or paid care expenses are not entered. Eligible ordinary mortgage interest is assumed to concern acquisition debt.
+or paid care expenses are not entered. Their parameters are now retained in disabled program entries under the
+later [#425 inventory decision](https://github.com/yuorme/tax-visualizer/issues/425#issuecomment-7351952312).
+Eligible ordinary mortgage interest is assumed to concern acquisition debt.
 Adults are assumed self-supporting for the dependent-student AMT exception. These are model limits, not statutory
 eligibility determinations. The eventual credit tooltip must disclose them, as required by #425.
 
@@ -72,8 +74,11 @@ using its official **3.4% CCPI** factor: nearest whole dollar of amount × 1.034
 joint at round(504,411 × 1.034) = **521,561**. AMT exemptions and phaseout starts are projected likewise.
 The complete 658-row CalEITC table is projected by indexing upper income bounds and credit amounts; each next
 lower bound is the previous upper plus one. Zero wages receive zero CalEITC. Young-child/FYTC maxima and
-thresholds are indexed; the $100 phaseout step and $21.71 step reduction are retained as the closest estimate
-pending final instructions. Nonindexed rule shapes are carried explicitly from 2025 with estimated evidence.
+thresholds are indexed; the $100 divisor and $21.71 reduction factor are retained pending final instructions.
+Form 3514 lines 26–28 truncate the quotient and reduction separately to two decimals, then round the credit
+to whole dollars (positive amounts below $1 become $1). At projected earnings $28,358 the reduction is $0.21
+and the credit remains $1,229. FYTC uses the same procedure, with $43.42 when both adults qualify.
+Nonindexed rule shapes are carried explicitly from 2025 with estimated evidence.
 
 Section 125 qualifying health reduces ordinary state income and SDI wages; traditional 401(k) reduces income
 but remains in SDI wages. EDD publishes **1.3% SDI**, without a wage ceiling; PFL is already included.
@@ -102,13 +107,21 @@ All thirteen West jurisdictions are collected, each with a separate pushed check
 commit 435b8c2 was announced on PR #442 before collecting the other states. The earlier contract blocker is
 resolved by the orchestrator's common-case decision; no whole core rule requires a contract change.
 
-Final `fnm exec --using=26 npm run check` passed: lint, type checking, all **12,840 tests**, build,
-inventory and browser smoke. Smoke passed in 347.2 seconds: **38 pages, 321 states, 28 contrast scans,
+Fix-round `fnm exec --using=26 npm run check` passed: lint, type checking, all **12,856 tests**, build,
+inventory and browser smoke. Smoke passed in 329.9 seconds: **38 pages, 321 states, 28 contrast scans,
 four full axe scans**. Browser execution used the permitted escalation for macOS IPC access.
-The eight regional tests validate all 13 production columns, replay all 52 SHA-256-pinned packets through
-the unchanged derivation CLIs, check published top rates including verified zeros and verify reference cases.
+The 24 regional tests validate all 13 production columns, replay all 52 SHA-256-pinned packets through
+the unchanged derivation CLIs, check operative top rates including verified zeros, verify every reviewer
+example and validate the disabled credit inventory. Regional tests and lint/typecheck were rerun against
+the final 60-entry inventory after its last additions.
 The isolated federal fixture is synthetic P3 data; this validates West contracts without claiming completed
-federal collection or US-engine correctness. Final Markdown and `git diff --check` also pass.
+federal collection or US-engine correctness. Markdown validation passed. The earlier blanket whitespace claim
+was incorrect: the final staged branch diff also reports 711 warnings in 25 publisher extracts. Those raw
+extracts preserve publisher whitespace; a clean check of hand-edited files does not imply a clean full diff.
+Scope checks use the merge base with `origin/main`, which advanced during the concurrent regional work.
+All 323 branch files are within the assigned paths. A semantic comparison against 545467f finds only three
+changes to existing numeric leaves: OR's gasoline period and WA's two gasoline periods. Other fixes add
+parameters or correct rule text, eligibility flags and evidence; no unrelated baseline amounts changed.
 
 The input-local Biome configuration retains all formatting/lint rules and raises the size limit to 12 MB,
 so the 8.8 MB BLS packet is checked rather than skipped. The provenance scan found no missing data envelopes
@@ -131,6 +144,8 @@ largest remaining source refresh. This draft remains review-only and does not cl
 
 Enacted 2026 Chapter 140 raises the under-17 dependent credit to $125 (other dependents $25),
 allows full non-itemizer charitable gifts up to $1,000/$2,000 and keeps the $10,000 SALT cap.
+Ordinary state income tax is allowed inside that cap under section 43-1042. A further $4,000 otherwise
+deductible state tax saves $100 at 2.5%; the cap still limits total allowed SALT to $10,000.
 HOH charity cap uses the conservative single $1,000 assumption because the amendment omits HOH explicitly.
 Medical itemization has no federal AGI floor. Standard amounts follow statutory federal indexing, estimated
 from IRS 2026 amounts. Family credit and refundable increased-excise credit retain sourced statutory tables.
@@ -160,6 +175,10 @@ Standard deductions adopt IRS $16,100/$24,150/$32,200; the withholding HOH amoun
 Retain the $10 Permanent Building Fund charge only for required filers. Child credit expires in 2026.
 Refundable food credit uses $155/person; actual-receipt $250 alternative is unused, no SNAP/incarceration assumed.
 State/local income and general sales taxes are excluded from itemization, federal limits still apply.
+Form 39R line 18 additionally deducts eligible after-tax health premiums. Idaho standard filers do not reduce
+that deduction for federal itemization. Idaho itemizers allocate allowed medical deductions to health premiums
+first, then long-term care, and subtract only the remaining premium. Section 125 premiums cannot be deducted
+again. A $4,000 eligible premium saves $212 at 5.3%; tests cover partial and full medical overlap.
 Local zero is estimated from delegated tax powers/state administration; no official exhaustive inventory found.
 Employee UI is explicitly zero; other ordinary employee-program absence is estimated from official inventory.
 Fuel is 32¢ excise plus 1¢ transfer fee. No official annual worked example located.
@@ -215,7 +234,9 @@ adoption/foster and certification-dependent credits are assumed absent.
 ## Utah
 
 Enacted SB 60 gives 4.45% for 2026. The September legislative review publishes dependent exemption $2,167
-and taxpayer-credit phaseout starts $18,696/$28,045/$37,392. Credit is 6% of supported deductions/exemptions,
+and taxpayer-credit phaseout starts $18,696/$28,045/$37,392. A qualifying newborn counts twice under
+section 59-10-1018 and TC-40 lines 1a/1c, adding $2,167 and up to $130.02 credit before phaseout/rounding.
+Integer dependent age zero denotes birth during 2026. Credit is 6% of supported deductions/exemptions,
 reduced by 1.3% of excess income. The publisher's examples retain a stale $31,500 federal deduction; preserve
 those explicit scenarios, but use final IRS 2026 $16,100/$24,150/$32,200 in defaults.
 
@@ -238,11 +259,14 @@ TF weighted local/combined defaults. Fuel is 23¢ license + 1¢ additional = 24�
 
 Housing uses the official 2026 application for 2025 tax bills: the $169,866/adult asset limit overrides the
 stale $156,900 overview. Apply each official county rule before weighting by Census population:
-min(75% of bill, half county median tax) through the greater county/state 125%-median-income threshold;
+min(75% of the resolved actual-or-default bill, half county median tax) through the greater county/state
+125%-median-income threshold;
 then 65% of that refund through the 145% threshold, otherwise zero. Use published rounded limits/caps.
 Current gross cash wages proxy all household income. Assume five-year residency, nine-month ownership,
 assets below the limit and timely filing/payment. Optional county supplements are absent; renters receive zero.
-Prior-year tables and eligibility assumptions are estimated. Final 2026 bill tables remain open.
+Prior-year tables and eligibility assumptions are estimated. An actual $100 bill caps relief at $75; an override
+already including relief receives no second subtraction. The 2025 no-income-tax evidence is now explicitly
+flagged as an estimated 2026 continuation. Final 2026 bill tables remain open.
 
 ## Hawaii
 
@@ -260,8 +284,12 @@ Assume ordinary taxable rental property; paid-care and narrow eligibility facts 
 
 TDI is at most 0.5% of weekly wages, wage base $1,500.21 and $7.50 weekly cap, also limited to half actual
 plan premium. The estimated $390 annual maximum assumes 52 uniform weeks. Official example: $300 wages and
-$2.40 premium require $1.20 employee payment. PHC caps the existing health payment at the lesser of half plan
-premium or 1.5% wages; it is not an additional tax. Full-time eligibility is inferred from annual wages
+$2.40 premium require $1.20 employee payment. PHC caps only employee-only coverage at the lesser of half the
+single-plan premium or 1.5% wages. Add the dependent coverage contribution separately, without that wage cap.
+The federal single worker default identifies the employee-only component of a family default; for an unsplit
+actual family override, its allocation is an explicit estimate using that single default, limited to the total.
+When total plan cost is unknown, assume the worker default already satisfies the half-premium constraint.
+PHC modifies the existing health payment. Full-time eligibility is inferred from annual wages
 of at least $16,644. KFF premiums remain with #414. Local wage zero is inferred. GET 4% + TF 0.5% = 4.5%.
 Fuel is 16¢ + $1.05/42 = 18.5¢, excluding county fuel and GET. Actual TDI premium/final N-11 remain open.
 
@@ -280,7 +308,8 @@ $27,250 full-credit ceiling. The fixed $5,000 phaseout, ages 0–5 and five-chil
 Kicker is zero for tax year 2026; the 2025 refund paid in 2026 is excluded. Narrow paid-care/disability facts
 are absent; senior property deferral is a loan rather than tax forgiveness.
 
-Paid Leave employee 0.6% uses gross wages before pretax deductions, capped at $184,500 ($1,107 maximum).
+Paid Leave employee 0.6% excludes employee Section 125 health premiums while retaining traditional 401(k)
+deferrals, capped at $184,500 ($1,107 maximum). $75,000 gross less $5,000 health premiums gives $420.
 Transit is 0.1% after pretax wages; Measure 120 failed, so the proposed 0.2% never applied. WBF employee
 0.9¢/hour × assumed 2,080 hours = $18.72 per active worker, estimated.
 
@@ -289,8 +318,9 @@ $100 joint above $20,000/$40,000 state taxable income; benchmark is $50. Eugene 
 PFA's 1.5% + 1.5% is retained; the increase starts 2028. Metro 1% above $128,000/$205,000 uses all three
 counties as an explicit footprint proxy; it contributes zero at $75,000, but its population coverage is approximate.
 Other local zeros are inferred. IRS fallback uses all 46 donors. Sales zero has explicit DOR evidence.
-Fuel is 40¢ all year; the proposed 46¢ never applied. Omit the $10/load fee conservatively because load volume
-is absent. Publisher Allan/Louise: $5,312 − $1,300 − $100 = $3,912 retains the older example's parameters.
+Fuel is 40¢ all year plus ODOT's 2026 petroleum load-fee equivalent 0.1¢/gallon, for 40.1¢. The equivalent
+and full upstream pass-through are estimated; the proposed 46¢ never applied. Publisher Allan/Louise:
+$5,312 − $1,300 − $100 = $3,912 retains the older example's parameters.
 
 ## Washington
 
@@ -309,14 +339,19 @@ Reduction rates are maximum/2,500 childless or maximum/5,000 with children, matc
 The $50 floor applies while eligible; zero at the federal 2026 EITC ceiling. Retain childless age 25–64;
 2029 expansion is excluded. Historical WAC John/Mary verifies $600 − ($44,700 − $44,622) × 12% = $590.64 → $591.
 
-Age 61–64 owner housing uses 2024–26 county thresholds and Census 2025 weights, applying each rule before
-averaging. Assume new qualification, timely filing and current gross cash wages for prior disposable income.
-Unknown local relief is conservatively omitted. Mason's 2026 state Part 1 rate 0.0015067096 and Part 2 rate
-0.0008119179 proxy state components. Through IT3 exempt Part 2 on the full value; additionally exempt Part 1
-on greater 60%/$60,000 through IT1, or greater 35%/$50,000 capped $70,000 through IT2. Cap relief by bill.
-No historical assessment freeze; enlarged 2027 rules and disability/survivor facts are excluded. This estimate
-understates omitted local relief. Fuel: January–June 55.4¢ + (1.48 + .04 + .01)/42; July–December
-56.5¢ + (1.49 + .04 + .01)/42. Omit unobserved 0.3% wholesale PPT conservatively, not as verified zero.
+Owner age must be at least 61 on the preceding December 31: subtract one from entered year-end age.
+An owner turning 61 during 2026 first meets the age test in 2027. Use 2024–26 county thresholds and Census
+2025 weights, applying each rule before averaging. Assume new qualification, timely filing and current gross
+cash wages for prior disposable income. Carry DOR's 2025 local regular/special county rates into 2026 as
+estimates for all 39 counties. Mason's special levy alone is 1.99/$1,000 × $500,000 = $995.
+Mason's 2026 state Part 1 rate 0.0015067096 and Part 2 rate 0.0008119179 proxy state components. Through IT3
+exempt Part 2 and all local excess levies on the full value. Through IT1 additionally exempt Part 1 and local
+regular levies on greater 60%/$60,000; through IT2 use greater 35%/$50,000 capped $70,000, always limited
+to home value. Cap by resolved bill before county weighting. No historical assessment freeze; 2027 changes
+are excluded. Fuel: January–June 55.4¢ + (1.48 + .04 + .01)/42; July–December 56.5¢ + (1.49 + .04 + .01)/42.
+Add collected 0.3% Petroleum Products Tax × King County's official March 2026 $3.13 forecast, excluding
+delivery/tax: $0.00939/gallon throughout 2026. DOR reports collection since October 2023; no 2026 suspension
+notice was identified. Price forecast and pass-through are estimates. Exclude general sales and border fees.
 
 ## Alaska
 
@@ -346,3 +381,69 @@ Municipal taxability/caps vary, so these are conservative assumptions. Remove in
 for all 50 states and DC. It over-removes tax on exempt source purchases, including much food. No inflation or
 Alaska price-level adjustment; no 2025 shutdown correction applies to complete 2024 data. The unchanged Alaska
 CLI computes the grid from pinned normalization, taxability and rate evidence.
+
+## Astra fix round at 545467f
+
+Addresses every blocking, should-fix and minor item in the
+[Astra high verdict](https://github.com/yuorme/tax-visualizer/pull/442#issuecomment-7353431977).
+The state sections above describe the corrected rules and remaining estimates. The new witness tests check
+CA $28,358 → $1,229 and the $50,000 renter's $913 tax/$650 SDI; OR $420 Paid Leave and 40.1¢ fuel;
+WA preceding-year age, all 39 county levy pairs, Mason's $995 excess levy and $0.00939 wholesale component;
+AZ $100 saving; ID $212 saving and medical overlap; UT $2,167/$130.02 newborn increment; WY $100 → $75;
+and HI employee-only versus dependent premium costs, including the half-premium constraint.
+These are independent worksheet witnesses for the data contract, not claims of a completed production US engine.
+
+Top-rate references now compare each of the three filing schedules' operative final bracket or flat rate
+plus applicable surcharge against the publisher inventory. Fixed annual charges and alternative minimum taxes
+are not additive marginal rates. A mutation regression changes each AZ/HI/ID/MT/NM/OR/UT schedule and CA's
+surcharge individually for every filing status and confirms that the operative comparison detects it.
+
+## Unmodelled credit inventory under #425
+
+The standing decision requires stored parameters even when launch inputs omit the qualifying facts.
+There are **60** categorized program entries across all thirteen states. Every such entry has
+`model-enabled: false`, `model-status: not-yet-modelled`, source evidence and its launch assumption.
+The inventory concerns personal household care and targeted eligibility, including relevant deductions;
+business/investment/energy credits are outside the wage-household scope. Ordinary modeled credits remain active.
+AK/NV/WA/WY retain explicit category zeros for personal income-tax credits, scoped to that tax system;
+these zeros do not assert that municipal property relief or other refundable programs do not exist.
+
+| State | Retained unused parameters |
+| --- | --- |
+| AK/NV/WA/WY | No personal income-tax care/targeted credits; existing housing rules remain separate. |
+| CA | Care, foster youth, joint custody, dependent parent, senior HOH, adoption and blind credits. |
+| AZ | Care/adoption subtractions, special exemptions, QCO/foster/school/public-school gifts. |
+| CO | Care, care worker, LTC, gifts, disability, preceptors and verified expired senior credit. |
+| ID | Care/adoption deductions, aged/disabled care, live organ, parental choice and gifts. |
+| MT | Repealed care credit's legacy carry and current foster/other adoption credit. |
+| NM | Child day care, special-needs adoption and senior medical credit. |
+| UT | Care zero, health/adoption, Social Security, retirement and military/survivor credits. |
+| HI | Care credit and substituted disability exemption. |
+| OR | Full care matrix, disability, rural/EMS/veterans' home providers and political/cultural gifts. |
+
+Newly enacted/current 2026 parameters include AZ's care subtraction and $5,000/$10,000 adoption subtraction;
+published AZ donation caps; CO's **70%** federal eligible-care-credit match with $60,000 AGI ceiling, ignoring
+the federal liability limit, plus $1,200 care-worker credit after 720 qualifying hours; ID parental-choice
+$5,000/$7,500 caps and statutory $12,000 care deduction; MT $7,500 foster/$5,000 other adoption; and UT health
+credit at 4.45%, capped $300/$600/$900. Source extracts retain the operative law and eligibility requirements.
+
+Where final 2026 forms are unavailable, nonindexed 2025 procedures/amounts are carried with estimated evidence.
+CA's additional indexed caps use official 3.4% CCPI: $610 → $631; $1,860 → $1,923; $98,652 → $102,006.
+The CA care percentage table is retained explicitly rather than silently adopting the changed federal credit.
+OR retains all 25 rows and five age/disability columns of the 2025 WFHDC matrix; its income intervals are
+derived with the published 2026 HHS poverty guidelines ($21,640 for two people, adding $5,680 per person),
+capped at household size eight. This remains estimated pending DOR's final 2026 tables. UT draft adoption
+procedures and CO's conservative nonjoint care-worker limit for HOH are flagged. Prior credit balances and
+required certification/expense/provider information are not supplied by the launch model.
+
+CO's unmodelled disability-assistance table projects 2025 amounts with the officially published 2.3% Denver
+annual inflation factor: credits round to $10 ($1,230/$1,020/$820/$610/$410), income boundaries to $100.
+These are estimates pending the final DOR 2026 table. The care-preceptor credit retains $2,000 per placement,
+three placements/$6,000 maximum, four weeks or 20 business days and five-year carryforward. Current law grants
+the income-qualified senior housing credit for 2022/2024 only, so its 2026 amount is verified zero; this does
+not assert that the separate property/rent/heat rebate is zero. UT's additional entries retain final statutory
+rates, phaseouts and mutual exclusions; no retirement, Social Security or military benefit amounts are entered.
+
+No contract, engine, derivation script or existing golden changed. Remaining refreshes include Alaska 2025 CE,
+final indexed CA/ID/NM/OR/WA credit publications, final UT/HI forms and the previously noted county/default
+proxies. The complete unmodified derivation packets still replay through the unchanged scripts.

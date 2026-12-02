@@ -1530,6 +1530,131 @@ incomeTax:
           assumptions: No paid child care, blindness, age65 medical/property credits, special-needs adoption,
             foster-parent certification, designated investment/contribution/business credits, organ donation,
             teacher or tribal military exceptions.
+          inventory-note: "Dependent-care and narrow-population parameters are retained in separately flagged
+            not-yet-modelled entries under #425. Launch assumes those special facts/expenses absent; this
+            assumption does not erase the inventory."
+      - id: nm-child-day-care-credit-unmodelled
+        program: nm-child-day-care-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r1
+          sources:
+            - p4-w-nm-rc
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry official final2025 nonindexed parameters into tax2026 pending final2026 instructions; no
+            statutory change identified. This is an explicit continuity estimate, not published2026
+            parameters.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          modified-gross-income-maximum:
+            status: available
+            value: 30160
+            unit: USD/year
+            evidence: *r1
+          child-age-exclusive:
+            status: available
+            value: 15
+            unit: years
+            evidence: *r1
+          expense-rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *r1
+          daily-expense-cap:
+            status: available
+            value: 8
+            unit: USD
+            evidence: *r1
+          per-child-maximum:
+            status: available
+            value: 480
+            unit: USD/year
+            evidence: *r1
+          return-maximum:
+            status: available
+            value: 1200
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          subtract-federal-credit-claimed: true
+          rule: Resident employed taxpayer maintains>halfhousehold; noTANF/reimbursement; qualifyingNMcareprovider
+            age18+notdependent. Perchildmin(.4×sum(days×min(actualdailycost,8)),480);
+            sumcapped1200,subtractfederalcarecreditactuallyclaimed,floor0. Notanindexed30160limit;
+            carrynonindexed2025amountpending2026instructions.
+      - id: nm-special-needs-adoption-credit-unmodelled
+        program: nm-special-needs-adoption-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          per-child:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          rule: "PIT-RC: adoptedchildcertifieddifficult-to-place byCYFDorlicensedagency,claimedasfederaldependent;
+            creditannualwhiledependent,includingadultwithqualifyingdisability;
+            taxpayernotanotherpersondependent."
+      - id: nm-senior-medical-credit-unmodelled
+        program: nm-senior-medical-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r1
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *r1
+          unreimbursed-expense-minimum:
+            status: available
+            value: 28000
+            unit: USD/year
+            evidence: *r1
+          credit:
+            status: available
+            value: 2800
+            unit: USD/year
+            evidence: *r1
+          refundable: true
+          rule: Atleastoneclaimant65+; unreimbursed/uncompensatedmedicalcareexpenses>=28000; notdependentelsewhere.
+            Ageoutside launch; distinctqualifyingexpenseexemptiononPITADJnotduplicated.
   federalSubtraction:
     status: available
     programs:

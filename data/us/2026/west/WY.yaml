@@ -16,18 +16,20 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: &a1
+        evidence: &r1
           sources:
             - p4-w-wy-income
           vintage: "2025"
-          basis: published
-          estimated: false
+          basis: derived
+          estimated: true
+          derivation: Official 2025 no-income/earnings-tax statement carried forward to2026; no later imposition
+            identified. This is a continuity estimate, not a2026 publication.
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a1
+            evidence: *r1
           reason: No natural-person wage-income tax or associated deductions/exemptions.
   schedule:
     status: available
@@ -42,13 +44,13 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a1
+        evidence: *r1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a1
+            evidence: *r1
           reason: State Auditor verifies no income, earnings or other wage-based tax.
   credits:
     status: available
@@ -63,14 +65,75 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a1
+        evidence: *r1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a1
+            evidence: *r1
           reason: No personal income-tax return; property refund is housing credit.
+      - id: wy-dependent-care-income-credit-unmodelled
+        program: wy-dependent-care-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r2
+          sources:
+            - p4-w-wy-income
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: No state personal wage-income tax in2026, so no personal income-tax credit in this category.
+            Separate housing relief is retained in housingCredits; this entry does not declare municipal
+            property exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: dependent-care
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
+      - id: wy-narrow-population-income-credit-unmodelled
+        program: wy-narrow-population-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: *r2
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
+            #425; do not compute this entry."
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *r2
+          rule: No state personal wage-income tax in2026, so no personal income-tax credit in this category. Separate
+            housing relief is retained in housingCredits; this entry does not declare municipal property
+            exemptions absent. No-income statutory continuation/default is estimated where the source
+            predates2026.
   federalSubtraction:
     status: available
     programs:
@@ -84,13 +147,13 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *a1
+        evidence: *r1
         params:
           amount:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a1
+            evidence: *r1
           reason: No state income tax.
 employeePayroll:
   status: available
@@ -160,8 +223,11 @@ housingCredits:
             sources:
               - p4-w-wy-refund-form
             vintage: "2025"
-            basis: published
-            estimated: false
+            basis: derived
+            estimated: true
+            derivation: Official2025 publication parameter carried into2026 pendingfinal2026 evidence;
+              unchangednonindexedrule assumed. 2026refundapplication concerns2025bills; parameters
+              proxy2026bill-year relief.
         county-weights-and-limits:
           - fields:
               county: county-001
@@ -743,11 +809,14 @@ housingCredits:
           value: 0.65
           unit: fraction
           evidence: *a7
-        rule: "For each county: gross cash household wages<=full threshold refund=min(.75×ACS-proxy property bill,
-          county cap); above full through reduced threshold multiply that refund by.65; above reduced0. Sum
-          county refund×weight; never exceed bill. Assume assets below limit (unless propertytax>10%income
-          exemption),5year residency,9month primary ownership, timely filing/payment. Renter0. Local optional
-          county supplement assumed absent."
+        rule: "For each county: gross cash household wages<=full threshold refund=min(.75×resolved actual-or-default
+          property bill, county cap); above full through reduced threshold multiply that refund by.65; above
+          reduced0. Sum county refund×weight; never exceed bill. Assume assets below limit (unless
+          propertytax>10%income exemption),5year residency,9month primary ownership, timely filing/payment.
+          Renter0. Local optional county supplement assumed absent. Actual annual property-tax bill overrides
+          the ACS-derived bill. If override already includes this relief, do not subtract again."
+        bill-basis: resolved-actual-override-or-acs-default
+        skip-if-actual-bill-includes-relief: true
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
