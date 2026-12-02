@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import type { Parameter } from "../../../src/us/data/schema.ts";
 import { amount, column, fields, filingStatuses, operativeTopPercent, params, programs } from "./data-helpers.ts";
 
 // Independent form worksheets are witnesses for the collected contract, not a production US engine.
-test("CA Form3514 lines26–28 preserve1229 at28358 and truncate both intermediate results", () => {
+test("CA2026 YCTC/FYTC preserve1229 at28358 and first reach zero at34051", () => {
   const p = params(column("CA").incomeTax.credits, "ca-young-child-credit");
   assert.equal(p["phaseout-intermediate-rounding"], "truncate");
   assert.equal(p["final-credit-rounding"], "nearest-whole-dollar");
@@ -13,6 +14,7 @@ test("CA Form3514 lines26–28 preserve1229 at28358 and truncate both intermedia
     return Math.floor((n + Number.EPSILON) * scale) / scale;
   };
   const credit = (earnings: number) => {
+    if (earnings >= amount(p["phaseout-end-exclusive"])) return 0;
     const excess = Math.max(0, earnings - amount(p["phaseout-start"]));
     const line26 = truncate(excess / amount(p["phaseout-step"]), p["phaseout-quotient-decimals"]);
     const line27 = truncate(line26 * amount(p["phaseout-reduction"]), p["phaseout-reduction-decimals"]);
@@ -23,11 +25,83 @@ test("CA Form3514 lines26–28 preserve1229 at28358 and truncate both intermedia
   assert.equal(credit(28358), 1229);
   assert.equal(credit(28360), 1228);
   assert.equal(credit(28457), 1207);
-  assert.equal(credit(34017), 1);
-  assert.equal(credit(34018), 0);
+  assert.equal(credit(34018), 7);
+  assert.equal(credit(34050), 1);
+  assert.equal(credit(34051), 0);
+  for (let earnings = 28357; earnings <= 34050; earnings++) assert.ok(credit(earnings) > 0);
   const foster = params(column("CA").incomeTax.credits, "ca-foster-youth-credit-unused");
   assert.equal(foster["model-enabled"], false);
-  assert.equal(amount(foster["phaseout-reduction-two-adults"]), 43.42);
+  assert.equal(amount(foster["per-eligible-adult"]), 1229);
+  assert.equal(amount(foster["phaseout-start"]), 28357);
+  assert.equal(amount(foster["phaseout-end-exclusive"]), 34051);
+  assert.equal(amount(foster["phaseout-reduction-two-adults"]), 43.16);
+  const fosterCredit = (agi: number, adults: number) => {
+    if (agi >= amount(foster["phaseout-end-exclusive"])) return 0;
+    const excess = Math.max(0, agi - amount(foster["phaseout-start"]));
+    const quotient = truncate(excess / amount(foster["phaseout-step"]), foster["phaseout-quotient-decimals"]);
+    const rate = foster[adults === 2 ? "phaseout-reduction-two-adults" : "phaseout-reduction"];
+    const reduction = truncate(quotient * amount(rate), foster["phaseout-reduction-decimals"]);
+    const remaining = Math.max(0, adults * amount(foster["per-eligible-adult"]) - reduction);
+    return remaining > 0 && remaining < 1 ? amount(foster["positive-credit-minimum"]) : Math.round(remaining);
+  };
+  for (const adults of [1, 2]) {
+    assert.equal(fosterCredit(28358, adults), adults * 1229);
+    assert.equal(fosterCredit(34050, adults), 1);
+    assert.equal(fosterCredit(34051, adults), 0);
+  }
+});
+
+test("CA published2026 CalEITC limits and all four maxima constrain the estimated658-row table", () => {
+  const p = params(column("CA").incomeTax.credits, "ca-earned-income-credit");
+  const columns = ["no-children", "one-child", "two-children", "three-plus-children"];
+  const maxima = [313, 2088, 3447, 3878];
+  const published = (datum: Parameter | undefined, expected: number) => {
+    assert.equal(amount(datum), expected);
+    assert.ok(datum && typeof datum === "object" && "evidence" in datum);
+    assert.equal(datum.evidence.basis, "published");
+    assert.equal(datum.evidence.estimated, false);
+    assert.ok(datum.evidence.sources.includes("p4-w-ca-2026-manual"));
+  };
+  published(p["income-limit-inclusive"], 34050);
+  published(p["investment-income-limit"], 4978);
+  for (const [i, key] of columns.entries()) published(fields(p["maximum-credit"])[key], maxima[i]);
+  assert.ok(Array.isArray(p.rows));
+  const rows = p.rows.map(fields);
+  const source = fs.readFileSync(
+    new URL("../../../docs/verification/2026/sources/p4-w-ca-eitc.txt", import.meta.url),
+    "utf8",
+  );
+  const original = source
+    .split("\n")
+    .filter(line => /^[\d,]+(?: \| [\d,]+){5}$/.test(line))
+    .map(line => line.split(" | ").map(cell => Number(cell.replaceAll(",", ""))));
+  assert.equal(original.length, 658);
+  assert.equal(rows.length, 658);
+  let previous = 0;
+  for (const [i, row] of rows.entries()) {
+    assert.equal(amount(row.from), previous + 1);
+    // Independent published-endpoint reconciliation of the retained2025 table.
+    assert.equal(amount(row.through), Math.round((original[i][1] * 34050) / 32900));
+    for (const [j, key] of columns.entries()) {
+      assert.equal(amount(row[key]), Math.round((original[i][j + 2] * maxima[j]) / [302, 2016, 3339, 3756][j]));
+    }
+    assert.ok(row.through && typeof row.through === "object" && "evidence" in row.through);
+    assert.equal(row.through.evidence.estimated, true);
+    previous = amount(row.through);
+  }
+  assert.equal(previous, 34050);
+  const lookup = (income: number, investment: number, key: string) => {
+    if (income > amount(p["income-limit-inclusive"]) || investment > amount(p["investment-income-limit"])) return 0;
+    const row = rows.find(r => amount(r.from) <= income && amount(r.through) >= income);
+    return row ? amount(row[key]) : 0;
+  };
+  for (const [j, key] of columns.entries()) {
+    assert.equal(Math.max(...rows.map(row => amount(row[key]))), maxima[j]);
+    assert.equal(lookup(34050, 4978, key), 1);
+    assert.equal(lookup(34051, 4978, key), 0);
+    assert.equal(lookup(10000, 4979, key), 0);
+    assert.equal(lookup(0, 0, key), 0);
+  }
 });
 
 test("CA reviewer single renter50000 case is913 income tax and650 SDI", () => {
@@ -96,11 +170,59 @@ test("WA precedingDecember31 age and all39 county local levies include Mason995 
     500000 * amount(p["lowest-tier-exempt-fraction"]),
   );
   assert.equal(exemptValue * amount(mason["local-regular-rate"]), 1116);
-  // At the highest qualifying income tier there is no regular-levy relief, but both excess components remain.
+  // Mason has no separately recorded fully exempt regular component; both excess components remain.
   assert.equal(
     Math.round(500000 * (amount(p["state-part2-rate-proxy"]) + amount(mason["local-excess-rate"])) * 100) / 100,
     1400.96,
   );
+});
+
+test("WA King parks senior exemption adds116.45 or34.13 weighted at75000 income without duplicating partial relief", () => {
+  const p = params(column("WA").housingCredits, "wa-senior-property-exemption");
+  assert.ok(Array.isArray(p["county-weights-and-limits"]));
+  const king = p["county-weights-and-limits"].map(fields).find(c => c.county === "county-033");
+  assert.ok(king);
+  assert.ok(Array.isArray(king["income-thresholds"]));
+  const [it1, it2, it3] = king["income-thresholds"].map(amount);
+  assert.ok(75000 > it2 && 75000 <= it3);
+  assert.ok(62 - amount(p["year-end-age-offset"]) >= amount(p["minimum-age"]));
+  const fullRate = amount(king["local-fully-exempt-regular-rate"]);
+  const partialRate = amount(king["local-regular-rate"]) - fullRate;
+  const cents = (n: number) => Math.round(n * 100) / 100;
+  const baseRate = amount(p["state-part2-rate-proxy"]) + amount(king["local-excess-rate"]);
+  const relief = (income: number, bill: number, parks: boolean) => {
+    if (income > it3) return 0;
+    const partialValue =
+      income <= it1
+        ? Math.min(
+            500000,
+            Math.max(amount(p["lowest-tier-minimum-exempt-value"]), 500000 * amount(p["lowest-tier-exempt-fraction"])),
+          )
+        : income <= it2
+          ? Math.min(
+              500000,
+              amount(p["middle-tier-maximum-exempt-value"]),
+              Math.max(
+                amount(p["middle-tier-minimum-exempt-value"]),
+                500000 * amount(p["middle-tier-exempt-fraction"]),
+              ),
+            )
+          : 0;
+    return Math.min(
+      bill,
+      500000 * (baseRate + (parks ? fullRate : 0)) +
+        partialValue *
+          (amount(p["state-part1-rate-proxy"]) + (parks ? partialRate : amount(king["local-regular-rate"]))),
+    );
+  };
+  assert.equal(cents(500000 * fullRate), 116.45);
+  assert.equal(cents((relief(75000, 10000, true) - relief(75000, 10000, false)) * amount(king.weight)), 34.13);
+  assert.equal(cents(relief(75000, 10000, true) - relief(75000, 10000, false)), 116.45);
+  // The parks component already received partial relief below IT2; subtract that overlap.
+  assert.equal(cents(relief(60000, 10000, true) - relief(60000, 10000, false)), 46.58);
+  assert.equal(cents(relief(72000, 10000, true) - relief(72000, 10000, false)), 100.15);
+  assert.equal(relief(84001, 10000, true), 0);
+  assert.equal(relief(75000, 100, true), 100);
 });
 
 test("AZ ordinary state income tax fits within10000 SALT cap and saves100 on4000", () => {
@@ -173,6 +295,13 @@ test("HI PHC caps employee-only cost at1.5% while retaining dependent cost separ
   assert.equal(premium(75000, 1672, 5799, 9325), 6924);
   assert.equal(premium(75000, 1672, 0, 9325), 1125);
   assert.equal(premium(75000, 1672, 5799, 1000), 6299);
+  assert.match(String(p["dependent-premium-assumption"]), /7\(b\).*at least half/);
+  assert.match(String(p["dependent-premium-assumption"]), /net of employer payment/);
+  assert.match(String(p["dependent-premium-assumption"]), /do not.*halve it again/);
+  // For a7(b) plan,5799 is the worker share; matching employer payment means11598 total dependent cost.
+  const dependentPlanCost = 11598;
+  const employerShare = 5799;
+  assert.equal(premium(75000, 1672, dependentPlanCost - employerShare, 9325), 6924);
   assert.equal(p["tax-line-item"], false);
 });
 

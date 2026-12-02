@@ -544,6 +544,18 @@ incomeTax:
                 unit: USD/year
                 evidence: *r3
           refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: &v1
+              sources:
+                - p4-w-az-credit-carryforwards
+              vintage: "2025; 2026"
+              basis: derived
+              estimated: true
+              derivation: Carry final2025 Form301 five-succeeding-taxable-year carryforward into2026; no change
+                identified. Source explicitly instructs use of its carryover worksheet for2026.
           contribution-rate:
             status: available
             value: 1
@@ -587,6 +599,11 @@ incomeTax:
                 unit: USD/year
                 evidence: *r3
           refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
           contribution-rate:
             status: available
             value: 1
@@ -635,6 +652,11 @@ incomeTax:
                 unit: USD/year
                 evidence: *r4
           refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
           contribution-rate:
             status: available
             value: 1
@@ -678,6 +700,11 @@ incomeTax:
                 unit: USD/year
                 evidence: *r4
           refundable: false
+          carryforward-years:
+            status: available
+            value: 5
+            unit: years
+            evidence: *v1
           contribution-rate:
             status: available
             value: 1

@@ -1590,7 +1590,12 @@ incomeTax:
             evidence: *r1
           refundable: true
           subtract-federal-credit-claimed: true
-          rule: Resident employed taxpayer maintains>halfhousehold; noTANF/reimbursement; qualifyingNMcareprovider
+          joint-filers-both-gainfully-employed: true
+          joint-filer-disabled-spouse-exception: true
+          employment-period: Part of the tax year for which the care credit is claimed.
+          rule: Joint filers must both be gainfully employed during the claimed care period unless one spouse
+            was disabled during that period. Resident employed taxpayer maintains>halfhousehold;
+            noTANF/reimbursement; qualifyingNMcareprovider
             age18+notdependent. Perchildmin(.4×sum(days×min(actualdailycost,8)),480);
             sumcapped1200,subtractfederalcarecreditactuallyclaimed,floor0. Notanindexed30160limit;
             carrynonindexed2025amountpending2026instructions.

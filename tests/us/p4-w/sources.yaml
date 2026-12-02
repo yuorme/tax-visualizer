@@ -1755,3 +1755,45 @@ p4-w-co-denver-inflation:
   vintage: "2026"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-w-ca-2026-manual:
+  label: "2026 California Volunteer Reference Manual, pages 36–39"
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/help/free-tax-help/5130.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-parks-ballot:
+  label: "2025 Proposition 1: Parks levy beginning in 2026 and senior exemption"
+  publisher: King County Elections
+  url: https://info.kingcounty.gov/kcelections/Vote/contests/ballotmeasures.aspx?cid=101698&groupname=County&lang=en-US
+  vintage: "2025; 2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-king-2026-levies:
+  label: "2026 property tax highlights: King County parks levy"
+  publisher: King County Assessor
+  url: https://cdn.kingcounty.gov/en/dept/assessor/buildings-and-property/property-taxes/property-tax-overview/2026-taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-ems-2026:
+  label: "Rural volunteer EMS credit: enacted 2026 increase under HB 3380"
+  publisher: Oregon Office of Rural Health, Oregon Health and Science University
+  url: https://www.ohsu.edu/oregon-office-of-rural-health/tax-credits
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-plan-types:
+  label: "About Prepaid Health Care: 7(b) dependent premium sharing"
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/home/about-phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-credit-carryforwards:
+  label: "2025 Individual Income Tax Credits Booklet, Form 301 pages 6–7"
+  publisher: Arizona Department of Revenue
+  url: https://azdor.gov/sites/default/files/document/FORMS_CREDIT_2025_IndividualCreditsBooklet.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

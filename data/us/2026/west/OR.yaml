@@ -1636,7 +1636,15 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-        evidence: *r12
+        evidence:
+          sources:
+            - p4-w-or-ems-2026
+            - p4-w-or-narrow-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published2026 maximum under HB3380; carry final2025 certification, liability limit and no-carry
+            procedure pending final2026 instructions. Entry remains disabled.
         params:
           model-enabled: false
           model-status: not-yet-modelled
@@ -1645,12 +1653,17 @@ incomeTax:
             inventory only.
           maximum:
             status: available
-            value: 250
+            value: 1000
             unit: USD/year
-            evidence: *r12
+            evidence:
+              sources:
+                - p4-w-or-ems-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
           refundable: false
           rule: Volunteeremergencymedicalserviceproviderinqualifyingruralarea; OfficeofRuralHealthannualcertification.
-            Lesserof250orremainingliability,no carry.
+            For tax years beginning2026 use lesserof1000orremainingliability,no carry; HB3380 extends sunset through2030.
       - id: or-retirement-income-credit-unmodelled
         program: or-retirement-income-credit-unmodelled
         stage: state-credit

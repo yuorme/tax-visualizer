@@ -68,16 +68,31 @@ $100,000, standard deductions ($5,900 single; $11,800 joint/HOH), personal credi
 ($491), and renter AGI ceilings ($55,830/$111,660). Behavioral Health Services Tax adds 1% above $1 million.
 The published maximum ordinary income rate is **13.3%**, including that surcharge.
 
-FTB says the remaining indexed amounts arrive in late December. Project each applicable 2025 dollar amount
+FTB's October notice says remaining indexed amounts arrive in late December; its newer 2026 volunteer manual
+publishes the credit amounts below. Project only the still-unpublished applicable 2025 dollar amounts
 using its official **3.4% CCPI** factor: nearest whole dollar of amount × 1.034. These are projections, not final
 2026 enacted amounts. Single exemption/itemization phaseout starts at round(252,203 × 1.034) = **260,778**;
 joint at round(504,411 × 1.034) = **521,561**. AMT exemptions and phaseout starts are projected likewise.
-The complete 658-row CalEITC table is projected by indexing upper income bounds and credit amounts; each next
-lower bound is the previous upper plus one. Zero wages receive zero CalEITC. Young-child/FYTC maxima and
-thresholds are indexed; the $100 divisor and $21.71 reduction factor are retained pending final instructions.
+The 2026 manual, pp. 36–37, publishes CalEITC's inclusive $34,050 income ceiling, $4,978 investment limit and
+maxima **$313/$2,088/$3,447/$3,878** for zero/one/two/three-plus children. Those parameters have published,
+unestimated evidence. The complete 658-row table remains estimated pending final 2026 Form 3514: scale each
+2025 upper income endpoint by 34,050/32,900, nearest whole dollar, with each next lower endpoint the previous
+upper plus one. Scale each credit column by its published 2026 maximum divided by the actual 2025 table
+maximum ($302/$2,016/$3,339/$3,756), nearest whole dollar. Use the same income ratio for the second-lookup
+thresholds ($4,824/$7,243/$10,166). The resulting table ends at $34,050 and attains every published maximum.
+Zero wages receive zero CalEITC. The prior uniform 3.4% credit/table projection is superseded.
+
+YCTC/FYTC's $1,229 maximum, $28,357 phaseout start and first zero **$34,051**, and YCTC's $36,852 wage/loss
+cap, are published rather than projected. The manual does not publish an intermediate phaseout rate.
+Estimate its per-$100 reduction from the published endpoints, truncating to cents:
+floor(1,229 × 100 / (34,050 − 28,357) × 100) / 100 = **$21.58**, or **$43.16** for two FYTC adults.
+The same derivation reproduces the 2025 form's $21.71 from its $1,189/$27,425/$32,900 endpoints.
+The explicit published first-zero boundary controls eligibility. This slope remains estimated pending the
+final 2026 form; retaining the 2025 $21.71 would incorrectly reach zero at $34,018.
 Form 3514 lines 26–28 truncate the quotient and reduction separately to two decimals, then round the credit
-to whole dollars (positive amounts below $1 become $1). At projected earnings $28,358 the reduction is $0.21
-and the credit remains $1,229. FYTC uses the same procedure, with $43.42 when both adults qualify.
+to whole dollars (positive amounts below $1 become $1). At earnings $28,358 the reduction is $0.21
+and the credit remains $1,229. At $34,050 the intermediate reduction is $1,228.54, so the credit is $1;
+at $34,051 it is zero. FYTC uses the same endpoints and AGI phaseout, with $43.16 when both adults qualify.
 Nonindexed rule shapes are carried explicitly from 2025 with estimated evidence.
 
 Section 125 qualifying health reduces ordinary state income and SDI wages; traditional 401(k) reduces income
@@ -107,7 +122,7 @@ All thirteen West jurisdictions are collected, each with a separate pushed check
 commit 435b8c2 was announced on PR #442 before collecting the other states. The earlier contract blocker is
 resolved by the orchestrator's common-case decision; no whole core rule requires a contract change.
 
-Fix-round `fnm exec --using=26 npm run check` passed: lint, type checking, all **12,856 tests**, build,
+At 575327e, `fnm exec --using=26 npm run check` passed: lint, type checking, all **12,856 tests**, build,
 inventory and browser smoke. Smoke passed in 329.9 seconds: **38 pages, 321 states, 28 contrast scans,
 four full axe scans**. Browser execution used the permitted escalation for macOS IPC access.
 The 24 regional tests validate all 13 production columns, replay all 52 SHA-256-pinned packets through
@@ -119,7 +134,7 @@ federal collection or US-engine correctness. Markdown validation passed. The ear
 was incorrect: the final staged branch diff also reports 711 warnings in 25 publisher extracts. Those raw
 extracts preserve publisher whitespace; a clean check of hand-edited files does not imply a clean full diff.
 Scope checks use the merge base with `origin/main`, which advanced during the concurrent regional work.
-All 323 branch files are within the assigned paths. A semantic comparison against 545467f finds only three
+All 323 branch files at 575327e were within the assigned paths. That head's comparison against 545467f found three
 changes to existing numeric leaves: OR's gasoline period and WA's two gasoline periods. Other fixes add
 parameters or correct rule text, eligibility flags and evidence; no unrelated baseline amounts changed.
 
@@ -289,6 +304,12 @@ single-plan premium or 1.5% wages. Add the dependent coverage contribution separ
 The federal single worker default identifies the employee-only component of a family default; for an unsplit
 actual family override, its allocation is an explicit estimate using that single default, limited to the total.
 When total plan cost is unknown, assume the worker default already satisfies the half-premium constraint.
+DLIR distinguishes plan designations: a 7(b) employer must pay at least half the dependent coverage cost.
+The resolved dependent worker contribution is assumed already net of that employer payment; neither plan
+designation nor total dependent premium is entered, so compliance cannot be independently checked here.
+For example, $5,799 paid by the worker implies at least $11,598 total dependent cost under a 7(b) plan.
+This is an explicit estimated allocation/compliance assumption, not a claim that all dependent cost is paid
+by the worker. Do not halve an already resolved worker contribution again.
 PHC modifies the existing health payment. Full-time eligibility is inferred from annual wages
 of at least $16,644. KFF premiums remain with #414. Local wage zero is inferred. GET 4% + TF 0.5% = 4.5%.
 Fuel is 16¢ + $1.05/42 = 18.5¢, excluding county fuel and GET. Actual TDI premium/final N-11 remain open.
@@ -348,7 +369,14 @@ Mason's 2026 state Part 1 rate 0.0015067096 and Part 2 rate 0.0008119179 proxy s
 exempt Part 2 and all local excess levies on the full value. Through IT1 additionally exempt Part 1 and local
 regular levies on greater 60%/$60,000; through IT2 use greater 35%/$50,000 capped $70,000, always limited
 to home value. Cap by resolved bill before county weighting. No historical assessment freeze; 2027 changes
-are excluded. Fuel: January–June 55.4¢ + (1.48 + .04 + .01)/42; July–December 56.5¢ + (1.49 + .04 + .01)/42.
+are excluded. King County's 2026 parks levy is a fully exempt regular levy for all qualifying income tiers:
+$0.2329/$1,000 × $500,000 = **$116.45**, or **$34.13** with its 0.29308000729906936 county weight.
+An eligible 62-year-old with $75,000 income receives this addition even above IT2 ($72,000), up to IT3
+($84,000), subject to the bill cap. Subtract the fully exempt rate from the local regular aggregate before
+partial relief; this prevents counting the same component twice at lower income tiers. The aggregate stays
+an estimated 2025 carryforward, so treating the 2026 parks rate as its component is an explicit decomposition
+estimate. The parks rate and exemption themselves are published. Stale omitted-local-levy evidence is replaced.
+Fuel: January–June 55.4¢ + (1.48 + .04 + .01)/42; July–December 56.5¢ + (1.49 + .04 + .01)/42.
 Add collected 0.3% Petroleum Products Tax × King County's official March 2026 $3.13 forecast, excluding
 delivery/tax: $0.00939/gallon throughout 2026. DOR reports collection since October 2023; no 2026 suspension
 notice was identified. Price forecast and pass-through are estimates. Exclude general sales and border fees.
@@ -428,7 +456,8 @@ $5,000/$7,500 caps and statutory $12,000 care deduction; MT $7,500 foster/$5,000
 credit at 4.45%, capped $300/$600/$900. Source extracts retain the operative law and eligibility requirements.
 
 Where final 2026 forms are unavailable, nonindexed 2025 procedures/amounts are carried with estimated evidence.
-CA's additional indexed caps use official 3.4% CCPI: $610 → $631; $1,860 → $1,923; $98,652 → $102,006.
+CA's joint-custody $631 maximum and senior HOH $1,923 maximum/$102,006 income ceiling now have published
+2026 manual evidence, replacing their previous 3.4% projections. Their disabled status is unchanged.
 The CA care percentage table is retained explicitly rather than silently adopting the changed federal credit.
 OR retains all 25 rows and five age/disability columns of the 2025 WFHDC matrix; its income intervals are
 derived with the published 2026 HHS poverty guidelines ($21,640 for two people, adding $5,680 per person),
@@ -446,5 +475,33 @@ rates, phaseouts and mutual exclusions. OR also retains the age-62 retirement cr
 household/benefit reductions and ceilings. No retirement, Social Security or military benefit amounts are entered.
 
 No contract, engine, derivation script or existing golden changed. Remaining refreshes include Alaska 2025 CE,
-final indexed CA/ID/NM/OR/WA credit publications, final UT/HI forms and the previously noted county/default
+the detailed CA credit table/form, final indexed ID/NM/OR/WA credit publications, final UT/HI forms and county/default
 proxies. The complete unmodified derivation packets still replay through the unchanged scripts.
+
+## Astra fix round at 575327e
+
+Addresses the [second Astra high verdict](https://github.com/yuorme/tax-visualizer/pull/442#issuecomment-7354532456).
+The California and Washington sections above explain the corrected numeric results and remaining estimates.
+The source registry adds six cached publications; New Mexico's existing PIT-RC extract already includes p. 8.
+The shared source index remains outside this regional branch's ownership.
+
+Oregon's disabled rural volunteer EMS entry now stores the **$1,000** annual credit for tax years beginning
+January 1, 2026, under HB 3380, with the Office of Rural Health's published evidence and 2030 sunset.
+Arizona's four QCO/foster-charity/original-school/switcher donation entries retain a five-succeeding-year
+carryforward from Form 301 pp. 6–7, explicitly estimated as a 2025 procedure continued into 2026.
+New Mexico's disabled care entry requires both joint filers to be gainfully employed during the claimed care
+period, except when one spouse is disabled during that period, as PIT-RC p. 8 specifies.
+Hawaii's 7(b) dependent-premium assumption is documented above and in the program evidence.
+
+Regression witnesses cover each published CA maximum and evidence status, every projected CalEITC row,
+CalEITC/YCTC/FYTC at $34,050/$34,051, YCTC $28,358 → $1,229, King's $116.45/$34.13, lower-tier overlap
+and the bill cap alongside Mason, Oregon's $1,000, all four AZ carryforwards, NM employment/disability
+alternatives and HI's net dependent worker premium. Existing goldens and all 52 derivation packets are unchanged.
+
+Validation for this round: exact-pin `npm ci`; `npm run check` passed lint, type checking, **12,861 tests**,
+build and browser inventory. Chromium startup then failed because the sandbox denied macOS IPC.
+The permitted `npm run e2e` rerun passed in **331.4 seconds**: **38 pages, 321 states, 28 contrast scans,
+four full axe scans**. All **29 regional tests** passed, including the **52** unchanged derivation replays.
+Year-diff again reports `no other year to compare 2026 with` (expected exit 1 for this 2026-only US collection).
+A semantic comparison with 575327e found changes only in the 14 requested programs across six states;
+six new source records match their cached original URLs and hashes. Existing engine and golden baselines are intact.

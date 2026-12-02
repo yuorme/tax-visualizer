@@ -446,6 +446,8 @@ housingCredits:
           - p4-w-population-west
           - p4-w-wa-property-levy
           - p4-w-wa-local-levies-all
+          - p4-w-wa-king-parks-ballot
+          - p4-w-wa-king-2026-levies
         vintage: "2026"
         basis: derived
         estimated: true
@@ -483,13 +485,12 @@ housingCredits:
                   vintage: "2026"
                   basis: derived
                   estimated: true
-                  derivation: Age61+ owner exemption uses published2024-26 county income limits weighted by2025 Census county
-                    residents after each county calculation. Assume new qualification, timely application and
-                    current gross cash wages proxy prior-year combined disposable income. Unknown local excess
-                    and regular levies omitted conservatively; use Mason County2026 state Part1 .0015067096
-                    and Part2 .0008119179 as statewide component proxies, capped by actual modeled bill.
-                    Assessed value proxy entered home value, no historical assessment freeze. These
-                    approximations understate relief where omitted local levies apply.
+                  derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179
+                    proxies. All39 county2025 local regular/excess rates are carried into2026; King parks2026
+                    fully exempt rate is separated from the regular-rate proxy before partial relief. Current
+                    wages proxy prior disposable income; home value proxies frozen assessment. Cap county relief
+                    at resolved bill, then weight. Local averages, component decomposition, state rates and
+                    eligibility assumptions remain estimates.
               income-thresholds:
                 - status: available
                   value: 30300
@@ -1026,6 +1027,17 @@ housingCredits:
                 value: 0.00254
                 unit: fraction
                 evidence: *r3
+              local-fully-exempt-regular-rate:
+                status: available
+                value: 0.0002329
+                unit: fraction
+                evidence:
+                  sources:
+                    - p4-w-wa-king-parks-ballot
+                    - p4-w-wa-king-2026-levies
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
           - fields:
               county: county-035
               weight:
@@ -1131,13 +1143,12 @@ housingCredits:
                   vintage: "2026"
                   basis: derived
                   estimated: true
-                  derivation: Age61+ owner exemption uses published2024-26 county income limits weighted by2025 Census county
-                    residents after each county calculation. Assume new qualification, timely application and
-                    current gross cash wages proxy prior-year combined disposable income. Unknown local excess
-                    and regular levies omitted conservatively; use Mason County2026 state Part1 .0015067096
-                    and Part2 .0008119179 as statewide component proxies, capped by actual modeled bill.
-                    Assessed value proxy entered home value, no historical assessment freeze. These
-                    approximations understate relief where omitted local levies apply.
+                  derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179
+                    proxies. All39 county2025 local regular/excess rates are carried into2026; King parks2026
+                    fully exempt rate is separated from the regular-rate proxy before partial relief. Current
+                    wages proxy prior disposable income; home value proxies frozen assessment. Cap county relief
+                    at resolved bill, then weight. Local averages, component decomposition, state rates and
+                    eligibility assumptions remain estimates.
               income-thresholds:
                 - status: available
                   value: 34000
@@ -1752,13 +1763,12 @@ housingCredits:
             vintage: "2026"
             basis: derived
             estimated: true
-            derivation: Age61+ owner exemption uses published2024-26 county income limits weighted by2025 Census county
-              residents after each county calculation. Assume new qualification, timely application and
-              current gross cash wages proxy prior-year combined disposable income. Unknown local excess and
-              regular levies omitted conservatively; use Mason County2026 state Part1 .0015067096 and Part2
-              .0008119179 as statewide component proxies, capped by actual modeled bill. Assessed value proxy
-              entered home value, no historical assessment freeze. These approximations understate relief
-              where omitted local levies apply.
+            derivation: County population weights and Mason2026 state Part1 .0015067096/Part2 .0008119179
+              proxies. All39 county2025 local regular/excess rates are carried into2026; King parks2026 fully
+              exempt rate is separated from the regular-rate proxy before partial relief. Current wages proxy
+              prior disposable income; home value proxies frozen assessment. Cap county relief at resolved bill,
+              then weight. Local averages, component decomposition, state rates and eligibility assumptions
+              remain estimates.
         lowest-tier-exempt-fraction:
           status: available
           value: 0.6
@@ -1789,15 +1799,18 @@ housingCredits:
           value: 70000
           unit: USD
           evidence: *a17
-        rule: "Owner must be61+ on preceding December31: subtract1 from entered tax-year-end integer age. For each
-          county income<=IT3: exempt all local excess levies and state Part2 on whole home value. If
-          income<=IT1 additionally exempt state Part1 AND local regular levies on
+        rule: "Owner must be61+ on preceding December31: subtract1 from entered tax-year-end integer age. For
+          each county income<=IT3 exempt local excess, state Part2 and fully exempt regular levies on whole home
+          value. Fully exempt regular rate=county local-fully-exempt-regular-rate, default0; the King parks
+          component is included in the carried regular aggregate proxy, not added to it. Remainder=max(0,local
+          regular-fully exempt regular). If income<=IT1 additionally exempt state Part1 AND remainder on
           min(value,max(60000,.6×value)); else if income<=IT2 use min(value,70000,max(50000,.35×value));
-          otherwise regular exempt value0. Refund=(Part2+local excess)×value+(Part1+local regular)×regular
-          exempt value. Cap by resolved actual-or-default bill in each county, then population weight. If
-          actual bill already includes relief do not subtract it again. Assume no
-          disability/veteran/surviving-spouse eligibility. Repayable deferrals excluded; 2027 changes
-          excluded."
+          otherwise partial exempt value0. Refund=(Part2+local excess+fully exempt
+          regular)×value+(Part1+remainder)×partial exempt value. Cap by resolved actual-or-default bill in each
+          county, then population weight. If actual bill already includes relief do not subtract it again.
+          Assume no disability/veteran/surviving-spouse eligibility. Repayable deferrals and2027 changes
+          excluded. King regular-rate decomposition is estimated because the aggregate is carried from2025; the
+          fully exempt parks rate is published2026."
         age-reference: preceding-december-31
         year-end-age-offset:
           status: available
