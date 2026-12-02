@@ -1651,6 +1651,118 @@ incomeTax:
           refundable: false
           rule: Volunteeremergencymedicalserviceproviderinqualifyingruralarea; OfficeofRuralHealthannualcertification.
             Lesserof250orremainingliability,no carry.
+      - id: or-retirement-income-credit-unmodelled
+        program: or-retirement-income-credit-unmodelled
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &r13
+          sources:
+            - p4-w-or-narrow-credits
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: "Carry final2025 OR17 nonindexed retirement-credit parameters to2026 pending final2026
+            instructions. Retirement income is not entered at launch; retain parameters disabled under #425."
+        params:
+          model-enabled: false
+          model-status: not-yet-modelled
+          inventory-category: narrow-population
+          minimum-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: *r13
+          credit-rate:
+            status: available
+            value: 0.09
+            unit: fraction
+            evidence: *r13
+          pension-cap-before-reductions:
+            fields:
+              single:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *r13
+              head-of-household:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *r13
+              married-filing-jointly:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *r13
+          household-income-reduction-base:
+            fields:
+              single:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *r13
+              head-of-household:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *r13
+              married-filing-jointly:
+                status: available
+                value: 30000
+                unit: USD/year
+                evidence: *r13
+          household-income-exclusive-ceiling:
+            fields:
+              single:
+                status: available
+                value: 22500
+                unit: USD/year
+                evidence: *r13
+              head-of-household:
+                status: available
+                value: 22500
+                unit: USD/year
+                evidence: *r13
+              married-filing-jointly:
+                status: available
+                value: 45000
+                unit: USD/year
+                evidence: *r13
+          social-security-exclusive-ceiling:
+            fields:
+              single:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *r13
+              head-of-household:
+                status: available
+                value: 7500
+                unit: USD/year
+                evidence: *r13
+              married-filing-jointly:
+                status: available
+                value: 15000
+                unit: USD/year
+                evidence: *r13
+          refundable: false
+          carryforward-years:
+            status: available
+            value: 0
+            unit: years
+            evidence: *r13
+          launch-assumption: Retirement, Social Security and other household benefit amounts are not entered. Inventory only.
+          rule: Eligible pension recipient must be62 or older at year end. Credit=9%×min(eligible Oregon-taxable pension
+            net of federal-pension subtraction, max(0,pension cap−both spouses Social Security/Tier1
+            RRB−max(0,household income−reduction base))). Apply filing-status caps and exclusive ceilings.
+            Household income follows OR17 taxable/nontaxable income definition; includes both spouses. Limit
+            to remaining tax; no refund/carry.
   federalSubtraction:
     status: available
     programs:

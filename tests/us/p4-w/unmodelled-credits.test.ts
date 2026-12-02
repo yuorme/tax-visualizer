@@ -85,4 +85,10 @@ test("targeted credit inventory keeps official caps and indexed estimates separa
   const preceptor = params(column("CO").incomeTax.credits, "co-health-care-preceptor-credit-unmodelled");
   assert.equal(amount(preceptor.maximum), 6000);
   assert.equal(amount(preceptor["carryforward-years"]), 5);
+  const retirement = params(column("OR").incomeTax.credits, "or-retirement-income-credit-unmodelled");
+  assert.equal(amount(retirement["minimum-age"]), 62);
+  assert.equal(
+    amount(fields(retirement["pension-cap-before-reductions"]).single) * amount(retirement["credit-rate"]),
+    675,
+  );
 });

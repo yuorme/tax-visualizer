@@ -113,7 +113,7 @@ four full axe scans**. Browser execution used the permitted escalation for macOS
 The 24 regional tests validate all 13 production columns, replay all 52 SHA-256-pinned packets through
 the unchanged derivation CLIs, check operative top rates including verified zeros, verify every reviewer
 example and validate the disabled credit inventory. Regional tests and lint/typecheck were rerun against
-the final 60-entry inventory after its last additions.
+the final 61-entry inventory after its last additions.
 The isolated federal fixture is synthetic P3 data; this validates West contracts without claiming completed
 federal collection or US-engine correctness. Markdown validation passed. The earlier blanket whitespace claim
 was incorrect: the final staged branch diff also reports 711 warnings in 25 publisher extracts. Those raw
@@ -401,7 +401,7 @@ surcharge individually for every filing status and confirms that the operative c
 ## Unmodelled credit inventory under #425
 
 The standing decision requires stored parameters even when launch inputs omit the qualifying facts.
-There are **60** categorized program entries across all thirteen states. Every such entry has
+There are **61** categorized program entries across all thirteen states. Every such entry has
 `model-enabled: false`, `model-status: not-yet-modelled`, source evidence and its launch assumption.
 The inventory concerns personal household care and targeted eligibility, including relevant deductions;
 business/investment/energy credits are outside the wage-household scope. Ordinary modeled credits remain active.
@@ -419,7 +419,7 @@ these zeros do not assert that municipal property relief or other refundable pro
 | NM | Child day care, special-needs adoption and senior medical credit. |
 | UT | Care zero, health/adoption, Social Security, retirement and military/survivor credits. |
 | HI | Care credit and substituted disability exemption. |
-| OR | Full care matrix, disability, rural/EMS/veterans' home providers and political/cultural gifts. |
+| OR | Full care matrix, disability, retirement, rural/EMS/veterans' providers and political/cultural gifts. |
 
 Newly enacted/current 2026 parameters include AZ's care subtraction and $5,000/$10,000 adoption subtraction;
 published AZ donation caps; CO's **70%** federal eligible-care-credit match with $60,000 AGI ceiling, ignoring
@@ -442,7 +442,8 @@ These are estimates pending the final DOR 2026 table. The care-preceptor credit 
 three placements/$6,000 maximum, four weeks or 20 business days and five-year carryforward. Current law grants
 the income-qualified senior housing credit for 2022/2024 only, so its 2026 amount is verified zero; this does
 not assert that the separate property/rent/heat rebate is zero. UT's additional entries retain final statutory
-rates, phaseouts and mutual exclusions; no retirement, Social Security or military benefit amounts are entered.
+rates, phaseouts and mutual exclusions. OR also retains the age-62 retirement credit's 9% rate, pension caps,
+household/benefit reductions and ceilings. No retirement, Social Security or military benefit amounts are entered.
 
 No contract, engine, derivation script or existing golden changed. Remaining refreshes include Alaska 2025 CE,
 final indexed CA/ID/NM/OR/WA credit publications, final UT/HI forms and the previously noted county/default
