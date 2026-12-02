@@ -23657,6 +23657,64 @@
     "p4-pa-boundary-changes",
     "p4-pa-river-valley-edna",
     "p4-pa-benchmark",
-    "p4-pa-register-realtime"
-  ]
+    "p4-pa-register-realtime",
+    "p4-pa-pennsbury-resident-code",
+    "p4-pa-pennsbury-newsletter",
+    "p4-pa-lower-allen-annex",
+    "p4-pa-dubois-sandy-guidance",
+    "p4-pa-county-parcel-matches",
+    "p4-pa-census-2026-boundary-changes",
+    "p4-pa-current-block-allocation"
+  ],
+  "boundaryCorrections": {
+    "sources": [
+      "p4-pa-county-parcel-matches",
+      "p4-pa-census-2026-boundary-changes",
+      "p4-pa-current-block-allocation"
+    ],
+    "estimated": true,
+    "derivation": "Use county tax parcels and county municipal boundaries for Lower Allen, Young and Black Lick portions. For Landisburg/Tyrone retain 2025 population bins while mapping their block points to 2026 taxing jurisdictions. The appendix is a population-bin mapping, not an assertion that historical municipal counts describe new legal boundaries.",
+    "affectedPopulationBins": [
+      {
+        "county": "041",
+        "cousub": "44832",
+        "areaIds": [
+          "pa-mcd-041-44832-psd-210604",
+          "pa-mcd-041-44832-psd-210902"
+        ]
+      },
+      {
+        "county": "063",
+        "cousub": "06752",
+        "areaIds": [
+          "pa-mcd-063-06752-psd-030105",
+          "pa-mcd-063-06752-psd-320101"
+        ]
+      },
+      {
+        "county": "063",
+        "cousub": "87160",
+        "areaIds": [
+          "pa-mcd-063-87160-psd-030104",
+          "pa-mcd-063-87160-psd-320106"
+        ]
+      },
+      {
+        "county": "099",
+        "cousub": "41272",
+        "areaIds": [
+          "pa-mcd-099-41272-psd-500406",
+          "pa-mcd-099-41272-psd-500412"
+        ]
+      },
+      {
+        "county": "099",
+        "cousub": "78184",
+        "areaIds": [
+          "pa-mcd-099-78184-psd-500406",
+          "pa-mcd-099-78184-psd-500412"
+        ]
+      }
+    ]
+  }
 }

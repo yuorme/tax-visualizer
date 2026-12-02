@@ -156,7 +156,7 @@
     "p4-pa-benchmark": {
       "label": "US scope: single-worker $75,000 local-tax benchmark",
       "publisher": "Provincial Tax Compare scope contract (methodology, not a tax publication)",
-      "url": "https://github.com/yuorme/tax-visualizer/blob/main/docs/us-scoping.md#what-the-us-estimate-includes",
+      "url": "https://github.com/yuorme/tax-visualizer/blob/dd38a0ffa9050a2278d4ef1a03af281308177574/docs/us-scoping.md#what-the-us-estimate-includes",
       "vintage": "2026",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
@@ -168,6 +168,62 @@
       "vintage": "2026; enacted 2027 schedules excluded",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-pa-pennsbury-resident-code": {
+      "label": "Pennsbury Code §146-14 resident and nonresident tax subjects",
+      "publisher": "Pennsbury Township",
+      "url": "https://ecode360.com/13082912",
+      "vintage": "2026 current ordinance",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-pennsbury-newsletter": {
+      "label": "Pennsbury Township newsletter: resident EIT 0.312%",
+      "publisher": "Pennsbury Township",
+      "url": "https://pennsbury.pa.us/wp-content/uploads/bsk-pdf-manager/2025/04/PENNSBURY-TOWNSHIP-FALL-NEWSLETTER-1024-Web-Links.pdf",
+      "vintage": "Fall 2024; unchanged in official 2026 register",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-lower-allen-annex": {
+      "label": "Lower Allen/Shiremanstown Annex PSD and tax district",
+      "publisher": "Cumberland County Tax Bureau",
+      "url": "https://www.cumberlandtax.org/news/article/lower-allen-township-annex-update",
+      "vintage": "2018 designation; current 2026 schedule",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-dubois-sandy-guidance": {
+      "label": "DuBois/Sandy PSD 170303 reporting switch January 1, 2026",
+      "publisher": "Keystone Collections Group, designated tax collector",
+      "url": "https://keystonecollects.com/faq/dubois-city-and-sandy-township-are-consolidating-how-does-that-affect-local-earned-income-tax-filing/",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-county-parcel-matches": {
+      "label": "County parcel tax-district matches and Census block-point assignments",
+      "publisher": "Cumberland and Indiana counties, published through PASDA",
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/",
+      "vintage": "2020 blocks; 2026 Cumberland and 2023 Indiana parcels; 2026 Indiana municipal boundaries",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-census-2026-boundary-changes": {
+      "label": "2026 Census municipal-boundary overlays with 2020 block counts",
+      "publisher": "U.S. Census Bureau",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/tl_2026_42_cousub.zip",
+      "vintage": "2020 block population; 2025/2026 boundaries",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
+    },
+    "p4-pa-current-block-allocation": {
+      "label": "Corrected block allocation using county tax parcels and 2026 municipal boundaries",
+      "publisher": "U.S. Census Bureau; Cumberland and Indiana counties/PASDA",
+      "url": "https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Pennsylvania/pa2020.pl.zip",
+      "vintage": "2020 counts; 2025 population bins; 2026 taxing-boundary estimates",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "units": {
@@ -177,7 +233,8 @@
   "notes": [
     "Publisher rates and fees are enacted, not projected. The explicit 2026 start dates are combined with 2025 rates only before those starts; Philadelphia city schedules supersede the June register.",
     "Thresholds are publisher low-income exemptions, not marginal deductions. They do not bind the $75,000 benchmark. No volunteer, disability, military or low-income refund facts are assumed.",
-    "Lancaster City confirms a $52 combined LST for all three districts, apportioned $47 municipal and $5 school; this corrects the incomplete $47 total in the June register Lampeter-Strasburg row."
+    "Lancaster City confirms a $52 combined LST for all three districts, apportioned $47 municipal and $5 school; this corrects the incomplete $47 total in the June register Lampeter-Strasburg row.",
+    "Resident annual liability uses the resident municipal plus school schedule. A same-municipality resident is not charged the nonresident tax on top, even where employer withholding instructions compare rates (Pennsbury)."
   ],
   "records": [
     {
@@ -25547,7 +25604,8 @@
       "schoolDistrictId": "158503",
       "schoolDistrict": "UNIONVILLE-CHADDS FORD",
       "sources": [
-        "p4-pa-register-2026-2"
+        "p4-pa-register-2026-2",
+        "p4-pa-pennsbury-resident-code"
       ],
       "estimated": false,
       "municipalEitExemption": 0.0,
@@ -25578,7 +25636,8 @@
           ],
           "estimated": false
         }
-      ]
+      ],
+      "residentBenchmarkTreatment": "Resident rate 0.312% applies; the 1% schedule taxes nonresidents and is not an additional resident liability."
     },
     {
       "psd": "151105",
@@ -28467,7 +28526,8 @@
       "schoolDistrictId": "172003",
       "schoolDistrict": "DUBOIS AREA S D",
       "sources": [
-        "p4-pa-register-2026-1"
+        "p4-pa-register-2026-1",
+        "p4-pa-dubois-sandy-guidance"
       ],
       "estimated": false,
       "municipalEitExemption": 0.0,
@@ -28498,7 +28558,9 @@
           ],
           "estimated": false
         }
-      ]
+      ],
+      "reportingCodeEffective": "2026-01-01",
+      "consolidationTreatment": "Keystone directs both former areas to PSD 170303 January 1. Historical Sandy rates are not inferred. Full-year 2026 LST uses the current published combined charge as the documented benchmark assumption."
     },
     {
       "psd": "170304",

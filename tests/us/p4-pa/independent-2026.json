@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "method": "Independent Python Fraction arithmetic from the official register/city schedules and pinned current populations/block allocation. No engine or P3a output was read. Locked new reference cases; see p4-pa.md.",
+  "method": "Independent rational arithmetic from resident municipal + school schedules and sourced county-parcel/2026 municipal block partitions. The author reproduced the reported Pennsbury and Lower Allen failures before applying corrections. Existing unrelated worked cases are preserved.",
   "benchmark": {
     "grossAnnualWages": 75000,
     "filingStatus": "single",
@@ -9,11 +9,11 @@
   },
   "statePopulation": 13059432,
   "basicPercentOfGross": {
-    "numerator": "9098010832811",
+    "numerator": "9094365825427",
     "denominator": "5720031216000"
   },
   "populationWeightedBenchmarkDollars": {
-    "numerator": "9098010832811",
+    "numerator": "9094365825427",
     "denominator": "7626708288"
   },
   "cases": [
@@ -70,12 +70,12 @@
     {
       "psd": "151104",
       "name": "Pennsbury",
-      "calculation": "75000 \u00d7 max(0.312%, 1%) + 52",
+      "calculation": "75000 \u00d7 0.312% resident EIT + 52 LST; the 1% nonresident tax does not apply to this resident",
       "annualTaxAtBenchmark": {
-        "numerator": "802",
+        "numerator": "286",
         "denominator": "1"
       },
-      "sources": ["p4-pa-register-2026-2"]
+      "sources": ["p4-pa-register-2026-2", "p4-pa-pennsbury-resident-code"]
     },
     {
       "psd": "140202",
@@ -166,12 +166,97 @@
     "pa-mcd-027-05608-psd-140202": 8853,
     "pa-mcd-027-05608-psd-140401": 142
   },
-  "conservativeAllocationSensitivityPercent": {
-    "numerator": "5731",
-    "denominator": "13059432"
+  "countyParcelAllocations": {
+    "pa-mcd-041-44832-psd-210604": 331,
+    "pa-mcd-041-44832-psd-210902": 20923,
+    "pa-mcd-063-06752-psd-030105": 54,
+    "pa-mcd-063-06752-psd-320101": 1051,
+    "pa-mcd-063-87160-psd-030104": 1641,
+    "pa-mcd-063-87160-psd-320106": 29
   },
-  "unresolvedBoundarySensitivityPercent": {
-    "numerator": "1803257",
-    "denominator": "3917829600"
+  "municipalBoundaryAllocations": {
+    "pa-mcd-099-41272-psd-500406": 205,
+    "pa-mcd-099-41272-psd-500412": 19,
+    "pa-mcd-099-78184-psd-500406": 0,
+    "pa-mcd-099-78184-psd-500412": 1958
+  },
+  "sourceBlockPartitions": {
+    "pa-mcd-041-44832": {
+      "population2025": 21254,
+      "population2020": 20099,
+      "population2020ByArea": {
+        "pa-mcd-041-44832-psd-210604": 313,
+        "pa-mcd-041-44832-psd-210902": 19786
+      },
+      "population2025ByArea": {
+        "pa-mcd-041-44832-psd-210604": 331,
+        "pa-mcd-041-44832-psd-210902": 20923
+      }
+    },
+    "pa-mcd-063-06752": {
+      "population2025": 1105,
+      "population2020": 1117,
+      "population2020ByArea": {
+        "pa-mcd-063-06752-psd-030105": 55,
+        "pa-mcd-063-06752-psd-320101": 1062
+      },
+      "population2025ByArea": {
+        "pa-mcd-063-06752-psd-030105": 54,
+        "pa-mcd-063-06752-psd-320101": 1051
+      }
+    },
+    "pa-mcd-063-87160": {
+      "population2025": 1670,
+      "population2020": 1698,
+      "population2020ByArea": {
+        "pa-mcd-063-87160-psd-030104": 1669,
+        "pa-mcd-063-87160-psd-320106": 29
+      },
+      "population2025ByArea": {
+        "pa-mcd-063-87160-psd-030104": 1641,
+        "pa-mcd-063-87160-psd-320106": 29
+      }
+    },
+    "pa-mcd-099-41272": {
+      "population2025": 224,
+      "population2020": 221,
+      "population2020ByArea": {
+        "pa-mcd-099-41272-psd-500406": 202,
+        "pa-mcd-099-41272-psd-500412": 19
+      },
+      "population2025ByArea": {
+        "pa-mcd-099-41272-psd-500406": 205,
+        "pa-mcd-099-41272-psd-500412": 19
+      }
+    },
+    "pa-mcd-099-78184": {
+      "population2025": 1958,
+      "population2020": 1897,
+      "population2020ByArea": {
+        "pa-mcd-099-78184-psd-500406": 0,
+        "pa-mcd-099-78184-psd-500412": 1897
+      },
+      "population2025ByArea": {
+        "pa-mcd-099-78184-psd-500406": 0,
+        "pa-mcd-099-78184-psd-500412": 1958
+      }
+    }
+  },
+  "parcelFallbackPopulation2020": {
+    "Lower Allen": 1049,
+    "YOUNG": 65,
+    "BLACK LICK": 32
+  },
+  "parcelFallbackUpperSensitivityPercent": {
+    "numerator": "67",
+    "denominator": "2902096"
+  },
+  "remainingZeroWeightSensitivityPercent": {
+    "numerator": "541",
+    "denominator": "1958914800"
+  },
+  "pennsburyOnlyCorrectedBasicPercent": {
+    "numerator": "1819368383887",
+    "denominator": "1144006243200"
   }
 }

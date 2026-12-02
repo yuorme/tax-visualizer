@@ -1,0 +1,713 @@
+Title: County parcel tax-district matches for Lower Allen, Young and Black Lick
+URL: https://mapservices.pasda.psu.edu/server/rest/services/pasda/
+Fetched: 2026-12-02
+Extraction: All 2020 block points in the 2025 Lower Allen boundary or the county 2026 Young/Black Lick boundaries were joined by polygon covers(point). Only non-personal tax attributes were requested. County prefix 48 identifies the Annex; parcel school codes 1/3 distinguish the Indiana school pairs. Unmatched/other-code parcels use an explicit Census fallback, not an all-residents override. Raw paginated response hashes/URLs and every matched OBJECTID are retained above.
+================================================================================
+
+{
+  "requests": [
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "604c67d262d153bcb39bacee2d84cb26a6b936e08cfd6bb3cead46a295e1ce48"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=1000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "0d49e1dcf7d2f8889474d2ba0e58b4a56f790f8abb81eebc5625e5c411ed01eb"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=2000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "57c55a775e196bd06e9d27a02f79ddc49ef849eaf998c4e8a8dea4837169c83c"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=3000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "3a00edf8fd88946bd54264c5239f41d45c1a1a241a40e8b615734f53510b6354"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=4000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "aea8fdd3c0cef38488878adfe1e011664752da996758438c56b6b6372c0b506e"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=5000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "f66d0989896b7652230d0cfbc5849a5a5b358dded34351b3887eda0185c67d16"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=6000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "7ac7783cbd042d52fc593aaf60441753bd29e6b3d3ab5529a970ec95a2993779"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=7000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "efb5503a61400b5e3f7652e044defad0c4eff243321fda9f09417da575698cfc"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=8000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "ea2f818879c4767a0f41639723cef37fd52efbcb7be4bbaa22c9a2eb6cb57969"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=9000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "7f15d3edb0303d6d08b32cb594f5387574f57ad7fbc5630aad152efde64956dd"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=10000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "6da51e87605861859fb4f3f0d7fdd3d8e3851da66790322d1d7c40ad9318b805"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=11000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "6480057eb977d5b12c1b35ede122aef553065dc0fbd5ce0b1ed5a1c173f41add"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=12000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "785da6d5ecb90840d05b0b59d9948359e03ea890e2911d51978c1b1dded05c1b"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=13000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "0f2054c4430c473cb8b5d005455ea69681e74cb2bc294f7638f212f577578899"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=14000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "dc428d02d6e7c17a3e57f1a4d47ee186f2fbfe504a24be77d839d5a241aea9c1"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=15000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "9583256fab4d85b8676db9d7ee8c7875789a9ccd91e92de24eae98dc8aa0d400"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=16000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "931d999bf46f1270b8e4977d1b0596c7ecb17624b336ec2bf0459cb0693deebc"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/CumberlandCounty/MapServer/4/query?f=geojson&where=1%3D1&geometry=-76.984435%2C40.162199%2C-76.868374%2C40.238329&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CLink%2CSCHOOLMILL%2CMUNIMILL&orderByFields=OBJECTID&resultOffset=17000&resultRecordCount=1000",
+      "features": 351,
+      "sha256": "5b0dc7e3f79452b890207e98ac4b6bef4ea3367d452ea799db06ae0b5d520bb5"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=0&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "439f343b9eddc227513b0cf2c01837e5cfa39cf12208ee06fd222068e5288ec0"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=1000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "56f0a3dfc4b622fe4cca92a9801b09a8211a21c3901236c9d461d0c19a3cc58c"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=2000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "69b4789e02873157cc78f060e6cdd11c0054b9e5664128018f44bd4c2f441043"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=3000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "95b546cbc69ea27bc03ea7dce1d2cf18b65818579ef73befb511f68e44fd8f10"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=4000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "cf0bc3ab3793db0102e487ea2710589f316e622e0889c4503f50d8c5af3831a6"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=5000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "f32bbc802da481ba9e473dc9659c1c05135952567c12c4ef477b4036a600dd34"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=6000&resultRecordCount=1000",
+      "features": 1000,
+      "sha256": "78deb564ec3c1e30fee293e0f3c5890d10cd677f5aa854d47eed455426e77b9f"
+    },
+    {
+      "url": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/5/query?f=geojson&where=1%3D1&geometry=-79.426607%2C40.449658%2C-79.179559%2C40.624531&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outSR=4326&outFields=OBJECTID%2CDISTRICT_N%2CSCHOOL_DIS%2CMAP_&orderByFields=OBJECTID&resultOffset=7000&resultRecordCount=1000",
+      "features": 33,
+      "sha256": "1d42163b316969f95266e6caaa51fcf35ff60aaf5c930cc444bfcc8c76e8c073"
+    }
+  ],
+  "municipalBoundaryUrl": "https://mapservices.pasda.psu.edu/server/rest/services/pasda/IndianaCounty/MapServer/4/query?where=1%3D1&outFields=OBJECTID,MUN_CODE,MUN_NAME,FIPS_AREA&outSR=4326&f=geojson",
+  "municipalBoundarySha256": "4d3fea9b789965c6985909d96a355a0e5b7e72753f4c9a10a98876d37fa4ccef",
+  "schoolCodeMapping": {
+    "1": "Apollo-Ridge",
+    "3": "River Valley (former Blairsville-Saltsburg)"
+  },
+  "mappingEvidence": "County parcel code 3 occurs in Burrell, which has only the River Valley PSD in DCED. Young and Black Lick each have only Apollo-Ridge and River Valley PSDs, identifying code 1 as Apollo-Ridge. Other codes are not forced into either pair; those block points retain the Census fallback and are listed as uncertain.",
+  "countyLayerVintages": {
+    "Cumberland": "202601",
+    "IndianaParcels": "202311",
+    "IndianaMunicipalBoundaries": "202605"
+  }
+}
+
+BLOCKID,county,populationBinCousub,POP100,assignedPSD2026,method,parcelAttributes
+420410109001000,041,44832,187,210902,county-west-shore-parcel,"[{""OBJECTID"":35809,""Link"":""13-23-0545-048"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001001,041,44832,11,210902,county-west-shore-parcel,"[{""OBJECTID"":36652,""Link"":""13-23-0547-137"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001002,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":36108,""Link"":""13-23-0545-065"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001003,041,44832,32,210902,county-west-shore-parcel,"[{""OBJECTID"":36530,""Link"":""13-23-0547-151"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001004,041,44832,317,210902,county-west-shore-parcel,"[{""OBJECTID"":1664,""Link"":""13-22-0824-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001005,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":103316,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410109001006,041,44832,76,210902,county-west-shore-parcel,"[{""OBJECTID"":37435,""Link"":""13-23-0547-093"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001007,041,44832,43,210902,county-west-shore-parcel,"[{""OBJECTID"":36983,""Link"":""13-23-0547-117"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001008,041,44832,47,210902,county-west-shore-parcel,"[{""OBJECTID"":37457,""Link"":""13-23-0547-260"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001009,041,44832,53,210902,county-west-shore-parcel,"[{""OBJECTID"":37973,""Link"":""13-23-0547-274"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109001010,041,44832,76,210902,county-west-shore-parcel,"[{""OBJECTID"":37362,""Link"":""13-23-0545-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002000,041,44832,64,210902,county-west-shore-parcel,"[{""OBJECTID"":1679,""Link"":""13-23-0545-082"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002001,041,44832,26,210902,county-west-shore-parcel,"[{""OBJECTID"":36390,""Link"":""13-23-0545-072"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002002,041,44832,81,210902,county-west-shore-parcel,"[{""OBJECTID"":37484,""Link"":""13-23-0545-229"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002003,041,44832,45,210902,county-west-shore-parcel,"[{""OBJECTID"":37554,""Link"":""13-23-0545-206"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002004,041,44832,68,210902,county-west-shore-parcel,"[{""OBJECTID"":37592,""Link"":""13-23-0545-172"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002005,041,44832,117,210902,county-west-shore-parcel,"[{""OBJECTID"":6269,""Link"":""13-23-0545-346"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002006,041,44832,48,210902,county-west-shore-parcel,"[{""OBJECTID"":37280,""Link"":""13-23-0545-153"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002007,041,44832,88,210902,county-west-shore-parcel,"[{""OBJECTID"":38065,""Link"":""13-23-0545-311"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002008,041,44832,76,210902,county-west-shore-parcel,"[{""OBJECTID"":1884,""Link"":""13-23-0547-291EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002009,041,44832,23,210902,county-west-shore-parcel,"[{""OBJECTID"":38473,""Link"":""13-23-0547-590"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002010,041,44832,76,210902,county-west-shore-parcel,"[{""OBJECTID"":37967,""Link"":""13-23-0545-300"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002011,041,44832,61,210902,county-west-shore-parcel,"[{""OBJECTID"":38525,""Link"":""13-23-0545-366"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109002012,041,44832,35,210902,county-west-shore-parcel,"[{""OBJECTID"":38295,""Link"":""13-23-0545-262"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003000,041,44832,53,210902,county-west-shore-parcel,"[{""OBJECTID"":94016,""Link"":""13-23-0545-422"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003001,041,44832,95,210902,county-west-shore-parcel,"[{""OBJECTID"":1933,""Link"":""13-23-0545-416EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003002,041,44832,18,210902,county-west-shore-parcel,"[{""OBJECTID"":38854,""Link"":""13-23-0545-386"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003003,041,44832,153,210902,county-west-shore-parcel,"[{""OBJECTID"":39570,""Link"":""13-23-0547-523"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003004,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":41011,""Link"":""13-23-0547-580"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003005,041,44832,27,210902,county-west-shore-parcel,"[{""OBJECTID"":39464,""Link"":""13-23-0547-449"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003006,041,44832,43,210902,county-west-shore-parcel,"[{""OBJECTID"":39307,""Link"":""13-23-0547-434"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003007,041,44832,51,210902,county-west-shore-parcel,"[{""OBJECTID"":41639,""Link"":""13-24-0807-029"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003008,041,44832,62,210902,county-west-shore-parcel,"[{""OBJECTID"":41069,""Link"":""13-24-0807-062"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003009,041,44832,40,210902,county-west-shore-parcel,"[{""OBJECTID"":41313,""Link"":""13-24-0807-010"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003010,041,44832,43,210902,county-west-shore-parcel,"[{""OBJECTID"":39975,""Link"":""13-23-0545-427"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003011,041,44832,61,210902,county-west-shore-parcel,"[{""OBJECTID"":39933,""Link"":""13-23-0547-541"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003012,041,44832,29,210902,county-west-shore-parcel,"[{""OBJECTID"":40198,""Link"":""13-23-0547-564"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003013,041,44832,69,210902,county-west-shore-parcel,"[{""OBJECTID"":42000,""Link"":""13-24-0805-059"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003014,041,44832,27,210902,county-west-shore-parcel,"[{""OBJECTID"":41650,""Link"":""13-24-0805-071"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109003015,041,44832,21,210902,county-west-shore-parcel,"[{""OBJECTID"":41062,""Link"":""13-23-0547-574"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004000,041,44832,423,210902,county-west-shore-parcel,"[{""OBJECTID"":46014,""Link"":""13-25-0008-587"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004001,041,44832,17,210902,county-west-shore-parcel,"[{""OBJECTID"":43393,""Link"":""13-25-0008-002A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004002,041,44832,0,210902,census-west-shore-fallback,[]
+420410109004003,041,44832,35,210902,county-west-shore-parcel,"[{""OBJECTID"":44856,""Link"":""13-25-0008-397"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004004,041,44832,27,210902,county-west-shore-parcel,"[{""OBJECTID"":45926,""Link"":""13-25-0010-306"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004005,041,44832,83,210902,census-west-shore-fallback,"[{""OBJECTID"":103702,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410109004006,041,44832,40,210902,county-west-shore-parcel,"[{""OBJECTID"":44472,""Link"":""13-25-0008-380"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004007,041,44832,191,210902,county-west-shore-parcel,"[{""OBJECTID"":44189,""Link"":""13-25-0008-319"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004008,041,44832,69,210902,census-west-shore-fallback,"[{""OBJECTID"":103702,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410109004009,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410109004010,041,44832,274,210902,census-west-shore-fallback,"[{""OBJECTID"":103702,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410109004011,041,44832,40,210902,county-west-shore-parcel,"[{""OBJECTID"":46193,""Link"":""13-25-0008-001E"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109004012,041,44832,0,210902,census-west-shore-fallback,[]
+420410109005000,041,44832,634,210902,county-west-shore-parcel,"[{""OBJECTID"":45054,""Link"":""13-24-0807-195"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005001,041,44832,63,210902,county-west-shore-parcel,"[{""OBJECTID"":41836,""Link"":""13-24-0809-026"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005002,041,44832,69,210902,county-west-shore-parcel,"[{""OBJECTID"":91979,""Link"":""13-25-0010-051"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005003,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":41914,""Link"":""13-24-0807-223"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005004,041,44832,57,210902,county-west-shore-parcel,"[{""OBJECTID"":42483,""Link"":""13-24-0807-230"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005005,041,44832,62,210902,county-west-shore-parcel,"[{""OBJECTID"":42560,""Link"":""13-24-0807-143"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005006,041,44832,69,210902,county-west-shore-parcel,"[{""OBJECTID"":42839,""Link"":""13-24-0809-069"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005007,041,44832,74,210902,county-west-shore-parcel,"[{""OBJECTID"":91967,""Link"":""13-25-0010-071"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005008,041,44832,57,210902,county-west-shore-parcel,"[{""OBJECTID"":45949,""Link"":""13-25-0010-133"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005009,041,44832,62,210902,county-west-shore-parcel,"[{""OBJECTID"":91944,""Link"":""13-25-0010-186"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005010,041,44832,66,210902,county-west-shore-parcel,"[{""OBJECTID"":47641,""Link"":""13-25-0010-211"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005011,041,44832,11,210902,county-west-shore-parcel,"[{""OBJECTID"":42247,""Link"":""13-24-0807-091"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005012,041,44832,57,210902,county-west-shore-parcel,"[{""OBJECTID"":43470,""Link"":""13-24-0809-048"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005013,041,44832,33,210902,county-west-shore-parcel,"[{""OBJECTID"":46844,""Link"":""13-25-0010-247"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005014,041,44832,45,210902,county-west-shore-parcel,"[{""OBJECTID"":42910,""Link"":""13-24-0805-091"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410109005015,041,44832,0,210902,census-west-shore-fallback,[]
+420410109005016,041,44832,0,210902,census-west-shore-fallback,[]
+420410110021000,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6016,""Link"":""13-22-0826-002"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021001,041,44832,36,210902,census-west-shore-fallback,"[{""OBJECTID"":103316,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110021002,041,44832,15,210902,county-west-shore-parcel,"[{""OBJECTID"":35834,""Link"":""13-22-0536-011"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021003,041,44832,18,210902,county-west-shore-parcel,"[{""OBJECTID"":1541,""Link"":""13-22-0826-006"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021004,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104173,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110021005,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":103316,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110021006,041,44832,143,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110021007,041,44832,73,210902,county-west-shore-parcel,"[{""OBJECTID"":38238,""Link"":""13-23-0547-203"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021008,041,44832,89,210902,county-west-shore-parcel,"[{""OBJECTID"":38132,""Link"":""13-23-0547-167"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021009,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":1732,""Link"":""13-22-0536-008"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021010,041,44832,85,210902,county-west-shore-parcel,"[{""OBJECTID"":38859,""Link"":""13-23-0547-367"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021011,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":1771,""Link"":""13-23-0549-013"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021012,041,44832,74,210902,county-west-shore-parcel,"[{""OBJECTID"":6813,""Link"":""13-23-0549-003"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021013,041,44832,42,210902,county-west-shore-parcel,"[{""OBJECTID"":40065,""Link"":""13-23-0551-070"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021014,041,44832,21,210902,county-west-shore-parcel,"[{""OBJECTID"":40484,""Link"":""13-23-0551-044"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021015,041,44832,34,210902,county-west-shore-parcel,"[{""OBJECTID"":96953,""Link"":""13-23-0551-062"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021016,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":1711,""Link"":""13-22-0536-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021017,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6089,""Link"":""13-22-0536-002"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021018,041,44832,113,210902,county-west-shore-parcel,"[{""OBJECTID"":6085,""Link"":""13-23-0547-373EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021019,041,44832,59,210902,county-west-shore-parcel,"[{""OBJECTID"":41744,""Link"":""13-23-0547-412"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021020,041,44832,60,210902,county-west-shore-parcel,"[{""OBJECTID"":38326,""Link"":""13-23-0547-231"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021021,041,44832,50,210902,county-west-shore-parcel,"[{""OBJECTID"":43030,""Link"":""13-24-0805-018"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021022,041,44832,40,210902,county-west-shore-parcel,"[{""OBJECTID"":43490,""Link"":""13-24-0805-106"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021023,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2087,""Link"":""13-23-0551-032"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021024,041,44832,79,210902,county-west-shore-parcel,"[{""OBJECTID"":41694,""Link"":""13-23-0551-144"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021025,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":41684,""Link"":""13-23-0551-140"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110021026,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110022000,041,44832,4,210902,county-west-shore-parcel,"[{""OBJECTID"":39203,""Link"":""13-23-0549-018AEX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022001,041,44832,12,210902,county-west-shore-parcel,"[{""OBJECTID"":2015,""Link"":""13-23-0549-049"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022002,041,44832,115,210902,county-west-shore-parcel,"[{""OBJECTID"":94841,""Link"":""13-23-0549-231A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022003,041,44832,558,210902,county-west-shore-parcel,"[{""OBJECTID"":42010,""Link"":""13-23-0549-177"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022004,041,44832,26,210902,county-west-shore-parcel,"[{""OBJECTID"":41966,""Link"":""13-23-0549-205"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022005,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":2105,""Link"":""13-23-0549-136B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022006,041,44832,27,210902,county-west-shore-parcel,"[{""OBJECTID"":2105,""Link"":""13-23-0549-136B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022007,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":41253,""Link"":"" "",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110022008,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2031,""Link"":""13-23-0549-019EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022009,041,44832,59,210902,county-west-shore-parcel,"[{""OBJECTID"":42117,""Link"":""13-23-0551-096"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022010,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":41319,""Link"":""13-23-0549-116"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022011,041,44832,32,210902,county-west-shore-parcel,"[{""OBJECTID"":41665,""Link"":""13-23-0549-108"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022012,041,44832,22,210902,county-west-shore-parcel,"[{""OBJECTID"":2079,""Link"":""13-23-0549-077"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022013,041,44832,19,210902,county-west-shore-parcel,"[{""OBJECTID"":91294,""Link"":""13-23-0549-085"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022014,041,44832,6,210902,county-west-shore-parcel,"[{""OBJECTID"":2098,""Link"":""13-23-0549-095"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022015,041,44832,61,210902,county-west-shore-parcel,"[{""OBJECTID"":2346,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022016,041,44832,13,210902,county-west-shore-parcel,"[{""OBJECTID"":2414,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022017,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":44914,""Link"":"" "",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410110022018,041,44832,298,210902,county-west-shore-parcel,"[{""OBJECTID"":6053,""Link"":""13-24-0803-018"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022019,041,44832,9,210902,county-west-shore-parcel,"[{""OBJECTID"":2443,""Link"":""13-09-0549-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022020,041,44832,12,210902,county-west-shore-parcel,"[{""OBJECTID"":46448,""Link"":""13-09-0549-003"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022021,041,44832,3,210902,county-west-shore-parcel,"[{""OBJECTID"":7064,""Link"":""13-09-0549-005"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410110022022,041,44832,0,210902,census-west-shore-fallback,[]
+420410110022023,041,44832,0,210902,census-west-shore-fallback,[]
+420410111011000,041,44832,0,210902,census-west-shore-fallback,[]
+420410111011001,041,44832,46,210902,county-west-shore-parcel,"[{""OBJECTID"":89245,""Link"":""13-11-0270-004"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011002,041,44832,72,210902,county-west-shore-parcel,"[{""OBJECTID"":92897,""Link"":""13-27-1879-029"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011003,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":97973,""Link"":""13-10-0256-228"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011004,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":92890,""Link"":""13-10-0256-352"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011005,041,44832,23,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111011006,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":97975,""Link"":""42-10-0256-019"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.00275}]"
+420410111011007,041,44832,518,210902,county-west-shore-parcel,"[{""OBJECTID"":7208,""Link"":""13-10-0256-185"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011008,041,44832,37,210902,county-west-shore-parcel,"[{""OBJECTID"":87688,""Link"":""13-10-0256-099"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011009,041,44832,86,210902,county-west-shore-parcel,"[{""OBJECTID"":97890,""Link"":""13-10-0256-208"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011010,041,44832,8,210902,county-west-shore-parcel,"[{""OBJECTID"":87703,""Link"":""13-10-0256-108"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011011,041,44832,28,210902,county-west-shore-parcel,"[{""OBJECTID"":87716,""Link"":""13-10-0256-123"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011012,041,44832,190,210902,county-west-shore-parcel,"[{""OBJECTID"":63331,""Link"":""13-28-2430-014"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011013,041,44832,35,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111011014,041,44832,42,210902,county-west-shore-parcel,"[{""OBJECTID"":63449,""Link"":""13-28-2430-118"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011015,041,44832,41,210902,county-west-shore-parcel,"[{""OBJECTID"":62312,""Link"":""13-28-2430-053"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011016,041,44832,194,210902,county-west-shore-parcel,"[{""OBJECTID"":62569,""Link"":""13-28-2430-065"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011017,041,44832,0,210902,census-west-shore-fallback,[]
+420410111011018,041,44832,28,210902,county-west-shore-parcel,"[{""OBJECTID"":65360,""Link"":""13-29-2445-011"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011019,041,44832,14,210902,county-west-shore-parcel,"[{""OBJECTID"":64517,""Link"":""13-11-0272-023"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011020,041,44832,23,210902,county-west-shore-parcel,"[{""OBJECTID"":65415,""Link"":""13-11-0272-010"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011021,041,44832,144,210902,county-west-shore-parcel,"[{""OBJECTID"":7374,""Link"":""13-11-0270-042"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011022,041,44832,77,210902,county-west-shore-parcel,"[{""OBJECTID"":6215,""Link"":""13-11-0270-044EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011023,041,44832,0,210902,census-west-shore-fallback,[]
+420410111011024,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":69875,""Link"":""13-31-2134-024"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011025,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":70422,""Link"":""13-31-2134-026"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011026,041,44832,0,210902,census-west-shore-fallback,[]
+420410111011027,041,44832,96,210902,county-west-shore-parcel,"[{""OBJECTID"":70968,""Link"":""13-31-2134-053"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011028,041,44832,38,210902,county-west-shore-parcel,"[{""OBJECTID"":71018,""Link"":""13-31-2136-063"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011029,041,44832,53,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111011030,041,44832,48,210902,county-west-shore-parcel,"[{""OBJECTID"":70428,""Link"":""13-31-2136-021A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011031,041,44832,125,210902,county-west-shore-parcel,"[{""OBJECTID"":70457,""Link"":""13-31-2136-113"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111011032,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":88597,""Link"":""42-31-2136-005"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.00275}]"
+420410111011033,041,44832,19,210902,county-west-shore-parcel,"[{""OBJECTID"":63343,""Link"":""13-28-2430-098"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012000,041,44832,16,210902,county-west-shore-parcel,"[{""OBJECTID"":44400,""Link"":""13-24-0801-008"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012001,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2560,""Link"":""13-09-0547-008"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012002,041,44832,12,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012003,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6847,""Link"":""13-09-0547-006U1"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012004,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":45739,""Link"":""13-24-0799-235"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012005,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012006,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012007,041,44832,32,210902,county-west-shore-parcel,"[{""OBJECTID"":46382,""Link"":""13-24-0799-201"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012008,041,44832,47,210902,county-west-shore-parcel,"[{""OBJECTID"":2597,""Link"":""13-24-0799-227"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012009,041,44832,20,210902,county-west-shore-parcel,"[{""OBJECTID"":46774,""Link"":""13-24-0799-189"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012010,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":7362,""Link"":""13-24-0799-178A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012011,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6931,""Link"":""13-24-0799-173U2"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012012,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012013,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2852,""Link"":""13-25-0020-054A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012014,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6928,""Link"":""13-24-0799-175A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012015,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2733,""Link"":""13-24-0799-257"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012016,041,44832,175,210902,county-west-shore-parcel,"[{""OBJECTID"":3166,""Link"":""13-25-0020-056"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012017,041,44832,61,210902,county-west-shore-parcel,"[{""OBJECTID"":52480,""Link"":""13-25-0022-103"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012018,041,44832,63,210902,county-west-shore-parcel,"[{""OBJECTID"":54222,""Link"":""13-25-0022-246"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012019,041,44832,54,210902,county-west-shore-parcel,"[{""OBJECTID"":52355,""Link"":""13-25-0022-168"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012020,041,44832,55,210902,county-west-shore-parcel,"[{""OBJECTID"":53248,""Link"":""13-25-0022-117"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012021,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":50657,""Link"":""13-25-0020-018"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012022,041,44832,34,210902,county-west-shore-parcel,"[{""OBJECTID"":51841,""Link"":""13-25-0022-194"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012023,041,44832,55,210902,county-west-shore-parcel,"[{""OBJECTID"":52842,""Link"":""13-25-0022-141"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012024,041,44832,74,210902,county-west-shore-parcel,"[{""OBJECTID"":51011,""Link"":""13-25-0022-079"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012025,041,44832,30,210902,county-west-shore-parcel,"[{""OBJECTID"":51233,""Link"":""13-25-0020-022"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012026,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":49929,""Link"":""13-25-0020-035BEX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012027,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012028,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012029,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012030,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012031,041,44832,175,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012032,041,44832,10,210902,county-west-shore-parcel,"[{""OBJECTID"":58599,""Link"":""13-26-0247-081"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012033,041,44832,136,210902,county-west-shore-parcel,"[{""OBJECTID"":3492,""Link"":""13-10-0256-037"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012034,041,44832,29,210902,county-west-shore-parcel,"[{""OBJECTID"":57681,""Link"":""13-10-0256-084"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012035,041,44832,30,210902,county-west-shore-parcel,"[{""OBJECTID"":93789,""Link"":""13-26-0247-068"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012036,041,44832,52,210902,county-west-shore-parcel,"[{""OBJECTID"":58740,""Link"":""13-26-0247-046"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012037,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":58680,""Link"":""13-26-0247-060"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012038,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012039,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111012040,041,44832,8,210902,county-west-shore-parcel,"[{""OBJECTID"":3446,""Link"":""13-10-0256-015B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111012041,041,44832,42,210902,county-west-shore-parcel,"[{""OBJECTID"":53342,""Link"":""13-25-0022-230"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013000,041,44832,38,210902,county-west-shore-parcel,"[{""OBJECTID"":3037,""Link"":""13-10-0258-015EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013001,041,44832,205,210902,county-west-shore-parcel,"[{""OBJECTID"":6023,""Link"":""13-10-0258-012"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013002,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":7335,""Link"":""13-25-0020-055"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013003,041,44832,65,210902,county-west-shore-parcel,"[{""OBJECTID"":3236,""Link"":""13-25-0020-061EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013004,041,44832,98,210902,county-west-shore-parcel,"[{""OBJECTID"":3251,""Link"":""13-25-0020-059"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013005,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111013006,041,44832,15,210902,county-west-shore-parcel,"[{""OBJECTID"":54692,""Link"":""13-26-0251-008"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013007,041,44832,189,210902,county-west-shore-parcel,"[{""OBJECTID"":55631,""Link"":""13-10-0258-018F"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013008,041,44832,50,210902,county-west-shore-parcel,"[{""OBJECTID"":57101,""Link"":""13-26-0251-054"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013009,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":3353,""Link"":""13-10-0258-005"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013010,041,44832,131,210902,county-west-shore-parcel,"[{""OBJECTID"":3282,""Link"":""13-25-0020-052"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013011,041,44832,336,210902,county-west-shore-parcel,"[{""OBJECTID"":56741,""Link"":""13-26-0249-003"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013012,041,44832,46,210902,county-west-shore-parcel,"[{""OBJECTID"":3627,""Link"":""13-10-0256-091"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013013,041,44832,57,210902,county-west-shore-parcel,"[{""OBJECTID"":90595,""Link"":""13-10-0256-090"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013014,041,44832,185,210902,county-west-shore-parcel,"[{""OBJECTID"":3739,""Link"":""13-10-0256-091"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013015,041,44832,137,210902,county-west-shore-parcel,"[{""OBJECTID"":57731,""Link"":""13-26-0251-154"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013016,041,44832,80,210902,county-west-shore-parcel,"[{""OBJECTID"":57801,""Link"":""13-26-0251-205"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013017,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":57759,""Link"":""13-26-0251-128"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013018,041,44832,23,210902,county-west-shore-parcel,"[{""OBJECTID"":59397,""Link"":""13-27-1877-030"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013019,041,44832,0,210902,census-west-shore-fallback,[]
+420410111013020,041,44832,0,210902,census-west-shore-fallback,[]
+420410111013021,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":58021,""Link"":""13-26-0251-077"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013022,041,44832,68,210902,county-west-shore-parcel,"[{""OBJECTID"":59059,""Link"":""13-27-1879-002"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111013023,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111013024,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111013025,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111021000,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":45927,""Link"":""13-23-0555-018"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021001,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":46064,""Link"":""13-23-0555-011"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021002,041,44832,43,210902,county-west-shore-parcel,"[{""OBJECTID"":46795,""Link"":""13-23-0557-007"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021003,041,44832,83,210902,county-west-shore-parcel,"[{""OBJECTID"":46174,""Link"":""13-23-0557-032"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021004,041,44832,88,210902,county-west-shore-parcel,"[{""OBJECTID"":46491,""Link"":""13-23-0555-043"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021005,041,44832,30,210902,county-west-shore-parcel,"[{""OBJECTID"":47875,""Link"":""13-24-0797-228"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021006,041,44832,76,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111021007,041,44832,63,210902,county-west-shore-parcel,"[{""OBJECTID"":47711,""Link"":""13-24-0797-043"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021008,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":47427,""Link"":""13-24-0797-115"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021009,041,44832,67,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111021010,041,44832,69,210902,county-west-shore-parcel,"[{""OBJECTID"":47375,""Link"":""13-24-0797-169"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021011,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":48558,""Link"":""13-24-0797-015"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021012,041,44832,58,210902,county-west-shore-parcel,"[{""OBJECTID"":48090,""Link"":""13-24-0797-062"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021013,041,44832,184,210902,county-west-shore-parcel,"[{""OBJECTID"":48595,""Link"":""13-24-0797-090"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021014,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":47433,""Link"":"" "",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111021015,041,44832,30,210902,county-west-shore-parcel,"[{""OBJECTID"":6693,""Link"":""13-24-0797-007"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021016,041,44832,36,210902,county-west-shore-parcel,"[{""OBJECTID"":2819,""Link"":""13-24-0797-001B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021017,041,44832,6,210902,county-west-shore-parcel,"[{""OBJECTID"":49220,""Link"":""13-24-0795-095A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111021018,041,44832,23,210902,county-west-shore-parcel,"[{""OBJECTID"":49346,""Link"":""13-24-0795-040"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022000,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":2747,""Link"":""13-24-0797-197EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022001,041,44832,17,210902,county-west-shore-parcel,"[{""OBJECTID"":3073,""Link"":""13-25-0022-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022002,041,44832,99,210902,county-west-shore-parcel,"[{""OBJECTID"":49789,""Link"":""13-24-0795-021"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022003,041,44832,60,210604,county-annex-parcel,"[{""OBJECTID"":47453,""Link"":""48-24-0795-072"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022004,041,44832,51,210604,county-annex-parcel,"[{""OBJECTID"":48220,""Link"":""48-24-0795-079"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022005,041,44832,24,210604,county-annex-parcel,"[{""OBJECTID"":47083,""Link"":""48-23-0557-164D"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022006,041,44832,4,210604,county-annex-parcel,"[{""OBJECTID"":46258,""Link"":""48-23-0557-161"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022007,041,44832,27,210604,county-annex-parcel,"[{""OBJECTID"":47119,""Link"":""48-23-0557-087"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022008,041,44832,75,210604,county-annex-parcel,"[{""OBJECTID"":47463,""Link"":""48-24-0795-016"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022009,041,44832,72,210604,county-annex-parcel,"[{""OBJECTID"":47883,""Link"":""48-24-0795-044"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.004}]"
+420410111022010,041,44832,13,210902,county-west-shore-parcel,"[{""OBJECTID"":3289,""Link"":""13-25-0024-009"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022011,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":3130,""Link"":""13-24-0795-180"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022012,041,44832,208,210902,county-west-shore-parcel,"[{""OBJECTID"":6746,""Link"":""13-09-0545-002EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022013,041,44832,18,210902,county-west-shore-parcel,"[{""OBJECTID"":2850,""Link"":""13-09-0545-005B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022014,041,44832,34,210902,county-west-shore-parcel,"[{""OBJECTID"":2801,""Link"":""13-24-0795-177"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022015,041,44832,26,210902,county-west-shore-parcel,"[{""OBJECTID"":2801,""Link"":""13-24-0795-177"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022016,041,44832,35,210902,county-west-shore-parcel,"[{""OBJECTID"":2850,""Link"":""13-09-0545-005B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022017,041,44832,22,210902,county-west-shore-parcel,"[{""OBJECTID"":2801,""Link"":""13-24-0795-177"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022018,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2627,""Link"":""13-23-0559-090"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022019,041,44832,283,210902,county-west-shore-parcel,"[{""OBJECTID"":2739,""Link"":""13-23-0559-079"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022020,041,44832,123,210902,county-west-shore-parcel,"[{""OBJECTID"":2850,""Link"":""13-09-0545-005B"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111022021,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111022022,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111022023,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":3116,""Link"":""13-24-0795-182"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023000,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":6059,""Link"":""13-23-0551-003"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023001,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2225,""Link"":""13-23-0553-061"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023002,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":97783,""Link"":""13-23-0553-065"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023003,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023004,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2421,""Link"":""13-23-0553-060"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023005,041,44832,32,210902,county-west-shore-parcel,"[{""OBJECTID"":100181,""Link"":""13-23-0553-013EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023006,041,44832,28,210902,county-west-shore-parcel,"[{""OBJECTID"":5949,""Link"":""13-23-0553-023"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023007,041,44832,3,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023008,041,44832,65,210902,county-west-shore-parcel,"[{""OBJECTID"":99783,""Link"":""13-23-0555-083"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023009,041,44832,38,210902,county-west-shore-parcel,"[{""OBJECTID"":44361,""Link"":""13-23-0555-123"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023010,041,44832,6,210902,county-west-shore-parcel,"[{""OBJECTID"":2534,""Link"":""13-24-0799-069EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023011,041,44832,16,210902,county-west-shore-parcel,"[{""OBJECTID"":7270,""Link"":""13-23-0553-045"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023012,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2490,""Link"":""13-24-0799-071"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023013,041,44832,30,210902,county-west-shore-parcel,"[{""OBJECTID"":44792,""Link"":""13-24-0799-081"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023014,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023015,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023016,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023017,041,44832,32,210902,county-west-shore-parcel,"[{""OBJECTID"":45354,""Link"":""13-24-0799-263"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023018,041,44832,14,210902,county-west-shore-parcel,"[{""OBJECTID"":46030,""Link"":""13-24-0799-099"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023019,041,44832,51,210902,county-west-shore-parcel,"[{""OBJECTID"":46315,""Link"":""13-24-0799-124"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023020,041,44832,42,210902,county-west-shore-parcel,"[{""OBJECTID"":45688,""Link"":""13-24-0799-062"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023021,041,44832,15,210902,county-west-shore-parcel,"[{""OBJECTID"":103130,""Link"":""13-23-0553-035"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023022,041,44832,25,210902,county-west-shore-parcel,"[{""OBJECTID"":2509,""Link"":""13-23-0553-028"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023023,041,44832,10,210902,county-west-shore-parcel,"[{""OBJECTID"":2538,""Link"":""13-23-0553-031"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023024,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":7361,""Link"":""13-24-0797-194EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023025,041,44832,50,210902,county-west-shore-parcel,"[{""OBJECTID"":45677,""Link"":""13-24-0799-012"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023026,041,44832,144,210902,county-west-shore-parcel,"[{""OBJECTID"":47026,""Link"":""13-24-0799-156"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023027,041,44832,18,210902,county-west-shore-parcel,"[{""OBJECTID"":47389,""Link"":""13-24-0799-171"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023028,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023029,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":104160,""Link"":""No PIN"",""SCHOOLMILL"":0,""MUNIMILL"":0}]"
+420410111023030,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":100185,""Link"":""13-24-0797-214"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111023031,041,44832,9,210902,county-west-shore-parcel,"[{""OBJECTID"":2865,""Link"":""13-24-0797-217"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024000,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2724,""Link"":""13-23-0561-001A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024001,041,44832,27,210902,county-west-shore-parcel,"[{""OBJECTID"":47895,""Link"":""13-23-0561-007"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024002,041,44832,100,210902,county-west-shore-parcel,"[{""OBJECTID"":48541,""Link"":""13-23-0559-066"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024003,041,44832,87,210902,county-west-shore-parcel,"[{""OBJECTID"":48826,""Link"":""13-23-0559-019"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024004,041,44832,43,210902,county-west-shore-parcel,"[{""OBJECTID"":48429,""Link"":""13-23-0561-055"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024005,041,44832,29,210902,county-west-shore-parcel,"[{""OBJECTID"":48301,""Link"":""13-23-0561-018"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024006,041,44832,71,210902,county-west-shore-parcel,"[{""OBJECTID"":86616,""Link"":""13-24-0793-161"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024007,041,44832,0,210902,census-west-shore-fallback,"[{""OBJECTID"":86611,""Link"":""42-24-0792-041A"",""SCHOOLMILL"":0.0163145,""MUNIMILL"":0.00275}]"
+420410111024008,041,44832,24,210902,county-west-shore-parcel,"[{""OBJECTID"":86615,""Link"":""13-24-0793-162"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024009,041,44832,13,210902,county-west-shore-parcel,"[{""OBJECTID"":49909,""Link"":""13-24-0793-164"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024010,041,44832,75,210902,county-west-shore-parcel,"[{""OBJECTID"":7207,""Link"":""13-09-0545-006"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024011,041,44832,333,210902,county-west-shore-parcel,"[{""OBJECTID"":6993,""Link"":""13-09-0545-006EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024012,041,44832,86,210902,county-west-shore-parcel,"[{""OBJECTID"":50046,""Link"":""13-24-0793-006"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024013,041,44832,93,210902,county-west-shore-parcel,"[{""OBJECTID"":95238,""Link"":""13-24-0793-035"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024014,041,44832,53,210902,county-west-shore-parcel,"[{""OBJECTID"":48800,""Link"":""13-23-0561-075"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024015,041,44832,70,210902,county-west-shore-parcel,"[{""OBJECTID"":49327,""Link"":""13-24-0793-074"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024016,041,44832,77,210902,county-west-shore-parcel,"[{""OBJECTID"":49529,""Link"":""13-24-0793-049"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024017,041,44832,66,210902,county-west-shore-parcel,"[{""OBJECTID"":100853,""Link"":""13-24-0793-113"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024018,041,44832,181,210902,county-west-shore-parcel,"[{""OBJECTID"":3088,""Link"":""13-24-0791-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024019,041,44832,52,210902,county-west-shore-parcel,"[{""OBJECTID"":3088,""Link"":""13-24-0791-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024020,041,44832,31,210902,county-west-shore-parcel,"[{""OBJECTID"":3008,""Link"":""13-24-0791-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024021,041,44832,144,210902,county-west-shore-parcel,"[{""OBJECTID"":3032,""Link"":""13-24-0791-001"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024022,041,44832,35,210902,county-west-shore-parcel,"[{""OBJECTID"":86608,""Link"":""13-24-0791-002A"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420410111024023,041,44832,108,210902,county-west-shore-parcel,"[{""OBJECTID"":86606,""Link"":""13-24-0791-002C"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420419810011000,041,44832,8,210902,county-west-shore-parcel,"[{""OBJECTID"":2449,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420419810011001,041,44832,2873,210902,county-west-shore-parcel,"[{""OBJECTID"":2346,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420419810011002,041,44832,0,210902,county-west-shore-parcel,"[{""OBJECTID"":2346,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420419810011003,041,44832,3,210902,county-west-shore-parcel,"[{""OBJECTID"":2631,""Link"":""13-09-0547-007EX"",""SCHOOLMILL"":0.0143078,""MUNIMILL"":0.004}]"
+420419810011004,041,44832,0,210902,census-west-shore-fallback,[]
+420639606003074,063,87160,10,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":33925,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""022-109.02""}]"
+420639606003084,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2520,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""003-123.01""}]"
+420639616003047,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":30814,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""021-100""}]"
+420639618001000,063,87160,0,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":33925,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""022-109.02""}]"
+420639618001001,063,87160,73,030104,county-parcel-school,"[{""OBJECTID"":3029,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-126.01""}]"
+420639618001002,063,87160,11,030104,county-parcel-school,"[{""OBJECTID"":3029,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-126.01""}]"
+420639618001003,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":43216,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-100""}]"
+420639618001004,063,87160,87,030104,county-parcel-school,"[{""OBJECTID"":3322,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-113""}]"
+420639618001005,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3239,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""008-101""}]"
+420639618001006,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3455,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""008-107""}]"
+420639618001007,063,87160,65,030104,county-parcel-school,"[{""OBJECTID"":3420,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""011-106""}]"
+420639618001008,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3476,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-135""}]"
+420639618001009,063,87160,99,030104,county-parcel-school,"[{""OBJECTID"":3475,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-120""}]"
+420639618001010,063,87160,58,030104,county-parcel-school,"[{""OBJECTID"":3172,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-136""}]"
+420639618001011,063,87160,13,030104,county-parcel-school,"[{""OBJECTID"":3255,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""022-319""}]"
+420639618001012,063,87160,18,030104,county-parcel-school,"[{""OBJECTID"":3403,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""003-122""}]"
+420639618001013,063,87160,1,030104,county-parcel-school,"[{""OBJECTID"":43166,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-100.01""}]"
+420639618001014,063,87160,28,030104,county-parcel-school,"[{""OBJECTID"":3474,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-131""}]"
+420639618001015,063,87160,36,030104,county-parcel-school,"[{""OBJECTID"":2916,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-125""}]"
+420639618001016,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3392,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-121""}]"
+420639618001017,063,87160,27,030104,county-parcel-school,"[{""OBJECTID"":3476,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-135""}]"
+420639618001018,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3172,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-136""}]"
+420639618001019,063,06752,0,030105,county-parcel-school,"[{""OBJECTID"":3422,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-137""}]"
+420639618001020,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3164,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-116""}]"
+420639618001021,063,87160,13,030104,county-parcel-school,"[{""OBJECTID"":3412,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-106""}]"
+420639618001022,063,87160,7,030104,county-parcel-school,"[{""OBJECTID"":3413,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-111""}]"
+420639618001023,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3319,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-109""}]"
+420639618001024,063,87160,36,030104,county-parcel-school,"[{""OBJECTID"":3062,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-108.04""}]"
+420639618001025,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":3122,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""022-401""}]"
+420639618001026,063,87160,14,030104,county-parcel-school,"[{""OBJECTID"":3070,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-111""}]"
+420639618001027,063,87160,7,030104,county-parcel-school,"[{""OBJECTID"":3423,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""012-109""}]"
+420639618001028,063,87160,36,030104,county-parcel-school,"[{""OBJECTID"":36051,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""013-109""}]"
+420639618001029,063,87160,11,320106,county-parcel-school,"[{""OBJECTID"":18164,""DISTRICT_N"":16,""SCHOOL_DIS"":3,""MAP_"":""008-120.01""}]"
+420639618001030,063,87160,14,030104,county-parcel-school,"[{""OBJECTID"":41822,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""013-104.07""}]"
+420639618001031,063,87160,20,030104,county-parcel-school,"[{""OBJECTID"":3320,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""009-110""}]"
+420639618002000,063,87160,9,030104,county-parcel-school,"[{""OBJECTID"":2518,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""002-104""}]"
+420639618002001,063,87160,22,030104,county-parcel-school,"[{""OBJECTID"":43311,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""001-106""}]"
+420639618002002,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2403,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""001-114""}]"
+420639618002003,063,87160,0,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":33050,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""013-100""}]"
+420639618002004,063,87160,7,030104,county-parcel-school,"[{""OBJECTID"":2405,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""001-101.03""}]"
+420639618002005,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2404,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""001-102.01""}]"
+420639618002006,063,87160,8,030104,county-parcel-school,"[{""OBJECTID"":3373,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-100""}]"
+420639618002007,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3368,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""001-108""}]"
+420639618002008,063,87160,25,030104,county-parcel-school,"[{""OBJECTID"":2502,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-105""}]"
+420639618002009,063,87160,9,030104,county-parcel-school,"[{""OBJECTID"":2499,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""002-102.02""}]"
+420639618002010,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":2412,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-113.05""}]"
+420639618002011,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3379,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-112""}]"
+420639618002012,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3462,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-110""}]"
+420639618002013,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3462,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-110""}]"
+420639618002014,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3382,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-128""}]"
+420639618002015,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3462,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-110""}]"
+420639618002016,063,87160,1,030104,county-parcel-school,"[{""OBJECTID"":3383,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-109""}]"
+420639618002017,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3381,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-108""}]"
+420639618002018,063,87160,11,030104,county-parcel-school,"[{""OBJECTID"":3375,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""005-107""}]"
+420639618002019,063,87160,23,030104,county-parcel-school,"[{""OBJECTID"":3372,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-127""}]"
+420639618002020,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3234,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-100""}]"
+420639618002021,063,87160,22,030104,county-parcel-school,"[{""OBJECTID"":3461,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-100""}]"
+420639618002022,063,87160,14,030104,county-parcel-school,"[{""OBJECTID"":3012,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""027-306""}]"
+420639618002023,063,87160,15,030104,county-parcel-school,"[{""OBJECTID"":3200,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-108""}]"
+420639618002024,063,87160,5,030104,county-parcel-school,"[{""OBJECTID"":3477,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-111""}]"
+420639618002025,063,87160,7,030104,county-parcel-school,"[{""OBJECTID"":3196,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""002-103""}]"
+420639618002026,063,87160,10,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":32585,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""021-110""}]"
+420639618002027,063,87160,7,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":32867,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""020-134""}]"
+420639618002028,063,87160,8,030104,county-parcel-school,"[{""OBJECTID"":2490,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-108""}]"
+420639618002029,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":2553,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-120""}]"
+420639618002030,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3207,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-110""}]"
+420639618002031,063,87160,5,030104,county-parcel-school,"[{""OBJECTID"":3198,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-111.03""}]"
+420639618002032,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3196,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""002-103""}]"
+420639618002033,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":3208,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-111""}]"
+420639618002034,063,87160,4,030104,county-parcel-school,"[{""OBJECTID"":3202,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""008-100""}]"
+420639618002035,063,87160,2,030104,county-parcel-school,"[{""OBJECTID"":3202,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""008-100""}]"
+420639618002036,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3198,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-111.03""}]"
+420639618002037,063,87160,21,030104,county-parcel-school,"[{""OBJECTID"":3201,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""008-112""}]"
+420639618002038,063,87160,11,030104,county-parcel-school,"[{""OBJECTID"":3354,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""003-101""}]"
+420639618002039,063,87160,0,030104,census-school-fallback-no-permitted-parcel-code,[]
+420639618002040,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2585,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""004-114""}]"
+420639618002041,063,87160,20,030104,county-parcel-school,"[{""OBJECTID"":3456,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""002-110""}]"
+420639618002042,063,87160,8,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":32867,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""020-134""}]"
+420639618002043,063,87160,0,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":32867,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""020-134""}]"
+420639618002044,063,87160,12,030104,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":32867,""DISTRICT_N"":2,""SCHOOL_DIS"":6,""MAP_"":""020-134""}]"
+420639618002045,063,87160,35,030104,county-parcel-school,"[{""OBJECTID"":2882,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""011-110.01""}]"
+420639618002046,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3214,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""017-102""}]"
+420639618002047,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":3393,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""016-100""}]"
+420639618002048,063,87160,25,030104,county-parcel-school,"[{""OBJECTID"":43307,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""017-108""}]"
+420639618002049,063,87160,63,030104,county-parcel-school,"[{""OBJECTID"":3433,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""015-100""}]"
+420639618002050,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":2879,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""014-101""}]"
+420639618002051,063,87160,46,030104,county-parcel-school,"[{""OBJECTID"":2680,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""011-113""}]"
+420639618002052,063,87160,7,030104,county-parcel-school,"[{""OBJECTID"":2679,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""015-107""}]"
+420639618002053,063,87160,6,030104,county-parcel-school,"[{""OBJECTID"":3446,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""011-107""}]"
+420639618002054,063,87160,36,030104,county-parcel-school,"[{""OBJECTID"":3434,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""016-104""}]"
+420639618002055,063,87160,3,320106,county-parcel-school,"[{""OBJECTID"":3224,""DISTRICT_N"":43,""SCHOOL_DIS"":3,""MAP_"":""020-105""}]"
+420639618002056,063,87160,14,030104,county-parcel-school,"[{""OBJECTID"":2854,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""016-107.08""}]"
+420639618002057,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2699,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""016-112""}]"
+420639618002058,063,87160,5,030104,county-parcel-school,"[{""OBJECTID"":2703,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""018-102""}]"
+420639618002059,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3391,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-102""}]"
+420639618002060,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3234,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-100""}]"
+420639618002061,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":2685,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""017-101.02""}]"
+420639618002062,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3210,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-114""}]"
+420639618002063,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3210,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""007-114""}]"
+420639618002064,063,87160,18,030104,county-parcel-school,"[{""OBJECTID"":3447,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""018-101""}]"
+420639618002065,063,87160,11,030104,county-parcel-school,"[{""OBJECTID"":3390,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-103""}]"
+420639618002066,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3382,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-128""}]"
+420639618002067,063,87160,0,030104,census-school-fallback-no-permitted-parcel-code,[]
+420639618002068,063,87160,5,030104,census-school-fallback-no-permitted-parcel-code,[]
+420639618002069,063,87160,6,030104,census-school-fallback-no-permitted-parcel-code,[]
+420639618002070,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3390,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-103""}]"
+420639618002071,063,87160,21,030104,county-parcel-school,"[{""OBJECTID"":3390,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-103""}]"
+420639618002072,063,87160,12,030104,county-parcel-school,"[{""OBJECTID"":2451,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-104""}]"
+420639618002073,063,87160,24,030104,county-parcel-school,"[{""OBJECTID"":2980,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-107""}]"
+420639618002074,063,87160,7,030104,census-school-fallback-no-permitted-parcel-code,[]
+420639618002075,063,87160,10,030104,county-parcel-school,"[{""OBJECTID"":3387,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""006-109.01""}]"
+420639618002076,063,87160,2,030104,county-parcel-school,"[{""OBJECTID"":2982,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""019-107""}]"
+420639618002077,063,87160,8,030104,county-parcel-school,"[{""OBJECTID"":2981,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""019-108""}]"
+420639618002078,063,87160,3,320106,county-parcel-school,"[{""OBJECTID"":18677,""DISTRICT_N"":16,""SCHOOL_DIS"":3,""MAP_"":""001-104""}]"
+420639618002079,063,87160,34,030104,county-parcel-school,"[{""OBJECTID"":2831,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""018-116""}]"
+420639618002080,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":3479,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""020-100""}]"
+420639618002081,063,87160,25,030104,county-parcel-school,"[{""OBJECTID"":2775,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-302""}]"
+420639618002082,063,87160,29,030104,county-parcel-school,"[{""OBJECTID"":2744,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-310""}]"
+420639618002083,063,87160,28,030104,county-parcel-school,"[{""OBJECTID"":2791,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-237""}]"
+420639618002084,063,87160,15,030104,county-parcel-school,"[{""OBJECTID"":2814,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-932""}]"
+420639618002085,063,87160,31,030104,county-parcel-school,"[{""OBJECTID"":2812,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-930""}]"
+420639618002086,063,87160,34,030104,county-parcel-school,"[{""OBJECTID"":3449,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""018-115""}]"
+420639618002087,063,87160,2,320106,county-parcel-school,"[{""OBJECTID"":3395,""DISTRICT_N"":43,""SCHOOL_DIS"":3,""MAP_"":""020-104""}]"
+420639618002088,063,87160,5,030104,county-parcel-school,"[{""OBJECTID"":3473,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""014-100""}]"
+420639618002089,063,87160,9,030104,county-parcel-school,"[{""OBJECTID"":3472,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""014-102""}]"
+420639618002090,063,87160,20,030104,county-parcel-school,"[{""OBJECTID"":2965,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""013-102.01""}]"
+420639618002091,063,87160,3,320106,county-parcel-school,"[{""OBJECTID"":18677,""DISTRICT_N"":16,""SCHOOL_DIS"":3,""MAP_"":""001-104""}]"
+420639618002092,063,87160,0,320106,county-parcel-school,"[{""OBJECTID"":18677,""DISTRICT_N"":16,""SCHOOL_DIS"":3,""MAP_"":""001-104""}]"
+420639618002093,063,87160,4,030104,county-parcel-school,"[{""OBJECTID"":2982,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""019-107""}]"
+420639618002094,063,87160,3,030104,county-parcel-school,"[{""OBJECTID"":2734,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-614""}]"
+420639618002095,063,87160,20,030104,county-parcel-school,"[{""OBJECTID"":2827,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""021-516""}]"
+420639618002096,063,87160,7,320106,county-parcel-school,"[{""OBJECTID"":3224,""DISTRICT_N"":43,""SCHOOL_DIS"":3,""MAP_"":""020-105""}]"
+420639618002097,063,87160,0,320106,county-parcel-school,"[{""OBJECTID"":18678,""DISTRICT_N"":16,""SCHOOL_DIS"":3,""MAP_"":""001-101""}]"
+420639618002098,063,87160,9,030104,county-parcel-school,"[{""OBJECTID"":2524,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""003-104""}]"
+420639618002099,063,87160,12,030104,county-parcel-school,"[{""OBJECTID"":3401,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""003-106""}]"
+420639619001000,063,06752,39,320101,county-parcel-school,"[{""OBJECTID"":30812,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""001-100.09""}]"
+420639619001001,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":30803,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""021-109""}]"
+420639619001002,063,06752,3,320101,county-parcel-school,"[{""OBJECTID"":31061,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""001-114""}]"
+420639619001003,063,06752,26,320101,county-parcel-school,"[{""OBJECTID"":31061,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""001-114""}]"
+420639619001004,063,06752,7,030105,county-parcel-school,"[{""OBJECTID"":30958,""DISTRICT_N"":4,""SCHOOL_DIS"":1,""MAP_"":""023-123""}]"
+420639619001005,063,06752,9,320101,county-parcel-school,"[{""OBJECTID"":31064,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""002-100""}]"
+420639619001006,063,06752,11,320101,county-parcel-school,"[{""OBJECTID"":31031,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""021-107""}]"
+420639619001007,063,06752,14,320101,county-parcel-school,"[{""OBJECTID"":30787,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""001-101.12""}]"
+420639619001008,063,06752,8,320101,census-school-fallback-no-permitted-parcel-code,"[{""OBJECTID"":23810,""DISTRICT_N"":12,""SCHOOL_DIS"":5,""MAP_"":""009-126""}]"
+420639619001009,063,06752,16,320101,county-parcel-school,"[{""OBJECTID"":30671,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""003-100.01""}]"
+420639619001010,063,06752,25,030105,county-parcel-school,"[{""OBJECTID"":30847,""DISTRICT_N"":4,""SCHOOL_DIS"":1,""MAP_"":""023-212""}]"
+420639619001011,063,06752,4,030105,county-parcel-school,"[{""OBJECTID"":30851,""DISTRICT_N"":4,""SCHOOL_DIS"":1,""MAP_"":""023-208""}]"
+420639619001012,063,06752,8,030105,county-parcel-school,"[{""OBJECTID"":30971,""DISTRICT_N"":4,""SCHOOL_DIS"":1,""MAP_"":""023-142""}]"
+420639619001013,063,06752,10,320101,county-parcel-school,"[{""OBJECTID"":35893,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""002-103.03""}]"
+420639619001014,063,06752,11,030105,county-parcel-school,"[{""OBJECTID"":3163,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""010-114""}]"
+420639619001015,063,06752,23,320101,county-parcel-school,"[{""OBJECTID"":30978,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-113""}]"
+420639619001016,063,06752,3,320101,county-parcel-school,"[{""OBJECTID"":30705,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-111.10""}]"
+420639619001017,063,06752,32,320101,county-parcel-school,"[{""OBJECTID"":43394,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""002-108""}]"
+420639619001018,063,06752,28,320101,county-parcel-school,"[{""OBJECTID"":30979,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""002-111""}]"
+420639619001019,063,87160,0,030104,county-parcel-school,"[{""OBJECTID"":3423,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""012-109""}]"
+420639619001020,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31025,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-110""}]"
+420639619001021,063,06752,1,320101,county-parcel-school,"[{""OBJECTID"":31057,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-102""}]"
+420639619001022,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":30618,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-103.07""}]"
+420639619001023,063,06752,15,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001024,063,06752,8,320101,county-parcel-school,"[{""OBJECTID"":31027,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""003-103""}]"
+420639619001025,063,06752,22,320101,county-parcel-school,"[{""OBJECTID"":35896,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-101.03""}]"
+420639619001026,063,06752,9,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001027,063,06752,16,320101,county-parcel-school,"[{""OBJECTID"":43460,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-108""}]"
+420639619001028,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":31036,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-104""}]"
+420639619001029,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31038,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-107.04""}]"
+420639619001030,063,06752,3,320101,county-parcel-school,"[{""OBJECTID"":31081,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-112""}]"
+420639619001031,063,06752,24,320101,county-parcel-school,"[{""OBJECTID"":30651,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-107""}]"
+420639619001032,063,06752,1,320101,county-parcel-school,"[{""OBJECTID"":31059,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-111""}]"
+420639619001033,063,06752,18,320101,county-parcel-school,"[{""OBJECTID"":30699,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-111.08""}]"
+420639619001034,063,06752,27,320101,county-parcel-school,"[{""OBJECTID"":31045,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""008-105.00""}]"
+420639619001035,063,06752,5,320101,county-parcel-school,"[{""OBJECTID"":31080,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""005-106.09""}]"
+420639619001036,063,06752,17,320101,county-parcel-school,"[{""OBJECTID"":30984,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""009-101""}]"
+420639619001037,063,06752,3,320101,county-parcel-school,"[{""OBJECTID"":30989,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""008-115""}]"
+420639619001038,063,06752,10,320101,county-parcel-school,"[{""OBJECTID"":30716,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""009-108.01""}]"
+420639619001039,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":30988,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""009-110""}]"
+420639619001040,063,06752,1,320101,county-parcel-school,"[{""OBJECTID"":30718,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-108.01""}]"
+420639619001041,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31040,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-108""}]"
+420639619001042,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31040,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-108""}]"
+420639619001043,063,06752,30,320101,county-parcel-school,"[{""OBJECTID"":31003,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""014-100""}]"
+420639619001044,063,06752,21,320101,county-parcel-school,"[{""OBJECTID"":42891,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-106""}]"
+420639619001045,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":31013,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-108""}]"
+420639619001046,063,06752,26,320101,county-parcel-school,"[{""OBJECTID"":30480,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""019-209""}]"
+420639619001047,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31013,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-108""}]"
+420639619001048,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":30528,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-103.01""}]"
+420639619001049,063,06752,37,320101,county-parcel-school,"[{""OBJECTID"":43444,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-106""}]"
+420639619001050,063,06752,0,030105,county-parcel-school,"[{""OBJECTID"":2971,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""013-108.01""}]"
+420639619001051,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31025,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-110""}]"
+420639619001052,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31025,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""006-110""}]"
+420639619001053,063,06752,0,030105,county-parcel-school,"[{""OBJECTID"":2974,""DISTRICT_N"":43,""SCHOOL_DIS"":1,""MAP_"":""013-107""}]"
+420639619001054,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31075,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-100.01""}]"
+420639619001055,063,06752,7,320101,county-parcel-school,"[{""OBJECTID"":31072,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-102""}]"
+420639619001056,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31072,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-102""}]"
+420639619001057,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":31092,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-108""}]"
+420639619001058,063,06752,20,320101,county-parcel-school,"[{""OBJECTID"":43123,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-107.02""}]"
+420639619001059,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":43122,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-107.02A""}]"
+420639619001060,063,06752,6,320101,county-parcel-school,"[{""OBJECTID"":30443,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""016-112""}]"
+420639619001061,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31072,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-102""}]"
+420639619001064,063,06752,20,320101,county-parcel-school,"[{""OBJECTID"":31007,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""015-102""}]"
+420639619001065,063,06752,62,320101,county-parcel-school,"[{""OBJECTID"":30483,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""014-111.01J""}]"
+420639619001066,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":30556,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""014-114""}]"
+420639619001067,063,06752,78,320101,county-parcel-school,"[{""OBJECTID"":31001,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""013-101""}]"
+420639619001068,063,06752,38,320101,county-parcel-school,"[{""OBJECTID"":30989,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""008-115""}]"
+420639619001069,063,06752,13,320101,county-parcel-school,"[{""OBJECTID"":30592,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""013-104""}]"
+420639619001070,063,06752,28,320101,county-parcel-school,"[{""OBJECTID"":30993,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""013-112""}]"
+420639619001071,063,06752,10,320101,county-parcel-school,"[{""OBJECTID"":30730,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""022-205""}]"
+420639619001072,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":30995,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""010-107""}]"
+420639619001073,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31042,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""011-114""}]"
+420639619001074,063,06752,23,320101,county-parcel-school,"[{""OBJECTID"":30996,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""010-105""}]"
+420639619001075,063,06752,1,320101,county-parcel-school,"[{""OBJECTID"":30995,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""010-107""}]"
+420639619001076,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31040,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-108""}]"
+420639619001077,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31040,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""004-108""}]"
+420639619001078,063,06752,60,320101,county-parcel-school,"[{""OBJECTID"":30758,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""013-105.03""}]"
+420639619001079,063,06752,18,320101,county-parcel-school,"[{""OBJECTID"":30998,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""012-100""}]"
+420639619001080,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31042,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""011-114""}]"
+420639619001082,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001085,063,06752,7,320101,county-parcel-school,"[{""OBJECTID"":31007,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""015-102""}]"
+420639619001086,063,06752,19,320101,county-parcel-school,"[{""OBJECTID"":30915,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""015-100.08""}]"
+420639619001087,063,06752,13,320101,county-parcel-school,"[{""OBJECTID"":31008,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""015-100""}]"
+420639619001088,063,06752,6,320101,county-parcel-school,"[{""OBJECTID"":31041,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""012-101""}]"
+420639619001089,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001090,063,06752,45,320101,county-parcel-school,"[{""OBJECTID"":30899,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""012-102.05A""}]"
+420639619001091,063,06752,13,320101,county-parcel-school,"[{""OBJECTID"":31010,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""018-101""}]"
+420639619001092,063,06752,4,320101,county-parcel-school,"[{""OBJECTID"":31010,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""018-101""}]"
+420639619001093,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":31010,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""018-101""}]"
+420639619001094,063,06752,35,320101,county-parcel-school,"[{""OBJECTID"":31019,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""017-103""}]"
+420639619001095,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001096,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639619001097,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":43444,""DISTRICT_N"":4,""SCHOOL_DIS"":3,""MAP_"":""007-106""}]"
+420639620001000,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639620001033,063,06752,0,320101,county-parcel-school,"[{""OBJECTID"":26622,""DISTRICT_N"":10,""SCHOOL_DIS"":3,""MAP_"":""015-120""}]"
+420639620003001,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
+420639620003002,063,06752,0,320101,census-school-fallback-no-permitted-parcel-code,[]
