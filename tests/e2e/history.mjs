@@ -202,7 +202,7 @@ export const HISTORY_STEPS = [
       const problems = await checkRows(p, "nominal");
       if (!(await p.locator("#history-view").isVisible())) problems.push("history view was not restored");
       await p.getByRole("button", { name: "Nationwide", exact: true }).click();
-      if (!(await p.locator("#province-view").isVisible()) || !(await p.locator("#detail").isVisible()))
+      if (!(await p.locator("#province-view").isVisible()) || (await p.locator("#detail").isVisible()))
         problems.push("Nationwide view did not return");
       assert.ok(await p.getByRole("heading", { name: "Tax across Canada", exact: true }).isVisible());
       if (await p.locator("#tax-year").isDisabled()) problems.push("single-year selector stayed disabled");

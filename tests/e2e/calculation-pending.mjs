@@ -121,9 +121,7 @@ export const CALCULATION_PENDING_STEPS = [
         ],
       });
       assert.match(await page.textContent("#cmp-eyebrow"), /82,100/);
-      await page.evaluate(() =>
-        [...document.querySelectorAll("#detail-body tr")].at(-1).scrollIntoView({ block: "end" }),
-      );
+      await page.locator(".cc-scroll").scrollIntoViewIfNeeded();
       const before = await geometry(page);
       await holdAndChange(page, 400);
       assert.deepEqual(await geometry(page), before, "hiding stale province results preserves all page geometry");
@@ -134,13 +132,12 @@ export const CALCULATION_PENDING_STEPS = [
           `${selector} is pending`,
         );
       }
-      for (const selector of surfaces) await pendingAt(page, selector);
-      // Check the bottom of the long ledger too, where a section-header message alone would be offscreen.
-      await pendingAt(page, "#detail-body .ledger:last-child tr:last-child");
+      for (const selector of ["#chart-title", ".cc-scroll"]) await pendingAt(page, selector);
       await scan("pending results");
       await release(page);
       assert.match(await page.textContent("#cmp-eyebrow"), /82,400/);
-      for (const selector of surfaces) assert.equal(await page.locator(selector).isVisible(), true);
+      for (const selector of ["#chart-title", ".cc-scroll"])
+        assert.equal(await page.locator(selector).isVisible(), true);
 
       await page.click("#view-history");
       await settle(page);
@@ -152,11 +149,15 @@ export const CALCULATION_PENDING_STEPS = [
       await release(page);
       assert.equal(await page.locator(".history-table").isVisible(), true);
 
-      await page.click("#view-provinces");
+      await page.click("#view-detail");
       await settle(page);
       await holdAndChange(page, 102);
+      await pendingAt(page, "#cmp-eyebrow");
+      await pendingAt(page, "#detail-body .ledger:last-child tr:last-child");
       await release(page);
       assert.match(await page.textContent("#cmp-eyebrow"), /82,102/);
+      for (const selector of ["#cmp-eyebrow", "#detail-body"])
+        assert.equal(await page.locator(selector).isVisible(), true);
       await page.evaluate(() =>
         document.querySelector("#detail-body .ledger:last-child tr:last-child").scrollIntoView({ block: "center" }),
       );

@@ -25,12 +25,12 @@ for (const { page, width, colorScheme, states } of serial) {
 }
 assert.equal(serial.length, 37, "browser sequences");
 assert.deepEqual(Object.fromEntries(stateCounts), {
-  "built 1000 light": 170,
-  "built 1000 dark": 1,
-  "built 430 light": 11,
-  "built 430 dark": 1,
-  "built 375 light": 70,
-  "built 375 dark": 12,
+  "built 1000 light": 171,
+  "built 1000 dark": 2,
+  "built 430 light": 12,
+  "built 430 dark": 2,
+  "built 375 light": 71,
+  "built 375 dark": 13,
   "legacy 1000 light": 6,
   "legacy 430 light": 6,
   "legacy 375 light": 13,
@@ -60,15 +60,18 @@ function assertRequiredCheckpoints(plan) {
       );
   };
   const namesAt = (width, theme) => statesAt(plan, width, theme).map(state => state.name);
-  assert.deepEqual(namesAt(1000, "dark"), [negativeChart]);
-  assert.deepEqual(namesAt(430, "dark"), [longLedger]);
-  // The first six states are frozen-page comparisons. Keep all five focused 430px light checks after them.
+  const detail = "comparison: three views share a destination and restore the detailed ledgers";
+  for (const width of [375, 430, 1000]) for (const theme of ["light", "dark"]) expect(width, theme, detail);
+  assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail]);
+  assert.deepEqual(namesAt(430, "dark"), [longLedger, detail]);
+  // The first six states are frozen-page comparisons. Keep the focused 430px light checks after them.
   assert.deepEqual(namesAt(430, "light").slice(6), [
     "layout: flags fit selectors and heading, with chart flags only on wide screens",
     "layout: scenario link can be copied with the clipboard unavailable",
     longLedger,
     "layout: on phones the chart stays in view above the field being edited, and is released on short screens",
     negativeChart,
+    detail,
   ]);
   expect(375, "dark", focusRing);
   expect(1000, "light", show);

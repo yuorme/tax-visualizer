@@ -38,7 +38,7 @@ import {
 import { PUBLIC_PENSION_RESPONSIVE_STEPS, PUBLIC_PENSION_STEPS } from "./public-pensions.mjs";
 import { checkQuebecHealthFund } from "./qc-health-fund.mjs";
 import { checkQuebecSpouseSavings } from "./qc-line-431.mjs";
-import { COMPARISON_STEPS, DARK_CHILDCARE_STEP, RESPONSIVE_STEPS } from "./responsive.mjs";
+import { COMPARISON_STEPS, DARK_CHILDCARE_STEP, detailedComparisonStep, RESPONSIVE_STEPS } from "./responsive.mjs";
 import { DARK_RETIREMENT_STEP, RETIREMENT_RESPONSIVE_STEPS, RETIREMENT_STEPS } from "./retirement.mjs";
 import { axeViolations, COLUMN_COUNT, contrastViolations, inspect, KNOWN, MAX_LABEL_LENGTH } from "./rules.mjs";
 import { SELF_EMPLOYMENT_RESPONSIVE_STEPS, SELF_EMPLOYMENT_STEPS } from "./self-employment.mjs";
@@ -62,7 +62,6 @@ async function expectProvinceFlags(p, chart = true) {
     dest = await p.inputValue("#dest");
   for (const [selector, code] of [
     ["#home-flag", home],
-    ["#cmp-home-flag", home],
     ["#dest-flag", dest],
   ]) {
     assert.equal(await p.getAttribute(selector, "src"), flagUrl(code), `${selector} shows ${code}`);
@@ -438,17 +437,20 @@ const PROPERTY_STEPS = [
     async p => {
       await p.selectOption("#tax-year", "2026");
       await p.selectOption("#home", "NS");
-      await p.selectOption("#compare-dest", "NT");
+      await p.selectOption("#dest", "NT");
       await openTab(p, "home", "advanced");
       await type(p, "#hv", "500000");
+      await p.click("#view-detail");
       const comparison = p.getByRole("cell", { name: /^Property tax \(/ });
       await settle(p);
       assert.equal(await comparison.textContent(), "Property tax (1.14% vs 0.96%)");
 
       async function checkRate(when, field, summary) {
+        await p.click("#view-detail");
         await settle(p);
         assert.equal(await p.inputValue("#pr-rate"), field, `${when}: municipal rate field`);
         assert.equal(await comparison.textContent(), `Property tax (${summary} vs 0.96%)`, `${when}: comparison`);
+        await p.click("#view-provinces");
         await p.click("#col-NS .stack .h");
         assert.equal(
           await p.locator("#tip .t-sub").first().textContent(),
@@ -670,6 +672,7 @@ const OTHER_STEPS = [
     async p => {
       await type(p, "#income", "0");
       const problems = [];
+      await p.click("#view-detail");
       const home = await ledgers(p);
       const payroll = home.Payroll[0].map(r => r[0]);
       if (payroll.some(l => /^(CPP|QPP|EI|QPIP)\b/.test(l)))
@@ -933,7 +936,7 @@ const SHARE_STEPS = [
           km: 50000,
           eff: 7.840486111111111,
           drivingUnits: "us",
-          historyOpen: false,
+          resultsView: "detail",
           historyMode: "nominal",
           childcare: {
             monthly: 1000,
@@ -1124,7 +1127,16 @@ async function run({ width, colorScheme = "light", html, steps = STEPS, before }
     const problems = (await step(page, scan)) ?? [];
     assert.equal(pending.size, 0, `${where}: skipped scans: ${[...pending].join(", ")}`);
     await settle(page);
-    states.push({ name, problems, capture: await capture(page), inspect: await inspect(page) });
+    const inspection = await inspect(page);
+    // The frozen page shows the ledgers below its chart. Read the same rendered figures in their new view.
+    let comparison;
+    if (steps === STEPS) {
+      const hasDetailView = await page.locator("#view-detail").count();
+      if (hasDetailView) await page.click("#view-detail");
+      comparison = await capture(page);
+      if (hasDetailView) await page.click("#view-provinces");
+    }
+    states.push({ name, problems, capture: comparison, inspect: inspection });
   }
   await close();
   return { states, errors, blocked };
@@ -1199,6 +1211,7 @@ async function featureChecks() {
 
 function checkLegacy(width, a, b) {
   check(`${width}px light`, width, a);
+  const names = Object.fromEntries(loadYear(2026).provinces.map(p => [p.code, p.name.toUpperCase()]));
   a.states.forEach(({ name, capture: built }, i) => {
     const s = {
       ...built,
@@ -1206,6 +1219,10 @@ function checkLegacy(width, a, b) {
       explanations: asLegacy(built.explanations, width),
     };
     const t = b.states[i].capture;
+    // The frozen page spells out both province headers even at phone widths.
+    s.detail = s.detail.replace(/^([A-Z]{2})\t([A-Z]{2})\tDIFFERENCE$/m, (_, home, dest) =>
+      [names[home], names[dest], "DIFFERENCE"].join("\t"),
+    );
     if (name === "income 28k, 1 child, rent") {
       // #145: independently audited MB tax 126.5598 → 0; the +$100 tax 136.54116 → 0.
       // Correct only these two obsolete chart values; every other legacy cell and state still compares exactly.
@@ -1493,9 +1510,10 @@ async function responsiveChecks() {
       ],
     ],
   ]) {
-    const result = await run({ width, colorScheme, steps });
+    const responsive = [...steps, detailedComparisonStep];
+    const result = await run({ width, colorScheme, steps: responsive });
     check(`${width}px ${colorScheme}, responsive`, width, result);
-    report(`${width}px ${colorScheme}: ${steps.length} responsive states checked`);
+    report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);
   }
 }
 

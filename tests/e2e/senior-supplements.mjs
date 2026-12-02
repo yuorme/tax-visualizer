@@ -23,6 +23,7 @@ const province = (year, code) => loadYear(year).provinces.find(x => x.code === c
 
 /** Comparison row, ledger and chart for a province that pays a cash supplement. */
 async function cashSupplement(p, year, code, people, extra = {}) {
+  await p.click("#view-provinces");
   await p.selectOption("#home", code);
   const y = loadYear(year);
   const result = compute(y, province(year, code), household(people, 0, extra));
@@ -36,6 +37,7 @@ async function cashSupplement(p, year, code, people, extra = {}) {
   await p.locator(`#col-${code} .ben`).dispatchEvent("pointerover", { pointerType: "mouse" });
   assert.ok((await p.textContent("#tip")).includes(`Provincial seniors' supplements ${money(supplements.total)}`));
   await p.keyboard.press("Escape");
+  await p.click("#view-detail");
   const row = detailRow(p, "Provincial seniors' supplements");
   assert.equal(await row.locator("td").nth(1).textContent(), `−${money(supplements.total)}`);
   assert.ok(await row.locator('[data-comparison-note="Provincial seniors\' supplements"]').count());
@@ -126,7 +128,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
     "supplements: Yukon and PEI read as not modelled, never as zero, and disclosures name what is left out",
     async p => {
       const people = [adult(75, { oas: true, gis: true })];
-      await scenario(p, 2025, people);
+      await scenario(p, 2025, people, { resultsView: "detail" });
       await p.selectOption("#home", "ON");
       for (const code of ["YT", "PE"]) {
         await p.selectOption("#dest", code);
@@ -310,7 +312,7 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
       // An info button's 8px hit area must stay inside the scrolling ledger however the caption wraps: narrower text
       // (other platforms' fonts) once pushed it past the edge, so sweep the caption width.
       const couple = [adult(76, { oas: true, gis: true }), adult(62, { allowance: true })];
-      await scenario(p, 2025, couple);
+      await scenario(p, 2025, couple, { resultsView: "detail" });
       await p.click('#people [data-i="1"]');
       for (const spacing of [0, -0.3, -0.6, -0.9, -1.2]) {
         await p.addStyleTag({ content: `.public-pension-ledger caption{letter-spacing:${spacing}px}` });

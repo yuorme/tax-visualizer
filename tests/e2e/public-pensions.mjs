@@ -9,6 +9,7 @@ import { chart, household, load, open, rows, saved, tip } from "./senior-income.
 import { reveal } from "./topics.mjs";
 
 async function ledger(p, year, people, active = 0) {
+  await p.click("#view-detail");
   for (const code of ["ON", "QC"]) {
     await reveal(p, "#home");
     await p.selectOption("#home", code);
@@ -408,6 +409,7 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
         /OAS is excluded from Quebec.*CPP\/QPP is included/,
       ])
         assert.match(text, pattern);
+      await p.click("#view-detail");
       for (const selector of ['[data-note="oasRecovery"]', '[data-comparison-note="OAS recovery"]']) {
         const recovery = await tip(p, selector);
         assert.match(recovery, /current-year liability, not withholding based on the preceding return/);

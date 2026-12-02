@@ -16,6 +16,7 @@ const CASES = [
 ];
 
 export async function checkLedgerOrder(page) {
+  await page.click("#view-detail");
   const type = async (id, value) => {
     await page.fill(`#${id}`, String(value));
     await page.dispatchEvent(`#${id}`, "input");
@@ -58,6 +59,7 @@ async function checkQuebecCreditOrder(page) {
       JSON.stringify({
         v: 3,
         year: 2025,
+        resultsView: "detail",
         home: "QC",
         dest: "ON",
         adults: 2,

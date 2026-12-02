@@ -4,6 +4,7 @@ import { settle } from "./page.mjs";
 import { openTopic } from "./topics.mjs";
 
 export async function checkManitobaFamilyLedger(page) {
+  await page.click("#view-detail");
   await page.selectOption("#home", "MB");
   const type = async (selector, value) => {
     await page.fill(selector, value);

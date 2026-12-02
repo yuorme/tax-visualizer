@@ -14,6 +14,7 @@ export async function checkQuebecSpouseSavings(page) {
           v: 3,
           year: 2026,
           home: "QC",
+          resultsView: "detail",
           dest: "ON",
           adults: 2,
           spouse: true,

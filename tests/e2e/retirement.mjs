@@ -237,6 +237,7 @@ export const RETIREMENT_STEPS = [
       assert.match(await p.textContent("#retirement-status"), /QPP applies to 12 of 12 months/, "plans stay separate");
       await p.selectOption("#home", "ON");
       await settle(p);
+      await p.click("#view-detail");
       const tip = p.getByRole("button", { name: "About retirement-age payroll", exact: true }).first();
       assert.match(await tip.getAttribute("data-tip"), /CPP applies to 9 of 12 months/);
     },
