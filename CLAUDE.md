@@ -29,6 +29,8 @@ or `-C`). Codex reviews start a fresh session in a detached worktree with `docs/
 run the browser steps itself. Don't use the plugin's `task` command (approvals off) for issue work or reviews;
 `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
+When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
+
 ## Usage limits
 The status line writes `~/.claude/rate-limits.json`: `five_hour` and `seven_day`, each with `used_percentage` and
 `resets_at` (epoch seconds; once it has passed, the window is at 0%). Codex's weekly window is the newest `rate_limits`

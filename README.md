@@ -38,6 +38,7 @@ open dist/index.html
 | `npm run e2e:inventory` | After `npm run build`, checks expected states and axe scans and compares the CI shards with the serial run |
 | `npm run compare -- <git-ref>` | Diffs the page's visible text and control state at a ref against the working tree |
 | `npm run preview [-- <PR#\|branch>]` | Opens a pull request, ref or this checkout in phone and desktop windows, dark and light |
+| `npm run watch:prs -- [--interval 60] [--hours 8]` | Uses `gh` to poll open pull requests every 60 seconds and exits on a change or after 8 hours |
 | `npm run worktree:cleanup -- [--apply] <path>...` | Checks explicitly named finished worktrees; `--apply` removes eligible checkouts and their generated files, preserving branches |
 | `npm run golden:capture -- <year>` | Captures `tests/golden/<year>.json` from the engine; `--force` overwrites |
 | `npm run golden:capture-legacy` | How 2026 was first locked: reruns the original app in `legacy/` |
