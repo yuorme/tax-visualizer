@@ -1,0 +1,183 @@
+# P7 payroll projection. Unused contract fields explicitly unavailable. See imports.json.
+jurisdiction: US-NY
+name: New York
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: ny-paid-family-leave
+      program: ny-paid-family-leave
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ny-pfl-2026
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.432
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ny-pfl-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        annual-cap:
+          status: available
+          value: 411.91
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-ny-pfl-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        weekly-state-average:
+          status: available
+          value: 1833.63
+          unit: USD/week
+          evidence:
+            sources:
+              - p4-ne-ny-pfl-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base: Employee gross wages before Section 125 and 401(k), each covered
+          worker separately; no additional SS cap.
+    - id: ny-disability
+      program: ny-disability
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-ny-disability
+        vintage: "2026"
+        basis: derived
+        estimated: true
+        derivation: Assume employer collects the permitted statutory employee
+          contribution for 52 equal weeks. Employer may pay instead; special
+          agreements excluded.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.5
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-ny-disability
+            vintage: "2026"
+            basis: published
+            estimated: false
+        weekly-cap:
+          status: available
+          value: 0.6
+          unit: USD/week
+          evidence:
+            sources:
+              - p4-ne-ny-disability
+            vintage: "2026"
+            basis: published
+            estimated: false
+        weeks:
+          status: available
+          value: 52
+          unit: weeks/year
+          evidence:
+            sources:
+              - p4-ne-ny-disability
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume 52 equal covered working weeks.
+        wage-base: Gross wages; weekly cap, not an annual wage threshold. Annual proxy
+          uses equal weekly wages.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture

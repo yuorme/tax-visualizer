@@ -1,0 +1,521 @@
+p4-ne-ny-disability:
+  label: p4-ne-ny-disability
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/DisabilityBenefits/employee-disability-benefits.jsp
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ny-pfl-2026:
+  label: p4-ne-ny-pfl-2026
+  publisher: New York Workers Compensation Board
+  vintage: "2026"
+  url: https://www.wcb.ny.gov/content/main/forms/PFLDocs/pfl-pay-deduction-notice-2026.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-leave:
+  label: "Vacation and Sick Leave: no mandated private-sector paid leave"
+  publisher: Texas Workforce Commission
+  url: https://efte.twc.texas.gov/vacation_and_sick_leave.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-tx-ui:
+  label: "Unemployment Benefits Handbook: employers pay; employees do not contribute"
+  publisher: Texas Workforce Commission
+  url: https://www.twc.texas.gov/files/jobseekers/unemployment-benefits-handbook-twc.pdf
+  vintage: "2024"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll:
+  label: Contribution Rates, Withholding Schedules, and Meals and Lodging Values
+  publisher: California EDD
+  url: https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-payroll-overview:
+  label: Payroll Taxes Resources
+  publisher: California EDD
+  url: https://edd.ca.gov/payroll_taxes
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ca-wages:
+  label: "Info Sheet: Taxbility of Employee Benefits (DE 231EB) Rev. 12 (6-17)"
+  publisher: California EDD
+  url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231eb.pdf
+  vintage: "2017"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p7-fixture-scaffold:
+  label: P7 unused fixture scaffolding; not evidence of tax coverage
+  publisher: Provincial Tax Compare test fixtures
+  url: https://github.com/yuorme/tax-visualizer/blob/feat/427-us-payroll-engine/docs/verification/2026/us/p7.md
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui:
+  label: 2026 Unemployment Insurance Tax Rates
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/2026-experience-rates.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-wages:
+  label: ES Tax FAQs
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/faq/WagesDeductions.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ak-ui-handbook:
+  label: Employment Security Tax
+  publisher: Alaska Department of Labor
+  url: https://labor.alaska.gov/estax/documents/taxbook.pdf
+  vintage: "2022"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-dol-tdi:
+  label: 8-1
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/uilawcompar/2023/disability.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-az-payroll:
+  label: 23-735 - Requiring or accepting payments from wages to finance employer's
+    contribution; waiver of rights of employee; violation; classification
+  publisher: Arizona Legislature
+  url: https://www.azleg.gov/ars/23/00735.htm
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-rate:
+  label: Official Colorado publication co-famli-rate
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/42ffc1a
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-share:
+  label: Colorado State University -->
+  publisher: Colorado State University
+  url: https://hr.colostate.edu/csu-famli-sunlife/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-co-famli-wages:
+  label: Official Colorado publication co-famli-wages
+  publisher: Colorado Department of Labor and Employment
+  url: https://content.govdelivery.com/accounts/CODLE/bulletins/3705eb4
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ssa-wage-base:
+  label: Official publisher selection ssa-wage-base
+  publisher: Social Security Administration
+  url: https://www.ssa.gov/oact/cola/cbb.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi:
+  label: 2026 Maximum Weekly Wage Base and Maximum Weekly Benefit Amount
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/files/2025/12/2026-Maximum-Weekly-Wage-Base.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-tdi-wages:
+  label: Frequently asked questions about Temporary Disability Insurance
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/tdi/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-dependent:
+  label: Frequently asked questions about Prepaid Health Care
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/frequently-asked-questions/phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-hi-phc-plan-types:
+  label: "About Prepaid Health Care: 7(b) dependent premium sharing"
+  publisher: Hawaii Department of Labor and Industrial Relations
+  url: https://labor.hawaii.gov/dcd/home/about-phc/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-id-ui:
+  label: Program overview
+  publisher: Idaho Department of Labor
+  url: https://www.labor.idaho.gov/unemployment-benefits/program-overview/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-mt-ui:
+  label: Employer Handbook
+  publisher: Montana Department of Labor and Industry
+  url: https://uid.dli.mt.gov/_docs/contributions-bureau/employer-handbook.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nm-payroll:
+  label: Withholding Tax and Workers Compensation
+  publisher: New Mexico Taxation and Revenue Department
+  url: https://www.tax.newmexico.gov/businesses/withholding-tax-and-workers-compensation/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-nv-ui:
+  label: Nevada DETR employer UI financing 2026
+  publisher: Nevada DETR
+  url: https://detr.nv.gov/Page/UI_Information_for_Employers
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-paidleave:
+  label: Common questions about Paid Leave
+  publisher: Oregon Employment Department
+  url: https://paidleave.oregon.gov/resources/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-transit:
+  label: tag, as divs are not allowed in 's --> Statewide Transit Tax
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/programs/businesses/Pages/statewide-transit-tax.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-wbf:
+  label: tag, as divs are not allowed in 's --> Workers' Benefit Fund
+  publisher: Oregon Department of Consumer and Business Services
+  url: https://www.oregon.gov/dcbs/wbf/pages/index.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-wbf-detail:
+  label: Workers’ Benefit Fund (WBF) Assessment
+  publisher: Oregon Department of Consumer and Business Services
+  url: https://www.oregon.gov/DCBS/wbf/Documents/4999.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-2025:
+  label: 2025 Publication OR-40-FY, Oregon Income Tax Full-Year Resident Forms and
+    Instructions, 150-101-040-1
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-or-2026-legislation:
+  label: tag, as divs are not allowed in 's --> 2026 Summary of Legislation
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/Pages/2026-summary-of-legislation.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-ut-ui:
+  label: UTAH DEPARTMENT OF WORKFORCE SERVICES
+  publisher: Utah Department of Workforce Services
+  url: https://jobs.utah.gov/ui/employer/public/UINoticePosterEnglish.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-pfml:
+  label: Estimate your Paid Leave payments
+  publisher: Washington Employment Security Department
+  url: https://paidleave.wa.gov/estimate-your-paid-leave-payments/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-cares:
+  label: How the Fund Works
+  publisher: Washington DSHS
+  url: https://wacaresfund.wa.gov/how-it-works
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-rates:
+  label: Page 1
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/_docs/2026RatesByClassCodeFund.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wa-wc-share:
+  label: Final Rates
+  publisher: Washington Labor and Industries
+  url: https://lni.wa.gov/insurance/rates-risk-classes/rates-for-workers-compensation/rates-notice
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-w-wy-ui-rates:
+  label: Unemployment Insurance
+  publisher: Wyoming Department of Workforce Services
+  url: https://dws.wyo.gov/dws-division/unemployment-insurance/employers/unemployment-tax-rates/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-ui-inventory:
+  label: "State UI tax systems: only AK NJ PA require employee contributions"
+  publisher: US Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/sigmeasures/sigmeasuitaxsys23.pdf
+  vintage: "2023"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sc-leave-inventory:
+  label: "CRS R44835: state family, medical and temporary disability insurance
+    inventory; official report via public mirror"
+  publisher: Congressional Research Service
+  url: https://www.everycrsreport.com/files/2026-09-30_R44835_85f857755e0fd6b4ac130f566dd115e6f41540db.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ct-pfml-2026:
+  label: Remit Contributions
+  publisher: Connecticut Paid Leave Authority
+  vintage: "2026"
+  url: https://www.ctpaidleave.org/remit-contributions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-pfml-examples-2026:
+  label: Estimated PFML Premium and Benefit Amounts Based on Earnings
+  publisher: Maine Department of Labor
+  vintage: "2026"
+  url: https://www1.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ma-pfml-2026:
+  label: Paid Family and Medical Leave employer contribution rates and calculator
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/paid-family-and-medical-leave-employer-contribution-rates-and-calculator
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ma-pfml-wages:
+  label: Wage contributions & reporting for Paid Family and Medical Leave
+  publisher: Massachusetts Department of Family and Medical Leave
+  vintage: "2026"
+  url: https://www.mass.gov/info-details/wage-contributions-reporting-for-paid-family-and-medical-leave
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-me-pfml-2026:
+  label: July 2026
+  publisher: Maine Department of Labor
+  vintage: "2026"
+  url: https://www1.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nh-ui69:
+  label: TITLE XXIII LABOR
+  publisher: New Hampshire General Court
+  vintage: Current law
+  url: https://gc.nh.gov/rsa/html/XXIII/282-A/282-A-69.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-nh-pfml-currentlaw:
+  label: TITLE I THE STATE AND ITS GOVERNMENT
+  publisher: New Hampshire General Court
+  vintage: Current law
+  url: https://gc.nh.gov/rsa/html/I/21-I/21-I-100.htm
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/myleavebenefits/employer/index.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-payroll-base:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: current handbook
+  url: https://www.nj.gov/labor/ea/help/employer_handbook/taxes_wages.shtml
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-nj-ui-2026:
+  label: Official Site of The State of New Jersey
+  publisher: New Jersey Department of Labor
+  vintage: "2026"
+  url: https://www.nj.gov/labor/ea/employer-services/rate-info/
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-pa-payroll-2026:
+  label: CONTRIBUTION RATE CHART
+  publisher: Pennsylvania Department of Labor and Industry
+  vintage: "2026"
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc-tax-rates/uc-749%20rev%2009-25.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-pa-uc-wages:
+  label: Pennsylvania
+  publisher: Pennsylvania Department of Labor and Industry
+  vintage: 2026 UCP36 page9, visual chart transcribed
+  url: https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/employer/uc_employershandbook.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-ri-payroll-2026:
+  label: UNEMPLOYMENT TDI/TCI
+  publisher: Rhode Island Department of Labor and Training
+  vintage: "2026"
+  url: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-12/FINAL%202026%20Quick%20Reference.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-fix-ri-wages:
+  label: DLT employer tax FAQ, employee benefit contributions
+  publisher: Rhode Island Department of Labor and Training
+  vintage: Current guidance, updated 2025-07-15
+  url: https://dlt.ri.gov/employers/employer-tax-unit/frequently-asked-employer-tax-questions
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-ne-vt-ccc-pdf:
+  label: The Vermont Child Care Contribution
+  publisher: Vermont Department of Taxes
+  vintage: 2024 rule in force
+  url: https://tax.vermont.gov/sites/tax/files/documents/GB-1326.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-dc-payroll:
+  label: PFL Tax Rate Change FAQ and Preparation Guidance
+  publisher: DC Department of Employment Services
+  url: https://dcpaidfamilyleave.dc.gov/employer-information/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-dc-leave-law:
+  label: § 32–541.03. Contributions to the Universal Paid Leave Fund.
+  publisher: DC Council
+  url: https://code.dccouncil.gov/us/dc/council/code/sections/32-541.03
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-leave:
+  label: The Delaware Code Online
+  publisher: Delaware General Assembly
+  url: https://delcode.delaware.gov/title19/c037/index.html
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-de-labor:
+  label: Delaware Paid Leave
+  publisher: Delaware Department of Labor
+  url: https://labor.delaware.gov/delaware-paid-leave/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-md-leave:
+  label: Family and Medical Leave Insurance Frequently Asked Contribution  Questions
+  publisher: Maryland Department of Labor
+  url: https://paidleave.maryland.gov/files/famli-faqs-contributions-april-2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-no-income:
+  label: Florida Department of Revenue, Tax Information for New Residents, Page 1
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/Forms_library/current/brochure/gt800025.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-fl-ui:
+  label: Reemployment Tax Rate Information
+  publisher: Florida Department of Revenue
+  url: https://floridarevenue.com/taxes/taxesfees/Pages/rt_rate.aspx
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-collection-assumptions:
+  label: P4-SA authorized collection assumptions
+  publisher: Project collector; orchestrator assumptions
+  url: https://github.com/yuorme/tax-visualizer/issues/417
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-ga-return:
+  label: 2025 IT-511 Individual Income Tax Instructions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-nc-deductions:
+  label: North Carolina Standard Deduction or North Carolina Itemized Deductions
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/north-carolina-standard-deduction-or-north-carolina-itemized-deductions
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-sc-law:
+  label: South Carolina Code, selected income tax sections
+  publisher: South Carolina Legislature
+  url: https://www.scstatehouse.gov/code/t12c006.php
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-va-leave:
+  label: Approved PFML Updated FAQs 10.13.26
+  publisher: Virginia Employment Commission
+  url: https://www.vec.virginia.gov/sites/default/files/pfml-faq.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-return:
+  label: "2025"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-sa-wv-ui:
+  label: Businesses
+  publisher: WorkForce West Virginia
+  url: https://workforcewv.org/employers/
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-financing:
+  label: Financing of UI Benefit and Administrative Taxes
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/pdf/financing.html
+  vintage: undated
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-ui-2026:
+  label: "1"
+  publisher: U.S. Department of Labor
+  url: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-leave-inventory:
+  label: Paid Family and Medical Leave in the United States
+  publisher: Congressional Research Service
+  url: https://www.congress.gov/crs_external_products/R/PDF/R44835/R44835.28.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-leave:
+  label: Minnesota Paid Leave Small Employer Premium Rate Designation
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/deed/assets/paid-leave-small-employer-premium-rate-designation-acc_tcm1045-716947.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-leave-law:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/cite/268B.01
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p4-mw-mn-payroll-wages:
+  label: Reportable wages and exclusions
+  publisher: Minnesota DEED / Revisor of Statutes
+  url: https://mn.gov/uimn/employers/publications/emp-hbook/reportable-wages.jsp
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

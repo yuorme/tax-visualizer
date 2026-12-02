@@ -1,0 +1,143 @@
+# P7 payroll projection. Unused contract fields explicitly unavailable. See imports.json.
+jurisdiction: US-CA
+name: California
+year: 2026
+incomeTax:
+  base:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  schedule:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  credits:
+    status: missing
+    reason: Outside this P7 payroll fixture
+  federalSubtraction:
+    status: missing
+    reason: Outside this P7 payroll fixture
+employeePayroll:
+  status: available
+  programs:
+    - id: ca-state-disability
+      program: ca-state-disability
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence:
+        sources:
+          - p4-w-ca-payroll
+          - p4-w-ca-wages
+        vintage: 2017; 2026
+        basis: published
+        estimated: false
+      params:
+        rate:
+          status: available
+          value: 0.013
+          unit: fraction
+          evidence:
+            sources:
+              - p4-w-ca-payroll
+            vintage: "2026"
+            basis: published
+            estimated: false
+        employee-share:
+          status: available
+          value: 1
+          unit: fraction
+          evidence: &a1
+            sources:
+              - p4-w-ca-payroll-overview
+            vintage: "2026"
+            basis: published
+            estimated: false
+        wage-base: Gross wages less qualifying Section 125 health premiums; traditional
+          401(k) salary deferrals remain SDI wages; Roth deferrals remain wages.
+        wage-ceiling: unlimited
+        annual-contribution-cap: unlimited
+        includes-paid-family-leave: true
+        coverage: Ordinary covered private-sector employee; no voluntary-plan election
+          assumed.
+    - id: ca-other-employee-payroll-zero
+      program: verified-zero
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+      evidence: *a1
+      params:
+        amount:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence: *a1
+        reason: UI and ETT are employer paid. PFL is included in SDI, not added a second
+          time.
+housingCredits:
+  status: missing
+  reason: Outside this P7 payroll fixture
+localIncome:
+  status: missing
+  reason: Outside this P7 payroll fixture
+sales:
+  stateRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside this P7 payroll fixture
+housing:
+  medianOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: fraction
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: USD/month
+driving:
+  milesPerDriver:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/driver/year
+  lightDutyMiles:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: miles/year
+  licensedDrivers:
+    status: missing
+    reason: Outside this P7 payroll fixture
+    unit: count
+  gasoline:
+    status: missing
+    reason: Outside this P7 payroll fixture
