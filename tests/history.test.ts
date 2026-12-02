@@ -4,7 +4,7 @@ import test from "node:test";
 import { cpiSchema } from "../src/data/cpi.ts";
 import { loadCpi, loadYear } from "../src/data/load.ts";
 import { historyComparison, scaleHousehold } from "../src/engine/history.ts";
-import { blank, compute, type Household } from "../src/engine/index.ts";
+import { blank, compute, type Household, type Province } from "../src/engine/index.ts";
 
 // Preserve the original synthetic specimens when real 2025 data later gains historical carbon programs.
 const withoutCarbon = () => {
@@ -97,6 +97,43 @@ test("history converts tax back to base-year dollars, keeps nominal inputs fixed
   assert.notEqual(real.rows[0].provinces[0].tax, nominal.rows[0].provinces[0].tax);
 });
 
+test("history tax components match the single-year result and sum to net tax in both dollar modes", () => {
+  const years = [2019, 2023, 2025, 2026].map(loadYear);
+  const cpi = loadCpi();
+  const household = { ...input, people: [{ ...input.people[0], fd: 4000 }, input.people[1]] };
+  for (const mode of ["nominal", "real"] as const) {
+    const comparison = historyComparison(years, cpi, household, ["AB", "ON", "QC"], mode);
+    for (const { year, factor, provinces } of comparison.rows) {
+      const data = years.find(y => y.year === year);
+      assert.ok(data);
+      const scaled = scaleHousehold(household, factor);
+      for (const { code, tax, breakdown } of provinces) {
+        const province: Province | undefined = data.provinces.find(p => p.code === code);
+        assert.ok(province);
+        const result = compute(data, province, scaled);
+        const label = `${year} ${code} ${mode}`;
+        assert.deepEqual(
+          breakdown,
+          {
+            fed: result.fed / factor,
+            prov: result.prov / factor,
+            wh: result.wh / factor,
+            payroll: result.payroll / factor,
+            sales: result.sales / factor,
+            property: result.property / factor,
+            fuel: (result.fuel?.total ?? 0) / factor,
+            carbon: (result.carbon?.total ?? 0) / factor,
+            benefits: 0 - result.benefits / factor,
+          },
+          label,
+        );
+        const sum = Object.values(breakdown).reduce((total, component) => total + component, 0);
+        assert.ok(Math.abs(sum - tax) < 1e-8, `${label}: components add up to ${sum}, net tax is ${tax}`);
+      }
+    }
+  }
+});
+
 test("real conversion scales childcare money while preserving missing values, ages and eligibility", () => {
   const hh: Household = {
     ...input,
@@ -167,7 +204,32 @@ test("history golden: independently calculated progressive tax and monetary conv
   const cpi = { ...loadCpi(), values: { 2019: 50, 2025: 100 } };
   const expected = JSON.parse(fs.readFileSync(new URL("./golden/features/history.json", import.meta.url), "utf8"));
   for (const mode of ["real", "nominal"] as const) {
-    assert.deepEqual(historyComparison(years, cpi, hh, ["AB"], mode), expected[mode]);
+    const comparison = historyComparison(years, cpi, hh, ["AB"], mode);
+    assert.deepEqual(
+      {
+        ...comparison,
+        rows: comparison.rows.map(row => ({
+          ...row,
+          provinces: row.provinces.map(({ breakdown: _breakdown, ...province }) => province),
+        })),
+      },
+      expected[mode],
+    );
+    // The first $50,000 is taxed at 10%, the next $50,000 at 20%. The old real row earns $50,000 before conversion.
+    // Alberta sales tax is $1,000 × 12 × 5% and property tax is $200,000 × 1%, in the displayed dollars.
+    for (const row of comparison.rows) {
+      assert.deepEqual(row.provinces[0].breakdown, {
+        fed: mode === "real" && row.year === 2019 ? 10000 : 15000,
+        prov: 0,
+        wh: 0,
+        payroll: 0,
+        sales: 600,
+        property: 2000,
+        fuel: 0,
+        carbon: 0,
+        benefits: 0,
+      });
+    }
   }
 });
 
