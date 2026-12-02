@@ -1,0 +1,64 @@
+{
+  "AL": {
+    "source": "p4-sc-al-withholding",
+    "kind": "published-2026-withholding",
+    "annualWages": 44200,
+    "federalWithholdingUsedOnlyByThisWithholdingExample": 1830,
+    "dependents": 2,
+    "taxableWages": 32370,
+    "annualTax": 1538.5,
+    "weeklyWithholding": 29.59
+  },
+  "AR": {
+    "source": "p4-sc-ar-withholding",
+    "kind": "published-2026-withholding",
+    "name": "Gary",
+    "monthlyWages": 2127,
+    "annualWages": 25524,
+    "taxableWages": 23054,
+    "tableMidpoint": 23050,
+    "grossAnnualTax": 496,
+    "exemptions": 2,
+    "netAnnualTax": 438,
+    "monthlyWithholding": 36.5
+  },
+  "KY": {
+    "source": "p4-sc-ky-formula",
+    "kind": "published-2026-monthly-withholding",
+    "monthlyWages": 3270,
+    "annualWages": 39240,
+    "taxableWages": 35880,
+    "grossAnnualTax": 1255.8,
+    "monthlyWithholding": 104.65,
+    "publisherErratum": "The separate biweekly example prints $47, but $1247.40 / 26 is $47.976923...; that inconsistent result is not adopted as an annual liability reference."
+  },
+  "MS": {
+    "source": "p4-sc-ms-general",
+    "kind": "published-2025-examples-adapted-to-enacted-2026-rate",
+    "taxableIncomeJohn": 23000,
+    "taxableIncomeMary": 40000,
+    "published2025JohnTax": 572,
+    "published2025CombinedTax": 1892,
+    "independent2026JohnTax": 520,
+    "independent2026CombinedTax": 1720
+  },
+  "LA": {
+    "sources": ["p4-sc-la-reform", "p4-sc-la-estimated"],
+    "kind": "independent-application-of-published-parameters-not-publisher-example",
+    "singleAgi": 75000,
+    "standardDeduction": 12875,
+    "taxableIncome": 62125,
+    "roundedStateTaxBeforeCredits": 1864
+  },
+  "OK": {
+    "sources": ["p4-sc-ok-rates-law", "p4-sc-ok-return-2026"],
+    "kind": "published-draft-worksheet-with-statutory-rounding-discrepancy",
+    "taxableIncome": 95000,
+    "publishedSingleBaseTax": 4060,
+    "publishedJointBaseTax": 3845,
+    "statutorySingleBeforeRounding": 4060.25,
+    "statutoryJointBeforeRounding": 3845.5,
+    "conservativeJointRoundedTax": 3846,
+    "discrepancy": "Use enacted brackets and nearest-dollar rounding at $95,000; the draft joint worksheet base is $1 lower. Final packet needs review."
+  }
+}

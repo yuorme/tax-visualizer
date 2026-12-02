@@ -2,8 +2,8 @@
 
 Issue [#418](https://github.com/yuorme/tax-visualizer/issues/418). Data collection, 2026 only.
 Dispatch: Codex `gpt-6.1-sol`, effort `xhigh`; reviewer assigned Codex Astra, `high`.
-Texas is delivered first as a separately committed pilot input. Tennessee is the second checkpoint.
-The orchestrator resolved the dependent-care scope question on #425; collection continues jurisdiction by jurisdiction.
+All eight jurisdictions are collected, with estimates and remaining publication gaps recorded below.
+Texas was delivered first as a separately committed pilot. The orchestrator resolved dependent-care scope on #425.
 
 The regional YAML files use the merged P3 contract without changing formulas or schema.
 Source records live in `tests/us/p4-sc/sources.yaml` for #414 to merge into its owned national registry.
@@ -142,7 +142,9 @@ zero local income tax. Homestead relief remains in ACS paid taxes without a seco
 Gasoline is 20 cents excise + 0.125 cent inspection + 0.8 cent storage fee = 20.925 cents per gallon all year.
 General sales is 5%; the January 1 combined estimate is 10.11%, rather than the later midyear 10.13%.
 
-Tennessee is the next jurisdiction checkpoint. Its wage schedule and county/city income components are
+### Tennessee
+
+Tennessee's wage schedule and county/city income components are
 verified zero under Article II, section 28 of the current constitution and DOR's Hall tax guidance.
 The constitutional source is the current consolidated text, not merely a proposal. Direct PDF downloads
 returned 403; the cached selected passage comes from the official PDF's web extraction and claims no response
@@ -154,19 +156,14 @@ Gasoline is $0.26 excise + $0.01 special privilege + $0.004 environmental assura
 Both EIA 2026 dates agree. Sales is 7% state + 2.61% weighted local = 9.61% January 1 default.
 As with Texas, there is no positive official wage-tax worked return; published zero supplies the reference.
 
-Initial full check: lint, typecheck, all tests and build passed. Chromium launch failed at the sandbox's
-Mach port boundary during the browser check; the final check will be run with browser permission.
 The required Canadian `year-diff` reports 387 changes, 21 suspiciously unchanged, 27 additions, 17 removals
 and four replacements in existing Canadian data. It never reads US files; no Canadian data changed here.
 
 The reference packet records published top wage rates separately from independent worked applications.
 Default tests check pinned extracts, all 114 IRS cells through regeneration, selected external values and loader
 source resolution. No existing golden is recaptured or changed; no engine behavior is added in this data issue.
-Final `npm run check` passed with browser permission: lint, typecheck, 12,836 tests, build, browser inventory
-and smoke checks. Smoke coverage: 38 pages, 321 states, 28 contrast scans and four full axe scans at desktop,
-430 px and 375 px, light and dark. The regional four-test suite passed again after the provenance correction
-and strengthened TX/TN verified-zero assertions. The three applicable derivation CLIs also ran for both states.
-Collection resumed after the #425 scope decision. The final validation below supersedes this initial checkpoint.
+The initial Texas/Tennessee checkpoint passed its full check. The final eight-jurisdiction validation below
+supersedes that pilot checkpoint. No national fixture is presented as production federal data.
 
 ### Arkansas
 
@@ -231,7 +228,8 @@ survey is a secondary fallback; USDA NFC and official Kenton/Campbell schedules 
 county caps, Boone's capped $25 fee and Campbell's three fees. Ashland's 2026 increase is 2.375%.
 Fayette's 2.25% and resident Jefferson's 2.2% consolidated levies appear once, under county.
 Official exclusions apply in Madison, McCracken, Hardin and Warren. Boyle explicitly stacks with Danville.
-Warren's 0.5% school levy is assigned once; assuming all residents lie in that school district is an estimate
+Warren's 0.5% school levy is assigned once to the county component in both city and county areas;
+assuming all residents lie in that school district is an estimate
 because independent-school overlap blocks were not obtained.
 
 Individual rates for the other incorporated places could not all be sourced. They use 2%, the median of
@@ -247,3 +245,28 @@ Their mutually exclusive county/place parts contain 1,081,666 of 4,606,864 resid
 26.4 minus 10 times that population share = 24.052055715124215 cents, estimated equal purchases per resident.
 This corrects the EIA note's compressed statewide description. July resumes the frozen 26.4-cent total.
 General sales and the January combined default are both 6%. All four derivation CLIs and the loader passed.
+
+### Reference review and integration handoff
+
+The 17 regional tests validate all eight files with the production loader and independently check the official
+2026 AL, AR and KY withholding cases. Withholding examples are labelled; federal withholding in Alabama's
+worked example does not replace net federal liability in its annual-return subtraction. Mississippi's 2025
+published cases are retained with separately calculated 2026 adaptations, never relabelled as publisher results.
+Louisiana's $75,000 single application is explicitly independent. Published top state wage rates are checked for
+all eight, including TX/TN zeros. Combined federal/state marginal references belong to #414's integration.
+
+Two publisher discrepancies remain visible. Kentucky's monthly example correctly gives $104.65; its separate
+biweekly example prints $47 although $1,247.40 / 26 = $47.976923..., so that inconsistent result is not adopted.
+Oklahoma's draft joint worksheet starts $95,000 taxable income at $3,845, while enacted brackets give
+$3,845.50. Use conservative nearest-dollar $3,846 and flag the discrepancy as estimated pending the final packet.
+Oklahoma's below-$95,000 annual table uses a flagged $50-midpoint approximation pending the final table.
+
+No whole core rule is unexpressible in P3. Missing individual eligibility facts use the #425 assumptions.
+Final annual indexed/filing publications remain outstanding for LA and parts of AR/OK. AL/KY local inventory,
+overlap and geography estimates above remain the principal review questions. The source registry stays in the
+owned test directory for #414; no national registry, contract, derivation script or existing golden is changed.
+
+The first final smoke run timed out while locating `table.cmp` after a 375 px tooltip interaction in unchanged
+`tests/e2e/responsive.mjs:215`. The build uses only `loadCanadaBuild`; this branch does not change its UI,
+build or smoke code. The unchanged responsive shard then passed: six pages, 145 states, 28 contrast scans
+and four full axe scans. The complete check was rerun, without changing any assertion or tolerance.

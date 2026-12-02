@@ -11,7 +11,7 @@ incomeTax:
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: &a3
+        filingStatuses:
           - single
           - head-of-household
           - married-filing-jointly
@@ -98,7 +98,15 @@ incomeTax:
         filingStatuses:
           - single
           - married-filing-separately
-        evidence: *a1
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained. Below $95,000, final annual table not located: use the $50-band
+            midpoint statutory calculation as an estimated approximation."
         params:
           top-rate-percent:
             status: available
@@ -160,7 +168,8 @@ incomeTax:
             value: 50
             unit: USD/year
             evidence: *a2
-          table-method: published-table-below-ceiling; statutory-brackets-at-or-above
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at/above ceiling use exact statutory brackets
           rounding: nearest-whole-dollar
       - id: ok-schedule-joint
         program: us-marginal-brackets
@@ -171,7 +180,16 @@ incomeTax:
         filingStatuses:
           - head-of-household
           - married-filing-jointly
-        evidence: *a1
+        evidence:
+          sources:
+            - p4-sc-ok-rates-law
+            - p4-sc-ok-return-2026
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: "Enacted brackets retained; conservative nearest-dollar statutory result overrides the draft
+            high-income worksheet base by $1 at $95,000 joint taxable income. Below $95,000, final annual
+            table not located: use midpoint of $50 band as estimated statutory-formula approximation."
         params:
           top-rate-percent:
             status: available
@@ -206,23 +224,29 @@ incomeTax:
                   status: available
                   value: 9800
                   unit: USD/year
-                  evidence: *a1
+                  evidence: &a3
+                    sources:
+                      - p4-sc-ok-rates-law
+                      - p4-sc-ok-annual
+                    vintage: "2026"
+                    basis: published
+                    estimated: false
                 rate:
                   status: available
                   value: 3.5
                   unit: percent
-                  evidence: *a1
+                  evidence: *a3
             - fields:
                 from:
                   status: available
                   value: 14400
                   unit: USD/year
-                  evidence: *a1
+                  evidence: *a3
                 rate:
                   status: available
                   value: 4.5
                   unit: percent
-                  evidence: *a1
+                  evidence: *a3
           tax-table-ceiling:
             status: available
             value: 95000
@@ -233,8 +257,10 @@ incomeTax:
             value: 50
             unit: USD/year
             evidence: *a2
-          table-method: published-table-below-ceiling; statutory-brackets-at-or-above
-          rounding: nearest-whole-dollar
+          table-method: below $95,000 evaluate statutory brackets at $50-band midpoint, estimated pending final annual
+            table; at/above ceiling use exact statutory brackets
+          rounding: nearest-whole-dollar; at $95,000 use enacted brackets $3845.50 rounded to $3846, a conservative
+            estimate rather than the draft worksheet $3845; discrepancy awaits final packet
   credits:
     status: available
     programs:
@@ -244,7 +270,11 @@ incomeTax:
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: *a3
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
         evidence: *a4
         params:
           federal-agi-maximum:
@@ -267,18 +297,17 @@ incomeTax:
             value: 20
             unit: percent
             evidence: *a2
-          order:
-            status: available
-            value: 1
-            unit: count
-            evidence: *a2
       - id: ok-eitc
         program: ok-frozen-federal-eitc
         stage: state-credit
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: *a3
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
         evidence: &a5
           sources:
             - p4-sc-ok-return-2026
@@ -399,62 +428,71 @@ incomeTax:
                   status: available
                   value: 19330
                   unit: USD/year
-                  evidence: *a5
+                  evidence: &a6
+                    sources:
+                      - p4-sc-ok-return-2026
+                      - p4-sc-eitc-2020
+                    vintage: 2020; 2026
+                    basis: derived
+                    estimated: true
+                    derivation: Oklahoma law freezes federal EITC eligibility and amounts at tax year 2020; these are enacted
+                      frozen parameters, not inflation projections. Rates implement IRC 32 statutory
+                      calculation. Formula dollars approximate the IRS 2020 $50-band table; do not substitute
+                      the 2026 federal EITC.
                 joint-phase-out-start:
                   status: available
                   value: 25220
                   unit: USD/year
-                  evidence: *a5
+                  evidence: *a6
                 phase-out-rate:
                   status: available
                   value: 21.06
                   unit: percent
-                  evidence: *a5
+                  evidence: *a6
             - fields:
                 children:
                   status: available
                   value: 3
                   unit: count
-                  evidence: *a5
+                  evidence: *a6
                 phase-in-rate:
                   status: available
                   value: 45
                   unit: percent
-                  evidence: *a5
+                  evidence: *a6
                 maximum:
                   status: available
                   value: 6660
                   unit: USD/year
-                  evidence: *a5
+                  evidence: *a6
                 phase-out-start:
                   status: available
                   value: 19330
                   unit: USD/year
-                  evidence: *a5
+                  evidence: *a6
                 joint-phase-out-start:
                   status: available
                   value: 25220
                   unit: USD/year
-                  evidence: *a5
+                  evidence: *a6
                 phase-out-rate:
                   status: available
                   value: 21.06
                   unit: percent
-                  evidence: *a5
+                  evidence: *a6
           married-filing-separately-eligible: false
           phase-out-base: greater-of-federal-agi-and-earned-income
-          order:
-            status: available
-            value: 2
-            unit: count
-            evidence: *a2
       - id: ok-sales-relief
         program: ok-sales-tax-relief
         stage: state-credit
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        filingStatuses: *a3
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
         evidence:
           sources:
             - p4-sc-ok-sales-relief
@@ -485,15 +523,10 @@ incomeTax:
           income-definition: gross-wages-plus-current-federal-and-oklahoma-eitc-proxy
           assume-no-tanf: true
           assume-no-incarceration: true
-          order:
-            status: available
-            value: 3
-            unit: count
-            evidence: *a2
   federalSubtraction:
     status: inapplicable
     reason: 68 OS 2355 forbids a federal-income-tax deduction.
-    evidence: *a1
+    evidence: *a3
 employeePayroll:
   status: available
   programs:
@@ -503,8 +536,12 @@ employeePayroll:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      filingStatuses: *a3
-      evidence: &a6
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a7
         sources:
           - p4-sc-ui-inventory
           - p4-sc-leave-inventory
@@ -520,7 +557,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a6
+          evidence: *a7
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
   status: inapplicable
@@ -533,7 +570,7 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: &a7
+    evidence: &a8
       sources:
         - p4-sc-ok-return-2026
         - p4-sc-ok-annual
@@ -546,12 +583,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a7
+    evidence: *a8
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a7
+    evidence: *a8
 sales:
   stateRate:
     status: available
@@ -589,7 +626,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence:
+    evidence: &a9
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -1175,20 +1212,13 @@ sales:
       status: available
       value: 0.045
       unit: fraction
-      evidence:
-        sources:
-          - p4-sc-irs-2025
-        vintage: "2025"
-        basis: carry-forward
-        estimated: true
-        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
-          = cell / 0.045. No current combined-rate substitution.
+      evidence: *a9
 housing:
   medianOwnerValue:
     status: available
     value: 234000
     unit: USD
-    evidence:
+    evidence: &a10
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -1211,35 +1241,17 @@ housing:
     status: available
     value: 2355520400
     unit: USD/year
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a10
   aggregateOwnerValue:
     status: available
     value: 296939637700
     unit: USD
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a10
   monthlyGrossRent:
     status: available
     value: 1107
     unit: USD/month
-    evidence:
-      sources:
-        - p4-sc-acs-housing
-      vintage: "2025"
-      basis: survey-proxy
-      estimated: true
-      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+    evidence: *a10
 driving:
   milesPerDriver:
     status: available

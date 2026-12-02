@@ -333,7 +333,7 @@ localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
-    value: 1.1105009936549752
+    value: 1.119021431853281
     unit: percent
     evidence: &a6
       sources:
@@ -360,7 +360,7 @@ localIncome:
         once; Basic is their sum.
   cityEffectivePercentOfGross:
     status: available
-    value: 0.6190041229782342
+    value: 0.6104836847799284
     unit: percent
     evidence: *a6
   basicEffectivePercentOfGross:
@@ -28824,12 +28824,12 @@ localIncome:
           evidence: *a229
         countyAnnualTaxAtBenchmark:
           status: available
-          value: 0
+          value: 375
           unit: USD/year
           evidence: *a229
         cityAnnualTaxAtBenchmark:
           status: available
-          value: 1875
+          value: 1500
           unit: USD/year
           evidence: *a229
         levies:
@@ -28843,107 +28843,6 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             evidence: &a230
-              sources:
-                - p4-sc-ky-warren
-                - p4-sc-local-method
-              vintage: 2024; 2026
-              basis: derived
-              estimated: true
-              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                KACo county survey, USDA NFC major cities and official Kenton/Campbell collectors. All other
-                incorporated-place city rates are imputed 2%, the median of nine published NFC city rates
-                (1.45,1.78,1.95,2,2,2,2,2.25,2.45). This conservative proxy does not assert all cities levy
-                2%. Published county/city exclusions applied for Madison, McCracken, Hardin and Warren; other
-                cross-levy credits, school-district overlaps and suburban Jefferson extras unverified, assumed
-                no additional credit/extra. Fayette and Jefferson consolidated rates appear once, under
-                county. Elsmere July change not independently sourced: carry county guide rate 1.25% all year.
-                Remaining county zeros inferred from survey N/A. Warren school levy 0.5% assigned county
-                remainder and Bowling Green once; conservatively assume county-school enrollment geography
-                covers all residents, since independent-school overlap blocks unavailable. Full-year uniform
-                wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal brackets
-                [{"from":0,"rateFraction":0.025}]; add annual fixed 0, subtract nonrefundable credit 0, floor
-                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
-                statutory rounding.'
-            annualTaxAtBenchmark:
-              status: available
-              value: 1875
-              unit: USD/year
-              evidence: *a230
-            effectivePercentOfGross:
-              status: available
-              value: 2.5
-              unit: percent
-              evidence:
-                sources:
-                  - p4-sc-ky-warren
-                  - p4-sc-local-method
-                vintage: 2024; 2026
-                basis: derived
-                estimated: true
-                derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                  KACo county survey, USDA NFC major cities and official Kenton/Campbell collectors. All other
-                  incorporated-place city rates are imputed 2%, the median of nine published NFC city rates
-                  (1.45,1.78,1.95,2,2,2,2,2.25,2.45). This conservative proxy does not assert all cities levy
-                  2%. Published county/city exclusions applied for Madison, McCracken, Hardin and Warren;
-                  other cross-levy credits, school-district overlaps and suburban Jefferson extras unverified,
-                  assumed no additional credit/extra. Fayette and Jefferson consolidated rates appear once,
-                  under county. Elsmere July change not independently sourced: carry county guide rate 1.25%
-                  all year. Remaining county zeros inferred from survey N/A. Warren school levy 0.5% assigned
-                  county remainder and Bowling Green once; conservatively assume county-school enrollment
-                  geography covers all residents, since independent-school overlap blocks unavailable.
-                  Full-year uniform wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal
-                  brackets [{"from":0,"rateFraction":0.025}]; add annual fixed 0, subtract nonrefundable
-                  credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for
-                  other timing or statutory rounding. Period liability 1875 / gross 75000 × 100.'
-      - id: ky-county-227-place-57144
-        residents:
-          status: available
-          value: 193
-          unit: count
-          evidence: *a229
-        countyAnnualTaxAtBenchmark:
-          status: available
-          value: 1125
-          unit: USD/year
-          evidence: &a231
-            sources:
-              - p4-sc-ky-ashland
-              - p4-sc-ky-boyle
-              - p4-sc-ky-campbell
-              - p4-sc-ky-county-rates
-              - p4-sc-ky-elizabethtown
-              - p4-sc-ky-kenton
-              - p4-sc-ky-nfc-cities
-              - p4-sc-ky-nfc-counties
-              - p4-sc-ky-population
-              - p4-sc-ky-warren
-              - p4-sc-local-method
-            vintage: 2024; 2025; 2026
-            basis: derived
-            estimated: true
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              4606864. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-        cityAnnualTaxAtBenchmark:
-          status: available
-          value: 1500
-          unit: USD/year
-          evidence: *a231
-        levies:
-          - id: ky-city-57144
-            component: city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              kind: gross-wages
-              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            evidence: &a232
               sources:
                 - p4-sc-ky-nfc-cities
                 - p4-sc-local-method
@@ -28969,12 +28868,12 @@ localIncome:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: &a234
+              evidence: &a233
                 sources:
                   - p4-sc-ky-nfc-cities
                   - p4-sc-local-method
@@ -28996,7 +28895,7 @@ localIncome:
                   brackets [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract nonrefundable credit
                   0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other
                   timing or statutory rounding. Period liability 1500 / gross 75000 × 100.'
-          - id: ky-county-227
+          - id: ky-warren-school
             component: county
             onlyAboveBenchmark: false
             statutoryBase:
@@ -29005,7 +28904,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a233
+            evidence: &a231
               sources:
                 - p4-sc-ky-warren
                 - p4-sc-local-method
@@ -29024,19 +28923,19 @@ localIncome:
                 remainder and Bowling Green once; conservatively assume county-school enrollment geography
                 covers all residents, since independent-school overlap blocks unavailable. Full-year uniform
                 wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal brackets
-                [{"from":0,"rateFraction":0.015}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable credit 0, floor
                 at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
                 statutory rounding.'
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 375
               unit: USD/year
-              evidence: *a233
+              evidence: *a231
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 0.5
               unit: percent
-              evidence: &a235
+              evidence: &a234
                 sources:
                   - p4-sc-ky-warren
                   - p4-sc-local-method
@@ -29055,25 +28954,124 @@ localIncome:
                   county remainder and Bowling Green once; conservatively assume county-school enrollment
                   geography covers all residents, since independent-school overlap blocks unavailable.
                   Full-year uniform wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal
-                  brackets [{"from":0,"rateFraction":0.015}]; add annual fixed 0, subtract nonrefundable
+                  brackets [{"from":0,"rateFraction":0.005}]; add annual fixed 0, subtract nonrefundable
                   credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for
-                  other timing or statutory rounding. Period liability 1125 / gross 75000 × 100.'
+                  other timing or statutory rounding. Period liability 375 / gross 75000 × 100.'
+      - id: ky-county-227-place-57144
+        residents:
+          status: available
+          value: 193
+          unit: count
+          evidence: *a229
+        countyAnnualTaxAtBenchmark:
+          status: available
+          value: 1125
+          unit: USD/year
+          evidence: &a232
+            sources:
+              - p4-sc-ky-ashland
+              - p4-sc-ky-boyle
+              - p4-sc-ky-campbell
+              - p4-sc-ky-county-rates
+              - p4-sc-ky-elizabethtown
+              - p4-sc-ky-kenton
+              - p4-sc-ky-nfc-cities
+              - p4-sc-ky-nfc-counties
+              - p4-sc-ky-population
+              - p4-sc-ky-warren
+              - p4-sc-local-method
+            vintage: 2024; 2025; 2026
+            basis: derived
+            estimated: true
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              4606864. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+        cityAnnualTaxAtBenchmark:
+          status: available
+          value: 1500
+          unit: USD/year
+          evidence: *a232
+        levies:
+          - id: ky-city-57144
+            component: city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a230
+            annualTaxAtBenchmark:
+              status: available
+              value: 1500
+              unit: USD/year
+              evidence: *a230
+            effectivePercentOfGross:
+              status: available
+              value: 2
+              unit: percent
+              evidence: *a233
+          - id: ky-county-227
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a228
+            annualTaxAtBenchmark:
+              status: available
+              value: 750
+              unit: USD/year
+              evidence: *a228
+            effectivePercentOfGross:
+              status: available
+              value: 1
+              unit: percent
+              evidence: *a223
+          - id: ky-warren-school
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a231
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a231
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence: *a234
       - id: ky-county-227-place-61860
         residents:
           status: available
           value: 563
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-city-61860
             component: city
@@ -29084,17 +29082,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-227
             component: county
             onlyAboveBenchmark: false
@@ -29104,33 +29102,53 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a233
+            evidence: *a228
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 750
               unit: USD/year
-              evidence: *a233
+              evidence: *a228
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 1
               unit: percent
-              evidence: *a235
+              evidence: *a223
+          - id: ky-warren-school
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a231
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a231
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence: *a234
       - id: ky-county-227-place-71454
         residents:
           status: available
           value: 852
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-city-71454
             component: city
@@ -29141,17 +29159,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-227
             component: county
             onlyAboveBenchmark: false
@@ -29161,33 +29179,53 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a233
+            evidence: *a228
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 750
               unit: USD/year
-              evidence: *a233
+              evidence: *a228
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 1
               unit: percent
-              evidence: *a235
+              evidence: *a223
+          - id: ky-warren-school
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a231
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a231
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence: *a234
       - id: ky-county-227-place-84414
         residents:
           status: available
           value: 340
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-city-84414
             component: city
@@ -29198,17 +29236,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-227
             component: county
             onlyAboveBenchmark: false
@@ -29218,33 +29256,53 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a233
+            evidence: *a228
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 750
               unit: USD/year
-              evidence: *a233
+              evidence: *a228
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 1
               unit: percent
-              evidence: *a235
+              evidence: *a223
+          - id: ky-warren-school
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a231
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a231
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence: *a234
       - id: ky-county-227-remainder
         residents:
           status: available
           value: 68922
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-county-227
             component: county
@@ -29255,33 +29313,53 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a233
+            evidence: *a228
             annualTaxAtBenchmark:
               status: available
-              value: 1125
+              value: 750
               unit: USD/year
-              evidence: *a233
+              evidence: *a228
             effectivePercentOfGross:
               status: available
-              value: 1.5
+              value: 1
               unit: percent
-              evidence: *a235
+              evidence: *a223
+          - id: ky-warren-school
+            component: county
+            onlyAboveBenchmark: false
+            statutoryBase:
+              kind: gross-wages
+              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            evidence: *a231
+            annualTaxAtBenchmark:
+              status: available
+              value: 375
+              unit: USD/year
+              evidence: *a231
+            effectivePercentOfGross:
+              status: available
+              value: 0.5
+              unit: percent
+              evidence: *a234
       - id: ky-county-229-place-49206
         residents:
           status: available
           value: 207
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 562.5
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-city-49206
             component: city
@@ -29292,17 +29370,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-229
             component: county
             onlyAboveBenchmark: false
@@ -29328,17 +29406,17 @@ localIncome:
           status: available
           value: 3033
           unit: count
-          evidence: *a231
+          evidence: *a232
         countyAnnualTaxAtBenchmark:
           status: available
           value: 562.5
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a231
+          evidence: *a232
         levies:
           - id: ky-city-72660
             component: city
@@ -29349,17 +29427,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-229
             component: county
             onlyAboveBenchmark: false
@@ -29385,7 +29463,7 @@ localIncome:
           status: available
           value: 303
           unit: count
-          evidence: &a236
+          evidence: &a235
             sources:
               - p4-sc-ky-ashland
               - p4-sc-ky-boyle
@@ -29412,12 +29490,12 @@ localIncome:
           status: available
           value: 562.5
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-city-83424
             component: city
@@ -29428,17 +29506,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-229
             component: county
             onlyAboveBenchmark: false
@@ -29464,17 +29542,17 @@ localIncome:
           status: available
           value: 8825
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 562.5
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-county-229
             component: county
@@ -29501,17 +29579,17 @@ localIncome:
           status: available
           value: 5721
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 675.0000000000001
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-city-53130
             component: city
@@ -29522,17 +29600,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-231
             component: county
             onlyAboveBenchmark: false
@@ -29542,7 +29620,7 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a237
+            evidence: &a236
               sources:
                 - p4-sc-ky-county-rates
                 - p4-sc-local-method
@@ -29568,12 +29646,12 @@ localIncome:
               status: available
               value: 675.0000000000001
               unit: USD/year
-              evidence: *a237
+              evidence: *a236
             effectivePercentOfGross:
               status: available
               value: 0.9000000000000001
               unit: percent
-              evidence: &a238
+              evidence: &a237
                 sources:
                   - p4-sc-ky-county-rates
                   - p4-sc-local-method
@@ -29601,17 +29679,17 @@ localIncome:
           status: available
           value: 13876
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 675.0000000000001
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-county-231
             component: county
@@ -29622,33 +29700,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a237
+            evidence: *a236
             annualTaxAtBenchmark:
               status: available
               value: 675.0000000000001
               unit: USD/year
-              evidence: *a237
+              evidence: *a236
             effectivePercentOfGross:
               status: available
               value: 0.9000000000000001
               unit: percent
-              evidence: *a238
+              evidence: *a237
       - id: ky-county-233-place-15202
         residents:
           status: available
           value: 1004
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-city-15202
             component: city
@@ -29659,33 +29737,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: *a230
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a230
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-place-21682
         residents:
           status: available
           value: 920
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         levies:
           - id: ky-city-21682
             component: city
@@ -29696,33 +29774,54 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a232
+            evidence: &a238
+              sources:
+                - p4-sc-ky-nfc-cities
+                - p4-sc-local-method
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
+                KACo county survey, USDA NFC major cities and official Kenton/Campbell collectors. All other
+                incorporated-place city rates are imputed 2%, the median of nine published NFC city rates
+                (1.45,1.78,1.95,2,2,2,2,2.25,2.45). This conservative proxy does not assert all cities levy
+                2%. Published county/city exclusions applied for Madison, McCracken, Hardin and Warren; other
+                cross-levy credits, school-district overlaps and suburban Jefferson extras unverified, assumed
+                no additional credit/extra. Fayette and Jefferson consolidated rates appear once, under
+                county. Elsmere July change not independently sourced: carry county guide rate 1.25% all year.
+                Remaining county zeros inferred from survey N/A. Warren school levy 0.5% assigned county
+                remainder and Bowling Green once; conservatively assume county-school enrollment geography
+                covers all residents, since independent-school overlap blocks unavailable. Full-year uniform
+                wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal brackets
+                [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract nonrefundable credit 0, floor
+                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
+                statutory rounding.'
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a232
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-place-63372
         residents:
           status: available
           value: 2872
           unit: count
-          evidence: *a236
+          evidence: *a235
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a236
+          evidence: *a235
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: &a240
+          evidence: &a239
             sources:
               - p4-sc-ky-ashland
               - p4-sc-ky-boyle
@@ -29755,54 +29854,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: &a239
-              sources:
-                - p4-sc-ky-nfc-cities
-                - p4-sc-local-method
-              vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: 'Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE:
-                KACo county survey, USDA NFC major cities and official Kenton/Campbell collectors. All other
-                incorporated-place city rates are imputed 2%, the median of nine published NFC city rates
-                (1.45,1.78,1.95,2,2,2,2,2.25,2.45). This conservative proxy does not assert all cities levy
-                2%. Published county/city exclusions applied for Madison, McCracken, Hardin and Warren; other
-                cross-levy credits, school-district overlaps and suburban Jefferson extras unverified, assumed
-                no additional credit/extra. Fayette and Jefferson consolidated rates appear once, under
-                county. Elsmere July change not independently sourced: carry county guide rate 1.25% all year.
-                Remaining county zeros inferred from survey N/A. Warren school levy 0.5% assigned county
-                remainder and Bowling Green once; conservatively assume county-school enrollment geography
-                covers all residents, since independent-school overlap blocks unavailable. Full-year uniform
-                wages; 2025 Census areas approximate 2026 geography. Base 75000; marginal brackets
-                [{"from":0,"rateFraction":0.02}]; add annual fixed 0, subtract nonrefundable credit 0, floor
-                at zero; multiply 365/365 for uniform benchmark wages. Use a worksheet for other timing or
-                statutory rounding.'
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-place-69222
         residents:
           status: available
           value: 1546
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies:
           - id: ky-city-69222
             component: city
@@ -29813,33 +29891,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-place-71130
         residents:
           status: available
           value: 191
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies:
           - id: ky-city-71130
             component: city
@@ -29850,33 +29928,33 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-place-82200
         residents:
           status: available
           value: 100
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies:
           - id: ky-city-82200
             component: city
@@ -29887,50 +29965,50 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
       - id: ky-county-233-remainder
         residents:
           status: available
           value: 6296
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies: []
       - id: ky-county-235-place-17362
         residents:
           status: available
           value: 6071
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies:
           - id: ky-city-17362
             component: city
@@ -29941,17 +30019,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-235
             component: county
             onlyAboveBenchmark: false
@@ -29977,17 +30055,17 @@ localIncome:
           status: available
           value: 5371
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a240
+          evidence: *a239
         levies:
           - id: ky-city-83334
             component: city
@@ -29998,17 +30076,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-235
             component: county
             onlyAboveBenchmark: false
@@ -30034,12 +30112,12 @@ localIncome:
           status: available
           value: 25855
           unit: count
-          evidence: *a240
+          evidence: *a239
         countyAnnualTaxAtBenchmark:
           status: available
           value: 750
           unit: USD/year
-          evidence: &a241
+          evidence: &a240
             sources:
               - p4-sc-ky-ashland
               - p4-sc-ky-boyle
@@ -30066,7 +30144,7 @@ localIncome:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-county-235
             component: county
@@ -30093,17 +30171,17 @@ localIncome:
           status: available
           value: 300
           unit: count
-          evidence: *a241
+          evidence: *a240
         countyAnnualTaxAtBenchmark:
           status: available
           value: 937.5
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-city-12358
             component: city
@@ -30114,17 +30192,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-237
             component: county
             onlyAboveBenchmark: false
@@ -30150,17 +30228,17 @@ localIncome:
           status: available
           value: 5998
           unit: count
-          evidence: *a241
+          evidence: *a240
         countyAnnualTaxAtBenchmark:
           status: available
           value: 937.5
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-county-237
             component: county
@@ -30187,17 +30265,17 @@ localIncome:
           status: available
           value: 1787
           unit: count
-          evidence: *a241
+          evidence: *a240
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-city-52140
             component: city
@@ -30208,17 +30286,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-239
             component: county
             onlyAboveBenchmark: false
@@ -30244,17 +30322,17 @@ localIncome:
           status: available
           value: 10734
           unit: count
-          evidence: *a241
+          evidence: *a240
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         cityAnnualTaxAtBenchmark:
           status: available
           value: 1500
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-city-79482
             component: city
@@ -30265,17 +30343,17 @@ localIncome:
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a239
+            evidence: *a238
             annualTaxAtBenchmark:
               status: available
               value: 1500
               unit: USD/year
-              evidence: *a239
+              evidence: *a238
             effectivePercentOfGross:
               status: available
               value: 2
               unit: percent
-              evidence: *a234
+              evidence: *a233
           - id: ky-county-239
             component: county
             onlyAboveBenchmark: false
@@ -30301,17 +30379,17 @@ localIncome:
           status: available
           value: 15362
           unit: count
-          evidence: *a241
+          evidence: *a240
         countyAnnualTaxAtBenchmark:
           status: available
           value: 1125
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         cityAnnualTaxAtBenchmark:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a241
+          evidence: *a240
         levies:
           - id: ky-county-239
             component: county
@@ -30370,7 +30448,7 @@ sales:
         estimate.
   spending:
     method: irs-state-cell
-    evidence: &a242
+    evidence: &a241
       sources:
         - p4-sc-irs-2025
       vintage: "2025"
@@ -30956,13 +31034,13 @@ sales:
       status: available
       value: 0.06
       unit: fraction
-      evidence: *a242
+      evidence: *a241
 housing:
   medianOwnerValue:
     status: available
     value: 242000
     unit: USD
-    evidence: &a243
+    evidence: &a242
       sources:
         - p4-sc-acs-housing
       vintage: "2025"
@@ -30985,17 +31063,17 @@ housing:
     status: available
     value: 2652483300
     unit: USD/year
-    evidence: *a243
+    evidence: *a242
   aggregateOwnerValue:
     status: available
     value: 361110590700
     unit: USD
-    evidence: *a243
+    evidence: *a242
   monthlyGrossRent:
     status: available
     value: 1072
     unit: USD/month
-    evidence: *a243
+    evidence: *a242
 driving:
   milesPerDriver:
     status: available
@@ -31048,7 +31126,7 @@ driving:
           status: available
           value: 0.264
           unit: USD/US-gallon
-          evidence: &a244
+          evidence: &a243
             sources:
               - p4-sc-ky-gas
               - p4-sc-ky-gas-extension
@@ -31069,7 +31147,7 @@ driving:
           status: available
           value: 0.164
           unit: USD/US-gallon
-          evidence: *a244
+          evidence: *a243
       - effective:
           from: 2026-06-11
           through: 2026-06-30
@@ -31077,7 +31155,7 @@ driving:
           status: available
           value: 0.24052055715124215
           unit: USD/US-gallon
-          evidence: *a244
+          evidence: *a243
       - effective:
           from: 2026-07-01
           through: 2026-12-31
@@ -31085,4 +31163,4 @@ driving:
           status: available
           value: 0.264
           unit: USD/US-gallon
-          evidence: *a244
+          evidence: *a243

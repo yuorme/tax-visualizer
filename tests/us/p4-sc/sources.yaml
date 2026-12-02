@@ -573,3 +573,10 @@ p4-sc-ky-return:
   vintage: "2025"
   retrievedOn: 2026-12-02
   publicationStatus: final
+p4-sc-ky-formula:
+  label: 2026 official monthly withholding worked example
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/2026%20Withholding%20Formula.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-02
+  publicationStatus: final

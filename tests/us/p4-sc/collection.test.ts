@@ -60,6 +60,14 @@ for (const [code, reference] of Object.entries(references) as [string, Record<st
         ),
         column.localIncome.population.stateTotal.value,
       );
+      if (code === "KY") {
+        const schoolLevies = column.localIncome.population.areas.flatMap(
+          (area: { levies: { id: string; component: string }[] }) =>
+            area.levies.filter(levy => levy.id === "ky-warren-school"),
+        );
+        assert.ok(schoolLevies.length > 1, "Warren school levy covers city and county areas");
+        assert.ok(schoolLevies.every((levy: { component: string }) => levy.component === "county"));
+      }
     }
     assert.equal(column.sales.spending.rows.length, 114);
     assert.equal(column.sales.spending.rows[0].value, reference.irsFirstCell);

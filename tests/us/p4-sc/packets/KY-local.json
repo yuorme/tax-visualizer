@@ -5800,27 +5800,27 @@
       "areas": [
         {
           "id": "ky-county-227-place-08902",
-          "levyKeys": ["ky-city-08902"]
+          "levyKeys": ["ky-warren-school", "ky-city-08902"]
         },
         {
           "id": "ky-county-227-place-57144",
-          "levyKeys": ["ky-county-227", "ky-city-57144"]
+          "levyKeys": ["ky-warren-school", "ky-county-227", "ky-city-57144"]
         },
         {
           "id": "ky-county-227-place-61860",
-          "levyKeys": ["ky-county-227", "ky-city-61860"]
+          "levyKeys": ["ky-warren-school", "ky-county-227", "ky-city-61860"]
         },
         {
           "id": "ky-county-227-place-71454",
-          "levyKeys": ["ky-county-227", "ky-city-71454"]
+          "levyKeys": ["ky-warren-school", "ky-county-227", "ky-city-71454"]
         },
         {
           "id": "ky-county-227-place-84414",
-          "levyKeys": ["ky-county-227", "ky-city-84414"]
+          "levyKeys": ["ky-warren-school", "ky-county-227", "ky-city-84414"]
         },
         {
           "id": "ky-county-227-remainder",
-          "levyKeys": ["ky-county-227"]
+          "levyKeys": ["ky-county-227", "ky-warren-school"]
         }
       ]
     },
@@ -17374,6 +17374,35 @@
       "key": "ky-county-227",
       "id": "ky-county-227",
       "component": "county",
+      "source": "p4-sc-ky-county-rates",
+      "onlyAboveBenchmark": false,
+      "statutoryBase": {
+        "kind": "gross-wages",
+        "definition": "Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions."
+      },
+      "effective": {
+        "from": "2026-01-01",
+        "through": "2026-12-31"
+      },
+      "calculation": {
+        "kind": "schedule",
+        "baseAtBenchmark": 75000,
+        "baseSource": "p4-sc-local-method",
+        "baseDerivation": "Selected $75,000 gross wage benchmark; no deductions, same work/residence locality. ESTIMATE: KACo county survey, USDA NFC major cities and official Kenton/Campbell collectors. All other incorporated-place city rates are imputed 2%, the median of nine published NFC city rates (1.45,1.78,1.95,2,2,2,2,2.25,2.45). This conservative proxy does not assert all cities levy 2%. Published county/city exclusions applied for Madison, McCracken, Hardin and Warren; other cross-levy credits, school-district overlaps and suburban Jefferson extras unverified, assumed no additional credit/extra. Fayette and Jefferson consolidated rates appear once, under county. Elsmere July change not independently sourced: carry county guide rate 1.25% all year. Remaining county zeros inferred from survey N/A. Warren school levy 0.5% assigned county remainder and Bowling Green once; conservatively assume county-school enrollment geography covers all residents, since independent-school overlap blocks unavailable. Full-year uniform wages; 2025 Census areas approximate 2026 geography.",
+        "brackets": [
+          {
+            "from": 0,
+            "rateFraction": 0.01
+          }
+        ],
+        "fixedAnnualAmount": 0,
+        "nonrefundableCredit": 0
+      }
+    },
+    {
+      "key": "ky-warren-school",
+      "id": "ky-warren-school",
+      "component": "county",
       "source": "p4-sc-ky-warren",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
@@ -17392,7 +17421,7 @@
         "brackets": [
           {
             "from": 0,
-            "rateFraction": 0.015
+            "rateFraction": 0.005
           }
         ],
         "fixedAnnualAmount": 0,
@@ -17403,7 +17432,7 @@
       "key": "ky-city-08902",
       "id": "ky-city-08902",
       "component": "city",
-      "source": "p4-sc-ky-warren",
+      "source": "p4-sc-ky-nfc-cities",
       "onlyAboveBenchmark": false,
       "statutoryBase": {
         "kind": "gross-wages",
@@ -17421,7 +17450,7 @@
         "brackets": [
           {
             "from": 0,
-            "rateFraction": 0.025
+            "rateFraction": 0.02
           }
         ],
         "fixedAnnualAmount": 0,
