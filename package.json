@@ -20,6 +20,7 @@
     "e2e:inventory": "node tests/e2e/check-inventory.mjs",
     "compare": "node tests/e2e/compare.mjs",
     "preview": "node scripts/preview.mjs",
+    "watch:prs": "node --import tsx scripts/watch-prs.ts",
     "worktree:cleanup": "node scripts/worktree-cleanup.mjs",
     "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run e2e:inventory && npm run e2e",
     "golden:capture": "node --import tsx tests/golden/capture.ts",
