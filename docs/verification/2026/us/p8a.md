@@ -97,14 +97,16 @@ Zero entries give zero and retain User-entered provenance; omitted entries resto
 
 New golden groups cover three default households (one per pilot jurisdiction), the entered comparison's three
 bars, six IRS income/family boundaries, renter and explicit-zero bases, two fallback-method contract cases,
-the maximum-percent override boundary and the no-wages payer case. This is 18 new cases and 83 numeric
-expectations, all for 2026; no prior cells/cases changed. The targeted suite additionally maps home transitions,
+the maximum-percent override boundary and the no-wages payer case. These original groups contain 18 cases and
+83 numeric expectations, all for 2026; round two adds the cases below without changing those expectations.
+The targeted suite additionally maps home transitions,
 component clearing, missing home/worker/rate/cell/conversion data, dated fuel gaps and DC inapplicability.
 
 The model assumes full-year residence/work, adults under 65, and only ordinary covered wages. IRS table income
 is the sum of P5 federal income wages: there is no other AGI adjustment or specified nontaxable income in this
 launch household. Printed whole-dollar upper bounds include cents below the next band; selection floors the
-nonnegative table income and does not interpolate or round into the next band. Family size counts all listed
+nonnegative table income and does not interpolate or round into the next band. Alaska's BLS grid uses gross
+household wages before deductions, while both IRS-derived methods retain P5 income wages. Family size counts all listed
 dependents plus the adults. Missing cells stay missing; an entered spending amount can supply the missing base.
 
 Rent defaults to all 12 calendar months under full-year residence and uses the ACS gross-rent proxy unless
@@ -125,9 +127,76 @@ FHWA and Canadian fleet-proxy vintages; no refreshed or independently projected 
 P8b integration, P5 wage correctness, P6 income/credits, P7 payroll and UI/scenario editor wiring remain separate.
 `docs/SCOPE.md` is unchanged because this module does not publish a new household tax result or extend that scope.
 
+## Review fix round two
+
+Addresses every finding in the [Codex gpt-6.2-astra/high verdict on 437b855](https://github.com/yuorme/tax-visualizer/pull/455#issuecomment-7357390239).
+Coder remains Codex Sol (`gpt-6.1-sol`), effort `xhigh`. No finding is disputed or deferred.
+
+**Alaska spending bands.** The collector's `scripts/us/derive/alaska-spending.ts` selects
+`incomeBeforeTaxes` and floors it into inclusive whole-dollar bands. The
+[BLS CE glossary](https://www.bls.gov/cex/csxgloss.htm) defines household income before taxes and wages before
+deductions. Under the wage-only launch this is the sum of entered gross wages, not P5 income wages after
+Section 125/retirement reductions. Alaska now resolves from gross even when the P5 result is incomplete;
+IRS-state-cell and population-weighted-IRS methods still require P5's income wages.
+
+The new synthetic two-band grid has $6,000 spending below $20,000 and $12,000 at or above it. Two adults
+earning $10,000 and $9,999.99 total $19,999.99, so the whole-dollar row is $19,999 and spending is $6,000.
+At $10,000 each the sum reaches $20,000; their $500-each entered pre-tax premiums leave P5 income wages
+of $9,500 each, but BLS selects $12,000. One cent more gross remains in that band. The same gross household
+with P5 unavailable still selects $12,000 and retains the worker coverage gap. A weighted-IRS grid instead
+selects the lower $6,000 row from $19,000 income wages and stays missing if P5 is incomplete. These are
+contract boundary probes, not newly collected Alaska or New Hampshire spending estimates.
+
+**Fuel applicability by period.** Applicable rate-times-duration products are divided by all days in the
+validated year, including exempt periods. Inapplicable periods contribute no tax without making another
+period inapplicable. Any missing period keeps the component missing, even after an inapplicable period.
+A wholly inapplicable year remains inapplicable with no amount; a proven zero distance/consumption retains
+the existing zero behavior. Federal and state components remain separate.
+
+Independent Decimal arithmetic uses the unchanged NIST conversion and pinned CA rates above. At 10,000 miles
+and 9 L/100 km, 382.6293366872448 gallons × (.612 + .020 + .096/42) × 181/365
+= $120.35077891794028 when July–December is inapplicable. With January–June inapplicable instead,
+382.6293366872448 × (.634 + .020 + .099/42) × 184/365 = $126.6028374494546.
+The two contributions sum to the unchanged full-year $246.95361636739488 golden. New goldens test both
+orders; targeted tests cover missing/available and missing/inapplicable in both orders and all-inapplicable.
+This also rejects renormalizing over applicable days alone.
+
+**Rent months and renter zero.** Twelve calendar months derive from the validated
+`residenceAndWork=full-year-same-jurisdiction` assumption; $1,000 entered monthly rent × 12 is a known
+$12,000 annual rent base even if the mortgage-interest default is missing or inapplicable. The renter's
+direct owner-tax base is always zero from `tenure=renter`, with Default origin and derived/estimated evidence,
+across available, missing and inapplicable owner rates. Neither result reads those unrelated numeric data.
+Both cite the already registered `p4-fed-model-defaults` source, whose publication is the approved launch
+plan, and name the actual scenario assumption in their derivation. No source-index or contract change is needed.
+
+**Surviving mutations and unread zeros.** A new independent entry fixture distinguishes $1,123 mortgage
+interest, $2,345 charitable gifts and $4,567 eligible medical expenses. Each is returned unchanged in USD/year
+with User-entered provenance; no tax-deduction arithmetic is asserted here. Every `bar` assertion now compares
+all six ledger identities along with amounts: federal gasoline belongs to `US`, state gasoline to the bar.
+Invalid edited spending must raise a Zod issue at `household.annualTaxableSpending` before a nonthrowing P5
+spy runs; a valid control calls the same spy once. The zero-input test now compares every field in
+`zeroHome`, including the six formerly unread quantity expectations.
+
+The strengthened suite killed all three previously surviving mutations in isolated temporary copies:
+cross-wiring gifts to medical, assigning federal fuel tax to the state and bypassing resolver validation.
+The first regression run against the uncorrected engine had 11 failures out of 38 tests, matching the reported
+symptoms; the completed suite has 42 passing tests. No debug instrumentation or mutated source remains.
+
+`round2` adds nine golden cases with 12 numeric expected outputs: AK three boundary cases, NH one weighted-IRS
+case, and CA two mixed-period fuel cases, full-year rent, renter zero and distinct deductions. Together with
+the original groups this is 27 cases and 95 numeric expected fields (CA 14, NY 4, TX 3, AK 4, NH 2 cases).
+An independent structural comparison against `437b855` confirms every original golden value is unchanged.
+No existing expectation required a change.
+The corrected outcomes were absent from the old goldens, so separate new cases express the corrections.
+Pinned input bytes, other years, Canadian baselines, production data and files outside ownership are unchanged.
+
 ## Validation
 
 Dependencies installed with `fnm exec --using=26 npm ci`. All 24 targeted P8a tests pass. The first full
 `npm run check` passed lint, typecheck, all 12,856 tests, build and browser inventory; Chromium launch then hit
 the macOS sandbox Mach-port restriction. The final full check runs with the repository's required browser
 process permission. The pull request records that final result and reviewer handoff.
+
+Round two: all 42 targeted P8a tests and typecheck pass; all three isolated mutation checks fail as intended.
+The required full `npm run check` runs after the final round-two edits with the macOS browser process permission.
+The round-two PR comment records its final result, head and the finding-to-fix mapping.

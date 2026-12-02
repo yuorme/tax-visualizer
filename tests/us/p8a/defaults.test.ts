@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import test, { after } from "node:test";
 import { gunzipSync } from "node:zlib";
+import { ZodError } from "zod";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { SharedHouseholdQuantities, TaxLine, WorkerWageBases } from "../../../src/us/contracts/stages.ts";
 import type { Jurisdiction, ResolvedInput, Unit } from "../../../src/us/contracts/values.ts";
@@ -134,10 +135,19 @@ function bar(s: UsScenario, q: SharedHouseholdQuantities, id: Jurisdiction, year
   const j = year.jurisdictions.find(j => j.jurisdiction === id);
   assert.ok(j);
   const inputs = resolveJurisdictionInputs({ scenario: s, quantities: q, data: j });
-  return {
-    inputs,
-    lines: calculateDefaultTaxes({ scenario: s, quantities: q, inputs, data: j, federal: year.federal }),
-  };
+  const lines = calculateDefaultTaxes({ scenario: s, quantities: q, inputs, data: j, federal: year.federal });
+  assert.deepEqual(
+    lines.map(l => ({ kind: l.kind, id: l.id, category: l.category, jurisdiction: l.jurisdiction })),
+    [
+      { kind: "tax", id: "sales", category: "sales", jurisdiction: id },
+      { kind: "tax", id: "county-income", category: "local-income", jurisdiction: id },
+      { kind: "tax", id: "city-income", category: "local-income", jurisdiction: id },
+      { kind: "tax", id: "property", category: "property", jurisdiction: id },
+      { kind: "tax", id: "federal-gasoline", category: "gasoline", jurisdiction: "US" },
+      { kind: "tax", id: "state-gasoline", category: "gasoline", jurisdiction: id },
+    ],
+  );
+  return { inputs, lines };
 }
 
 test("pilot inputs are byte-identical to the pinned manifest; production loader validates all three columns", () => {
@@ -300,7 +310,19 @@ test("all explicit zero quantities and home overrides retain User-entered proven
     assert.ok(input.status === "available" && input.origin === "User-entered" && input.estimated === false);
   }
   const b = bar(s, q, s.home);
-  assert.deepEqual(numbers(b.lines), golden.zeroHome.taxes);
+  assert.deepEqual(
+    {
+      spending: available(q.annualTaxableSpending),
+      homeValue: available(q.homeValue),
+      monthlyRent: available(q.monthlyQualifyingRent),
+      months: available(q.qualifyingRentMonths),
+      miles: available(q.annualMiles),
+      efficiency: available(q.litresPer100Km),
+      gallons: q.annualGasolineUsGallons.status === "complete" ? q.annualGasolineUsGallons.value : assert.fail(),
+      taxes: numbers(b.lines),
+    },
+    golden.zeroHome,
+  );
   assert.equal(b.inputs.propertyReliefAlreadyIncluded, false);
   assert.deepEqual(q.annualGasolineUsGallons, { status: "complete", value: golden.zeroHome.gallons });
   assert.ok(q.workers.status === "complete");
@@ -448,11 +470,233 @@ test("zero-rate sales bar needs no spending estimate; zero miles needs neither e
 });
 
 test("invalid edit/restore inputs fail at the resolver boundary", () => {
+  const valid = scenario();
+  const workers = workerFixtures(valid, [100000], [0]);
+  let calls = 0;
+  const resolver = createHouseholdDefaultsResolver(() => {
+    calls++;
+    return { status: "complete", value: workers };
+  });
   for (const value of [-1, Infinity, NaN, "0", null]) {
-    const raw = { ...scenario(), household: { annualTaxableSpending: value } };
-    assert.throws(() => createHouseholdDefaultsResolver(() => assert.fail())(raw as UsScenario, data));
+    const raw = { ...valid, household: { annualTaxableSpending: value } };
+    assert.throws(
+      () => resolver(raw as UsScenario, data),
+      error => {
+        assert.ok(error instanceof ZodError);
+        assert.ok(error.issues.some(issue => issue.path.join(".") === "household.annualTaxableSpending"));
+        return true;
+      },
+    );
+    assert.equal(calls, 0, "invalid household entries must fail before P5 runs");
+  }
+  assert.doesNotThrow(() => resolver(valid, data));
+  assert.equal(calls, 1, "the nonthrowing spy must accept a valid scenario");
+});
+
+test("distinct positive deduction entries preserve each field, units and User-entered provenance", () => {
+  const s = scenario();
+  s.household = { ...golden.round2.deductionEntries };
+  const q = resolve(s);
+  for (const key of ["annualMortgageInterest", "annualCharitableGifts", "annualUnreimbursedMedical"] as const) {
+    assert.deepEqual(q[key], {
+      status: "available",
+      value: golden.round2.deductionEntries[key],
+      unit: "USD/year",
+      origin: "User-entered",
+      estimated: false,
+    });
   }
 });
+
+function alaskaBoundaryData() {
+  const year = structuredClone(data);
+  const j = year.jurisdictions[0];
+  j.jurisdiction = "US-AK";
+  const source = data.federal.defaults.drivingEfficiency;
+  assert.ok(source.status === "available");
+  j.sales.spending = {
+    method: "bls-alaska",
+    evidence: {
+      ...source.evidence,
+      derivation:
+        "Synthetic boundary grid, income before taxes: below 20000 gives 6000 spending; at least 20000 gives 12000.",
+    },
+    incomeUnit: "USD/year",
+    familySizeUnit: "count",
+    valueUnit: "USD/year",
+    rows: [
+      { incomeFrom: 0, incomeThrough: 19999, familySizeFrom: 1, familySizeThrough: null, value: 6000 },
+      { incomeFrom: 20000, incomeThrough: null, familySizeFrom: 1, familySizeThrough: null, value: 12000 },
+    ],
+  };
+  return validateYear(year);
+}
+
+for (const expected of golden.round2.alaskaSpendingBoundaries) {
+  test(`Alaska BLS boundary uses household gross wages ${expected.grossWages.join(" + ")}`, () => {
+    const year = alaskaBoundaryData();
+    const s = scenario("US-AK", expected.grossWages);
+    for (const worker of s.filingUnit.adults) worker.annualHealthPremium = 500;
+    const q = resolve(s, expected.incomeWages, [500, 500], year);
+    assert.equal(available(q.annualTaxableSpending), expected.spending);
+  });
+}
+
+test("Alaska BLS spending remains available when P5 income wages are missing", () => {
+  const year = alaskaBoundaryData();
+  const expected = golden.round2.alaskaSpendingBoundaries[1];
+  const s = scenario("US-AK", expected.grossWages);
+  const resolver = createHouseholdDefaultsResolver(() => ({
+    status: "incomplete",
+    gaps: [{ path: "workers", reason: "P5 unavailable" }],
+  }));
+  const q = resolver(s, year);
+  assert.equal(available(q.annualTaxableSpending), expected.spending);
+  assert.equal(q.workers.status, "incomplete");
+});
+
+test("population-weighted IRS spending retains IRS income wages and the P5 coverage requirement", () => {
+  const year = alaskaBoundaryData();
+  const j = year.jurisdictions[0];
+  assert.ok(j.sales.spending.method === "bls-alaska");
+  j.jurisdiction = "US-NH";
+  j.sales.spending = { ...j.sales.spending, method: "population-weighted-irs" };
+  const checked = validateYear(year);
+  const expected = golden.round2.alaskaSpendingBoundaries[1];
+  const s = scenario("US-NH", expected.grossWages);
+  const q = resolve(s, expected.incomeWages, [500, 500], checked);
+  assert.equal(available(q.annualTaxableSpending), golden.round2.weightedIrsSpending);
+  const missingWages = createHouseholdDefaultsResolver(() => ({
+    status: "incomplete",
+    gaps: [{ path: "workers", reason: "P5 unavailable" }],
+  }))(s, checked);
+  assert.equal(missingWages.annualTaxableSpending.status, "missing");
+});
+
+for (const expected of golden.round2.exemptFuelPeriods) {
+  test(`fuel weights applicable days over the full year with exempt period ${expected.exemptIndex}`, () => {
+    const year = structuredClone(data);
+    const fuel = year.jurisdictions[0].driving.gasoline;
+    assert.ok(fuel.status === "available");
+    const rate = fuel.periods[expected.exemptIndex].rate;
+    assert.ok(rate.status === "available");
+    fuel.periods[expected.exemptIndex].rate = {
+      status: "inapplicable",
+      unit: "USD/US-gallon",
+      reason: "Synthetic exempt period",
+      evidence: rate.evidence,
+    };
+    const checked = validateYear(year);
+    const s = scenario();
+    s.household = { annualMiles: 10000, litresPer100Km: 9 };
+    const state = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines[5];
+    assert.equal(state.status, "estimated");
+    near(state.amount ?? assert.fail(), expected.stateTax);
+  });
+}
+
+for (const otherStatus of ["available", "inapplicable"] as const) {
+  for (const otherIndex of [0, 1]) {
+    test(`missing fuel period is preserved beside ${otherStatus} period ${otherIndex}`, () => {
+      const year = structuredClone(data);
+      const fuel = year.jurisdictions[0].driving.gasoline;
+      assert.ok(fuel.status === "available");
+      const rate = fuel.periods[otherIndex].rate;
+      assert.ok(rate.status === "available");
+      if (otherStatus === "inapplicable")
+        fuel.periods[otherIndex].rate = {
+          status: "inapplicable",
+          unit: "USD/US-gallon",
+          reason: "Synthetic exempt period",
+          evidence: rate.evidence,
+        };
+      fuel.periods[1 - otherIndex].rate = { status: "missing", unit: "USD/US-gallon", reason: "Unknown period rate" };
+      const checked = validateYear(year);
+      const s = scenario();
+      s.household = { annualMiles: 10000, litresPer100Km: 9 };
+      const state = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines[5];
+      assert.deepEqual(state, {
+        kind: "tax",
+        id: "state-gasoline",
+        category: "gasoline",
+        jurisdiction: s.home,
+        status: "missing",
+        reason: "Unknown period rate",
+      });
+    });
+  }
+}
+
+test("a wholly inapplicable fuel year stays inapplicable and has no amount", () => {
+  const year = structuredClone(data);
+  const fuel = year.jurisdictions[0].driving.gasoline;
+  assert.ok(fuel.status === "available");
+  for (const period of fuel.periods) {
+    assert.ok(period.rate.status === "available");
+    period.rate = {
+      status: "inapplicable",
+      unit: "USD/US-gallon",
+      reason: "Synthetic exempt year",
+      evidence: period.rate.evidence,
+    };
+  }
+  const checked = validateYear(year);
+  const s = scenario();
+  s.household = { annualMiles: 10000, litresPer100Km: 9 };
+  const state = bar(s, resolve(s, [100000], [0], checked), s.home, checked).lines[5];
+  assert.equal(state.status, "inapplicable");
+  assert.equal("amount" in state, false);
+});
+
+for (const status of ["missing", "inapplicable"] as const) {
+  test(`full-year rent months do not depend on ${status} mortgage data`, () => {
+    const year = structuredClone(data);
+    const mortgage = data.federal.defaults.annualMortgageInterest;
+    assert.ok(mortgage.status === "available");
+    year.federal.defaults.annualMortgageInterest =
+      status === "missing"
+        ? { status, unit: "USD/year", reason: "Mortgage default missing" }
+        : { status, unit: "USD/year", reason: "Mortgage default inapplicable", evidence: mortgage.evidence };
+    const s = scenario();
+    s.tenure = "renter";
+    s.household.monthlyQualifyingRent = 1000;
+    const checked = validateYear(year);
+    const q = resolve(s, [100000], [0], checked);
+    const months = q.qualifyingRentMonths;
+    assert.equal(available(months), golden.round2.fullYearRent.months);
+    assert.ok(months.status === "available" && months.origin === "Default");
+    assert.deepEqual(months.evidence.sources, ["p4-fed-model-defaults"]);
+    assert.match(months.evidence.derivation ?? "", /full-year-same-jurisdiction/);
+    assert.equal(
+      available(bar(s, q, s.home, checked).inputs.annualQualifyingRent),
+      golden.round2.fullYearRent.annualRent,
+    );
+  });
+}
+
+for (const status of ["available", "missing", "inapplicable"] as const) {
+  test(`renter owner-tax zero and its provenance do not depend on ${status} owner-rate data`, () => {
+    const year = structuredClone(data);
+    const j = year.jurisdictions[0];
+    const rate = j.housing.ownerEffectiveRate;
+    assert.ok(rate.status === "available");
+    if (status !== "available")
+      j.housing.ownerEffectiveRate =
+        status === "missing"
+          ? { status, unit: "fraction", reason: "Owner rate missing" }
+          : { status, unit: "fraction", reason: "Owner rate inapplicable", evidence: rate.evidence };
+    const s = scenario();
+    s.tenure = "renter";
+    const checked = validateYear(year);
+    const tax = bar(s, resolve(s, [100000], [0], checked), s.home, checked).inputs.annualOwnerTax;
+    assert.equal(available(tax), golden.round2.renterOwnerZero.value);
+    assert.ok(tax.status === "available" && tax.origin === "Default");
+    assert.equal(tax.origin, golden.round2.renterOwnerZero.origin);
+    assert.equal(tax.evidence.estimated, golden.round2.renterOwnerZero.estimated);
+    assert.deepEqual(tax.evidence.sources, ["p4-fed-model-defaults"]);
+    assert.match(tax.evidence.derivation ?? "", /renter/);
+  });
+}
 
 test("DC local components remain inapplicable; fallback grids already contain spending", () => {
   for (const method of ["bls-alaska", "population-weighted-irs"] as const) {

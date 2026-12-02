@@ -17,6 +17,29 @@ function entered<U extends Unit>(value: number, unit: U): ResolvedInput<U> {
   return { status: "available", value, unit, origin: "User-entered", estimated: false };
 }
 
+/** These defaults follow the saved scenario's launch assumptions, independently of numeric data availability. */
+function assumptionInput<U extends Unit>(
+  value: number,
+  unit: U,
+  scenario: { year: number },
+  derivation: string,
+): ResolvedInput<U> {
+  return {
+    status: "available",
+    value,
+    unit,
+    origin: "Default",
+    evidence: {
+      // Registered in the national source index; its publication is docs/us-scoping.md, not a monetary datum.
+      sources: ["p4-fed-model-defaults"],
+      vintage: String(scenario.year),
+      basis: "derived",
+      estimated: true,
+      derivation,
+    },
+  };
+}
+
 export function missing<U extends Unit>(unit: U, reason: string): ResolvedInput<U> {
   return { status: "missing", unit, reason };
 }
@@ -54,13 +77,23 @@ function spending(
   home: JurisdictionData | undefined,
   workers: SharedHouseholdQuantities["workers"],
   familySize: number,
+  grossAnnualWages: number,
 ): ResolvedInput<"USD/year"> {
   const grid = home?.sales.spending;
   if (!grid || grid.method === "missing") return missing("USD/year", grid?.reason ?? "Home jurisdiction data missing");
-  if (workers.status === "incomplete") return missing("USD/year", "Wage bases needed for IRS table income are missing");
-  // Wage-only launch: AGI is the sum of P5's income wages; there is no additional nontaxable table income.
+  if (grid.method !== "bls-alaska" && workers.status === "incomplete") {
+    return missing("USD/year", "Wage bases needed for IRS table income are missing");
+  }
+  // BLS uses income before taxes: gross household wages in the wage-only launch, without P5 reductions.
+  // IRS and weighted-IRS grids instead use AGI (P5 income wages); no additional nontaxable income is modelled.
   // Printed inclusive dollar bounds denote whole-dollar bands (e.g. 19,999 includes income below 20,000).
-  const income = Math.floor(workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0));
+  const income = Math.floor(
+    grid.method === "bls-alaska"
+      ? grossAnnualWages
+      : workers.status === "complete"
+        ? workers.value.reduce((sum, w) => sum + w.federalIncomeWages, 0)
+        : 0,
+  );
   const row = grid.rows.find(
     r =>
       income >= r.incomeFrom &&
@@ -144,23 +177,15 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
                 : 0,
           };
     // Full-year residence is a calendar rule, not a year-specific tax parameter.
-    const months = 12;
-    const modelEvidence = defaults.annualMortgageInterest;
     const qualifyingRentMonths =
       entries.qualifyingRentMonths !== undefined
         ? entered(entries.qualifyingRentMonths, "months")
-        : modelEvidence.status === "available"
-          ? {
-              status: "available" as const,
-              value: months,
-              unit: "months" as const,
-              origin: "Default" as const,
-              evidence: derivedEvidence(
-                [modelEvidence],
-                "Full-year residence: all calendar months qualify unless entered otherwise.",
-              ),
-            }
-          : missing("months", "Model-default evidence missing");
+        : assumptionInput(
+            12,
+            "months",
+            scenario,
+            `Scenario residenceAndWork=${scenario.residenceAndWork}: all calendar months qualify unless entered otherwise.`,
+          );
     return {
       tenure: scenario.tenure,
       housingSubsidyStatus: scenario.housingSubsidyStatus ?? "unknown",
@@ -170,7 +195,12 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
       },
       annualTaxableSpending:
         entries.annualTaxableSpending === undefined
-          ? spending(home, workers, filingUnit.adults.length + filingUnit.dependents.length)
+          ? spending(
+              home,
+              workers,
+              filingUnit.adults.length + filingUnit.dependents.length,
+              filingUnit.adults.reduce((sum, worker) => sum + worker.grossAnnualWages, 0),
+            )
           : entered(entries.annualTaxableSpending, "USD/year"),
       homeValue: resolveInput(
         home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },
@@ -200,27 +230,26 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const local = data.localIncome;
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
-  const ownerEstimate = product(
-    [quantities.homeValue, resolveInput(data.housing.ownerEffectiveRate)],
-    "USD/year",
-    1,
-    "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
-  );
   return {
     combinedSalesPercent: resolveInput(data.sales.combinedRate, overrides?.combinedSalesPercent),
     countyEffectivePercentOfGross: component("countyEffectivePercentOfGross"),
     cityEffectivePercentOfGross: component("cityEffectivePercentOfGross"),
     annualOwnerTax:
       quantities.tenure === "renter"
-        ? product(
-            [entered(0, "USD"), resolveInput(data.housing.ownerEffectiveRate)],
+        ? assumptionInput(
+            0,
             "USD/year",
-            1,
-            "Renter tenure implies zero direct owner property tax.",
+            scenario,
+            "Scenario tenure=renter: zero direct owner property tax; no owner rate or actual bill is used.",
           )
         : overrides?.annualPropertyBill !== undefined
           ? entered(overrides.annualPropertyBill, "USD/year")
-          : ownerEstimate,
+          : product(
+              [quantities.homeValue, resolveInput(data.housing.ownerEffectiveRate)],
+              "USD/year",
+              1,
+              "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
+            ),
     propertyReliefAlreadyIncluded:
       overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true),
     annualQualifyingRent: product(

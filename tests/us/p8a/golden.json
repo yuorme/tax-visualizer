@@ -61,5 +61,24 @@
   },
   "fallbackSpending": 12000,
   "maximumOverrides": [12000, 100000, 100000],
-  "noWagesPayer": null
+  "noWagesPayer": null,
+  "round2": {
+    "alaskaSpendingBoundaries": [
+      { "grossWages": [10000, 9999.99], "incomeWages": [9500, 9499.99], "spending": 6000 },
+      { "grossWages": [10000, 10000], "incomeWages": [9500, 9500], "spending": 12000 },
+      { "grossWages": [10000, 10000.01], "incomeWages": [9500, 9500.01], "spending": 12000 }
+    ],
+    "exemptFuelPeriods": [
+      { "exemptIndex": 1, "stateTax": 120.35077891794028 },
+      { "exemptIndex": 0, "stateTax": 126.6028374494546 }
+    ],
+    "fullYearRent": { "months": 12, "annualRent": 12000 },
+    "weightedIrsSpending": 6000,
+    "renterOwnerZero": { "value": 0, "origin": "Default", "estimated": true },
+    "deductionEntries": {
+      "annualMortgageInterest": 1123,
+      "annualCharitableGifts": 2345,
+      "annualUnreimbursedMedical": 4567
+    }
+  }
 }

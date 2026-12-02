@@ -55,19 +55,26 @@ function fuelLine(
   }
   let weightedRate = 0;
   let days = 0;
+  let applicablePeriods = 0;
+  const inapplicableReasons: string[] = [];
   for (const period of fuel.periods) {
-    if (period.rate.status !== "available") {
-      return period.rate.status === "missing"
-        ? { ...identity, status: "missing", reason: period.rate.reason }
-        : { ...identity, status: "inapplicable", reason: period.rate.reason, evidence: [period.rate.evidence] };
-    }
+    if (period.rate.status === "missing") return { ...identity, status: "missing", reason: period.rate.reason };
     const from = new Date(`${period.effective.from}T00:00:00Z`);
     const through = new Date(`${period.effective.through}T00:00:00Z`);
     through.setUTCDate(through.getUTCDate() + 1);
     const duration = through.getTime() - from.getTime();
-    weightedRate += period.rate.value * duration;
+    // Exempt days stay in the full-year denominator, without erasing liability in applicable periods.
     days += duration;
     evidence.push(period.rate.evidence);
+    if (period.rate.status === "inapplicable") {
+      inapplicableReasons.push(period.rate.reason);
+    } else {
+      weightedRate += period.rate.value * duration;
+      applicablePeriods++;
+    }
+  }
+  if (applicablePeriods === 0) {
+    return { ...identity, status: "inapplicable", reason: [...new Set(inapplicableReasons)].join("; "), evidence };
   }
   return {
     ...identity,
