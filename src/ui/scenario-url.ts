@@ -1,6 +1,10 @@
 // Versioned scenario fragments. Fragments stay on the device; no server or account stores the inputs.
 import type { PortfolioAssumptions } from "../data/schema.ts";
 import { blank, type Person } from "../engine/types.ts";
+import { chartMetricOf } from "./chart-model.ts";
+
+export { type ChartMetric, chartMetricOf, chartMetrics } from "./chart-model.ts";
+
 import { ChildcareModel } from "./childcare.ts";
 import { DEFAULT_INCOME, spendEst } from "./defaults.ts";
 import { normalizePortfolios } from "./portfolio.ts";
@@ -17,9 +21,6 @@ export interface ScenarioContext {
 }
 type State = Record<string, unknown>;
 export type ResultsView = "nationwide" | "history" | "detail";
-export const chartMetrics = ["pct", "usd", "after-tax"] as const;
-export type ChartMetric = (typeof chartMetrics)[number];
-export const chartMetricOf = (value: unknown): ChartMetric => chartMetrics.find(metric => metric === value) ?? "pct";
 export function resultsViewOf(input: State): ResultsView {
   const view = input.resultsView;
   if (view === "nationwide" || view === "history" || view === "detail") return view;

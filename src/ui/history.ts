@@ -1,9 +1,9 @@
-import cpi from "virtual:cpi";
-import years from "virtual:years";
+import { cpi, years } from "../canada/browser.ts";
+import type { CanadianLine } from "../canada/results.ts";
 import type { YearData } from "../data/schema.ts";
 import type { HistoryMode } from "../engine/history.ts";
 import type { Household } from "../engine/types.ts";
-import type { ChartColumn } from "./chart.ts";
+import type { ChartColumn, ChartMetric } from "./chart-model.ts";
 import { $ } from "./dom.ts";
 import { historyMoney, money, rate } from "./notes.ts";
 import {
@@ -15,7 +15,6 @@ import {
   retirementYears,
   yearList,
 } from "./retirement.ts";
-import type { ChartMetric } from "./scenario-url.ts";
 import { selfEmploymentYears } from "./self-employment.ts";
 import {
   seniorBenefitYears,
@@ -168,7 +167,7 @@ export function renderHistory(
   $("history-difference").textContent = `${measure} · ${differenceLabel}`;
   $("chart-years").innerHTML = comparison.rows.map(({ year }) => `<span>${year}</span>`).join("");
   const rows: string[] = [];
-  const columns: ChartColumn[] = comparison.rows.flatMap(({ year, provinces }) => {
+  const columns = comparison.rows.flatMap(({ year, provinces }) => {
     const [h, d] = provinces;
     const delta = d[key] - h[key];
     const rounded =
@@ -187,8 +186,13 @@ export function renderHistory(
       .join("");
     rows.push(`<tr data-year="${year}"><th scope="row">${year}</th>${cells}<td>${difference}</td></tr>`);
     return provinces.map(
-      (result): ChartColumn => ({
-        ...result,
+      (result): ChartColumn<CanadianLine> => ({
+        income: result.income,
+        grossTax: result.gross,
+        netTax: result.tax,
+        effectiveRate: result.rate,
+        afterTax: result.afterTax,
+        amount: key => result.breakdown[key],
         id: `col-${year}-${result.code}`,
         name: `${result.name} · ${year}`,
         label: result.code,
