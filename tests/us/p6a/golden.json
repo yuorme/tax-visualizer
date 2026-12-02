@@ -180,7 +180,7 @@
     "gifts": 5000,
     "ownerTax": 45000,
     "mortgage": 10000,
-    "expected": [{ "deduction": 70000, "taxableIncome": 30000 }]
+    "expected": [{ "deduction": 69500, "taxableIncome": 30500 }]
   },
   {
     "id": "ny-phase1-mid",
@@ -286,7 +286,7 @@
     "stateElection": "itemized",
     "gifts": 20000,
     "ownerTax": 10000,
-    "expected": [{ "deduction": 5110, "taxableIncome": 994890 }]
+    "expected": [{ "deduction": 2610, "taxableIncome": 997390 }]
   },
   {
     "id": "ny-million-above",
@@ -732,5 +732,45 @@
     "stateElection": "itemized",
     "gifts": 1200001,
     "expected": [{ "deduction": 595000, "taxableIncome": 1405000, "returnLines": { "charityDeduction": 1190000 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-below-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 499,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-at-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 500,
+    "expected": [{ "deduction": 0, "taxableIncome": 100000, "returnLines": { "charityDeduction": 0 } }]
+  },
+  {
+    "id": "ny-ordinary-gifts-above-floor",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 502,
+    "expected": [{ "deduction": 2, "taxableIncome": 99998, "returnLines": { "charityDeduction": 2 } }]
+  },
+  {
+    "id": "ny-ordinary-current-cash-ceiling-at",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60000,
+    "expected": [{ "deduction": 59500, "taxableIncome": 40500, "returnLines": { "charityDeduction": 59500 } }]
+  },
+  {
+    "id": "ny-ordinary-current-cash-ceiling-above",
+    "jurisdiction": "US-NY",
+    "wages": [100000],
+    "stateElection": "itemized",
+    "gifts": 60001,
+    "expected": [{ "deduction": 59500, "taxableIncome": 40500, "returnLines": { "charityDeduction": 59500 } }]
   }
 ]

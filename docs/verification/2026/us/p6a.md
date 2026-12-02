@@ -103,12 +103,12 @@ Following the brief's common-case instruction, the following facts are explicit 
   allowance, dependent-taxpayer standard deduction, or other unrepresented eligibility facts.
 - CTC or other-dependent flags attest to exemption eligibility; EITC qualification alone does not.
 - Mortgage interest is already state-eligible acquisition-debt interest. Gifts are eligible current-year
-  cash gifts without carryovers. NY gifts are assumed within its pre-TCJA AGI ceiling where §615(a) applies;
-  that ceiling is absent from the collector's base parameters. Above the sourced high-income threshold,
-  §615(g) uses the current IRC §170 cash ceiling and charitable floor before the state's percentage limit.
-  `options.federalData` supplies those already sourced shared federal parameters, independently of the
-  federal election. Positive gifts in that branch without federal data return an explicit coverage gap.
-  P8b must pass the same year's federal dataset. CA's supplied cash-gift ceiling is enforced.
+  cash gifts without carryovers. NY §615(g) uses the current IRC §170 cash ceiling and charitable floor
+  at every income, before either NY limitation branch. `options.federalData` supplies those already sourced
+  shared federal parameters. NY itemization with positive gifts without federal data returns an explicit
+  coverage gap at every income. P8b ([#429](https://github.com/yuorme/tax-visualizer/issues/429)) must pass
+  the same year's federal dataset in both passes, under either federal election. CA's supplied cash-gift
+  ceiling is enforced.
 - NY IT-196 line 5 needs an uncapped income/general-sales-tax payment absent from P3's `StateBaseInput`.
   Optional `itemizedIncomeOrSalesTax` supplies it; omission assumes zero. P8b should provide the fixed
   preliminary payment estimate, or eligible general sales tax, even when federal deductions are standard.
@@ -134,7 +134,7 @@ Expectations were written from the publications and hand calculations below, not
 | [NY IT-2105 instructions](https://www.tax.ny.gov/pdf/2026/inc/it2105i_2026.pdf), worksheet | NY standards and dependent exemptions |
 | [Texas.gov taxes](https://www.texas.gov/business-taxes/taxes) | Verified absence of personal state income tax |
 | [NY IT-196](https://www.tax.ny.gov/pdf/current_forms/it/it196_fill_in.pdf) and [instructions](https://www.tax.ny.gov/forms/current-forms/it/it196i.htm), lines 40–47 | Medical floor, reduction order, tax proration and high-income limitations |
-| [NY Tax Law §615(a), (g)](https://www.nysenate.gov/legislation/laws/TAX/615) and [IRS Publication 505, Worksheet 2-5](https://www.irs.gov/publications/p505) | Current IRC charitable allowance for high-income NY itemization, before NY's percentage limit |
+| [NY Tax Law §615(a), (g)](https://www.nysenate.gov/legislation/laws/TAX/615), [NY advisory opinion TSB-A-24(5)I](https://www.tax.ny.gov/pubs_and_bulls/advisory_opinions/income/24-5i.htm), [IRS Publication 505, Worksheet 2-5](https://www.irs.gov/publications/p505) | Current IRC charitable allowance at every NY income, before either limitation branch |
 | [DC 2026 notice](https://otr.cfo.dc.gov/release/notice-oct-1-2026-tax-changes) | DC standard deductions |
 | [D-40 booklet](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_D40_Book_082026_v1.pdf), pp. 20–21 | Calculation F, election matching and protected categories |
 | [Schedule S](https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_S_0002_030526.pdf), Calculation J | Spouse income ownership and free allocation of one combined deduction |
@@ -163,14 +163,38 @@ $1,000,001 AGI, the allowance is $20,000 − $5,000.005, rounded to $15,000, the
 taxable income is $992,501. At $10 million AGI the floor is $50,000: the same gifts allow $0, hence
 $10 million taxable. At $10,000,001 AGI they also allow $0. The three previous deduction expectations
 were $10,000, $10,000 and $5,000 respectively. These six changed deduction/taxable fields are an
-independently verified correction, not a recapture. Exactly $1 million retains the previous §615(a)
-result. New at/above-floor cases use $50,000/$50,002 gifts at $10 million AGI, allowing $0/$1 after NY's
+independently verified correction, not a recapture. New at/above-floor cases use $50,000/$50,002 gifts
+at $10 million AGI, allowing $0/$1 after NY's
 half. With $100,000 gifts at $10,000,001, the allowance rounds to $50,000, then quarters to $12,500.
 At $2 million AGI, gifts at/above the $1.2 million current cash ceiling allow $1.19 million after the
 $10,000 floor, then $595,000 after NY's half, leaving $1,405,000 taxable.
 Both federal standard and itemized elections are tested; the federal nonitemizer gift deduction and
 federal §68 reduction are not substitutes for the IRC §170 allowance. IT-196 line 46 is absent from
-`returnLines` above $1 million, following the instruction to leave it blank.
+`returnLines` above $1 million and through $100,000, following the instruction to leave it blank.
+
+Round-3 NY correction: round 2 wrongly gated the current charitable allowance on the $1 million
+threshold. Section 615(g)'s opening clause applies it to the charitable component at every income;
+the threshold starts the additional NY percentage limit. The tax department's advisory opinion
+TSB-A-24(5)I explicitly describes the IRC §170 allowance for a taxpayer below $1 million. The same
+0.5% floor and 60% cash ceiling therefore apply before the ordinary IT-196 reduction path as well.
+
+At $100,000 AGI, $5,000 gifts less the $500 floor leave $4,500 charitable allowance. Medical is
+$20,000 − 10% × $100,000 = $10,000. Add $45,000 property tax and $10,000 mortgage interest: the deduction
+is $69,500 and taxable income $30,500, replacing $70,000/$30,000. At exactly $1 million, $20,000 gifts
+less the $5,000 floor leave $15,000. Add $10,000 property tax: line 40 subtracts the smaller of
+3% × ($1,000,000 − $340,700) = $19,779 or 80% × $25,000 = $20,000. Line 45 is $5,221; line 46 is
+round($5,221 × 50%) = $2,611. The deduction is $2,610 and taxable income $997,390, replacing
+$5,110/$994,890. These four changed fields are independently verified rule corrections.
+
+All ten existing NY gift goldens at `2ee0209` were checked. Only those two cases change; the other
+eight already applied the allowance above $1 million and retain every expectation. Their floor,
+cash-ceiling and percentage calculations are worked above. Five new ordinary-branch goldens use
+$100,000 AGI: gifts $499/$500/$502 allow $0/$0/$2; gifts at/above the $60,000 cash ceiling allow
+$60,000 − $500 = $59,500. With no other deductions the respective taxable incomes are $100,000,
+$100,000, $99,998 and $40,500 for each ceiling case. Targeted tests cover both passes and both federal
+elections, including missing required data. Line-46 presence tests cover $99,999/$100,000/$100,001:
+only the last reports the zero line. Deduction/taxable amounts are unchanged by this reporting fix.
+The universal blank-through boundary uses the existing sourced single-status first-phase start.
 
 NY rounding control: $440,734 AGI and $50,000 deductions ($30,000 line-5 tax plus $20,000 property tax)
 give a rounded line-40 reduction of 3% × $100,034 = $3,001. Line 40 is $46,999. The line-41 ratio
@@ -210,6 +234,12 @@ the separate group uses $3,360 for each $90,000/$30,000 spouse, giving $86,640/$
 Arkansas's example has gross wages $90,000/$60,000, with $30,000 accepted exclusions on the second:
 AGI is $90,000/$30,000. Eligible mortgage/property deductions total $30,000. AR3's first spouse share is
 75%, so deductions are $22,500/$7,500 and taxable bases $67,500/$22,500. Joint taxable is $90,000.
+The additional round-3 AR3 case has $80,000/$30,000 AGIs after the same second-spouse exclusions.
+Line 33 rounds $80,000 / $110,000 = 72.727272…% to 73% before multiplying $30,000 at line 34.
+Deductions are $21,900/$8,100; taxable bases are $58,100/$21,900, and joint taxable is $80,000.
+This is a separate case; the existing exact-75% example is preserved. Removing whole-percent rounding
+gives $21,818/$8,182, and the new golden fails on the first spouse's deduction. The mutation was
+restored before validation, and the new case passes with the prescribed rounding.
 These examples use the South Central collector's filing shapes at `89bcccffca9837c80d18a55f3b03a8ae8230ddb5`,
 checked against the official publications above. New example metadata marks carried structural rules estimated.
 
@@ -223,24 +253,26 @@ uses $100,000 minus $5,900 minus supplied $3,000 = $91,100; preliminary remains 
 ## Golden scope and verification mapping
 
 Relative to the project's pre-P6a baseline, all cases are new for 2026. Relative to round-1 head `fa7d62e`,
-only three existing NY cases change (six asserted fields), as independently explained above; all inputs,
-other expectations and assertion strictness are preserved. No historical baseline or imported fixture changes.
-`golden.json` now has 77 cases: CA 24 (61 asserted fields), TX 1 (5), NY 30 (90), DC 22 (84).
-Round 2 adds NY seven cases/25 fields and DC seven cases/30 fields. `shape-golden.json` remains eight
-synthetic cases/32 fields. `regional-golden.json` adds two test-only examples with 16 asserted fields across
-four candidate groups. These are selected independent expectations, not engine snapshots.
+five existing NY cases change (ten asserted fields), as independently explained above. Round 3 relative
+to `2ee0209` changes two existing NY cases/four fields and adds NY five cases/15 fields plus one AR
+example/eight fields. Every previous input, other expectation and assertion strictness is preserved.
+No historical baseline or imported fixture changes. `golden.json` now has 82 cases: CA 24 (61 asserted
+fields), TX 1 (5), NY 35 (105), DC 22 (84). Round 2's additions remain NY seven cases/25 fields and
+DC seven cases/30 fields. `shape-golden.json` remains eight synthetic cases/32 fields.
+`regional-golden.json` now has three test-only examples with 24 fields across six candidate groups.
+These are selected independent expectations, not engine snapshots.
 
 | Rule path | Golden coverage |
 | --- | --- |
 | Standards, dependent exemptions, zero floor | All pilot statuses; CA below/at/above standard; NY dependents; TX no base |
 | Wage conformity, additions, subtractions, taxable starting point | Pilot wage-conformity cases and eight synthetic shape cases |
 | Independent CA/NY versus matched DC elections | Both CA/NY election directions; NY current charitable allowance under either federal election; DC matched cases and rejected illegal pairs |
-| Medical and gift boundaries, payroll-paid premiums | CA/NY medical floors; CA gift cap at/above; pre-tax versus after-tax premium cases |
+| Medical and gift boundaries, payroll-paid premiums | CA/NY medical floors; CA gift cap; NY current floor/cash ceiling in ordinary and high-income paths; pre-tax versus after-tax premiums |
 | CA itemized reduction | Single threshold at/above, head/joint above, subject cap and protected medical, half-dollar rounding |
-| NY IT-196 order and limits | Lines 40/41 proration including a result-changing fourth-decimal ratio; million/ten-million charitable floors and line-46 omission; existing phase boundaries |
+| NY IT-196 order and limits | Lines 40/41 proration including a result-changing fourth-decimal ratio; charitable allowance before both branches, including exactly $1 million; line-46 omissions through $100,000 and above $1 million |
 | DC Calculation F | Existing thresholds and property/medical cases; federal §68 negative unprotected balances, with/without protected medical in joint and split goldens |
 | DC Calculation J | Both spouses' exclusions, both directions of wage reconciliation, per-candidate asymmetric and zero taxable floors, combined itemized deduction |
-| Regional filing/allocation API | Test-only KY fixed deductions and AR AGI-prorated deductions, two groups each, no companion; direct illegal shares rejected |
+| Regional filing/allocation API | Test-only KY fixed deductions and AR AGI-prorated deductions, including fractional-share rounding; two groups each, no companion; direct illegal shares rejected |
 | P6d input and two-pass boundary | Synthetic final subtraction once; preliminary explicit zero |
 | P6b handoff | CA/NY/DC taxable bases at a published bracket edge; no schedule or recapture calculation in this stage |
 
@@ -250,7 +282,8 @@ tax, also worked above. Synthetic additions and final subtraction are isolated f
 Additional targeted tests cover unknown/missing data, registration collisions, illegal allocations and the
 complete 30,001-allocation iterator without duplicating deductions, AGI or credit ownership.
 
-Round-2 validation: `npm ci`, targeted P6a tests, typecheck and scoped Biome checks pass. The golden audit
-compares every old case against `fa7d62e`, permits exactly the three verified NY corrections, and confirms
-all old inputs and unrelated expectations are unchanged. Full `npm run check` runs after this note;
-the result is recorded in the PR. The round-1 browser check required macOS Mach-port sandbox escalation.
+Round-3 validation: dependencies retain the exact `npm ci` pins used in round 2. Targeted P6a tests,
+typecheck and scoped Biome checks pass. The golden audit compares old cases against `2ee0209`, permits
+exactly the two newly verified NY corrections, and confirms all old inputs and unrelated expectations
+are unchanged. The AR whole-percent mutation is caught. Full `npm run check` runs after this note;
+the result is recorded in the PR. Earlier browser checks required macOS Mach-port sandbox escalation.

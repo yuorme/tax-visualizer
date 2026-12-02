@@ -100,10 +100,10 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
   const q = itemized.params;
   const agi = federalLines(input).adjustedGrossIncome;
   const medical = Math.round(excess(medicalExpenses(input), (agi * number(q, "medical-floor", "percent")) / 100));
-  // Section 615(a) retains pre-TCJA rules; section 615(g) instead uses the current IRC 170 allowance.
+  // Section 615(g)'s current IRC 170 allowance applies before either NY limitation branch.
   const charityOnly = income.adjustedGrossIncome > number(q, "charity-only-over", "USD/year");
   let allowedGifts = amount(input.quantities.annualCharitableGifts, "gifts");
-  if (charityOnly && allowedGifts > 0) {
+  if (allowedGifts > 0) {
     if (!options.federalData) throw new CoverageError("federalData", "Current IRC charitable parameters required");
     const charitable = group(
       federalProgram(
@@ -180,6 +180,8 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
           100,
       )
     : line45 - line46;
+  // IT-196's universal blank-through boundary equals the single-status first-phase start.
+  const blankLine46 = charityOnly || income.adjustedGrossIncome <= number(q, "phaseout-start-single", "USD/year");
   return [
     makeBase(
       input,
@@ -193,7 +195,7 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
         itemizedLine41Ratio: ratio,
         itemizedLine41: line41,
         itemizedLine45: line45,
-        ...(charityOnly ? {} : { itemizedLine46: line46 }),
+        ...(blankLine46 ? {} : { itemizedLine46: line46 }),
       },
     ),
   ];

@@ -120,8 +120,8 @@ export const stateBaseCoverage = {
   assumptions: [
     "Ordinary full-year private-sector wage households; no nonwage additions/subtractions, business deductions, or unrepresented disability/dependent-taxpayer facts.",
     "Dependent exemption qualification is attested by CTC or other-dependent eligibility flags; EITC qualification alone is insufficient.",
-    "Mortgage interest is already state-eligible acquisition-debt interest; NY gifts are current-year eligible cash gifts without carryovers, within its pre-TCJA AGI limit where section 615(a) applies.",
-    "NY section 615(g) uses current IRC charitable parameters supplied through options.federalData under either federal election; positive high-income gifts without that data report a coverage gap.",
+    "Mortgage interest is already state-eligible acquisition-debt interest; NY gifts are current-year eligible cash gifts without carryovers.",
+    "NY section 615(g) uses current IRC charitable parameters at every income before either limitation branch. NY itemization with positive gifts needs the same year's options.federalData in both passes under either federal election; missing data report a coverage gap.",
     "NY IT-196 line 5 uses the supplied uncapped itemizedIncomeOrSalesTax payment, or assumes zero when omitted; never reconstruct it from capped federal SALT.",
     "DC Calculation F uses the separate-filing threshold on combined D-40 AGI for separate-on-one-return filing, then allocates the single line 18 deduction under Calculation J.",
     "DC combined-return credits belong to the first returned unit and must be reconciled once at return level; splitting bases does not duplicate federal credits or dependents.",

@@ -207,6 +207,43 @@ test("NY's high-income allowance applies the current charitable floor under eith
   }
 });
 
+test("NY applies the charitable allowance before either branch in both passes and federal elections", () => {
+  for (const preliminary of [true, false]) {
+    for (const federalElection of ["standard", "itemized-income-tax"] as const) {
+      for (const [wages, gifts, ownerTax, medical, mortgage, deduction, taxableIncome] of [
+        [100000, 5000, 45000, 20000, 10000, 69500, 30500],
+        [1000000, 20000, 10000, 0, 0, 2610, 997390],
+        [1000001, 20000, 10000, 0, 0, 7500, 992501],
+      ]) {
+        const input = inputFor({
+          jurisdiction: "US-NY",
+          wages: [wages],
+          gifts,
+          ownerTax,
+          medical,
+          mortgage,
+          stateElection: "itemized",
+          federalElection,
+          preliminary,
+        });
+        assertExpected(complete(calculateStateBase(input, { federalData: data.federal })), [
+          { deduction, taxableIncome },
+        ]);
+        assert.equal(calculateStateBase(input).status, "incomplete", "positive gifts require sourced federal data");
+      }
+    }
+  }
+});
+
+test("NY leaves IT-196 line 46 blank through the universal threshold and reports it immediately above", () => {
+  for (const wages of [99999, 100000, 100001]) {
+    const input = inputFor({ jurisdiction: "US-NY", wages: [wages], stateElection: "itemized", ownerTax: 20000 });
+    const [base] = complete(calculateStateBase(input));
+    assert.equal(Object.hasOwn(base.returnLines, "itemizedLine46"), wages > 100000);
+    assert.equal(base.deduction, 20000, "this reporting correction changes no taxable amount");
+  }
+});
+
 test("every asymmetric Schedule S candidate recomputes each spouse's taxable income and zero floor", () => {
   for (const wages of [
     [90000, 10000],
@@ -225,7 +262,7 @@ test("every asymmetric Schedule S candidate recomputes each spouse's taxable inc
   }
 });
 
-test("NY high-income gifts require current federal parameters, while ordinary state rules remain independent", () => {
+test("NY charitable parameters drive the current allowance", () => {
   const input = inputFor({ jurisdiction: "US-NY", wages: [1000001], stateElection: "itemized", gifts: 20000 });
   assert.equal(calculateStateBase(input).status, "incomplete");
   assertExpected(complete(calculateStateBase(input, { federalData: data.federal })), [{ deduction: 7500 }]);
