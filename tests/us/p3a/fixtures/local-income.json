@@ -74,20 +74,7 @@
           "noLevySource": "fixture"
         }
       ],
-      "places": [
-        {
-          "id": "place-a",
-          "source": "fixture-places",
-          "residents": 34,
-          "areaIds": ["area-a"]
-        },
-        {
-          "id": "place-b",
-          "source": "fixture-places",
-          "residents": 33,
-          "areaIds": ["area-b"]
-        }
-      ]
+      "places": []
     }
   ],
   "levies": [
