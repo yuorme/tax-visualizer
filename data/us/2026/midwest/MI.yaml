@@ -106,6 +106,200 @@ incomeTax:
             unit: fraction
             evidence: *a2
           refundable: true
+      - id: mi-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-mi-guide
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: mi-home-heating-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-mi-guide
+            - p4-mw-mi-cpi
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 heating form not located. Index 2025 printed dollar cells by official BLS annual CPI-U
+            321.943/313.689, nearest dollar; final Treasury allowances/limits may differ. Funding proration
+            0.60 is a conservative carried-forward 2025 factor, not a 2026 appropriation determination.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          standard-allowances:
+            - status: available
+              value: 620
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 836
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1054
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1272
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1489
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 1706
+              unit: USD/year
+              evidence: *a4
+          standard-income-ceilings:
+            - status: available
+              value: 17697
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 23883
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 30101
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 36316
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 42533
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 48720
+              unit: USD/year
+              evidence: *a4
+          additional-exemption-allowance:
+            status: available
+            value: 218
+            unit: USD/year
+            evidence: *a4
+          additional-exemption-income:
+            status: available
+            value: 6216
+            unit: USD/year
+            evidence: *a4
+          standard-income-rate:
+            status: available
+            value: 0.035
+            unit: fraction
+            evidence: *a4
+          heat-included-rent-multiplier:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          funding-proration:
+            status: available
+            value: 0.6
+            unit: fraction
+            evidence: *a4
+          alternative-income-ceilings:
+            - status: available
+              value: 19081
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 25676
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 32277
+              unit: USD/year
+              evidence: *a4
+            - status: available
+              value: 35128
+              unit: USD/year
+              evidence: *a4
+          alternative-heating-cost-cap:
+            status: available
+            value: 3864
+            unit: USD/year
+            evidence: *a4
+          alternative-income-rate:
+            status: available
+            value: 0.11
+            unit: fraction
+            evidence: *a4
+          alternative-credit-rate:
+            status: available
+            value: 0.7
+            unit: fraction
+            evidence: *a4
+          eligibility: Resources and exemption count include statutory disabled/veteran additions; choose greater
+            eligible formula; alternative unavailable for heat-included rent or partial-year claims. Normally
+            heating-provider payment/energy draft rather than ordinary tax refund.
+      - id: mi-farmland-preservation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-mi-guide
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Carry final 2025 nonindexed farmland-preservation rule to 2026. Requires certified farmland
+            agreement, absent at launch.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-floor-rate:
+            status: available
+            value: 0.035
+            unit: fraction
+            evidence: *a5
+          eligibility: Eligible certified farmland property tax in excess of household-income percentage;
+            agreement-specific eligible acreage and assessments required.
   federalSubtraction:
     status: available
     programs:
@@ -141,7 +335,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a3
+      evidence: &a6
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -157,7 +351,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a3
+          evidence: *a6
 housingCredits:
   status: available
   programs:
@@ -172,7 +366,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a7
         sources:
           - p4-mw-mi-guide
           - p4-mw-mi-homestead-law
@@ -196,22 +390,22 @@ housingCredits:
           status: available
           value: 169800
           unit: USD
-          evidence: *a4
+          evidence: *a7
         taxable-value-market-value-fraction:
           status: available
           value: 0.5
           unit: fraction
-          evidence: *a4
+          evidence: *a7
         phaseout-start:
           status: available
           value: 64100
           unit: USD/year
-          evidence: *a4
+          evidence: *a7
         phaseout-step:
           status: available
           value: 1000
           unit: USD/year
-          evidence: &a5
+          evidence: &a8
             sources:
               - p4-mw-mi-homestead-law
             vintage: "2026"
@@ -221,17 +415,17 @@ housingCredits:
           status: available
           value: 0.1
           unit: fraction
-          evidence: *a5
+          evidence: *a8
         maximum:
           status: available
           value: 1900
           unit: USD/year
-          evidence: *a4
+          evidence: *a7
         rent-tax-fraction:
           status: available
           value: 0.23
           unit: fraction
-          evidence: &a6
+          evidence: &a9
             sources:
               - p4-mw-mi-homestead-formula
             vintage: "2026"
@@ -241,12 +435,12 @@ housingCredits:
           status: available
           value: 0.032
           unit: fraction
-          evidence: *a6
+          evidence: *a9
         credit-fraction:
           status: available
           value: 0.6
           unit: fraction
-          evidence: *a6
+          evidence: *a9
         household-income: Federal AGI for supported wage-only household, retaining exclusion of qualified elective
           retirement deferrals under MCL 206.508(4). No double subtraction of pre-tax health premiums;
           eligible post-tax health premiums subtract if supported. Roth deferrals remain income.
@@ -256,7 +450,7 @@ housingCredits:
           minimum; model full-year resident.
 localIncome:
   basicEffectivePercentOfGross:
-    evidence: &a7
+    evidence: &a10
       basis: derived
       derivation: Within each county, preserve current place resident counts and assign county residents minus place
         residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
@@ -292,201 +486,201 @@ localIncome:
       value: 75000
     residenceAndWork: same-locality
   cityEffectivePercentOfGross:
-    evidence: *a7
+    evidence: *a10
     status: available
     unit: percent
     value: 0.2464094669396556
   countyEffectivePercentOfGross:
-    evidence: *a7
+    evidence: *a10
     status: available
     unit: percent
     value: 0
   population:
     areas:
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-001-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 10556
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-003-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 8641
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-005-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 123188
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-007-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 28853
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-009-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 24698
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-011-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 15068
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-013-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 8169
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-015-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 63991
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-017-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 102123
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-019-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 18568
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 742.5
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-021-07520
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a8
+              evidence: &a11
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -505,7 +699,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a12
+              evidence: &a15
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -520,7 +714,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.9900000000000001
-            evidence: *a8
+            evidence: *a11
             id: mi-benton-harbor
             onlyAboveBenchmark: false
             statutoryBase:
@@ -529,34 +723,34 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 8803
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         id: mi-021-remainder
         levies: []
         residents:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: count
           value: 143641
       - cityAnnualTaxAtBenchmark:
-          evidence: *a7
+          evidence: *a10
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: &a9
+          evidence: &a12
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -579,24 +773,24 @@ localIncome:
         id: mi-023-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 45993
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-025-00980
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a10
+              evidence: &a13
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -615,7 +809,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a13
+              evidence: &a16
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -629,7 +823,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-albion
             onlyAboveBenchmark: false
             statutoryBase:
@@ -638,24 +832,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 7474
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 742.5
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-025-05920
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a11
+              evidence: &a14
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -691,7 +885,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.9900000000000001
-            evidence: *a11
+            evidence: *a14
             id: mi-battle-creek
             onlyAboveBenchmark: false
             statutoryBase:
@@ -700,24 +894,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 52021
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 742.5
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-025-75700
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a8
+              evidence: *a11
               status: available
               unit: USD/year
               value: 742.5
@@ -726,11 +920,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a12
+              evidence: *a15
               status: available
               unit: percent
               value: 0.9900000000000001
-            evidence: *a8
+            evidence: *a11
             id: mi-springfield
             onlyAboveBenchmark: false
             statutoryBase:
@@ -739,126 +933,126 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 5246
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-025-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 68667
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-027-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 51677
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-029-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 26036
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-031-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 25793
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-033-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 36081
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-035-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 31543
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-037-24120
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -867,11 +1061,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-east-lansing
             onlyAboveBenchmark: false
             statutoryBase:
@@ -880,24 +1074,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 2451
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-037-46000
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -906,11 +1100,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-lansing
             onlyAboveBenchmark: false
             statutoryBase:
@@ -919,41 +1113,41 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 0
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-037-remainder
         levies: []
         residents:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: count
           value: 77981
       - cityAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 720
         countyAnnualTaxAtBenchmark:
-          evidence: *a9
+          evidence: *a12
           status: available
           unit: USD/year
           value: 0
         id: mi-039-34640
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a14
+              evidence: &a17
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption
                   3000. Current city-authority inventory carried across 2026; no elective adjustments at
@@ -987,7 +1181,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.96
-            evidence: *a14
+            evidence: *a17
             id: mi-grayling
             onlyAboveBenchmark: false
             statutoryBase:
@@ -996,7 +1190,7 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: &a15
+          evidence: &a18
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1017,70 +1211,70 @@ localIncome:
           unit: count
           value: 1969
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-039-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 11753
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-041-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 36582
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-043-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 25827
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-045-46000
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1089,11 +1283,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-lansing
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1102,58 +1296,58 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 5113
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-045-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 104468
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-047-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 33775
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-049-29000
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1162,11 +1356,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-flint
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1175,114 +1369,114 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 79306
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-049-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 321787
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-051-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 26077
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-053-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 14285
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-055-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 96729
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-057-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 41190
       - cityAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: USD/year
           value: 0
         id: mi-059-remainder
         levies: []
         residents:
-          evidence: *a15
+          evidence: *a18
           status: available
           unit: count
           value: 45738
       - cityAnnualTaxAtBenchmark:
-          evidence: &a16
+          evidence: &a19
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1303,48 +1497,48 @@ localIncome:
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-061-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 37842
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-063-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 30530
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-065-24120
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1353,11 +1547,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-east-lansing
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1366,24 +1560,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 46904
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-065-46000
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1392,11 +1586,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-lansing
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1405,41 +1599,41 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 108771
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-065-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 134034
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 743
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-067-40860
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a17
+              evidence: &a20
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 700.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -1472,7 +1666,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.9906666666666666
-            evidence: *a17
+            evidence: *a20
             id: mi-ionia
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1481,24 +1675,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 12208
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 740
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-067-65860
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a18
+              evidence: &a21
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption
                   1000. Current city-authority inventory carried across 2026; no elective adjustments at
@@ -1517,7 +1711,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a21
+              evidence: &a24
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption
                   1000. Current city-authority inventory carried across 2026; no elective adjustments at
@@ -1532,7 +1726,7 @@ localIncome:
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a18
+            evidence: *a21
             id: mi-portland
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1541,92 +1735,92 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 3770
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-067-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 50579
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-069-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 25266
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-071-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 11757
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-073-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 64691
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-075-41420
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1635,11 +1829,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-jackson
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1648,34 +1842,34 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 31022
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         id: mi-075-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: count
           value: 128530
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a19
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: &a19
+          evidence: &a22
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1698,41 +1892,41 @@ localIncome:
         id: mi-077-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 263795
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-079-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 18693
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 1116
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-081-34000
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a20
+              evidence: &a23
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -1766,7 +1960,7 @@ localIncome:
               status: available
               unit: percent
               value: 1.488
-            evidence: *a20
+            evidence: *a23
             id: mi-grand-rapids
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1775,24 +1969,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 201183
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-081-82960
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1801,11 +1995,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-walker
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1814,75 +2008,75 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 25881
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-081-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 448168
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-083-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 2186
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-085-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 13182
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-087-46040
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -1891,11 +2085,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-lapeer
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1904,58 +2098,58 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 9201
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-087-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 80315
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-089-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 22982
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 740
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-091-39720
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a18
+              evidence: *a21
               status: available
               unit: USD/year
               value: 740
@@ -1964,11 +2158,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a21
+              evidence: *a24
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a18
+            evidence: *a21
             id: mi-hudson
             onlyAboveBenchmark: false
             statutoryBase:
@@ -1977,58 +2171,58 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 2347
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-091-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 95432
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-093-remainder
         levies: []
         residents:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: count
           value: 197315
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a22
           status: available
           unit: USD/year
           value: 0
         id: mi-095-remainder
         levies: []
         residents:
-          evidence: &a22
+          evidence: &a25
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2049,104 +2243,104 @@ localIncome:
           unit: count
           value: 6339
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-097-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 11236
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-099-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 886221
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-101-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 25656
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-103-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 68064
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-105-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 29040
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-107-08300
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2155,11 +2349,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-big-rapids
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2168,131 +2362,131 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 8623
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-107-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 33697
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-109-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 22941
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-111-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 83754
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-113-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 15274
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-115-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 156004
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-117-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 69406
       - cityAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: USD/year
           value: 0
         id: mi-119-remainder
         levies: []
         residents:
-          evidence: *a22
+          evidence: *a25
           status: available
           unit: count
           value: 9842
       - cityAnnualTaxAtBenchmark:
-          evidence: &a23
+          evidence: &a26
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2313,14 +2507,14 @@ localIncome:
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-121-56320
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2329,11 +2523,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-muskegon
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2342,24 +2536,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 37224
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-121-56360
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2368,11 +2562,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-muskegon-heights
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2381,58 +2575,58 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 9770
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-121-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 130907
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-123-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 51622
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-125-65440
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2441,11 +2635,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-pontiac
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2454,153 +2648,153 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 62077
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-125-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 1226260
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-127-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 27177
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-129-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 21121
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-131-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 5823
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-133-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 23516
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-135-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 8723
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-137-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 26080
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mi-139-remainder
         levies: []
         residents:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: count
           value: 308459
       - cityAnnualTaxAtBenchmark:
-          evidence: *a23
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: &a24
+          evidence: &a27
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2623,41 +2817,41 @@ localIncome:
         id: mi-141-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 13128
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-143-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 23914
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 1113.75
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-145-70520
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a25
+              evidence: &a28
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 750.
                   Final 2025 Saginaw return supersedes Grand Rapids comparison stale 1-percent/$1,000 row;
@@ -2694,7 +2888,7 @@ localIncome:
               status: available
               unit: percent
               value: 1.485
-            evidence: *a25
+            evidence: *a28
             id: mi-saginaw
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2703,41 +2897,41 @@ localIncome:
                 1-percent/$1,000 row; carry 1.5 percent and $750 exemption to 2026.
               kind: local-taxable-income
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 42863
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-145-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 144825
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-147-65820
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2746,11 +2940,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-port-huron
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2759,160 +2953,160 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 28273
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-147-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 132213
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-149-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 60968
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-151-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 40083
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-153-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 8187
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-155-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 67681
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-157-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 52680
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-159-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 76071
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-161-remainder
         levies: []
         residents:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: count
           value: 370214
       - cityAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 1785.6
         countyAnnualTaxAtBenchmark:
-          evidence: *a24
+          evidence: *a27
           status: available
           unit: USD/year
           value: 0
         id: mi-163-22000
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a26
+              evidence: &a29
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -2946,7 +3140,7 @@ localIncome:
               status: available
               unit: percent
               value: 2.3808
-            evidence: *a26
+            evidence: *a29
             id: mi-detroit
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2955,7 +3149,7 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: &a27
+          evidence: &a30
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2976,19 +3170,19 @@ localIncome:
           unit: count
           value: 649095
       - cityAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 744
         countyAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         id: mi-163-36280
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a10
+              evidence: *a13
               status: available
               unit: USD/year
               value: 744
@@ -2997,11 +3191,11 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a13
+              evidence: *a16
               status: available
               unit: percent
               value: 0.992
-            evidence: *a10
+            evidence: *a13
             id: mi-hamtramck
             onlyAboveBenchmark: false
             statutoryBase:
@@ -3010,24 +3204,24 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: count
           value: 27261
       - cityAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 1488
         countyAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         id: mi-163-38180
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a28
+              evidence: &a31
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 600.
                   Current city-authority inventory carried across 2026; no elective adjustments at benchmark.
@@ -3060,7 +3254,7 @@ localIncome:
               status: available
               unit: percent
               value: 1.984
-            evidence: *a28
+            evidence: *a31
             id: mi-highland-park
             onlyAboveBenchmark: false
             statutoryBase:
@@ -3069,41 +3263,41 @@ localIncome:
                 adjustments at benchmark.
               kind: local-taxable-income
         residents:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: count
           value: 8248
       - cityAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         id: mi-163-remainder
         levies: []
         residents:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: count
           value: 1084434
       - cityAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: USD/year
           value: 0
         id: mi-165-remainder
         levies: []
         residents:
-          evidence: *a27
+          evidence: *a30
           status: available
           unit: count
           value: 34445
@@ -3126,12 +3320,10 @@ sales:
     unit: percent
     evidence:
       sources:
-        - p4-mw-mi-guide
-      vintage: 2025; 2026
-      basis: derived
-      estimated: true
-      derivation: Six-percent state sales rate in the legislative taxpayer guide published January 2026; nonindexed
-        rate carried across 2026.
+        - p4-mw-r1-mi-sales
+      vintage: "2026"
+      basis: published
+      estimated: false
   weightedLocalRate:
     status: available
     value: 0
@@ -3156,7 +3348,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a29
+    evidence: &a32
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.06. No current combined-rate substitution.
@@ -3166,7 +3358,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a29
+      evidence: *a32
       status: available
       unit: fraction
       value: 0.06
@@ -3746,7 +3938,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a30
+    evidence: &a33
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -3757,17 +3949,17 @@ housing:
     unit: USD/year
     value: 11236493100
   aggregateOwnerValue:
-    evidence: *a30
+    evidence: *a33
     status: available
     unit: USD
     value: 989025120500
   medianOwnerValue:
-    evidence: *a30
+    evidence: *a33
     status: available
     unit: USD
     value: 269500
   monthlyGrossRent:
-    evidence: *a30
+    evidence: *a33
     status: available
     unit: USD/month
     value: 1220

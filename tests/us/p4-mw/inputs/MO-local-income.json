@@ -33,6 +33,14 @@
       "vintage": "2026",
       "retrievedOn": "2026-12-02",
       "publicationStatus": "final"
+    },
+    "p4-mw-mo-local": {
+      "label": "Individual Income Tax FAQs",
+      "publisher": "Missouri Department of Revenue",
+      "url": "https://dor.mo.gov/faq/taxation/individual/general.html",
+      "vintage": "2026",
+      "retrievedOn": "2026-12-02",
+      "publicationStatus": "final"
     }
   },
   "pins": [
@@ -55,6 +63,11 @@
       "source": "p4-mw-mo-stl",
       "path": "../../../../docs/verification/2026/sources/p4-mw-mo-stl.txt",
       "sha256": "fa2058d32225c53f55c8139f134117ecb1cb3fa41606a4536c0c95703c4379cf"
+    },
+    {
+      "source": "p4-mw-mo-local",
+      "path": "../../../../docs/verification/2026/sources/p4-mw-mo-local.txt",
+      "sha256": "137fa30f1e9d7db1116ed78535321e8733fa9a0c3dbfeee5547fb0c2bb2804b0"
     }
   ],
   "benchmark": {
@@ -72,7 +85,7 @@
         {
           "id": "mo-001-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -84,7 +97,7 @@
         {
           "id": "mo-003-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -96,7 +109,7 @@
         {
           "id": "mo-005-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -108,7 +121,7 @@
         {
           "id": "mo-007-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -120,7 +133,7 @@
         {
           "id": "mo-009-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -132,7 +145,7 @@
         {
           "id": "mo-011-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -144,7 +157,7 @@
         {
           "id": "mo-013-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -156,7 +169,7 @@
         {
           "id": "mo-015-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -168,7 +181,7 @@
         {
           "id": "mo-017-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -180,7 +193,7 @@
         {
           "id": "mo-019-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -192,7 +205,7 @@
         {
           "id": "mo-021-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -204,7 +217,7 @@
         {
           "id": "mo-023-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -216,7 +229,7 @@
         {
           "id": "mo-025-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -228,7 +241,7 @@
         {
           "id": "mo-027-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -240,7 +253,7 @@
         {
           "id": "mo-029-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -252,7 +265,7 @@
         {
           "id": "mo-031-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -264,7 +277,7 @@
         {
           "id": "mo-033-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -276,7 +289,7 @@
         {
           "id": "mo-035-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -299,7 +312,7 @@
         {
           "id": "mo-037-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -311,7 +324,7 @@
         {
           "id": "mo-039-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -323,7 +336,7 @@
         {
           "id": "mo-041-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -335,7 +348,7 @@
         {
           "id": "mo-043-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -347,7 +360,7 @@
         {
           "id": "mo-045-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -370,7 +383,7 @@
         {
           "id": "mo-047-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -382,7 +395,7 @@
         {
           "id": "mo-049-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -394,7 +407,7 @@
         {
           "id": "mo-051-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -406,7 +419,7 @@
         {
           "id": "mo-053-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -418,7 +431,7 @@
         {
           "id": "mo-055-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -430,7 +443,7 @@
         {
           "id": "mo-057-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -442,7 +455,7 @@
         {
           "id": "mo-059-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -454,7 +467,7 @@
         {
           "id": "mo-061-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -466,7 +479,7 @@
         {
           "id": "mo-063-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -478,7 +491,7 @@
         {
           "id": "mo-065-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -490,7 +503,7 @@
         {
           "id": "mo-067-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -502,7 +515,7 @@
         {
           "id": "mo-069-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -514,7 +527,7 @@
         {
           "id": "mo-071-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -526,7 +539,7 @@
         {
           "id": "mo-073-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -538,7 +551,7 @@
         {
           "id": "mo-075-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -550,7 +563,7 @@
         {
           "id": "mo-077-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -562,7 +575,7 @@
         {
           "id": "mo-079-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -574,7 +587,7 @@
         {
           "id": "mo-081-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -586,7 +599,7 @@
         {
           "id": "mo-083-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -598,7 +611,7 @@
         {
           "id": "mo-085-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -610,7 +623,7 @@
         {
           "id": "mo-087-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -622,7 +635,7 @@
         {
           "id": "mo-089-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -634,7 +647,7 @@
         {
           "id": "mo-091-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -646,7 +659,7 @@
         {
           "id": "mo-093-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -669,7 +682,7 @@
         {
           "id": "mo-095-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -681,7 +694,7 @@
         {
           "id": "mo-097-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -693,7 +706,7 @@
         {
           "id": "mo-099-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -705,7 +718,7 @@
         {
           "id": "mo-101-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -717,7 +730,7 @@
         {
           "id": "mo-103-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -729,7 +742,7 @@
         {
           "id": "mo-105-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -741,7 +754,7 @@
         {
           "id": "mo-107-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -753,7 +766,7 @@
         {
           "id": "mo-109-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -765,7 +778,7 @@
         {
           "id": "mo-111-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -777,7 +790,7 @@
         {
           "id": "mo-113-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -789,7 +802,7 @@
         {
           "id": "mo-115-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -801,7 +814,7 @@
         {
           "id": "mo-117-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -813,7 +826,7 @@
         {
           "id": "mo-119-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -825,7 +838,7 @@
         {
           "id": "mo-121-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -837,7 +850,7 @@
         {
           "id": "mo-123-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -849,7 +862,7 @@
         {
           "id": "mo-125-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -861,7 +874,7 @@
         {
           "id": "mo-127-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -873,7 +886,7 @@
         {
           "id": "mo-129-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -885,7 +898,7 @@
         {
           "id": "mo-131-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -897,7 +910,7 @@
         {
           "id": "mo-133-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -909,7 +922,7 @@
         {
           "id": "mo-135-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -921,7 +934,7 @@
         {
           "id": "mo-137-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -933,7 +946,7 @@
         {
           "id": "mo-139-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -945,7 +958,7 @@
         {
           "id": "mo-141-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -957,7 +970,7 @@
         {
           "id": "mo-143-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -969,7 +982,7 @@
         {
           "id": "mo-145-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -981,7 +994,7 @@
         {
           "id": "mo-147-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -993,7 +1006,7 @@
         {
           "id": "mo-149-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1005,7 +1018,7 @@
         {
           "id": "mo-151-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1017,7 +1030,7 @@
         {
           "id": "mo-153-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1029,7 +1042,7 @@
         {
           "id": "mo-155-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1041,7 +1054,7 @@
         {
           "id": "mo-157-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1053,7 +1066,7 @@
         {
           "id": "mo-159-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1065,7 +1078,7 @@
         {
           "id": "mo-161-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1077,7 +1090,7 @@
         {
           "id": "mo-163-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1100,7 +1113,7 @@
         {
           "id": "mo-165-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1112,7 +1125,7 @@
         {
           "id": "mo-167-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1124,7 +1137,7 @@
         {
           "id": "mo-169-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1136,7 +1149,7 @@
         {
           "id": "mo-171-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1148,7 +1161,7 @@
         {
           "id": "mo-173-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1160,7 +1173,7 @@
         {
           "id": "mo-175-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1172,7 +1185,7 @@
         {
           "id": "mo-177-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1184,7 +1197,7 @@
         {
           "id": "mo-179-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1196,7 +1209,7 @@
         {
           "id": "mo-181-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1208,7 +1221,7 @@
         {
           "id": "mo-183-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1220,7 +1233,7 @@
         {
           "id": "mo-185-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1232,7 +1245,7 @@
         {
           "id": "mo-186-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1244,7 +1257,7 @@
         {
           "id": "mo-187-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1256,7 +1269,7 @@
         {
           "id": "mo-189-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1268,7 +1281,7 @@
         {
           "id": "mo-195-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1280,7 +1293,7 @@
         {
           "id": "mo-197-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1292,7 +1305,7 @@
         {
           "id": "mo-199-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1304,7 +1317,7 @@
         {
           "id": "mo-201-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1316,7 +1329,7 @@
         {
           "id": "mo-203-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1328,7 +1341,7 @@
         {
           "id": "mo-205-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1340,7 +1353,7 @@
         {
           "id": "mo-207-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1352,7 +1365,7 @@
         {
           "id": "mo-209-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1364,7 +1377,7 @@
         {
           "id": "mo-211-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1376,7 +1389,7 @@
         {
           "id": "mo-213-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1388,7 +1401,7 @@
         {
           "id": "mo-215-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1400,7 +1413,7 @@
         {
           "id": "mo-217-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1412,7 +1425,7 @@
         {
           "id": "mo-219-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1424,7 +1437,7 @@
         {
           "id": "mo-221-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1436,7 +1449,7 @@
         {
           "id": "mo-223-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1448,7 +1461,7 @@
         {
           "id": "mo-225-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1460,7 +1473,7 @@
         {
           "id": "mo-227-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1472,7 +1485,7 @@
         {
           "id": "mo-229-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     },
@@ -1495,7 +1508,7 @@
         {
           "id": "mo-510-remainder",
           "levyKeys": [],
-          "noLevySource": "p4-mw-mo-kc"
+          "noLevySource": "p4-mw-mo-local"
         }
       ]
     }

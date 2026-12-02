@@ -67,7 +67,15 @@ incomeTax:
                 status: available
                 value: 11480
                 unit: USD/year
-                evidence: *a2
+                evidence:
+                  sources:
+                    - p4-mw-ks-exemption
+                    - p4-mw-ks-estimated
+                  vintage: 2026; 2025
+                  basis: derived
+                  estimated: true
+                  derivation: "Derived total: $9,160 ordinary personal exemption plus enacted $2,320 head-of-household addition
+                    = $11,480."
               married-filing-jointly:
                 status: available
                 value: 18320
@@ -99,6 +107,7 @@ incomeTax:
             evidence: &a3
               sources:
                 - p4-mw-ks-instructions
+                - p4-mw-r1-ks-faq
               vintage: "2025"
               basis: carry-forward
               estimated: true
@@ -107,6 +116,33 @@ incomeTax:
             income and general sales taxes excluded.
           itemized-rule: Use eligible supported expenses under Kansas Schedule A, excluding pretax-paid medical
             expenses; choose larger permitted deduction. Separate spouses must use same election.
+          newborn-additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2025"
+              basis: derived
+              estimated: true
+              derivation: Enacted Kansas K.S.A.79-32,121 amendments apply to 2026; extra exemption for dependent born during
+                taxable year.
+          newborn-rule: For a qualifying dependent with age=0, add newborn exemption in addition to ordinary dependent
+            exemption; age zero establishes birth in 2026. Stillbirth requires separate certification and is
+            collected as deferred, not inferred.
+          newborn-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-ks-exemption
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract age at year end of zero identifies a child born during tax year 2026; requires otherwise
+                qualifying dependent.
   schedule:
     status: available
     programs:
@@ -292,7 +328,126 @@ incomeTax:
             unit: fraction
             evidence: *a3
           refundable: true
-          eligibility: Full-year resident, eligible federal EITC; common case assumes valid SSNs for all listed persons.
+          eligibility: Federal EITC plus Kansas valid-SSN rule for taxpayer, spouse and every dependent listed on the
+            return. Any listed ITIN dependent disqualifies the entire Kansas EITC, even if another SSN child
+            qualifies federally. Do not filter only federally counted EITC children.
+          all-listed-persons-require-eligible-ssn: true
+      - id: ks-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-ks-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-allowed-credit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a4
+          refundable: false
+          eligibility: Kansas resident direct child/dependent-care credit; enacted 50% rate applies from 2024, not
+            obsolete 25% rate.
+      - id: ks-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-ks-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-before-liability-limit-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a5
+          special-needs-or-state-custody-addition:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          eligibility: Kansas resident; federal adoption credit without regard to federal section 23(c) liability
+            limitation. Additional credit for special-needs child or child in Secretary custody.
+      - id: ks-stillbirth-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2025"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a6
+          eligibility: Enacted dependent exemption for certified stillbirth in taxable year; cannot infer from age-zero
+            living dependent; deduction-stage relief retained here as deferred inventory.
+      - id: ks-disabled-veteran-exemption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-ks-exemption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          additional-exemption:
+            status: available
+            value: 2320
+            unit: USD/year
+            evidence: *a7
+          eligibility: Additional deduction-stage exemption for qualifying honorably discharged veteran with permanent
+            service-connected disability compensated at 100 percent rate; deferred certification facts absent
+            from launch household.
   federalSubtraction:
     status: available
     programs:
@@ -328,7 +483,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a8
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -344,7 +499,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a4
+          evidence: *a8
 housingCredits:
   status: available
   programs:
@@ -359,7 +514,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a5
+      evidence: &a9
         sources:
           - p4-mw-ks-instructions
         vintage: "2025"
@@ -372,14 +527,92 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a9
+    - id: ks-homestead-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a10
+        sources:
+          - p4-mw-r1-ks-2026-presentation
+          - p4-mw-r1-ks-refunds
+        vintage: 2026; 2025
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 44431
+          unit: USD/year
+          evidence: *a10
+        maximum:
+          status: available
+          value: 700
+          unit: USD/year
+          evidence: *a10
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a10
+        refundable: true
+        eligibility: "DOR 2026 conference published ceiling; 2025 nonindexed eligibility mechanics: full-year resident
+          owner, age 55+, qualifying disability/veteran/surviving spouse, or dependent under 18 all year.
+          Refund percentage requires statutory household-income table; no renters."
+    - id: ks-safesr-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: *a10
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        income-ceiling:
+          status: available
+          value: 25968
+          unit: USD/year
+          evidence: *a10
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a10
+        property-value-ceiling:
+          status: available
+          value: 350000
+          unit: USD/year
+          evidence: *a10
+        tax-refund-rate:
+          status: available
+          value: 0.75
+          unit: fraction
+          evidence: *a10
+        refundable: true
+        eligibility: DOR 2026 conference published ceiling; timely paid principal-home property tax; full-year
+          resident; mutually exclusive with homestead refund.
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a6
+    evidence: &a11
       sources:
         - p4-mw-ks-faq
       vintage: "2026"
@@ -389,12 +622,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a11
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a11
 sales:
   stateRate:
     status: available
@@ -430,7 +663,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a7
+    evidence: &a12
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.065. No current combined-rate substitution.
@@ -440,7 +673,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a7
+      evidence: *a12
       status: available
       unit: fraction
       value: 0.065
@@ -1020,7 +1253,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a8
+    evidence: &a13
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -1031,17 +1264,17 @@ housing:
     unit: USD/year
     value: 3018555000
   aggregateOwnerValue:
-    evidence: *a8
+    evidence: *a13
     status: available
     unit: USD
     value: 244960807700
   medianOwnerValue:
-    evidence: *a8
+    evidence: *a13
     status: available
     unit: USD
     value: 252600
   monthlyGrossRent:
-    evidence: *a8
+    evidence: *a13
     status: available
     unit: USD/month
     value: 1134

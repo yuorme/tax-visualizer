@@ -195,6 +195,108 @@ incomeTax:
           refundable: true
           per-child: false
           eligibility: At least one qualifying child under the age limit; one credit per return, not per child.
+      - id: il-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a3
+          sources:
+            - p4-mw-il-instructions
+            - p4-mw-il-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a3
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: il-education-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-il-education
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a4
+          expense-floor:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a4
+          maximum:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a4
+          eligibility: "Qualified Illinois K-12 dependent education expenses above floor. Apply statutory federal-AGI
+            exclusion: $250,000 nonjoint/$500,000 joint; full-time pupil under age 21. Exclude reimbursed
+            expenses."
+      - id: il-volunteer-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-il-volunteer
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a5
+          annual-certificates:
+            status: available
+            value: 10000
+            unit: count
+            evidence: *a5
+          eligibility: Certified volunteer emergency worker; first approved certificates, earned through required
+            service; nonrefundable; applies through tax year 2027.
   federalSubtraction:
     status: available
     programs:
@@ -209,7 +311,7 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a3
+        evidence: &a6
           sources:
             - p4-mw-il-base
           vintage: "2026"
@@ -220,7 +322,7 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a3
+            evidence: *a6
 employeePayroll:
   status: available
   programs:
@@ -235,7 +337,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a7
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -251,7 +353,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a4
+          evidence: *a7
 housingCredits:
   status: available
   programs:
@@ -266,7 +368,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a5
+      evidence: &a8
         sources:
           - p4-mw-il-property
         vintage: "2026"
@@ -277,7 +379,7 @@ housingCredits:
           status: available
           value: 0.05
           unit: fraction
-          evidence: *a5
+          evidence: *a8
         refundable: false
         tenure: owner
         qualifying-tax: Prior-year Illinois principal-residence property tax paid during claim year; annual bill used
@@ -288,22 +390,22 @@ housingCredits:
               status: available
               value: 250000
               unit: USD/year
-              evidence: *a5
+              evidence: *a8
             head-of-household:
               status: available
               value: 250000
               unit: USD/year
-              evidence: *a5
+              evidence: *a8
             married-filing-jointly:
               status: available
               value: 500000
               unit: USD/year
-              evidence: *a5
+              evidence: *a8
             married-filing-separately:
               status: available
               value: 250000
               unit: USD/year
-              evidence: *a5
+              evidence: *a8
         common-case: Full-year eligible Illinois principal residence; estimated bill is an annual paid-tax proxy when
           actual qualifying tax unavailable.
 localIncome:
@@ -312,7 +414,7 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: &a6
+    evidence: &a9
       sources:
         - p4-mw-il-local
       vintage: "2026"
@@ -322,12 +424,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a9
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a9
 sales:
   stateRate:
     status: available
@@ -363,7 +465,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a7
+    evidence: &a10
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.0625. No current combined-rate substitution.
@@ -373,7 +475,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a7
+      evidence: *a10
       status: available
       unit: fraction
       value: 0.0625
@@ -953,7 +1055,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a8
+    evidence: &a11
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -964,17 +1066,17 @@ housing:
     unit: USD/year
     value: 22114331100
   aggregateOwnerValue:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD
     value: 1249437345600
   medianOwnerValue:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD
     value: 294400
   monthlyGrossRent:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD/month
     value: 1419

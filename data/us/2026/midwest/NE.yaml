@@ -458,6 +458,513 @@ incomeTax:
             unit: fraction
             evidence: *a5
           refundable: true
+      - id: ne-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-r1-ne-deferred
+            - p4-mw-ne-credit-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          refundable-agi-through:
+            status: available
+            value: 29000
+            unit: USD/year
+            evidence: *a7
+          full-match-agi-through:
+            status: available
+            value: 22000
+            unit: USD/year
+            evidence: *a7
+          maximum-federal-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a7
+          phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          phaseout-rate-step:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a7
+          nonrefundable-federal-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a7
+          calculation: "AGI <=$29,000: refundable 100% federal tentative section 21 credit, reduced 10 percentage points
+            per $1,000 or fraction over $22,000. AGI >$29,000: nonrefundable 25% federal allowed credit.
+            Nebraska resident qualifying expenses and earned-income limits apply."
+      - id: ne-elder-disabled-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-allowed-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a7
+          refundable: false
+          eligibility: Qualified Nebraska resident eligible for federal elderly/disabled credit.
+      - id: ne-stillbirth-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligibility: Parent of stillborn child in year of stillbirth with required certificate.
+      - id: ne-blighted-residence-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          eligibility: Qualified principal residence purchased in extremely blighted area; ownership/occupancy
+            requirements and certification; carry forward until used.
+      - id: ne-direct-support-professional-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligibility: Certified eligible direct support professional under Intellectual and Development Disability
+            Direct Support Act; employer portion excluded from wage-household estimate.
+      - id: ne-reverse-osmosis-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a7
+          maximum:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligibility: One-time qualified primary-residence reverse-osmosis installation; certification of qualifying
+            location and costs.
+      - id: ne-childcare-parent-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-mw-r1-ne-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          child-age-through:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a8
+          first-income-ceiling:
+            status: available
+            value: 75000
+            unit: USD/year
+            evidence: *a8
+          second-income-ceiling:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence: *a8
+          first-per-child-amount:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a8
+          second-per-child-amount:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a8
+          poverty-rate-exception:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a8
+          annual-program-limit:
+            status: available
+            value: 15000000
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          eligibility: Resident parent/legal guardian claiming dependent, approved licensed/subsidy/public-school
+            program OR household income <=100% federal poverty; DOR application/reserved credit required.
+      - id: ne-family-caregiver-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-mw-r1-ne-caregiver
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a9
+          ordinary-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a9
+          veteran-dementia-maximum:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *a9
+          nonjoint-agi-through-exclusive:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a9
+          joint-agi-through-exclusive:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a9
+          annual-program-limit:
+            status: available
+            value: 1500000
+            unit: USD/year
+            evidence: *a9
+          refundable: false
+          eligibility: Unreimbursed eligible care/support expenses for qualified family member; DOR certificate
+            required; no duplicate benefits.
+      - id: ne-school-readiness-provider-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a10
+          sources:
+            - p4-mw-r1-ne-provider
+            - p4-mw-r1-ne-school-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          per-average-monthly-eligible-child-by-rating:
+            - status: available
+              value: 400
+              unit: USD/year
+              evidence: *a10
+            - status: available
+              value: 600
+              unit: USD/year
+              evidence: *a10
+            - status: available
+              value: 800
+              unit: USD/year
+              evidence: *a10
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *a10
+            - status: available
+              value: 1200
+              unit: USD/year
+              evidence: *a10
+          shared-annual-authorization:
+            status: available
+            value: 7500000
+            unit: USD/year
+            evidence: *a10
+          child-age-through:
+            status: available
+            value: 5
+            unit: years
+            evidence: *a10
+          refundable: false
+          eligibility: Certified subsidized-child program, rating steps 1-5; average monthly qualifying attendance;
+            shared staff/provider authorization and application ordering.
+      - id: ne-school-readiness-staff-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a11
+          sources:
+            - p4-mw-r1-ne-staff
+            - p4-mw-r1-ne-school-law
+            - p4-mw-r1-bls-aug2025
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 staff credit amounts not published on DOR page. Index each 2025 amount by BLS August CPI-U
+            323.976/314.796 under section 77-3605(6), round nearest dollar; final certification/proration can
+            differ.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          per-classification:
+            - status: available
+              value: 2442
+              unit: USD/year
+              evidence: *a11
+            - status: available
+              value: 2761
+              unit: USD/year
+              evidence: *a11
+            - status: available
+              value: 3079
+              unit: USD/year
+              evidence: *a11
+            - status: available
+              value: 3398
+              unit: USD/year
+              evidence: *a11
+            - status: available
+              value: 3716
+              unit: USD/year
+              evidence: *a11
+          minimum-employment-months:
+            status: available
+            value: 6
+            unit: count
+            evidence: *a11
+          shared-annual-authorization:
+            status: available
+            value: 7500000
+            unit: USD/year
+            evidence: *a11
+          refundable: true
+          eligibility: Certified NECPRS level 1-5; staff or qualifying self-employed early-childhood educator; no
+            certificated public-school teaching/administration; DOR certificate and shared authorization
+            required.
+      - id: ne-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a12
+          sources:
+            - p4-mw-r1-ne-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a12
+          refundable: true
+          eligibility: "New for 2026: refundable ten percent of federal adoption credit allowed in the same tax year."
+      - id: ne-emergency-volunteer-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a13
+          sources:
+            - p4-mw-r1-ne-volunteer
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a13
+          refundable: true
+          minimum-service-years:
+            status: available
+            value: 2
+            unit: count
+            evidence: *a13
+          minimum-points-per-year:
+            status: available
+            value: 50
+            unit: count
+            evidence: *a13
+          eligibility: Certified volunteer responder, rescue squad or firefighter; timely annual certification; paid
+            hourly service disqualifies.
+      - id: ne-childcare-contributor-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a14
+          sources:
+            - p4-mw-r1-ne-care-donations
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          ordinary-rate:
+            status: available
+            value: 0.75
+            unit: fraction
+            evidence: *a14
+          enhanced-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a14
+          maximum:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a14
+          annual-authorization:
+            status: available
+            value: 2500000
+            unit: USD/year
+            evidence: *a14
+          refundable: false
+          eligibility: DOR certificate required; full rate for qualifying opportunity-zone program or active subsidy
+            child, otherwise ordinary rate. Exclude federally deducted portion and related-party
+            non-arm-length gifts; carry forward five years.
   federalSubtraction:
     status: available
     programs:
@@ -493,7 +1000,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a7
+      evidence: &a15
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -509,7 +1016,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a7
+          evidence: *a15
 housingCredits:
   status: available
   programs:
@@ -524,7 +1031,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a8
+      evidence: &a16
         sources:
           - p4-mw-ne-ptc
         vintage: "2026"
@@ -551,7 +1058,7 @@ housingCredits:
           status: available
           value: 0
           unit: fraction
-          evidence: *a8
+          evidence: *a16
         excludes: bonded indebtedness, voter override levies, applied bill credits, and property taxes at least five
           years delinquent
 localIncome:
@@ -560,7 +1067,7 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: &a9
+    evidence: &a17
       sources:
         - p4-mw-ne-tax-expenditures
       vintage: "2026"
@@ -573,12 +1080,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a9
+    evidence: *a17
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a9
+    evidence: *a17
 sales:
   stateRate:
     status: available
@@ -614,7 +1121,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a10
+    evidence: &a18
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.055. No current combined-rate substitution.
@@ -624,7 +1131,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a10
+      evidence: *a18
       status: available
       unit: fraction
       value: 0.055
@@ -1204,7 +1711,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a11
+    evidence: &a19
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -1215,17 +1722,17 @@ housing:
     unit: USD/year
     value: 2240566000
   aggregateOwnerValue:
-    evidence: *a11
+    evidence: *a19
     status: available
     unit: USD
     value: 176913024300
   medianOwnerValue:
-    evidence: *a11
+    evidence: *a19
     status: available
     unit: USD
     value: 279200
   monthlyGrossRent:
-    evidence: *a11
+    evidence: *a19
     status: available
     unit: USD/month
     value: 1194

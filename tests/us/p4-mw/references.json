@@ -18,7 +18,7 @@
     { "state": "IA", "taxable": 100000, "tax": 3800 },
     { "state": "IL", "taxable": 100000, "tax": 4950 },
     { "state": "IN", "taxable": 100000, "tax": 2950 },
-    { "state": "KS", "taxable": 100000, "tax": 5492.6 },
+    { "state": "KS", "taxable": 100050, "tax": 5495.39 },
     { "state": "MI", "taxable": 100000, "tax": 4250 },
     { "state": "MN", "taxable": 300000, "tax": 23854.99 },
     { "state": "MO", "taxable": 100000, "tax": 4519.508 },

@@ -247,7 +247,6 @@ incomeTax:
           - single
           - head-of-household
           - married-filing-jointly
-          - married-filing-separately
         evidence:
           sources:
             - p4-mw-mo-eitc
@@ -271,6 +270,315 @@ incomeTax:
             Married filing separately ineligible.
           investment-income-assumption: Zero investment income under wage-only scope; 2026 indexed investment-income
             ceiling not located, so no unsupported indexed amount is invented.
+      - id: mo-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-r1-mo-deferred
+            - p4-mw-mo-book
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: mo-shared-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-mo-shared-care
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a5
+          refundable: false
+          eligibility: Registered taxpayer caring for qualified elderly person to avoid nursing-home placement,
+            statutory Medicaid and care conditions; no carryforward.
+      - id: mo-disabled-access-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-mo-disabled-access
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          full-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a6
+          middle-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a6
+          first-agi-ceiling:
+            status: available
+            value: 30000
+            unit: USD/year
+            evidence: *a6
+          second-agi-ceiling:
+            status: available
+            value: 60000
+            unit: USD/year
+            evidence: *a6
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a6
+          program-limit:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a6
+          refundable: true
+          eligibility: Certified principal-home modifications needed for disabled resident, subject to statewide
+            authorization.
+      - id: mo-public-safety-survivor-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-r1-mo-surviving-spouse
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          eligible-tax-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a7
+          land-acre-count:
+            status: available
+            value: 5
+            unit: count
+            evidence: *a7
+          refundable: true
+          eligibility: Unremarried surviving spouse of qualifying officer killed in duty; eligible homestead property
+            tax; assessor allocation required for excess acreage.
+      - id: mo-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a8
+          sources:
+            - p4-mw-r1-mo-adoption
+            - p4-mw-mi-cpi
+          vintage: 2025; 2026
+          basis: derived
+          estimated: true
+          derivation: 2026 refundable adoption maximum not located; index published 2025 $10,616 cap by official BLS
+            annual CPI-U 321.943/313.689, nearest dollar = $10,895. Replace with DOR certified 2026 limit;
+            total program allocation and adoption expenses remain required.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum-per-child:
+            status: available
+            value: 10895
+            unit: USD/year
+            evidence: *a8
+          refundable: true
+          eligibility: Qualified adoption expenses net of reimbursements/other benefits; certified per-child credit and
+            DOR allocation required.
+      - id: mo-zero-cost-adoption-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a9
+          sources:
+            - p4-mw-r1-mo-changes
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a9
+          annual-authorization:
+            status: available
+            value: 5000000
+            unit: USD/year
+            evidence: *a9
+          eligibility: New 2026 qualified-contribution credit under section 135.315; administered by Treasurer/DSS/DOR;
+            distinct from adoptive-parent expense credit.
+      - id: mo-champion-children-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.7
+            unit: fraction
+            evidence: *a9
+          annual-individual-maximum:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a9
+          annual-program-limit:
+            status: available
+            value: 2500000
+            unit: USD/year
+            evidence: *a9
+          eligibility: Qualified contributions to certified organizations under section 135.341; 2025 enacted increases
+            continue in 2026.
+      - id: mo-homestead-disaster-carryforward-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a9
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          original-claim-maximum:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a9
+          carryforward-years:
+            status: available
+            value: 29
+            unit: count
+            evidence: *a9
+          refundable: false
+          eligibility: 2026 use only of certified credit for qualifying 2025 disaster insurance deductible; not a new
+            2026-deductible credit.
+      - id: mo-food-pantry-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a10
+          sources:
+            - p4-mw-r1-mo-food
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a10
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a10
+          annual-fiscal-authorization:
+            status: available
+            value: 1750000
+            unit: USD/year
+            evidence: *a10
+          refundable: false
+          eligibility: Qualified local food pantry, shelter or soup kitchen donation, federal charitable-deduction
+            addback; apportion if program oversubscribed. Carry forward three years; expires after December
+            31, 2026.
   federalSubtraction:
     status: available
     programs:
@@ -366,7 +674,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a11
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -382,7 +690,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a4
+          evidence: *a11
 housingCredits:
   status: available
   programs:
@@ -397,7 +705,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a5
+      evidence: &a12
         sources:
           - p4-mw-mo-book
         vintage: "2025"
@@ -410,10 +718,90 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a12
+    - id: mo-property-relief-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a13
+        sources:
+          - p4-mw-r1-mo-property-law
+          - p4-mw-r1-mo-changes
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        owner-maximum:
+          status: available
+          value: 1550
+          unit: USD/year
+          evidence: *a13
+        renter-maximum:
+          status: available
+          value: 1055
+          unit: USD/year
+          evidence: *a13
+        single-owner-income-ceiling:
+          status: available
+          value: 42200
+          unit: USD/year
+          evidence: *a13
+        single-other-income-ceiling:
+          status: available
+          value: 38200
+          unit: USD/year
+          evidence: *a13
+        joint-owner-income-ceiling:
+          status: available
+          value: 48000
+          unit: USD/year
+          evidence: *a13
+        joint-other-income-ceiling:
+          status: available
+          value: 41000
+          unit: USD/year
+          evidence: *a13
+        minimum-base-income:
+          status: available
+          value: 14300
+          unit: USD/year
+          evidence: *a13
+        income-step:
+          status: available
+          value: 495
+          unit: USD/year
+          evidence: *a13
+        property-tax-step:
+          status: available
+          value: 25
+          unit: USD/year
+          evidence: *a13
+        income-rate-step:
+          status: available
+          value: 0.000625
+          unit: fraction
+          evidence: *a13
+        maximum-income-rate:
+          status: available
+          value: 0.02
+          unit: fraction
+          evidence: *a13
+        refundable: true
+        eligibility: "Enacted 2026 expansion: qualified elderly/disabled/veteran/surviving spouse household; statutory
+          household income and rent-equivalent definitions, midpoint table and nearest-dollar rounding
+          required. 2027 income-ceiling indexation is not applied to 2026."
 localIncome:
   basicEffectivePercentOfGross:
-    evidence: &a6
+    evidence: &a14
       basis: derived
       derivation: Within each county, preserve current place resident counts and assign county residents minus place
         residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
@@ -426,6 +814,7 @@ localIncome:
       sources:
         - p4-mw-county-2025
         - p4-mw-mo-kc
+        - p4-mw-mo-local
         - p4-mw-mo-stl
         - p4-mw-place-2025
       vintage: 2025; 2026
@@ -448,1779 +837,221 @@ localIncome:
       value: 75000
     residenceAndWork: same-locality
   cityEffectivePercentOfGross:
-    evidence: *a6
+    evidence: *a14
     status: available
     unit: percent
     value: 0.1274792717247204
   countyEffectivePercentOfGross:
-    evidence: *a6
+    evidence: *a14
     status: available
     unit: percent
     value: 0
   population:
     areas:
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-001-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 25684
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-003-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 18241
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-005-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 5175
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-007-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 24528
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-009-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 36200
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-011-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 11795
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-013-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 16512
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-015-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 20536
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-017-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 10646
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-019-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 191746
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-021-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 83540
       - cityAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: USD/year
           value: 0
         id: mo-023-remainder
         levies: []
         residents:
-          evidence: *a6
+          evidence: *a14
           status: available
           unit: count
           value: 41904
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a6
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: &a7
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-025-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 9012
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-027-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 45765
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-029-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 44047
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-031-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 83999
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-033-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 8417
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-035-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 5418
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 750
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-037-38000
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: &a8
-                basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0.
-                  City official current rate carried across 2026, no elective benefit reductions at benchmark.
-                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding.
-                estimated: true
-                sources:
-                  - p4-mw-mo-kc
-                vintage: "2026"
-              status: available
-              unit: USD/year
-              value: 750
-            component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: &a9
-                basis: derived
-                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0.
-                  City official current rate carried across 2026, no elective benefit reductions at benchmark.
-                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
-                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
-                  worksheet for other timing or statutory rounding. Period liability 750 / gross 75000 × 100.
-                estimated: true
-                sources:
-                  - p4-mw-mo-kc
-                vintage: "2026"
-              status: available
-              unit: percent
-              value: 1
-            evidence: *a8
-            id: mo-kansas-city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
-                intercity credit. City official current rate carried across 2026, no elective benefit
-                reductions at benchmark.
-              kind: local-taxable-income
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 99
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-037-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 115760
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-039-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 14888
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-041-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 7377
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-043-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 96725
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-045-remainder
-        levies: []
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 6475
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 750
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-047-38000
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: *a8
-              status: available
-              unit: USD/year
-              value: 750
-            component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a9
-              status: available
-              unit: percent
-              value: 1
-            evidence: *a8
-            id: mo-kansas-city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
-                intercity credit. City official current rate carried across 2026, no elective benefit
-                reductions at benchmark.
-              kind: local-taxable-income
-        residents:
-          evidence: *a7
-          status: available
-          unit: count
-          value: 144263
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a7
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-047-remainder
-        levies: []
-        residents:
-          evidence: &a10
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: count
-          value: 120769
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-049-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 21661
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-051-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 77908
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-053-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 17136
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-055-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 22929
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-057-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 7804
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-059-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 18025
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-061-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 8558
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-063-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 9795
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-065-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 14584
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-067-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 12342
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-069-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 26855
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-071-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 108090
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a10
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-073-remainder
-        levies: []
-        residents:
-          evidence: *a10
-          status: available
-          unit: count
-          value: 14784
-      - cityAnnualTaxAtBenchmark:
-          evidence: &a11
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-075-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 6384
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-077-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 309286
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-079-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 9744
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-081-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 8281
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-083-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 22671
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-085-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 9044
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-087-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 4200
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-089-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 10180
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-091-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 40798
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-093-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 9318
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 750
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-095-38000
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: *a8
-              status: available
-              unit: USD/year
-              value: 750
-            component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a9
-              status: available
-              unit: percent
-              value: 1
-            evidence: *a8
-            id: mo-kansas-city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
-                intercity credit. City official current rate carried across 2026, no elective benefit
-                reductions at benchmark.
-              kind: local-taxable-income
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 320794
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-095-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 412200
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-097-remainder
-        levies: []
-        residents:
-          evidence: *a11
-          status: available
-          unit: count
-          value: 127428
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a11
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: &a12
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-099-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 233132
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-101-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 56670
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-103-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 3728
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-105-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 36943
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-107-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 33531
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-109-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 39401
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-111-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 9879
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-113-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 66676
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-115-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 11815
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-117-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 14708
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-119-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 23992
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-121-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 15190
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-123-remainder
-        levies: []
-        residents:
-          evidence: *a12
-          status: available
-          unit: count
-          value: 12858
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a12
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-125-remainder
-        levies: []
-        residents:
-          evidence: &a13
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: count
-          value: 8397
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-127-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 28525
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-129-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 3404
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-131-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 25817
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-133-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 12003
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-135-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 15428
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-137-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 8959
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-139-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 11590
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-141-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 22418
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-143-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 15086
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-145-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 62263
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-147-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 20174
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-149-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 8709
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a13
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-151-remainder
-        levies: []
-        residents:
-          evidence: *a13
-          status: available
-          unit: count
-          value: 13611
-      - cityAnnualTaxAtBenchmark:
-          evidence: &a14
-            basis: derived
-            derivation: Within each county, preserve current place resident counts and assign county residents minus place
-              residents to the non-place remainder. Use older Census block shares only to split taxing-area
-              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
-              Include verified untaxed areas. Area residents reconcile to county counts and state total
-              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
-              area's period local dollars / gross × 100 by residents / state total. County and city each
-              include their assigned district levies once; Basic is their sum.
-            estimated: true
-            sources:
-              - p4-mw-county-2025
-              - p4-mw-mo-kc
-              - p4-mw-mo-stl
-              - p4-mw-place-2025
-            vintage: 2025; 2026
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-153-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 9172
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-155-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 14465
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-157-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 19093
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-159-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 44254
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-161-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 45247
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-163-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 17955
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 750
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-165-38000
-        levies:
-          - annualTaxAtBenchmark:
-              evidence: *a8
-              status: available
-              unit: USD/year
-              value: 750
-            component: city
-            effective:
-              from: 2026-01-01
-              through: 2026-12-31
-            effectivePercentOfGross:
-              evidence: *a9
-              status: available
-              unit: percent
-              value: 1
-            evidence: *a8
-            id: mo-kansas-city
-            onlyAboveBenchmark: false
-            statutoryBase:
-              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
-                intercity credit. City official current rate carried across 2026, no elective benefit
-                reductions at benchmark.
-              kind: local-taxable-income
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 56064
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-165-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 58336
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-167-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 33604
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-169-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 54442
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-171-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 4546
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-173-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 10444
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a14
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-175-remainder
-        levies: []
-        residents:
-          evidence: *a14
-          status: available
-          unit: count
-          value: 24513
       - cityAnnualTaxAtBenchmark:
           evidence: *a14
           status: available
@@ -2240,19 +1071,20 @@ localIncome:
             sources:
               - p4-mw-county-2025
               - p4-mw-mo-kc
+              - p4-mw-mo-local
               - p4-mw-mo-stl
               - p4-mw-place-2025
             vintage: 2025; 2026
           status: available
           unit: USD/year
           value: 0
-        id: mo-177-remainder
+        id: mo-025-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 23398
+          value: 9012
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2263,13 +1095,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-179-remainder
+        id: mo-027-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 5992
+          value: 45765
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2280,13 +1112,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-181-remainder
+        id: mo-029-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 10717
+          value: 44047
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2297,13 +1129,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-183-remainder
+        id: mo-031-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 426499
+          value: 83999
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2314,13 +1146,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-185-remainder
+        id: mo-033-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 9976
+          value: 8417
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2331,13 +1163,72 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-186-remainder
+        id: mo-035-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 18689
+          value: 5418
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 750
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-037-38000
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: &a16
+                basis: derived
+                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0.
+                  City official current rate carried across 2026, no elective benefit reductions at benchmark.
+                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
+                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
+                  worksheet for other timing or statutory rounding.
+                estimated: true
+                sources:
+                  - p4-mw-mo-kc
+                vintage: "2026"
+              status: available
+              unit: USD/year
+              value: 750
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: &a17
+                basis: derived
+                derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0.
+                  City official current rate carried across 2026, no elective benefit reductions at benchmark.
+                  Base 75000; marginal brackets [{"from":0,"rateFraction":0.01}]; add annual fixed 0, subtract
+                  nonrefundable credit 0, floor at zero; multiply 365/365 for uniform benchmark wages. Use a
+                  worksheet for other timing or statutory rounding. Period liability 750 / gross 75000 × 100.
+                estimated: true
+                sources:
+                  - p4-mw-mo-kc
+                vintage: "2026"
+              status: available
+              unit: percent
+              value: 1
+            evidence: *a16
+            id: mo-kansas-city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
+                intercity credit. City official current rate carried across 2026, no elective benefit
+                reductions at benchmark.
+              kind: local-taxable-income
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 99
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2348,13 +1239,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-187-remainder
+        id: mo-037-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 67809
+          value: 115760
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2365,13 +1256,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-189-remainder
+        id: mo-039-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 990911
+          value: 14888
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2382,13 +1273,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-195-remainder
+        id: mo-041-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 23265
+          value: 7377
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2399,13 +1290,13 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-197-remainder
+        id: mo-043-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 4140
+          value: 96725
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2416,13 +1307,52 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-199-remainder
+        id: mo-045-remainder
         levies: []
         residents:
           evidence: *a15
           status: available
           unit: count
-          value: 4796
+          value: 6475
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 750
+        countyAnnualTaxAtBenchmark:
+          evidence: *a15
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-047-38000
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *a16
+              status: available
+              unit: USD/year
+              value: 750
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a17
+              status: available
+              unit: percent
+              value: 1
+            evidence: *a16
+            id: mo-kansas-city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
+                intercity credit. City official current rate carried across 2026, no elective benefit
+                reductions at benchmark.
+              kind: local-taxable-income
+        residents:
+          evidence: *a15
+          status: available
+          unit: count
+          value: 144263
       - cityAnnualTaxAtBenchmark:
           evidence: *a15
           status: available
@@ -2433,44 +1363,10 @@ localIncome:
           status: available
           unit: USD/year
           value: 0
-        id: mo-201-remainder
+        id: mo-047-remainder
         levies: []
         residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 37975
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-203-remainder
-        levies: []
-        residents:
-          evidence: *a15
-          status: available
-          unit: count
-          value: 7285
-      - cityAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        countyAnnualTaxAtBenchmark:
-          evidence: *a15
-          status: available
-          unit: USD/year
-          value: 0
-        id: mo-205-remainder
-        levies: []
-        residents:
-          evidence: &a16
+          evidence: &a18
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2483,6 +1379,1507 @@ localIncome:
             sources:
               - p4-mw-county-2025
               - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 120769
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-049-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 21661
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-051-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 77908
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-053-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 17136
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-055-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 22929
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-057-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 7804
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-059-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 18025
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-061-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 8558
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-063-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 9795
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-065-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 14584
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-067-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 12342
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-069-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 26855
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-071-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 108090
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a18
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-073-remainder
+        levies: []
+        residents:
+          evidence: *a18
+          status: available
+          unit: count
+          value: 14784
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a19
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-075-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 6384
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-077-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 309286
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-079-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 9744
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-081-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 8281
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-083-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 22671
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-085-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 9044
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-087-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 4200
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-089-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 10180
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-091-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 40798
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-093-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 9318
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 750
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-095-38000
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *a16
+              status: available
+              unit: USD/year
+              value: 750
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a17
+              status: available
+              unit: percent
+              value: 1
+            evidence: *a16
+            id: mo-kansas-city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
+                intercity credit. City official current rate carried across 2026, no elective benefit
+                reductions at benchmark.
+              kind: local-taxable-income
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 320794
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-095-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 412200
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-097-remainder
+        levies: []
+        residents:
+          evidence: *a19
+          status: available
+          unit: count
+          value: 127428
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a19
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a20
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-099-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 233132
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-101-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 56670
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-103-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 3728
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-105-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 36943
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-107-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 33531
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-109-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 39401
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-111-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 9879
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-113-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 66676
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-115-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 11815
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-117-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 14708
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-119-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 23992
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-121-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 15190
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-123-remainder
+        levies: []
+        residents:
+          evidence: *a20
+          status: available
+          unit: count
+          value: 12858
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a20
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-125-remainder
+        levies: []
+        residents:
+          evidence: &a21
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: count
+          value: 8397
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-127-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 28525
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-129-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 3404
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-131-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 25817
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-133-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 12003
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-135-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 15428
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-137-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 8959
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-139-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 11590
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-141-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 22418
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-143-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 15086
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-145-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 62263
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-147-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 20174
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-149-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 8709
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a21
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-151-remainder
+        levies: []
+        residents:
+          evidence: *a21
+          status: available
+          unit: count
+          value: 13611
+      - cityAnnualTaxAtBenchmark:
+          evidence: &a22
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-153-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 9172
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-155-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 14465
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-157-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 19093
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-159-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 44254
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-161-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 45247
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-163-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 17955
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 750
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-165-38000
+        levies:
+          - annualTaxAtBenchmark:
+              evidence: *a16
+              status: available
+              unit: USD/year
+              value: 750
+            component: city
+            effective:
+              from: 2026-01-01
+              through: 2026-12-31
+            effectivePercentOfGross:
+              evidence: *a17
+              status: available
+              unit: percent
+              value: 1
+            evidence: *a16
+            id: mo-kansas-city
+            onlyAboveBenchmark: false
+            statutoryBase:
+              definition: Resident wages less 0 ordinary personal exemption; benchmark lives and works in this city, so no
+                intercity credit. City official current rate carried across 2026, no elective benefit
+                reductions at benchmark.
+              kind: local-taxable-income
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 56064
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-165-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 58336
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-167-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 33604
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-169-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 54442
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-171-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 4546
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-173-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 10444
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-175-remainder
+        levies: []
+        residents:
+          evidence: *a22
+          status: available
+          unit: count
+          value: 24513
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a22
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: &a23
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
+              - p4-mw-mo-stl
+              - p4-mw-place-2025
+            vintage: 2025; 2026
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-177-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 23398
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-179-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 5992
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-181-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 10717
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-183-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 426499
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-185-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 9976
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-186-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 18689
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-187-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 67809
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-189-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 990911
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-195-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 23265
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-197-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 4140
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-199-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 4796
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-201-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 37975
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-203-remainder
+        levies: []
+        residents:
+          evidence: *a23
+          status: available
+          unit: count
+          value: 7285
+      - cityAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        countyAnnualTaxAtBenchmark:
+          evidence: *a23
+          status: available
+          unit: USD/year
+          value: 0
+        id: mo-205-remainder
+        levies: []
+        residents:
+          evidence: &a24
+            basis: derived
+            derivation: Within each county, preserve current place resident counts and assign county residents minus place
+              residents to the non-place remainder. Use older Census block shares only to split taxing-area
+              overlaps within each place or remainder, using integer largest remainders (ties by area ID).
+              Include verified untaxed areas. Area residents reconcile to county counts and state total
+              6270541. At single-worker gross 75000, no dependents, same residence/work locality, weight each
+              area's period local dollars / gross × 100 by residents / state total. County and city each
+              include their assigned district levies once; Basic is their sum.
+            estimated: true
+            sources:
+              - p4-mw-county-2025
+              - p4-mw-mo-kc
+              - p4-mw-mo-local
               - p4-mw-mo-stl
               - p4-mw-place-2025
             vintage: 2025; 2026
@@ -2490,223 +2887,223 @@ localIncome:
           unit: count
           value: 5870
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-207-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 28284
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-209-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 32503
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-211-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 5738
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-213-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 57001
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-215-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 25994
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-217-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 19946
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-219-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 39016
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-221-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 23810
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-223-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 10782
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-225-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 43054
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-227-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 1914
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-229-remainder
         levies: []
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 19671
       - cityAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 750
         countyAnnualTaxAtBenchmark:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         id: mo-510-65000
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a17
+              evidence: &a25
                 basis: derived
                 derivation: Single worker $75,000 gross, no deferrals or premiums/dependents; subtract personal exemption 0.
                   City official current rate carried across 2026; resident/workplace same city, no intercity
@@ -2742,7 +3139,7 @@ localIncome:
               status: available
               unit: percent
               value: 1
-            evidence: *a17
+            evidence: *a25
             id: mo-st-louis
             onlyAboveBenchmark: false
             statutoryBase:
@@ -2751,12 +3148,12 @@ localIncome:
                 city, no intercity credit.
               kind: local-taxable-income
         residents:
-          evidence: *a16
+          evidence: *a24
           status: available
           unit: count
           value: 278144
       - cityAnnualTaxAtBenchmark:
-          evidence: &a18
+          evidence: &a26
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2769,6 +3166,7 @@ localIncome:
             sources:
               - p4-mw-county-2025
               - p4-mw-mo-kc
+              - p4-mw-mo-local
               - p4-mw-mo-stl
               - p4-mw-place-2025
             vintage: 2025; 2026
@@ -2776,14 +3174,14 @@ localIncome:
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a18
+          evidence: *a26
           status: available
           unit: USD/year
           value: 0
         id: mo-510-remainder
         levies: []
         residents:
-          evidence: *a18
+          evidence: *a26
           status: available
           unit: count
           value: 0
@@ -2834,7 +3232,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a19
+    evidence: &a27
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.042300000000000004. No current combined-rate substitution.
@@ -2844,7 +3242,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a19
+      evidence: *a27
       status: available
       unit: fraction
       value: 0.042300000000000004
@@ -3424,7 +3822,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a20
+    evidence: &a28
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -3435,17 +3833,17 @@ housing:
     unit: USD/year
     value: 4786695300
   aggregateOwnerValue:
-    evidence: *a20
+    evidence: *a28
     status: available
     unit: USD
     value: 581273749900
   medianOwnerValue:
-    evidence: *a20
+    evidence: *a28
     status: available
     unit: USD
     value: 271400
   monthlyGrossRent:
-    evidence: *a20
+    evidence: *a28
     status: available
     unit: USD/month
     value: 1142

@@ -264,6 +264,263 @@ incomeTax:
             evidence: *a5
           refundable: false
           ordering: After exemption and joint filing credits; capped at remaining state liability.
+      - id: oh-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-oh-credits
+            - p4-mw-r1-oh-credit-tables
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Published 2026 vendor final-draft parameters; not enacted projections. Replace if final forms
+            change.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          full-rate-income-through-exclusive:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a6
+          income-through-exclusive:
+            status: available
+            value: 40000
+            unit: USD/year
+            evidence: *a6
+          low-income-federal-tentative-rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a6
+          middle-income-federal-allowed-rate:
+            status: available
+            value: 0.25
+            unit: fraction
+            evidence: *a6
+          refundable: false
+          calculation: "MAGI below $20,000: federal Form 2441 line 9c (before federal tax limit). MAGI $20,000 through
+            $39,999: 25% of federal Form 2441 line 11 (allowed credit). At $40,000 no credit."
+      - id: oh-senior-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 50
+            unit: USD/year
+            evidence: *a6
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a6
+          income-less-exemptions-through-exclusive:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: One amount per return; unavailable after election of lump-sum distribution credit.
+      - id: oh-retirement-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-less-exemptions-through-exclusive:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence: *a6
+          retirement-income-through:
+            - status: available
+              value: 500
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 1500
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 5000
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 8000
+              unit: USD/year
+              evidence: *a6
+          amounts:
+            - status: available
+              value: 0
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 25
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 50
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 80
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 130
+              unit: USD/year
+              evidence: *a6
+            - status: available
+              value: 200
+              unit: USD/year
+              evidence: *a6
+          refundable: false
+          eligibility: Qualifying retirement income included in Ohio AGI; excludes Social Security, rollovers and
+            already subtracted distributions; unavailable after lump-sum retirement credit election.
+      - id: oh-displaced-worker-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a6
+          per-worker-two-year-maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Qualified unreimbursed job training within twelve months of involuntary displacement; subtract
+            prior-year claim.
+      - id: oh-home-school-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          per-student-maximum:
+            status: available
+            value: 250
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Qualified home education expenses and superintendent excusal/notification; not in-school tuition.
+      - id: oh-scholarship-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          maximum-per-spouse:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a6
+          joint-maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Qualified scholarship granting organization contribution; cannot duplicate deduction or
+            another-year claim.
+      - id: oh-nonchartered-school-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-agi-boundary:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a6
+          low-income-maximum:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence: *a6
+          other-maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Lesser of qualified nonchartered nonpublic-school tuition paid and applicable per-return cap.
   federalSubtraction:
     status: available
     programs:
@@ -278,7 +535,7 @@ incomeTax:
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
-        evidence: &a6
+        evidence: &a7
           sources:
             - p4-mw-oh-book
           vintage: "2025"
@@ -291,7 +548,7 @@ incomeTax:
             status: available
             value: 0
             unit: USD/year
-            evidence: *a6
+            evidence: *a7
 employeePayroll:
   status: available
   programs:
@@ -306,7 +563,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a7
+      evidence: &a8
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -322,7 +579,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a7
+          evidence: *a8
 housingCredits:
   status: available
   programs:
@@ -337,7 +594,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a8
+      evidence: &a9
         sources:
           - p4-mw-oh-book
         vintage: "2025"
@@ -350,7 +607,7 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a8
+          evidence: *a9
 localIncome:
   status: missing
   reason: "Ohio local income is owned by #420; merge its local supplement."
@@ -389,7 +646,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a9
+    evidence: &a10
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.0575. No current combined-rate substitution.
@@ -399,7 +656,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a9
+      evidence: *a10
       status: available
       unit: fraction
       value: 0.0575
@@ -979,7 +1236,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a10
+    evidence: &a11
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -990,17 +1247,17 @@ housing:
     unit: USD/year
     value: 12713631600
   aggregateOwnerValue:
-    evidence: *a10
+    evidence: *a11
     status: available
     unit: USD
     value: 1020371330700
   medianOwnerValue:
-    evidence: *a10
+    evidence: *a11
     status: available
     unit: USD
     value: 254100
   monthlyGrossRent:
-    evidence: *a10
+    evidence: *a11
     status: available
     unit: USD/month
     value: 1155

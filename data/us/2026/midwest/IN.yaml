@@ -53,10 +53,13 @@ incomeTax:
             value: 1500
             unit: USD/year
             evidence: *a1
-          first-time-child-assumption: No first-time Indiana claim; prior-claim/adoption facts are absent. Ordinary
-            dependent exemption applies; special adopted-child treatment excluded by common-case assumption.
-          child-eligibility: Own or spouse child, stepchild or foster child under 19, or student under 24; federal
-            dependent. Other dependents receive only the basic dependent exemption.
+          first-time-child-assumption: Age-zero qualifying child establishes birth in the current tax year, so replace
+            ordinary $1,500 qualifying-child additional amount with first-year $3,000 amount, in addition to
+            basic $1,000 dependent exemption. For older children, do not infer first-time claiming or adoption
+            from age alone.
+          child-eligibility: Own/spouse child, stepchild or foster child under 19, or under 24 with supplied
+            fullTimeStudent=true; use supplied status, not an enrollment assumption. Other dependents receive
+            basic exemption.
           renter-deduction-cap:
             status: available
             value: 3000
@@ -82,6 +85,38 @@ incomeTax:
           housing-eligibility: Indiana principal residence subject to property tax; lesser of qualifying annual payment
             and cap. Owner deduction disallowed when claiming Lake County residential credit. Assume private
             taxable rental; gross rent is an estimated qualifying-rent proxy.
+          first-year-child-total-exemption:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: &a3
+              sources:
+                - p4-mw-in-deductions
+              vintage: "2026"
+              basis: published
+              estimated: false
+          newborn-age:
+            status: available
+            value: 0
+            unit: years
+            evidence:
+              sources:
+                - p4-mw-in-deductions
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Contract age at year end of zero identifies a child born during tax year 2026; requires otherwise
+                qualifying dependent.
+          student-status-required-from-age:
+            status: available
+            value: 19
+            unit: years
+            evidence: *a3
+          student-status-required-through-age:
+            status: available
+            value: 23
+            unit: years
+            evidence: *a3
   schedule:
     status: available
     programs:
@@ -133,6 +168,287 @@ incomeTax:
             evidence: *a2
           refundable: true
           eligibility: Federal EITC; full-year Indiana resident.
+      - id: in-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-in-book
+            - p4-mw-r1-in-credits
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: in-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-in-adoption
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a5
+          per-child-maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a5
+          refundable: true
+          eligibility: Indiana resident claiming federal adoption credit; include allowed federal refundable amount;
+            apply per-child lifetime accounting for federal carryovers.
+      - id: in-529-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-in-529
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a6
+          maximum:
+            status: available
+            value: 1500
+            unit: USD/year
+            evidence: *a6
+          separate-maximum:
+            status: available
+            value: 750
+            unit: USD/year
+            evidence: *a6
+          refundable: false
+          eligibility: Qualifying contribution to Indiana529, with recapture for nonqualified withdrawals.
+      - id: in-elderly-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a7
+          sources:
+            - p4-mw-in-book
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: Final 2025 resident instructions carried to 2026 for nonindexed personal credits pending 2026
+            resident book; no retirement, disability, education account or Lake County claim assumed at
+            launch.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a7
+          refundable: true
+          income-through-exclusive:
+            - status: available
+              value: 1000
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 3000
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 10000
+              unit: USD/year
+              evidence: *a7
+          joint-both-elderly:
+            - status: available
+              value: 140
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 90
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 80
+              unit: USD/year
+              evidence: *a7
+          one-elderly:
+            - status: available
+              value: 100
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 50
+              unit: USD/year
+              evidence: *a7
+            - status: available
+              value: 40
+              unit: USD/year
+              evidence: *a7
+          eligibility: "Unified elderly credit: resident at least six months, cannot be claimed as a dependent; use
+            both-elderly table only for qualifying joint filers."
+      - id: in-able-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a7
+          maximum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a7
+          refundable: false
+          eligibility: Qualifying Indiana ABLE contribution, subject to account and recapture rules.
+      - id: in-college-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a7
+          single-maximum:
+            status: available
+            value: 100
+            unit: USD/year
+            evidence: *a7
+          joint-maximum:
+            status: available
+            value: 200
+            unit: USD/year
+            evidence: *a7
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a7
+          refundable: false
+          eligibility: Contribution to qualifying Indiana college; lesser of contribution match, dollar maximum and half
+            state tax.
+      - id: in-lake-county-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a7
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          income-ceiling:
+            status: available
+            value: 18600
+            unit: USD/year
+            evidence: *a7
+          separate-income-ceiling:
+            status: available
+            value: 9300
+            unit: USD/year
+            evidence: *a7
+          full-credit-income-through:
+            status: available
+            value: 9300
+            unit: USD/year
+            evidence: *a7
+          maximum:
+            status: available
+            value: 300
+            unit: USD/year
+            evidence: *a7
+          separate-maximum:
+            status: available
+            value: 150
+            unit: USD/year
+            evidence: *a7
+          refundable: true
+          eligibility: Lake County resident, taxable principal-home property paid, cannot claim duplicate property-tax
+            deduction. Above half the income ceiling, multiply property tax by (ceiling minus Indiana
+            AGI)/half-ceiling, capped at maximum.
   federalSubtraction:
     status: available
     programs:
@@ -168,7 +484,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a3
+      evidence: &a8
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -183,7 +499,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a3
+          evidence: *a8
 housingCredits:
   status: available
   programs:
@@ -207,7 +523,7 @@ housingCredits:
           evidence: *a2
 localIncome:
   basicEffectivePercentOfGross:
-    evidence: &a4
+    evidence: &a9
       basis: derived
       derivation: Within each county, preserve current place resident counts and assign county residents minus place
         residents to the non-place remainder. Use older Census block shares only to split taxing-area overlaps
@@ -241,31 +557,31 @@ localIncome:
       value: 75000
     residenceAndWork: same-locality
   cityEffectivePercentOfGross:
-    evidence: *a4
+    evidence: *a9
     status: available
     unit: percent
     value: 0
   countyEffectivePercentOfGross:
-    evidence: *a4
+    evidence: *a9
     status: available
     unit: percent
     value: 1.7302495619360085
   population:
     areas:
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1184
         id: in-area-001
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a5
+              evidence: &a10
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -299,31 +615,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.5786666666666667
-            evidence: *a5
+            evidence: *a10
             id: in-county-001
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 36650
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1176.6000000000001
         id: in-area-003
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a6
+              evidence: &a11
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -357,31 +673,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.5688
-            evidence: *a6
+            evidence: *a11
             id: in-county-003
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 402329
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1295.0000000000002
         id: in-area-005
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a7
+              evidence: &a12
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -400,7 +716,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a51
+              evidence: &a56
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -415,31 +731,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.726666666666667
-            evidence: *a7
+            evidence: *a12
             id: in-county-005
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 85729
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1324.6
         id: in-area-007
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a8
+              evidence: &a13
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -473,31 +789,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.766133333333333
-            evidence: *a8
+            evidence: *a13
             id: in-county-007
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 8883
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1850
         id: in-area-009
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a9
+              evidence: &a14
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -516,7 +832,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a44
+              evidence: &a49
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -531,31 +847,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.466666666666667
-            evidence: *a9
+            evidence: *a14
             id: in-county-009
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 11730
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1259.865205479452
         id: in-area-011
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a10
+              evidence: &a15
                 basis: derived
                 derivation: Single wage worker $75,000 gross minus $1,000 ordinary personal exemption. Official State Budget
                   Agency CY2026 certified local-income report confirms Boone 1.7000 percent before October 1;
@@ -593,14 +909,14 @@ localIncome:
               status: available
               unit: percent
               value: 1.2545534246575343
-            evidence: *a10
+            evidence: *a15
             id: in-county-011
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
           - annualTaxAtBenchmark:
-              evidence: &a11
+              evidence: &a16
                 basis: derived
                 derivation: Single wage worker $75,000 gross minus $1,000 personal exemption. DOR October 2026 rate 1.71
                   percent applies October 1 through December 31. Uniform wages prorated for period. Base
@@ -634,31 +950,31 @@ localIncome:
               status: available
               unit: percent
               value: 0.42526684931506853
-            evidence: *a11
+            evidence: *a16
             id: in-county-011
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 80689
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1867.3159999999998
         id: in-area-013
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a12
+              evidence: &a17
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -692,31 +1008,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.4897546666666663
-            evidence: *a12
+            evidence: *a17
             id: in-county-013
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 15777
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1830.2420000000002
         id: in-area-015
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a13
+              evidence: &a18
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -750,31 +1066,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.440322666666667
-            evidence: *a13
+            evidence: *a18
             id: in-county-015
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 20655
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 2183
         id: in-area-017
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a14
+              evidence: &a19
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -808,31 +1124,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.9106666666666667
-            evidence: *a14
+            evidence: *a19
             id: in-county-017
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 37836
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1480
         id: in-area-019
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a15
+              evidence: &a20
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -851,7 +1167,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a26
+              evidence: &a31
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -866,31 +1182,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.9733333333333332
-            evidence: *a15
+            evidence: *a20
             id: in-county-019
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 130451
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1739
         id: in-area-021
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a16
+              evidence: &a21
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -909,7 +1225,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a35
+              evidence: &a40
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -924,31 +1240,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.3186666666666667
-            evidence: *a16
+            evidence: *a21
             id: in-county-021
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 26410
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 1961
         id: in-area-023
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a17
+              evidence: &a22
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -967,7 +1283,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a58
+              evidence: &a63
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -982,24 +1298,24 @@ localIncome:
               status: available
               unit: percent
               value: 2.6146666666666665
-            evidence: *a17
+            evidence: *a22
             id: in-county-023
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: count
           value: 33322
       - cityAnnualTaxAtBenchmark:
-          evidence: *a4
+          evidence: *a9
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: &a19
+          evidence: &a24
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1020,7 +1336,7 @@ localIncome:
         id: in-area-025
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a18
+              evidence: &a23
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1039,7 +1355,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a49
+              evidence: &a54
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1054,31 +1370,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.628
-            evidence: *a18
+            evidence: *a23
             id: in-county-025
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 10509
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1110
         id: in-area-027
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a20
+              evidence: &a25
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1097,7 +1413,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a24
+              evidence: &a29
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1112,31 +1428,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.48
-            evidence: *a20
+            evidence: *a25
             id: in-county-027
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 34209
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1036
         id: in-area-029
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a21
+              evidence: &a26
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1155,7 +1471,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a47
+              evidence: &a52
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1170,31 +1486,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.3813333333333333
-            evidence: *a21
+            evidence: *a26
             id: in-county-029
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 51609
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1813
         id: in-area-031
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a22
+              evidence: &a27
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1228,31 +1544,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.4173333333333336
-            evidence: *a22
+            evidence: *a27
             id: in-county-031
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 26576
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1576.2
         id: in-area-033
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a23
+              evidence: &a28
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1286,31 +1602,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.1016
-            evidence: *a23
+            evidence: *a28
             id: in-county-033
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 44535
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1110
         id: in-area-035
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a20
+              evidence: *a25
               status: available
               unit: USD/year
               value: 1110
@@ -1319,35 +1635,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a24
+              evidence: *a29
               status: available
               unit: percent
               value: 1.48
-            evidence: *a20
+            evidence: *a25
             id: in-county-035
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 113106
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 888
         id: in-area-037
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a25
+              evidence: &a30
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1366,7 +1682,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a60
+              evidence: &a65
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1381,31 +1697,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.184
-            evidence: *a25
+            evidence: *a30
             id: in-county-037
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 44016
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1480
         id: in-area-039
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a15
+              evidence: *a20
               status: available
               unit: USD/year
               value: 1480
@@ -1414,35 +1730,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a26
+              evidence: *a31
               status: available
               unit: percent
               value: 1.9733333333333332
-            evidence: *a15
+            evidence: *a20
             id: in-county-039
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 208774
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 2086.7999999999997
         id: in-area-041
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a27
+              evidence: &a32
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1476,31 +1792,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.7824
-            evidence: *a27
+            evidence: *a32
             id: in-county-041
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 23533
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1398.6
         id: in-area-043
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a28
+              evidence: &a33
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1534,31 +1850,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.8647999999999998
-            evidence: *a28
+            evidence: *a33
             id: in-county-043
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 82153
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1554
         id: in-area-045
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a29
+              evidence: &a34
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1577,7 +1893,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a42
+              evidence: &a47
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1592,31 +1908,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.072
-            evidence: *a29
+            evidence: *a34
             id: in-county-045
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 17013
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 1258
         id: in-area-047
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a30
+              evidence: &a35
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1635,7 +1951,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a39
+              evidence: &a44
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1650,31 +1966,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.6773333333333333
-            evidence: *a30
+            evidence: *a35
             id: in-county-047
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 23286
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 2131.2
         id: in-area-049
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a31
+              evidence: &a36
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1708,31 +2024,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.8415999999999997
-            evidence: *a31
+            evidence: *a36
             id: in-county-049
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: count
           value: 20091
       - cityAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a19
+          evidence: *a24
           status: available
           unit: USD/year
           value: 962
         id: in-area-051
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a32
+              evidence: &a37
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1766,14 +2082,14 @@ localIncome:
               status: available
               unit: percent
               value: 1.2826666666666666
-            evidence: *a32
+            evidence: *a37
             id: in-county-051
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: &a33
+          evidence: &a38
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -1792,19 +2108,19 @@ localIncome:
           unit: count
           value: 33091
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 2035
         id: in-area-053
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a34
+              evidence: &a39
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1823,7 +2139,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a76
+              evidence: &a81
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1838,31 +2154,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.7133333333333334
-            evidence: *a34
+            evidence: *a39
             id: in-county-053
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 66524
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1739
         id: in-area-055
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a16
+              evidence: *a21
               status: available
               unit: USD/year
               value: 1739
@@ -1871,35 +2187,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a35
+              evidence: *a40
               status: available
               unit: percent
               value: 2.3186666666666667
-            evidence: *a16
+            evidence: *a21
             id: in-county-055
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 31165
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 814
         id: in-area-057
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a36
+              evidence: &a41
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1933,31 +2249,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.0853333333333333
-            evidence: *a36
+            evidence: *a41
             id: in-county-057
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 387036
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1435.6000000000001
         id: in-area-059
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a37
+              evidence: &a42
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -1991,31 +2307,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.9141333333333337
-            evidence: *a37
+            evidence: *a42
             id: in-county-059
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 90969
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 740
         id: in-area-061
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a38
+              evidence: &a43
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2034,7 +2350,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a48
+              evidence: &a53
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2049,31 +2365,31 @@ localIncome:
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a38
+            evidence: *a43
             id: in-county-061
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 40437
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1258
         id: in-area-063
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a30
+              evidence: *a35
               status: available
               unit: USD/year
               value: 1258
@@ -2082,35 +2398,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a39
+              evidence: *a44
               status: available
               unit: percent
               value: 1.6773333333333333
-            evidence: *a30
+            evidence: *a35
             id: in-county-063
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 193510
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1494.8
         id: in-area-065
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a40
+              evidence: &a45
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2129,7 +2445,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a53
+              evidence: &a58
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2144,31 +2460,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.9930666666666665
-            evidence: *a40
+            evidence: *a45
             id: in-county-065
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 49137
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1739
         id: in-area-067
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a16
+              evidence: *a21
               status: available
               unit: USD/year
               value: 1739
@@ -2177,35 +2493,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a35
+              evidence: *a40
               status: available
               unit: percent
               value: 2.3186666666666667
-            evidence: *a16
+            evidence: *a21
             id: in-county-067
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 83904
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1443
         id: in-area-069
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a41
+              evidence: &a46
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2239,31 +2555,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.924
-            evidence: *a41
+            evidence: *a46
             id: in-county-069
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 37224
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1554
         id: in-area-071
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a29
+              evidence: *a34
               status: available
               unit: USD/year
               value: 1554
@@ -2272,35 +2588,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a42
+              evidence: *a47
               status: available
               unit: percent
               value: 2.072
-            evidence: *a29
+            evidence: *a34
             id: in-county-071
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 47370
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 2119.36
         id: in-area-073
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a43
+              evidence: &a48
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2334,31 +2650,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.8258133333333335
-            evidence: *a43
+            evidence: *a48
             id: in-county-073
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 33894
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 1850
         id: in-area-075
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a9
+              evidence: *a14
               status: available
               unit: USD/year
               value: 1850
@@ -2367,35 +2683,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a44
+              evidence: *a49
               status: available
               unit: percent
               value: 2.466666666666667
-            evidence: *a9
+            evidence: *a14
             id: in-county-075
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 20118
       - cityAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: USD/year
           value: 762.2
         id: in-area-077
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a45
+              evidence: &a50
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2429,19 +2745,19 @@ localIncome:
               status: available
               unit: percent
               value: 1.0162666666666667
-            evidence: *a45
+            evidence: *a50
             id: in-county-077
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a33
+          evidence: *a38
           status: available
           unit: count
           value: 33279
       - cityAnnualTaxAtBenchmark:
-          evidence: &a46
+          evidence: &a51
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -2460,14 +2776,14 @@ localIncome:
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1850
         id: in-area-079
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a9
+              evidence: *a14
               status: available
               unit: USD/year
               value: 1850
@@ -2476,35 +2792,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a44
+              evidence: *a49
               status: available
               unit: percent
               value: 2.466666666666667
-            evidence: *a9
+            evidence: *a14
             id: in-county-079
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 27622
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1036
         id: in-area-081
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a21
+              evidence: *a26
               status: available
               unit: USD/year
               value: 1036
@@ -2513,35 +2829,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a47
+              evidence: *a52
               status: available
               unit: percent
               value: 1.3813333333333333
-            evidence: *a21
+            evidence: *a26
             id: in-county-081
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 174262
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1258
         id: in-area-083
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a30
+              evidence: *a35
               status: available
               unit: USD/year
               value: 1258
@@ -2550,35 +2866,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a39
+              evidence: *a44
               status: available
               unit: percent
               value: 1.6773333333333333
-            evidence: *a30
+            evidence: *a35
             id: in-county-083
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 35652
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 740
         id: in-area-085
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a38
+              evidence: *a43
               status: available
               unit: USD/year
               value: 740
@@ -2587,35 +2903,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a48
+              evidence: *a53
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a38
+            evidence: *a43
             id: in-county-085
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 80892
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1221
         id: in-area-087
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a18
+              evidence: *a23
               status: available
               unit: USD/year
               value: 1221
@@ -2624,35 +2940,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a49
+              evidence: *a54
               status: available
               unit: percent
               value: 1.628
-            evidence: *a18
+            evidence: *a23
             id: in-county-087
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 41305
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1110
         id: in-area-089
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a20
+              evidence: *a25
               status: available
               unit: USD/year
               value: 1110
@@ -2661,35 +2977,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a24
+              evidence: *a29
               status: available
               unit: percent
               value: 1.48
-            evidence: *a20
+            evidence: *a25
             id: in-county-089
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 504612
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1073
         id: in-area-091
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a50
+              evidence: &a55
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2708,7 +3024,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a62
+              evidence: &a67
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2723,31 +3039,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.4306666666666668
-            evidence: *a50
+            evidence: *a55
             id: in-county-091
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 111294
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1295.0000000000002
         id: in-area-093
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a7
+              evidence: *a12
               status: available
               unit: USD/year
               value: 1295.0000000000002
@@ -2756,35 +3072,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a51
+              evidence: *a56
               status: available
               unit: percent
               value: 1.726666666666667
-            evidence: *a7
+            evidence: *a12
             id: in-county-093
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 45568
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1665
         id: in-area-095
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a52
+              evidence: &a57
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2818,31 +3134,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.22
-            evidence: *a52
+            evidence: *a57
             id: in-county-095
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 135088
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1494.8
         id: in-area-097
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a40
+              evidence: *a45
               status: available
               unit: USD/year
               value: 1494.8
@@ -2851,35 +3167,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a53
+              evidence: *a58
               status: available
               unit: percent
               value: 1.9930666666666665
-            evidence: *a40
+            evidence: *a45
             id: in-county-097
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 992196
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 925
         id: in-area-099
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a54
+              evidence: &a59
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2898,7 +3214,7 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: &a77
+              evidence: &a82
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -2913,31 +3229,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.2333333333333334
-            evidence: *a54
+            evidence: *a59
             id: in-county-099
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 46599
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1850
         id: in-area-101
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a9
+              evidence: *a14
               status: available
               unit: USD/year
               value: 1850
@@ -2946,35 +3262,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a44
+              evidence: *a49
               status: available
               unit: percent
               value: 2.466666666666667
-            evidence: *a9
+            evidence: *a14
             id: in-county-101
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 9856
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 1879.6
         id: in-area-103
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a55
+              evidence: &a60
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3008,24 +3324,24 @@ localIncome:
               status: available
               unit: percent
               value: 2.506133333333333
-            evidence: *a55
+            evidence: *a60
             id: in-county-103
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: count
           value: 34487
       - cityAnnualTaxAtBenchmark:
-          evidence: *a46
+          evidence: *a51
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: &a57
+          evidence: &a62
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -3046,7 +3362,7 @@ localIncome:
         id: in-area-105
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a56
+              evidence: &a61
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3080,31 +3396,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.111466666666667
-            evidence: *a56
+            evidence: *a61
             id: in-county-105
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 143345
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1961
         id: in-area-107
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a17
+              evidence: *a22
               status: available
               unit: USD/year
               value: 1961
@@ -3113,35 +3429,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a58
+              evidence: *a63
               status: available
               unit: percent
               value: 2.6146666666666665
-            evidence: *a17
+            evidence: *a22
             id: in-county-107
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 38954
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 2012.8
         id: in-area-109
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a59
+              evidence: &a64
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3175,31 +3491,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.683733333333333
-            evidence: *a59
+            evidence: *a64
             id: in-county-109
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 74967
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 740
         id: in-area-111
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a38
+              evidence: *a43
               status: available
               unit: USD/year
               value: 740
@@ -3208,35 +3524,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a48
+              evidence: *a53
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a38
+            evidence: *a43
             id: in-county-111
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 14188
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1295.0000000000002
         id: in-area-113
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a7
+              evidence: *a12
               status: available
               unit: USD/year
               value: 1295.0000000000002
@@ -3245,35 +3561,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a51
+              evidence: *a56
               status: available
               unit: percent
               value: 1.726666666666667
-            evidence: *a7
+            evidence: *a12
             id: in-county-113
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 47937
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1480
         id: in-area-115
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a15
+              evidence: *a20
               status: available
               unit: USD/year
               value: 1480
@@ -3282,35 +3598,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a26
+              evidence: *a31
               status: available
               unit: percent
               value: 1.9733333333333332
-            evidence: *a15
+            evidence: *a20
             id: in-county-115
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 5994
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1295.0000000000002
         id: in-area-117
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a7
+              evidence: *a12
               status: available
               unit: USD/year
               value: 1295.0000000000002
@@ -3319,35 +3635,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a51
+              evidence: *a56
               status: available
               unit: percent
               value: 1.726666666666667
-            evidence: *a7
+            evidence: *a12
             id: in-county-117
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 19834
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1850
         id: in-area-119
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a9
+              evidence: *a14
               status: available
               unit: USD/year
               value: 1850
@@ -3356,35 +3672,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a44
+              evidence: *a49
               status: available
               unit: percent
               value: 2.466666666666667
-            evidence: *a9
+            evidence: *a14
             id: in-county-119
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 21886
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1961
         id: in-area-121
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a17
+              evidence: *a22
               status: available
               unit: USD/year
               value: 1961
@@ -3393,35 +3709,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a58
+              evidence: *a63
               status: available
               unit: percent
               value: 2.6146666666666665
-            evidence: *a17
+            evidence: *a22
             id: in-county-121
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 16642
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1036
         id: in-area-123
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a21
+              evidence: *a26
               status: available
               unit: USD/year
               value: 1036
@@ -3430,35 +3746,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a47
+              evidence: *a52
               status: available
               unit: percent
               value: 1.3813333333333333
-            evidence: *a21
+            evidence: *a26
             id: in-county-123
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 19389
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 888
         id: in-area-125
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a25
+              evidence: *a30
               status: available
               unit: USD/year
               value: 888
@@ -3467,35 +3783,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a60
+              evidence: *a65
               status: available
               unit: percent
               value: 1.184
-            evidence: *a25
+            evidence: *a30
             id: in-county-125
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 12003
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 370
         id: in-area-127
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a61
+              evidence: &a66
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3529,31 +3845,31 @@ localIncome:
               status: available
               unit: percent
               value: 0.4933333333333333
-            evidence: *a61
+            evidence: *a66
             id: in-county-127
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 176049
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 1073
         id: in-area-129
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a50
+              evidence: *a55
               status: available
               unit: USD/year
               value: 1073
@@ -3562,35 +3878,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a62
+              evidence: *a67
               status: available
               unit: percent
               value: 1.4306666666666668
-            evidence: *a50
+            evidence: *a55
             id: in-county-129
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: count
           value: 24988
       - cityAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a57
+          evidence: *a62
           status: available
           unit: USD/year
           value: 2109
         id: in-area-131
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a63
+              evidence: &a68
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3624,14 +3940,14 @@ localIncome:
               status: available
               unit: percent
               value: 2.812
-            evidence: *a63
+            evidence: *a68
             id: in-county-131
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: &a64
+          evidence: &a69
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -3650,19 +3966,19 @@ localIncome:
           unit: count
           value: 12463
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1702
         id: in-area-133
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a65
+              evidence: &a70
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3696,31 +4012,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.2693333333333334
-            evidence: *a65
+            evidence: *a70
             id: in-county-133
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 37876
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 2220
         id: in-area-135
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a66
+              evidence: &a71
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3754,31 +4070,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.96
-            evidence: *a66
+            evidence: *a71
             id: in-county-135
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 24438
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1761.2
         id: in-area-137
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a67
+              evidence: &a72
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3812,31 +4128,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.3482666666666665
-            evidence: *a67
+            evidence: *a72
             id: in-county-137
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 29434
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1590.9999999999998
         id: in-area-139
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a68
+              evidence: &a73
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3870,31 +4186,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.121333333333333
-            evidence: *a68
+            evidence: *a73
             id: in-county-139
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 16767
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1295.0000000000002
         id: in-area-141
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a7
+              evidence: *a12
               status: available
               unit: USD/year
               value: 1295.0000000000002
@@ -3903,35 +4219,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a51
+              evidence: *a56
               status: available
               unit: percent
               value: 1.726666666666667
-            evidence: *a7
+            evidence: *a12
             id: in-county-141
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 272861
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1598.4
         id: in-area-143
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a69
+              evidence: &a74
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -3965,31 +4281,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.1312
-            evidence: *a69
+            evidence: *a74
             id: in-county-143
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 25053
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1258
         id: in-area-145
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a30
+              evidence: *a35
               status: available
               unit: USD/year
               value: 1258
@@ -3998,35 +4314,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a39
+              evidence: *a44
               status: available
               unit: percent
               value: 1.6773333333333333
-            evidence: *a30
+            evidence: *a35
             id: in-county-145
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 45882
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 592
         id: in-area-147
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a70
+              evidence: &a75
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4060,31 +4376,31 @@ localIncome:
               status: available
               unit: percent
               value: 0.7893333333333333
-            evidence: *a70
+            evidence: *a75
             id: in-county-147
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 20061
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1265.4
         id: in-area-149
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a71
+              evidence: &a76
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4118,31 +4434,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.6872000000000003
-            evidence: *a71
+            evidence: *a76
             id: in-county-149
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 23425
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1472.6
         id: in-area-151
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a72
+              evidence: &a77
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4176,31 +4492,31 @@ localIncome:
               status: available
               unit: percent
               value: 1.9634666666666665
-            evidence: *a72
+            evidence: *a77
             id: in-county-151
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 34799
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1258
         id: in-area-153
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a30
+              evidence: *a35
               status: available
               unit: USD/year
               value: 1258
@@ -4209,35 +4525,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a39
+              evidence: *a44
               status: available
               unit: percent
               value: 1.6773333333333333
-            evidence: *a30
+            evidence: *a35
             id: in-county-153
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 20831
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 1073
         id: in-area-155
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a50
+              evidence: *a55
               status: available
               unit: USD/year
               value: 1073
@@ -4246,35 +4562,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a62
+              evidence: *a67
               status: available
               unit: percent
               value: 1.4306666666666668
-            evidence: *a50
+            evidence: *a55
             id: in-county-155
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 10037
       - cityAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: USD/year
           value: 947.2
         id: in-area-157
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a73
+              evidence: &a78
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4308,19 +4624,19 @@ localIncome:
               status: available
               unit: percent
               value: 1.2629333333333335
-            evidence: *a73
+            evidence: *a78
             id: in-county-157
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a64
+          evidence: *a69
           status: available
           unit: count
           value: 190456
       - cityAnnualTaxAtBenchmark:
-          evidence: &a74
+          evidence: &a79
             basis: derived
             derivation: Within each county, preserve current place resident counts and assign county residents minus place
               residents to the non-place remainder. Use older Census block shares only to split taxing-area
@@ -4339,14 +4655,14 @@ localIncome:
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1924
         id: in-area-159
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a75
+              evidence: &a80
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4380,31 +4696,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.5653333333333332
-            evidence: *a75
+            evidence: *a80
             id: in-county-159
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 15319
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 2035
         id: in-area-161
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a34
+              evidence: *a39
               status: available
               unit: USD/year
               value: 2035
@@ -4413,35 +4729,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a76
+              evidence: *a81
               status: available
               unit: percent
               value: 2.7133333333333334
-            evidence: *a34
+            evidence: *a39
             id: in-county-161
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 6863
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 925
         id: in-area-163
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a54
+              evidence: *a59
               status: available
               unit: USD/year
               value: 925
@@ -4450,35 +4766,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a77
+              evidence: *a82
               status: available
               unit: percent
               value: 1.2333333333333334
-            evidence: *a54
+            evidence: *a59
             id: in-county-163
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 181995
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1110
         id: in-area-165
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a20
+              evidence: *a25
               status: available
               unit: USD/year
               value: 1110
@@ -4487,35 +4803,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a24
+              evidence: *a29
               status: available
               unit: percent
               value: 1.48
-            evidence: *a20
+            evidence: *a25
             id: in-county-165
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 15488
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1480
         id: in-area-167
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a15
+              evidence: *a20
               status: available
               unit: USD/year
               value: 1480
@@ -4524,35 +4840,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a26
+              evidence: *a31
               status: available
               unit: percent
               value: 1.9733333333333332
-            evidence: *a15
+            evidence: *a20
             id: in-county-167
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 106512
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 2146
         id: in-area-169
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a78
+              evidence: &a83
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4586,31 +4902,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.8613333333333335
-            evidence: *a78
+            evidence: *a83
             id: in-county-169
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 30713
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1568.8
         id: in-area-171
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a79
+              evidence: &a84
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4644,31 +4960,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.0917333333333334
-            evidence: *a79
+            evidence: *a84
             id: in-county-171
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 8474
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 740
         id: in-area-173
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a38
+              evidence: *a43
               status: available
               unit: USD/year
               value: 740
@@ -4677,35 +4993,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a48
+              evidence: *a53
               status: available
               unit: percent
               value: 0.9866666666666666
-            evidence: *a38
+            evidence: *a43
             id: in-county-173
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 66803
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1480
         id: in-area-175
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a15
+              evidence: *a20
               status: available
               unit: USD/year
               value: 1480
@@ -4714,35 +5030,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a26
+              evidence: *a31
               status: available
               unit: percent
               value: 1.9733333333333332
-            evidence: *a15
+            evidence: *a20
             id: in-county-175
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 28383
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 925
         id: in-area-177
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a54
+              evidence: *a59
               status: available
               unit: USD/year
               value: 925
@@ -4751,35 +5067,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a77
+              evidence: *a82
               status: available
               unit: percent
               value: 1.2333333333333334
-            evidence: *a54
+            evidence: *a59
             id: in-county-177
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 66169
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1554
         id: in-area-179
         levies:
           - annualTaxAtBenchmark:
-              evidence: *a29
+              evidence: *a34
               status: available
               unit: USD/year
               value: 1554
@@ -4788,35 +5104,35 @@ localIncome:
               from: 2026-01-01
               through: 2026-12-31
             effectivePercentOfGross:
-              evidence: *a42
+              evidence: *a47
               status: available
               unit: percent
               value: 2.072
-            evidence: *a29
+            evidence: *a34
             id: in-county-179
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 28883
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1716.8
         id: in-area-181
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a80
+              evidence: &a85
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4850,31 +5166,31 @@ localIncome:
               status: available
               unit: percent
               value: 2.289066666666667
-            evidence: *a80
+            evidence: *a85
             id: in-county-181
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 25164
       - cityAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 0
         countyAnnualTaxAtBenchmark:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: USD/year
           value: 1245.346
         id: in-area-183
         levies:
           - annualTaxAtBenchmark:
-              evidence: &a81
+              evidence: &a86
                 basis: derived
                 derivation: Single worker $75,000 less $1,000 personal exemption = $74,000. No dependents or elected
                   deductions. October table does not mark this county changed from January 2026; applies
@@ -4908,14 +5224,14 @@ localIncome:
               status: available
               unit: percent
               value: 1.6604613333333333
-            evidence: *a81
+            evidence: *a86
             id: in-county-183
             onlyAboveBenchmark: false
             statutoryBase:
               definition: Indiana AGI less exemptions; benchmark assumes no housing deduction or other elective adjustments.
               kind: state-taxable-income
         residents:
-          evidence: *a74
+          evidence: *a79
           status: available
           unit: count
           value: 35046
@@ -4966,7 +5282,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a82
+    evidence: &a87
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.07. No current combined-rate substitution.
@@ -4976,7 +5292,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a82
+      evidence: *a87
       status: available
       unit: fraction
       value: 0.07
@@ -5556,7 +5872,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a83
+    evidence: &a88
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -5567,17 +5883,17 @@ housing:
     unit: USD/year
     value: 4574359600
   aggregateOwnerValue:
-    evidence: *a83
+    evidence: *a88
     status: available
     unit: USD
     value: 596712828900
   medianOwnerValue:
-    evidence: *a83
+    evidence: *a88
     status: available
     unit: USD
     value: 255200
   monthlyGrossRent:
-    evidence: *a83
+    evidence: *a88
     status: available
     unit: USD/month
     value: 1187

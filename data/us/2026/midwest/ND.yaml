@@ -246,9 +246,9 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: 2026 marriage-credit worksheet not located. Index 2025 joint threshold $81,036, lower-spouse
-            offset $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band thresholds,
-            49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index, not a
-            claimed final 2026 credit publication.
+            eligibility cutoff $47,550 and cap $312 by the ratio of published 2026/2025 single zero-band
+            thresholds, 49,575 / 48,475. Round each to whole dollars. This is a proxy for the official index,
+            not a claimed final 2026 credit publication.
         params:
           joint-taxable-income-above:
             status: available
@@ -266,12 +266,297 @@ incomeTax:
             unit: USD/year
             evidence: *a3
           refundable: false
-          calculation: When both eligibility thresholds are exceeded, subtract the lower-spouse offset from that spouse
-            qualified income. Compute single schedule tax on that excess and on joint taxable income minus
-            that excess. Credit is positive joint schedule tax less the sum of those two single taxes, limited
-            by cap and remaining liability.
+          calculation: Both income thresholds determine eligibility only. Subtract half the federal joint standard
+            deduction from lower spouse qualified income, floor zero, and apply single schedule to that
+            taxable amount and joint taxable income minus it. Credit is positive joint schedule tax less these
+            two single taxes, capped at maximum and remaining tax; round whole dollars. The qualified-income
+            eligibility cutoff is not the deduction.
           qualified-income: For supported wage households, each spouse taxable W-2 wages; follows federal wage
             exclusions. No pension/self-employment facts assumed.
+          lower-spouse-standard-deduction:
+            status: available
+            value: 16100
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-mw-irs-2026-deductions
+              vintage: "2026"
+              basis: published
+              estimated: false
+      - id: nd-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a4
+          sources:
+            - p4-mw-nd-estimated
+            - p4-mw-r1-nd-personal-law
+            - p4-mw-r1-nd-credit-law
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a4
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
+      - id: nd-family-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a5
+          sources:
+            - p4-mw-r1-nd-personal-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          initial-rate:
+            status: available
+            value: 0.3
+            unit: fraction
+            evidence: *a5
+          minimum-rate:
+            status: available
+            value: 0.2
+            unit: fraction
+            evidence: *a5
+          rate-step:
+            status: available
+            value: 0.01
+            unit: fraction
+            evidence: *a5
+          rate-step-income:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a5
+          rate-phaseout-start-single:
+            status: available
+            value: 25000
+            unit: USD/year
+            evidence: *a5
+          rate-phaseout-start-joint:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a5
+          dollar-phaseout-start-single:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence: *a5
+          dollar-phaseout-start-joint:
+            status: available
+            value: 70000
+            unit: USD/year
+            evidence: *a5
+          per-member-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a5
+          multiple-member-maximum:
+            status: available
+            value: 4000
+            unit: USD/year
+            evidence: *a5
+          member-income-maximum-single:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a5
+          member-income-maximum-married:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a5
+          elder-minimum-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a5
+          separate-return-multiplier:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          refundable: false
+          calculation: Rate decreases by one percentage point per $2,000 or fraction above threshold, floor 20%; then
+            dollar-for-dollar phaseout above income threshold. MFS percentage and dollar amounts limited to
+            half statutory amounts. Qualified unrelated-provider unreimbursed care for disabled/elderly
+            relative only; no carryforward.
+      - id: nd-endowment-planned-gift-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.4
+            unit: fraction
+            evidence: *a5
+          nonjoint-maximum:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *a5
+          joint-maximum:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence: *a5
+          endowment-minimum-gift:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: *a5
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a5
+          refundable: false
+          eligibility: Qualified ND planned gift or endowment donation; minimum applies to endowment aggregate gifts,
+            not all planned gifts; add back any federally deducted credited gift; no double credit.
+      - id: nd-higher-education-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a5
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          individual-maximum:
+            status: available
+            value: 2000
+            unit: USD/year
+            evidence: *a5
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a5
+          refundable: false
+          eligibility: Qualifying ND higher-education institution donation under 57-38-01.7(1); other institutional
+            subcategories are separate statutory authorizations.
+      - id: nd-adoption-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a6
+          sources:
+            - p4-mw-r1-nd-credit-law
+          vintage: "2026"
+          basis: published
+          estimated: false
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          federal-credit-rate:
+            status: available
+            value: 0.1
+            unit: fraction
+            evidence: *a6
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a6
+          carryforward-years:
+            status: available
+            value: 3
+            unit: count
+            evidence: *a6
+          refundable: false
+          eligibility: Federal section 23 adoption credit claimed in current year.
+      - id: nd-pregnancy-donation-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: *a6
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          rate:
+            status: available
+            value: 1
+            unit: fraction
+            evidence: *a6
+          maximum:
+            status: available
+            value: 2500
+            unit: USD/year
+            evidence: *a6
+          liability-limit-rate:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a6
+          refundable: false
+          eligibility: Qualified maternity home, child-placing agency or pregnancy-help center contribution; no
+            carryback or carryforward.
   federalSubtraction:
     status: available
     programs:
@@ -307,7 +592,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a4
+      evidence: &a7
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -323,7 +608,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a4
+          evidence: *a7
 housingCredits:
   status: available
   programs:
@@ -338,7 +623,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a5
+      evidence: &a8
         sources:
           - p4-mw-nd-book
         vintage: "2025"
@@ -352,14 +637,14 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a5
+          evidence: *a8
 localIncome:
   status: available
   countyEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: &a6
+    evidence: &a9
       sources:
         - p4-mw-nd-local
       vintage: "2026"
@@ -372,12 +657,12 @@ localIncome:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a9
   basicEffectivePercentOfGross:
     status: available
     value: 0
     unit: percent
-    evidence: *a6
+    evidence: *a9
 sales:
   stateRate:
     status: available
@@ -413,7 +698,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a7
+    evidence: &a10
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.05. No current combined-rate substitution.
@@ -423,7 +708,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a7
+      evidence: *a10
       status: available
       unit: fraction
       value: 0.05
@@ -1003,7 +1288,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a8
+    evidence: &a11
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -1014,17 +1299,17 @@ housing:
     unit: USD/year
     value: 611825400
   aggregateOwnerValue:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD
     value: 69589272800
   medianOwnerValue:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD
     value: 281700
   monthlyGrossRent:
-    evidence: *a8
+    evidence: *a11
     status: available
     unit: USD/month
     value: 1071

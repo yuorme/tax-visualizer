@@ -71,6 +71,37 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a1
+      - id: sd-dependent-care-deferred
+        program: deferred-credit-parameters
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        evidence: &a2
+          sources:
+            - p4-mw-sd-guide
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Official individual-tax/credit inventory identifies no direct household child/dependent-care
+            income-tax credit. This inventory zero excludes employer/provider business credits and separately
+            collected family-care programs.
+        params:
+          not-yet-modelled: true
+          launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+          amount:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          inventory-zero: true
+          eligibility: No direct household child/dependent-care income-tax credit identified in the cited complete
+            individual-tax inventory.
   federalSubtraction:
     status: available
     programs:
@@ -106,7 +137,7 @@ employeePayroll:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a2
+      evidence: &a3
         sources:
           - p4-mw-ui-financing
           - p4-mw-ui-2026
@@ -122,7 +153,7 @@ employeePayroll:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a2
+          evidence: *a3
 housingCredits:
   status: available
   programs:
@@ -137,7 +168,7 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: &a3
+      evidence: &a4
         sources:
           - p4-mw-sd-guide
         vintage: "2026"
@@ -150,7 +181,49 @@ housingCredits:
           status: available
           value: 0
           unit: USD/year
-          evidence: *a3
+          evidence: *a4
+    - id: sd-elder-disabled-refund-deferred
+      program: deferred-credit-parameters
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      evidence: &a5
+        sources:
+          - p4-mw-r1-sd-relief
+          - p4-mw-mi-cpi
+        vintage: 2025; 2026
+        basis: derived
+        estimated: true
+        derivation: DOR May 2026 release describes tax year 2025 refunds, not final 2026 limits. Project $17,215
+          single/$23,265 multi-person by official BLS annual CPI-U 321.943/313.689, nearest dollar. Final 2026
+          refund schedule/appropriation not located; do not award a launch credit or reuse 2025 limits as
+          enacted 2026.
+      params:
+        not-yet-modelled: true
+        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a5
+        single-income-ceiling:
+          status: available
+          value: 17668
+          unit: USD/year
+          evidence: *a5
+        multi-person-income-ceiling:
+          status: available
+          value: 23877
+          unit: USD/year
+          evidence: *a5
+        eligibility: Full-year resident age 65+ or qualified disability; DOR annual sales/property refund application
+          and appropriation needed. Benefit amount not inferable from income ceiling alone.
 localIncome:
   status: available
   countyEffectivePercentOfGross:
@@ -198,7 +271,7 @@ sales:
       derivation: Published January 1, 2026 combined rate used as the annual Basic sales default; locality changes
         during 2026 are not reweighted. Published rounding can differ from state plus printed local.
   spending:
-    evidence: &a4
+    evidence: &a6
       basis: carry-forward
       derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
         = cell / 0.042. No current combined-rate substitution.
@@ -208,7 +281,7 @@ sales:
       vintage: "2025"
     familySizeUnit: count
     headingRate:
-      evidence: *a4
+      evidence: *a6
       status: available
       unit: fraction
       value: 0.042
@@ -788,7 +861,7 @@ sales:
     valueUnit: USD/year
 housing:
   aggregateOwnerTaxes:
-    evidence: &a5
+    evidence: &a7
       basis: survey-proxy
       derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
       estimated: true
@@ -799,17 +872,17 @@ housing:
     unit: USD/year
     value: 872352000
   aggregateOwnerValue:
-    evidence: *a5
+    evidence: *a7
     status: available
     unit: USD
     value: 87561302100
   medianOwnerValue:
-    evidence: *a5
+    evidence: *a7
     status: available
     unit: USD
     value: 299100
   monthlyGrossRent:
-    evidence: *a5
+    evidence: *a7
     status: available
     unit: USD/month
     value: 1089
