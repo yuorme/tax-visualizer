@@ -1,0 +1,119 @@
+{
+  "year": 2026,
+  "basis": "Independent arithmetic from the pinned official rates and statutory bases; these are collector worksheets, not published taxpayer examples or engine captures.",
+  "grossAnnualWages": 75000,
+  "section125AnnualPremium": 1672,
+  "personalExemption": 2150,
+  "municipalAndEarnedBase": 73328,
+  "traditionalSchoolBase": 71178,
+  "cases": [
+    {
+      "name": "Cleveland; municipal only",
+      "municipal": "16000",
+      "school": "1809",
+      "cityTax": 1833.2,
+      "schoolTax": 0
+    },
+    {
+      "name": "Columbus in Westerville CSD; two overlapping levies",
+      "municipal": "18000",
+      "school": "2514",
+      "cityTax": 1833.2,
+      "schoolTax": 550
+    },
+    {
+      "name": "Newark; traditional school exemption",
+      "municipal": "54040",
+      "school": "4507",
+      "cityTax": 1283.24,
+      "schoolTax": 712
+    },
+    {
+      "name": "Athens; earned school base",
+      "municipal": "02736",
+      "school": "0502",
+      "cityTax": 1429.9,
+      "schoolTax": 733
+    },
+    {
+      "name": "Bowling Green; enacted 2026 city and school changes",
+      "municipal": "07972",
+      "school": "8701",
+      "cityTax": 1576.55,
+      "schoolTax": 890
+    },
+    {
+      "name": "Washington Court House; authority overrides stale Finder",
+      "municipal": "81214",
+      "school": "2402",
+      "cityTax": 1283.24,
+      "schoolTax": 733
+    },
+    {
+      "name": "West Carrollton; legacy Census code join",
+      "municipal": "83111",
+      "school": "5716",
+      "cityTax": 1649.88,
+      "schoolTax": 0
+    },
+    {
+      "name": "Stockport; authority supplies omitted Finder levy",
+      "municipal": "74748",
+      "school": "5801",
+      "cityTax": 733.28,
+      "schoolTax": 0
+    },
+    {
+      "name": "North Hampton; authority supplies omitted Finder levy",
+      "municipal": "56588",
+      "school": "1204",
+      "cityTax": 733.28,
+      "schoolTax": 733
+    },
+    {
+      "name": "Germantown; expired Finder row does not mean zero",
+      "municipal": "29932",
+      "school": "5713",
+      "cityTax": 1099.92,
+      "schoolTax": 1246
+    },
+    {
+      "name": "Unincorporated Southeastern Ross; inferred no current levy",
+      "municipal": null,
+      "school": "7105",
+      "cityTax": 0,
+      "schoolTax": 0
+    },
+    {
+      "name": "Earned school minimum quarter-percent",
+      "municipal": null,
+      "school": "8706",
+      "cityTax": 0,
+      "schoolTax": 183
+    },
+    {
+      "name": "Traditional school two-percent",
+      "municipal": null,
+      "school": "2304",
+      "cityTax": 0,
+      "schoolTax": 1424
+    }
+  ],
+  "allocation": {
+    "statePopulation2025": 11900510,
+    "blockPopulation2020": 11799448,
+    "blockCount": 276428,
+    "countyCount": 88,
+    "rawIntersections": 2332,
+    "outputAreas": 2330,
+    "untaxedResidents": 3235977,
+    "municipalResidents": 7526884,
+    "schoolTaxResidents": 2383179,
+    "franklinColumbusWestervilleResidents": 36865,
+    "countyEffectivePercentOfGross": 0.1969708285331189,
+    "cityEffectivePercentOfGross": 1.2553655281899683,
+    "basicEffectivePercentOfGross": 1.4523363567230871,
+    "countyPopulationWeightedCents": 175803998600,
+    "cityPopulationWeightedCents": 1120461751641
+  }
+}
