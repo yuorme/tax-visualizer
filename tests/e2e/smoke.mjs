@@ -13,6 +13,7 @@ import { chromium } from "playwright";
 import { listYears, loadYear } from "../../src/data/load.ts";
 import { compute } from "../../src/engine/index.ts";
 import { toHousehold } from "../golden/adapter.ts";
+import { afterTaxStep } from "./after-tax.mjs";
 import { CALCULATION_PENDING_STEPS } from "./calculation-pending.mjs";
 import { CARBON_STEPS } from "./carbon.mjs";
 import { CHART_LABEL_STEPS } from "./chart-labels.mjs";
@@ -1085,7 +1086,8 @@ const report = message => {
 /** Opens a page, walks it through STEPS, and records what each check needs after every step. */
 async function run({ width, colorScheme = "light", html, steps = STEPS, before }) {
   // At 1000px scan only the chart. At 375px scan each declared surface. 430px covers layout.
-  const enabled = name => width === 375 || (width === 1000 && name === "stacked negative chart");
+  const enabled = name =>
+    width === 375 || (width === 1000 && ["stacked negative chart", "after-tax chart options"].includes(name));
   const scansFor = (options = {}) =>
     ["contrast", "axe"].flatMap(kind => (options[kind] ?? []).map(name => ({ name, kind })));
   if (inventoryOnly) {
@@ -1510,7 +1512,7 @@ async function responsiveChecks() {
       ],
     ],
   ]) {
-    const responsive = [...steps, detailedComparisonStep];
+    const responsive = [...steps, detailedComparisonStep, afterTaxStep];
     const result = await run({ width, colorScheme, steps: responsive });
     check(`${width}px ${colorScheme}, responsive`, width, result);
     report(`${width}px ${colorScheme}: ${responsive.length} responsive states checked`);

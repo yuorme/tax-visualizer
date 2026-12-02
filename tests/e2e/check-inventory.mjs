@@ -25,12 +25,12 @@ for (const { page, width, colorScheme, states } of serial) {
 }
 assert.equal(serial.length, 37, "browser sequences");
 assert.deepEqual(Object.fromEntries(stateCounts), {
-  "built 1000 light": 171,
-  "built 1000 dark": 2,
-  "built 430 light": 12,
-  "built 430 dark": 2,
-  "built 375 light": 71,
-  "built 375 dark": 13,
+  "built 1000 light": 172,
+  "built 1000 dark": 3,
+  "built 430 light": 13,
+  "built 430 dark": 3,
+  "built 375 light": 72,
+  "built 375 dark": 14,
   "legacy 1000 light": 6,
   "legacy 430 light": 6,
   "legacy 375 light": 13,
@@ -61,9 +61,15 @@ function assertRequiredCheckpoints(plan) {
   };
   const namesAt = (width, theme) => statesAt(plan, width, theme).map(state => state.name);
   const detail = "comparison: three views share a destination and restore the detailed ledgers";
-  for (const width of [375, 430, 1000]) for (const theme of ["light", "dark"]) expect(width, theme, detail);
-  assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail]);
-  assert.deepEqual(namesAt(430, "dark"), [longLedger, detail]);
+  const afterTax = "Nationwide: after-tax income bars, scores, sorting and shared link";
+  for (const width of [375, 430, 1000]) {
+    for (const theme of ["light", "dark"]) {
+      expect(width, theme, detail);
+      expect(width, theme, afterTax, width === 430 ? undefined : { kind: "contrast", name: "after-tax chart options" });
+    }
+  }
+  assert.deepEqual(namesAt(1000, "dark"), [negativeChart, detail, afterTax]);
+  assert.deepEqual(namesAt(430, "dark"), [longLedger, detail, afterTax]);
   // The first six states are frozen-page comparisons. Keep the focused 430px light checks after them.
   assert.deepEqual(namesAt(430, "light").slice(6), [
     "layout: flags fit selectors and heading, with chart flags only on wide screens",
@@ -72,6 +78,7 @@ function assertRequiredCheckpoints(plan) {
     "layout: on phones the chart stays in view above the field being edited, and is released on short screens",
     negativeChart,
     detail,
+    afterTax,
   ]);
   expect(375, "dark", focusRing);
   expect(1000, "light", show);
@@ -104,6 +111,7 @@ test("inventory rejects replacing the dark focus-ring checkpoint with a ledger c
 const mobileScans = [
   "axe fresh Basic page",
   "axe notice with Show",
+  "contrast after-tax chart options",
   "contrast failed calculation",
   "contrast flagged portfolio allocation",
   "contrast history omission",
@@ -120,6 +128,7 @@ assert.deepEqual(
   scans.toSorted(),
   ["dark", "light"]
     .flatMap(theme => [
+      `1000 ${theme}: contrast after-tax chart options`,
       `1000 ${theme}: contrast stacked negative chart`,
       ...mobileScans.map(scan => `375 ${theme}: ${scan}`),
     ])

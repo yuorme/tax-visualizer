@@ -2493,6 +2493,10 @@ body[data-calculating="true"] #calculation-status {
   width: fit-content;
   margin-top: 10px;
 }
+#after-tax-breakdown-note {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
 #chart-history {
   margin-top: 12px;
 }
@@ -2522,8 +2526,8 @@ body[data-calculating="true"] #calculation-status {
   margin: 0;
   overflow: visible;
 }
-/* Net bars (the phone's first view): net tax from zero, home and destination in their own colours. Each province's
-   code is a button, the chart's one Tab stop, that shows its figures. */
+/* Single bars show net tax or after-tax income from zero, with distinct home and destination colours.
+   Each province's code is a button that shows its figures, with one Tab stop for the chart. */
 .net-bar {
   display: none;
   position: absolute;
@@ -2731,7 +2735,7 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   #dest {
     font-size: 12px;
   }
-  #results:has(#m-usd[aria-pressed="true"]) .benchmarks strong {
+  #results:has(:is(#m-usd, #m-after-tax)[aria-pressed="true"]) .benchmarks strong {
     font-size: clamp(18px, 4.8vw, 25px);
     overflow-wrap: anywhere;
   }
@@ -2749,7 +2753,7 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   .cm {
     font-size: 8px;
   }
-  .net-view .col:not(.is-home, .is-dest) .cv {
+  .net-view:not(.after-tax-view) .col:not(.is-home, .is-dest) .cv {
     display: none;
   }
 }

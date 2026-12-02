@@ -17,6 +17,9 @@ export interface ScenarioContext {
 }
 type State = Record<string, unknown>;
 export type ResultsView = "nationwide" | "history" | "detail";
+export const chartMetrics = ["pct", "usd", "after-tax"] as const;
+export type ChartMetric = (typeof chartMetrics)[number];
+export const chartMetricOf = (value: unknown): ChartMetric => chartMetrics.find(metric => metric === value) ?? "pct";
 export function resultsViewOf(input: State): ResultsView {
   const view = input.resultsView;
   if (view === "nationwide" || view === "history" || view === "detail") return view;
@@ -147,7 +150,6 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
     historyMode: ["real", "nominal"],
     sort: ["rate", "geo"],
     view: ["home", "dest"],
-    metric: ["pct", "usd"],
     tenure: ["own", "rent"],
     propertyBillBasis: ["gross", "net"],
     tab: [null, "income", "home", "credits", "driving", "retirement", "family"],
@@ -157,6 +159,7 @@ export function normalizeScenario(value: unknown, context: ScenarioContext): Sta
   };
   for (const [key, values] of Object.entries(enums)) if (values.includes(input[key])) result[key] = input[key];
   result.resultsView = resultsViewOf(input);
+  result.metric = chartMetricOf(input.metric);
   for (const key of ["spouse", "useBpa", "useCredits", "bcNorthernRural"])
     if (typeof input[key] === "boolean") result[key] = input[key];
   result.survivorAllowance = normalizeSurvivorAllowance(input);

@@ -7,7 +7,7 @@ import { openTopic } from "./topics.mjs";
 const DESKTOP = 860; // below this width the chart is pinned above the editor (styles.css, app.ts)
 
 /** Taps the centre of an element with an emulated touchscreen. */
-async function tap(session, locator) {
+export async function tap(session, locator) {
   const box = await locator.boundingBox();
   const point = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
   await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });

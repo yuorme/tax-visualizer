@@ -63,7 +63,7 @@ export async function showBreakdown(p) {
   if (!(await p.isChecked("#show-composition"))) await p.check("#show-composition");
 }
 
-/** Presses one of the Chart options buttons (#m-pct, #m-usd, #sort-rate, #sort-geo, #chart-history), opening the
+/** Presses one of the Chart options buttons, opening the
  *  options first if needed; pressing one leaves the options open, as a click does. The legacy page, which smoke.mjs
  *  walks through the same steps, shows these buttons without a menu. */
 export async function chartOption(p, selector) {
