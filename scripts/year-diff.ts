@@ -8,8 +8,9 @@
 // The report always runs from the earlier year to the later one, so percentages read as indexation. It lists:
 // - suspiciously unchanged amounts: equal in both years and normally indexed (amounts, thresholds, bracket limits).
 //   Rates, zeros and unlimited brackets are exempt. The opt-out section lists non-monetary fields, bracket
-//   limits covered by `bracketsFrozenSince`, and amounts covered by a "not indexed" comment. A comment covers its
-//   own line, any descendants of an enclosing key or list item on that line, and the line it directly precedes;
+//   limits covered by `bracketsFrozenSince`, and amounts covered by `# not indexed`. An inline marker applies to
+//   its own value or subtree. A marker anywhere in a contiguous block of comment-only lines directly above a key
+//   or list item applies to that key or item and its descendants.
 // - large changes, over the threshold;
 // - added, removed and replaced fields: a list of programs is matched by `program`, and a field whose `program`
 //   changed is reported as replaced, not compared parameter by parameter;
@@ -75,6 +76,7 @@ const NON_MONETARY_PATHS = new Map([
   ["childcare.params.benefitChildUnder", "age"],
   ["childcare.params.benefitYoungUnder", "age"],
   ["childcareCredit.params.youngUnder", "age"],
+  ["childcareCredit.params.eligibleThrough", "age"],
   ["familyTaxBenefit.params.childThrough", "age"],
   ["seniorSupplements[mb-senior-personal-credit].params.childThrough", "age"],
   ["seniorSupplements[ab-seniors-benefit].params.periods[].from", "month"],
