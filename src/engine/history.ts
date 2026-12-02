@@ -135,6 +135,18 @@ export function historyComparison(
           income: result.cash / factor,
           tax: result.total / factor,
           rate: result.avg,
+          breakdown: {
+            fed: result.fed / factor,
+            prov: result.prov / factor,
+            wh: result.wh / factor,
+            payroll: result.payroll / factor,
+            sales: result.sales / factor,
+            property: result.property / factor,
+            fuel: (result.fuel?.total ?? 0) / factor,
+            carbon: (result.carbon?.total ?? 0) / factor,
+            // Benefits and refundable credits reduce net tax.
+            benefits: (0 - result.benefits) / factor,
+          },
         };
       });
       return [{ year: year.year, factor, provinces }];
