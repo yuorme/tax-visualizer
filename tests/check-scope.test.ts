@@ -214,63 +214,221 @@ test("local scope checks the whole repository when called from a subdirectory", 
   assert.equal(f.run([f.base, "HEAD"], undefined, undefined, path.join(f.repo, "docs")), false);
 });
 
-test("required check runs on docs PRs while dependency, browser, application and deployment steps are gated", () => {
-  interface Step {
-    id?: string;
-    uses?: string;
-    run?: string;
-    if?: string;
-    with?: Record<string, unknown>;
-  }
-  const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8")) as {
-    on: { pull_request: unknown; push: { branches: string[] } };
-    jobs: {
-      check: { if?: string; outputs: { docs_only: string }; steps: Step[] };
-      deploy: { if: string; needs: string };
-    };
+interface Step {
+  id?: string;
+  uses?: string;
+  run?: string;
+  if?: string | boolean;
+  with?: Record<string, unknown>;
+  env?: Record<string, string>;
+}
+interface Job {
+  name?: string;
+  needs?: string | string[];
+  if?: Step["if"];
+  outputs?: { docs_only: string };
+  env?: Record<string, string>;
+  steps: Step[];
+}
+const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8")) as {
+  on: { pull_request: unknown; push: { branches: string[] } };
+  jobs: Record<string, Job>;
+};
+const shards = ["features", "desktop", "responsive"];
+const appJobs = ["node-tests", ...shards.map(shard => `e2e-${shard}`)];
+const dependencies = ["scope", "docs", ...appJobs];
+const mainRef = "refs/heads/main";
+const prRef = "refs/pull/1/merge";
+const fullScopes = ["false", ""];
+const allScopes = ["true", ...fullScopes];
+const scopeCommand = "node scripts/check-scope.mjs --event";
+const docsCommand = "node scripts/check-docs.mjs";
+const nodeCommands = [
+  "npm ci",
+  "npm run lint",
+  "npm run typecheck",
+  "npm test",
+  "npm run build",
+  "npm run e2e:inventory",
+];
+const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
+const installCommand = "npx playwright install --with-deps --only-shell chromium";
+
+function active(
+  condition: Step["if"],
+  {
+    docs,
+    ref = mainRef,
+    check = "success",
+    cacheHit = "",
+  }: { docs: string; ref?: string; check?: string; cacheHit?: string },
+) {
+  if (typeof condition !== "string") return condition ?? true;
+  const expression = condition
+    .replace(/^\s*\$\{\{([\s\S]*?)\}\}\s*$/, "$1")
+    .replaceAll("steps.browser-cache.outputs.cache-hit", 'steps["browser-cache"].outputs["cache-hit"]');
+  return Boolean(
+    vm.runInNewContext(expression, {
+      github: { ref, event_name: ref === mainRef ? "push" : "pull_request" },
+      needs: { scope: { outputs: { docs_only: docs } }, check: { outputs: { docs_only: docs }, result: check } },
+      steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } } },
+      success: () => true,
+      failure: () => false,
+      cancelled: () => false,
+      always: () => true,
+    }),
+  );
+}
+
+function assertRequiredStepsRun(jobs: Record<string, Job>) {
+  const requireStep = (jobId: string, commandOrId: string, scopes: string[], cacheMissOnly = false) => {
+    const job = jobs[jobId];
+    const label = `${jobId}: ${commandOrId}`;
+    const step = job.steps.find(step => step.run === commandOrId || step.id === commandOrId);
+    assert.ok(step, `${jobId}: missing ${commandOrId}`);
+    for (const ref of [prRef, mainRef]) {
+      for (const docs of allScopes) {
+        for (const cacheHit of ["", "false", "true"]) {
+          const expected = scopes.includes(docs) && (!cacheMissOnly || cacheHit !== "true");
+          const context = { ref, docs, cacheHit };
+          assert.equal(
+            active(job.if, context) && active(step.if, context),
+            expected,
+            `${label} must ${expected ? "run" : "skip"} on ${ref} (docs_only=${docs}, cache-hit=${cacheHit})`,
+          );
+        }
+      }
+    }
   };
+  requireStep("scope", scopeCommand, allScopes);
+  requireStep("docs", docsCommand, ["true"]);
+  for (const command of nodeCommands) requireStep("node-tests", command, fullScopes);
+  for (const shard of shards) {
+    const jobId = `e2e-${shard}`;
+    for (const command of ["npm ci", "npm run build", "playwright", "browser-cache", smokeCommand]) {
+      requireStep(jobId, command, fullScopes);
+    }
+    requireStep(jobId, installCommand, fullScopes, true);
+  }
+}
+
+test("docs and application jobs are gated by scope, with Node tests and three parallel shards", () => {
   assert.equal(ci.on.pull_request, null, "required workflow must not exclude Markdown paths");
   assert.deepEqual(ci.on.push, { branches: ["main"] });
-  assert.equal(ci.jobs.check.if, undefined, "required check must always report a result");
+  const { scope, docs, check, deploy } = ci.jobs;
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-  assert.equal(ci.jobs.check.outputs.docs_only, "${{ steps.scope.outputs.docs_only }}");
-  assert.equal(ci.jobs.deploy.needs, "check");
-  const active = (condition: string | undefined, docs: string, ref: string) =>
-    condition === undefined ||
-    vm.runInNewContext(
-      condition
-        .replaceAll("steps.scope.outputs.docs_only", JSON.stringify(docs))
-        .replaceAll("needs.check.outputs.docs_only", JSON.stringify(docs))
-        .replaceAll("steps.browser-cache.outputs.cache-hit", '"false"')
-        .replaceAll("github.ref", JSON.stringify(ref)),
-    );
-  const steps = ci.jobs.check.steps;
-  assert.equal(steps.find(step => step.id === "scope")?.run, "node scripts/check-scope.mjs --event");
-  assert.equal(steps.find(step => step.uses?.startsWith("actions/checkout@"))?.with?.["fetch-depth"], 0);
-  const commands = ["npm ci", "npm run lint", "npm run typecheck", "npm test", "npm run build", "npm run e2e"];
-  const heavy = steps.filter(
-    step =>
-      commands.includes(step.run ?? "") ||
-      step.id === "playwright" ||
-      step.id === "browser-cache" ||
-      step.run?.startsWith("npx playwright install"),
+  assert.equal(scope.outputs?.docs_only, "${{ steps.scope.outputs.docs_only }}");
+  assert.equal(scope.steps.find(step => step.id === "scope")?.run, scopeCommand);
+  assert.equal(scope.steps.find(step => step.uses?.startsWith("actions/checkout@"))?.with?.["fetch-depth"], 0);
+  assert.equal(docs.needs, "scope");
+  assert.deepEqual(
+    docs.steps.flatMap(step => step.run ?? []),
+    [docsCommand],
   );
-  assert.equal(heavy.length, commands.length + 3, "every expensive step is accounted for");
-  for (const step of heavy) {
-    const label = step.run ?? step.id ?? "application step";
-    assert.equal(active(step.if, "true", "refs/heads/main"), false, label);
-    assert.equal(active(step.if, "false", "refs/heads/main"), true, label);
-    assert.equal(active(step.if, "", "refs/heads/main"), true, "missing scope output must retain full checks");
+  assert.equal(active(docs.if, { docs: "true" }), true);
+  for (const scope of fullScopes) assert.equal(active(docs.if, { docs: scope }), false);
+
+  for (const job of appJobs) {
+    const app = ci.jobs[job];
+    assert.equal(app.needs, "scope", job);
+    assert.equal(active(app.if, { docs: "true" }), false, job);
+    assert.equal(active(app.if, { docs: "false" }), true, job);
+    assert.equal(active(app.if, { docs: "" }), true, `${job}: missing scope output must retain full checks`);
+    const checkout = app.steps.find(step => step.uses?.startsWith("actions/checkout@"));
+    assert.ok(checkout, job);
+    assert.equal(checkout.with?.ref, undefined, `${job} must check out the workflow revision`);
   }
-  const docs = steps.find(step => step.run === "node scripts/check-docs.mjs");
-  assert.ok(docs);
-  assert.equal(active(docs.if, "true", "refs/pull/1/merge"), true);
-  assert.equal(active(docs.if, "false", "refs/pull/1/merge"), false);
-  const artifact = steps.find(step => step.uses?.startsWith("actions/upload-pages-artifact@"));
-  assert.ok(artifact);
-  for (const condition of [artifact.if, ci.jobs.deploy.if]) {
-    assert.equal(active(condition, "true", "refs/heads/main"), false);
-    assert.equal(active(condition, "false", "refs/heads/main"), true);
-    assert.equal(active(condition, "false", "refs/pull/1/merge"), false);
+  assert.deepEqual(
+    ci.jobs["node-tests"].steps.flatMap(step => step.run ?? []),
+    nodeCommands,
+  );
+  for (const shard of shards) {
+    const job = ci.jobs[`e2e-${shard}`];
+    assert.equal(job.env?.E2E_SHARD, shard);
+    const commands = job.steps.flatMap(step => step.run ?? []);
+    assert.equal(commands.at(-1), smokeCommand, shard);
+  }
+  assertRequiredStepsRun(ci.jobs);
+
+  assert.equal(deploy.needs, "check");
+  const publish = check.steps.slice(1);
+  assert.equal(publish.at(-1)?.with?.path, "dist");
+  assert.ok(publish.at(-1)?.uses?.startsWith("actions/upload-pages-artifact@"));
+  for (const condition of [...publish.map(step => step.if), deploy.if]) {
+    assert.equal(active(condition, { docs: "true" }), false);
+    assert.equal(active(condition, { docs: "false" }), true);
+    assert.equal(active(condition, { docs: "false", ref: prRef }), false);
+  }
+  assert.equal(active(deploy.if, { docs: "false", check: "failure" }), false);
+});
+
+for (const [description, condition] of [
+  ["removed", undefined],
+  ["disabled", false],
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  ["guarded off on PRs", "${{ github.ref == 'refs/heads/main' }}"],
+] as const) {
+  test(`workflow step validation rejects a shard with its smoke step ${description}`, () => {
+    const jobs = structuredClone(ci.jobs);
+    const job = jobs["e2e-desktop"];
+    const index = job.steps.findIndex(step => step.run === smokeCommand);
+    assert.ok(index >= 0);
+    const replacement = condition === undefined ? [] : [{ ...job.steps[index], if: condition }];
+    job.steps = job.steps.toSpliced(index, 1, ...replacement);
+    assert.throws(() => assertRequiredStepsRun(jobs), {
+      name: "AssertionError",
+      message:
+        condition === undefined
+          ? /e2e-desktop: missing npm run e2e/
+          : /e2e-desktop: npm run e2e .* must run on refs\/pull\/1\/merge/,
+    });
+  });
+}
+
+test("the required check reports and requires exactly the successful jobs for the scope", () => {
+  const { check } = ci.jobs;
+  assert.equal(check.name ?? "check", "check");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(check.if, "${{ always() }}");
+  assert.deepEqual(check.needs, dependencies);
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(check.outputs?.docs_only, "${{ needs.scope.outputs.docs_only }}");
+  const gate = check.steps[0];
+  assert.equal(gate.if, undefined);
+  assert.ok(gate.run);
+  assert.ok(gate.env);
+  const bindings = Object.entries(gate.env);
+  const resultJobs = bindings.flatMap(([, value]) => value.match(/^\$\{\{ needs\.([\w-]+)\.result \}\}$/)?.[1] ?? []);
+  assert.deepEqual(resultJobs.sort(), [...dependencies].sort());
+  const verify = (docs: string, results: Record<string, string>) => {
+    const env = Object.fromEntries(
+      bindings.map(([key, value]) => {
+        const job = value.match(/^\$\{\{ needs\.([\w-]+)\.result \}\}$/)?.[1];
+        // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+        assert.ok(job || value === "${{ needs.scope.outputs.docs_only }}", value);
+        return [key, job ? results[job] : docs];
+      }),
+    );
+    const result = spawnSync("bash", ["-e", "-o", "pipefail", "-c", gate.run ?? ""], {
+      env: { ...process.env, ...env },
+      encoding: "utf8",
+    });
+    assert.ifError(result.error);
+    return result;
+  };
+  for (const docs of ["true", "false", ""]) {
+    const expected = Object.fromEntries(
+      dependencies.map(job => [job, job === "scope" || (job === "docs") === (docs === "true") ? "success" : "skipped"]),
+    );
+    assert.equal(verify(docs, expected).status, 0);
+    for (const job of dependencies) {
+      for (const status of ["success", "skipped", "failure", "cancelled", ""].filter(
+        value => value !== expected[job],
+      )) {
+        const result = verify(docs, { ...expected, [job]: status });
+        assert.equal(result.status, 1, `${docs || "unknown scope"}: ${job} ${status || "missing"}`);
+        assert.ok(result.stderr.startsWith(`${job}: expected ${expected[job]}`), result.stderr);
+      }
+    }
   }
 });

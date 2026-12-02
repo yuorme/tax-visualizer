@@ -14,10 +14,19 @@ export interface MonthDraft {
   year: number | null;
   month: number | null;
 }
-export const RETIREMENT_DATES = ["pensionSince", "cppStop", "cppRestart", "qppStop", "qppRestart"] as const;
+export const RETIREMENT_DATES = [
+  "pensionSince",
+  "cppStop",
+  "cppRestart",
+  "qppStop",
+  "qppRestart",
+  "qppPayableFrom",
+] as const;
 type DateKey = (typeof RETIREMENT_DATES)[number];
 
-/** One person's inputs. Election dates are the months a completed form reached the employer, not effective months. */
+/** One person's inputs. Election dates are the months a completed form reached the employer, not effective months.
+ *  pensionSince is the first month a pension was received; qppPayableFrom is the first month one is payable, which
+ *  only the QPP stop reads. Each records its own fact, so neither is derived from the other. */
 export type Retirement = Record<DateKey, MonthDraft> & {
   birthYear: number | null;
   birthMonth: number | null;
@@ -47,6 +56,7 @@ export const emptyRetirement = (): Retirement => ({
   cppRestart: { year: null, month: null },
   qppStop: { year: null, month: null },
   qppRestart: { year: null, month: null },
+  qppPayableFrom: { year: null, month: null },
   weights: null,
 });
 
@@ -114,7 +124,10 @@ const election = (stop: MonthDraft, restart: MonthDraft) => {
 function employeePayroll(entry: Retirement): EmployeePayrollInput | undefined {
   const retirementPensionSince = whole(entry.pensionSince);
   const cppElection = election(entry.cppStop, entry.cppRestart);
-  const qppElection = election(entry.qppStop, entry.qppRestart);
+  const qppStop = election(entry.qppStop, entry.qppRestart);
+  const pensionPayableFrom = whole(entry.qppPayableFrom);
+  // A payable date qualifies only a QPP stop, so it travels inside a complete QPP election and nowhere else.
+  const qppElection = qppStop && pensionPayableFrom ? { ...qppStop, pensionPayableFrom } : qppStop;
   const result: EmployeePayrollInput = {
     ...(retirementPensionSince && { retirementPensionSince }),
     ...(cppElection && { cppElection }),

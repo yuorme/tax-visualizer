@@ -22,6 +22,13 @@ const render = (y: YearData) => [footerNotes(y, page), ...Object.values(tooltips
 const html = fs.readFileSync(new URL("../src/ui/index.html", import.meta.url), "utf8");
 const noteKeys = [...html.matchAll(/data-note="([^"]+)"/g)].map(m => m[1]);
 
+test("pension receipt and QPP stop tooltips distinguish receipt from entitlement", () => {
+  const tips = retirementTooltips(listYears().map(loadYear));
+  assert.match(tips.retirementPension, /CPP stop requires receipt by the month the form is delivered/);
+  assert.match(tips.retirementPension, /QPP stop also accepts entitlement .* payable by the month after delivery/);
+  assert.match(tips.retirementQpp, /pension by that month or be entitled to one payable by the following month/);
+});
+
 for (const year of listYears())
   test(`${year}: Health Services Fund notes follow the installed program`, () => {
     const y = loadYear(year);

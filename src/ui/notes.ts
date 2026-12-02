@@ -289,9 +289,24 @@ export function retirementTooltips(years: YearData[]): Record<string, string> {
     ...seniorTooltips(years),
     retirementAge: `Birth year and month supply age on December 31 for age/pension credits and apply the age rules for CPP/QPP to the selected person: CPP stops after the month they turn ${cpp.mandatoryStopAge}, and QPP continues to the end of the year they turn ${qpp.mandatoryStopAge} from ${qpp.electionsFromYear} onward; earlier QPP years have no upper age. Turning ${cpp.electionFromAge} or receiving a pension stops neither, and EI and QPIP continue on all employment income. Each tax year uses that year minus the birth year as the age. Modelled for ${list(supported.map(y => String(y.year)))} only, for one continuing job paid monthly and ordinary business profit in the province compared. Business profit uses its own mandatory age limits; optional business elections are limited as explained under each plan. Enter both fields to apply age; a partial date applies neither age credits nor age-based payroll. Leave both blank for ordinary payroll. Age and pension credits have the coverage described under Retirement income.`,
     retirementPension:
-      "The first month of continuous CPP or QPP retirement pension, which is what makes an election possible. A pension from either plan qualifies for either election. This date isn't income: enter the annual benefit under Retirement income. If it is already in Other income, remove it there first; do not enter it in both places. Cancelled and disability pensions aren't covered.",
+      "Enter the first month you received a continuous CPP or QPP retirement pension. " +
+      "A CPP stop requires receipt by the month the form is delivered. " +
+      "A QPP stop also accepts entitlement to a pension payable by the month after delivery. " +
+      "Enter the annual benefit under Retirement income. If you entered it under Other income, move it to " +
+      "Retirement income. Cancelled and disability pensions aren't covered.",
     retirementCpp: `Only someone receiving a pension, aged ${cpp.electionFromAge} up to ${cpp.mandatoryStopAge}, can elect to stop. Enter the month a completed CPT30 reached the employer, not the month it takes effect: contributions stop the next month, and a June form means July 1. A form in the birthday month is taken to have arrived after the birthday. A restart revokes the election, must fall in a later calendar year, and also takes effect the next month. For mixed employment and business income, CPT30 applies to both sources. Self-employed-only elections need different effective-month inputs and are not modelled. Enter one stop and its restart: two election cycles affecting one tax year aren't supported. Keep these dates when changing tax year; a stop from an earlier year still applies.`,
-    retirementQpp: `Quebec's own election, from the day after the ${qpp.electionFromAge}th birthday through the year turning ${qpp.mandatoryStopAge}, for someone receiving a pension${qpp.electionsFromYear ? `, from ${qpp.electionsFromYear} on` : ""}. Enter the month a completed RR-50-V reached the employer: deductions stop the next month. A form in the birthday month is taken to have arrived after the birthday, so a December 31 birthday can't use December: enter January of the next year. A restart must fall in a later calendar year. It doesn't reduce QPP's annual exemption or maximums, so more can be withheld than the year requires; that excess comes back at filing and isn't counted as tax. CPP and QPP elections are separate, and each province uses its own plan's. An employee QPP stop applies only to wages; self-employment contributions continue. Separate business elections are not modelled.`,
+    retirementQpp:
+      `Quebec's own election, from the day after the ${qpp.electionFromAge}th birthday ` +
+      `through the year turning ${qpp.mandatoryStopAge}` +
+      `${qpp.electionsFromYear ? `, from ${qpp.electionsFromYear} on` : ""}. ` +
+      "Enter the month a completed RR-50-V reached the employer. To qualify, you must have received a CPP or QPP " +
+      "retirement pension by that month or be entitled to one payable by the following month. " +
+      "Deductions stop the month after delivery. A form in the birthday month is taken to have arrived after the " +
+      "birthday, so a December 31 birthday can't use December: enter January of the next year. " +
+      "A restart must fall in a later calendar year. It doesn't reduce QPP's annual exemption or maximums, " +
+      "so more can be withheld than the year requires; that excess comes back at filing and isn't counted as tax. " +
+      "CPP and QPP elections are separate, and each province uses its own plan's. An employee QPP stop applies " +
+      "only to wages; self-employment contributions continue. Separate business elections are not modelled.",
     retirementPay:
       "How the Employment income above falls across the year, which matters when contributions stop or restart part way through. Even splits it into twelve equal months. By month divides it in proportion to what you enter, such as 1 for each month worked and 0 otherwise; these aren't added to income. Months with no pay still count toward CPP's prorated limits.",
   };

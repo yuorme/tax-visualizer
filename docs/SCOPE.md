@@ -267,7 +267,10 @@ line-by-line tax return. Simpler and slightly less precise is acceptable where i
   continuous retirement-pension receipt, independent CPP/QPP stop/restart elections, and monthly
   earnings weights (equal monthly pay by default). CPP includes the 70th birthday month. QPP has no upper
   age or employee stop election in 2019–2023; from 2024 it includes the whole year turning 72.
-  Turning 65 alone stops neither plan. QPP optional elections retain annual ceilings/exemption;
+  Turning 65 alone stops neither plan. From 2024 a QPP stop also qualifies when an optional "CPP or QPP retirement
+  pension payable from" month, shown once the stop date is complete, is no later than the month after delivery
+  (#270, #361). It is saved and linked separately from the receipt month; CPP stops still need receipt by delivery.
+  QPP optional elections retain annual ceilings/exemption;
   the annual burden excludes excess withholding. EI/QPIP continue on employment income. One continuing employer,
   no disability/death or pension cancellation. Every installed year has employee payroll coverage;
   legacy inputs remain available in every year. Business payroll uses verified timing under #14 and #237:

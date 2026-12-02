@@ -1,8 +1,8 @@
 ---
 name: coder
 description: >-
-  Implements one GitHub issue on its own branch in an isolated worktree. Use for the coder rows AGENTS.md
-  "Roles" assigns to Claude Code (complicated UI changes, engine refactors), and as the fallback for Codex's rows.
+  Implements one GitHub issue on its own branch in an isolated worktree. Use only when Codex is unavailable
+  for coding under the fallback rules in AGENTS.md.
 model: opus
 effort: high
 maxTurns: 200
