@@ -9,6 +9,7 @@ export const PENSION_SPLIT_RESPONSIVE_STEPS = [
     async p => {
       await load(p, {
         year: 2019,
+        resultsView: "detail",
         home: "ON",
         adults: 2,
         spouse: true,

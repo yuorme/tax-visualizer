@@ -127,6 +127,7 @@ export const SELF_EMPLOYMENT_STEPS = [
             y.provinces.find(x => x.code === "ON"),
             household([person]),
           );
+          await p.click("#view-detail");
           const business = result.me.breakdown.selfEmployment;
           const text = await tip(p, '[aria-label="About self-employment contributions"]');
           assert.ok(text.includes(money(business.employerBaseDeduction)), text);
@@ -332,13 +333,14 @@ export const SELF_EMPLOYMENT_STEPS = [
           },
         ]);
         assert.equal(await p.locator("#self-employment-gate").isVisible(), wages === 0);
+        await p.click("#view-detail");
         await p.click('[data-view="dest"]');
         assert.match(
           await tip(p, '[aria-label="About self-employment contributions"]'),
           /QPP employee stop elections do not stop business/,
         );
       }
-      await load(p, { people: [{ ord: 0, selfEmployment: 0 }], retirement: [dates] });
+      await load(p, { resultsView: "detail", people: [{ ord: 0, selfEmployment: 0 }], retirement: [dates] });
       assert.match(
         await p.locator(".margs tr").filter({ hasText: "Self-employment income" }).textContent(),
         /Not modelled/,
@@ -364,6 +366,7 @@ export const SELF_EMPLOYMENT_RESPONSIVE_STEPS = [
       assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height);
       await p.keyboard.press("Escape");
       await p.locator('[data-note="selfEmployment"]').blur();
+      await p.click("#view-detail");
       await tip(p, '[aria-label="About self-employment contributions"]');
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await reveal(p, "#tax-year");

@@ -20,6 +20,7 @@ async function scenario(p, year, people, extra = {}) {
 }
 const signed = amount => `${amount < 0 ? "−" : ""}${money(Math.abs(amount))}`;
 async function ledger(p, year, people, active = 0, extra = {}) {
+  await p.click("#view-detail");
   for (const code of ["ON", "QC"]) {
     await reveal(p, "#home");
     await p.selectOption("#home", code);

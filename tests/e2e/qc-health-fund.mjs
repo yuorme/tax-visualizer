@@ -18,6 +18,7 @@ export async function checkQuebecHealthFund(page) {
     assert.equal(matches.length, 1, `${label} occurs once`);
     return matches[0][1];
   };
+  await page.click("#view-detail");
   await page.selectOption("#home", "QC");
   await page.selectOption("#dest", "ON");
   await type("income", 0);
@@ -95,6 +96,7 @@ export async function checkQuebecHealthFund(page) {
   await page.selectOption("#tax-year", "2026");
   await type("income", 60000);
   await type("oth", 40000);
+  await page.click("#view-provinces");
   await showBreakdown(page);
   const payroll = page.locator("#col-QC .stack .y");
   await payroll.scrollIntoViewIfNeeded();
@@ -111,6 +113,7 @@ export async function checkQuebecHealthFund(page) {
     "payroll tooltip itemizes the contribution in its total",
   );
   await page.keyboard.press("Escape");
+  await page.click("#view-detail");
   await type("income", 0);
   await type("oth", 25000);
   await page.click("#add-partner");

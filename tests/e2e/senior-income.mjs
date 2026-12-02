@@ -192,6 +192,7 @@ export const SENIOR_STEPS = [
           });
           await chart(p, year, people);
           assert.match(await p.textContent("#retirement-sum"), new RegExp(`age ${age} in ${year}`));
+          await p.click("#view-detail");
           assert.match(await tip(p, '[aria-label="About taxable income"]'), /retirement receipts/);
         }
       }
