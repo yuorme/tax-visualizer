@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { isDeepStrictEqual } from "node:util";
 import type { FilingStatus } from "../../../src/us/contracts/values.ts";
 import { federalDataSchema } from "../../../src/us/data/schema.ts";
 import {
@@ -55,7 +56,10 @@ for (const fixture of golden.reviewRound5)
         assert.equal(line?.status, "estimated");
         if (line?.status !== "estimated") throw new Error(`Missing estimated ${id}`);
         near(line.amount, expected as number);
-        assert.ok(line.evidence.includes(premium.evidence), id);
+        assert.ok(
+          line.evidence.some(evidence => isDeepStrictEqual(evidence, premium.evidence)),
+          id,
+        );
       }
     }
     const { estimatedStateLocalIncomeTaxPaid: _ignored, ...provisionalCandidate } = input.candidate;
@@ -73,7 +77,14 @@ for (const fixture of golden.reviewRound5)
   });
 
 test("applicable unknown income program reports its named gap on both returns", () => {
-  const federal = withUnknownIncomeProgram(["single"]);
+  const federal = withUnknownIncomeProgram(["head-of-household", "single"]);
+  if (federal.incomeTax.status !== "available") throw new Error("Missing fixture income tax");
+  federal.incomeTax.programs.unshift({
+    ...federal.incomeTax.programs[0],
+    id: "unknown-joint-income",
+    program: "unknown-joint-income-v1",
+    filingStatuses: ["married-filing-jointly"],
+  });
   const s = scenario([100000]);
   const input = {
     filingUnit: s.filingUnit,
