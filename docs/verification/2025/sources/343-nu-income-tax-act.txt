@@ -1,0 +1,439 @@
+Title: Nunavut Income Tax Act, official consolidation to September 18, 2025
+URL: https://www.nunavutlegislation.ca/en/file-download/download/public/9014
+Fetched: 2026-12-01
+SHA-256 of the original: 3a5f5568f03357345f8f40267aa26e2ceaeab190d5cf6df058270fe4eca5b95d
+Publication date modified: 2026-06-01
+PDF pages: 1,21,27-29,33,42-45 of 78
+Text extract made with fetch-source helpers after downloading the PDF with curl. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 78 ---
+
+C.S.Nu.,c.I-20
+OFFICIAL CONSOLIDATION OF INCOME TAX ACT
+C.S.Nu.,c.I-20
+(Consolidation date: September 18, 2025)
+R.S.N.W.T. 1988,c.I-1
+AS AMENDED BY NORTHWEST TERRITORIES STATUTES:
+R.S.N.W.T. 1988,c.19(Supp.)
+R.S.N.W.T. 1988,c.58(Supp.)
+In force January 1, 1990
+R.S.N.W.T. 1988,c.87(Supp.)
+In force July 1, 1991, except s.4
+s.4 in force January 1, 1990
+R.S.N.W.T. 1988,c.118(Supp.)
+In force June 24, 1990
+S.N.W.T. 1991-92,c.37
+In force January 1, 1993
+S.N.W.T. 1993,c.9
+In force January 1, 1993
+S.N.W.T. 1994,c.11
+In force January 1, 1994
+S.N.W.T. 1995,c.4
+s.3(2) in force January 1, 1987
+s.15(2) in force January 1, 1990
+S.N.W.T. 1996,c.11
+In force January 1, 1996
+S.N.W.T. 1998,c.3
+In force January 1, 1997 (deemed)
+S.N.W.T. 1998,c.12
+In force July 1, 1998
+S.N.W.T. 1998,c.18
+In force September 25, 1998: SI-003-99
+S.N.W.T. 1999,c.11
+In force September 25, 1998 (deemed)
+AS AMENDED BY STATUTES ENACTED UNDER SECTION 76.05 OF NUNAVUT ACT:
+S.N.W.T. 1999,c.9
+In force April 1, 1999
+AS AMENDED BY NUNAVUT STATUTES:
+S.Nu. 2001,c.14
+In force January 1, 2001 (deemed)
+S.Nu. 2002,c.17,s.273
+s.273 in force September 8, 2003: SI-005-2003
+S.Nu. 2002,c.24
+In force January 1, 2002 (deemed)
+S.Nu. 2003,c.19
+In force November 5, 2003
+S.Nu. 2006,c.19
+In force December 5, 2006
+(See following page for more Nunavut amending statutes)
+
+--- PDF page 21 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+7 C.S.Nu.,c.I-20
+(d) if the amount taxable exceeds $128,800, $8,819 plus 11.5% of the amount
+by which the amount taxable exceeds $128,800.
+S.Nu. 2001,c.14,s.5; S.Nu. 2002,c.24,s.3; S.Nu. 2003,c.19,s.2;
+S.Nu. 2007,c.11,s.2; S.Nu. 2011,c.9,s.2(1),(2); S.Nu. 2019,c.6,s.2.
+* See S.Nu. 2019,c.6,s.9 respecting the application of amendments to this section.
+Subdivision b – Adjustments to Tax
+CPP/QPP disability benefits and other lump-sum payments for previous years
+2.12. There shall be added in computing an individual's tax payable under this Part for a
+taxation year the amount determined by the formula:
+A x B
+where
+A is the specific percentage for the year; and
+B is the total of
+(a) the amount added under section 120.3 of the federal Act for the purpose of
+computing the individual's tax payable under Part I of the federal Act for
+the taxation year;
+(b) the amount added under section 120.31 of the federal Act for the purpose
+of computing the individual's tax payable under Part I of the federal Act
+for the taxation year; and
+(c) the amount added under section 40 of the federal rules for the purpose of
+computing the individual's tax payable under Part I of the federal Act for
+the taxation year.
+S.Nu. 2001,c.14,s.5; S.Nu. 2010,c.23,s.3.
+Definition of "relevant provision"
+2.13. (1) In this section, "relevant provision" means the applicable subsection of section 2.11,
+sections 2.14 to 2.2, section 2.24 or subsection 6.2(2).
+* See S.Nu. 2024,c.22,s.5 respecting the application of amendments to this subsection.
+Annual adjustment
+(2) For the purpose of computing the tax payable by an individual for a taxation year,
+each amount expressed in dollars in a relevant provision shall be adjusted so that the amount to
+be used under the relevant provision for the year is the total of:
+(a) the amount that would, but for subsection (3), be the amount to be used
+under the relevant provision for the preceding taxation year; and
+(b) the product obtained by multiplying
+(i) the amount referred to in paragraph (a),
+by
+(ii) the amount, adjusted in the manner that may be prescribed by
+federal regulations and rounded to the nearest one-thousandth, or,
+
+--- PDF page 27 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+13 C.S.Nu.,c.I-20
+Additional amount for dependants
+2.19. (1) This section applies to an individual entitled to a deduction in respect of a person
+under section 2.15 and who would also be entitled, but for paragraph 118(4)(c) of the federal
+Act, as that provision applies to this Act, to a deduction under section 2.17 or 2.18 in respect of
+the person.
+Calculation of additional amount
+(2) For the purposes of computing the tax payable under this Part for a taxation year by
+an individual referred to in subsection (1), there may be deducted the amount by which the
+amount that would be determined under section 2.17 or 2.18, as the case may be, exceeds the
+amount determined under section 2.15 in respect of the person.
+Application of federal Act
+(3) Subsections 118(4), (5) and (6) of the federal Act apply for the purposes of this
+section. S.Nu. 2001,c.14,s.5; S.Nu. 2002,c.24,s.15(h),(i).
+2.2. (1) Repealed S.Nu. 2019,c.6,s.3(1).
+Age credit for 2002 and subsequent taxation years
+2.2. For the purpose of computing the tax payable under this Part for the 2002 and subsequent
+taxation years by an individual who has attained the age of 65 years before the end of the year,
+there may be deducted the amount determined by the formula
+A x ($7,500 - B)
+where
+A is the appropriate percentage for the year; and
+B is 15% of the amount, if any, by which the individual's income for the year would exceed
+$27,749 if, in computing that income, no amount were included in respect of a gain from
+a disposition of property to which section 79 of the federal Act applies and no amount
+were deductible under paragraph 20(1)(ww) of the federal Act.
+S.Nu. 2001,c.14,s.5; S.Nu. 2002,c.24,s.8; S.Nu. 2010,c.23,s.5; S.Nu. 2019,c.6,s.3.
+* See S.Nu. 2019,c.6,s.10(1) respecting the application of amendments to this section.
+Pension credit
+2.21. (1) For the purpose of computing the tax payable under this Part by an individual for a
+taxation year, there may be deducted an amount determined by the formula
+A x B
+where
+A is the appropriate percentage for the year; and
+
+--- PDF page 28 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+14 C.S.Nu.,c.I-20
+B is equal to B as determined in accordance with subsection 118(3) of the federal Act.
+* See S.Nu. 2019,c.6,s.10(1) respecting the application of amendments to this subsection.
+Application of federal Act
+(2) Subsections 118(7) and (8) of the federal Act apply for the purposes of this section.
+S.Nu. 2001,c.14,s.5; S.Nu. 2002,c.24,s.15(j); S.Nu. 2009,c.5,s.3; S.Nu. 2019,c.6,s.4.
+Credit for young children
+2.211. (1) For the purposes of computing the tax payable for a taxation year by an eligible
+individual, there may be deducted, in respect of each qualified dependent, an amount determined
+by the formula
+A x B
+where
+A is the appropriate percentage for the year; and
+B is,
+(a) for the 2006 taxation year, $600; and
+(b) for the 2007 and subsequent taxation years, $1,200.
+Definitions
+(2) In subsection (1),
+"eligible individual" means a person who, on the last day of the taxation year is resident in
+Nunavut and who, at that time,
+(a) does not have a cohabiting spouse or common-law partner as defined in
+section 122.6 of the federal Act,
+(b) has a cohabiting spouse or common-law partner, as defined in
+section 122.6 of the federal Act, whose income for the year is greater than
+the individual's income for the year, or
+(c) has a cohabiting spouse or common-law partner, as defined in
+section 122.6 of the federal Act, whose income for the year is equal to the
+individual's income for the year and the cohabiting spouse or common-law
+partner renounces their entitlement to deduct an amount determined by the
+formula under subsection (1); (particulier admissible)
+"qualified dependent" means a person who
+(a) is less than six years of age at any time during the taxation year,
+(b) is residing with the eligible individual on the last day of the taxation year
+or, in the case of a child who dies during the taxation year, is residing with
+the eligible individual on the date of the child's death;
+(c) is a qualified dependant, as defined in section 122.6 of the federal Act, of
+the eligible individual at any time during the taxation year, and
+
+--- PDF page 29 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+15 C.S.Nu.,c.I-20
+(d) is not a person in respect of whom an amount has been deducted for the
+taxation year under subsection 2.15(3). (personne à charge admissible)
+S.Nu. 2008,c.5,s.2.
+Charitable donations credit
+2.22. For the purpose of computing the tax payable under this Part by an individual for a
+taxation year, if the individual is entitled to a deduction under subsection 118.1(3) of the federal
+Act for the year, there may be deducted such amount as the individual claims determined by the
+formula
+(A x B) + [C x (D - B)]
+where
+A is the appropriate percentage for the year;
+B is the lesser of $200 and the amount determined for D;
+C is the highest percentage for the year; and
+D is the amount of the individual's total gifts used to determine the amount deducted under
+subsection 118.1(3) of the federal Act by the individual for the year. S.Nu. 2001,c.14,s.5;
+S.Nu. 2009,c.5,s.4.
+Medical expense credit
+2.23. (1) Section 118.2 of the federal Act applies for the purposes of this Act, except that any
+reference to "appropriate percentage" in that section is to be read as a reference to "appropriate
+percentage" as defined in section 2.1.
+Annual adjustments apply
+(2) For greater certainty, section 118.2 of the federal Act applies with any adjustments
+under section 117.1 of the federal Act.
+Application
+(3) This section applies with respect to the 2004 and subsequent taxation years.
+S.Nu. 2001,c.14,s.5; S.Nu. 2007,c.11,s.4.
+2.24. (1) Repealed S.Nu. 2019,c.6,s.8(e).
+Credit for mental or physical impairment for 2002 and subsequent taxation years
+(2) For the purpose of computing the tax payable under this Part by an individual for
+the 2002 and subsequent taxation years, or that would be so payable if the individual were liable
+under section 2 to pay tax for the year, if the individual is entitled to a deduction under
+
+--- PDF page 33 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+19 C.S.Nu.,c.I-20
+Transfer of tax credits to spouse, etc.
+2.3. (1) For the purpose of computing the tax payable under this Part for a taxation year by an
+individual who, at any time in the year, is a married person or a person who is in a common-law
+partnership, other than an individual who, by reason of a breakdown of the individual's marriage
+or common-law partnership, is living separate and apart from the individual's spouse or
+common-law partner at the end of the year and for a period of 90 days commencing in the year,
+there may be deducted an amount determined by the formula
+A + B - C
+where
+A is the tuition and education tax credits transferred for the year by the spouse or
+common-law partner to the individual;
+B is the total of all amounts each of which is deductible under sections 2.2, 2.21, 2.211
+and 2.24 in computing the spouse's or common-law partner's tax payable under this Part
+for the year, or that would be so deductible if the spouse or common-law partner were
+liable under section 2 to pay tax for the year; and
+C is the amount, if any, by which
+(a) the amount that would be the spouse's or common-law partner's tax
+payable under this Part for the year, or that would be so payable if the
+spouse or common-law partner were liable under section 2 to pay tax for
+the year, if no amount were deductible under this Division, other than an
+amount deductible under section 2.16, 2.27 or 2.29,
+exceeds
+(b) the lesser of
+(i) the total of all amounts that may be deducted under sections 2.25
+and 2.26 in computing the spouse's or common-law partner's tax
+payable under this Part for the year, or that would be so deductible
+if the spouse or common-law partner were liable under section 2 to
+pay tax for the year, and
+(ii) the amount that would be the spouse's or common-law partner's tax
+payable under this Part for the year, or that would be so payable if
+the spouse or common-law partner were liable under section 2 to
+pay tax for the year, if no amount were deductible under this
+Division, other than an amount deductible under section 2.14
+to 2.21, 2.24, 2.27 or 2.29.
+Transfer of tax credits to parent, etc.
+(2) If for a taxation year a parent or grandparent of an individual (other than an individual
+in respect of whom the individual's spouse of common-law partner deducts an amount for the
+year under section 2.14 or subsection 2.3(1) of this Act, section 118 or 118.8 of the federal Act
+or similar provisions of an income tax statute of another province of Canada) is the only person
+designated in writing by the individual for the year for the purpose of this subsection, and no
+
+--- PDF page 42 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+28 C.S.Nu.,c.I-20
+factor prescribed by federal regulations shall be considered in determining
+what constitutes care and upbringing. (parent ayant la garde partagée)
+Presumed meaning of "eligible individual"
+(2) For the purposes of paragraph (b) of the definition "eligible individual",
+(a) the presumption prescribed by paragraph (f) of the definition of "eligible
+individual" in section 122.6 of the federal Act applies;
+(b) the presumption referred to in paragraph (a) does not apply in
+circumstances prescribed by federal regulations; and
+(c) any factor prescribed by federal regulations shall be considered in
+determining what constitutes care and upbringing.
+S.N.W.T. 1998,c.12,s.2(1); S.Nu. 2001,c.14,s.2(1)(c); S.Nu. 2010,c.23,s.4; S.Nu. 2013,c.4,s.2,4;
+S.Nu. 2017,c.9,s.4; S.Nu. 2019,c.6,s.7; S.Nu. 2020,c.15,s.142(31)(a); S.Nu. 2025,c.23,s.34(3).
+* See S.N.W.T. 1998,c.12,s.2(2) respecting the application of amendments to this subsection.
+Deemed overpayment
+3.2. (1) A person is deemed to have made an overpayment in a month on account of the
+person's liability under this Act for the base taxation year in relation to that month if
+(a) the person and, where the Minister of Finance so demands, the person's
+cohabiting spouse at the end of the taxation year have filed a return of
+income for the year; and
+(b) the person was resident in Nunavut at the beginning of the month and on
+the day before the month.
+Calculation of overpayment
+(2) The amount of the overpayment deemed to have been made under subsection (1) is
+equal to the amount determined by the formula
+1/12 (A - B)
+where
+(a) A is the total of
+(i) the product obtained by multiplying $330 by the number of
+qualified dependants in respect of whom the person was an eligible
+individual at the beginning of the month, and
+(ii) where the person is, at the beginning of the month, an eligible
+individual in respect of one or more qualified dependants, the
+amount determined by the formula
+C x (D - $3,750)
+$6,250
+where
+(A) C is, where the person is an eligible individual in respect of
+(I) only one qualified dependant, $275, and
+
+--- PDF page 43 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+29 C.S.Nu.,c.I-20
+(II) two or more qualified dependants, $350, and
+(B) D is the lesser of $10,000 and the person's adjusted earned
+income for the year, and
+(b) B is 5% (or where the person is an eligible individual in respect of only
+one qualified dependant at the beginning of the month, 3%) of the amount,
+if any, by which the person's adjusted income for the year exceeds
+$20,921.
+Calculation of overpayment – shared custody parent
+(2.1) Notwithstanding subsection (2), where an eligible individual is a shared custody
+parent in respect of one or more qualified dependants at the beginning of a month, the amount of
+the overpayment deemed to have been made under subsection (1) during the month is equal to
+the amount determined by the formula
+(A + B) / 2
+where
+(a) A is the amount determined by the formula in subsection (2), calculated
+without reference to this subsection; and
+(b) B is the amount determined by the formula in subsection (2), calculated
+without reference to this subsection and subparagraph (b)(ii) of the
+definition "eligible individual" in section 3.1.
+Exception
+(3) Subsection 122.61(2) of the federal Act applies with such modifications as the
+circumstances require for the purposes of this Act.
+Non-residents and part-year residents
+(4) For the purposes of this section, unless a person was resident in Canada throughout a
+taxation year,
+(a) for greater certainty, the person's income for the year shall be deemed to
+be equal to the amount that would have been the person's income for the
+year had the person been resident in Canada throughout the year; and
+(b) the person's earned income for the year shall not exceed that portion of the
+amount that would, but for this paragraph, be the person's earned income
+that is included because of section 114 or subsection 115(1) of the federal
+Act in computing the person's taxable income or taxable income earned in
+Canada, as the case may be, for the year.
+Effect of bankruptcy
+(5) For the purposes of this section and sections 3.1, 3.3 and 3.4, where in a taxation year
+an individual becomes bankrupt,
+(a) the individual's earned income for the year shall include the individual's
+earned income for the taxation year that begins on January 1 of the
+calendar year that includes the date of bankruptcy;
+
+--- PDF page 44 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+30 C.S.Nu.,c.I-20
+(b) the individual's income for the year shall include the individual's income
+for the taxation year that begins on January 1 of the calendar year that
+includes the date of bankruptcy; and
+(c) the total of all amounts deducted under section 63 of the federal Act in
+computing the individual's income for the year shall include the amount
+deducted under that section for the individual's taxation year that begins
+on January 1 of the calendar year that includes the date of bankruptcy.
+Amount not to be charged, etc.
+(6) A refund of an amount deemed by this section to be an overpayment on account of a
+person's liability under this Act for a taxation year
+(a) cannot be charged or given as security;
+(b) cannot be assigned except under a prescribed Act;
+(c) cannot be garnished or attached;
+(d) is exempt from seizure; and
+(e) cannot be retained by way of deduction or set-off under the Financial
+Administration Act.
+Annual adjustment
+(7) Each amount (other than the amount of $6,250) expressed in dollars in subsection (2)
+shall be adjusted so that, where the base taxation year in relation to a particular month is
+after 1996, the amount to be used under that subsection for the month is equal to the total of
+(a) the amount that would, but for subsection (9), be the relevant amount used
+under subsection (1) for the month that is one year before the particular
+month; and
+(b) the product obtained by multiplying
+(i) the amount referred to in paragraph (a),
+by
+(ii) the amount, adjusted in such manner as is prescribed by federal
+regulations and rounded to the nearest one-thousandth or, where
+the result obtained is equidistant from two such consecutive one-
+thousandths, to the higher thereof, that is determined by the
+formula
+A/B - 1.03
+where
+(iii) A is the Consumer Price Index (within the meaning assigned by
+subsection 117.1(4) of the federal Act) for the 12-month period
+that ended on March 31 in the calendar year following the base
+taxation year, and
+(iv) B is the Consumer Price Index for the 12-month period preceding
+the period referred to in the description of A.
+
+--- PDF page 45 of 78 ---
+
+Income Tax Act, Official Consolidation of Current to: September 18, 2025
+31 C.S.Nu.,c.I-20
+Annual adjustment
+(8) The amount of $6,250 referred to in subsection (2) shall be adjusted so that the
+amount to be used under that subsection for a month in relation to a base taxation year that is
+after 1996 is equal to the amount by which
+(a) the amount of $10,000 referred to in that subsection, as adjusted and
+rounded under this section for the year,
+exceeds
+(b) the amount of $3,750 referred to in that subsection, as adjusted and
+rounded under this section for the year.
+Rounding
+(9) Where an amount referred to in subsection (2), when adjusted as provided in
+subsection (7), is not a multiple of one dollar, it shall be rounded to the nearest multiple of one
+dollar or, where it is equidistant from two such consecutive multiples, to the higher thereof.
+S.N.W.T. 1998,c.12,s.2(1); S.Nu. 2001,c.14,s.2(1)(d); S.Nu. 2010,c.23,s.5; S.Nu. 2011,c.9,s.5;
+S.Nu. 2017,c.9.s.4; S.Nu. 2020,c.15,s.142(30)(b).
+* See S.N.W.T. 1998,c.12,s.2(2) respecting the application of amendments to this section.
+Eligible individuals
+3.3. (1) For the purposes of this section and sections 3.1, 3.2 and 3.4, a person may be
+considered to be an eligible individual in respect of a particular qualified dependant at the
+beginning of a month only if the person has, no later than 11 months after the end of the month,
+filed with the federal Minister a notice in prescribed form containing prescribed information.
+Extension for notices
+(2) The federal Minister may at any time extend the time for filing a notice under
+subsection (1).
+Person ceasing to be an eligible individual
+(3) Where during a particular month a person ceases to be an eligible individual in
+respect of a particular qualified dependant (otherwise than because of the qualified dependant
+attaining the age of 18 years), the person shall notify the federal Minister of that fact before the
+end of the first month following the particular month.
+Death of cohabiting spouse
+(4) Where
+(a) before the end of a particular month the cohabiting spouse of an eligible
+individual in respect of a qualified dependant dies, and
+(b) the individual so elects, before the end of the eleventh month after the
+particular month, in a form that is acceptable to the federal Minister,
+for the purpose of determining the amount deemed under subsection 3.2(1) to be an overpayment
+arising in any month after the particular month on account of the individual's liability under this
+Act for the base taxation year in relation to the particular month, subject to any subsequent
+election under subsection (5) or (6),
+(c) the individual's adjusted income for the year is deemed to be equal to the
+individual's income for the year, and

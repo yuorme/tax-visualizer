@@ -1,0 +1,173 @@
+Title: Nunavut Assembly, June 11, 2026 Hansard (Bill 4 and assent)
+URL: https://www.assembly.nu.ca/sites/default/files/2026-06/20260611_Blues_English.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 96e2c4e634f12f55d5d295f39d8ee12d294118aff1079fcb58477c2825d09980
+Publication date modified: 2026-06-12
+PDF pages: 45,47-48,54-55 of 58
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 45 of 58 ---
+
+Thursday, June 11, 2026 Nunavut Hansard 39
+Bill 4 – An Act to Amend the Income Tax Act – Consideration in Committee
+Chairman: Thank you. Sergeant-at-Arms, please escort them in.
+For the record, Minister Main, please introduce your officials and proceed with your
+opening comments.
+Hon. John Main (interpretation): Thank you, Mr. Chairman. On this bill, I have Deputy
+Minister Daniel Young, Department of Finance; Legislative Counsel Daniel Mount,
+Department of Justice.
+(interpretation) Mr. Chairman, (interpretation ends) I appear before you today to present
+Bill 4, An Act to Amend the Income Tax Act, which proposes increasing the Nunavut
+Child Benefit payment amounts.
+The Nunavut Child Benefit is a non-taxable payment made monthly to qualifying
+families with children under the age of 18. The basic benefit for 2025-26 is $29.00 per
+month for each qualifying child.
+This Bill proposes doubling the current benefit rates beginning in the 2026–27 benefit
+year. It would also remove the 3 per cent CPI, Consumer Price Index, floor from the
+annual adjustment factor, allowing benefit rates to adjust annually with inflation.
+After discussion with the Department of Justice, we identified the Territorial Workers’
+Supplement provisions potentially violate a prohibition contained at subsection 12(1) of
+the Human Rights Act against discrimination in the provision of services based on the
+lawful source of income. For that reason, we are proposing to remove the Supplement
+from the Nunavut Child Benefit calculation.
+We estimate that the additional costs associated with the Nunavut Child Benefit will be
+roughly $2.3 million. If passed, the amendments would come into force on September 1,
+2026, with payments applied retroactively to July 1, 2026, in alignment with the Canada
+Revenue Agency’s administration schedule.
+This concludes my opening comments. Thank you, Mr. Speaker.
+Chairman: Thank you, Minister Main. Does the chair of the Standing Committee on
+Legislation have opening comments? Please proceed, Mr. Kablutsiak.
+Mr. Kablutsiak: Thank you, Chair. As chair of the Standing Committee on Legislation, I
+wish to make some brief opening comments as the Committee of the Whole begins its
+consideration of Bill 4, An Act to Amend the Income Tax Act
+
+--- PDF page 47 of 58 ---
+
+Thursday, June 11, 2026 Nunavut Hansard 41
+Hon. John Main (interpretation): Thank you, Mr. Chairman, and thank you for the
+question. The increase at this time, if you look at $348 is paid out annually, and based on
+the increase, $696 will be the annual benefit, then.
+And we’re following the Canada Revenue Agency. Through that the benefit would be
+received monthly. Thank you, Mr. Chairman.
+Chairman: Thank you Minister Main. Go ahead, Mr. Mike.
+Mr. Mike (interpretation): Thank you. Great. And we know they need the benefits the
+most. Hope they’re listening.
+The last question I have is concerning the Bill to amend the act: You did state in your
+opening address that the act will be in force on September 1, 2026; however, you mention
+retroactive to July 1, 2026. It doesn’t start July 1, but it starts in September 1. For the
+benefit of the public, could you perhaps clarify a little further why that is? Thank you.
+Chairman: Thank you, Mr. Mike. Minister Main.
+Hon. John Main (interpretation): Thank you, Mr. Chairman. (interpretation ends) The
+way the bill is written, it is proposed to come into force on July 1, but as I mentioned
+earlier, the payments flow to Nunavut families that qualify; they flow through the Canada
+Revenue Agency’s system. So the Department of Finance working with Canada Revenue
+Agency have determined that the earliest payments, the increased payments, would
+become part of the system is in September. So there will be a bit of a delay.
+But the good news is, if the bill is approved as proposed, there will be retroactive
+payments. So the benefit will actually start accruing, or going towards families in July,
+but they won’t receive that first increase until September. I hope that’s clear. If I’ve not
+been clear, I can try to explain better. Thank you.
+Chairman: Thank you, Minister Main. I don’t believe there are any other general
+comments from members.
+Please go to Bill 4 in your legislation binder for clause-by-clause review of the actual bill
+itself.
+Bill 4, An Act to Amend the Income Tax Act. Please go to page 1. Clause 1. Agreed?
+Some Members: Agreed.
+Chairman: Thank you. Clause 2. Agreed?
+
+--- PDF page 48 of 58 ---
+
+Thursday, June 11, 2026 Nunavut Hansard 42
+Some Members: Agreed.
+Chairman: Thank you. Clause 3. Agreed?
+Some Members: Agreed.
+Chairman: Thank you. Clause 4. Agreed?
+Some Members: Agreed.
+Chairman: Thank you. Do members agree to Bill 4 as a whole?
+Some Members: Agreed.
+Chairman: Thank you. Do members agree that Bill 4 can be placed on the Orders of the
+Day for third reading?
+Some Members: Agreed.
+Chairman: Thank you. I would like to thank the minister and his officials. Minister
+Main, do you have brief closing comments?
+Hon. John Main (interpretation): Thank you, Mr. Chairman and Members. Thank you
+for the support for this bill. We thank you. We say thank you very much.
+All this work is on behalf of the children who really need help. Poverty and lack of food
+is a big problem, and it really affects the small children, and it affects them in a bad way.
+And we have understood that and we all know that. So even if we increase it by a little
+bit, it’s going to help, and we’re really happy about that. The children in Nunavut that
+need help is what it’s about. Thank you, Mr. Chairman.
+Chairman: Thank you, Minister Main. Sergeant-at-Arms, please escort the officials at
+the witness table.
+>>Applause
+Chairman: Thank you, Members. We’re going to take a brief break to switch out
+witnesses for the first bill. I would ask members to remain in your chair. Thank you.
+>>Committee adjourned at 16:07 and resumed at 16:08
+Chairman: I would like to ask Minister Hickes, do you have officials you would like to
+appear before the committee?
+
+--- PDF page 54 of 58 ---
+
+Thursday, June 11, 2026 Nunavut Hansard 48
+Item 21: Third Reading of Bills
+Bill 2 – Supplementary Appropriation (Capital) Act, No. 1, 2026 2027 – Third
+Reading
+Hon. John Main (interpretation): Thank you, Mr. Speaker. (interpretation ends) I move,
+seconded by the Hon. Member for Iqaluit-Tasiluk, that Bill 2, Supplementary
+Appropriation (Capital) Act, No. 1, 2026-2027 be read for the third time. (interpretation)
+Thank you, Mr. Speaker.
+Speaker (interpretation): To the motion. All those in favour? Opposed? Motion carried,
+and the bill is now ready for assent.
+Orders of the Day. Number 21, Third Reading of Bills. Minister of Justice, Mr. Hickes.
+Bill 3 – Miscellaneous Statutes Amendment Act – Third Reading
+Hon. George Hickes: Thank you, Mr. Speaker. Mr. Speaker, I move, seconded by the
+Hon. Member for Arviat North-Whale Cove, that Bill 3, Miscellaneous Statutes
+Amendment Act, be read for the third time. Thank you, Mr. Speaker.
+Speaker (interpretation): All those in favour of the motion? Opposed? Motion is carried.
+And the bill is now ready for assent.
+Third Reading of Bills. Minister of Finance, Mr. Main.
+Bill 4 – An Act to Amend the Income Tax Act – Third Reading
+Hon. John Main (interpretation): Thank you, Mr. Speaker. (interpretation ends) I move,
+seconded by the Hon. Member for Iqaluit-Niaqunnguu, that Bill 4, An Act to Amend the
+Income Tax Act, be read for the third time. (interpretation) Thank you, Mr. Speaker.
+Chairman (interpretation): To the motion. All those in favour? Opposed? Motion is
+carried, and the bill is now ready for assent, Bill 4.
+At this time, Deputy Clerk, Ms. Bens, can you check to see if the acting commissioner is
+ready to come into the House to do assent.
+Assent to Bills
+Commissioner Phillip: Members of the Legislative Assembly, please be seated. As
+Deputy Commissioner of Nunavut, I am pleased to give assent to the following bills:
+Bill 1, Appropriation (Operations and Maintenance) Act, 2026-2027;
+
+--- PDF page 55 of 58 ---
+
+Thursday, June 11, 2026 Nunavut Hansard 49
+Bill 2, Supplementary Appropriation (Capital) Act, No. 1, 2026-2027;
+Bill 3, Miscellaneous Statutes Amendment Act; and
+Bill 4, An Act to Amend the Income Tax Act.
+I am pleased to take this opportunity to express my appreciation to former Commissioner
+Aariak for her service to our territory and people.
+This will be my final remark. As summer approaches, and it is coming for sure, because
+there are bugs out now, we look forward to spending time on the land and water in the
+manner of our ancestors. We will be boating and ATVing on the land.
+I would like to thank all of you. You are tireless in your work. And the premier smiles
+nicely and answers the questions, and we see him in a peaceful manner. And it’s really
+good to see you all talking, because I always watch you on TV. I’m able to do that, watch
+television and listen to you with my ears. I thank you very much for that.
+As you prepare to return to your communities and families, I wish you safe travels, and
+we will pray for you, and I hope you have a very good summer. And I am done. Thank
+you.
+>>Applause
+Speaker (interpretation): Please be seated. To the Orders of the Day. Before we adjourn,
+I wish to make a statement. Item number 22, Orders of the Day.
+Item 22: Orders of the Day
+Mr. Clerk (interpretation): Thank you. Orders of the Day for October 22:
+1. Prayer
+2. Ministers’ Statements
+3. Members’ Statements
+4. Returns to Oral Questions
+5. Recognition of Visitors in the Gallery
+6. Oral Questions
+7. Written Questions
+8. Returns to Written Questions
