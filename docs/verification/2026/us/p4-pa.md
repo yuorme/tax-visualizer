@@ -177,3 +177,12 @@ The block extract records derived assignments separately from verbatim Census fi
 `npm run year-diff -- 2026 --data data/us` reports `no other year to compare 2026 with`.
 There is no US 2025 baseline; Canadian year differences are unrelated to this collection.
 The scoped reference/loader tests and full `npm run check` are the relevant validation gates.
+
+Final validation passed: `npm ci`, all eight PA reference/loader tests, and `npm run check` with 12,840 tests,
+build, smoke inventory and browser smoke checks (40 pages, 323 states, 28 contrast scans, four axe scans).
+All 22,705 cached block counts, original codes/coordinates and packet weights were also checked against the
+original Census geographic-header file; assignments agree except for the two documented conservative overrides.
+
+The browser required execution outside the macOS sandbox. One run then timed out in the unchanged Canadian
+GIS scenario; a fresh complete run passed. The built app is byte-identical to base commit `dc1aa87`:
+`42b80299db74cb22c0eee7b5acba7c4b29ee710a6302e70725ce8d91d6430340` (SHA-256).
