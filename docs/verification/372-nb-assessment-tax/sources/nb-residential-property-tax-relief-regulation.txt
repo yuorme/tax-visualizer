@@ -1,0 +1,165 @@
+Title: New Brunswick Regulation 84-191 under the Residential Property Tax Relief Act, section 6
+URL: https://laws.gnb.ca/en/pdf/cr/84-191.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: e0c73b18b6ddae72edf4fff6ed6c2713a4ad4f5980b8ef67277e33afd7d9e075
+Publication date modified: 2025-08-13
+PDF pages: 3-4 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 7 ---
+
+fants habitait lorsqu’il fréquentait l’école pendant
+cette période;
+(f) whether the address of the residence was an ad‐
+dress where mail was received by the spouse or chil‐
+dren during the period.
+2008-81
+f) la question de savoir si le conjoint ou les enfants
+recevaient du courrier à l’adresse de la résidence pen‐
+dant cette période.
+2008-81
+2.3(1) In this section, “driver’s licence” means a li‐
+cence as defined in the Motor Vehicle Act.
+2.3(1) Au présent article, « permis de conduire » s’en‐
+tend d’un permis selon la définition que donne de ce
+terme la Loi sur les véhicules à moteur.
+2.3(2) For the purposes of paragraphs 2.2(5)(a) and
+(6)(a) of the Act, the following databases are prescribed:
+2.3(2) Sont prescrites pour l’application des alinéas
+2.2(5)a) et (6)a) de la Loi les banques de données sui‐
+vantes :
+(a) the database containing the list of beneficiaries
+and their dependents under the Medical Services Pay‐
+ment Act;
+a) celle qui comprend la liste des bénéficiaires et de
+leurs personnes à charge au titre de la Loi sur le paie‐
+ment des services médicaux;
+(b) the database of registered owners of motor vehi‐
+cles under the Motor Vehicle Act; and
+b) celle des propriétaires immatriculés de véhicules
+à moteur au titre de la Loi sur les véhicules à moteur;
+(c) the database of driver’s licence holders under
+the Motor Vehicle Act.
+2008-81
+c) celle des titulaires d’un permis de conduire déli‐
+vré en vertu de la Loi sur les véhicules à moteur.
+2008-81
+3 An application to the Administrator under sec‐
+tion 6 or 6.1 of the Act shall be on a form provided by
+the Director.
+86-162; 90-35
+3 Une demande adressée à l’administrateur en vertu de
+l’article 6 ou 6.1 de la Loi doit être établie au moyen de
+la formule fournie par le directeur.
+86-162; 90-35
+4(1) Where an application to the Administrator under
+section 6 of the Act is refused in whole or in part the ap‐
+plicant shall be advised of such refusal, informed of the
+appeal proceeding and provided with a copy of the form
+referred to in subsection (2).
+4(1) En cas de rejet total ou partiel d’une demande
+adressée à l’administrateur en vertu de l’article 6 de la
+Loi, le demandeur doit être avisé de ce rejet, doit égale‐
+ment être informé de la procédure d’appel et un exem‐
+plaire de la formule visée au paragraphe (2) doit lui être
+fourni.
+4(2) A notice of appeal to the Director under sec‐
+tion 10 of the Act shall be on a form provided by the Di‐
+rector.
+86-162; 90-35
+4(2) Un avis d’appel au directeur en vertu de l’arti‐
+cle 10 de la Loi doit être établi au moyen de la formule
+fournie par le directeur.
+86-162; 90-35
+5(1) Copies of forms for applications to the Adminis‐
+trator under sections 6 and 6.1 of the Act shall be pro‐
+vided to the public on request by the Director in addition
+to being available at each regional assessment office.
+5(1) Des exemplaires des formules de demande à l’ad‐
+ministrateur prévues aux articles 6 et 6.1 de la Loi
+doivent être fournis au public sur demande par le direc‐
+teur et être également disponibles dans chaque bureau
+d’évaluation régional.
+R-10 Residential Property Tax Relief Act 84-191
+3
+
+--- PDF page 4 of 7 ---
+
+5(2) The addresses of the regional assessment offices
+referred to in subsection (1) are set forth in Schedule A.
+86-162; 90-35
+5(2) L’adresse des bureaux d’évaluation régionaux vi‐
+sés au paragraphe (1) figurent à l’annexe A.
+86-162; 90-35
+6 The amount of credit on all eligible real property is
+an amount equal to the tax reduction determined under
+subsection 5(4) of the Real Property Tax Act.
+86-162; 2008-81
+6 Le montant du crédit pour tous les biens réels admis‐
+sibles est égal au montant de la remise fixée en vertu du
+paragraphe 5(4) de la Loi sur l’impôt foncier.
+86-162; 2008-81
+6.1(1) The amount of an allowance in respect of real
+property for the years 1995 to 2009, inclusive, is
+6.1(1) Le montant de l’allocation concernant des biens
+réels pour les années 1995 à 2009 inclusivement est
+(a) the total amount of the taxes in respect of the
+portion of that real property used as a residence which
+are imposed in the year in which the application for
+the allowance is made and which are due and payable
+in that year, or
+a) le montant total des impôts à l’égard de la partie
+des biens réels servant de résidence qui sont levés
+dans l’année au cours de laquelle la demande d’allo‐
+cation est faite et qui sont dus et payables au cours de
+cette année, ou
+(b) two hundred dollars, b) deux cents dollars,
+whichever is lesser. selon le montant qui est le moindre.
+6.1(1.1) For the purposes of subsection 6.1(1) of the
+Act, “taxable income” means taxable income as defined
+in the Income Tax Act (Canada).
+6.1(1.1) Aux fins du paragraphe 6.1(1) de la Loi, « re‐
+venu imposable » désigne un revenu imposable selon la
+définition de la Loi de l’impôt sur le revenu (Canada).
+6.1(2) For the purposes of subsection 6.1(1) of the Act
+and subsection (1), the amount of total taxable income is
+twenty thousand dollars.
+6.1(2) Aux fins du paragraphe 6.1(1) de la Loi et du
+paragraphe (1), le montant du revenu imposable total
+s’élève à vingt mille dollars.
+6.1(2.1) If the total taxable income referred to in sub‐
+section 6.1(1) of the Act does not exceed $22,000 in the
+previous calendar year, the amount of the allowance to
+be applied under that subsection in respect of real prop‐
+erty for the year 2010 or any succeeding year is the
+lesser of
+6.1(2.1) Si le revenu imposable total visé au paragra‐
+phe 6.1(1) de la Loi ne dépasse pas 22 000 $ au cours de
+l’année civile précédente, le montant de l’allocation à
+imputer en vertu de ce paragraphe concernant des biens
+réels pour l’année 2010 ou toute année suivante est le
+moindre des montants suivants :
+(a) the total amount of the taxes in respect of the
+portion of that real property used as a residence which
+are imposed in the year for which the application for
+the allowance is made, and
+a) le montant global des impôts à l’égard de la par‐
+tie des biens réels servant de résidence qui sont levés
+dans l’année pour laquelle la demande d’allocation est
+présentée;
+(b) $300. b) 300 $.
+6.1(2.2) If the total taxable income referred to in sub‐
+section 6.1(1) of the Act exceeds $22,000 but does not
+exceed $25,000 in the previous calendar year, the
+amount of the allowance to be applied under that subsec‐
+tion in respect of real property for the year 2010 or any
+succeeding year is the lesser of
+6.1(2.2) Si le revenu imposable total visé au paragra‐
+phe 6.1(1) de la Loi dépasse 22 000 $ sans dépasser
+25 000 $ au cours de l’année civile précédente, le mon‐
+tant de l’allocation à imputer en vertu de ce paragraphe
+concernant des biens réels pour l’année 2010 ou toute
+année suivante est le moindre des montants suivants :
+84-191 Loi sur le dégrèvement d'impôt applicable aux résidences R-10
+4

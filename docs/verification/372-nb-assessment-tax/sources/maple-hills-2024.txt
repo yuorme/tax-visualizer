@@ -1,0 +1,54 @@
+Title: Maple Hills Rural Community 2024 Annual Report, 2024 tax rates
+URL: https://maplehills.ca/images/files/2025-MHRC-Annual-Report-ENG-Web.pdf
+Fetched: 2026-12-01
+SHA-256 of the original: 2ac62761b2d898b1a1f56c4d0a2dcdadf7b15d01a973bd36a87568c51950420c
+Publication date modified: 2025-09-04
+PDF pages: 10 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 24 ---
+
+10
+Maple Hills Rural Community 2024 Annual Report
+10
+Maple Hills Rural Community 2024 Annual Report
+2024 Maple Hills Tax Rates
+The tax rates in the table below are calculated per $100 of property assessment. The Special Provincial Levy, Services
+provided by the Minister (Policing, Dangerous or Unsightly Premises and Animal Control), and Cost of Assessment are
+additional to the residential tax rate and are collected and retained by the province.
+Sub-Unit
+LSD = Local
+Service
+District
+Local Tax
+Residential
+Special
+Provincial
+Levy
+Services
+provided
+by the
+Minister
+Provincial
+Tax
+Provincial
+Tax
+Residential
+Tax Credit
+– Owner
+Occupied
+Provincial
+Tax
+Residential
+Other
+Cost of
+Assessment
+Shediac LSD $0.3300* $0.4115 $0.1724 $0.5617 $0.5617 $1.0345 $0.0194
+Dundas LSD $0.3443* $0.4115 $0.2330 $0.5617 $0.5617 $1.0345 $0.0194
+Moncton LSD $0.3293* $0.4115 $0.1703 $0.5617 $0.5617 $1.0345 $0.0194
+Painsec
+Junction LSD $0.3708* $0.4115 $0.1760 $0.5617 $0.5617 $1.0345 $0.0194
+Irishtown LSD $0.3595* $0.4115 $0.1668 $0.5617 $0.5617 $1.0345 $0.0194
+*Each taxation sub-unit has a distinct tax rate, which reflects the specific combination of shared regional services
+and local services provided within that area.
