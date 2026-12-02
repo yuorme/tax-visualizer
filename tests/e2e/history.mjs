@@ -5,7 +5,7 @@ import { historyComparison } from "../../src/engine/history.ts";
 import { childcareOf, compute } from "../../src/engine/index.ts";
 import { money, rate } from "../../src/ui/notes.ts";
 import { toHousehold } from "../golden/adapter.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { openTopic, reveal } from "./topics.mjs";
 
 // The UI module includes constructor parameter properties, which Node's native type stripping cannot load.
@@ -28,9 +28,7 @@ export async function checkHistoryCoverageNotes(p) {
         !(await p.locator("#history-view").textContent()).includes("modelled only from"),
         "coverage explanations stay in the tooltip",
       );
-      await p.locator("#history-info").scrollIntoViewIfNeeded();
-      await settle(p);
-      await p.locator("#history-info").focus();
+      await focusTooltip(p, p.locator("#history-info"));
       assert.equal(await p.locator("#tip").isVisible(), true);
       const tip = await p.textContent("#tip");
       for (const [name, affected] of provincialNotes) {

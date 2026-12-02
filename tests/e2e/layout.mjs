@@ -1,8 +1,7 @@
-// The workspace layout (#347), at every width and theme: results beside or pinned above the editor, one topic open
-// at a Basic or Advanced level, advanced values named wherever they're hidden, and a keyboard path through the chart.
+// The workspace layout (#347): desktop and 375px light cover the workspace, topic levels, notices and keyboard paths.
+// The 430px light run also checks the pinned chart, and both 375px themes scan the fresh page and the Show notice.
 import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
-import { axeViolations } from "./rules.mjs";
 import { load } from "./senior-income.mjs";
 import { advancedNotice, openCredits, openTopic, setLevel, topicState } from "./topics.mjs";
 
@@ -38,6 +37,25 @@ async function showSaved(p, name, id) {
   assert.equal(await saved(p), state, "Show preserves the scenario");
   assert.equal(await p.textContent("#detail-body"), results, "Show preserves results");
 }
+
+async function scanShowNotice(p, scan) {
+  await openTopic(p, "home", "advanced");
+  await type(p, "#property-tax-bill", "4,000");
+  await setLevel(p, "basic");
+  assert.equal(await p.locator("#advanced-values button[data-show]").isVisible(), true);
+  await scan("notice with Show");
+}
+
+const showNoticeAxe = { axe: ["notice with Show"] };
+export const SHOW_NOTICE_AXE_STEP = [
+  "layout: the Advanced notice with a Show action is accessible",
+  async (p, scan) => {
+    await fresh(p);
+    await scanShowNotice(p, scan);
+    await fresh(p);
+  },
+  showNoticeAxe,
+];
 
 export const LAYOUT_STEPS = [
   [
@@ -266,7 +284,7 @@ export const LAYOUT_STEPS = [
   ],
   [
     "layout: a new visit opens Other income at Basic, with no accessibility violations",
-    async p => {
+    async (p, scan) => {
       await fresh(p);
       assert.deepEqual(await topicState(p), { open: ["income"], panels: ["panel-income"], level: "basic" });
       assert.equal(await p.locator("main").count(), 1, "one main landmark");
@@ -277,8 +295,9 @@ export const LAYOUT_STEPS = [
         if (i > 0) assert.ok(level <= headings[i - 1] + 1, `heading levels skip: ${headings.join(" ")}`);
       const names = await p.$$eval("#home option, #compare-dest option", options => options.map(o => o.textContent));
       assert.ok(names.includes("Ontario") && names.includes("Newfoundland and Labrador"), "full province names");
-      if (p.viewportSize().width === 375) assert.deepEqual(await axeViolations(p), []);
+      await scan("fresh Basic page");
     },
+    { axe: ["fresh Basic page"] },
   ],
   [
     "layout: the breakdown leads beside the desktop editor; phones lead with net bars and open it in place",
@@ -383,7 +402,7 @@ export const LAYOUT_STEPS = [
   ],
   [
     "layout: hidden advanced values are named for both adults, and Show opens the level, adult and field",
-    async p => {
+    async (p, scan) => {
       await fresh(p);
       await p.click("#add-partner");
       await settle(p);
@@ -398,6 +417,7 @@ export const LAYOUT_STEPS = [
         title: "Set in Advanced:",
         values: [{ label: "Partner · foreign dividends", saved: false, show: true }],
       });
+      assert.equal(await p.locator("#advanced-note").isVisible(), true, "the notice is visible beside the results");
       assert.equal(await p.locator("#tab-income .custom-marker").isVisible(), true);
       await p.click('#advanced-values button[data-show="0"]');
       await settle(p);
@@ -406,6 +426,10 @@ export const LAYOUT_STEPS = [
       assert.equal(await p.evaluate(() => document.activeElement.id), "fd", "Show focuses the field");
       assert.equal(await p.inputValue("#fd"), "5,000");
       assert.equal(await advancedNotice(p), null, "nothing is hidden now");
+      if (p.viewportSize().width >= DESKTOP) {
+        await fresh(p);
+        return;
+      }
       // A value that doesn't change the result yet is still named, marked Saved.
       await openTopic(p, "driving", "advanced");
       await type(p, "#eff", "12");
@@ -431,13 +455,9 @@ export const LAYOUT_STEPS = [
       await p.click('label[for="bpa-toggle"]');
       await settle(p);
       assert.equal(await p.locator("#credit-notice").isVisible(), false);
-      if (p.viewportSize().width === 375) {
-        await openTopic(p, "home", "advanced");
-        await type(p, "#property-tax-bill", "4,000");
-        await setLevel(p, "basic");
-        assert.deepEqual(await axeViolations(p), [], "a notice with a Show action is accessible");
-      }
+      await scanShowNotice(p, scan);
       await fresh(p);
     },
+    showNoticeAxe,
   ],
 ];

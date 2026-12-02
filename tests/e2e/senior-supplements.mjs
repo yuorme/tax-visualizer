@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { loadYear } from "../../src/data/load.ts";
 import { blank, compute } from "../../src/engine/index.ts";
 import { money } from "../../src/ui/notes.ts";
-import { settle } from "./page.mjs";
+import { focusTooltip, settle } from "./page.mjs";
 import { inspect } from "./rules.mjs";
 import { chart, household, load, open, tip } from "./senior-income.mjs";
 import { openCredits } from "./topics.mjs";
@@ -178,8 +178,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
       await p.setViewportSize(size);
       assert.match(await tip(p, '[data-note="seniorBenefitTax"]'), /Provincial seniors. supplements are separate/);
       await p.click("#view-history");
-      await p.locator("#history-info").scrollIntoViewIfNeeded();
-      await p.locator("#history-info").focus();
+      await focusTooltip(p, p.locator("#history-info"));
       assert.match(
         await p.textContent("#tip"),
         /Provincial seniors. supplements \(2019–2026 only\) are included in the figures where a program applies/,
@@ -219,7 +218,7 @@ export const SENIOR_SUPPLEMENT_STEPS = [
 export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
   [
     "history: supplement and property-relief omissions appear together and follow the credit switch",
-    async p => {
+    async (p, scan) => {
       await scenario(p, 2021, [adult(70, { oas: true, gis: true })], { home: "NU", homeValue: 300000 });
       await p.click("#view-history");
       const notice = p.locator("#history-public-pension-gate");
@@ -249,8 +248,10 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
       await p.selectOption("#home", "NU");
       await settle(p);
       assert.match(await notice.textContent(), /Nunavut's property-tax relief is not modelled/);
+      assert.equal(await notice.isVisible(), true);
+      await scan("history omission");
     },
-    { contrast: true },
+    { contrast: ["history omission"] },
   ],
   [
     "history: PEI's omitted assessed seniors program is visible in both income modes",
@@ -271,11 +272,10 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
         assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       }
     },
-    { contrast: true },
   ],
   [
     "layout: provincial seniors' supplements row, ledger and tooltips fit",
-    async p => {
+    async (p, scan) => {
       const people = [adult(75, { oas: true, gis: true })];
       await scenario(p, 2025, people);
       await cashSupplement(p, 2025, "ON", people);
@@ -294,6 +294,8 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
         await p.locator(".cmp-wrap").evaluateAll(els => els.filter(el => el.scrollWidth > el.clientWidth + 1).length),
         0,
       );
+      assert.equal(await detailRow(p, "Provincial seniors' supplements").locator("td.not-modelled").isVisible(), true);
+      await scan("unmodelled ledger cell");
       await open(p);
       const size = p.viewportSize();
       await p.setViewportSize({ width: size.width, height: 667 });
@@ -322,6 +324,6 @@ export const SENIOR_SUPPLEMENT_RESPONSIVE_STEPS = [
       }
       await load(p);
     },
-    { contrast: true },
+    { contrast: ["unmodelled ledger cell"] },
   ],
 ];

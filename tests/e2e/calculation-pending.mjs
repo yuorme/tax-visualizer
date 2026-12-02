@@ -89,7 +89,7 @@ async function deductionName(page) {
 export const CALCULATION_PENDING_STEPS = [
   [
     "layout: pending and failed results stay hidden at every scroll position without moving the page",
-    async page => {
+    async (page, scan) => {
       // Keep the real worker response at the message boundary so pending checks cannot race its completion.
       await page.addInitScript(() => {
         const Original = window.Worker;
@@ -137,6 +137,7 @@ export const CALCULATION_PENDING_STEPS = [
       for (const selector of surfaces) await pendingAt(page, selector);
       // Check the bottom of the long ledger too, where a section-header message alone would be offscreen.
       await pendingAt(page, "#detail-body .ledger:last-child tr:last-child");
+      await scan("pending results");
       await release(page);
       assert.match(await page.textContent("#cmp-eyebrow"), /82,400/);
       for (const selector of surfaces) assert.equal(await page.locator(selector).isVisible(), true);
@@ -194,6 +195,7 @@ export const CALCULATION_PENDING_STEPS = [
       const deductionDisclosure = await deductionName(page);
       assert.match(deductionDisclosure, /7,777/);
       assert.doesNotMatch(deductionDisclosure, /1,234/);
+      await scan("failed calculation");
       await holdAndChange(page, 7778);
       // Reject this revision, then start another render before its error handler can run.
       await page.evaluate(() => {
@@ -207,5 +209,6 @@ export const CALCULATION_PENDING_STEPS = [
       assert.match(await page.textContent("#cmp-eyebrow"), /89,777/);
       await load(page);
     },
+    { contrast: ["pending results", "failed calculation"] },
   ],
 ];

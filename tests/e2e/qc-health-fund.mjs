@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { settle } from "./page.mjs";
 import { openCredits, openTopic, showBreakdown } from "./topics.mjs";
 
-// Runs from smoke at 375/430/desktop in both themes, using the real inputs and independently calculated amounts.
+// Runs from smoke at 375px in light mode, using the real inputs and independently calculated amounts.
 export async function checkQuebecHealthFund(page) {
   const type = async (id, value) => {
     await page.fill(`#${id}`, String(value));

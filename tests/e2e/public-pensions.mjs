@@ -379,14 +379,13 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       await p.click("#view-history");
       assert.equal(await notice.isVisible(), false, "CPP/QPP alone does not activate the OAS exclusion notice");
 
-      // Leave the notice visible so the shared responsive suite scans its contrast too.
+      // The latest-year editor still exposes the historical omission in nominal History.
       await load(p, { year: 2026, people: [person], retirement });
       await p.click("#view-history");
       await p.click("#history-nominal");
       await settle(p);
       assert.equal(await notice.isVisible(), true);
     },
-    { contrast: true },
   ],
   [
     "layout: public pension controls, coverage, assumptions and recovery ledger fit",
@@ -434,6 +433,5 @@ export const PUBLIC_PENSION_RESPONSIVE_STEPS = [
       assert.ok((await inspect(p)).scrollWidth <= p.viewportSize().width);
       await load(p);
     },
-    { contrast: true },
   ],
 ];

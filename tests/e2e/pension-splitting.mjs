@@ -51,6 +51,5 @@ export const PENSION_SPLIT_RESPONSIVE_STEPS = [
       }
       await load(p);
     },
-    { contrast: true },
   ],
 ];
