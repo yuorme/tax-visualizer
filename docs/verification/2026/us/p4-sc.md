@@ -120,4 +120,8 @@ and four replacements in existing Canadian data. It never reads US files; no Can
 The reference packet records published top wage rates separately from independent worked applications.
 Default tests check pinned extracts, all 114 IRS cells through regeneration, selected external values and loader
 source resolution. No existing golden is recaptured or changed; no engine behavior is added in this data issue.
-Full check and US collection completion are recorded in subsequent commits and the draft review PR.
+Final `npm run check` passed with browser permission: lint, typecheck, 12,836 tests, build, browser inventory
+and smoke checks. Smoke coverage: 38 pages, 321 states, 28 contrast scans and four full axe scans at desktop,
+430 px and 375 px, light and dark. The regional four-test suite passed again after the provenance correction
+and strengthened TX/TN verified-zero assertions. The three applicable derivation CLIs also ran for both states.
+Collection remains stopped at the contract decision above; validation does not imply all eight states are supplied.
