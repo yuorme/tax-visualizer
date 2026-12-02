@@ -2039,13 +2039,15 @@ function renderDetail(res: Row[], order: Row[], showGisAllowance: boolean, hasVi
   }
 
   const V = view === "dest" ? D : H;
+  const provinceHeader = (p: ProvView) =>
+    `<th scope="col" class="r" aria-label="${p.n}"><span class="province-name">${p.n}</span><span class="province-code">${p.c}</span></th>`;
   $("detail-body").innerHTML = `
     <div style="display:grid;gap:6px">
       <h2 class="headline">${headline}</h2>
       <p class="result-summary">${sub}</p>
     </div>
     <div class="cmp-wrap"><table class="cmp">
-      <thead><tr><th scope="col">Tax or benefit</th><th class="r">${H.p.n}</th><th class="r">${D.p.n}</th><th class="r">Difference</th></tr></thead>
+      <thead><tr><th scope="col">Tax or benefit</th>${provinceHeader(H.p)}${provinceHeader(D.p)}<th scope="col" class="r">Difference</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     <div class="views">

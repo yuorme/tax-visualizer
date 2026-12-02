@@ -1211,6 +1211,7 @@ async function featureChecks() {
 
 function checkLegacy(width, a, b) {
   check(`${width}px light`, width, a);
+  const names = Object.fromEntries(loadYear(2026).provinces.map(p => [p.code, p.name.toUpperCase()]));
   a.states.forEach(({ name, capture: built }, i) => {
     const s = {
       ...built,
@@ -1218,6 +1219,10 @@ function checkLegacy(width, a, b) {
       explanations: asLegacy(built.explanations, width),
     };
     const t = b.states[i].capture;
+    // The frozen page spells out both province headers even at phone widths.
+    s.detail = s.detail.replace(/^([A-Z]{2})\t([A-Z]{2})\tDIFFERENCE$/m, (_, home, dest) =>
+      [names[home], names[dest], "DIFFERENCE"].join("\t"),
+    );
     if (name === "income 28k, 1 child, rent") {
       // #145: independently audited MB tax 126.5598 → 0; the +$100 tax 136.54116 → 0.
       // Correct only these two obsolete chart values; every other legacy cell and state still compares exactly.

@@ -317,12 +317,23 @@ export const detailedComparisonStep = [
     await expectView(2);
     assert.equal(await p.inputValue("#dest"), "NT");
     assert.equal(await p.getAttribute("#dest-flag", "src"), destFlag);
-    assert.deepEqual(await p.locator(".cmp thead th").allTextContents(), [
-      "Tax or benefit",
-      "Newfoundland and Labrador",
-      "Northwest Territories",
-      "Difference",
+    const names = ["Newfoundland and Labrador", "Northwest Territories"];
+    const table = p.locator("table.cmp");
+    const head = table.locator("thead");
+    const compact = await table.evaluate(el => el.clientWidth <= 460);
+    for (const name of names) assert.ok(await head.getByRole("columnheader", { name, exact: true }).isVisible(), name);
+    assert.deepEqual(await head.getByRole("columnheader").allInnerTexts(), [
+      "TAX OR BENEFIT",
+      ...(compact ? ["NL", "NT"] : names.map(name => name.toUpperCase())),
+      "DIFFERENCE",
     ]);
+    const householdLines = await table.getByRole("cell", { name: "Household net tax", exact: true }).evaluate(cell => {
+      const word = document.createRange();
+      word.setStart(cell.firstChild, 0);
+      word.setEnd(cell.firstChild, "Household".length);
+      return word.getClientRects().length;
+    });
+    assert.equal(householdLines, 1, "Household fits on one line at high incomes");
     const toggle = await buttons.evaluateAll(items =>
       items.map(b => {
         const range = document.createRange();

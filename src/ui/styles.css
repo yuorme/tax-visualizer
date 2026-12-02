@@ -764,6 +764,9 @@ table.cmp {
   min-width: 420px;
   font-size: 13px;
 }
+table.cmp .province-code {
+  display: none;
+}
 .hh td:first-child,
 .hh th:first-child {
   font-family: var(--font-body);
@@ -2583,10 +2586,19 @@ body[data-calculating="true"] :is(.benchmarks strong, #pin-scores, #credit-notic
   table.cmp {
     min-width: 0;
   }
-  table.cmp thead th:nth-child(2),
-  table.cmp thead th:nth-child(3),
+  table.cmp .province-name {
+    display: none;
+  }
+  table.cmp .province-code {
+    display: inline;
+  }
   table.cmp td:first-child {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+}
+@container comparison (max-width: 350px) {
+  table.cmp :is(th, td) {
+    padding-inline: 2px;
   }
 }
 
