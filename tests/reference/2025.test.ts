@@ -260,7 +260,7 @@ test("2025 NWT mixed-age annual entitlement matches the published separate table
 });
 
 test("2025 NL child benefit uses the published reduction for each household size", () => {
-  // NLR 9/24, section 3 and T4114-25. Foreign interest sets net income without CPP or EI deductions.
+  // NLR 9/24, section 3 and T4114-25. Foreign dividends set net income without CPP or EI deductions.
   const benefit = (income: number, kids: number) =>
     compute(y, prov("NL"), single(0, { people: [{ ...blank(0), fd: income }], whRate: 0, kids })).provBen;
   assert.equal(benefit(17397, 5), 10545);

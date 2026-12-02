@@ -7,9 +7,9 @@
 //
 // The report always runs from the earlier year to the later one, so percentages read as indexation. It lists:
 // - suspiciously unchanged amounts: equal in both years and normally indexed (amounts, thresholds, bracket limits).
-//   Rates, zeros and bookkeeping fields (year, order...) are exempt. A value opts out when its province sets
-//   `bracketsFrozenSince` (bracket limits only), or when a comment saying "not indexed" sits on its line, on the
-//   line of an enclosing key or list item, or in the comment-only lines directly above one of those;
+//   Rates, zeros and unlimited brackets are exempt. The opt-out section lists non-monetary fields, bracket
+//   limits covered by `bracketsFrozenSince`, and amounts covered by a "not indexed" comment. A comment covers its
+//   own line, any descendants of an enclosing key or list item on that line, and the line it directly precedes;
 // - large changes, over the threshold;
 // - added, removed and replaced fields: a list of programs is matched by `program`, and a field whose `program`
 //   changed is reported as replaced, not compared parameter by parameter;
@@ -21,8 +21,28 @@ import { isMap, isPair, isScalar, isSeq, LineCounter, type Node, Parser, parseDo
 
 /** A comment containing this phrase opts the values it covers out of the "suspiciously unchanged" check. */
 export const NOT_INDEXED = /\bnot indexed\b/i;
-/** Numeric fields that are bookkeeping or counts, never indexed amounts. */
-const NOT_MONEY = new Set(["year", "order", "bracketsFrozenSince", "maxChildren"]);
+// Match whole keys or camel-case suffixes. A bare offset can be a dollar amount.
+const NON_MONETARY_KEYS = [
+  [/^(?:order|bracketsFrozenSince)$/, "bookkeeping"],
+  [/^latestBirthMonthAtMinimumAge$|(?:^months?|Months?)$/, "month"],
+  [/^ageAtPriorYearEnd$|(?:^ages?|Ages?)$/, "age"],
+  [/(?:^years?|Years?)$/, "year"],
+  [/(?:^monthOffset|^yearOffset|MonthOffset|YearOffset)$/, "time offset"],
+  [/(?:^(?:rounding|precision)|Rounding|Precision)$/, "rounding or precision"],
+  [/(?:^(?:numerator|denominator|divisor)|Numerator|Denominator|Divisor)$/, "ratio component"],
+  [/(?:^multiplier|Multiplier)$/, "multiplier"],
+  [/^contributionShares$/, "share count"],
+  [/^(?:maxChildren|daysInYear)$|(?:^counts?|^days|Counts?|Days)$/, "count"],
+] as const;
+
+// These keys get their units from the surrounding object. For example, `from` can also be an income floor.
+const NON_MONETARY_PATHS = [
+  [/^childcare\.params\.(?:youngUnder|eligibleThrough|benefitChildUnder|benefitYoungUnder)$/, "age"],
+  [/^childcareCredit\.params\.youngUnder$/, "age"],
+  [/^(?:familyTaxBenefit|seniorSupplements\[mb-senior-personal-credit\])\.params\.childThrough$/, "age"],
+  [/(?:^|\.)periods\[[^\]]+\]\.from$/, "month"],
+  [/^driving\.(?:distance|efficiency)$/, "driving input"],
+] as const;
 /** Named keys that hold rates even when the value is 1 or more (a dividend gross-up of 1.38). */
 const RATE_KEY = /rate|grossup|inclusion/i;
 const SKIP_KEYS = new Set(["sources"]);
@@ -154,12 +174,17 @@ export function splitPath(segs: Seg[]): { group: string; field: string } {
   return { group: formatPath(segs.slice(0, i)), field: formatPath(segs.slice(i)) };
 }
 
-/** Whether a number is an indexable amount, a rate, or neither. */
-export function classify(segs: Seg[], value: unknown): "amount" | "rate" | "other" {
-  if (typeof value !== "number" || !Number.isFinite(value) || value === 0) return "other";
+/** Whether an unchanged value should be flagged, ignored, or listed with an opt-out reason. */
+export function classify(segs: Seg[], value: unknown): "amount" | "rate" | "other" | { optOut: string } {
+  if (typeof value !== "number" || !Number.isFinite(value)) return "other";
   const named = segs.filter((s): s is string => typeof s === "string" && !s.startsWith("["));
   const leaf = named.at(-1) ?? "";
-  if (NOT_MONEY.has(leaf)) return "other";
+  const field = formatPath(segs);
+  const fixed =
+    NON_MONETARY_KEYS.find(([pattern]) => pattern.test(leaf)) ??
+    NON_MONETARY_PATHS.find(([pattern]) => pattern.test(field));
+  if (fixed) return { optOut: `non-monetary key (${fixed[1]})` };
+  if (value === 0) return "other";
   if (Math.abs(value) < 1) return "rate";
   if (named.slice(-2).some(k => RATE_KEY.test(k))) return "rate";
   return "amount";
@@ -241,12 +266,12 @@ export function diffTrees(file: string, earlier: Tree | undefined, later: Tree |
     if (a.kind !== "scalar" || b.kind !== "scalar") return;
     const [x, y] = [a.value, b.value];
     if (Object.is(x, y)) {
-      if (classify(segs, y) !== "amount") return;
-      const optOut = frozenLimit(segs)
-        ? `bracketsFrozenSince: ${frozen}`
-        : a.optOut || b.optOut
-          ? "not indexed comment"
-          : undefined;
+      const kind = classify(segs, y);
+      if (kind === "rate" || kind === "other") return;
+      let optOut: string | undefined;
+      if (typeof kind === "object") optOut = kind.optOut;
+      else if (frozenLimit(segs)) optOut = `bracketsFrozenSince: ${frozen}`;
+      else if (a.optOut || b.optOut) optOut = "not indexed comment";
       out.unchanged.push({ file, path: p, ...splitPath(segs), value: y as number, ...(optOut ? { optOut } : {}) });
       return;
     }
