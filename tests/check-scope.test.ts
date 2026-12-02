@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { execFileSync, spawnSync } from "node:child_process";
+import { execFileSync, type SpawnSyncReturns, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -416,7 +416,7 @@ test("Pages deploys one at a time and only after checking the live main head", t
       echo "$MOCK_HEAD"
       return "$MOCK_STATUS"
     }`;
-    const result = spawnSync("bash", ["-e", "-c", `${mock}\n${current.run}`], {
+    const result: SpawnSyncReturns<string> = spawnSync("bash", ["-e", "-c", `${mock}\n${current.run}`], {
       env: {
         ...process.env,
         GITHUB_REPOSITORY: "owner/repo",

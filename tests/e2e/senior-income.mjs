@@ -76,12 +76,16 @@ async function chart(p, year, people, active = 0, extra = {}) {
 }
 async function tip(p, selector) {
   const button = p.locator(selector);
+  // Scrolling can move a different tooltip trigger under the stationary mouse pointer.
+  await p.mouse.move(0, 0);
   await button.scrollIntoViewIfNeeded();
   await settle(p);
   await button.focus();
   await settle(p);
   const text = await p.textContent("#tip");
   const box = await p.locator("#tip").boundingBox();
+  assert.ok(box, `${selector}: keyboard focus opens the tooltip`);
+  assert.equal(await button.getAttribute("aria-describedby"), "tip");
   assert.ok(box.x >= 0 && box.x + box.width <= p.viewportSize().width, "tooltip fits width");
   assert.ok(box.y >= 0 && box.y + box.height <= p.viewportSize().height, "tooltip fits height");
   await p.keyboard.press("Escape");
