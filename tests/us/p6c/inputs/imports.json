@@ -1,0 +1,74 @@
+{
+  "method": "Copy parsed credit subtrees only; unused contract fields are missing scaffolding. NY numeric age bounds supplement the source parameter names without changing copied values.",
+  "projections": [
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/federal.yaml",
+      "target": "2026/federal.yaml",
+      "sha256": "6d255e82b24cd887024b0e50d4e079276cbe63961ef6a4f7b7499a67448922d1",
+      "selection": "entire file; exercises federal wage and credit outputs"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/west/CA.yaml",
+      "target": "2026/west/CA.yaml",
+      "sourceSha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "420dacf4b0d7359327c5cb31fc05636fc52b238ea47b7692ed93a8bf19b9b878"
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/northeast/NY.yaml",
+      "target": "2026/northeast/NY.yaml",
+      "sourceSha256": "ecef98331480df637b49d40214d497cc7b507facb895fec50025b8e0ce52bbf6",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "81a1ed9be1abe1ee0d2272bb0766c216dbd20350467dcf53507a2adbeb53d5b3",
+      "supplement": {
+        "program": "ny-empire-child",
+        "fields": [
+          "younger-child-age-under",
+          "child-age-under"
+        ],
+        "reason": "Expose numeric bounds from source names/official eligibility in data, avoiding statutory ages in formulas."
+      }
+    },
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/south-central/TX.yaml",
+      "target": "2026/south-central/TX.yaml",
+      "sourceSha256": "eb972b8dea3679016d25d2aa89560227548f98184ab54e97f25dd434456ca6bc",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "bb62ac49381c9404898e16a729fb35485bcb28f07fed2e23f84c099ec5bc9597"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "data/us/2026/south-atlantic/DC.yaml",
+      "target": "2026/south-atlantic/DC.yaml",
+      "sourceSha256": "e45179d1ec0bbc4bebd4834cad35209118d93b04102e571ae474bd61df5bca49",
+      "selection": [
+        "incomeTax.credits",
+        "housingCredits"
+      ],
+      "selectionSha256": "e1fa58662f41e6ed1d28c6ba11be47fc3601e32b9a66a2ee389c8e8127dd90ee"
+    }
+  ],
+  "sourceIndexes": [
+    {
+      "commit": "d91273f3f86cb95a4dd8cd26d05d8e4ae517bc97",
+      "sourcePath": "data/us/2026/sources.yaml"
+    },
+    {
+      "commit": "e5c15f62c23d13b2a32b29edd7386f59c5392011",
+      "sourcePath": "tests/us/p4-sa/sources.json"
+    }
+  ]
+}
