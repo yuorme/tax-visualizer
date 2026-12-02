@@ -1,0 +1,66 @@
+import { globSync } from "node:fs";
+import { run } from "node:test";
+import { spec } from "node:test/reporters";
+
+const shardNames = ["node-tests-1", "node-tests-2", "node-tests-3"];
+
+// Rounded file durations from the Node 26 baseline in #383. Small and new files use one second.
+const measuredSeconds = new Map([
+  ["tests/check-scope.test.ts", 52],
+  ["tests/gis-pension-history.test.ts", 60],
+  ["tests/golden-features.test.ts", 73],
+  ["tests/golden.test.ts", 8],
+  ["tests/invariants.test.ts", 121],
+  ["tests/notes.test.ts", 5],
+  ["tests/pension-splitting.test.ts", 18],
+  ["tests/qc-health-fund.test.ts", 10],
+  ["tests/qc-living-alone.test.ts", 5],
+  ["tests/qc-provincial-net-income.test.ts", 4],
+  ["tests/quebec-pension-search.test.ts", 61],
+  ["tests/senior-credits-history.test.ts", 45],
+  ["tests/worktree-cleanup.test.ts", 11],
+]);
+
+export function discoverTests(cwd = process.cwd()) {
+  return globSync("tests/**/*.test.ts", { cwd, exclude: ["**/node_modules"] });
+}
+
+export function assertShardCoverage(files: readonly string[], shards: readonly (readonly string[])[]) {
+  const remaining = new Set(files);
+  for (const shard of shards) {
+    if (shard.length === 0) throw new Error("Empty Node test shard");
+    for (const file of shard) {
+      if (!remaining.delete(file)) throw new Error(`Unexpected or duplicate Node test file: ${file}`);
+    }
+  }
+  if (remaining.size > 0) throw new Error(`Unassigned Node test files:\n${[...remaining].sort().join("\n")}`);
+}
+
+export function planShards(files: readonly string[]) {
+  const shards = shardNames.map(name => ({ name, files: [] as string[], estimatedSeconds: 0 }));
+  const estimate = (file: string) => measuredSeconds.get(file) ?? 1;
+  const longestFirst = files.toSorted().sort((a, b) => estimate(b) - estimate(a));
+  for (const file of longestFirst) {
+    const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
+    lightest.files.push(file);
+    lightest.estimatedSeconds += estimate(file);
+  }
+  assertShardCoverage(
+    files,
+    shards.map(shard => shard.files),
+  );
+  return shards;
+}
+
+if (import.meta.main) {
+  const shard = planShards(discoverTests()).find(shard => shard.name === process.argv[2]);
+  if (!shard || process.argv.length !== 3) {
+    throw new Error(`Usage: npm run test:shard -- <${shardNames.join(" | ")}>`);
+  }
+  console.log(`Running ${shard.files.length} test files in ${shard.name}`);
+  const stream = run({ files: shard.files, execArgv: ["--import", "tsx"], concurrency: true });
+  stream.on("test:summary", summary => {
+    if (!summary.file && !summary.success) process.exitCode = 1;
+  });
+  stream.compose(spec).pipe(process.stdout);
+}
