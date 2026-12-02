@@ -247,6 +247,26 @@ export const COMPARISON_STEPS = [
         await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
         assert.equal(await p.locator("#tip").isVisible(), true, "touch tap opens tooltip");
         assert.equal(await p.textContent("#tip"), await button.getAttribute("data-tip"));
+        // #186: a scroll event delivered late, after the tap, with the page still where it was when the tip opened.
+        await p.evaluate(() => document.dispatchEvent(new Event("scroll")));
+        assert.equal(await p.locator("#tip").isVisible(), true, "a stale scroll event leaves a tapped tooltip open");
+        // A genuine scroll still dismisses it.
+        const moved = await p.evaluate(() => {
+          const y = scrollY;
+          scrollBy(0, y >= 40 ? -40 : 40);
+          return scrollY !== y;
+        });
+        assert.ok(moved, "the page scrolled");
+        await p.waitForFunction(() => document.getElementById("tip").hidden, undefined, { timeout: 2000 });
+        await button.scrollIntoViewIfNeeded();
+        await settle(p);
+        const again = await button.boundingBox();
+        await session.send("Input.dispatchTouchEvent", {
+          type: "touchStart",
+          touchPoints: [{ x: again.x + again.width / 2, y: again.y + again.height / 2 }],
+        });
+        await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+        assert.equal(await p.locator("#tip").isVisible(), true, "touch tap reopens tooltip after a scroll");
         await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x: 2, y: 2 }] });
         await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
         assert.equal(await p.locator("#tip").isVisible(), false, "outside touch dismisses tooltip");

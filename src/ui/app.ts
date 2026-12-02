@@ -2160,6 +2160,7 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     [benefit ? "OAS / supplement recovery tax" : "OAS recovery tax", n.oasRecovery ?? 0],
   ]);
   const lowIncomeRow: Adj = [`Less low-income tax reduction`, -m.lowRed];
+  const foreignRow: Adj = [`Less foreign tax credit`, -m.pFtc];
   const lowIncomeAfterForeign = p.d.claimants?.lowIncomeReduction?.order === "after-foreign-tax-credit";
   const pRows = present([
     useBpa && [
@@ -2181,6 +2182,8 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     ],
     [`Less family tax benefit`, -m.breakdown.familyTaxBenefit.applied],
     !p.d.postDividendSurtax && [`${p.n} surtax`, m.surtax],
+    // TP-1 applies the foreign tax credit (line 409) before the dividend credit (415) and the line 431 transfer.
+    p.qc && foreignRow,
     [`Less dividend tax credit`, -m.pDtc],
     ["Less partner's unused Quebec credit transferred", -seniorCredits.quebecTransferApplied],
     !!p.d.postDividendSurtax && [`${p.n} surtax`, m.surtax],
@@ -2188,7 +2191,7 @@ function ledgerView({ p, r }: Row, showGisAllowance: boolean) {
     [`Less Ontario tax reduction`, -m.onRed],
     [`Less LIFT credit`, -m.lift],
     [`Less BC tax reduction`, -m.bcRed],
-    [`Less foreign tax credit`, -m.pFtc],
+    !p.qc && foreignRow,
     lowIncomeAfterForeign && lowIncomeRow,
     ["Less provincial age tax credit", -seniorCredits.ageTaxApplied],
     [`Temporary deficit reduction levy`, m.breakdown.provincialLevy],
@@ -2783,6 +2786,8 @@ document.querySelectorAll<HTMLElement>(".scale[data-ticks]").forEach(renderScale
 // Tooltips: hover with a mouse, focus with the keyboard, or tap on touch.
 const tip = $("tip");
 let tipFor: HTMLElement | null = null;
+let tipAnchorBounds: DOMRect;
+let tipPageScroll = [0, 0]; // document scroll offsets when the tip opened
 function showTip(btn: HTMLElement) {
   if (document.body.dataset.calculating === "true") return;
   if (tipFor && tipFor !== btn) tipFor.removeAttribute("aria-describedby");
@@ -2797,6 +2802,8 @@ function showTip(btn: HTMLElement) {
   const b = btn.getBoundingClientRect(),
     w = tip.offsetWidth,
     h = tip.offsetHeight;
+  tipAnchorBounds = b;
+  tipPageScroll = [scrollX, scrollY];
   const left = Math.max(12, Math.min(b.left + b.width / 2 - w / 2, innerWidth - w - 12));
   // Chart segments: show above the segment so the province labels stay visible; info icons: below
   let top = seg ? b.top - h - 8 : b.bottom + 8;
@@ -2852,7 +2859,17 @@ document.addEventListener("keydown", e => {
 addEventListener(
   "scroll",
   e => {
-    if (tipFor && !closest(e.target, ".cc-scroll")) hideTip();
+    if (!tipFor || closest(e.target, ".cc-scroll")) return;
+    // A scroll that happened before the tap can deliver its event after the tooltip opens, so dismiss only when
+    // the page or the trigger has moved since then. The page check covers a trigger pinned in place (mobile chart).
+    const bounds = tipFor.getBoundingClientRect();
+    if (
+      scrollX !== tipPageScroll[0] ||
+      scrollY !== tipPageScroll[1] ||
+      bounds.left !== tipAnchorBounds.left ||
+      bounds.top !== tipAnchorBounds.top
+    )
+      hideTip();
   },
   { passive: true, capture: true },
 );
