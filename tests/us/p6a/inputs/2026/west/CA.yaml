@@ -1,0 +1,180 @@
+# P6a projection; only state-base and required identity fields retained. See imports.json.
+jurisdiction: US-CA
+name: California
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: ca-resident-base
+        program: ca-resident-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+        evidence: &a2
+          sources:
+            - p4-w-ca-return
+            - p4-w-ca-itemized
+          vintage: "2025"
+          basis: derived
+          estimated: true
+          derivation: 2025 final supported wage-return rule carried to 2026; unchanged
+            nonindexed rule assumed pending final 2026 instructions.
+        params:
+          starting-base: Federal AGI, with California Schedule CA adjustments; ordinary
+            covered wages only.
+          section125-health-excluded: true
+          traditional401k-excluded: true
+          roth401k-excluded: false
+          standard-deduction:
+            fields:
+              single:
+                status: available
+                value: 5900
+                unit: USD/year
+                evidence: &a1
+                  sources:
+                    - p4-w-ca-indexing
+                  vintage: "2026"
+                  basis: published
+                  estimated: false
+              head-of-household:
+                status: available
+                value: 11800
+                unit: USD/year
+                evidence: *a1
+              married-filing-jointly:
+                status: available
+                value: 11800
+                unit: USD/year
+                evidence: *a1
+          deduction-election: Independent of federal election; choose supported California
+            standard or itemized deduction.
+          itemized-income-sales-sdi-allowed: false
+          itemized-property-tax-cap: unlimited
+          mortgage-interest-input: Eligible mortgage interest; assume ordinary acquisition
+            debt, no unrepresented home-equity borrowing.
+          medical-agi-floor:
+            status: available
+            value: 0.075
+            unit: fraction
+            evidence: *a2
+          charitable-agi-cap:
+            status: available
+            value: 0.5
+            unit: fraction
+            evidence: *a2
+          nonitemizer-charity-allowed: false
+          itemized-reduction-rate:
+            status: available
+            value: 0.06
+            unit: fraction
+            evidence: *a2
+          itemized-reduction-cap:
+            status: available
+            value: 0.8
+            unit: fraction
+            evidence: *a2
+          itemized-reduction-protected: Medical, investment interest, casualty/theft and
+            gambling losses protected in worksheet; only supported
+            wage-household expenses used.
+          itemized-reduction-start:
+            fields:
+              single:
+                status: available
+                value: 260778
+                unit: USD/year
+                evidence: &a3
+                  sources:
+                    - p4-w-ca-indexing
+                    - p4-w-ca-return
+                    - p4-w-ca-amt
+                    - p4-w-ca-eitc
+                  vintage: 2025; 2026
+                  basis: derived
+                  estimated: true
+                  derivation: "Projection pending final December 2026 indexed amounts: multiply
+                    each 2025 indexed dollar amount by the official FTB
+                    June-to-June CCPI factor 1.034, round to nearest whole
+                    dollar. Rates, statutory nonindexed amounts and step widths
+                    are retained. Not enacted final 2026 parameters."
+              head-of-household:
+                status: available
+                value: 391173
+                unit: USD/year
+                evidence: *a3
+              married-filing-jointly:
+                status: available
+                value: 521561
+                unit: USD/year
+                evidence: *a3
+          personal-exemption-deduction:
+            status: available
+            value: 0
+            unit: USD/year
+            evidence: *a2
+          rounding: Form 540 whole-dollar return lines; floor taxable income at zero.
+  schedule: &a4
+    status: missing
+    reason: Outside P6a base fixture
+  credits: *a4
+  federalSubtraction: *a4
+employeePayroll: *a4
+housingCredits: *a4
+localIncome: *a4
+sales:
+  stateRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  weightedLocalRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  combinedRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: percent
+  spending:
+    method: missing
+    reason: Outside P6a base fixture
+housing:
+  aggregateOwnerTaxes:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/year
+  aggregateOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  medianOwnerValue:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD
+  monthlyGrossRent:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: USD/month
+  ownerEffectiveRate:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: fraction
+driving:
+  licensedDrivers:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: count
+  lightDutyMiles:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/year
+  milesPerDriver:
+    status: missing
+    reason: Outside P6a base fixture
+    unit: miles/driver/year
+  gasoline: *a4
