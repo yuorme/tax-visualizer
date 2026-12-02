@@ -142,6 +142,22 @@ DLT's 2026 quick reference gives combined TDI/TCI at 1.1% on $100,000 per worker
 zero employee UI. TCI is not charged a second time. Covered gross wages conservatively approximate the payroll
 base until Section125 exclusions are verified. An official statewide local-income zero remains unverified.
 
+## Vermont
+
+IN114 explicitly labels its 2026 brackets preliminary: all four schedules are estimated, preserving published
+rounded base taxes. The fall symposium supplies current standard deductions and $5,400 exemptions. Final 2025
+ordinary base, 3% minimum-tax comparison above $150,000 AGI, charitable credit and 72% care-credit shape are carried
+forward. Current statutes supply refundable $1,000 child credit through age six, its $20-per-$1,000-or-fraction
+phaseout over $125,000 per child, and refundable EITC at 38% with children or 100% without.
+
+The CCC guide defines the employee wage base by IRC3401 withholding wages, uncapped. Assume the employer withholds
+the maximum 0.11%; mark incidence and the carry-forward estimated. JFO explicitly verifies local-income zero in
+2025, carried forward. Housing statute and 2026 legislative highlights retain owner education/municipal components
+and the one-time **12.5% / $3,250** renter expansion for claims filed in 2027 on 2026 income. The later $50,000 owner
+circuit-breaker ceiling starts claims filed in 2028; retain $47,000. County FMR/income limits, town spending/valuation
+adjustments and bill components remain unavailable. Conservative owner/renter default awards are zero, estimated;
+the statutory positive-award shapes and known limits are retained. This overstates some low-income housing burden.
+
 ## Collection status
 
 New York pilot is collected. Remaining Northeast jurisdictions are in progress. Full check and final limitations

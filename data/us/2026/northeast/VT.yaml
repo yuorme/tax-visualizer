@@ -1,0 +1,2374 @@
+# Tax year 2026 only. Preliminary brackets estimated; current child/EITC law; 2026-income housing rules retained with conservative zero awards for missing geography.
+jurisdiction: US-VT
+name: Vermont
+year: 2026
+incomeTax:
+  base:
+    status: available
+    programs:
+      - id: vt-federal-agi-base
+        program: vt-federal-agi-base
+        stage: state-base
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-income-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 ordinary federal-AGI base and deduction shape to2026; indexed2026 amounts taken
+            directly from Department symposium.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          starting-point: Federal AGI plus VT modifications. Qualifying125 health and traditional401k reduce ordinary
+            wages under federal treatment. No general itemized deduction election; mortgage interest and
+            medical not additional wage-base deductions.
+          standard-single-separate:
+            status: available
+            value: 7850
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-head:
+            status: available
+            value: 11800
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          standard-joint:
+            status: available
+            value: 15700
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          personal-dependent-exemption:
+            status: available
+            value: 5400
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-symposium-2026
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemptions: One per taxpayer, jointly filing spouse and federally claimed dependent; no spouse exemption on
+            separate return. Standard deduction and exemptions cannot create negative taxable income.
+  schedule:
+    status: available
+    programs:
+      - id: vt-schedule-single
+        program: vt-schedule-single
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-estimated-2026
+          vintage: 2026 preliminary
+          basis: derived
+          estimated: true
+          derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
+            also a fallback.
+        filingStatuses:
+          - single
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 50750
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 1700
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 122850
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 6459
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 256300
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 16601
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-head-of-household
+        program: vt-schedule-head-of-household
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-estimated-2026
+          vintage: 2026 preliminary
+          basis: derived
+          estimated: true
+          derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
+            also a fallback.
+        filingStatuses:
+          - head-of-household
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 68000
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 2278
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 175500
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 9373
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 284150
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 17630
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-married-filing-jointly
+        program: vt-schedule-married-filing-jointly
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-estimated-2026
+          vintage: 2026 preliminary
+          basis: derived
+          estimated: true
+          derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
+            also a fallback.
+        filingStatuses:
+          - married-filing-jointly
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 84700
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 2837
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 204750
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 10761
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 312050
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 18916
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+      - id: vt-schedule-married-filing-separately
+        program: vt-schedule-married-filing-separately
+        stage: state-schedule
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-estimated-2026
+          vintage: 2026 preliminary
+          basis: derived
+          estimated: true
+          derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+            schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table cutoff is
+            also a fallback.
+        filingStatuses:
+          - married-filing-separately
+        params:
+          brackets:
+            - fields:
+                from:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 0
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 3.35
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 42350
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 1419
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 6.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 102375
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 5380
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 7.6
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+            - fields:
+                from:
+                  status: available
+                  value: 156025
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                tax-at-floor:
+                  status: available
+                  value: 9458
+                  unit: USD/year
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+                rate:
+                  status: available
+                  value: 8.75
+                  unit: percent
+                  evidence:
+                    sources:
+                      - p4-ne-vt-estimated-2026
+                    vintage: 2026 preliminary
+                    basis: derived
+                    estimated: true
+                    derivation: Published IN114 rates are explicitly preliminary2026, retained as estimated until final2026 rate
+                      schedule verified. Preserve published rounded tax-at-floor amounts. Schedule below table
+                      cutoff is also a fallback.
+          top-wage-rate:
+            status: available
+            value: 8.75
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          minimum-tax-agi-over:
+            status: available
+            value: 150000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-rate:
+            status: available
+            value: 3
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 minimum-tax shape to2026 pending final instructions. This tax is applied before
+                ordinary credits.
+          minimum-base: Federal AGI less interest on US obligations; ordinary wages only. Greater of schedule tax or
+            minimum tax if federal AGI strictly above threshold.
+  credits:
+    status: available
+    programs:
+      - id: vt-child-credit
+        program: vt-child-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-child-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          per-child:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-child-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          age-at-most:
+            status: available
+            value: 6
+            unit: years
+            evidence:
+              sources:
+                - p4-ne-vt-child-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          phaseout-start:
+            status: available
+            value: 125000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-child-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          phaseout-step:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-child-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          reduction-per-step-per-child:
+            status: available
+            value: 20
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-child-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          phaseout: Each1000 or fraction above125000 AGI reduces each child credit by20, floor zero. All filing
+            statuses; resident and qualifying child rules; taxpayer-ID exceptions as statute.
+          refundable: true
+      - id: vt-earned-income
+        program: vt-earned-income
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-eitc-law
+          vintage: current statute
+          basis: published
+          estimated: false
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent-with-children:
+            status: available
+            value: 38
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-eitc-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          federal-credit-percent-without-children:
+            status: available
+            value: 100
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-eitc-law
+              vintage: current statute
+              basis: published
+              estimated: false
+          refundable: true
+          eligibility: Federal EITC or recomputed credit under statutory taxpayer-identification exception.
+      - id: vt-general-charitable-credit
+        program: vt-general-charitable-credit
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-income-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
+            federal itemization.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 5
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
+                federal itemization.
+          eligible-gift-cap:
+            status: available
+            value: 20000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
+                federal itemization.
+          credit-cap:
+            status: available
+            value: 1000
+            unit: USD/year
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 general charitable credit to2026; qualified charitable gifts independently of
+                federal itemization.
+          refundable: false
+          eligible: Qualified charitable gifts as if federally itemized; applies after minimum-tax comparison.
+      - id: vt-dependent-care
+        program: vt-dependent-care
+        stage: state-credit
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-credit-instructions-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 refundable care credit to2026; no entered care expense at Basic.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          federal-credit-percent:
+            status: available
+            value: 72
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-credit-instructions-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 care-credit fraction to2026.
+          refundable: true
+  federalSubtraction:
+    status: available
+    programs:
+      - id: vt-no-federal-tax-subtraction
+        program: verified-zero
+        stage: state-federal-subtraction
+        effective:
+          from: 2026-01-01
+          through: 2026-12-31
+        evidence:
+          sources:
+            - p4-ne-vt-income-2025
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry final2025 ordinary federal-AGI base and deduction shape to2026; indexed2026 amounts taken
+            directly from Department symposium.
+        filingStatuses:
+          - single
+          - head-of-household
+          - married-filing-jointly
+          - married-filing-separately
+        params:
+          rate:
+            status: available
+            value: 0
+            unit: percent
+            evidence:
+              sources:
+                - p4-ne-vt-income-2025
+              vintage: "2025"
+              basis: carry-forward
+              estimated: true
+              derivation: Carry final2025 ordinary federal-AGI base and deduction shape to2026; indexed2026 amounts taken
+                directly from Department symposium.
+          reason: No federal income-tax subtraction from ordinary federal AGI.
+employeePayroll:
+  status: available
+  programs:
+    - id: vt-child-care-contribution
+      program: vt-child-care-contribution
+      stage: employee-payroll
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-ccc-pdf
+        vintage: 2024 rule in force
+        basis: derived
+        estimated: true
+        derivation: Carry current employee CCC shape into2026. Assume employer elects the full permitted25% worker
+          share of0.44%, or0.11%; employers may fund more. Employer share excluded.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        rate:
+          status: available
+          value: 0.11
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-vt-ccc-pdf
+            vintage: 2024 rule in force
+            basis: derived
+            estimated: true
+            derivation: Carry current employee CCC shape into2026. Assume employer elects the full permitted25% worker
+              share of0.44%, or0.11%; employers may fund more. Employer share excluded.
+        wage-base: Wages subject to Vermont income-tax withholding; qualifying125 health and traditional401k excluded
+          under withholding definition.
+        annual-cap: Uncapped. One ordinary covered private job; voluntary PFML insurance purchase excluded.
+housingCredits:
+  status: available
+  programs:
+    - id: vt-owner-property-credit
+      program: vt-owner-property-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-housing-law
+          - p4-ne-vt-legislation-pdf-2026
+          - p4-ne-vt-symposium-2026
+        vintage: current statute; 2026
+        basis: derived
+        estimated: true
+        derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+          same-year household proxy. County/town and bill components unresolved, so conservative default award
+          zero. One-time renter expansion is enacted.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        claim-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+              - p4-ne-vt-legislation-pdf-2026
+              - p4-ne-vt-symposium-2026
+            vintage: current statute; 2026
+            basis: derived
+            estimated: true
+            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+              same-year household proxy. County/town and bill components unresolved, so conservative default
+              award zero. One-time renter expansion is enacted.
+        income-limit:
+          status: available
+          value: 109100
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-symposium-2026
+            vintage: "2026"
+            basis: published
+            estimated: false
+        education-credit-cap:
+          status: available
+          value: 5600
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        municipal-credit-cap:
+          status: available
+          value: 2400
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        higher-income-value-limit:
+          status: available
+          value: 225000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        other-value-limit:
+          status: available
+          value: 400000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        higher-income-start:
+          status: available
+          value: 90000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        low-income-value-reduction:
+          status: available
+          value: 15000
+          unit: USD
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        rule: "Education credit: education tax on equalized housesite less applicable income-percentage tax and tax on
+          value above225000 if income>=90000, otherwise400000. Low-income alternative subtracts tax on
+          housesite less15000. Apply statutory lesser-tax route, caps and additional municipal/education
+          circuit breakers; no double credit on a net bill."
+        income-percentage-base:
+          status: available
+          value: 2
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        income-percentage: 2% times town education-income spending adjustment; not a single statewide 2% rate.
+        municipal-income-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 1.5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 3
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+        education-circuit-bands:
+          - fields:
+              from:
+                status: available
+                value: 0
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 0.5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 10000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 1.5
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+          - fields:
+              from:
+                status: available
+                value: 25000
+                unit: USD/year
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+              rate:
+                status: available
+                value: 2
+                unit: percent
+                evidence:
+                  sources:
+                    - p4-ne-vt-housing-law
+                  vintage: current statute
+                  basis: published
+                  estimated: false
+        low-income-ceiling:
+          status: available
+          value: 47000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: derived
+            estimated: true
+            derivation: Retain47000 for claims filed2027. Department2026 legislative highlights says50000 starts
+              claims2028; statutory effectiveJuly2027 is fiscal-year timing.
+        required-town-data:
+          status: missing
+          unit: fraction
+          reason: Education and municipal bill split, common level of appraisal and town spending adjustment missing;
+            ACS aggregate rate cannot supply these.
+        default-award:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+              - p4-ne-vt-legislation-pdf-2026
+              - p4-ne-vt-symposium-2026
+            vintage: current statute; 2026
+            basis: derived
+            estimated: true
+            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+              same-year household proxy. County/town and bill components unresolved, so conservative default
+              award zero. One-time renter expansion is enacted.
+    - id: vt-renter-credit
+      program: vt-renter-credit
+      stage: housing-credit
+      effective:
+        from: 2026-01-01
+        through: 2026-12-31
+      evidence:
+        sources:
+          - p4-ne-vt-housing-law
+          - p4-ne-vt-legislation-pdf-2026
+          - p4-ne-vt-symposium-2026
+        vintage: current statute; 2026
+        basis: derived
+        estimated: true
+        derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+          same-year household proxy. County/town and bill components unresolved, so conservative default award
+          zero. One-time renter expansion is enacted.
+      filingStatuses:
+        - single
+        - head-of-household
+        - married-filing-jointly
+        - married-filing-separately
+      params:
+        credit-fmr-percent:
+          status: available
+          value: 12.5
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        credit-cap:
+          status: available
+          value: 3250
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        claim-year:
+          status: available
+          value: 2027
+          unit: count
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+              - p4-ne-vt-legislation-pdf-2026
+              - p4-ne-vt-symposium-2026
+            vintage: current statute; 2026
+            basis: derived
+            estimated: true
+            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+              same-year household proxy. County/town and bill components unresolved, so conservative default
+              award zero. One-time renter expansion is enacted.
+        rule: Claim2027 one-time enhanced credit for2026 income. Full12.5% annual county fair-market rent at/below
+          extremely-low-income limit; proportional to(VLI-income)/(VLI-ELI) through very-low-income limit,
+          then zero. Bedrooms equal personal exemptions. Rental subsidy uses gross rent paid instead.
+          Nondependent co-resident reduces credit50%; full-year residency and statutory occupancy
+          requirements.
+        co-resident-credit-percent:
+          status: available
+          value: 50
+          unit: percent
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+            vintage: current statute
+            basis: published
+            estimated: false
+        county-fmr-and-income-limits:
+          status: missing
+          unit: USD/year
+          reason: County and family-size 2026 ELI/VLI/FMR table not retained. Aggregate ACS rent cannot replace county
+            statutory table.
+        default-award:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-vt-housing-law
+              - p4-ne-vt-legislation-pdf-2026
+              - p4-ne-vt-symposium-2026
+            vintage: current statute; 2026
+            basis: derived
+            estimated: true
+            derivation: Attribute claim-year2027 relief to tax-year2026 household income; prior housing facts use
+              same-year household proxy. County/town and bill components unresolved, so conservative default
+              award zero. One-time renter expansion is enacted.
+localIncome:
+  status: available
+  countyEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-vt-local-zero
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Official JFO presentation explicitly states no local income tax in Vermont in2025; carry legal
+        inventory forward to2026.
+  cityEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-vt-local-zero
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Official JFO presentation explicitly states no local income tax in Vermont in2025; carry legal
+        inventory forward to2026.
+  basicEffectivePercentOfGross:
+    status: available
+    value: 0
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-vt-local-zero
+      vintage: "2025"
+      basis: carry-forward
+      estimated: true
+      derivation: Official JFO presentation explicitly states no local income tax in Vermont in2025; carry legal
+        inventory forward to2026.
+sales:
+  stateRate:
+    status: available
+    value: 6
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: published
+      estimated: false
+  weightedLocalRate:
+    status: available
+    value: 0.39
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  combinedRate:
+    status: available
+    value: 6.39
+    unit: percent
+    evidence:
+      sources:
+        - p4-ne-sales-2026
+      vintage: 2026-01-01
+      basis: derived
+      estimated: true
+      derivation: Tax Foundation January 1 2026 population-weighted local component and combined state average.
+  spending:
+    evidence:
+      basis: carry-forward
+      derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+        = cell / 0.06. No current combined-rate substitution.
+      estimated: true
+      sources:
+        - p4-ne-irs-2025
+      vintage: "2025"
+    familySizeUnit: count
+    headingRate:
+      evidence:
+        basis: carry-forward
+        derivation: IRS annual state tax cells and their 2025 heading rate carried together to 2026; implied spending
+          = cell / 0.06. No current combined-rate substitution.
+        estimated: true
+        sources:
+          - p4-ne-irs-2025
+        vintage: "2025"
+      status: available
+      unit: fraction
+      value: 0.06
+    incomeUnit: USD/year
+    method: irs-state-cell
+    rows:
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 270
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 292
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 306
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 317
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 325
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 0
+        incomeThrough: 19999
+        value: 336
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 373
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 403
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 421
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 436
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 448
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 20000
+        incomeThrough: 29999
+        value: 463
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 422
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 457
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 478
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 495
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 508
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 30000
+        incomeThrough: 39999
+        value: 525
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 465
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 503
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 526
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 544
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 558
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 40000
+        incomeThrough: 49999
+        value: 577
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 502
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 542
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 568
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 587
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 602
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 50000
+        incomeThrough: 59999
+        value: 623
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 533
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 577
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 604
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 625
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 641
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 60000
+        incomeThrough: 69999
+        value: 662
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 563
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 608
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 638
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 659
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 675
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 70000
+        incomeThrough: 79999
+        value: 699
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 590
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 638
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 667
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 690
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 708
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 80000
+        incomeThrough: 89999
+        value: 732
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 614
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 664
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 696
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 719
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 738
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 90000
+        incomeThrough: 99999
+        value: 763
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 647
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 700
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 733
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 758
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 777
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 100000
+        incomeThrough: 119999
+        value: 803
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 690
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 745
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 780
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 806
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 828
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 120000
+        incomeThrough: 139999
+        value: 856
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 727
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 786
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 824
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 851
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 873
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 140000
+        incomeThrough: 159999
+        value: 903
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 763
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 825
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 863
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 892
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 915
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 160000
+        incomeThrough: 179999
+        value: 947
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 795
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 859
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 900
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 930
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 954
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 180000
+        incomeThrough: 199999
+        value: 987
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 829
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 896
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 937
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 969
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 994
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 200000
+        incomeThrough: 224999
+        value: 1028
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 863
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 933
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 978
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1010
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1037
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 225000
+        incomeThrough: 249999
+        value: 1072
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 897
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 969
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1015
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1049
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1077
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 250000
+        incomeThrough: 274999
+        value: 1113
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 928
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1003
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1050
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1086
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1113
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 275000
+        incomeThrough: 299999
+        value: 1152
+      - familySizeFrom: 1
+        familySizeThrough: 1
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1106
+      - familySizeFrom: 2
+        familySizeThrough: 2
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1196
+      - familySizeFrom: 3
+        familySizeThrough: 3
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1252
+      - familySizeFrom: 4
+        familySizeThrough: 4
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1294
+      - familySizeFrom: 5
+        familySizeThrough: 5
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1327
+      - familySizeFrom: 6
+        familySizeThrough: null
+        incomeFrom: 300000
+        incomeThrough: null
+        value: 1373
+    valueUnit: USD/year
+housing:
+  aggregateOwnerTaxes:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-vt-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/year
+    value: 1214236300
+  aggregateOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-vt-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 87714311700
+  medianOwnerValue:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-vt-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD
+    value: 359800
+  monthlyGrossRent:
+    evidence:
+      basis: survey-proxy
+      derivation: ACS one-year state estimates used as 2026 household housing proxies, without inflation adjustment.
+      estimated: true
+      sources:
+        - p4-ne-vt-acs-2025
+      vintage: "2025"
+    status: available
+    unit: USD/month
+    value: 1338
+  ownerEffectiveRate:
+    evidence:
+      basis: derived
+      derivation: B25090_001E / B25082_001E = 1214236300 / 87714311700; identical ACS vintage, geography and
+        owner-occupied universe. No median ratio.
+      estimated: true
+      sources:
+        - p4-ne-vt-acs-2025
+      vintage: "2025"
+    status: available
+    unit: fraction
+    value: 0.013843080752351158
+driving:
+  licensedDrivers:
+    evidence:
+      basis: survey-proxy
+      derivation: DL-201 licensed driver count retained as the denominator; used as a 2026 resident proxy.
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+      vintage: "2024"
+    status: available
+    unit: count
+    value: 482424
+  lightDutyMiles:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 6633218700 miles/year."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/year
+    value: 6633218700
+  milesPerDriver:
+    evidence:
+      basis: derived
+      derivation: "Sum VM-2 million vehicle-miles × 1,000,000 × (VM-4 passenger-car % + light-truck %) / 100,
+        matching all six rural/urban road classes: 6633218700 miles/year. Divide 6633218700 by 482424 licensed
+        drivers, without rounding."
+      estimated: true
+      sources:
+        - p4-ne-fhwa-drivers-2024
+        - p4-ne-fhwa-vm2-2024
+        - p4-ne-fhwa-vm4-2024
+      vintage: "2024"
+    status: available
+    unit: miles/driver/year
+    value: 13749.76929008507
+  gasoline:
+    status: available
+    salesTaxExcluded: true
+    periods:
+      - effective:
+          from: 2026-01-01
+          through: 2026-06-30
+        rate:
+          status: available
+          value: 0.3151
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .121 excise + .01 distributor fee + .134 assessment, and infrastructure .0501 January /
+              .0476 July. Carry January and July 2026 snapshots to their respective half-years, pending
+              complete dated state reconciliation. General sales taxes excluded; uniform annual driving. This
+              is a stated snapshot-timing estimate.
+      - effective:
+          from: 2026-07-01
+          through: 2026-12-31
+        rate:
+          status: available
+          value: 0.3126
+          unit: USD/US-gallon
+          evidence:
+            sources:
+              - p4-ne-eia-fuel-2026
+            vintage: 2026 January and July
+            basis: derived
+            estimated: true
+            derivation: Includes .121 excise + .01 distributor fee + .134 assessment, and infrastructure .0501 January /
+              .0476 July. Carry January and July 2026 snapshots to their respective half-years, pending
+              complete dated state reconciliation. General sales taxes excluded; uniform annual driving. This
+              is a stated snapshot-timing estimate.
