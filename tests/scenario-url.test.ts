@@ -25,6 +25,18 @@ test("default links omit defaults but identify a scenario and pin the tax year",
   assert.equal(readScenario("#s=1&year=2026", future)?.year, 2026);
 });
 
+test("after-tax income round-trips alongside existing chart metrics and sorting", () => {
+  const state = { ...scenarioDefaults(context), metric: "after-tax", sort: "geo" };
+  assert.deepEqual(readScenario(scenarioHash(state, context), context), state);
+  for (const [suffix, metric] of [
+    ["", "pct"],
+    ["&metric=%22pct%22", "pct"],
+    ["&metric=%22usd%22", "usd"],
+    ["&metric=%22unknown%22", "pct"],
+  ])
+    assert.equal(readScenario(`#s=1&year=2026${suffix}`, context)?.metric, metric);
+});
+
 test("results views migrate legacy history links independently of the selected income tax ledger", () => {
   for (const [hash, resultsView] of [
     ["", "nationwide"],

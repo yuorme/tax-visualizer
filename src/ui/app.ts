@@ -69,6 +69,9 @@ import {
 } from "./retirement.ts";
 import { retirementEditor } from "./retirement-editor.ts";
 import {
+  type ChartMetric,
+  chartMetricOf,
+  chartMetrics,
   normalizeSurvivorAllowance,
   normalizeTerritorialRelief,
   type ResultsView,
@@ -172,7 +175,6 @@ const pct = (n: number, d = 1) => `${(n * 100).toFixed(d)}%`;
 const rateFmt = (r: number) => `${+(r * 100).toFixed(2)}%`;
 const NAMES = ["You", "Partner"];
 
-type Metric = "pct" | "usd";
 type Sort = "rate" | "geo";
 type View = "home" | "dest";
 /** Own: the home value is used (property tax). Rent: the rent is used (rent-based credits). */
@@ -186,7 +188,7 @@ let portfolios: (Portfolio | null)[] = [];
 // Each person's retirement-age payroll inputs, by index; null leaves their payroll as it always was. Kept beside people[]
 // because a birth year gives a different age in each tax year, so enginePeople() works out the Person for a given year.
 let retirements: (Retirement | null)[] = [];
-let metric: Metric = "pct",
+let metric: ChartMetric = "pct",
   spendingAdjustment = 0,
   adults = 1,
   kids = 0,
@@ -664,7 +666,7 @@ try {
       topics.topic = "family";
       $<HTMLDetailsElement>("credit-settings").open = true;
     } else if (s.propOpen === true) topics.topic = "home";
-    if (s.metric === "usd") metric = "usd";
+    metric = chartMetricOf(s.metric);
     const adjustment = s.spendingAdjustment ?? s.frug;
     if (isNum(adjustment) && adjustment >= -100 && adjustment <= 1000000) spendingAdjustment = adjustment;
     care.restore(s.childcare);
@@ -1008,6 +1010,13 @@ function renderPeople() {
 }
 
 const kMoney = (v: number) => (v >= 1000 ? `$${+(v / 1000).toFixed(v >= 100000 ? 0 : 1)}k` : `$${Math.round(v)}`);
+const compactAmount = new Intl.NumberFormat("en-CA", { notation: "compact", maximumFractionDigits: 0 });
+const compactTick = new Intl.NumberFormat("en-CA", {
+  style: "currency",
+  currency: "CAD",
+  notation: "compact",
+  maximumFractionDigits: 1,
+});
 /** Chart segments: federal, provincial, payroll, withheld, sales, property, fuel and carbon costs,
  *  and the benefits band. Each is also the segment element's class name. */
 type Seg = "f" | "p" | "y" | "w" | "s" | "h" | "g" | "c" | "ben";
@@ -1468,25 +1477,32 @@ async function renderPage(revision: number) {
       historyResult,
     );
   const usd = metric === "usd";
-  $("results").classList.toggle("net-view", !composition.checked);
-  const measure = usd ? "Annual net tax" : "Net share of income";
-  const display = composition.checked ? "Tax components" : measure;
-  $("plot-caption").textContent = `${display} · ${YEAR} · ${sort === "rate" ? "Lowest first" : "West to east"}`;
-  const val = (r: Result) => (usd ? r.total : r.avg); // net of benefits: what the label shows and sorting uses
-  const top = (r: Result) => (usd ? r.gross : r.grossAvg); // gross: how tall the column is drawn
-  // Axis runs from lo to hi. lo drops below zero when any province's net tax is negative
-  // (child benefits larger than the taxes paid).
+  const afterTax = metric === "after-tax";
+  const showStack = composition.checked && !afterTax;
+  $("results").classList.toggle("net-view", !showStack);
+  $("results").classList.toggle("after-tax-view", afterTax);
+  $("province-view").setAttribute("aria-label", afterTax ? "After-tax income by province" : "Blended rate by province");
+  $("breakdown-option").hidden = afterTax;
+  $("after-tax-breakdown-note").hidden = !afterTax;
+  const rankLabel = afterTax ? "Best first" : "Lowest first";
+  $("sort-rate").textContent = rankLabel;
+  const measure = afterTax ? "Annual after-tax income" : usd ? "Annual net tax" : "Net share of income";
+  const display = showStack ? "Tax components" : measure;
+  $("plot-caption").textContent = `${display} · ${YEAR} · ${sort === "rate" ? rankLabel : "West to east"}`;
+  const val = (r: Result) => (afterTax ? r.breakdown.left : usd ? r.total : r.avg);
+  const top = (r: Result) => (usd ? r.gross : r.grossAvg); // height of a tax breakdown column
+  // Include both zero and the most negative bar, if any.
   let lo = 0,
     hi: number,
     ticks: number[] = [];
   const minNet = Math.min(0, ...res.map(x => val(x.r)));
-  if (usd) {
-    const top = Math.max(1, ...res.map(x => x.r.gross));
+  if (usd || afterTax) {
+    const maxValue = Math.max(1, ...res.map(x => (afterTax ? val(x.r) : x.r.gross)));
     const step =
       [500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000, 200000, 250000, 500000].find(
-        st => Math.ceil((top * 1.04) / st) + Math.ceil((-minNet * 1.04) / st) <= 6,
-      ) || 1e6;
-    hi = Math.ceil((top * 1.04) / step) * step;
+        st => Math.ceil((maxValue * 1.04) / st) + Math.ceil((-minNet * 1.04) / st) <= 6,
+      ) || (afterTax ? Math.max(1e6, 10 ** Math.ceil(Math.log10((maxValue - minNet) / 4))) : 1e6);
+    hi = Math.ceil((maxValue * 1.04) / step) * step;
     lo = -Math.ceil((-minNet * 1.04) / step) * step;
     for (let t = lo; t <= hi + 1e-6; t += step) ticks.push(t);
   } else {
@@ -1498,6 +1514,7 @@ async function renderPage(revision: number) {
   const span = hi - lo,
     pos = (v: number) => ((v - lo) / span) * 100;
   const yLabel = (t: number) => {
+    if (afterTax) return compactTick.format(t).replace("-", "−");
     if (Math.abs(t) < 1e-9) return usd ? "$0" : "0%";
     const sign = t < 0 ? "−" : "";
     return usd ? sign + kMoney(Math.abs(t)) : `${sign}${Math.round(Math.abs(t) * 100)}%`;
@@ -1509,65 +1526,71 @@ async function renderPage(revision: number) {
     .map(t => `<i class="${Math.abs(t) < 1e-9 ? "base" : ""}" style="bottom:${pos(t)}%"></i>`)
     .join("");
 
-  // Lowest first, or west to east (ties broken west to east)
-  const order = [...res].sort(
-    sort === "rate" ? (a, b) => val(a.r) - val(b.r) || a.p.geo - b.p.geo : (a, b) => a.p.geo - b.p.geo,
-  );
+  // Lower tax or higher after-tax income first, with west-to-east ties.
+  const direction = afterTax ? -1 : 1;
+  const order = [...res].sort((a, b) => (sort === "rate" ? direction * (val(a.r) - val(b.r)) : 0) || a.p.geo - b.p.geo);
   let longestNegativeLabel = 0;
   order.forEach(({ p, r }) => {
     const el = $(`col-${p.c}`);
     colsEl.appendChild(el);
-    const stack = qs(el, ".stack");
-    stack.style.bottom = `${pos(0)}%`;
-    stack.style.height = `${(Math.max(0, top(r)) / span) * 100}%`;
+    const net = val(r);
     const netBar = qs(el, ".net-bar");
-    netBar.style.bottom = `${pos(Math.min(0, val(r)))}%`;
-    netBar.style.height = `${(Math.abs(val(r)) / span) * 100}%`;
-    const description = `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
+    netBar.style.bottom = `${pos(Math.min(0, net))}%`;
+    netBar.style.height = `${(Math.abs(net) / span) * 100}%`;
+    const description = afterTax
+      ? `${p.n} · Total income ${money(r.cash)} · Net tax ${money(r.total)} · After-tax income ${money(net)}`
+      : `${p.n} · ${money(r.total)} net tax · ${pct(r.avg)} of income · ${pct(r.marg)} marginal`;
     const inspect = qs(el, ".code");
     inspect.setAttribute("aria-label", `${p.c}${p.qc ? "†" : ""} · ${description}`);
     segTips.set(inspect, description);
     segTips.set(netBar, description);
-    let last: Seg = "f";
-    SEG_KEYS.forEach(c => {
-      const seg = qs(el, `.${c}`),
-        v = segAmt(r, c);
-      seg.style.height = `${r.gross > 0 ? (v / r.gross) * 100 : 0}%`;
-      segTips.set(seg, segTip(p, r, c));
-      if (v > 0.5) last = c;
-    });
-    for (const c of SEG_KEYS) qs(el, `.${c}`).classList.toggle("end", c === last);
-    // Child benefits: a band from the net level up to the top of the column (below zero if net is negative)
-    const net = val(r);
-    const ben = qs(el, ".ben");
-    ben.style.bottom = `${pos(net)}%`;
-    ben.style.height = `${((top(r) - net) / span) * 100}%`;
-    ben.hidden = r.benefits < 0.5;
-    segTips.set(ben, segTip(p, r, "ben"));
+    if (!afterTax) {
+      const stack = qs(el, ".stack");
+      stack.style.bottom = `${pos(0)}%`;
+      stack.style.height = `${(Math.max(0, top(r)) / span) * 100}%`;
+      let last: Seg = "f";
+      SEG_KEYS.forEach(c => {
+        const seg = qs(el, `.${c}`),
+          v = segAmt(r, c);
+        seg.style.height = `${r.gross > 0 ? (v / r.gross) * 100 : 0}%`;
+        segTips.set(seg, segTip(p, r, c));
+        if (v > 0.5) last = c;
+      });
+      for (const c of SEG_KEYS) qs(el, `.${c}`).classList.toggle("end", c === last);
+      // Benefits are a band from the net level up to the top of the column.
+      const ben = qs(el, ".ben");
+      ben.style.bottom = `${pos(net)}%`;
+      ben.style.height = `${((top(r) - net) / span) * 100}%`;
+      ben.hidden = r.benefits < 0.5;
+      segTips.set(ben, segTip(p, r, "ben"));
+    }
     const cv = qs(el, ".cv");
-    cv.textContent = narrowPlot
-      ? usd
-        ? `${(r.total < 0 ? "−" : "") + Math.round(Math.abs(r.total) / 1000)}k`
-        : (r.avg * 100).toFixed(1)
-      : usd
-        ? r.total < 0
-          ? `−${kMoney(-r.total)}`
-          : kMoney(r.total)
-        : pct(r.avg);
-    // Net figure: above the column, or below the benefit band when benefits exceed tax
+    cv.textContent = afterTax
+      ? `${net < 0 ? "−" : ""}${narrowPlot ? "" : "$"}${compactAmount.format(Math.abs(net))}`
+      : narrowPlot
+        ? usd
+          ? `${(r.total < 0 ? "−" : "") + Math.round(Math.abs(r.total) / 1000)}k`
+          : (r.avg * 100).toFixed(1)
+        : usd
+          ? r.total < 0
+            ? `−${kMoney(-r.total)}`
+            : kMoney(r.total)
+          : pct(r.avg);
+    // Negative labels follow the lower end of the bar or benefit band.
     const negative = net < 0;
     cv.classList.toggle("is-negative", negative);
-    const labelTop = composition.checked ? top(r) : net;
+    const labelTop = showStack ? top(r) : net;
     cv.style.setProperty("--value-position", `${pos(negative ? net : Math.max(0, labelTop))}%`);
     if (negative) longestNegativeLabel = Math.max(longestNegativeLabel, cv.textContent.length);
     qs(el, ".cm").textContent = narrowPlot ? (r.marg * 100).toFixed(1) : pct(r.marg);
     el.classList.toggle("is-home", p.c === home);
     el.classList.toggle("is-dest", p.c === dest);
     qs(el, ".tag").textContent = p.c === home ? "home" : p.c === dest ? "dest." : "";
-    el.setAttribute(
-      "aria-label",
-      `${p.n}${p.c === home ? " (home)" : p.c === dest ? " (destination)" : ""}: net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`,
-    );
+    const roleLabel = p.c === home ? " (home)" : p.c === dest ? " (destination)" : "";
+    const summary = afterTax
+      ? `after-tax income ${money(net)}`
+      : `net ${pct(r.avg)} of income, marginal ${pct(r.marg)}, total ${money(r.total)}${r.benefits > 0.5 ? ` after ${money(r.benefits)} of ${r.breakdown.gisAllowance || r.breakdown.provincialSupplements || r.breakdown.publicPensionTaxFreePayments ? "benefits and credits" : "child benefits"}` : ""}`;
+    el.setAttribute("aria-label", `${p.n}${roleLabel}: ${summary}`);
   });
   chartEl.style.setProperty("--negative-label-length", String(longestNegativeLabel));
   if (tipFor && segTips.get(tipFor) && tipFor.closest(".col")) showTip(tipFor); // keep an open segment tip current
@@ -1577,9 +1600,11 @@ async function renderPage(revision: number) {
   const H = rowFor(res, home);
   const totalInc = H.r.cash;
   const anyBen = res.some(y => y.r.benefits > 0.5);
-  $("chart-title").textContent = usd
-    ? `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`
-    : `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} rate on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`;
+  $("chart-title").textContent = afterTax
+    ? `After-tax income · ${money(totalInc)} total income`
+    : usd
+      ? `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`
+      : `${two || adults > 1 || kids > 0 ? "Household tax" : "Tax"} rate on ${money(totalInc)}${anyBen ? ", after benefits" : ""}`;
   $("income-label").textContent = two ? `${active ? "Partner's" : "Your"} employment income` : "Employment income";
   const rm = H.r.me.breakdown.rrspRoom;
   $("max-rrsp").textContent = `Use estimate ${money(rm)}`;
@@ -1683,10 +1708,12 @@ async function renderPage(revision: number) {
   $("own-body").hidden = tenure !== "own";
   $("rent-body").hidden = tenure !== "rent";
 
-  const benchmark = (r: Result) => (usd ? money(r.total) : pct(r.avg));
-  $("home-score").textContent = benchmark(H.r);
-  $("dest-score").textContent = benchmark(rowFor(res, dest).r);
-  $("pin-scores").textContent = `${home} ${benchmark(H.r)} · ${dest} ${benchmark(rowFor(res, dest).r)}`;
+  const benchmark = (r: Result) => (usd || afterTax ? money(val(r)) : pct(val(r)));
+  const homeScore = benchmark(H.r);
+  const destScore = benchmark(rowFor(res, dest).r);
+  $("home-score").textContent = homeScore;
+  $("dest-score").textContent = destScore;
+  $("pin-scores").textContent = `${home} ${homeScore} · ${dest} ${destScore}`;
   const exclusions = creditExceptions();
   const noticeAnchor = historyOpen
     ? $("history-home")
@@ -1739,8 +1766,7 @@ async function renderPage(revision: number) {
           ? `${kMoney(rentPaid())}/mo rent`
           : "not set";
   if (DRIVING) renderDriving(H);
-  $("m-pct").setAttribute("aria-pressed", String(metric === "pct"));
-  $("m-usd").setAttribute("aria-pressed", String(metric === "usd"));
+  for (const value of chartMetrics) $(`m-${value}`).setAttribute("aria-pressed", String(metric === value));
   care.render(H.r);
   $<HTMLSelectElement>("wh").value = String(whRate);
   renderRetirement(H);
@@ -1769,7 +1795,7 @@ async function renderPage(revision: number) {
   $("sort-rate").setAttribute("aria-pressed", String(sort === "rate"));
   $("sort-geo").setAttribute("aria-pressed", String(sort === "geo"));
 
-  renderDetail(res, order, showGisAllowance, hasVisibleBenefitDraft);
+  renderDetail(res, afterTax ? res : order, showGisAllowance, hasVisibleBenefitDraft);
   $<HTMLInputElement>("bpa-toggle").checked = useBpa;
   $("bpa-state").textContent = useBpa ? "Credits applied" : "Brackets only";
   save();
@@ -2784,14 +2810,11 @@ $("sort-rate").addEventListener("click", () => {
   sort = "rate";
   render();
 });
-$("m-pct").addEventListener("click", () => {
-  metric = "pct";
-  render();
-});
-$("m-usd").addEventListener("click", () => {
-  metric = "usd";
-  render();
-});
+for (const value of chartMetrics)
+  $(`m-${value}`).addEventListener("click", () => {
+    metric = value;
+    render();
+  });
 $("sort-geo").addEventListener("click", () => {
   sort = "geo";
   render();
