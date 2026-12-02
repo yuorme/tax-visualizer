@@ -1,0 +1,14 @@
+{
+  "stateExpenses": {
+    "annualMortgageInterest": { "value": 17, "origin": "User-entered" },
+    "annualCharitableGifts": { "value": 0, "origin": "Default" },
+    "annualUnreimbursedMedical": { "value": 3, "origin": "User-entered" }
+  },
+  "annualGasolineUsGallons": 2.5,
+  "payroll": {
+    "knownTaxSubtotal": 12,
+    "netYearlyTax": null,
+    "eligibleForRanking": false,
+    "statuses": ["calculated", "estimated", "inapplicable", "missing"]
+  }
+}

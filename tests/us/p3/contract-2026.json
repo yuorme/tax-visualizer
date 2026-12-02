@@ -1,0 +1,19 @@
+{
+  "year": 2026,
+  "jurisdictions": ["US-TX"],
+  "premiumDefaults": [10, 20],
+  "scheduleAmount": 0,
+  "salesStatus": "missing",
+  "premiumEntries": ["omitted", 0],
+  "spendingEntry": 0,
+  "homeOverrides": {
+    "home": "US-TX",
+    "year": 2026,
+    "annualPropertyBill": 0,
+    "combinedSalesPercent": 0,
+    "countyEffectivePercentOfGross": 0,
+    "cityEffectivePercentOfGross": 0
+  },
+  "afterHomeChange": { "home": "US-CA", "household": { "annualTaxableSpending": 0 }, "homeOverrides": "omitted" },
+  "afterReturningHome": { "home": "US-TX", "homeOverrides": "omitted" }
+}

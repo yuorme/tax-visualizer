@@ -1,0 +1,28 @@
+year: 2026
+incomeTax: { status: missing, reason: No federal formula in P3 }
+payroll: { status: missing, reason: No payroll formula in P3 }
+gasoline: { status: missing, reason: No fuel data in this fixture }
+defaults:
+  health:
+    singleAnnualPremium:
+      status: available
+      value: 10
+      unit: USD/year
+      evidence: &evidence
+        sources: [fixture]
+        vintage: "2026"
+        basis: survey-proxy
+        estimated: true
+        derivation: Synthetic survey proxy for contract validation only.
+    familyAnnualPremium: { status: available, value: 20, unit: USD/year, evidence: *evidence }
+    payer: higher-gross-wages
+    treatment: section125
+    noWages: no-workplace-contribution
+  traditional401kAnnual: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  roth401kAnnual: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  annualMortgageInterest: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  annualCharitableGifts: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  annualUnreimbursedMedical: { status: available, value: 0, unit: USD/year, evidence: *evidence }
+  drivingEfficiency: { status: missing, unit: L/100km, reason: Not provided }
+  kmPerMile: { status: missing, unit: km/mile, reason: Not provided }
+  litresPerUsGallon: { status: missing, unit: L/US-gallon, reason: Not provided }

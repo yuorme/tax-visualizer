@@ -1,0 +1,7 @@
+fixture:
+  label: Synthetic P3 contract fixture; not tax parameters
+  publisher: Repository test authors
+  url: https://example.invalid/p3-contract-fixture
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
