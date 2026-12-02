@@ -1,14 +1,23 @@
 import type { FederalReturnLines, FederalSubtractionInput, StateContext } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import type { Parameter } from "../../../data/schema.ts";
-import { CoverageError, covered, type Fields, number, rows } from "../../federal/parameters.ts";
+import {
+  amount,
+  CoverageError,
+  covered,
+  type Fields,
+  number,
+  rows,
+  validateWorkerIds,
+} from "../../federal/parameters.ts";
+import { roundPercent, roundProduct } from "./rounding.ts";
 
 /** P8b must surface these limits alongside the carried-forward state data evidence. */
 export const federalSubtractionCoverage = {
   scope: "Ordinary full-year resident wage households; one subtraction for the entire federal filing unit.",
   assumptions: [
     "No net investment income tax, foreign tax, premium tax credit, education/adoption credits, prior-year adjustments or federal income-tax recaptures.",
-    "Missouri AGI equals federal AGI for the supported wages; P6a allocates the combined deduction between spouses.",
+    "Missouri AGI starts with federal AGI and subtracts qualified after-tax health premiums using Form 5695; no other wage-household modifications are assumed. P6a allocates the combined deduction between spouses.",
     "Alabama joint federal filers use a joint state return; separate-state allocation is outside this scalar interface.",
   ],
   provisional:
@@ -25,6 +34,36 @@ function afterNonrefundableCredits(federal: FederalReturnLines): number {
   return Math.max(0, federal.taxBeforeCredits - federal.nonrefundableCredits);
 }
 
+function missouriAgi(input: StateContext & { federal: FederalReturnLines }): number {
+  validateWorkerIds(input.filingUnit, input.workers);
+  // Form 5695: no Social Security income; only accepted, qualified after-tax workplace premiums.
+  const afterTaxPremiums = input.workers
+    .filter(worker => worker.healthPremiumTreatment === "after-tax")
+    .map(worker => amount(worker.healthPremium, `${worker.workerId}.healthPremium`));
+  const premiums = afterTaxPremiums.reduce((sum, premium) => sum + Math.round(premium), 0);
+  if (premiums === 0) return input.federal.adjustedGrossIncome;
+
+  let eligible = premiums;
+  if (input.elections.federal !== "standard") {
+    // Lines 10–14 remove the premium share already deducted on federal Schedule A, not all medical costs.
+    const medicalExpenses = Math.round(
+      amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical") +
+        afterTaxPremiums.reduce((sum, premium) => sum + premium, 0),
+    );
+    const medicalDeduction = input.federal.additionalLines.medicalDeduction;
+    if (!Number.isFinite(medicalDeduction) || medicalDeduction < 0) {
+      throw new CoverageError("federal.additionalLines.medicalDeduction", "Federal Schedule A line 4 is unavailable");
+    }
+    const deductedPercent = roundPercent(Math.round(medicalDeduction), medicalExpenses);
+    if (deductedPercent > 100) {
+      throw new CoverageError("federal.additionalLines.medicalDeduction", "Medical deduction exceeds medical expenses");
+    }
+    eligible -= roundProduct(premiums, deductedPercent / 100);
+  }
+  // Line 16 caps premiums by federal taxable income; this is an AGI modification, before state deductions.
+  return input.federal.adjustedGrossIncome - Math.min(eligible, Math.round(input.federal.taxableIncome));
+}
+
 function missouri(input: StateContext & { federal: FederalReturnLines }, params: Fields): number {
   const bands = rows(params["agi-bands"], "agi-bands");
   let previous = -Infinity;
@@ -34,8 +73,8 @@ function missouri(input: StateContext & { federal: FederalReturnLines }, params:
     previous = through;
     return { through, rate: number(band, "rate", "fraction") };
   });
-  // MO-1040 line 6 is combined Missouri AGI, before deductions, including on a two-earner return.
-  const agi = Math.round(input.federal.adjustedGrossIncome);
+  // MO-1040 line 6 is combined Missouri AGI after MO-A premium adjustments, before state deductions.
+  const agi = Math.round(missouriAgi(input));
   const rate = parsed.find(band => agi <= band.through)?.rate ?? number(params, "rate-above-bands", "fraction");
   const maximum = number(
     params,
@@ -51,7 +90,7 @@ function missouri(input: StateContext & { federal: FederalReturnLines }, params:
         input.federal.additionalChildTaxCredit,
     ),
   );
-  return Math.min(maximum, Math.round(eligible * rate));
+  return Math.min(maximum, roundProduct(eligible, rate));
 }
 
 function oregon(input: StateContext & { federal: FederalReturnLines }, params: Fields): number {
@@ -61,6 +100,7 @@ function oregon(input: StateContext & { federal: FederalReturnLines }, params: F
   if (starts.length !== maxima.length || starts[0] !== 0) {
     throw new CoverageError("band-maximum", "Every AGI band must have a cap, starting at zero AGI");
   }
+  // OR-40 Table 4 explicitly uses federal AGI, not Oregon AGI or gross wages.
   const agi = Math.round(input.federal.adjustedGrossIncome);
   let cap = maxima[0];
   for (let index = 0; index < starts.length; index++) {

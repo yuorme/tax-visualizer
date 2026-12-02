@@ -21,16 +21,24 @@ import {
   federalSubtractionCoverage,
 } from "../../../src/us/engine/state/federal-deduction/index.ts";
 
-interface Fixture {
+interface Benefits {
+  medical?: number;
+  premiums?: number[];
+  premiumTreatment?: "section125" | "after-tax";
+  traditional?: number[];
+  roth?: number[];
+}
+interface Fixture extends Benefits {
   id: string;
   jurisdiction: Jurisdiction;
   filingStatus?: FilingStatus;
   federal: Partial<FederalReturnLines> & { adjustedGrossIncome: number };
   alternativeMinimumTax?: number;
   childTaxCredit?: number;
+  election?: FederalElection;
   expected: number;
 }
-interface Integration {
+interface Integration extends Benefits {
   id: string;
   wages: number[];
   filingStatus?: FilingStatus;
@@ -39,13 +47,26 @@ interface Integration {
   incomeTax?: number;
   property?: number;
   mortgage?: number;
+  federalAdjustedGrossIncome?: number;
+  federalMedicalDeduction?: number;
   alternativeMinimumTax?: number;
   federalTaxBeforeCredits: number;
   federalNonrefundableCredits: number;
   expected: Partial<Record<Jurisdiction, number>>;
 }
 const read = (file: string) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
-const golden: { year: 2026; cases: Fixture[]; integrations: Integration[] } = read("golden.json");
+interface Golden {
+  year: 2026;
+  cases: Fixture[];
+  integrations: Integration[];
+}
+const originalGolden: Golden = read("golden.json");
+const reviewGolden: Golden = read("review-round2.json");
+const golden: Golden = {
+  year: originalGolden.year,
+  cases: [...originalGolden.cases, ...reviewGolden.cases],
+  integrations: [...originalGolden.integrations, ...reviewGolden.integrations],
+};
 const inputs = path.join(import.meta.dirname, "inputs");
 const data = loadYear(golden.year, inputs);
 const calculator: FederalSubtractionCalculator = calculateFederalSubtraction;
@@ -96,6 +117,15 @@ function scenario(jurisdiction: Jurisdiction, wages: number[], status?: FilingSt
     },
   });
 }
+function applyBenefits(s: ReturnType<typeof scenario>, f: Benefits): void {
+  s.filingUnit.adults.forEach((worker, index) => {
+    if (f.premiums?.[index] !== undefined) worker.annualHealthPremium = f.premiums[index];
+    if (f.premiumTreatment !== undefined) worker.healthPremiumTreatment = f.premiumTreatment;
+    if (f.traditional?.[index] !== undefined) worker.traditional401kAnnual = f.traditional[index];
+    if (f.roth?.[index] !== undefined) worker.roth401kAnnual = f.roth[index];
+  });
+  if (f.medical !== undefined) s.household.annualUnreimbursedMedical = f.medical;
+}
 function context(s: ReturnType<typeof scenario>, federalElection: FederalElection = "standard"): StateContext {
   const column = data.jurisdictions.find(j => j.jurisdiction === s.home);
   assert.ok(column);
@@ -119,7 +149,7 @@ function context(s: ReturnType<typeof scenario>, federalElection: FederalElectio
       annualGasolineUsGallons: { status: "complete", value: 0 },
       annualMortgageInterest: entry(s.household.annualMortgageInterest ?? 0),
       annualCharitableGifts: entry(0),
-      annualUnreimbursedMedical: entry(0),
+      annualUnreimbursedMedical: entry(s.household.annualUnreimbursedMedical ?? 0),
       workers: { status: "complete", value: workers },
     },
     jurisdictionInputs: {
@@ -156,7 +186,9 @@ function federal(f: Fixture): FederalReturnLines {
 function input(f = golden.cases[0]) {
   const agi = f.federal.adjustedGrossIncome;
   const wages = f.filingStatus === "married-filing-jointly" ? [agi / 2, agi / 2] : [agi];
-  return { ...context(scenario(f.jurisdiction, wages, f.filingStatus)), pass: "final" as const, federal: federal(f) };
+  const s = scenario(f.jurisdiction, wages, f.filingStatus);
+  applyBenefits(s, f);
+  return { ...context(s, f.election), pass: "final" as const, federal: federal(f) };
 }
 function rules(c: StateContext) {
   const set = c.data.incomeTax.federalSubtraction;
@@ -188,6 +220,7 @@ test("P6d loads only exercised, unmodified selections from the pinned P4 collect
     );
     assert.equal(fixture.incomeTax.base.status, "missing");
     assert.equal(fixture.employeePayroll.status, "missing");
+    assert.equal(fixture.sales.spending.reason, "Outside this P6d subtraction fixture");
   }
   assert.equal(
     hash(JSON.stringify(parse(fs.readFileSync(path.join(inputs, "2026/sources.yaml"), "utf8")))),
@@ -209,6 +242,7 @@ for (const f of golden.integrations) {
   for (const [jurisdiction, expected] of Object.entries(f.expected)) {
     test(`P6d with P5 return lines: ${f.id}, ${jurisdiction}`, () => {
       const s = scenario(jurisdiction as Jurisdiction, f.wages, f.filingStatus, f.children, f.mortgage);
+      applyBenefits(s, f);
       const c = context(s, f.election);
       const candidate: DeductionCandidate = {
         elections: c.elections,
@@ -231,6 +265,12 @@ for (const f of golden.integrations) {
       assert.equal(lines.taxBeforeCredits, f.federalTaxBeforeCredits);
       assert.equal(lines.nonrefundableCredits, f.federalNonrefundableCredits);
       assert.equal(lines.alternativeMinimumTax, f.alternativeMinimumTax ?? 0);
+      if (f.federalAdjustedGrossIncome !== undefined) {
+        assert.equal(lines.adjustedGrossIncome, f.federalAdjustedGrossIncome);
+      }
+      if (f.federalMedicalDeduction !== undefined) {
+        assert.equal(lines.additionalLines.medicalDeduction, f.federalMedicalDeduction);
+      }
       assert.equal(complete(calculator({ ...c, pass: "final", federal: lines })), expected);
       assert.equal(complete(calculator({ ...c, pass: "preliminary" })), 0);
     });
@@ -339,4 +379,49 @@ test("P6d excludes payroll, withholding and unrelated additional lines under its
   c.federal.additionalLines = { additionalMedicare: 900, employeeFica: 8000, federalWithholding: 50000 };
   assert.equal(complete(calculator(c)), 7800);
   assert.ok(federalSubtractionCoverage.assumptions.some(s => s.includes("recaptures")));
+});
+
+for (const missing of ["premium", "medical-expenses", "medical-line", "worker"] as const) {
+  test(`P6d Missouri premium adjustment preserves missing coverage: ${missing}`, () => {
+    const f = reviewGolden.cases.find(f => f.id === "mo-premium-medical-percentage-half-tie");
+    assert.ok(f);
+    const c = input(f);
+    switch (missing) {
+      case "premium":
+        c.workers[0].healthPremium = { status: "missing", unit: "USD/year", reason: "No premium" };
+        break;
+      case "medical-expenses":
+        c.quantities.annualUnreimbursedMedical = { status: "missing", unit: "USD/year", reason: "No expenses" };
+        break;
+      case "medical-line":
+        c.federal.additionalLines = {};
+        break;
+      case "worker":
+        c.workers = [];
+        break;
+    }
+    const result = calculator(c);
+    assert.equal(result.status, "incomplete");
+    if (result.status === "incomplete") assert.ok(result.gaps.length > 0);
+  });
+}
+
+test("P6d Missouri federal standard election does not require unused Schedule A medical facts", () => {
+  const f = reviewGolden.cases.find(f => f.id === "mo-premium-federal-taxable-cap");
+  assert.ok(f);
+  const c = input(f);
+  c.elections.state = "itemized";
+  c.quantities.annualUnreimbursedMedical = { status: "missing", unit: "USD/year", reason: "Unused expenses" };
+  c.federal.additionalLines = {};
+  assert.equal(complete(calculator(c)), 500);
+});
+
+test("P6d Missouri itemization without after-tax premiums does not require unrelated medical facts", () => {
+  const f = golden.cases.find(f => f.id === "mo-band-25000");
+  assert.ok(f);
+  const c = input(f);
+  c.elections.federal = "itemized-income-tax";
+  c.quantities.annualUnreimbursedMedical = { status: "missing", unit: "USD/year", reason: "Unused expenses" };
+  c.federal.additionalLines = {};
+  assert.equal(complete(calculator(c)), 3500);
 });

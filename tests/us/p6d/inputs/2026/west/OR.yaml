@@ -149,7 +149,7 @@ sales:
     unit: percent
   spending:
     method: missing
-    reason: Outside this P7 payroll fixture
+    reason: Outside this P6d subtraction fixture
 housing:
   medianOwnerValue:
     status: missing
